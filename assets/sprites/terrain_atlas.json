@@ -1,0 +1,11 @@
+{
+  "tileSize": 32,
+  "columns": 16,
+  "rows": 27,
+  "size": [512, 864],
+  "maskBits": {"north": 1, "east": 2, "south": 4, "west": 8},
+  "biomes": {"deep_water":{"row":0,"variants":16},"shallow_water":{"row":1,"variants":16},"coast":{"row":2,"variants":16},"plains":{"row":3,"variants":16},"forest_floor":{"row":4,"variants":16},"desert":{"row":5,"variants":16},"mountain":{"row":6,"variants":16},"snow":{"row":7,"variants":16},"marsh":{"row":8,"variants":16},"taiga":{"row":9,"variants":16}},
+  "features": {"river_narrow":{"row":10,"variants":16},"forest_canopy":{"row":11,"variants":16},"mountain_chain":{"row":12,"variants":16},"snow_caps":{"row":13,"variants":16},"river_medium":{"row":23,"variants":16},"river_wide":{"row":24,"variants":16}},
+  "transitions": {"shore":{"row":14,"variants":16},"plains_desert":{"row":15,"variants":16},"plains_forest":{"row":16,"variants":16},"plains_marsh":{"row":17,"variants":16},"forest_tundra":{"row":18,"variants":16},"mountain_plains":{"row":19,"variants":16},"mountain_snow":{"row":20,"variants":16},"biome_blend":{"row":21,"variants":16},"waterline_foam":{"row":22,"variants":16}},
+  "materials": {"grass_dry":{"row":25,"variants":16},"dirt_base":{"row":26,"variants":16}}
+}

@@ -1,0 +1,42 @@
+version: 1
+atlas: assets/sprites/terrain_atlas.png
+manifest: assets/sprites/terrain_atlas.json
+tile_size: 32
+variants_per_material: 16
+materials:
+  grass_base:
+    source: assets/terrain/source/grass_base_ai.png
+    processed_atlas_region: plains
+    processing: "4x4 deterministic source crops -> nearest-neighbor 32px tiles -> 4px periodic edge matching -> restrained color correction"
+    ai_generated: true
+    active: true
+  grass_dry:
+    source: assets/terrain/source/grass_dry_ai.png
+    processed_atlas_region: terrain_materials.grass_dry
+    processing: "4x4 deterministic source crops -> nearest-neighbor 32px tiles -> 4px periodic edge matching"
+    ai_generated: true
+    active: true
+  dirt_base:
+    source: assets/terrain/source/dirt_base_ai.png
+    processed_atlas_region: terrain_materials.dirt_base
+    processing: "4x4 deterministic source crops -> nearest-neighbor 32px tiles -> 4px periodic edge matching"
+    ai_generated: true
+    active: true
+  forest_floor:
+    source: assets/sprites/terrain_materials_biomes.png
+    processed_atlas_region: forest_floor
+    processing: "deterministic crops from painted source sheet"
+    ai_generated: false
+    active: true
+  desert:
+    source: assets/sprites/terrain_materials_biomes.png
+    processed_atlas_region: desert
+    processing: "deterministic crops from painted source sheet"
+    ai_generated: false
+    active: true
+  water:
+    source: assets/sprites/terrain_materials_land_water.png
+    processed_atlas_region: deep_water, shallow_water
+    processing: "deterministic crops; continuous water depth bands are selected by TileResolver"
+    ai_generated: false
+    active: true
