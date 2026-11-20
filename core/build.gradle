@@ -211,6 +211,18 @@ tasks.register('terrainHierarchyPhase3A1', JavaExec) {
   }
 }
 
+tasks.register('terrainHierarchyPhase3A2', JavaExec) {
+  group = 'research'
+  description = 'Run the seed-bounded Phase 3A.2 regional terrain and hydrology pilot.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A2'
+  workingDir rootProject.projectDir
+  maxHeapSize = '2g'
+  if (project.hasProperty('researchArgs')) {
+    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
+  }
+}
+
 tasks.register('terrainHierarchyPhase3A1bImplementation', JavaExec) {
   group = 'research'
   description = 'Run the opt-in conservative lake solver on the approved Phase 3A.1b seed set.'

@@ -159,9 +159,9 @@ object HierarchyPhase3A {
     }
 
     /** Shared edge definition: parent bilinear surface plus global-coordinate smooth detail. */
-    internal fun sampleTerrain(world:GeneratedWorld,x:Double,y:Double):Double {
+    internal fun sampleTerrain(world:GeneratedWorld,x:Double,y:Double,detail2KmPeakM:Double=12.0,detail1KmPeakM:Double=4.0):Double {
         val parent=sampleParentElevation(world,x,y)
-        return parent+12.0*detailNoise(world,x,y,2000.0)+4.0*detailNoise(world,x,y,1000.0)
+        return parent+detail2KmPeakM*detailNoise(world,x,y,2000.0)+detail1KmPeakM*detailNoise(world,x,y,1000.0)
     }
 
     /** Bilinear parent interpolation plus globally anchored deterministic detail. Detail wavelengths

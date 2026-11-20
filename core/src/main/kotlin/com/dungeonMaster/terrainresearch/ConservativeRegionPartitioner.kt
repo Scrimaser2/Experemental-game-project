@@ -44,7 +44,8 @@ data class RegionOwnership(val rasterSize: Int, val byCell: List<RegionId>, val 
 /** One physical directed raster boundary. The ID names the canonical raster edge. */
 data class PhysicalBoundaryTransfer(
     val id: String, val fromCell: Int, val toCell: Int,
-    val fromRegion: RegionId, val toRegion: RegionId, val annualVolumeM3: Double
+    val fromRegion: RegionId, val toRegion: RegionId, val annualVolumeM3: Double,
+    val crossingX_M: Double, val crossingY_M: Double
 )
 
 /** Accounting bridge across regions occupied by one global lake; never a river or routing port. */
@@ -59,6 +60,15 @@ data class RegionalWaterLedger(
     val lakeAccountingOutM3: Double, val terminalDischargeM3: Double, val residualM3: Double
 )
 
+data class RegionalCellPhysicalTerms(
+    val parentCell: Int,
+    val precipitationM3PerYear: Double,
+    val lossesM3PerYear: Double,
+    val netRunoffM3PerYear: Double,
+    val floodedFraction: Double,
+    val lakeId: String?
+)
+
 data class RegionalHydrologyContract(
     val region: RegionId,
     val physicalBoundaryConstraints: List<PhysicalBoundaryTransfer>,
@@ -66,7 +76,19 @@ data class RegionalHydrologyContract(
     val localPhysicalSourceBudgetM3: Double,
     val lakeMembership: Set<String>,
     val authoritativeLakeSurfaceElevationM: Map<String, Double>,
-    val accountingOnlyTransfers: List<LakeAccountingTransfer>
+    val accountingOnlyTransfers: List<LakeAccountingTransfer>,
+    val seed: Long = 0L,
+    val generatorVersion: String = "",
+    val authoritativeGraphIdentity: String = "",
+    val parentCellIds: List<Int> = emptyList(),
+    val parentOwnership: Map<Int, RegionId> = emptyMap(),
+    val originalParentElevationsM: Map<Int, Double> = emptyMap(),
+    val conditionedParentElevationsM: Map<Int, Double> = emptyMap(),
+    val internalEffectiveDrainageTopology: Map<Int, Int> = emptyMap(),
+    val parentDrainageDestinations: Map<Int, Int> = emptyMap(),
+    val physicalTermsByParentCell: List<RegionalCellPhysicalTerms> = emptyList(),
+    val spillwayGeometry: Map<String, Pair<Int, Int>> = emptyMap(),
+    val localNetRunoffBudgetM3PerYear: Double = 0.0
 )
 
 data class RegionalPartitionResult(
@@ -80,19 +102,56 @@ data class RegionalPartitionResult(
     val canonicalHash: String,
     val mandatoryRiverTransferIds: Set<String> = emptySet()
 ) {
-    fun contract(region: RegionId, graph: EffectiveHydrologyGraphV1): RegionalHydrologyContract {
+    fun contract(
+        region: RegionId,
+        graph: EffectiveHydrologyGraphV1,
+        originalParentElevationM: DoubleArray = doubleArrayOf(),
+        conditionedParentElevationM: DoubleArray = graph.conditionedElevationByCell.toDoubleArray(),
+        physicalInventory: List<PhysicalCellInventory> = emptyList(),
+        riverThresholdM3PerYear: Double = 18_000_000.0
+    ): RegionalHydrologyContract {
         val ledger = ledgers.single { it.region == region }
         val transfers = physicalTransfers.filter { it.fromRegion == region || it.toRegion == region }
+        val effectiveRiverTransferIds = transfers.filter { transfer ->
+            graph.edges.any { edge -> edge.annualVolumeM3 >= riverThresholdM3PerYear &&
+                edge.type in setOf("RASTER_D8", "INTERNAL_DEPRESSION_DRAINAGE", "OCEAN_DISCHARGE", "WORLD_BOUNDARY_DISCHARGE") &&
+                edge.parentRasterPath.zipWithNext().any { it.first == transfer.fromCell && it.second == transfer.toCell }
+            }
+        }.map { it.id }.toSet()
         val lakeIds = ownership.byCell.indices.asSequence().filter { ownership.owner(it) == region }
             .mapNotNull { cell -> graph.floodedLakeByCell[cell]?.removePrefix("lake-node:") }.toSet()
         val levels = graph.lakeEquilibria.filter { it.lakeNodeId.removePrefix("lake-node:") in lakeIds }
             .associate { it.lakeNodeId.removePrefix("lake-node:") to it.surfaceElevationM }
+        val parentCells = ownership.byCell.indices.filter { ownership.owner(it) == region }
+        val parentCellSet = parentCells.toHashSet()
+        val internalTopology = graph.routingReceivers.indices.asSequence().filter { it in parentCellSet && graph.routingReceivers[it] in parentCellSet }
+            .associateWith { graph.routingReceivers[it] }
+        val destinations = graph.routingReceivers.indices.asSequence().filter { it in parentCellSet }
+            .associateWith { graph.routingReceivers[it] }
+        val terms = physicalInventory.filter { ownership.owner(it.cell) == region }.map { item ->
+            val dryP = item.precipitationM3PerYear - item.lakePrecipitationM3PerYear
+            val dryLoss = item.lossesM3PerYear - item.lakeLossesM3PerYear
+            RegionalCellPhysicalTerms(item.cell, item.precipitationM3PerYear, item.lossesM3PerYear,
+                dryP - dryLoss, item.floodedFraction, item.lakeId)
+        }
+        fun selected(values: DoubleArray): Map<Int, Double> = if (values.size == ownership.byCell.size)
+            parentCells.associateWith { values[it] } else emptyMap()
         return RegionalHydrologyContract(region,
             Collections.unmodifiableList(ArrayList(transfers)),
-            Collections.unmodifiableList(ArrayList(transfers.filter { it.id in mandatoryRiverTransferIds })),
+            Collections.unmodifiableList(ArrayList(transfers.filter { it.id in effectiveRiverTransferIds })),
             ledger.localPrecipitationM3, Collections.unmodifiableSet(LinkedHashSet(lakeIds)),
             Collections.unmodifiableMap(LinkedHashMap(levels)),
-            Collections.unmodifiableList(ArrayList(lakeTransfers.filter { it.fromRegion == region || it.toRegion == region })))
+            Collections.unmodifiableList(ArrayList(lakeTransfers.filter { it.fromRegion == region || it.toRegion == region })),
+            seed, "l0-conservative-v1", RegionalTerrainGenerator.graphIdentity(graph),
+            Collections.unmodifiableList(ArrayList(parentCells)),
+            Collections.unmodifiableMap(parentCells.associateWith { region }),
+            Collections.unmodifiableMap(LinkedHashMap(selected(originalParentElevationM))),
+            Collections.unmodifiableMap(LinkedHashMap(selected(conditionedParentElevationM))),
+            Collections.unmodifiableMap(LinkedHashMap(internalTopology)),
+            Collections.unmodifiableMap(LinkedHashMap(destinations)),
+            Collections.unmodifiableList(ArrayList(terms)),
+            Collections.unmodifiableMap(graph.spillwayByLakeNode.filterKeys { it.removePrefix("lake-node:") in lakeIds }),
+            terms.sumOf { it.netRunoffM3PerYear })
     }
 }
 
@@ -308,7 +367,11 @@ object ConservativeRegionPartitioner {
         }
         val transfers = edgeVolumes.entries.mapNotNull { (edge, volume) ->
             val fromRegion = ownership.owner(edge.first); val toRegion = ownership.owner(edge.second)
-            if (fromRegion == toRegion) null else PhysicalBoundaryTransfer("raster:${edge.first}:${edge.second}", edge.first, edge.second, fromRegion, toRegion, volume)
+            if (fromRegion == toRegion) null else {
+                val crossing = canonicalCrossing(edge.first, edge.second, size, spacing, regionSizeM, worldExtentM, fromRegion, toRegion)
+                PhysicalBoundaryTransfer("raster:${edge.first}:${edge.second}", edge.first, edge.second,
+                    fromRegion, toRegion, volume, crossing.first, crossing.second)
+            }
         }.sortedBy { it.id }
         val transferValidation = validatePhysicalTransfers(graph, ownership, transfers)
         require(transferValidation.valid) { transferValidation.issues.joinToString { "${it.code}:${it.subject}:${it.detail}" } }
@@ -384,6 +447,29 @@ object ConservativeRegionPartitioner {
     private fun inferRasterSize(graph: EffectiveHydrologyGraphV1): Int {
         val cells = (graph.edges.flatMap { it.parentRasterPath } + graph.sources.mapNotNull { it.physicalCellId }).maxOrNull() ?: 0
         return ceil(kotlin.math.sqrt((cells + 1).toDouble())).toInt()
+    }
+
+    /** Returns one shared physical intersection for both regions, including exact diagonal corners. */
+    private fun canonicalCrossing(
+        from: Int, to: Int, size: Int, spacing: Double, regionSizeM: Double, worldExtentM: Double,
+        fromRegion: RegionId, toRegion: RegionId
+    ): Pair<Double, Double> {
+        val x0 = (from % size) * spacing; val y0 = (from / size) * spacing
+        val x1 = (to % size) * spacing; val y1 = (to / size) * spacing
+        val candidates = mutableListOf<Pair<Double, Pair<Double, Double>>>()
+        if (fromRegion.x != toRegion.x && x1 != x0) {
+            val boundaryX = (minOf(fromRegion.x, toRegion.x) + 1) * regionSizeM
+            val t = (boundaryX - x0) / (x1 - x0); val y = y0 + t * (y1 - y0)
+            if (t in 0.0..1.0 && y in -1e-8..(worldExtentM + 1e-8)) candidates += t to (boundaryX to y)
+        }
+        if (fromRegion.y != toRegion.y && y1 != y0) {
+            val boundaryY = (minOf(fromRegion.y, toRegion.y) + 1) * regionSizeM
+            val t = (boundaryY - y0) / (y1 - y0); val x = x0 + t * (x1 - x0)
+            if (t in 0.0..1.0 && x in -1e-8..(worldExtentM + 1e-8)) candidates += t to (x to boundaryY)
+        }
+        val crossing = candidates.minByOrNull { it.first }?.second
+            ?: error("No physical boundary intersection for raster transfer $from->$to ($fromRegion->$toRegion)")
+        return crossing.first.coerceIn(0.0, worldExtentM) to crossing.second.coerceIn(0.0, worldExtentM)
     }
 
     private fun riverTransferIdsForHash(

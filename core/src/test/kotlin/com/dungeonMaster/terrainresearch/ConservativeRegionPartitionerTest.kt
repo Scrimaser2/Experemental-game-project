@@ -24,12 +24,14 @@ class ConservativeRegionPartitionerTest {
         val transfer = result.physicalTransfers.single()
         assertEquals("raster:0:1", transfer.id)
         assertEquals(10.0, transfer.annualVolumeM3)
+        assertEquals(50.0, transfer.crossingX_M)
+        assertEquals(0.0, transfer.crossingY_M)
         val sourceLedger = result.ledgers.single { it.region == transfer.fromRegion }
         val destinationLedger = result.ledgers.single { it.region == transfer.toRegion }
         assertEquals(transfer.annualVolumeM3, sourceLedger.boundaryOutflowM3)
         assertEquals(transfer.annualVolumeM3, destinationLedger.boundaryInflowM3)
         assertTrue(result.ledgers.all { kotlin.math.abs(it.residualM3) <= 1.0 })
-        val contract = result.contract(transfer.fromRegion, graph())
+        val contract = result.contract(transfer.fromRegion, graph(), riverThresholdM3PerYear = 5.0)
         assertEquals(listOf(transfer.id), contract.physicalBoundaryConstraints.map { it.id })
         assertEquals(listOf(transfer.id), contract.mandatoryRiverConnections.map { it.id })
     }
