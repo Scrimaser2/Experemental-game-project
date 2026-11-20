@@ -17,6 +17,19 @@ data class RegionalTerrainConfig(
     }
 }
 
+data class RegionalPhysicalBoundaryPort(
+    val transferId: String,
+    val crossingX_M: Double,
+    val crossingY_M: Double,
+    val direction: String,
+    val annualVolumeM3PerYear: Double,
+    val fromCell: Int,
+    val toCell: Int,
+    val adjacentChildCell: Int,
+    val drainageDestinationChildCell: Int,
+    val intermediateRegions: List<RegionId>
+)
+
 /** One generated, research-only L1 region and its separately retained physical inventory. */
 data class RegionalTerrainResult(
     val status: String,
@@ -44,7 +57,8 @@ data class RegionalTerrainResult(
     val importedBoundaryFlowByTransfer: Map<String, Double> = emptyMap(),
     val authoritativeDestinationByAnchor: Map<Int, Int> = emptyMap(),
     val mandatoryDownstream: Map<Int, Int> = emptyMap(),
-    val physicalSourceParentsByChild: Map<Int, Set<Int>> = emptyMap()
+    val physicalSourceParentsByChild: Map<Int, Set<Int>> = emptyMap(),
+    val physicalBoundaryPorts: List<RegionalPhysicalBoundaryPort> = emptyList()
 )
 
 /** Builds 250 m L1 terrain and conservative land-water inputs from one authoritative L0 solution. */
@@ -97,6 +111,16 @@ object RegionalTerrainGenerator {
             val y = floor((wy - bounds.minY) / cellSizeM).toInt().coerceIn(0, height - 1)
             return y * width + x
         }
+        val outgoingTransfers = partition.physicalTransfers.filter { it.fromRegion == bounds.id }
+        val incomingTransfers = partition.physicalTransfers.filter { it.toRegion == bounds.id }
+        fun boundaryChild(transfer: PhysicalBoundaryTransfer): Int {
+            val cx = transfer.crossingX_M.coerceIn(bounds.minX + cellSizeM / 2.0, bounds.maxX - cellSizeM / 2.0)
+            val cy = transfer.crossingY_M.coerceIn(bounds.minY + cellSizeM / 2.0, bounds.maxY - cellSizeM / 2.0)
+            val x = kotlin.math.round((cx - bounds.minX) / cellSizeM - 0.5).toInt().coerceIn(0, width - 1)
+            val y = kotlin.math.round((cy - bounds.minY) / cellSizeM - 0.5).toInt().coerceIn(0, height - 1)
+            return y * width + x
+        }
+        val portChildByTransferId = (outgoingTransfers + incomingTransfers).associate { it.id to boundaryChild(it) }
         val regionParentCells = partition.ownership.byCell.indices.filter { partition.ownership.owner(it) == bounds.id }
         if (regionParentCells.isEmpty()) error("Region ${bounds.id} owns no parent cells")
         val zoneAnchorByChild = IntArray(count)
@@ -119,6 +143,12 @@ object RegionalTerrainGenerator {
             parentCellByAnchor[anchor] = parentCell
             parentToChild[parentCell] = anchor
         }
+        (outgoingTransfers + incomingTransfers).forEach { transfer ->
+            val port = portChildByTransferId.getValue(transfer.id)
+            val parent = if (transfer.fromRegion == bounds.id) transfer.fromCell else transfer.toCell
+            val anchor = childFor(parent)
+            if (port == anchor || zoneAnchorByChild[port] != port) zoneAnchorByChild[port] = anchor
+        }
         val childCellsByAnchor = zoneAnchorByChild.indices.groupBy { zoneAnchorByChild[it] }
         for (item in physicalInventory) {
             if (partition.ownership.owner(item.cell) != bounds.id) continue
@@ -140,18 +170,15 @@ object RegionalTerrainGenerator {
                 precipitation[childCell] += source * weight
                 losses[childCell] += loss * weight
                 localRunoff[childCell] += (source - loss) * weight
-                if (source > loss && weight > 0.0) physicalSourceParentsByChild[childCell] += item.cell
+                if (source > 0.0 && weight > 0.0) physicalSourceParentsByChild[childCell] += item.cell
             }
         }
 
-        val outgoingTransfers = partition.physicalTransfers.filter { it.fromRegion == bounds.id }
-        val incomingTransfers = partition.physicalTransfers.filter { it.toRegion == bounds.id }
         val unsupportedTransit = (outgoingTransfers + incomingTransfers).firstOrNull { it.intermediateRegions.isNotEmpty() }
-        val unconnectedPhysicalPort = (outgoingTransfers + incomingTransfers).firstOrNull()
         val terminals = linkedSetOf<Int>()
         val expectedByTerminal = linkedMapOf<Int, Double>()
         outgoingTransfers.sortedBy { it.id }.forEach { transfer ->
-            val child = parentToChild[transfer.fromCell].takeIf { it >= 0 } ?: childFor(transfer.fromCell)
+            val child = portChildByTransferId.getValue(transfer.id)
             terminals += child
             expectedByTerminal[child] = (expectedByTerminal[child] ?: 0.0) + transfer.annualVolumeM3
         }
@@ -166,7 +193,7 @@ object RegionalTerrainGenerator {
         }
         val imported = linkedMapOf<Int, Double>()
         incomingTransfers.sortedBy { it.id }.forEach { transfer ->
-            val child = childFor(transfer.toCell)
+            val child = portChildByTransferId.getValue(transfer.id)
             imported[child] = (imported[child] ?: 0.0) + transfer.annualVolumeM3
         }
 
@@ -174,8 +201,9 @@ object RegionalTerrainGenerator {
         for (parentCell in regionParentCells) {
             val child = childFor(parentCell)
             val next = receiver[parentCell]
-            if (!world.fields.landMask[parentCell / size][parentCell % size] || next !in receiver.indices ||
-                partition.ownership.owner(next) != bounds.id || !world.fields.landMask[next / size][next % size]) terminals += child
+            if ((!world.fields.landMask[parentCell / size][parentCell % size] || next !in receiver.indices ||
+                partition.ownership.owner(next) != bounds.id || !world.fields.landMask[next / size][next % size]) &&
+                outgoingTransfers.none { it.fromCell == parentCell }) terminals += child
         }
         val expectedTerminalByAnchor = linkedMapOf<Int, Int>()
         for (anchor in zoneAnchorByChild.distinct()) {
@@ -188,7 +216,7 @@ object RegionalTerrainGenerator {
                 if (!world.fields.landMask[parent / size][parent % size] || next !in receiver.indices ||
                     partition.ownership.owner(next) != bounds.id || !world.fields.landMask[next / size][next % size]) {
                     val exit = outgoingTransfers.firstOrNull { it.fromCell == parent }
-                    val destination = exit?.let { parentToChild[it.fromCell].takeIf { child -> child >= 0 } }
+                    val destination = exit?.let { portChildByTransferId[it.id] }
                         ?: parentToChild[parent].takeIf { it >= 0 && it in terminals }
                     if (destination != null) expectedTerminalByAnchor[anchor] = destination
                     break
@@ -209,18 +237,82 @@ object RegionalTerrainGenerator {
         // Embed parent routes only through child cells with the same final parent destination.
         val mandatory = linkedMapOf<Int, Int>()
         val inheritedRiverCells = linkedSetOf<Int>()
+        val boundaryPathDestination = IntArray(count) { -1 }
         var conflict: String? = null
+        fun connectPath(start: Int, end: Int, destination: Int, label: String) {
+            if (start == end) return
+            if (expectedTerminalByChild[end] != destination ||
+                (expectedTerminalByChild[start] != destination &&
+                    (zoneAnchorByChild[start] == start || physicalSourceParentsByChild[start].isNotEmpty()))) {
+                conflict = "Boundary connector $label crosses authoritative destination zones"
+                return
+            }
+            val direct = childLine(start, end, width)
+            var path = if (direct.all { expectedTerminalByChild[it] == destination }) direct
+                else constrainedPath(start, end, width, height, destination, expectedTerminalByChild, originalElevation, terminals)
+            if (path == null) {
+                val relaxedDestinations = expectedTerminalByChild.copyOf()
+                for (cell in relaxedDestinations.indices) {
+                    val canHostTransit = cell != zoneAnchorByChild[cell] && physicalSourceParentsByChild[cell].isEmpty() &&
+                        localRunoff[cell] == 0.0 && imported[cell] == null &&
+                        (boundaryPathDestination[cell] < 0 || boundaryPathDestination[cell] == destination)
+                    if (canHostTransit) relaxedDestinations[cell] = destination
+                }
+                if (expectedTerminalByChild[start] != destination && start != zoneAnchorByChild[start] &&
+                    physicalSourceParentsByChild[start].isEmpty() && localRunoff[start] == 0.0) relaxedDestinations[start] = destination
+                path = constrainedPath(start, end, width, height, destination, relaxedDestinations, originalElevation, terminals)
+                if (path != null) {
+                    val routeAnchor = listOf(start, end).map { zoneAnchorByChild[it] }
+                        .firstOrNull { expectedTerminalByAnchor[it] == destination }
+                    if (routeAnchor == null) {
+                        conflict = "No source-owned anchor for boundary connector $label"
+                        return
+                    }
+                    path.forEach { cell ->
+                        if (cell != zoneAnchorByChild[cell] && physicalSourceParentsByChild[cell].isEmpty() &&
+                            localRunoff[cell] == 0.0 && imported[cell] == null &&
+                            (boundaryPathDestination[cell] < 0 || boundaryPathDestination[cell] == destination)) {
+                            zoneAnchorByChild[cell] = routeAnchor
+                            expectedTerminalByChild[cell] = destination
+                            boundaryPathDestination[cell] = destination
+                        }
+                    }
+                }
+            }
+            if (path == null) {
+                conflict = "No destination-preserving path for boundary port $label"
+                return
+            }
+            for ((from, to) in path.asList().zipWithNext()) {
+                val existing = mandatory.putIfAbsent(from, to)
+                if (existing != null && existing != to && expectedTerminalByChild[existing] != destination)
+                    conflict = "Boundary port $label conflicts at L1 cell $from"
+            }
+        }
+        incomingTransfers.sortedBy { it.id }.forEach { transfer ->
+            val port = portChildByTransferId.getValue(transfer.id)
+            val receiverChild = childFor(transfer.toCell)
+            connectPath(port, receiverChild, expectedTerminalByChild[receiverChild], transfer.id)
+        }
+        outgoingTransfers.sortedBy { it.id }.forEach { transfer ->
+            val sourceChild = childFor(transfer.fromCell)
+            val port = portChildByTransferId.getValue(transfer.id)
+            connectPath(sourceChild, port, expectedTerminalByChild[sourceChild], transfer.id)
+        }
         val effectiveFlowByParent = graph.edges.asSequence().filter { it.parentCell != null }
             .groupBy { it.parentCell!! }.mapValues { (_, edges) -> edges.maxOfOrNull { it.annualVolumeM3 } ?: 0.0 }
         for (parentCell in regionParentCells) {
             val fromChild = childFor(parentCell)
+            fun markTerminal() {
+                if (outgoingTransfers.none { it.fromCell == parentCell }) terminals += fromChild
+            }
             if (!world.fields.landMask[parentCell / size][parentCell % size]) {
-                terminals += fromChild
+                markTerminal()
                 continue
             }
             val nextParent = receiver[parentCell]
             if (nextParent !in receiver.indices) {
-                terminals += fromChild
+                markTerminal()
                 continue
             }
             if (graph.floodedLakeByCell.containsKey(nextParent) || graph.lakeOwnershipByCell.containsKey(nextParent)) {
@@ -232,7 +324,7 @@ object RegionalTerrainGenerator {
                     failure, 0, Double.NaN, graphIdentity(graph), failure.message)
             }
             if (partition.ownership.owner(nextParent) != bounds.id || !world.fields.landMask[nextParent / size][nextParent % size]) {
-                terminals += fromChild
+                markTerminal()
                 continue
             }
             val toChild = childFor(nextParent)
@@ -259,6 +351,38 @@ object RegionalTerrainGenerator {
                     }
                 }
             }
+        }
+        // A child anchor can represent several consecutive L0 cells that collapse to
+        // the same L1 index. Ensure the collapsed anchor still has a receiver.
+        for (anchor in zoneAnchorByChild.distinct()) {
+            if (anchor in terminals || mandatory.containsKey(anchor)) continue
+            var parent = parentCellByAnchor[anchor]
+            if (parent !in receiver.indices) continue
+            val seen = hashSetOf<Int>()
+            var targetChild: Int? = null
+            while (parent in receiver.indices && seen.add(parent)) {
+                val next = receiver[parent]
+                if (!world.fields.landMask[parent / size][parent % size] || next !in receiver.indices ||
+                    partition.ownership.owner(next) != bounds.id || !world.fields.landMask[next / size][next % size]) {
+                    val transfer = outgoingTransfers.firstOrNull { it.fromCell == parent }
+                    targetChild = transfer?.let { portChildByTransferId[it.id] }
+                        ?: parentToChild[parent].takeIf { it in terminals }
+                    break
+                }
+                val nextChild = childFor(next)
+                if (nextChild != anchor) { targetChild = nextChild; break }
+                parent = next
+            }
+            val target = targetChild ?: continue
+            val destination = expectedTerminalByChild[anchor]
+            val line = childLine(anchor, target, width)
+            val path = if (line.all { expectedTerminalByChild[it] == destination }) line
+                else constrainedPath(anchor, target, width, height, destination, expectedTerminalByChild, originalElevation, terminals)
+            if (path == null) {
+                conflict = "Collapsed L0 receiver chain from anchor $anchor has no destination-preserving L1 path"
+                continue
+            }
+            path.asList().zipWithNext().forEach { (from, to) -> mandatory.putIfAbsent(from, to) }
         }
         if (conflict != null) {
             val failure = RegionalDrainageResult("UNSATISFIED_CONSTRAINTS", IntArray(count) { -2 }, originalElevation.copyOf(),
@@ -337,14 +461,12 @@ object RegionalTerrainGenerator {
         val accepted = drainage.status == "PASS" && discrepancy <= 1.0 && kotlin.math.abs(residual) <= 1.0 && sourceDiscrepancy <= 1.0
         val status = when {
             unsupportedTransit != null -> "UNSUPPORTED_TOPOLOGY_EMBEDDING"
-            unconnectedPhysicalPort != null -> "UNSUPPORTED_PHYSICAL_PORTS"
             accepted -> "PASS"
             else -> "UNSATISFIED_CONSTRAINTS"
         }
         val message = if (status == "PASS") null else listOfNotNull(drainage.message,
             destinationDiagnostic,
             unsupportedTransit?.let { "Physical transfer ${it.id} crosses intermediate region(s) ${it.intermediateRegions}; spatial transit ports are unsupported" },
-            unconnectedPhysicalPort?.let { "Physical transfer ${it.id} has no boundary-adjacent L1 port connection; region is outside the accepted scope" },
             "Boundary discrepancy=$discrepancy m³/year", "Regional residual=$residual m³/year",
             "Physical source budget discrepancy=$sourceDiscrepancy m³/year")
             .joinToString("; ")
@@ -360,7 +482,13 @@ object RegionalTerrainGenerator {
             regionParentCells.associateWith { parentToChild[it] }, imported.toMap(),
             incomingTransfers.associate { it.id to it.annualVolumeM3 }, expectedTerminalByAnchor.toMap(), fixed.toMap(),
             physicalSourceParentsByChild.indices.filter { physicalSourceParentsByChild[it].isNotEmpty() }
-                .associateWith { physicalSourceParentsByChild[it].toSet() })
+                .associateWith { physicalSourceParentsByChild[it].toSet() },
+            (outgoingTransfers.map { it to "OUT" } + incomingTransfers.map { it to "IN" }).map { (transfer, direction) ->
+                val port = portChildByTransferId.getValue(transfer.id)
+                RegionalPhysicalBoundaryPort(transfer.id, transfer.crossingX_M, transfer.crossingY_M, direction,
+                    transfer.annualVolumeM3, transfer.fromCell, transfer.toCell, port,
+                    if (direction == "OUT") port else expectedTerminalByChild[port], transfer.intermediateRegions)
+            })
     }
 
     private fun childLine(start: Int, end: Int, width: Int): IntArray {

@@ -23,6 +23,11 @@ class ConservativeRegionPartitionerTest {
         assertEquals(15_000.0, sequential.x)
         assertEquals(16_000.0, sequential.y)
         assertEquals(listOf(RegionId(0, 1)), sequential.intermediateRegions)
+        assertEquals(2, sequential.crossings.size)
+        assertEquals(RegionId(0, 0), sequential.crossings[0].fromRegion)
+        assertEquals(RegionId(0, 1), sequential.crossings[0].toRegion)
+        assertEquals(RegionId(0, 1), sequential.crossings[1].fromRegion)
+        assertEquals(RegionId(1, 1), sequential.crossings[1].toRegion)
 
         val corner = ConservativeRegionPartitioner.canonicalCrossing(
             from = 77, to = 99, size = 10, spacing = 1_000.0, regionSizeM = 8_000.0,
@@ -31,6 +36,9 @@ class ConservativeRegionPartitionerTest {
         assertEquals(8_000.0, corner.x)
         assertEquals(8_000.0, corner.y)
         assertTrue(corner.intermediateRegions.isEmpty())
+        assertEquals(1, corner.crossings.size)
+        assertEquals(RegionId(0, 0), corner.crossings.single().fromRegion)
+        assertEquals(RegionId(1, 1), corner.crossings.single().toRegion)
     }
 
     @Test

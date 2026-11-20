@@ -42,12 +42,20 @@ data class RegionOwnership(val rasterSize: Int, val byCell: List<RegionId>, val 
 }
 
 /** One physical directed raster boundary. The ID names the canonical raster edge. */
+data class PhysicalBoundaryCrossing(
+    val crossingX_M: Double,
+    val crossingY_M: Double,
+    val fromRegion: RegionId,
+    val toRegion: RegionId
+)
+
 data class PhysicalBoundaryTransfer(
     val id: String, val fromCell: Int, val toCell: Int,
     val fromRegion: RegionId, val toRegion: RegionId, val annualVolumeM3: Double,
     val crossingX_M: Double, val crossingY_M: Double,
     /** Regions traversed geometrically between endpoint ownership regions. */
-    val intermediateRegions: List<RegionId> = emptyList()
+    val intermediateRegions: List<RegionId> = emptyList(),
+    val crossings: List<PhysicalBoundaryCrossing> = emptyList()
 )
 
 /** Accounting bridge across regions occupied by one global lake; never a river or routing port. */
@@ -372,7 +380,7 @@ object ConservativeRegionPartitioner {
             if (fromRegion == toRegion) null else {
                 val crossing = canonicalCrossing(edge.first, edge.second, size, spacing, regionSizeM, worldExtentM, fromRegion, toRegion)
                 PhysicalBoundaryTransfer("raster:${edge.first}:${edge.second}", edge.first, edge.second,
-                    fromRegion, toRegion, volume, crossing.x, crossing.y, crossing.intermediateRegions)
+                    fromRegion, toRegion, volume, crossing.x, crossing.y, crossing.intermediateRegions, crossing.crossings)
             }
         }.sortedBy { it.id }
         val transferValidation = validatePhysicalTransfers(graph, ownership, transfers)
@@ -451,7 +459,10 @@ object ConservativeRegionPartitioner {
         return ceil(kotlin.math.sqrt((cells + 1).toDouble())).toInt()
     }
 
-    internal data class BoundaryGeometry(val x: Double, val y: Double, val intermediateRegions: List<RegionId>)
+    internal data class BoundaryGeometry(
+        val x: Double, val y: Double, val intermediateRegions: List<RegionId>,
+        val crossings: List<PhysicalBoundaryCrossing>
+    )
 
     /** Returns a canonical first crossing and separately records any intervening region transit. */
     internal fun canonicalCrossing(
@@ -460,38 +471,39 @@ object ConservativeRegionPartitioner {
     ): BoundaryGeometry {
         val x0 = (from % size) * spacing; val y0 = (from / size) * spacing
         val x1 = (to % size) * spacing; val y1 = (to / size) * spacing
-        val candidates = mutableListOf<Pair<Double, Pair<Double, Double>>>()
-        if (fromRegion.x != toRegion.x && x1 != x0) {
-            val boundaryX = (minOf(fromRegion.x, toRegion.x) + 1) * regionSizeM
-            val t = (boundaryX - x0) / (x1 - x0); val y = y0 + t * (y1 - y0)
-            if (t in 0.0..1.0 && y in -1e-8..(worldExtentM + 1e-8)) candidates += t to (boundaryX to y)
-        }
-        if (fromRegion.y != toRegion.y && y1 != y0) {
-            val boundaryY = (minOf(fromRegion.y, toRegion.y) + 1) * regionSizeM
-            val t = (boundaryY - y0) / (y1 - y0); val x = x0 + t * (x1 - x0)
-            if (t in 0.0..1.0 && x in -1e-8..(worldExtentM + 1e-8)) candidates += t to (x to boundaryY)
-        }
-        val crossing = candidates.minByOrNull { it.first }?.second
-            ?: error("No physical boundary intersection for raster transfer $from->$to ($fromRegion->$toRegion)")
-        val events = mutableListOf<Double>(0.0, 1.0)
+        val events = mutableListOf<Double>()
         if (x1 != x0) for (k in 1..ceil(worldExtentM / regionSizeM).toInt()) {
             val t = (k * regionSizeM - x0) / (x1 - x0)
-            if (t > 1e-10 && t < 1.0 - 1e-10) events += t
+            if (t > 1e-10 && t <= 1.0 + 1e-10) events += t.coerceAtMost(1.0)
         }
         if (y1 != y0) for (k in 1..ceil(worldExtentM / regionSizeM).toInt()) {
             val t = (k * regionSizeM - y0) / (y1 - y0)
-            if (t > 1e-10 && t < 1.0 - 1e-10) events += t
+            if (t > 1e-10 && t <= 1.0 + 1e-10) events += t.coerceAtMost(1.0)
         }
-        val regions = events.distinct().sorted().zipWithNext().mapNotNull { (a, b) ->
-            if (b - a <= 1e-10) null else {
-                val t = (a + b) / 2.0
-                RegionId(kotlin.math.floor((x0 + t * (x1 - x0)) / regionSizeM).toInt(),
-                    kotlin.math.floor((y0 + t * (y1 - y0)) / regionSizeM).toInt())
-            }
-        }.distinct()
-        val intermediate = regions.filter { it != fromRegion && it != toRegion }
-        return BoundaryGeometry(crossing.first.coerceIn(0.0, worldExtentM),
-            crossing.second.coerceIn(0.0, worldExtentM), intermediate)
+        val ordered = events.sorted().fold(mutableListOf<Double>()) { acc, t ->
+            if (acc.isEmpty() || kotlin.math.abs(acc.last() - t) > 1e-9) acc += t
+            acc
+        }
+        fun regionAt(t: Double): RegionId {
+            val x = (x0 + t * (x1 - x0)).coerceIn(0.0, worldExtentM)
+            val y = (y0 + t * (y1 - y0)).coerceIn(0.0, worldExtentM)
+            val maxRegion = ceil(worldExtentM / regionSizeM).toInt() - 1
+            val rx = if (x >= worldExtentM - 1e-9) maxRegion else kotlin.math.floor(x / regionSizeM).toInt()
+            val ry = if (y >= worldExtentM - 1e-9) maxRegion else kotlin.math.floor(y / regionSizeM).toInt()
+            return RegionId(rx, ry)
+        }
+        val crossings = ordered.mapIndexedNotNull { index, t ->
+            val before = if (index == 0) fromRegion else regionAt((ordered[index - 1] + t) / 2.0)
+            val after = if (t >= 1.0 - 1e-9) toRegion
+                else regionAt((t + ordered.getOrElse(index + 1) { 1.0 }) / 2.0)
+            if (before == after) null else PhysicalBoundaryCrossing(
+                (x0 + t * (x1 - x0)).coerceIn(0.0, worldExtentM),
+                (y0 + t * (y1 - y0)).coerceIn(0.0, worldExtentM), before, after)
+        }
+        val first = crossings.firstOrNull()
+            ?: error("No physical boundary intersection for raster transfer $from->$to ($fromRegion->$toRegion)")
+        val intermediate = crossings.map { it.toRegion }.filter { it != fromRegion && it != toRegion }.distinct()
+        return BoundaryGeometry(first.crossingX_M, first.crossingY_M, intermediate, crossings)
     }
 
     private fun riverTransferIdsForHash(

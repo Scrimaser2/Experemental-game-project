@@ -99,7 +99,8 @@ object RegionalDrainageResolver {
                 if (nx !in 0 until width || ny !in 0 until height) continue
                 val next = ny * width + nx
                 if (visited[next]) continue
-                if (routingAnchorByCell != null && routingAnchorByCell[next] != routingAnchorByCell[current]) continue
+                if (routingAnchorByCell != null && routingAnchorByCell[next] != routingAnchorByCell[current] &&
+                    (expectedTerminalByCell == null || expectedTerminalByCell[next] != expectedTerminalByCell[current])) continue
                 visited[next] = true
                 if (downstream[next] == -2) {
                     downstream[next] = current
@@ -109,7 +110,12 @@ object RegionalDrainageResolver {
                 queue += FloodCell(next, conditioned[next])
             }
         }
-        if (visited.any { !it } || downstream.any { it == -2 }) return failure(count, conditioned, "Some active cells cannot reach an outlet")
+        if (visited.any { !it } || downstream.any { it == -2 }) {
+            val unvisited = visited.indices.filter { !visited[it] }.take(8)
+            val unresolved = downstream.indices.filter { downstream[it] == -2 }.take(8)
+            return failure(count, conditioned,
+                "Some active cells cannot reach an outlet; unvisited=$unvisited unresolved=$unresolved")
+        }
         if (routingAnchorByCell != null) {
             fun terminalOf(start: Int): Int? {
                 var at = start

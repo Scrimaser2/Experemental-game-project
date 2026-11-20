@@ -18,12 +18,14 @@ object TerrainHierarchyPhase3A2 {
         out.mkdirs()
         val seeds = listOf(24301L, 31693L, 229668L, 871107L, 285101L)
         val water = StringBuilder("seed,region,status,local_net_runoff_m3_y,incoming_m3_y,outgoing_m3_y,residual_m3_y,boundary_volume_discrepancy_m3_y,tolerance_m3_y\n")
-        val ports = StringBuilder("seed,region,transfer_id,from_region,to_region,direction,from_cell,to_cell,x_m,y_m,annual_volume_m3_y,resolved_volume_m3_y,discrepancy_m3_y,river_class\n")
-        val incomingGroups = StringBuilder("seed,region,receiving_parent_cells,child_cell,expected_group_volume_m3_y,injected_group_volume_m3_y,discrepancy_m3_y\n")
+        val ports = StringBuilder("seed,region,transfer_id,from_region,to_region,direction,from_cell,to_cell,x_m,y_m,child_port_cell,drainage_destination_cell,annual_volume_m3_y,resolved_volume_m3_y,discrepancy_m3_y,river_class\n")
+        val incomingGroups = StringBuilder("seed,region,receiving_port_children,child_cell,expected_group_volume_m3_y,injected_group_volume_m3_y,discrepancy_m3_y\n")
+        val transitAudit = StringBuilder("seed,transfer_id,from_region,to_region,intermediate_regions,crossing_sequence,geometry_status,annual_volume_m3_y\n")
         val outletSources = StringBuilder("seed,region,transfer_id,expected_flow_m3_y,actual_flow_m3_y,expected_parent_sources,actual_parent_sources,unexpected_sources,missing_sources,first_incompatible_child_edge,source_trace_status\n")
         val connectivity = StringBuilder("seed,region,threshold_m3_y,river_cells,river_edges,physical_river_length_m,connected_components,confluences,new_tributary_components,new_tributary_cells,new_tributary_length_m,preserved_connections,status\n")
         val tributaries = StringBuilder("seed,region,inherited_cells,threshold_m3_y,new_tributary_components,new_tributary_cells,new_tributary_length_m,inherited_threshold_m3_y,status\n")
         val conditioning = StringBuilder("seed,region,max_raise_m,rms_raise_m,status\n")
+        val conditioningPath = StringBuilder("seed,region,sequence,child_cell,raise_m,original_parent_terrain_m,conditioned_parent_hydrology_m,refined_l1_m,conditioned_l1_m,downstream_cell,mandatory_edge,conditioning_is_game_terrain\n")
         val determinism = StringBuilder("seed,region,first_hash,second_hash,identical\n")
         val performance = StringBuilder("seed,region,generation_ms,estimated_array_bytes,cells,status\n")
         val failures = StringBuilder("seed,region,category,detail,status\n")
@@ -62,6 +64,8 @@ object TerrainHierarchyPhase3A2 {
             }
             val chosenRegions = listOf(region) + listOfNotNull(adjacent)
             var firstForStitch: RegionalTerrainResult? = null
+            var firstTributaryCells: Set<Int> = emptySet()
+            var firstRiverThreshold: Double = world.hydrology.riverThreshold / 10.0
             if (adjacent == null) failures.append("$seed,${region.id},ADJACENT_PAIR_UNAVAILABLE,no adjacent lake-free region,UNSUPPORTED\n")
             for (chosen in chosenRegions) {
             val started = System.nanoTime()
@@ -78,22 +82,36 @@ object TerrainHierarchyPhase3A2 {
             contract.physicalBoundaryConstraints.sortedBy { it.id }.forEach { edge ->
                 val kind = if (edge.annualVolumeM3 >= world.hydrology.riverThreshold) "INHERITED_RIVER" else "DIFFUSE"
                 val parentCell = if (edge.fromRegion == chosen.id) edge.fromCell else edge.toCell
-                val child = result.parentCellToChild[parentCell]
+                val port = result.physicalBoundaryPorts.firstOrNull { it.transferId == edge.id }
+                val child = port?.adjacentChildCell ?: result.parentCellToChild[parentCell]
                 val incomingPort = edge.toRegion == chosen.id
                 val flowMeasured = result.drainage.regionalResidualM3PerYear.isFinite() && result.drainage.downstream.all { it >= -1 }
                 val actual: Any = if (incomingPort) result.importedBoundaryFlowByTransfer[edge.id] ?: 0.0
                     else if (flowMeasured) child?.let { result.actualBoundaryFlowByChild[it] } ?: 0.0 else "NOT_MEASURED"
                 val portDiscrepancy: Any = if (actual is Double) kotlin.math.abs(edge.annualVolumeM3 - actual) else "NOT_MEASURED"
                 val direction = if (incomingPort) "IN" else "OUT"
-                ports.append("$seed,\"${chosen.id}\",${edge.id},\"${edge.fromRegion}\",\"${edge.toRegion}\",$direction,${edge.fromCell},${edge.toCell},${edge.crossingX_M},${edge.crossingY_M},${edge.annualVolumeM3},$actual,$portDiscrepancy,$kind\n")
+                ports.append("$seed,\"${chosen.id}\",${edge.id},\"${edge.fromRegion}\",\"${edge.toRegion}\",$direction,${edge.fromCell},${edge.toCell},${edge.crossingX_M},${edge.crossingY_M},${port?.adjacentChildCell ?: -1},${port?.drainageDestinationChildCell ?: -1},${edge.annualVolumeM3},$actual,$portDiscrepancy,$kind\n")
             }
             contract.physicalBoundaryConstraints.filter { it.toRegion == chosen.id }
-                .groupBy { result.parentCellToChild[it.toCell] ?: -1 }.toSortedMap().forEach { (child, transfers) ->
+                .groupBy { result.physicalBoundaryPorts.firstOrNull { port -> port.transferId == it.id }?.adjacentChildCell ?: -1 }
+                .toSortedMap().forEach { (child, transfers) ->
                     val expected = transfers.sumOf { it.annualVolumeM3 }
                     val injected = result.importedBoundaryFlowByChild[child] ?: 0.0
                     val parents = transfers.map { it.toCell }.distinct().sorted().joinToString(";")
                     incomingGroups.append("$seed,\"${chosen.id}\",\"$parents\",$child,$expected,$injected,${kotlin.math.abs(expected - injected)}\n")
                 }
+            contract.physicalBoundaryConstraints.sortedBy { it.id }.forEach { transfer ->
+                val sequence = transfer.crossings.joinToString(";") { crossing ->
+                    "${crossing.crossingX_M}:${crossing.crossingY_M}:${crossing.fromRegion}>${crossing.toRegion}"
+                }
+                val geometryStatus = when {
+                    transfer.intermediateRegions.isNotEmpty() -> "UNSUPPORTED_INTERMEDIATE_TRANSIT"
+                    transfer.crossings.size == 1 && transfer.fromRegion.x != transfer.toRegion.x &&
+                        transfer.fromRegion.y != transfer.toRegion.y -> "EXACT_CORNER_CROSSING"
+                    else -> "DIRECT_BOUNDARY_CROSSING"
+                }
+                transitAudit.append("$seed,${transfer.id},\"${transfer.fromRegion}\",\"${transfer.toRegion}\",\"${transfer.intermediateRegions.joinToString(";")}\",\"$sequence\",$geometryStatus,${transfer.annualVolumeM3}\n")
+            }
             for (transfer in contract.physicalBoundaryConstraints.filter { it.fromRegion == chosen.id }.sortedBy { it.id }) {
                 val portChild = result.parentCellToChild[transfer.fromCell] ?: -1
                 val expectedFlow = transfer.annualVolumeM3
@@ -161,6 +179,31 @@ object TerrainHierarchyPhase3A2 {
             }
             val raises = result.conditionedElevationM.indices.map { result.conditionedElevationM[it] - result.originalElevationM[it] }
             conditioning.append("$seed,\"${chosen.id}\",${raises.maxOrNull() ?: 0.0},${kotlin.math.sqrt(raises.sumOf { it * it } / raises.size)},${result.status}\n")
+            val largestRaisedCell = raises.indices.maxByOrNull { raises[it] }
+            if (largestRaisedCell != null && raises[largestRaisedCell] > 0.0 && result.drainage.downstream.all { it >= -1 }) {
+                fun conditionedParentAt(child: Int): Double {
+                    val wx = result.bounds.minX + (child % result.width + .5) * result.cellSizeM
+                    val wy = result.bounds.minY + (child / result.width + .5) * result.cellSizeM
+                    val n = world.size; val spacing = 350_000.0 / (n - 1)
+                    val gx = (wx / spacing).coerceIn(0.0, (n - 1).toDouble())
+                    val gy = (wy / spacing).coerceIn(0.0, (n - 1).toDouble())
+                    val x0 = gx.toInt().coerceAtMost(n - 2); val y0 = gy.toInt().coerceAtMost(n - 2)
+                    val fx = gx - x0; val fy = gy - y0
+                    val values = world.hydrology.filledHeight
+                    val a = values[y0 * n + x0].toDouble(); val b = values[y0 * n + x0 + 1].toDouble()
+                    val c = values[(y0 + 1) * n + x0].toDouble(); val d = values[(y0 + 1) * n + x0 + 1].toDouble()
+                    return ((a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy) * 3500.0
+                }
+                var at = largestRaisedCell!!
+                var sequence = 0; val seenPath = hashSetOf<Int>()
+                while (at in result.drainage.downstream.indices && seenPath.add(at)) {
+                    val next = result.drainage.downstream[at]
+                    conditioningPath.append("$seed,\"${chosen.id}\",$sequence,$at,${raises[at]},${result.parentElevationM[at]},${conditionedParentAt(at)},${result.originalElevationM[at]},${result.conditionedElevationM[at]},$next,${next >= 0 && result.mandatoryDownstream[at] == next},false\n")
+                    sequence++
+                    if (next < 0) break
+                    at = next
+                }
+            }
             val repeat = RegionalTerrainGenerator.generate(world, chosen, 16_000.0, 250, graph, partition, inventory)
             val hashA = result.drainage.downstream.contentHashCode().toString() + result.drainage.accumulationM3PerYear.contentHashCode()
             val hashB = repeat.drainage.downstream.contentHashCode().toString() + repeat.drainage.accumulationM3PerYear.contentHashCode()
@@ -173,25 +216,30 @@ object TerrainHierarchyPhase3A2 {
             render(result, File(out, "diagnostics/final/seed-$seed-region-${chosen.id}"),
                 contract.physicalBoundaryConstraints.filter { it.fromRegion == chosen.id || it.toRegion == chosen.id },
                 tributaryResearchThreshold, researchTributaries)
-            if (firstForStitch == null) firstForStitch = result else renderStitched(firstForStitch!!, result,
-                File(out, "diagnostics/final/seed-$seed-adjacent-regions.png"))
+            if (firstForStitch == null) {
+                firstForStitch = result
+                firstTributaryCells = researchTributaries
+            } else renderStitched(firstForStitch!!, firstTributaryCells, result, researchTributaries,
+                firstRiverThreshold, File(out, "diagnostics/final/seed-$seed-adjacent-regions-connected-rivers.png"))
             }
         }
         File(out, "regional-water-ledger.csv").writeText(water.toString())
         File(out, "boundary-port-validation.csv").writeText(ports.toString())
         File(out, "incoming-port-group-validation.csv").writeText(incomingGroups.toString())
+        File(out, "diagonal-transit-audit.csv").writeText(transitAudit.toString())
         File(out, "outgoing-source-provenance.csv").writeText(outletSources.toString())
         File(out, "river-connectivity.csv").writeText(connectivity.toString())
         File(out, "tributary-metrics.csv").writeText(tributaries.toString())
         File(out, "terrain-conditioning.csv").writeText(conditioning.toString())
+        File(out, "terrain-conditioning-path.csv").writeText(conditioningPath.toString())
         File(out, "determinism.csv").writeText(determinism.toString())
         File(out, "performance.csv").writeText(performance.toString())
         File(out, "failure-inventory.csv").writeText(failures.toString())
         File(out, "qualification-report.md").writeText("# Phase 3A.2 pilot\n\n" + reports.joinToString("\n") +
-            "\n\nOnly explicit PASS rows are accepted. Predeclared exclusions: lake-bearing regions, transfers that transit an intermediate region, and all regions with physical boundary transfers until their L1 paths connect to boundary-adjacent ports. A topology-only or mass-balanced replay does not override these exclusions. 125 m, 32 km and the 20-seed benchmark were not run. Production remains on the legacy 175×175 resolver.\n")
+            "\n\nOnly explicit PASS rows are accepted. Predeclared exclusions: lake-bearing regions and transfers that transit an intermediate region. Physical boundary ports are projected to exact crossing coordinates and connected boundary-adjacent child cells; port-level and grouped injection checks are reported separately. Terrain conditioning is a hydrological numerical surface only; it is not the game terrain. A topology-only or mass-balanced replay does not override other acceptance gates. 125 m, 32 km and the 20-seed benchmark were not run. Production remains on the legacy 175×175 resolver.\n")
         File(out, "regional-contract-spec.md").writeText("""# L0 → L1 contract
 
-The contract binds seed, generator version, canonical physical region bounds and effective global graph identity. Parent cells use the legacy endpoint convention (`worldExtent/(N-1)`). Parent physical precipitation and losses are separately assigned once to a child cell; net runoff is their difference. Boundary transfers expose stable raster-edge identity, exact crossing coordinates, direction, volume and inherited-river classification. Current L1 routing still attaches physical transfers to parent anchors instead of boundary-adjacent child ports, so every region with such a transfer is explicitly unsupported and cannot report PASS. Lake-accounting transfers remain separate from physical ports. Parent topology, destinations, elevations, flooded fractions, lake identities and spillway transitions are exposed by `RegionalHydrologyContract`.
+The contract binds seed, generator version, canonical physical region bounds and effective global graph identity. Parent cells use the legacy endpoint convention (`worldExtent/(N-1)`). Parent physical precipitation and losses are separately assigned once to a child cell; net runoff is their difference. Boundary transfers expose stable raster-edge identity, exact crossing coordinates, direction, volume, boundary-adjacent child connection and drainage destination. Incoming paths start at the boundary child and outgoing paths end there. Lake-accounting transfers remain separate from physical ports. Parent topology, destinations, elevations, flooded fractions, lake identities and spillway transitions are exposed by `RegionalHydrologyContract`.
 
 Only lake-free regions are qualified by this pilot. Regional absolute water tolerance is 1 m³/year.
 """)
@@ -240,9 +288,10 @@ Only lake-free regions are qualified by this pilot. Regional absolute water tole
             File(directory, "drainage-catchments.png"))
         val portImage = baseMap(result.originalElevationM, result.width, result.height)
         transfers.forEach { transfer ->
-            val x = ((transfer.crossingX_M - result.bounds.minX) / result.cellSizeM).toInt().coerceIn(0, result.width - 1)
-            val y = ((transfer.crossingY_M - result.bounds.minY) / result.cellSizeM).toInt().coerceIn(0, result.height - 1)
-            portImage.setRGB(x, result.height - y - 1, if (transfer.toRegion == result.region) Color.GREEN.rgb else Color.RED.rgb)
+            val port = result.physicalBoundaryPorts.firstOrNull { it.transferId == transfer.id } ?: return@forEach
+            val x = port.adjacentChildCell % result.width
+            val y = port.adjacentChildCell / result.width
+            portImage.setRGB(x, result.height - y - 1, if (port.direction == "IN") Color.GREEN.rgb else Color.RED.rgb)
         }
         ImageIO.write(portImage, "png", File(directory, "boundary-ports.png"))
     }
@@ -257,7 +306,14 @@ Only lake-free regions are qualified by this pilot. Regional absolute water tole
         return image
     }
 
-    private fun renderStitched(left: RegionalTerrainResult, right: RegionalTerrainResult, file: File) {
+    private fun renderStitched(
+        left: RegionalTerrainResult,
+        leftNewTributaries: Set<Int>,
+        right: RegionalTerrainResult,
+        rightNewTributaries: Set<Int>,
+        thresholdM3PerYear: Double,
+        file: File
+    ) {
         val vertical = left.region.x == right.region.x
         val width = if (vertical) maxOf(left.width, right.width) else left.width + right.width
         val height = if (vertical) left.height + right.height else maxOf(left.height, right.height)
@@ -273,6 +329,43 @@ Only lake-free regions are qualified by this pilot. Regional absolute water tole
             val v = ((source - low) / (high - low).coerceAtLeast(1e-9)).coerceIn(0.0, 1.0)
             image.setRGB(x, height - y - 1, Color((35 + v * 190).toInt(), (50 + v * 160).toInt(), (45 + v * 130).toInt()).rgb)
         }
+        val graphics = image.createGraphics()
+        fun drawNetwork(result: RegionalTerrainResult, offsetX: Int, offsetY: Int, newCells: Set<Int>) {
+            for (from in result.drainage.downstream.indices) {
+                val to = result.drainage.downstream[from]
+                if (to < 0 || result.drainage.accumulationM3PerYear[from] < thresholdM3PerYear ||
+                    result.drainage.accumulationM3PerYear[to] < thresholdM3PerYear) continue
+                val isNew = from in newCells || to in newCells
+                graphics.color = if (isNew) Color(255, 80, 40) else Color(40, 220, 240)
+                graphics.stroke = if (isNew) BasicStroke(2.0f) else BasicStroke(1.0f)
+                val x0 = offsetX + from % result.width
+                val x1 = offsetX + to % result.width
+                val y0 = height - (offsetY + from / result.width) - 1
+                val y1 = height - (offsetY + to / result.width) - 1
+                graphics.drawLine(x0, y0, x1, y1)
+            }
+        }
+        val leftOffsetX = 0
+        val rightOffsetX = if (vertical) 0 else left.width
+        val leftOffsetY = 0
+        val rightOffsetY = if (vertical) left.height else 0
+        drawNetwork(left, leftOffsetX, leftOffsetY, leftNewTributaries)
+        drawNetwork(right, rightOffsetX, rightOffsetY, rightNewTributaries)
+        val leftPorts = left.physicalBoundaryPorts.associateBy { it.transferId }
+        val rightPorts = right.physicalBoundaryPorts.associateBy { it.transferId }
+        (leftPorts.keys intersect rightPorts.keys).sorted().forEach { id ->
+            val lp = leftPorts.getValue(id); val rp = rightPorts.getValue(id)
+            if (setOf(lp.direction, rp.direction) != setOf("IN", "OUT") || lp.intermediateRegions.isNotEmpty() || rp.intermediateRegions.isNotEmpty()) return@forEach
+            if (lp.annualVolumeM3PerYear < thresholdM3PerYear) return@forEach
+            val lx = leftOffsetX + lp.adjacentChildCell % left.width
+            val ly = height - (leftOffsetY + lp.adjacentChildCell / left.width) - 1
+            val rx = rightOffsetX + rp.adjacentChildCell % right.width
+            val ry = height - (rightOffsetY + rp.adjacentChildCell / right.width) - 1
+            graphics.color = Color(255, 80, 40)
+            graphics.stroke = BasicStroke(2.0f)
+            graphics.drawLine(lx, ly, rx, ry)
+        }
+        graphics.dispose()
         ImageIO.write(image, "png", file)
     }
 

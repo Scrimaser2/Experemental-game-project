@@ -63,11 +63,34 @@ class RegionalTerrainGeneratorTest {
         assertEquals(lossTerms, result.lossesM3PerYear.sum(), 1.0)
         assertEquals(sourceTerms - lossTerms, result.localNetRunoffM3PerYear.sum(), 1.0)
         val incoming = partition.physicalTransfers.filter { it.toRegion == region.id }
+        val outgoing = partition.physicalTransfers.filter { it.fromRegion == region.id }
+        val regionPorts = result.physicalBoundaryPorts.associateBy { it.transferId }
+        assertEquals(incoming.map { it.id }.toSet(), regionPorts.values.filter { it.direction == "IN" }.map { it.transferId }.toSet())
+        assertEquals(outgoing.map { it.id }.toSet(), regionPorts.values.filter { it.direction == "OUT" }.map { it.transferId }.toSet())
+        incoming.forEach { transfer ->
+            val port = regionPorts.getValue(transfer.id)
+            assertEquals(transfer.crossingX_M, port.crossingX_M)
+            assertEquals(transfer.crossingY_M, port.crossingY_M)
+            assertTrue(port.adjacentChildCell in 0 until result.width * result.height)
+            assertTrue(port.drainageDestinationChildCell in 0 until result.width * result.height)
+            assertEquals(transfer.annualVolumeM3, result.importedBoundaryFlowByTransfer[transfer.id] ?: 0.0, 0.0)
+            var at = port.adjacentChildCell
+            var steps = 0
+            while (result.drainage.downstream[at] >= 0 && steps++ < result.width * result.height) at = result.drainage.downstream[at]
+            assertEquals(port.drainageDestinationChildCell, at)
+        }
         incoming.forEach { transfer ->
             assertEquals(transfer.annualVolumeM3, result.importedBoundaryFlowByTransfer[transfer.id] ?: 0.0, 0.0)
         }
-        incoming.groupBy { result.parentCellToChild[it.toCell] }.forEach { (child, transfers) ->
+        incoming.groupBy { regionPorts.getValue(it.id).adjacentChildCell }
+            .forEach { (child, transfers) ->
             assertEquals(transfers.sumOf { it.annualVolumeM3 }, result.importedBoundaryFlowByChild[child] ?: 0.0, 0.0)
+        }
+        outgoing.groupBy { regionPorts.getValue(it.id).adjacentChildCell }.forEach { (child, transfers) ->
+            assertEquals(-1, result.drainage.downstream[child])
+            if (result.drainage.regionalResidualM3PerYear.isFinite()) {
+                assertEquals(transfers.sumOf { it.annualVolumeM3 }, result.drainage.accumulationM3PerYear[child], 1.0)
+            }
         }
         if (result.status == "PASS") {
             assertTrue(kotlin.math.abs(result.drainage.regionalResidualM3PerYear) <= 1.0)
