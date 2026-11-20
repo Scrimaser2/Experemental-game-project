@@ -45,7 +45,9 @@ data class RegionOwnership(val rasterSize: Int, val byCell: List<RegionId>, val 
 data class PhysicalBoundaryTransfer(
     val id: String, val fromCell: Int, val toCell: Int,
     val fromRegion: RegionId, val toRegion: RegionId, val annualVolumeM3: Double,
-    val crossingX_M: Double, val crossingY_M: Double
+    val crossingX_M: Double, val crossingY_M: Double,
+    /** Regions traversed geometrically between endpoint ownership regions. */
+    val intermediateRegions: List<RegionId> = emptyList()
 )
 
 /** Accounting bridge across regions occupied by one global lake; never a river or routing port. */
@@ -370,7 +372,7 @@ object ConservativeRegionPartitioner {
             if (fromRegion == toRegion) null else {
                 val crossing = canonicalCrossing(edge.first, edge.second, size, spacing, regionSizeM, worldExtentM, fromRegion, toRegion)
                 PhysicalBoundaryTransfer("raster:${edge.first}:${edge.second}", edge.first, edge.second,
-                    fromRegion, toRegion, volume, crossing.first, crossing.second)
+                    fromRegion, toRegion, volume, crossing.x, crossing.y, crossing.intermediateRegions)
             }
         }.sortedBy { it.id }
         val transferValidation = validatePhysicalTransfers(graph, ownership, transfers)
@@ -449,11 +451,13 @@ object ConservativeRegionPartitioner {
         return ceil(kotlin.math.sqrt((cells + 1).toDouble())).toInt()
     }
 
-    /** Returns one shared physical intersection for both regions, including exact diagonal corners. */
-    private fun canonicalCrossing(
+    internal data class BoundaryGeometry(val x: Double, val y: Double, val intermediateRegions: List<RegionId>)
+
+    /** Returns a canonical first crossing and separately records any intervening region transit. */
+    internal fun canonicalCrossing(
         from: Int, to: Int, size: Int, spacing: Double, regionSizeM: Double, worldExtentM: Double,
         fromRegion: RegionId, toRegion: RegionId
-    ): Pair<Double, Double> {
+    ): BoundaryGeometry {
         val x0 = (from % size) * spacing; val y0 = (from / size) * spacing
         val x1 = (to % size) * spacing; val y1 = (to / size) * spacing
         val candidates = mutableListOf<Pair<Double, Pair<Double, Double>>>()
@@ -469,7 +473,25 @@ object ConservativeRegionPartitioner {
         }
         val crossing = candidates.minByOrNull { it.first }?.second
             ?: error("No physical boundary intersection for raster transfer $from->$to ($fromRegion->$toRegion)")
-        return crossing.first.coerceIn(0.0, worldExtentM) to crossing.second.coerceIn(0.0, worldExtentM)
+        val events = mutableListOf<Double>(0.0, 1.0)
+        if (x1 != x0) for (k in 1..ceil(worldExtentM / regionSizeM).toInt()) {
+            val t = (k * regionSizeM - x0) / (x1 - x0)
+            if (t > 1e-10 && t < 1.0 - 1e-10) events += t
+        }
+        if (y1 != y0) for (k in 1..ceil(worldExtentM / regionSizeM).toInt()) {
+            val t = (k * regionSizeM - y0) / (y1 - y0)
+            if (t > 1e-10 && t < 1.0 - 1e-10) events += t
+        }
+        val regions = events.distinct().sorted().zipWithNext().mapNotNull { (a, b) ->
+            if (b - a <= 1e-10) null else {
+                val t = (a + b) / 2.0
+                RegionId(kotlin.math.floor((x0 + t * (x1 - x0)) / regionSizeM).toInt(),
+                    kotlin.math.floor((y0 + t * (y1 - y0)) / regionSizeM).toInt())
+            }
+        }.distinct()
+        val intermediate = regions.filter { it != fromRegion && it != toRegion }
+        return BoundaryGeometry(crossing.first.coerceIn(0.0, worldExtentM),
+            crossing.second.coerceIn(0.0, worldExtentM), intermediate)
     }
 
     private fun riverTransferIdsForHash(

@@ -6,6 +6,22 @@ import org.junit.jupiter.api.Test
 
 class RegionalDrainageResolverTest {
     @Test
+    fun `mandatory corridor cannot capture runoff owned by another outlet`() {
+        val result = RegionalDrainageResolver.resolve(
+            width = 5,
+            height = 1,
+            elevationM = doubleArrayOf(0.0, 1.0, 2.0, 1.0, 0.0),
+            localNetRunoffM3PerYear = doubleArrayOf(0.0, 0.0, 10.0, 0.0, 0.0),
+            terminalCells = setOf(0, 4),
+            mandatoryDownstream = mapOf(2 to 3, 3 to 4),
+            routingAnchorByCell = intArrayOf(0, 0, 0, 4, 4)
+        )
+
+        assertEquals("UNSATISFIED_CONSTRAINTS", result.status)
+        assertTrue(result.message.orEmpty().contains("Child source 2 (anchor 0) drains to 4; expected 0"))
+    }
+
+    @Test
     fun `flat terrain drains every cell to an explicit outlet and conserves water`() {
         val result = RegionalDrainageResolver.resolve(
             width = 3, height = 3, elevationM = DoubleArray(9) { 10.0 },

@@ -38,7 +38,8 @@ object RegionalDrainageResolver {
         riverThresholdM3PerYear: Double = 0.0,
         toleranceM3PerYear: Double = 1.0,
         maxConditioningM: Double = 100.0,
-        routingAnchorByCell: IntArray? = null
+        routingAnchorByCell: IntArray? = null,
+        expectedTerminalByCell: IntArray? = null
     ): RegionalDrainageResult {
         val count = width * height
         require(width > 0 && height > 0 && elevationM.size == count && localNetRunoffM3PerYear.size == count)
@@ -47,6 +48,9 @@ object RegionalDrainageResolver {
         if (routingAnchorByCell != null && (routingAnchorByCell.size != count ||
                 routingAnchorByCell.indices.any { routingAnchorByCell[it] !in 0 until count || routingAnchorByCell[routingAnchorByCell[it]] != routingAnchorByCell[it] }))
             return failure(count, elevationM, "Invalid parent catchment anchor map")
+        if (expectedTerminalByCell != null && (expectedTerminalByCell.size != count ||
+                expectedTerminalByCell.any { it !in 0 until count }))
+            return failure(count, elevationM, "Invalid authoritative destination map")
         if (terminalCells.isEmpty() || terminalCells.any { it !in 0 until count }) return failure(count, elevationM, "Missing or invalid terminal outlet")
         if (importedFlowM3PerYear.any { (cell, flow) -> cell !in 0 until count || !flow.isFinite() || flow < 0.0 })
             return failure(count, elevationM, "Invalid imported boundary flow")
@@ -106,6 +110,35 @@ object RegionalDrainageResolver {
             }
         }
         if (visited.any { !it } || downstream.any { it == -2 }) return failure(count, conditioned, "Some active cells cannot reach an outlet")
+        if (routingAnchorByCell != null) {
+            fun terminalOf(start: Int): Int? {
+                var at = start
+                var steps = 0
+                while (at in downstream.indices && steps++ <= count) {
+                    val next = downstream[at]
+                    if (next == -1) return at
+                    if (next < 0) return null
+                    at = next
+                }
+                return null
+            }
+            val anchorTerminal = HashMap<Int, Int?>()
+            for (anchor in routingAnchorByCell.distinct()) {
+                anchorTerminal[anchor] = terminalOf(anchor)
+            }
+            for (cell in downstream.indices) {
+                val expected = anchorTerminal[routingAnchorByCell[cell]]
+                val actual = terminalOf(cell)
+                if (expected == null || actual != expected) return failureWithTopology(count, conditioned, downstream,
+                    "Child source $cell (anchor ${routingAnchorByCell[cell]}) drains to $actual; expected $expected")
+            }
+            if (expectedTerminalByCell != null) for (cell in downstream.indices) {
+                val actual = terminalOf(cell)
+                val expected = expectedTerminalByCell[cell]
+                if (actual != expected) return failureWithTopology(count, conditioned, downstream,
+                    "Child source $cell drains to terminal $actual; authoritative parent destination is $expected")
+            }
+        }
         val maximumConditioning = maxRaise(elevationM, conditioned)
         if (maximumConditioning > maxConditioningM) return RegionalDrainageResult("UNSATISFIED_CONSTRAINTS", downstream,
             conditioned, DoubleArray(count), terminalCells, emptySet(), maximumConditioning, DoubleArray(count), Double.NaN,
@@ -144,6 +177,10 @@ object RegionalDrainageResolver {
 
     private fun failure(size: Int, elevation: DoubleArray, reason: String) = RegionalDrainageResult(
         "UNSATISFIED_CONSTRAINTS", IntArray(size) { -2 }, elevation.copyOf(), DoubleArray(size), emptySet(), emptySet(),
+        0.0, DoubleArray(size), Double.NaN, reason)
+
+    private fun failureWithTopology(size: Int, elevation: DoubleArray, downstream: IntArray, reason: String) = RegionalDrainageResult(
+        "UNSATISFIED_CONSTRAINTS", downstream.copyOf(), elevation.copyOf(), DoubleArray(size), emptySet(), emptySet(),
         0.0, DoubleArray(size), Double.NaN, reason)
 
     private fun adjacent(a: Int, b: Int, width: Int): Boolean {

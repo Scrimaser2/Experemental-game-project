@@ -15,6 +15,25 @@ class ConservativeRegionPartitionerTest {
     )
 
     @Test
+    fun `classifies sequential diagonal transit separately from exact corner crossing`() {
+        val sequential = ConservativeRegionPartitioner.canonicalCrossing(
+            from = 77, to = 98, size = 10, spacing = 2_000.0, regionSizeM = 16_000.0,
+            worldExtentM = 350_000.0, fromRegion = RegionId(0, 0), toRegion = RegionId(1, 1)
+        )
+        assertEquals(15_000.0, sequential.x)
+        assertEquals(16_000.0, sequential.y)
+        assertEquals(listOf(RegionId(0, 1)), sequential.intermediateRegions)
+
+        val corner = ConservativeRegionPartitioner.canonicalCrossing(
+            from = 77, to = 99, size = 10, spacing = 1_000.0, regionSizeM = 8_000.0,
+            worldExtentM = 350_000.0, fromRegion = RegionId(0, 0), toRegion = RegionId(1, 1)
+        )
+        assertEquals(8_000.0, corner.x)
+        assertEquals(8_000.0, corner.y)
+        assertTrue(corner.intermediateRegions.isEmpty())
+    }
+
+    @Test
     fun `assigns every parent cell once and records both sides of physical transfer`() {
         val result = ConservativeRegionPartitioner.partition(graph(), listOf(PhysicalCellInventory(0, 10.0, 0.0)),
             50.0, 100.0, 100.0, mandatoryRiverCellEdges = setOf(0 to 1))

@@ -2,6 +2,7 @@ package com.dungeonMaster.terrainresearch
 
 import com.dungeonMaster.generation.GeneratedWorld
 import java.security.MessageDigest
+import java.util.PriorityQueue
 import kotlin.math.floor
 
 data class RegionalTerrainConfig(
@@ -39,7 +40,11 @@ data class RegionalTerrainResult(
     val actualBoundaryFlowByChild: Map<Int, Double> = emptyMap(),
     val expectedBoundaryFlowByChild: Map<Int, Double> = emptyMap(),
     val parentCellToChild: Map<Int, Int> = emptyMap(),
-    val importedBoundaryFlowByChild: Map<Int, Double> = emptyMap()
+    val importedBoundaryFlowByChild: Map<Int, Double> = emptyMap(),
+    val importedBoundaryFlowByTransfer: Map<String, Double> = emptyMap(),
+    val authoritativeDestinationByAnchor: Map<Int, Int> = emptyMap(),
+    val mandatoryDownstream: Map<Int, Int> = emptyMap(),
+    val physicalSourceParentsByChild: Map<Int, Set<Int>> = emptyMap()
 )
 
 /** Builds 250 m L1 terrain and conservative land-water inputs from one authoritative L0 solution. */
@@ -78,9 +83,11 @@ object RegionalTerrainGenerator {
         val precipitation = DoubleArray(count)
         val losses = DoubleArray(count)
         val localRunoff = DoubleArray(count)
+        val physicalSourceParentsByChild = Array(count) { linkedSetOf<Int>() }
         val size = world.size
         val parentSpacing = WORLD_EXTENT_M / (size - 1)
         val parentToChild = IntArray(size * size) { -1 }
+        val parentCellByAnchor = IntArray(count) { -1 }
         fun childFor(parentCell: Int): Int {
             val px = parentCell % size
             val py = parentCell / size
@@ -101,12 +108,15 @@ object RegionalTerrainGenerator {
                 val dy = parentCell / size * parentSpacing - wy
                 dx * dx + dy * dy
             }
-            zoneAnchorByChild[y * width + x] = childFor(nearest)
+            val anchor = childFor(nearest)
+            zoneAnchorByChild[y * width + x] = anchor
+            parentCellByAnchor[anchor] = nearest
         }
         // Child cells are source-owned by one L0 parent footprint, with an anchored continuation on its graph route.
         for (parentCell in regionParentCells) {
             val anchor = childFor(parentCell)
             zoneAnchorByChild[anchor] = anchor
+            parentCellByAnchor[anchor] = parentCell
             parentToChild[parentCell] = anchor
         }
         val childCellsByAnchor = zoneAnchorByChild.indices.groupBy { zoneAnchorByChild[it] }
@@ -130,11 +140,14 @@ object RegionalTerrainGenerator {
                 precipitation[childCell] += source * weight
                 losses[childCell] += loss * weight
                 localRunoff[childCell] += (source - loss) * weight
+                if (source > loss && weight > 0.0) physicalSourceParentsByChild[childCell] += item.cell
             }
         }
 
         val outgoingTransfers = partition.physicalTransfers.filter { it.fromRegion == bounds.id }
         val incomingTransfers = partition.physicalTransfers.filter { it.toRegion == bounds.id }
+        val unsupportedTransit = (outgoingTransfers + incomingTransfers).firstOrNull { it.intermediateRegions.isNotEmpty() }
+        val unconnectedPhysicalPort = (outgoingTransfers + incomingTransfers).firstOrNull()
         val terminals = linkedSetOf<Int>()
         val expectedByTerminal = linkedMapOf<Int, Double>()
         outgoingTransfers.sortedBy { it.id }.forEach { transfer ->
@@ -157,11 +170,46 @@ object RegionalTerrainGenerator {
             imported[child] = (imported[child] ?: 0.0) + transfer.annualVolumeM3
         }
 
-        // Keep the complete authoritative parent receiver topology; flow thresholds classify river trunks only.
+        val receiver = graph.routingReceivers.takeIf { it.size == size * size }?.toIntArray() ?: world.hydrology.downstream
+        for (parentCell in regionParentCells) {
+            val child = childFor(parentCell)
+            val next = receiver[parentCell]
+            if (!world.fields.landMask[parentCell / size][parentCell % size] || next !in receiver.indices ||
+                partition.ownership.owner(next) != bounds.id || !world.fields.landMask[next / size][next % size]) terminals += child
+        }
+        val expectedTerminalByAnchor = linkedMapOf<Int, Int>()
+        for (anchor in zoneAnchorByChild.distinct()) {
+            val parentStart = parentCellByAnchor[anchor]
+            if (parentStart !in receiver.indices) continue
+            var parent = parentStart
+            val seen = hashSetOf<Int>()
+            while (parent in receiver.indices && seen.add(parent)) {
+                val next = receiver[parent]
+                if (!world.fields.landMask[parent / size][parent % size] || next !in receiver.indices ||
+                    partition.ownership.owner(next) != bounds.id || !world.fields.landMask[next / size][next % size]) {
+                    val exit = outgoingTransfers.firstOrNull { it.fromCell == parent }
+                    val destination = exit?.let { parentToChild[it.fromCell].takeIf { child -> child >= 0 } }
+                        ?: parentToChild[parent].takeIf { it >= 0 && it in terminals }
+                    if (destination != null) expectedTerminalByAnchor[anchor] = destination
+                    break
+                }
+                parent = next
+            }
+        }
+        val expectedTerminalByChild = IntArray(count) { child -> expectedTerminalByAnchor[zoneAnchorByChild[child]] ?: -1 }
+        if (expectedTerminalByChild.any { it < 0 }) {
+            val message = "Authoritative L0 destination is unavailable for one or more L1 catchments"
+            val failure = RegionalDrainageResult("UNSATISFIED_CONSTRAINTS", IntArray(count) { -2 }, originalElevation.copyOf(),
+                DoubleArray(count), terminals, emptySet(), 0.0, DoubleArray(count), Double.NaN, message)
+            return RegionalTerrainResult("UNSATISFIED_CONSTRAINTS", bounds.id, bounds, cellSizeM, width, height,
+                parentElevation, originalElevation, originalElevation.copyOf(), precipitation, losses, localRunoff,
+                failure, 0, Double.NaN, graphIdentity(graph), message)
+        }
+
+        // Embed parent routes only through child cells with the same final parent destination.
         val mandatory = linkedMapOf<Int, Int>()
         val inheritedRiverCells = linkedSetOf<Int>()
         var conflict: String? = null
-        val receiver = graph.routingReceivers.takeIf { it.size == size * size }?.toIntArray() ?: world.hydrology.downstream
         val effectiveFlowByParent = graph.edges.asSequence().filter { it.parentCell != null }
             .groupBy { it.parentCell!! }.mapValues { (_, edges) -> edges.maxOfOrNull { it.annualVolumeM3 } ?: 0.0 }
         for (parentCell in regionParentCells) {
@@ -189,10 +237,22 @@ object RegionalTerrainGenerator {
             }
             val toChild = childFor(nextParent)
             if (fromChild != toChild) {
-                val path = childLine(fromChild, toChild, width)
+                val destination = expectedTerminalByChild[fromChild]
+                if (destination != expectedTerminalByChild[toChild]) {
+                    conflict = "Parent edge $parentCell->$nextParent changes authoritative terminal destination"
+                    continue
+                }
+                val direct = childLine(fromChild, toChild, width)
+                val path = if (direct.all { expectedTerminalByChild[it] == destination }) direct
+                    else constrainedPath(fromChild, toChild, width, height, destination, expectedTerminalByChild, originalElevation, terminals)
+                if (path == null) {
+                    conflict = "No destination-preserving child path for parent edge $parentCell->$nextParent"
+                    continue
+                }
                 for (pair in path.asList().zipWithNext()) {
                     val previous = mandatory.putIfAbsent(pair.first, pair.second)
-                    if (previous != null && previous != pair.second) conflict = "Conflicting effective drainage links at L1 cell ${pair.first}"
+                    if (previous != null && previous != pair.second && expectedTerminalByChild[previous] != destination)
+                        conflict = "Incompatible mandatory corridor at L1 cell ${pair.first}"
                     if ((effectiveFlowByParent[parentCell] ?: 0.0) >= config.riverThresholdM3PerYear) {
                         inheritedRiverCells += pair.first
                         inheritedRiverCells += pair.second
@@ -211,13 +271,14 @@ object RegionalTerrainGenerator {
         val fixed = mandatory.filterKeys { it !in terminals }
         val drainage = RegionalDrainageResolver.resolve(width, height, originalElevation, localRunoff, terminals,
             fixed, imported, config.riverThresholdM3PerYear, 1.0, config.maxConditioningM,
-            zoneAnchorByChild)
-        val discrepancy = expectedByTerminal.entries.sumOf { (cell, expected) ->
+            zoneAnchorByChild, expectedTerminalByChild)
+        val flowMeasured = drainage.regionalResidualM3PerYear.isFinite() && drainage.downstream.all { it >= -1 }
+        val discrepancy = if (flowMeasured) expectedByTerminal.entries.sumOf { (cell, expected) ->
             kotlin.math.abs(drainage.accumulationM3PerYear.getOrElse(cell) { 0.0 } - expected)
-        }
+        } else Double.NaN
         val totalIncoming = imported.values.sum()
         val totalOut = terminals.sumOf { drainage.accumulationM3PerYear.getOrElse(it) { 0.0 } }
-        val residual = totalIncoming + localRunoff.sum() - totalOut
+        val residual = if (flowMeasured) totalIncoming + localRunoff.sum() - totalOut else Double.NaN
         val graphSourcesByCell = graph.sources.filter { it.physicalCellId != null }
             .filter { partition.ownership.owner(it.physicalCellId!!) == bounds.id }
             .groupBy { it.physicalCellId!! }.mapValues { (_, terms) -> terms.sumOf { it.annualVolumeM3 } }
@@ -232,9 +293,58 @@ object RegionalTerrainGenerator {
                     (item.lossesM3PerYear - item.lakeLossesM3PerYear)
                 kotlin.math.abs(actual - expected)
             }
+        val destinationDiagnostic = if (drainage.status == "PASS") null else {
+            fun terminal(start: Int): Int? {
+                if (start !in drainage.downstream.indices || drainage.downstream.any { it < -1 }) return null
+                var at = start; var steps = 0
+                while (at in drainage.downstream.indices && steps++ <= count) {
+                    val next = drainage.downstream[at]
+                    if (next == -1) return at
+                    if (next < 0) return null
+                    at = next
+                }
+                return null
+            }
+            val mismatch = (0 until count).firstOrNull { cell ->
+                terminal(cell) != expectedTerminalByChild[cell]
+            }
+            mismatch?.let { cell ->
+                val expectedTerminal = expectedTerminalByChild[cell]
+                val actualTerminal = terminal(cell)
+                val expectedParents = physicalInventory.filter { item ->
+                    partition.ownership.owner(item.cell) == bounds.id && item.precipitationM3PerYear > item.lossesM3PerYear &&
+                        expectedTerminalByAnchor[parentToChild[item.cell]] == expectedTerminal
+                }.map { it.cell }.toSet()
+                val actualParents = physicalInventory.filter { item ->
+                    partition.ownership.owner(item.cell) == bounds.id && item.precipitationM3PerYear > item.lossesM3PerYear &&
+                        actualTerminal != null && terminal(parentToChild[item.cell]) == actualTerminal
+                }.map { it.cell }.toSet()
+                var at = cell
+                var incompatible: String? = null
+                val seen = hashSetOf<Int>()
+                while (at in drainage.downstream.indices && seen.add(at)) {
+                    val to = drainage.downstream[at]
+                    if (to < 0) break
+                    if (expectedTerminalByChild[at] != expectedTerminalByChild[to]) { incompatible = "$at->$to"; break }
+                    at = to
+                }
+                "Destination mismatch child=$cell expectedTerminal=$expectedTerminal actualTerminal=$actualTerminal " +
+                    "expectedParentSources=${expectedParents.sorted()} actualParentSources=${actualParents.sorted()} " +
+                    "unexpectedParentSources=${(actualParents - expectedParents).sorted()} " +
+                    "missingParentSources=${(expectedParents - actualParents).sorted()} firstIncompatibleChildEdge=${incompatible ?: "NONE"}"
+            }
+        }
         val accepted = drainage.status == "PASS" && discrepancy <= 1.0 && kotlin.math.abs(residual) <= 1.0 && sourceDiscrepancy <= 1.0
-        val status = if (accepted) "PASS" else "UNSATISFIED_CONSTRAINTS"
-        val message = if (accepted) null else listOfNotNull(drainage.message,
+        val status = when {
+            unsupportedTransit != null -> "UNSUPPORTED_TOPOLOGY_EMBEDDING"
+            unconnectedPhysicalPort != null -> "UNSUPPORTED_PHYSICAL_PORTS"
+            accepted -> "PASS"
+            else -> "UNSATISFIED_CONSTRAINTS"
+        }
+        val message = if (status == "PASS") null else listOfNotNull(drainage.message,
+            destinationDiagnostic,
+            unsupportedTransit?.let { "Physical transfer ${it.id} crosses intermediate region(s) ${it.intermediateRegions}; spatial transit ports are unsupported" },
+            unconnectedPhysicalPort?.let { "Physical transfer ${it.id} has no boundary-adjacent L1 port connection; region is outside the accepted scope" },
             "Boundary discrepancy=$discrepancy m³/year", "Regional residual=$residual m³/year",
             "Physical source budget discrepancy=$sourceDiscrepancy m³/year")
             .joinToString("; ")
@@ -247,7 +357,10 @@ object RegionalTerrainGenerator {
             buildMap {
                 expectedByTerminal.forEach { (cell, flow) -> put(cell, flow) }
             },
-            regionParentCells.associateWith { parentToChild[it] }, imported.toMap())
+            regionParentCells.associateWith { parentToChild[it] }, imported.toMap(),
+            incomingTransfers.associate { it.id to it.annualVolumeM3 }, expectedTerminalByAnchor.toMap(), fixed.toMap(),
+            physicalSourceParentsByChild.indices.filter { physicalSourceParentsByChild[it].isNotEmpty() }
+                .associateWith { physicalSourceParentsByChild[it].toSet() })
     }
 
     private fun childLine(start: Int, end: Int, width: Int): IntArray {
@@ -264,6 +377,55 @@ object RegionalTerrainGenerator {
             path += y * width + x
         }
         return path.toIntArray()
+    }
+
+    private data class PathCell(val cell: Int, val cost: Double, val estimate: Double) : Comparable<PathCell> {
+        override fun compareTo(other: PathCell): Int = compareValuesBy(this, other, PathCell::estimate, PathCell::cell)
+    }
+
+    /** Deterministic terrain-aware D8 path that cannot cross a different L0 destination zone. */
+    internal fun constrainedPath(
+        start: Int, end: Int, width: Int, height: Int, destination: Int,
+        destinationByChild: IntArray, elevation: DoubleArray, terminals: Set<Int>
+    ): IntArray? {
+        if (destinationByChild[start] != destination || destinationByChild[end] != destination) return null
+        val best = DoubleArray(width * height) { Double.POSITIVE_INFINITY }
+        val previous = IntArray(width * height) { -1 }
+        val open = PriorityQueue<PathCell>()
+        fun heuristic(cell: Int): Double = maxOf(kotlin.math.abs(cell % width - end % width), kotlin.math.abs(cell / width - end / width)).toDouble()
+        best[start] = 0.0
+        open += PathCell(start, 0.0, heuristic(start))
+        while (open.isNotEmpty()) {
+            val current = open.remove()
+            if (current.cost != best[current.cell]) continue
+            if (current.cell == end) break
+            val x = current.cell % width; val y = current.cell / width
+            for (dy in -1..1) for (dx in -1..1) {
+                if (dx == 0 && dy == 0) continue
+                val nx = x + dx; val ny = y + dy
+                if (nx !in 0 until width || ny !in 0 until height) continue
+                val next = ny * width + nx
+                if (destinationByChild[next] != destination || (next in terminals && next != end)) continue
+                val uphill = (elevation[next] - elevation[current.cell]).coerceAtLeast(0.0)
+                val terrainPenalty = uphill * 0.05 + kotlin.math.abs(elevation[next] - elevation[current.cell]) * 0.001
+                val candidate = current.cost + (if (dx != 0 && dy != 0) kotlin.math.sqrt(2.0) else 1.0) + terrainPenalty
+                if (candidate + 1e-12 < best[next]) {
+                    best[next] = candidate
+                    previous[next] = current.cell
+                    open += PathCell(next, candidate, candidate + heuristic(next))
+                }
+            }
+        }
+        if (!best[end].isFinite()) return null
+        val path = mutableListOf<Int>()
+        var at = end
+        while (at >= 0) {
+            path += at
+            if (at == start) break
+            at = previous[at]
+        }
+        if (path.last() != start) return null
+        return path.asReversed().toIntArray()
     }
 
     /** Conservative overlap of a nominal parent physical footprint with child-cell rectangles. */
