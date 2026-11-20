@@ -18,7 +18,9 @@ data class EffectiveHydrologyGraphV1(
     /** Priority-Flood surface declared by the conservative router. */
     val conditionedElevationByCell: List<Double> = emptyList(),
     /** Authoritative geometric spillway transition for each logical lake node. */
-    val spillwayByLakeNode: Map<String, Pair<Int, Int>> = emptyMap()
+    val spillwayByLakeNode: Map<String, Pair<Int, Int>> = emptyMap(),
+    /** Candidate parent-basin ownership, including dry cells, used for accounting attribution. */
+    val lakeOwnershipByCell: Map<Int, String> = emptyMap()
 )
 
 data class EffectiveHydrologyNode(val id: String, val kind: String, val storageChangeM3PerYear: Double = 0.0)
@@ -304,7 +306,8 @@ internal object EffectiveHydrologyGraphBuilder {
         return EffectiveHydrologyGraphV1(uniqueNodes, spatialEdges, sources, losses, terminals,
             lakeEquilibria, routingReceivers.toList(), floodedLakeByCell,
             resolved.conditionedSurface.map { it.toDouble() },
-            resolved.cascadeNodes.associate { lakeNode.getValue(it.id) to (it.spillCell to it.outletCell) })
+            resolved.cascadeNodes.associate { lakeNode.getValue(it.id) to (it.spillCell to it.outletCell) },
+            resolved.lakeOwnerByCell.mapValues { (_, lakeId) -> lakeNode.getValue(lakeId) })
     }
 
     fun fromLegacy(world: GeneratedWorld): EffectiveHydrologyGraphV1 {
@@ -437,8 +440,9 @@ internal object EffectiveHydrologyGraphBuilder {
                 if (lakeIndex >= 0) put(cell, "lake-node:${lakeNodeIds[lakeIndex]}")
             }
         }
+        val lakeOwnershipByCell = lakeAt.indices.filter { lakeAt[it] >= 0 }.associate { cell -> cell to "lake-node:${lakeNodeIds[lakeAt[cell]]}" }
         return EffectiveHydrologyGraphV1(nodes.distinctBy { it.id }, populatedEdges, sources, losses, terminals,
-            lakeEquilibria, floodedLakeByCell = floodedLakeByCell)
+            lakeEquilibria, floodedLakeByCell = floodedLakeByCell, lakeOwnershipByCell = lakeOwnershipByCell)
     }
 }
 

@@ -114,3 +114,16 @@ The full 200-seed run completed 1,200/1,200 configurations. It concludes **KEEP_
 ## Conservative lake accounting (Phase 3A.1b)
 
 Phase 3A.1b introduces a validator-only `EffectiveHydrologyGraphV1` contract in `EffectiveHydrology.kt`. It is not connected to the production resolver. The current decision is **FAIL** because basin-member runoff replacement and effective cascade edge volumes remain unresolved. The isolated investigation output is `build/terrain-research/hierarchy-phase-3a1b/`; its report documents the accounting finding and marks unrun or unverified artifacts explicitly. Production remains at 175² and continues to use the legacy implementation.
+
+## Regional partition integration (Phase 3A.1c)
+
+`ConservativeRegionPartitioner` partitions an already resolved in-memory `EffectiveHydrologyGraphV1` and physical-cell inventory. It returns immutable ownership, physical boundary transfers, separate lake-accounting transfers, regional water ledgers and reusable `RegionalHydrologyContract` values. Mandatory river connections are derived from the resolved receiver graph. Accounting-only lake transfers are not physical rivers or regional ports. The integration does not alter production defaults; production remains on the legacy resolver at 175×175.
+
+Run the five original reference seeds or the 20-seed R1 qualification into a new empty output directory:
+
+```bash
+./gradlew :core:terrainRegionalPartitionQualification -PresearchArgs='build/terrain-research/phase-3a1c-regional-replay reference'
+./gradlew :core:terrainRegionalPartitionQualification -PresearchArgs='build/terrain-research/phase-3a1c-regional-qualification qualification'
+```
+
+Each global hydrology result is reused across 16 km / 32 km partitions and three construction orders. The final five-seed Python equivalence CSV, 20-seed qualification report and stage timings are archived under `build/terrain-research/hierarchy-phase-3a1c-20-seed-qualification-final-v2/`.

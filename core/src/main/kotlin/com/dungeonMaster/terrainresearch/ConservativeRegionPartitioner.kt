@@ -1,0 +1,393 @@
+package com.dungeonMaster.terrainresearch
+
+import com.dungeonMaster.generation.ConservativeHydrologyResultV1
+import com.dungeonMaster.generation.GeneratedWorld
+import com.dungeonMaster.generation.HydrologyConfig
+import kotlin.math.ceil
+import kotlin.math.floor
+import kotlin.math.max
+import kotlin.math.abs
+import java.security.MessageDigest
+import java.util.Collections
+
+/** Stable grid identity used by regional accounting and future L1 generation. */
+data class RegionId(val x: Int, val y: Int) : Comparable<RegionId> {
+    override fun compareTo(other: RegionId): Int = compareValuesBy(this, other, RegionId::y, RegionId::x)
+    override fun toString(): String = "$x,$y"
+}
+
+/** Parent raster ownership is half-open except for the closed world edge. */
+data class OwnedRegionBounds(val id: RegionId, val minX: Double, val minY: Double, val maxX: Double, val maxY: Double)
+
+data class PhysicalCellInventory(
+    val cell: Int,
+    val precipitationM3PerYear: Double,
+    val lossesM3PerYear: Double,
+    val lakeId: String? = null,
+    val lakePrecipitationM3PerYear: Double = 0.0,
+    val lakeLossesM3PerYear: Double = 0.0,
+    val physicalAreaM2: Double = 0.0,
+    val dryFraction: Double = 1.0,
+    val floodedFraction: Double = 0.0,
+    val dryEvaporationM3PerYear: Double = 0.0,
+    val dryInfiltrationM3PerYear: Double = 0.0,
+    val lakeEvaporationM3PerYear: Double = 0.0,
+    val lakeInfiltrationM3PerYear: Double = 0.0,
+    val lakeVolumeM3: Double = 0.0,
+    val expectedPrecipitationM3PerYear: Double = precipitationM3PerYear
+)
+
+data class RegionOwnership(val rasterSize: Int, val byCell: List<RegionId>, val bounds: List<OwnedRegionBounds>) {
+    fun owner(cell: Int): RegionId = byCell[cell]
+}
+
+/** One physical directed raster boundary. The ID names the canonical raster edge. */
+data class PhysicalBoundaryTransfer(
+    val id: String, val fromCell: Int, val toCell: Int,
+    val fromRegion: RegionId, val toRegion: RegionId, val annualVolumeM3: Double
+)
+
+/** Accounting bridge across regions occupied by one global lake; never a river or routing port. */
+data class LakeAccountingTransfer(
+    val id: String, val lakeId: String, val fromRegion: RegionId,
+    val toRegion: RegionId, val annualVolumeM3: Double
+)
+
+data class RegionalWaterLedger(
+    val region: RegionId, val localPrecipitationM3: Double, val boundaryInflowM3: Double,
+    val lakeAccountingInM3: Double, val localLossesM3: Double, val boundaryOutflowM3: Double,
+    val lakeAccountingOutM3: Double, val terminalDischargeM3: Double, val residualM3: Double
+)
+
+data class RegionalHydrologyContract(
+    val region: RegionId,
+    val physicalBoundaryConstraints: List<PhysicalBoundaryTransfer>,
+    val mandatoryRiverConnections: List<PhysicalBoundaryTransfer>,
+    val localPhysicalSourceBudgetM3: Double,
+    val lakeMembership: Set<String>,
+    val authoritativeLakeSurfaceElevationM: Map<String, Double>,
+    val accountingOnlyTransfers: List<LakeAccountingTransfer>
+)
+
+data class RegionalPartitionResult(
+    val seed: Long,
+    val ownership: RegionOwnership,
+    val physicalTransfers: List<PhysicalBoundaryTransfer>,
+    val lakeTransfers: List<LakeAccountingTransfer>,
+    val ledgers: List<RegionalWaterLedger>,
+    val lakeRegionResidualsM3: Map<Pair<String, RegionId>, Double>,
+    val partitionMillis: Double,
+    val canonicalHash: String,
+    val mandatoryRiverTransferIds: Set<String> = emptySet()
+) {
+    fun contract(region: RegionId, graph: EffectiveHydrologyGraphV1): RegionalHydrologyContract {
+        val ledger = ledgers.single { it.region == region }
+        val transfers = physicalTransfers.filter { it.fromRegion == region || it.toRegion == region }
+        val lakeIds = ownership.byCell.indices.asSequence().filter { ownership.owner(it) == region }
+            .mapNotNull { cell -> graph.floodedLakeByCell[cell]?.removePrefix("lake-node:") }.toSet()
+        val levels = graph.lakeEquilibria.filter { it.lakeNodeId.removePrefix("lake-node:") in lakeIds }
+            .associate { it.lakeNodeId.removePrefix("lake-node:") to it.surfaceElevationM }
+        return RegionalHydrologyContract(region,
+            Collections.unmodifiableList(ArrayList(transfers)),
+            Collections.unmodifiableList(ArrayList(transfers.filter { it.id in mandatoryRiverTransferIds })),
+            ledger.localPrecipitationM3, Collections.unmodifiableSet(LinkedHashSet(lakeIds)),
+            Collections.unmodifiableMap(LinkedHashMap(levels)),
+            Collections.unmodifiableList(ArrayList(lakeTransfers.filter { it.fromRegion == region || it.toRegion == region })))
+    }
+}
+
+/** Partitions one already-resolved conservative graph; it never invokes a global hydrology solver. */
+object ConservativeRegionPartitioner {
+    private data class Contribution(val from: Int, val to: Int, val edgeId: String, val volume: Double)
+
+    internal fun physicalInventory(world: GeneratedWorld, resolved: ConservativeHydrologyResultV1, config: HydrologyConfig): List<PhysicalCellInventory> {
+        val size = world.size
+        val area = config.cellAreaM2
+        val lakeAt = resolved.lakeOwnerByCell
+        val fractions = HashMap<Int, Double>()
+        val termsByLake = resolved.lakeInputs.mapValues { (_, input) -> input.cells.associateBy { it.cellId } }
+        resolved.lakes.forEach { (lake, solution) -> solution.floodedFractions.forEach { (cell, fraction) -> fractions[cell] = fraction } }
+        return (0 until size * size).mapNotNull { cell ->
+            val x = cell % size; val y = cell / size
+            if (!world.fields.landMask[y][x]) return@mapNotNull null
+            val precipitation = world.fields.precipitationMmPerYear[y][x].toDouble() * area / 1000.0
+            val evaporationMm = minOf(world.fields.precipitationMmPerYear[y][x].toDouble(), world.fields.evaporationMmPerYear[y][x].toDouble() * 0.35)
+            val infiltrationMm = minOf(world.fields.infiltrationMmPerYear[y][x].toDouble(), world.fields.precipitationMmPerYear[y][x].toDouble() - evaporationMm)
+            val lake = lakeAt[cell]
+            val fraction = fractions[cell] ?: 0.0
+            val dry = 1.0 - fraction
+            val dryEvaporation = evaporationMm * area / 1000.0 * dry
+            val dryInfiltration = infiltrationMm * area / 1000.0 * dry
+            val lakeTerms = lake?.let { termsByLake.getValue(it)[cell] }
+            val lakeP = if (lakeTerms != null) lakeTerms.precipitationM3PerYear * fraction else 0.0
+            val lakeEvaporation = if (lakeTerms != null) lakeTerms.evaporationM3PerYear * fraction else 0.0
+            val lakeInfiltration = if (lakeTerms != null) lakeTerms.infiltrationM3PerYear * fraction else 0.0
+            val volume = if (lakeTerms != null) com.dungeonMaster.generation.ConservativeLakeSolver.cellVolumeM3(
+                lakeTerms, resolved.lakes.getValue(lake!!).surfaceElevationM
+            ) else 0.0
+            val expected = world.fields.precipitationMmPerYear[y][x].toDouble() * area / 1000.0
+            PhysicalCellInventory(cell, precipitation * dry + lakeP, dryEvaporation + dryInfiltration + lakeEvaporation + lakeInfiltration,
+                lake?.toString(), lakeP, lakeEvaporation + lakeInfiltration, area, dry, fraction,
+                dryEvaporation, dryInfiltration, lakeEvaporation, lakeInfiltration, volume, expected)
+        }
+    }
+
+    /** Rechecks each transfer against independently reconstructed cell ownership and raster adjacency. */
+    fun validatePhysicalTransfers(ownership: RegionOwnership, transfers: List<PhysicalBoundaryTransfer>): GraphValidation {
+        val issues = mutableListOf<GraphIssue>()
+        transfers.groupBy { it.id }.filterValues { it.size != 1 }.forEach { (id, values) ->
+            issues += GraphIssue("DUPLICATE_PHYSICAL_TRANSFER", id, "occurrences=${values.size}")
+        }
+        transfers.forEach { transfer ->
+            val fromValid = transfer.fromCell in ownership.byCell.indices && ownership.owner(transfer.fromCell) == transfer.fromRegion
+            val toValid = transfer.toCell in ownership.byCell.indices && ownership.owner(transfer.toCell) == transfer.toRegion
+            if (!fromValid || !toValid) issues += GraphIssue("TRANSFER_OWNERSHIP", transfer.id, "declared ${transfer.fromRegion}->${transfer.toRegion}")
+            if (transfer.fromRegion == transfer.toRegion) issues += GraphIssue("TRANSFER_NOT_CROSSING", transfer.id, transfer.fromRegion.toString())
+            if (transfer.id != "raster:${transfer.fromCell}:${transfer.toCell}") issues += GraphIssue("TRANSFER_IDENTITY", transfer.id, "cells=${transfer.fromCell}->${transfer.toCell}")
+            if (transfer.fromCell !in ownership.byCell.indices || transfer.toCell !in ownership.byCell.indices) {
+                issues += GraphIssue("TRANSFER_CELL_RANGE", transfer.id, "cells=${transfer.fromCell}->${transfer.toCell}")
+            } else {
+                val size = ownership.rasterSize
+                val dx = abs(transfer.fromCell % size - transfer.toCell % size)
+                val dy = abs(transfer.fromCell / size - transfer.toCell / size)
+                if (dx > 1 || dy > 1 || (dx == 0 && dy == 0)) issues += GraphIssue("TRANSFER_NON_ADJACENT", transfer.id, "cells=${transfer.fromCell}->${transfer.toCell}")
+            }
+            if (!transfer.annualVolumeM3.isFinite() || transfer.annualVolumeM3 <= 0.0) issues += GraphIssue("TRANSFER_VOLUME", transfer.id, "${transfer.annualVolumeM3}")
+        }
+        return GraphValidation(issues.isEmpty(), issues)
+    }
+
+    /** Rebuilds crossings from spatial graph paths and compares each direction and volume independently. */
+    fun validatePhysicalTransfers(
+        graph: EffectiveHydrologyGraphV1, ownership: RegionOwnership, transfers: List<PhysicalBoundaryTransfer>
+    ): GraphValidation {
+        val issues = validatePhysicalTransfers(ownership, transfers).issues.toMutableList()
+        val size = ownership.rasterSize
+        val expected = mutableMapOf<Pair<Int, Int>, MutableList<Pair<String, Double>>>()
+        graph.edges.filter { it.annualVolumeM3 > 0.0 }.forEach { edge ->
+            require(edge.spatialStatus == "RECONSTRUCTED") { "Unsupported spatial path ${edge.id}: ${edge.spatialStatus}" }
+            val ocean = edge.to.startsWith("ocean:"); val boundary = edge.to.startsWith("boundary:")
+            var pathEdges = edge.parentRasterPath.zipWithNext()
+            if (ocean && pathEdges.isNotEmpty()) pathEdges = pathEdges.dropLast(1)
+            if (boundary) pathEdges = emptyList()
+            pathEdges.forEach { (from, to) ->
+                val dx = abs(from % size - to % size); val dy = abs(from / size - to / size)
+                require(from != to && dx <= 1 && dy <= 1) { "Non-adjacent graph path ${edge.id}: $from->$to" }
+                if (ownership.owner(from) != ownership.owner(to)) expected.getOrPut(from to to) { mutableListOf() }.add(edge.id to edge.annualVolumeM3)
+            }
+        }
+        val expectedVolumes = expected.mapValues { (_, entries) -> entries.sortedBy { it.first }.sumOf { it.second } }
+        val actualByCells = transfers.associateBy { it.fromCell to it.toCell }
+        (expectedVolumes.keys - actualByCells.keys).forEach { (from, to) ->
+            issues += GraphIssue("MISSING_PHYSICAL_TRANSFER", "raster:$from:$to", "graph contains a region crossing without a transfer")
+        }
+        (actualByCells.keys - expectedVolumes.keys).forEach { (from, to) ->
+            issues += GraphIssue("UNSUPPORTED_PHYSICAL_TRANSFER", "raster:$from:$to", "transfer has no graph path contribution")
+        }
+        expectedVolumes.forEach { (cells, volume) ->
+            val transfer = actualByCells[cells] ?: return@forEach
+            val tolerance = max(1e-3, 1e-9 * max(abs(volume), abs(transfer.annualVolumeM3)))
+            if (abs(volume - transfer.annualVolumeM3) > tolerance) issues += GraphIssue(
+                "TRANSFER_VOLUME_MISMATCH", transfer.id, "independent graph=$volume transfer=${transfer.annualVolumeM3} tolerance=$tolerance"
+            )
+        }
+        return GraphValidation(issues.isEmpty(), issues)
+    }
+
+    fun partition(
+        graph: EffectiveHydrologyGraphV1,
+        physicalInventory: List<PhysicalCellInventory>,
+        regionSizeM: Double,
+        worldExtentM: Double = 350_000.0,
+        parentSpacingM: Double? = null,
+        seed: Long = 0L,
+        regionEnumeration: List<RegionId>? = null,
+        mandatoryRiverCellEdges: Set<Pair<Int, Int>> = emptySet()
+    ): RegionalPartitionResult {
+        val started = System.nanoTime()
+        require(regionSizeM > 0 && worldExtentM > 0)
+        val size = graph.routingReceivers.takeIf { it.isNotEmpty() }?.let { kotlin.math.sqrt(it.size.toDouble()).toInt() }
+            ?: inferRasterSize(graph)
+        val spacing = parentSpacingM ?: worldExtentM / (size - 1)
+        require(spacing > 0.0)
+        val count = size * size
+        require(physicalInventory.map { it.cell }.distinct().size == physicalInventory.size) { "Duplicate physical inventory cell" }
+        val byCell = physicalInventory.associateBy { it.cell }
+        require(byCell.keys.all { it in 0 until count }) { "Physical inventory cell outside raster" }
+        val supportedLakes = graph.lakeEquilibria.map { it.lakeNodeId.removePrefix("lake-node:") }.toSet()
+        physicalInventory.forEach { item ->
+            if (item.lakeId != null) require(item.lakeId in supportedLakes &&
+                (graph.lakeOwnershipByCell.isEmpty() || graph.lakeOwnershipByCell[item.cell] == "lake-node:${item.lakeId}")) {
+                "Invalid lake attribution at cell ${item.cell}: ${item.lakeId}"
+            }
+            require(item.precipitationM3PerYear.isFinite() && item.precipitationM3PerYear >= 0.0 &&
+                item.lossesM3PerYear.isFinite() && item.lossesM3PerYear >= 0.0 &&
+                item.lakePrecipitationM3PerYear.isFinite() && item.lakePrecipitationM3PerYear >= 0.0 &&
+                item.lakeLossesM3PerYear.isFinite() && item.lakeLossesM3PerYear >= 0.0) { "Invalid physical inventory amount at cell ${item.cell}" }
+        }
+        val sourceDelta = physicalInventory.sumOf { it.precipitationM3PerYear } - graph.sources.sumOf { it.annualVolumeM3 }
+        require(abs(sourceDelta) <= 1.0) { "Physical inventory precipitation differs from graph sources by $sourceDelta m3/year" }
+        val sourcesByCell = graph.sources.groupBy { requireNotNull(it.physicalCellId) { "Physical source ${it.id} has no parent cell" } }
+        require(sourcesByCell.keys == byCell.keys) { "Physical source cells and inventory cells differ" }
+        physicalInventory.forEach { item ->
+            val graphPrecipitation = sourcesByCell[item.cell].orEmpty().sumOf { it.annualVolumeM3 }
+            require(abs(graphPrecipitation - item.precipitationM3PerYear) <= 1.0) {
+                "Physical source ownership mismatch at cell ${item.cell}: inventory=${item.precipitationM3PerYear}, graph=$graphPrecipitation"
+            }
+        }
+        val lossDelta = physicalInventory.sumOf { it.lossesM3PerYear } - graph.losses.sumOf { it.annualVolumeM3 }
+        require(abs(lossDelta) <= 1.0) { "Physical inventory losses differ from graph losses by $lossDelta m3/year" }
+        val dryLossesByCell = graph.losses.filter { it.nodeId.startsWith("cell:") }
+            .groupBy { it.nodeId.removePrefix("cell:").toInt() }.mapValues { (_, terms) -> terms.sumOf { it.annualVolumeM3 } }
+        physicalInventory.forEach { item ->
+            val expectedDryLosses = item.dryEvaporationM3PerYear + item.dryInfiltrationM3PerYear
+            val graphDryLosses = dryLossesByCell[item.cell] ?: 0.0
+            require(abs(expectedDryLosses - graphDryLosses) <= 1.0) {
+                "Physical loss ownership mismatch at cell ${item.cell}: inventory=$expectedDryLosses, graph=$graphDryLosses"
+            }
+        }
+        val inventoryLakeLosses = physicalInventory.sumOf { it.lakeLossesM3PerYear }
+        val graphLakeLosses = graph.losses.filter { it.nodeId.startsWith("lake-node:") }.sumOf { it.annualVolumeM3 }
+        require(abs(inventoryLakeLosses - graphLakeLosses) <= 1.0) {
+            "Distributed lake losses differ from lake graph losses by ${inventoryLakeLosses - graphLakeLosses} m3/year"
+        }
+        val nx = ceil(worldExtentM / regionSizeM).toInt()
+        val owners = (0 until count).map { cell ->
+            val x = (cell % size) * spacing; val y = (cell / size) * spacing
+            RegionId(if (x == worldExtentM) nx - 1 else floor(x / regionSizeM).toInt(), if (y == worldExtentM) nx - 1 else floor(y / regionSizeM).toInt())
+        }
+        val canonicalRegionIds = owners.distinct().sorted()
+        val regionIds = regionEnumeration ?: canonicalRegionIds
+        require(regionIds.toSet() == canonicalRegionIds.toSet() && regionIds.size == canonicalRegionIds.size) {
+            "Region enumeration must contain each owned region exactly once"
+        }
+        val bounds = regionIds.map { id -> OwnedRegionBounds(id, id.x * regionSizeM, id.y * regionSizeM,
+            minOf((id.x + 1) * regionSizeM, worldExtentM), minOf((id.y + 1) * regionSizeM, worldExtentM)) }
+        val ownership = RegionOwnership(size, owners, bounds)
+        val precip = regionIds.associateWith { 0.0 }.toMutableMap()
+        val losses = regionIds.associateWith { 0.0 }.toMutableMap()
+        val lakeNet = mutableMapOf<Pair<String, RegionId>, Double>()
+        physicalInventory.sortedBy { it.cell }.forEach { item ->
+            val region = ownership.owner(item.cell)
+            precip[region] = precip.getValue(region) + item.precipitationM3PerYear
+            losses[region] = losses.getValue(region) + item.lossesM3PerYear
+            item.lakeId?.let { lake -> lakeNet[lake to region] = (lakeNet[lake to region] ?: 0.0) + item.lakePrecipitationM3PerYear - item.lakeLossesM3PerYear }
+        }
+        val inFlow = regionIds.associateWith { 0.0 }.toMutableMap(); val outFlow = regionIds.associateWith { 0.0 }.toMutableMap()
+        val terminal = regionIds.associateWith { 0.0 }.toMutableMap()
+        val contributions = mutableListOf<Contribution>()
+        graph.edges.filter { it.annualVolumeM3 > 0.0 }.sortedBy { it.id }.forEach { edge ->
+            require(edge.spatialStatus == "RECONSTRUCTED") { "Unsupported spatial path ${edge.id}: ${edge.spatialStatus}" }
+            val path = edge.parentRasterPath
+            if (edge.to.startsWith("lake-node:") && path.isNotEmpty()) {
+                val lake = edge.to.removePrefix("lake-node:")
+                val key = lake to ownership.owner(path.last())
+                lakeNet[key] = (lakeNet[key] ?: 0.0) + edge.annualVolumeM3
+            }
+            if (edge.from.startsWith("lake-node:") && edge.type == "LAKE_OVERFLOW" && path.isNotEmpty()) {
+                val key = edge.from.removePrefix("lake-node:") to ownership.owner(path.first())
+                lakeNet[key] = (lakeNet[key] ?: 0.0) - edge.annualVolumeM3
+            }
+            val ocean = edge.to.startsWith("ocean:"); val boundary = edge.to.startsWith("boundary:")
+            if (ocean || boundary) {
+                val cell = if (ocean) path.getOrNull(path.lastIndex - 1) ?: path.lastOrNull() else path.lastOrNull()
+                if (cell != null) terminal[ownership.owner(cell)] = terminal.getValue(ownership.owner(cell)) + edge.annualVolumeM3
+            }
+            var steps = path.zipWithNext()
+            if (ocean && steps.isNotEmpty()) steps = steps.dropLast(1)
+            if (boundary) steps = emptyList()
+            steps.forEach { (from, to) ->
+                require(from in 0 until count && to in 0 until count) { "Spatial path cell outside raster on ${edge.id}" }
+                val dx = abs(from % size - to % size); val dy = abs(from / size - to / size)
+                require(from != to && dx <= 1 && dy <= 1) { "Non-adjacent physical segment on ${edge.id}: $from->$to" }
+                contributions += Contribution(from, to, edge.id, edge.annualVolumeM3)
+            }
+        }
+        val edgeVolumes = contributions.groupBy { it.from to it.to }.mapValues { (_, values) ->
+            values.sortedBy { it.edgeId }.fold(0.0) { sum, c -> sum + c.volume }
+        }
+        val transfers = edgeVolumes.entries.mapNotNull { (edge, volume) ->
+            val fromRegion = ownership.owner(edge.first); val toRegion = ownership.owner(edge.second)
+            if (fromRegion == toRegion) null else PhysicalBoundaryTransfer("raster:${edge.first}:${edge.second}", edge.first, edge.second, fromRegion, toRegion, volume)
+        }.sortedBy { it.id }
+        val transferValidation = validatePhysicalTransfers(graph, ownership, transfers)
+        require(transferValidation.valid) { transferValidation.issues.joinToString { "${it.code}:${it.subject}:${it.detail}" } }
+        transfers.forEach { t ->
+            outFlow[t.fromRegion] = outFlow.getValue(t.fromRegion) + t.annualVolumeM3
+            inFlow[t.toRegion] = inFlow.getValue(t.toRegion) + t.annualVolumeM3
+        }
+        val lakeResiduals = lakeNet.toSortedMap(compareBy<Pair<String, RegionId>>({ it.first }, { it.second })).toMap()
+        val lakeTransfers = mutableListOf<LakeAccountingTransfer>()
+        lakeResiduals.keys.map { it.first }.distinct().sorted().forEach { lake ->
+            val net = regionIds.associateWith { lakeResiduals[lake to it] ?: 0.0 }
+            require(abs(net.values.sum()) <= 1.0) { "Global lake accounting does not balance for lake $lake: ${net.values.sum()}" }
+            val involved = lakeResiduals.keys.filter { it.first == lake }.map { it.second }.distinct()
+                .sortedWith(compareBy<RegionId>({ it.x }, { it.y }))
+            if (involved.size <= 1) return@forEach
+            val parent = linkedMapOf(involved.first() to null as RegionId?)
+            val queue = ArrayDeque<RegionId>(); queue.add(involved.first()); val treeOrder = mutableListOf<RegionId>()
+            while (queue.isNotEmpty()) {
+                val at = queue.removeFirst()
+                treeOrder += at
+                val neighbors = involved.filter { it !in parent && max(abs(it.x-at.x), abs(it.y-at.y)) == 1 }
+                    .sortedWith(compareBy<RegionId>({ it.x }, { it.y }))
+                neighbors.forEach { parent[it] = at; queue.add(it) }
+            }
+            require(parent.size == involved.size) { "Lake $lake attribution spans disconnected regions" }
+            val subtree = net.toMutableMap()
+            treeOrder.drop(1).asReversed().forEach { child ->
+                val amount = subtree.getValue(child); val par = parent.getValue(child)!!
+                if (abs(amount) > 1e-9) {
+                    val src = if (amount > 0) child else par; val dst = if (amount > 0) par else child
+                    // The Python oracle canonicalizes the textual region identities lexicographically.
+                    val ends = listOf(src.toString(), dst.toString()).sorted()
+                    lakeTransfers += LakeAccountingTransfer("lake-internal:$lake:${ends[0]}:${ends[1]}", lake, src, dst, abs(amount))
+                }
+                subtree[par] = subtree.getValue(par) + amount
+            }
+        }
+        val lakeIn = regionIds.associateWith { 0.0 }.toMutableMap(); val lakeOut = regionIds.associateWith { 0.0 }.toMutableMap()
+        lakeTransfers.forEach { lakeOut[it.fromRegion] = lakeOut.getValue(it.fromRegion) + it.annualVolumeM3; lakeIn[it.toRegion] = lakeIn.getValue(it.toRegion) + it.annualVolumeM3 }
+        val ledgers = regionIds.map { region ->
+            val residual = precip.getValue(region) + inFlow.getValue(region) + lakeIn.getValue(region) - losses.getValue(region) - outFlow.getValue(region) - lakeOut.getValue(region) - terminal.getValue(region)
+            require(abs(residual) <= 1.0) { "Regional residual exceeds 1 m3/year for $region: $residual" }
+            RegionalWaterLedger(region, precip.getValue(region), inFlow.getValue(region), lakeIn.getValue(region), losses.getValue(region), outFlow.getValue(region), lakeOut.getValue(region), terminal.getValue(region), residual)
+        }
+        val hashPayload = buildString {
+            ownership.byCell.forEachIndexed { cell, region -> append("owner:$cell:$region\n") }
+            physicalInventory.asSequence().filter { it.lakeId != null }.sortedBy { it.cell }
+                .forEach { append("lake-owner:${it.cell}:${it.lakeId}\n") }
+            graph.floodedLakeByCell.toSortedMap().forEach { (cell, lake) -> append("lake-member:$cell:$lake\n") }
+            transfers.forEach { append("${it.id}|${it.fromRegion}|${it.toRegion}|${java.lang.Double.toHexString(it.annualVolumeM3)}\n") }
+            lakeTransfers.sortedBy { it.id }.forEach { append("${it.id}|${it.fromRegion}|${it.toRegion}|${java.lang.Double.toHexString(it.annualVolumeM3)}\n") }
+            lakeResiduals.toSortedMap(compareBy<Pair<String, RegionId>>({ it.first }, { it.second })).forEach { (key, amount) ->
+                append("lake-attribution:${key.first}:${key.second}:${java.lang.Double.toHexString(amount)}\n")
+            }
+            graph.lakeEquilibria.sortedBy { it.lakeNodeId }.forEach {
+                append("lake-surface:${it.lakeNodeId}:${java.lang.Double.toHexString(it.surfaceElevationM)}\n")
+            }
+            riverTransferIdsForHash(transfers, mandatoryRiverCellEdges).forEach { append("mandatory-river:$it\n") }
+            ledgers.sortedBy { it.region }.forEach { append("${it.region}|${java.lang.Double.toHexString(it.localPrecipitationM3)}|${java.lang.Double.toHexString(it.boundaryInflowM3)}|${java.lang.Double.toHexString(it.lakeAccountingInM3)}|${java.lang.Double.toHexString(it.localLossesM3)}|${java.lang.Double.toHexString(it.boundaryOutflowM3)}|${java.lang.Double.toHexString(it.lakeAccountingOutM3)}|${java.lang.Double.toHexString(it.terminalDischargeM3)}\n") }
+        }
+        val hash = MessageDigest.getInstance("SHA-256").digest(hashPayload.toByteArray()).joinToString("") { "%02x".format(it) }
+        val riverTransferIds = transfers.filter { (it.fromCell to it.toCell) in mandatoryRiverCellEdges }.map { it.id }.toSet()
+        val immutableOwnership = RegionOwnership(size, Collections.unmodifiableList(ArrayList(owners)),
+            Collections.unmodifiableList(ArrayList(bounds)))
+        return RegionalPartitionResult(seed, immutableOwnership,
+            Collections.unmodifiableList(ArrayList(transfers)),
+            Collections.unmodifiableList(ArrayList(lakeTransfers.sortedBy { it.id })),
+            Collections.unmodifiableList(ArrayList(ledgers.sortedBy { it.region })),
+            Collections.unmodifiableMap(LinkedHashMap(lakeResiduals)), (System.nanoTime() - started) / 1e6, hash,
+            Collections.unmodifiableSet(LinkedHashSet(riverTransferIds)))
+    }
+
+    private fun inferRasterSize(graph: EffectiveHydrologyGraphV1): Int {
+        val cells = (graph.edges.flatMap { it.parentRasterPath } + graph.sources.mapNotNull { it.physicalCellId }).maxOrNull() ?: 0
+        return ceil(kotlin.math.sqrt((cells + 1).toDouble())).toInt()
+    }
+
+    private fun riverTransferIdsForHash(
+        transfers: List<PhysicalBoundaryTransfer>, riverCellEdges: Set<Pair<Int, Int>>
+    ): List<String> = transfers.asSequence().filter { (it.fromCell to it.toCell) in riverCellEdges }
+        .map { it.id }.sorted().toList()
+}

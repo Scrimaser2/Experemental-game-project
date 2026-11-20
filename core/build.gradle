@@ -221,3 +221,15 @@ tasks.register('terrainHierarchyPhase3A1bImplementation', JavaExec) {
     args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
   }
 }
+
+tasks.register('terrainRegionalPartitionQualification', JavaExec) {
+  group = 'research'
+  description = 'Replay conservative regional partitions for Phase 3A.1c equivalence and qualification.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.dungeonMaster.terrainresearch.TerrainRegionalPartitionQualification'
+  workingDir rootProject.projectDir
+  maxHeapSize = '2g'
+  if (project.hasProperty('researchArgs')) {
+    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
+  }
+}
