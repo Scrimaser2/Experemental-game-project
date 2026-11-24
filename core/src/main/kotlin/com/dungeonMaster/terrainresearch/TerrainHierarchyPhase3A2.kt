@@ -14,9 +14,15 @@ import javax.imageio.ImageIO
 object TerrainHierarchyPhase3A2 {
     @JvmStatic fun main(args: Array<String>) {
         val out = File(args.firstOrNull() ?: "build/terrain-research/hierarchy-phase-3a2")
+        val cellSizeM = args.getOrNull(1)?.toIntOrNull() ?: 250
+        val regionSizeM = args.getOrNull(2)?.toDoubleOrNull() ?: 16_000.0
+        val seeds = args.getOrNull(3)?.split(',')?.filter { it.isNotBlank() }?.map(String::toLong)
+            ?: listOf(24301L, 31693L, 229668L, 871107L, 285101L)
+        val includeLakeRegions = args.getOrNull(4)?.toBooleanStrictOrNull() ?: false
+        require(cellSizeM == 125 || cellSizeM == 250)
+        require(regionSizeM > 0.0 && seeds.isNotEmpty())
         require(!out.exists() || out.isDirectory) { "Output path must be a directory: $out" }
         out.mkdirs()
-        val seeds = listOf(24301L, 31693L, 229668L, 871107L, 285101L)
         val water = StringBuilder("seed,region,status,local_net_runoff_m3_y,incoming_m3_y,outgoing_m3_y,residual_m3_y,boundary_volume_discrepancy_m3_y,tolerance_m3_y\n")
         val ports = StringBuilder("seed,region,transfer_id,from_region,to_region,direction,from_cell,to_cell,x_m,y_m,child_port_cell,drainage_destination_cell,annual_volume_m3_y,resolved_volume_m3_y,discrepancy_m3_y,river_class\n")
         val incomingGroups = StringBuilder("seed,region,receiving_port_children,child_cell,expected_group_volume_m3_y,injected_group_volume_m3_y,discrepancy_m3_y\n")
@@ -28,6 +34,7 @@ object TerrainHierarchyPhase3A2 {
         val conditioningPath = StringBuilder("seed,region,sequence,child_cell,raise_m,original_parent_terrain_m,conditioned_parent_hydrology_m,refined_l1_m,conditioned_l1_m,downstream_cell,mandatory_edge,conditioning_is_game_terrain\n")
         val determinism = StringBuilder("seed,region,first_hash,second_hash,identical\n")
         val performance = StringBuilder("seed,region,generation_ms,estimated_array_bytes,cells,status\n")
+        val regionScope = StringBuilder("seed,region,lake_bearing,routes_into_lake,outgoing_transfers,intermediate_transit_transfers\n")
         val failures = StringBuilder("seed,region,category,detail,status\n")
         val reports = mutableListOf<String>()
         for (seed in seeds) {
@@ -36,15 +43,20 @@ object TerrainHierarchyPhase3A2 {
             val resolved = ConservativeHydrologyResolver.resolveTerrain(world.fields, world.hydrology, config)
             val graph = EffectiveHydrologyGraphBuilder.fromConservative(world, resolved)
             val inventory = ConservativeRegionPartitioner.physicalInventory(world, resolved, config)
-            val partition = ConservativeRegionPartitioner.partition(graph, inventory, 16_000.0, seed = seed)
+            val partition = ConservativeRegionPartitioner.partition(graph, inventory, regionSizeM, seed = seed)
             val parentReceivers = graph.routingReceivers
             val lakeCells = graph.floodedLakeByCell.keys + graph.lakeOwnershipByCell.keys
             val lakeRegions = (graph.floodedLakeByCell.keys + graph.lakeOwnershipByCell.keys)
                 .map { partition.ownership.owner(it) }.toSet()
             val routeIntoLakeRegions = parentReceivers.indices.asSequence().filter { parent -> parentReceivers[parent] in lakeCells }
                 .map { partition.ownership.owner(it) }.toSet()
+            partition.ownership.bounds.forEach { candidate ->
+                val outgoingCount = partition.physicalTransfers.count { it.fromRegion == candidate.id }
+                val transitCount = partition.physicalTransfers.count { candidate.id in it.intermediateRegions }
+                regionScope.append("$seed,\"${candidate.id}\",${candidate.id in lakeRegions},${candidate.id in routeIntoLakeRegions},$outgoingCount,$transitCount\n")
+            }
             val candidates = partition.ownership.bounds.filter { region ->
-                region.id !in lakeRegions && region.id !in routeIntoLakeRegions
+                includeLakeRegions || region.id !in lakeRegions && region.id !in routeIntoLakeRegions
             }
             val regionsWithOutlet = candidates.filter { candidate ->
                 partition.physicalTransfers.any { it.fromRegion == candidate.id }
@@ -53,8 +65,8 @@ object TerrainHierarchyPhase3A2 {
             }
             val region = regionsWithOutlet.firstOrNull()
             if (region == null) {
-                failures.append("$seed,,UNSUPPORTED_NO_OUTLET,\"no lake-free region with a physical outgoing boundary\",UNSUPPORTED\n")
-                reports += "seed $seed: no lake-free region with a physical outgoing boundary"
+                failures.append("$seed,,UNSUPPORTED_NO_OUTLET,\"no eligible region with a physical outgoing boundary\",UNSUPPORTED\n")
+                reports += "seed $seed: no eligible region with a physical outgoing boundary"
                 continue
             }
             val adjacent = candidates.firstOrNull { candidate ->
@@ -66,10 +78,10 @@ object TerrainHierarchyPhase3A2 {
             var firstForStitch: RegionalTerrainResult? = null
             var firstTributaryCells: Set<Int> = emptySet()
             var firstRiverThreshold: Double = world.hydrology.riverThreshold / 10.0
-            if (adjacent == null) failures.append("$seed,${region.id},ADJACENT_PAIR_UNAVAILABLE,no adjacent lake-free region,UNSUPPORTED\n")
+            if (adjacent == null) failures.append("$seed,\"${region.id}\",ADJACENT_PAIR_UNAVAILABLE,no adjacent eligible region,UNSUPPORTED\n")
             for (chosen in chosenRegions) {
             val started = System.nanoTime()
-            val result = RegionalTerrainGenerator.generate(world, chosen, 16_000.0, 250, graph, partition, inventory)
+            val result = RegionalTerrainGenerator.generate(world, chosen, regionSizeM, cellSizeM, graph, partition, inventory)
             val elapsed = (System.nanoTime() - started) / 1e6
             val contract = partition.contract(chosen.id, graph,
                 DoubleArray(world.size * world.size) { i -> world.fields.height[i / world.size][i % world.size] * 3500.0 },
@@ -204,7 +216,7 @@ object TerrainHierarchyPhase3A2 {
                     at = next
                 }
             }
-            val repeat = RegionalTerrainGenerator.generate(world, chosen, 16_000.0, 250, graph, partition, inventory)
+            val repeat = RegionalTerrainGenerator.generate(world, chosen, regionSizeM, cellSizeM, graph, partition, inventory)
             val hashA = result.drainage.downstream.contentHashCode().toString() + result.drainage.accumulationM3PerYear.contentHashCode()
             val hashB = repeat.drainage.downstream.contentHashCode().toString() + repeat.drainage.accumulationM3PerYear.contentHashCode()
             determinism.append("$seed,\"${chosen.id}\",$hashA,$hashB,${hashA == hashB}\n")
@@ -234,9 +246,10 @@ object TerrainHierarchyPhase3A2 {
         File(out, "terrain-conditioning-path.csv").writeText(conditioningPath.toString())
         File(out, "determinism.csv").writeText(determinism.toString())
         File(out, "performance.csv").writeText(performance.toString())
+        File(out, "regional-scope.csv").writeText(regionScope.toString())
         File(out, "failure-inventory.csv").writeText(failures.toString())
         File(out, "qualification-report.md").writeText("# Phase 3A.2 pilot\n\n" + reports.joinToString("\n") +
-            "\n\nOnly explicit PASS rows are accepted. Predeclared exclusions: lake-bearing regions and transfers that transit an intermediate region. Physical boundary ports are projected to exact crossing coordinates and connected boundary-adjacent child cells; port-level and grouped injection checks are reported separately. Terrain conditioning is a hydrological numerical surface only; it is not the game terrain. A topology-only or mass-balanced replay does not override other acceptance gates. 125 m, 32 km and the 20-seed benchmark were not run. Production remains on the legacy 175×175 resolver.\n")
+            "\n\nOnly explicit PASS rows are accepted. This run uses cellSizeM=$cellSizeM and regionSizeM=$regionSizeM; includeLakeRegions=$includeLakeRegions. Lake cases and transfers that transit an intermediate region are reported explicitly. Physical boundary ports are projected to exact crossing coordinates and connected boundary-adjacent child cells; port-level and grouped injection checks are reported separately. Terrain conditioning is a hydrological numerical surface only; it is not the game terrain. A topology-only or mass-balanced replay does not override other acceptance gates. Production remains on the legacy 175×175 resolver until every acceptance gate passes.\n")
         File(out, "regional-contract-spec.md").writeText("""# L0 → L1 contract
 
 The contract binds seed, generator version, canonical physical region bounds and effective global graph identity. Parent cells use the legacy endpoint convention (`worldExtent/(N-1)`). Parent physical precipitation and losses are separately assigned once to a child cell; net runoff is their difference. Boundary transfers expose stable raster-edge identity, exact crossing coordinates, direction, volume, boundary-adjacent child connection and drainage destination. Incoming paths start at the boundary child and outgoing paths end there. Lake-accounting transfers remain separate from physical ports. Parent topology, destinations, elevations, flooded fractions, lake identities and spillway transitions are exposed by `RegionalHydrologyContract`.
