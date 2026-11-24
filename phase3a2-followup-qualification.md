@@ -35,5 +35,6 @@ The complete core test suite passed after the runner and reporting changes. No p
 
 - `build/terrain-research/phase3a2-125m/qualification-report.md`
 - `build/terrain-research/phase3a2-32km/qualification-report.md`
+- `build/terrain-research/phase3a2-32km-no-detail/qualification-report.md`
 - `build/terrain-research/phase3a2-20-seed/qualification-report.md`
 - `build/terrain-research/phase3a2-lake-inventory/qualification-report.md`
