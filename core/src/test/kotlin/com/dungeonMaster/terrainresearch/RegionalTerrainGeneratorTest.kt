@@ -98,5 +98,27 @@ class RegionalTerrainGeneratorTest {
         }
     }
 
+    @Test
+    fun `real lake and intermediate transit cases are explicitly unsupported`() {
+        val config = HydrologyConfig()
+        val world = WorldModelGenerator(175).generate(WorldSeed(24301L), config)
+        val resolved = ConservativeHydrologyResolver.resolveTerrain(world.fields, world.hydrology, config)
+        val graph = EffectiveHydrologyGraphBuilder.fromConservative(world, resolved)
+        val inventory = ConservativeRegionPartitioner.physicalInventory(world, resolved, config)
+        val partition = ConservativeRegionPartitioner.partition(graph, inventory, 16_000.0, seed = 24301L)
+
+        val transit = partition.physicalTransfers.single { it.id == "raster:27905:28079" }
+        val transitRegion = partition.ownership.bounds.single { it.id == transit.fromRegion }
+        val transitResult = RegionalTerrainGenerator.generate(world, transitRegion, 16_000.0, 250, graph, partition, inventory)
+        assertEquals("UNSUPPORTED_TOPOLOGY_EMBEDDING", transitResult.status)
+        assertTrue(transitResult.message.orEmpty().contains(transit.id))
+        assertTrue(transitResult.message.orEmpty().contains(transit.intermediateRegions.toString()))
+
+        val lakeCell = (graph.floodedLakeByCell.keys + graph.lakeOwnershipByCell.keys).first()
+        val lakeRegion = partition.ownership.bounds.single { it.id == partition.ownership.owner(lakeCell) }
+        val lakeResult = RegionalTerrainGenerator.generate(world, lakeRegion, 16_000.0, 250, graph, partition, inventory)
+        assertEquals("UNSUPPORTED_LAKE_CASE", lakeResult.status)
+    }
+
     private fun RegionalTerrainResult.downstreamCount(): Int = drainage.downstream.size
 }

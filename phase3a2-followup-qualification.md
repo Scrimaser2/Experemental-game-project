@@ -15,6 +15,20 @@ The original ten regions were replayed at 125 m and in the 20-seed run. Their to
 
 The failures are structural, not water-balance errors. Transit through an intermediate region still lacks a spatial transit-port route. At 32 km, three regions also exceeded the existing 100 m conditioning cap and returned `UNSATISFIED_CONSTRAINTS`; the cap was not raised. Lake-bearing regions are now exercised and explicitly return `UNSUPPORTED_LAKE_CASE` where selected, but the lake refinement itself remains unsupported.
 
+## Conditioning detail-band comparison
+
+Replayed the same 32 km cases with terrain detail disabled (`detail2KmPeakAmplitudeM=0`, `detail1KmPeakAmplitudeM=0`) and with the configured bands (12 m and 4 m). The three over-limit regions remained over limit in both runs:
+
+| Seed / region | 12 m + 4 m detail | No added detail | Conditioning path |
+| --- | ---: | ---: | --- |
+| 24301 / 5,10 | 132.24 m | 140.49 m | 5 child cells, no mandatory edges |
+| 871107 / 8,4 | 179.71 m | 168.36 m | 5 child cells, no mandatory edges |
+| 285101 / 5,7 | 185.78 m | 187.35 m | 5 child cells, no mandatory edges |
+
+The 2 km and 1 km detail bands are therefore not the sole cause of the excess conditioning. The saved paths are formed by the regional flood routing after parent constraints are embedded; all edges on these maximum-raise paths are marked non-mandatory. No conditioning limit was raised, and all three remain rejected. The exact path and surface samples are in each run's `terrain-conditioning-path.csv`.
+
+Added integration coverage verifies the real seed 24301 transfer `raster:27905:28079` remains `UNSUPPORTED_TOPOLOGY_EMBEDDING`, a real lake region returns `UNSUPPORTED_LAKE_CASE`, and a synthetic mandatory route requiring 200.01 m of raise is rejected against the 100 m cap.
+
 The complete core test suite passed after the runner and reporting changes. No production defaults were changed. The original Phase 3A.2 acceptance instruction prohibits promoting the research resolver, and the expanded runs still contain unsupported and unsatisfied cases, so production remains on the legacy 175×175 resolver.
 
 ## Raw outputs

@@ -142,6 +142,18 @@ class RegionalDrainageResolverTest {
     }
 
     @Test
+    fun `conditioning limit violation stays unsatisfied and reports the raise`() {
+        val result = RegionalDrainageResolver.resolve(
+            width = 2, height = 1, elevationM = doubleArrayOf(0.0, 200.0),
+            localNetRunoffM3PerYear = doubleArrayOf(1.0, 0.0), terminalCells = setOf(1),
+            mandatoryDownstream = mapOf(0 to 1), maxConditioningM = 100.0
+        )
+        assertEquals("UNSATISFIED_CONSTRAINTS", result.status)
+        assertEquals(200.01, result.maximumConditioningM, 1e-9)
+        assertTrue(result.message.orEmpty().contains("exceeds limit 100.0 m"))
+    }
+
+    @Test
     fun `river may originate inside a region from local precipitation runoff`() {
         val result = RegionalDrainageResolver.resolve(
             width = 3, height = 1, elevationM = doubleArrayOf(3.0, 2.0, 1.0),
