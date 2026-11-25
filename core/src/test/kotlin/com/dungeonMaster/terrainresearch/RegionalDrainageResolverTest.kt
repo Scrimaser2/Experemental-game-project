@@ -154,6 +154,34 @@ class RegionalDrainageResolverTest {
     }
 
     @Test
+    fun `bounded mixed breach preserves the routed D8 destination while sharing cut and fill`() {
+        val result = RegionalDrainageResolver.resolve(
+            width = 2, height = 1, elevationM = doubleArrayOf(0.0, 150.0),
+            localNetRunoffM3PerYear = doubleArrayOf(9.0, 0.0), terminalCells = setOf(1),
+            mandatoryDownstream = mapOf(0 to 1), maxConditioningM = 100.0
+        )
+        assertEquals("PASS", result.status, result.message)
+        assertEquals("BOUNDED_MIXED_BREACH", result.conditioningMode)
+        assertTrue(result.maximumConditioningM <= 100.0)
+        assertTrue(result.conditionedElevationM[0] > 0.0)
+        assertTrue(result.conditionedElevationM[1] < 150.0)
+        assertTrue(result.conditionedElevationM[0] > result.conditionedElevationM[1])
+        assertEquals(9.0, result.accumulationM3PerYear[1])
+        assertEquals(0.0, result.regionalResidualM3PerYear)
+    }
+
+    @Test
+    fun `breach alternative rejects a cut that exceeds the same conditioning cap`() {
+        val result = RegionalDrainageResolver.resolve(
+            width = 2, height = 1, elevationM = doubleArrayOf(0.0, 250.0),
+            localNetRunoffM3PerYear = doubleArrayOf(1.0, 0.0), terminalCells = setOf(1),
+            mandatoryDownstream = mapOf(0 to 1), maxConditioningM = 100.0
+        )
+        assertEquals("UNSATISFIED_CONSTRAINTS", result.status)
+        assertTrue(result.message.orEmpty().contains("NOT_FEASIBLE_WITHIN_100.0m"))
+    }
+
+    @Test
     fun `river may originate inside a region from local precipitation runoff`() {
         val result = RegionalDrainageResolver.resolve(
             width = 3, height = 1, elevationM = doubleArrayOf(3.0, 2.0, 1.0),
