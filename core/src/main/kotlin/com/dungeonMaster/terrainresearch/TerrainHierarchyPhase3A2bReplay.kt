@@ -35,6 +35,15 @@ object TerrainHierarchyPhase3A2bReplay {
         out.mkdirs()
         val rows = mutableListOf("seed,transfer_id,region,role,status,annual_volume_m3_y,actual_port_discrepancy_m3_y,regional_residual_m3_y,conditioning_m,conditioning_mode,fill_conditioning_m,breach_candidate_m,conditioning_max_cell,mandatory_connections,transit_path_cells,adaptive_connector_vertex_count,adaptive_connector_path,adaptive_connector_conditioning_m,ablation_no_mandatory_m,ablation_no_anchors_m,conditioning_origin,contract_hash,route_hash,deterministic_three_orders,message,adaptive_local_source_route_count,adaptive_local_source_route_volumes_m3_y,adaptive_local_source_route_paths")
         val crossElevationRows = mutableListOf("seed,transfer_id,crossing_id,x_m,y_m,upstream_region,downstream_region,original_upstream_crossing_m,original_downstream_crossing_m,conditioned_upstream_crossing_m,conditioned_downstream_crossing_m,upstream_connector_profile_m,downstream_connector_profile_m,max_elevation_discontinuity_m,flow_direction,conditioning_delta_upstream_m,conditioning_delta_downstream_m,connector_geometry_status,stitched_validation_status")
+        val lakeContractRows = mutableListOf("seed,transfer_id,region,role,regional_status,failure_reason,lake_id,surface_elevation_m,terminal,spillway_from_parent,spillway_to_parent,spillway_destination_parent,flooded_parent_cells,accounting_parent_cells,authoritative_flooded_area_m2,lake_precipitation_m3_y,lake_losses_m3_y,imported_accounting_in_m3_y,routed_parent_source_cells,routed_land_precipitation_m3_y,routed_land_losses_m3_y,routed_land_net_runoff_m3_y,accounting_transfers,physical_inflow_crossings,physical_outflow_crossings,incoming_edges,outgoing_edges,upstream_lake_ids,downstream_lake_ids")
+        val lakeFragmentRows = mutableListOf("seed,transfer_id,region,lake_id,parent_cells,flooded_parent_cells,local_lake_precipitation_m3_y,local_lake_losses_m3_y,accounting_in_m3_y,accounting_out_m3_y,accounting_residual_m3_y,measured_local_routed_inflow_m3_y,physical_inflow_m3_y,physical_outflow_m3_y,authoritative_surface_m")
+        val lakeProvenanceRows = mutableListOf("seed,transfer_id,region,lake_id,parent_cell,owner,flooded_fraction,physical_area_m2,lake_precipitation_m3_y,lake_losses_m3_y,land_precipitation_m3_y,land_losses_m3_y")
+        val lakeFootprintRows = mutableListOf("seed,transfer_id,region,lake_id,authoritative_flooded_area_m2,refined_flooded_area_m2,absolute_area_discrepancy_m2,relative_area_discrepancy,connected_components,fractional_shoreline_cells,region_boundary_intersections,geometry_valid")
+        val shorelineRows = mutableListOf("seed,transfer_id,region,lake_id,shoreline_length_m,connected_components,fractional_shoreline_cells,region_boundary_intersections,validation_status")
+        val lakeInflowRows = mutableListOf("seed,transfer_id,region,lake_id,measured_local_routed_inflow_m3_y,logical_node,inflow_cells,regional_graph_valid")
+        val spillwayRows = mutableListOf("seed,transfer_id,region,lake_id,spillway_from_parent,spillway_to_parent,destination_parent,authoritative_outflow_m3_y,measured_regional_outflow_m3_y,validation_status")
+        val lakeConnectivityRows = mutableListOf("seed,transfer_id,region,lake_id,physical_fragment_cells,logical_node,measured_inflow_m3_y,authoritative_outgoing_edges,upstream_lake_ids,downstream_lake_ids,connectivity_status")
+        val lakeLedgerRowsBySeedAndLake = linkedMapOf<Pair<Long, String>, String>()
         selectedCases.groupBy({ it.first }, { it.second }).toSortedMap().forEach { (seed, transferIds) ->
             val hydrologyConfig = HydrologyConfig()
             val world = WorldModelGenerator(175).generate(WorldSeed(seed), hydrologyConfig)
@@ -175,6 +184,91 @@ object TerrainHierarchyPhase3A2bReplay {
                         region == transfer.toRegion -> "DESTINATION_OWNERSHIP"
                         else -> "TRANSIT"
                     }
+                    val inventoryByCell = inventory.associateBy { it.cell }
+                    regionalContract.regionalLakes.toSortedMap().forEach { (lakeId, lake) ->
+                        val lakeNode = "lake-node:$lakeId"
+                        val authoritativeSources = graph.sources.filter { it.nodeId == lakeNode }
+                        val authoritativeLosses = graph.losses.filter { it.nodeId == lakeNode }
+                        val incoming = graph.edges.filter { it.to == lakeNode }
+                        val outgoing = graph.edges.filter { it.from == lakeNode }
+                        val lakeIn = incoming.sumOf { it.annualVolumeM3 }
+                        val lakeOut = outgoing.sumOf { it.annualVolumeM3 }
+                        val lakeP = authoritativeSources.sumOf { it.annualVolumeM3 }
+                        val lakeLoss = authoritativeLosses.sumOf { it.annualVolumeM3 }
+                        val lakeResidual = lakeIn + lakeP - lakeLoss - lakeOut
+                        lakeLedgerRowsBySeedAndLake.putIfAbsent(seed to lakeId,
+                            listOf(seed, lakeId, lake.authoritativeSurfaceElevationM, lakeP, lakeLoss, lakeIn, lakeOut,
+                                0.0, lakeResidual, incoming.joinToString("|") { "${it.id}:${it.annualVolumeM3}" },
+                                outgoing.joinToString("|") { "${it.id}:${it.annualVolumeM3}" }).joinToString(",") { csv(it.toString()) })
+                        val floodedArea = lake.parentCellFloodedFractions.entries.sumOf { (cell, fraction) ->
+                            (inventoryByCell[cell]?.physicalAreaM2 ?: 0.0) * fraction
+                        }
+                        val accountingIn = lake.importedLakeInflows.sumOf { it.annualVolumeM3 }
+                        val accountingOut = lake.lakeAccountingTransfers.filter { it.fromRegion == region }.sumOf { it.annualVolumeM3 }
+                        val physicalIn = lake.physicalInflowCrossings.sumOf { it.annualVolumeM3 }
+                        val physicalOut = lake.physicalOutflowCrossings.sumOf { it.annualVolumeM3 }
+                        val measuredLakeInflow = result.lakeInflowByLakeM3PerYear[lakeId] ?: 0.0
+                        val regionalLakeGraphValid = result.regionalLakeGraph?.let { RegionalLakeGraphValidator.validate(it).valid } ?: false
+                        lakeInflowRows += listOf(seed, transferId, region, lakeId, measuredLakeInflow,
+                            "lake-node:$lakeId", lake.parentCellsRoutingToLake.size, regionalLakeGraphValid)
+                            .joinToString(",") { csv(it.toString()) }
+                        val authoritativeOutflow = lake.outgoingLakeEdges.sumOf { it.annualVolumeM3 }
+                        spillwayRows += listOf(seed, transferId, region, lakeId, lake.spillwayParentCells?.first ?: "",
+                            lake.spillwayParentCells?.second ?: "", lake.spillwayDestinationParentCell ?: "",
+                            authoritativeOutflow, "", "OUTFLOW_ROUTE_NOT_IMPLEMENTED")
+                            .joinToString(",") { csv(it.toString()) }
+                        lakeConnectivityRows += listOf(seed, transferId, region, lakeId, lake.physicalParentCells.size,
+                            "lake-node:$lakeId", measuredLakeInflow,
+                            lake.outgoingLakeEdges.joinToString("|") { "${it.id}:${it.to}->${it.annualVolumeM3}" },
+                            lake.upstreamLakeIds.sorted().joinToString("|"), lake.downstreamLakeIds.sorted().joinToString("|"),
+                            if (regionalLakeGraphValid) "LAND_INFLOW_GRAPH_VALID_OUTFLOW_PENDING" else "INVALID_REGIONAL_LAKE_GRAPH")
+                            .joinToString(",") { csv(it.toString()) }
+                        val spillway = lake.spillwayParentCells
+                        val footprint = regionalContract.refinedLakeFootprints[lakeId]
+                        if (footprint != null) {
+                            lakeFootprintRows += listOf(seed, transferId, region, lakeId,
+                                footprint.authoritativeFloodedAreaM2, footprint.refinedFloodedAreaM2,
+                                footprint.absoluteAreaDiscrepancyM2, footprint.relativeAreaDiscrepancy,
+                                footprint.connectedComponents, footprint.fractionalShorelineCellCount,
+                                footprint.regionBoundaryIntersectionCount, footprint.geometryValid)
+                                .joinToString(",") { csv(it.toString()) }
+                            // Area fractions do not define a unique vector shoreline. Do not report
+                            // an invented length or a geometry PASS from fractional coverage alone.
+                            shorelineRows += listOf(seed, transferId, region, lakeId, "",
+                                footprint.connectedComponents, footprint.fractionalShorelineCellCount,
+                                footprint.regionBoundaryIntersectionCount, "NOT_QUALIFIED_FRACTIONAL_ONLY")
+                                .joinToString(",") { csv(it.toString()) }
+                        }
+                        val lakeRouteSourceCells = lake.parentCellsRoutingToLake.sorted()
+                        val lakeRouteSources = lakeRouteSourceCells.mapNotNull(inventoryByCell::get)
+                            .map(PhysicalWaterTermSplitter::split)
+                        lakeContractRows += listOf(seed, transferId, region, role, result.status, result.message.orEmpty(), lakeId,
+                            lake.authoritativeSurfaceElevationM, lake.terminal, spillway?.first ?: "", spillway?.second ?: "",
+                            lake.spillwayDestinationParentCell ?: "", lake.parentCellFloodedFractions.size,
+                            lake.accountingParentCells.size, floodedArea,
+                            lake.lakePrecipitationM3PerYear, lake.lakeLossesM3PerYear, accountingIn,
+                            lakeRouteSourceCells.joinToString("|"), lakeRouteSources.sumOf { it.landPrecipitationM3PerYear },
+                            lakeRouteSources.sumOf { it.landLossesM3PerYear }, lakeRouteSources.sumOf { it.landNetRunoffM3PerYear },
+                            lake.lakeAccountingTransfers.joinToString("|") { "${it.id}:${it.fromRegion}>${it.toRegion}:${it.annualVolumeM3}" },
+                            lake.physicalInflowCrossings.joinToString("|") { "${it.id}:${it.fromCell}>${it.toCell}:${it.annualVolumeM3}" },
+                            lake.physicalOutflowCrossings.joinToString("|") { "${it.id}:${it.fromCell}>${it.toCell}:${it.annualVolumeM3}" },
+                            incoming.joinToString("|") { "${it.id}:${it.from}->${it.to}:${it.annualVolumeM3}" },
+                            outgoing.joinToString("|") { "${it.id}:${it.from}->${it.to}:${it.annualVolumeM3}" },
+                            lake.upstreamLakeIds.sorted().joinToString("|"), lake.downstreamLakeIds.sorted().joinToString("|"))
+                            .joinToString(",") { csv(it.toString()) }
+                        lakeFragmentRows += listOf(seed, transferId, region, lakeId, lake.physicalParentCells.size,
+                            lake.parentCellFloodedFractions.size, lake.lakePrecipitationM3PerYear, lake.lakeLossesM3PerYear,
+                            accountingIn, accountingOut, lake.accountingResidualM3PerYear,
+                            measuredLakeInflow,
+                            physicalIn, physicalOut, lake.authoritativeSurfaceElevationM).joinToString(",") { csv(it.toString()) }
+                        lake.accountingParentCells.sorted().forEach lakeCell@ { cell ->
+                            val item = inventoryByCell[cell] ?: return@lakeCell
+                            lakeProvenanceRows += listOf(seed, transferId, region, lakeId, cell, region,
+                                item.floodedFraction, item.physicalAreaM2, item.lakePrecipitationM3PerYear,
+                                item.lakeLossesM3PerYear, item.precipitationM3PerYear - item.lakePrecipitationM3PerYear,
+                                item.lossesM3PerYear - item.lakeLossesM3PerYear).joinToString(",") { csv(it.toString()) }
+                        }
+                    }
                     val flowIds = result.physicalBoundaryPorts.filter { it.transferId == transferId }
                     val expected = flowIds.maxOfOrNull { it.annualVolumeM3PerYear } ?: transfer.annualVolumeM3
                     val discrepancy = flowIds.mapNotNull { result.actualBoundaryFlowByPort[it.crossingId]?.let { actual -> kotlin.math.abs(actual - it.annualVolumeM3PerYear) } }.maxOrNull()
@@ -249,9 +343,23 @@ object TerrainHierarchyPhase3A2bReplay {
         }
         File(out, "transit-replay.csv").writeText(rows.joinToString("\n") + "\n")
         File(out, "cross-region-elevation.csv").writeText(crossElevationRows.joinToString("\n") + "\n")
+        File(out, "lake-contracts.csv").writeText(lakeContractRows.joinToString("\n") + "\n")
+        File(out, "regional-lake-fragment-ledger.csv").writeText(lakeFragmentRows.joinToString("\n") + "\n")
+        File(out, "lake-source-provenance.csv").writeText(lakeProvenanceRows.joinToString("\n") + "\n")
+        File(out, "lake-footprint-validation.csv").writeText(lakeFootprintRows.joinToString("\n") + "\n")
+        File(out, "shoreline-geometry-validation.csv").writeText(shorelineRows.joinToString("\n") + "\n")
+        File(out, "lake-inflow-validation.csv").writeText(lakeInflowRows.joinToString("\n") + "\n")
+        File(out, "spillway-validation.csv").writeText(spillwayRows.joinToString("\n") + "\n")
+        File(out, "lake-connectivity.csv").writeText(lakeConnectivityRows.joinToString("\n") + "\n")
+        File(out, "lake-water-ledger.csv").writeText(listOf(
+            "seed,lake_id,surface_elevation_m,lake_precipitation_m3_y,lake_losses_m3_y,graph_inflow_m3_y,graph_outflow_m3_y,storage_change_m3_y,residual_m3_y,incoming_edges,outgoing_edges",
+            *lakeLedgerRowsBySeedAndLake.toSortedMap(compareBy<Pair<Long, String>>({ it.first }, { it.second })).values.toTypedArray()
+        ).joinToString("\n") + "\n")
         File(out, "README.md").writeText("""# Phase 3A.2d adaptive transit qualification replay
 
 This diagnostic replays the nine prescribed physical parent transfers plus the four requested conflict transfers and the seed 229668 colliding-port case, at 16 km / 250 m with the existing terrain detail configuration. Each CSV row is one touched spatial region. Ownership transfers remain the authoritative accounting edges; transit ports are projected from ordered physical crossings. `contract_hash` covers the complete canonical hydrology and spatial projection contracts. `route_hash` covers the downstream array, source allocation, conditioned elevation, resolved flow quantities, port geometry, coarse transit paths, and adaptive local-source routes. `deterministic_three_orders` compares normal, reversed, and deterministically randomized region generation order. Conditioning columns report the selected method, fill-only maximum adjustment, and bounded breach candidate maximum. Local adaptive source routes, when needed, are exported separately from transit connectors. Unsupported lake cases remain explicit.
+
+The lake CSVs are an investigation export: `lake-contracts.csv` identifies per-row logical lake fragments, `lake-water-ledger.csv` records global effective-graph terms once per seed/lake, `regional-lake-fragment-ledger.csv` records the partitioner's lake accounting residuals, and `lake-source-provenance.csv` records parent-cell flooded fractions and separate lake/land physical budgets. These exports do not promote unsupported regions to PASS.
 """)
     }
 
@@ -297,15 +405,42 @@ This diagnostic replays the nine prescribed physical parent transfers plus the f
             contract.parentCellIds.sorted().forEach { cell ->
                 append("C|$cell|${contract.parentOwnership[cell]}|${contract.originalParentElevationsM[cell]?.toBits()}|")
                 append("${contract.conditionedParentElevationsM[cell]?.toBits()}|${contract.internalEffectiveDrainageTopology[cell]}|")
+                append("${contract.authoritativeLakeDestinationByParentCell[cell]}|")
                 append("${contract.parentDrainageDestinations[cell]}\n")
             }
             contract.physicalTermsByParentCell.sortedBy { it.parentCell }.forEach { t ->
                 append("S|${t.parentCell}|${t.precipitationM3PerYear.toBits()}|${t.lossesM3PerYear.toBits()}|${t.netRunoffM3PerYear.toBits()}|")
-                append("${t.floodedFraction.toBits()}|${t.lakeId}\n")
+                append("${t.floodedFraction.toBits()}|${t.lakeId}|${t.landPrecipitationM3PerYear.toBits()}|")
+                append("${t.landLossesM3PerYear.toBits()}|${t.lakePrecipitationM3PerYear.toBits()}|${t.lakeLossesM3PerYear.toBits()}\n")
             }
             contract.authoritativeLakeSurfaceElevationM.toSortedMap().forEach { (lake, elevation) -> append("L|$lake|${elevation.toBits()}\n") }
             contract.spillwayGeometry.toSortedMap().forEach { (lake, edge) -> append("W|$lake|${edge.first}|${edge.second}\n") }
             contract.accountingOnlyTransfers.sortedBy { it.id }.forEach { t -> append("A|${t.id}|${t.fromRegion}|${t.toRegion}|${t.annualVolumeM3.toBits()}\n") }
+            contract.regionalLakes.toSortedMap().forEach { (id, lake) ->
+                append("RL|$id|${lake.authoritativeSurfaceElevationM.toBits()}|${lake.lakePrecipitationM3PerYear.toBits()}|")
+                append("${lake.lakeLossesM3PerYear.toBits()}|${lake.accountingResidualM3PerYear.toBits()}|")
+                append("${lake.terminal}|${lake.spillwayParentCells}|${lake.spillwayDestinationParentCell}\n")
+                lake.parentCellFloodedFractions.toSortedMap().forEach { (cell, fraction) -> append("RF|$cell|${fraction.toBits()}\n") }
+                lake.physicalParentCells.sorted().forEach { cell -> append("RP|$cell|${lake.parentCellOwnership[cell]}\n") }
+                lake.accountingParentCells.sorted().forEach { cell -> append("RAC|$cell\n") }
+                lake.parentCellsRoutingToLake.sorted().forEach { cell -> append("RROUTE|$cell\n") }
+                lake.importedLakeInflows.sortedBy { it.id }.forEach { t -> append("RI|${t.id}|${t.fromRegion}|${t.toRegion}|${t.annualVolumeM3.toBits()}\n") }
+                lake.lakeAccountingTransfers.sortedBy { it.id }.forEach { t -> append("RA|${t.id}|${t.fromRegion}|${t.toRegion}|${t.annualVolumeM3.toBits()}\n") }
+                lake.physicalInflowCrossings.sortedBy { it.id }.forEach { t -> append("RCI|${t.id}|${t.fromCell}|${t.toCell}|${t.annualVolumeM3.toBits()}\n") }
+                lake.physicalOutflowCrossings.sortedBy { it.id }.forEach { t -> append("RCO|${t.id}|${t.fromCell}|${t.toCell}|${t.annualVolumeM3.toBits()}\n") }
+                lake.incomingLakeEdges.sortedBy { it.id }.forEach { e -> append("REI|${e.id}|${e.from}|${e.to}|${e.annualVolumeM3.toBits()}|${e.type}\n") }
+                lake.outgoingLakeEdges.sortedBy { it.id }.forEach { e -> append("REO|${e.id}|${e.from}|${e.to}|${e.annualVolumeM3.toBits()}|${e.type}\n") }
+                lake.upstreamLakeIds.sorted().forEach { append("RU|$it\n") }
+                lake.downstreamLakeIds.sorted().forEach { append("RD|$it\n") }
+            }
+            contract.refinedLakeFootprints.toSortedMap().forEach { (id, footprint) ->
+                append("FP|$id|${footprint.authoritativeFloodedAreaM2.toBits()}|${footprint.refinedFloodedAreaM2.toBits()}|")
+                append("${footprint.absoluteAreaDiscrepancyM2.toBits()}|${footprint.connectedComponents}|")
+                append("${footprint.fractionalShorelineCellCount}|${footprint.regionBoundaryIntersectionCount}|${footprint.geometryValid}\n")
+                footprint.authoritativeParentFractions.toSortedMap().forEach { (cell, fraction) -> append("FPA|$cell|${fraction.toBits()}\n") }
+                footprint.parentCellOwnership.toSortedMap().forEach { (cell, owner) -> append("FPO|$cell|$owner\n") }
+                footprint.floodedCoverageByL1Cell.toSortedMap().forEach { (cell, fraction) -> append("FPL1|$cell|${fraction.toBits()}\n") }
+            }
         }
         return MessageDigest.getInstance("SHA-256").digest(payload.toByteArray()).joinToString("") { "%02x".format(it) }
     }

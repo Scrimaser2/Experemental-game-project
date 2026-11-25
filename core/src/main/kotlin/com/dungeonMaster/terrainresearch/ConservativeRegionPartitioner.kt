@@ -76,8 +76,93 @@ data class RegionalCellPhysicalTerms(
     val lossesM3PerYear: Double,
     val netRunoffM3PerYear: Double,
     val floodedFraction: Double,
-    val lakeId: String?
+    val lakeId: String?,
+    val landPrecipitationM3PerYear: Double = precipitationM3PerYear,
+    val landLossesM3PerYear: Double = lossesM3PerYear,
+    val lakePrecipitationM3PerYear: Double = 0.0,
+    val lakeLossesM3PerYear: Double = 0.0
 )
+
+/** Physical terms split by ownership so lake water is never silently folded into land runoff. */
+data class SplitPhysicalWaterTerms(
+    val landPrecipitationM3PerYear: Double,
+    val landLossesM3PerYear: Double,
+    val lakePrecipitationM3PerYear: Double,
+    val lakeLossesM3PerYear: Double
+) {
+    val landNetRunoffM3PerYear: Double get() = landPrecipitationM3PerYear - landLossesM3PerYear
+    val lakeNetContributionM3PerYear: Double get() = lakePrecipitationM3PerYear - lakeLossesM3PerYear
+    val netPhysicalContributionM3PerYear: Double get() = landNetRunoffM3PerYear + lakeNetContributionM3PerYear
+}
+
+object PhysicalWaterTermSplitter {
+    fun split(item: PhysicalCellInventory): SplitPhysicalWaterTerms {
+        require(item.precipitationM3PerYear.isFinite() && item.precipitationM3PerYear >= 0.0)
+        require(item.lossesM3PerYear.isFinite() && item.lossesM3PerYear >= 0.0)
+        require(item.lakePrecipitationM3PerYear.isFinite() && item.lakePrecipitationM3PerYear >= 0.0)
+        require(item.lakeLossesM3PerYear.isFinite() && item.lakeLossesM3PerYear >= 0.0)
+        require(item.lakePrecipitationM3PerYear <= item.precipitationM3PerYear + 1e-8)
+        require(item.lakeLossesM3PerYear <= item.lossesM3PerYear + 1e-8)
+        return SplitPhysicalWaterTerms(
+            (item.precipitationM3PerYear - item.lakePrecipitationM3PerYear).coerceAtLeast(0.0),
+            (item.lossesM3PerYear - item.lakeLossesM3PerYear).coerceAtLeast(0.0),
+            item.lakePrecipitationM3PerYear,
+            item.lakeLossesM3PerYear
+        )
+    }
+
+    /** Allocates each of the four physical terms independently; the final child receives only
+     * floating point remainder so each reconstructed total equals its authoritative source. */
+    fun allocate(terms: SplitPhysicalWaterTerms, weights: List<Pair<Int, Double>>): Map<Int, SplitPhysicalWaterTerms> {
+        require(weights.isNotEmpty() && weights.map { it.first }.distinct().size == weights.size)
+        require(weights.all { it.second.isFinite() && it.second >= 0.0 })
+        require(kotlin.math.abs(weights.sumOf { it.second } - 1.0) <= 1e-9)
+        val ordered = weights.sortedBy { it.first }
+        val totals = doubleArrayOf(terms.landPrecipitationM3PerYear, terms.landLossesM3PerYear,
+            terms.lakePrecipitationM3PerYear, terms.lakeLossesM3PerYear)
+        val allocated = Array(ordered.size) { DoubleArray(4) }
+        for (termIndex in totals.indices) {
+            var assigned = 0.0
+            for (i in ordered.indices) {
+                val amount = if (i == ordered.lastIndex) totals[termIndex] - assigned else totals[termIndex] * ordered[i].second
+                allocated[i][termIndex] = amount
+                assigned += amount
+            }
+        }
+        return ordered.indices.associate { i ->
+            ordered[i].first to SplitPhysicalWaterTerms(allocated[i][0], allocated[i][1], allocated[i][2], allocated[i][3])
+        }
+    }
+}
+
+/** Maps a parent route to its first authoritative flooded lake cell, without inferring a new outlet. */
+object ParentRouteLakeDestinationResolver {
+    fun resolve(startCell: Int, downstream: IntArray, floodedLakeByCell: Map<Int, String>): String? {
+        return resolveAll(downstream, floodedLakeByCell)[startCell]
+    }
+
+    fun resolveAll(downstream: IntArray, floodedLakeByCell: Map<Int, String>): List<String?> {
+        val destinations = arrayOfNulls<String>(downstream.size)
+        val resolved = BooleanArray(downstream.size)
+        for (start in downstream.indices) {
+            if (resolved[start]) continue
+            val path = mutableListOf<Int>()
+            val visited = HashSet<Int>()
+            var cell = start
+            var destination: String? = null
+            while (cell in downstream.indices) {
+                val flooded = floodedLakeByCell[cell]
+                if (flooded != null) { destination = flooded.removePrefix("lake-node:"); break }
+                if (resolved[cell]) { destination = destinations[cell]; break }
+                if (!visited.add(cell)) break
+                path += cell
+                cell = downstream[cell]
+            }
+            path.forEach { destinations[it] = destination; resolved[it] = true }
+        }
+        return destinations.toList()
+    }
+}
 
 /** Immutable regional view of one authoritative logical lake. Fragments never own a water level. */
 data class RegionalLakeContract(
@@ -85,12 +170,22 @@ data class RegionalLakeContract(
     val authoritativeSurfaceElevationM: Double,
     val parentCellFloodedFractions: Map<Int, Double>,
     val physicalParentCells: Set<Int>,
+    /** Parent cells in the basin's accounting ownership, including dry catchment cells. */
+    val accountingParentCells: Set<Int>,
+    /** Locally owned parent routes whose first physical lake destination is this logical lake. */
+    val parentCellsRoutingToLake: Set<Int>,
     val parentCellOwnership: Map<Int, RegionId>,
     val lakePrecipitationM3PerYear: Double,
     val lakeLossesM3PerYear: Double,
+    val accountingResidualM3PerYear: Double,
+    val importedLakeInflows: List<LakeAccountingTransfer>,
+    val lakeAccountingTransfers: List<LakeAccountingTransfer>,
+    val physicalInflowCrossings: List<PhysicalBoundaryTransfer>,
+    val physicalOutflowCrossings: List<PhysicalBoundaryTransfer>,
     val incomingLakeEdges: List<EffectiveFlowEdge>,
     val outgoingLakeEdges: List<EffectiveFlowEdge>,
     val spillwayParentCells: Pair<Int, Int>?,
+    val spillwayDestinationParentCell: Int?,
     val terminal: Boolean,
     val upstreamLakeIds: Set<String>,
     val downstreamLakeIds: Set<String>
@@ -101,7 +196,44 @@ data class RegionalLakeContract(
         require(parentCellFloodedFractions.values.all { it.isFinite() && it in 0.0..1.0 })
         require(lakePrecipitationM3PerYear.isFinite() && lakePrecipitationM3PerYear >= 0.0)
         require(lakeLossesM3PerYear.isFinite() && lakeLossesM3PerYear >= 0.0)
+        require(accountingResidualM3PerYear.isFinite())
         require(physicalParentCells.containsAll(parentCellFloodedFractions.keys))
+        require(parentCellsRoutingToLake.all { it >= 0 })
+        require(parentCellOwnership.keys == physicalParentCells)
+        require(incomingLakeEdges.all { it.to == "lake-node:$lakeId" })
+        require(outgoingLakeEdges.all { it.from == "lake-node:$lakeId" })
+        require(importedLakeInflows.all { it.lakeId == lakeId })
+        require(lakeAccountingTransfers.all { it.lakeId == lakeId })
+        require(physicalInflowCrossings.all { it.toCell in physicalParentCells })
+        require(physicalOutflowCrossings.all { it.fromCell in physicalParentCells })
+    }
+}
+
+data class RegionalLakeFragmentValidation(val valid: Boolean, val issues: List<String>)
+
+/** Reconciles regional views of the same logical lake without summing its repeated global graph edges. */
+object RegionalLakeFragmentValidator {
+    fun validate(fragments: List<RegionalLakeContract>, elevationToleranceM: Double = 1e-9): RegionalLakeFragmentValidation {
+        require(elevationToleranceM >= 0.0 && elevationToleranceM.isFinite())
+        val issues = mutableListOf<String>()
+        fragments.groupBy { it.lakeId }.toSortedMap().forEach { (lakeId, rows) ->
+            val reference = rows.first()
+            rows.drop(1).forEach { row ->
+                if (kotlin.math.abs(row.authoritativeSurfaceElevationM - reference.authoritativeSurfaceElevationM) > elevationToleranceM)
+                    issues += "INCONSISTENT_LAKE_SURFACE:$lakeId:${reference.authoritativeSurfaceElevationM}:${row.authoritativeSurfaceElevationM}"
+                if (row.spillwayParentCells != reference.spillwayParentCells ||
+                    row.spillwayDestinationParentCell != reference.spillwayDestinationParentCell)
+                    issues += "INCONSISTENT_AUTHORITATIVE_SPILLWAY:$lakeId"
+                if (row.terminal != reference.terminal) issues += "INCONSISTENT_TERMINAL_STATE:$lakeId"
+            }
+            rows.flatMap { row -> row.physicalParentCells.map { it to row } }.groupBy { it.first }
+                .filterValues { it.size > 1 }.forEach { (cell, _) -> issues += "DUPLICATED_LAKE_PHYSICAL_OWNERSHIP:$lakeId:$cell" }
+            rows.flatMap { it.parentCellFloodedFractions.keys }.groupingBy { it }.eachCount()
+                .filterValues { it > 1 }.forEach { (cell, count) -> issues += "DUPLICATED_FLOODED_FRACTION:$lakeId:$cell:$count" }
+            rows.flatMap { it.parentCellsRoutingToLake }.groupingBy { it }.eachCount()
+                .filterValues { it > 1 }.forEach { (cell, count) -> issues += "DUPLICATED_LAKE_ROUTE_SOURCE:$lakeId:$cell:$count" }
+        }
+        return RegionalLakeFragmentValidation(issues.isEmpty(), issues)
     }
 }
 
@@ -126,7 +258,11 @@ data class RegionalHydrologyContract(
     val spillwayGeometry: Map<String, Pair<Int, Int>> = emptyMap(),
     val localNetRunoffBudgetM3PerYear: Double = 0.0,
     /** Regional physical fragments referencing global logical lake contracts. */
-    val regionalLakes: Map<String, RegionalLakeContract> = emptyMap()
+    val regionalLakes: Map<String, RegionalLakeContract> = emptyMap(),
+    /** First authoritative logical lake reached by each owned parent route, when any. */
+    val authoritativeLakeDestinationByParentCell: Map<Int, String> = emptyMap(),
+    /** Fractional coverage on the unchanged local 250 m L1 grid, keyed by global lake ID. */
+    val refinedLakeFootprints: Map<String, RegionalLakeFootprintFragment> = emptyMap()
 )
 
 data class RegionalPartitionResult(
@@ -156,40 +292,77 @@ data class RegionalPartitionResult(
                 edge.parentRasterPath.zipWithNext().any { it.first == transfer.fromCell && it.second == transfer.toCell }
             }
         }.map { it.id }.toSet()
-        val lakeIds = ownership.byCell.indices.asSequence().filter { ownership.owner(it) == region }
-            .mapNotNull { cell -> graph.floodedLakeByCell[cell]?.removePrefix("lake-node:") }.toSet()
+        val parentCells = ownership.byCell.indices.filter { ownership.owner(it) == region }
+        val lakeDestinationByCell = ParentRouteLakeDestinationResolver.resolveAll(graph.routingReceivers.toIntArray(), graph.floodedLakeByCell)
+        val bounds = ownership.bounds.single { it.id == region }
+        val parentSpacing = 350_000.0 / (ownership.rasterSize - 1)
+        val footprintInputs = physicalInventory.asSequence().filter { item ->
+            item.lakeId != null && item.floodedFraction > 0.0 && item.physicalAreaM2 > 0.0
+        }.mapNotNull { item ->
+            val side = kotlin.math.sqrt(item.physicalAreaM2)
+            val x = item.cell % ownership.rasterSize * parentSpacing
+            val y = item.cell / ownership.rasterSize * parentSpacing
+            if (x + side / 2.0 <= bounds.minX || x - side / 2.0 >= bounds.maxX ||
+                y + side / 2.0 <= bounds.minY || y - side / 2.0 >= bounds.maxY) null
+            else AuthoritativeLakeParentFraction(item.lakeId!!, item.cell, item.floodedFraction,
+                item.physicalAreaM2, x, y, ownership.owner(item.cell))
+        }.toList()
+        val footprintWidth = kotlin.math.floor((bounds.maxX - bounds.minX) / 250.0).toInt()
+        val footprintHeight = kotlin.math.floor((bounds.maxY - bounds.minY) / 250.0).toInt()
+        val refinedLakeFootprints = RegionalLakeFootprintRefiner.refine(footprintInputs, bounds,
+            footprintWidth, footprintHeight, 250)
+        val lakeIds = parentCells.asSequence().mapNotNull { cell ->
+            (graph.floodedLakeByCell[cell] ?: graph.lakeOwnershipByCell[cell])?.removePrefix("lake-node:")
+                ?: lakeDestinationByCell.getOrNull(cell)
+        }.toSet() + refinedLakeFootprints.keys
         val levels = graph.lakeEquilibria.filter { it.lakeNodeId.removePrefix("lake-node:") in lakeIds }
             .associate { it.lakeNodeId.removePrefix("lake-node:") to it.surfaceElevationM }
-        val parentCells = ownership.byCell.indices.filter { ownership.owner(it) == region }
         val parentCellSet = parentCells.toHashSet()
         val internalTopology = graph.routingReceivers.indices.asSequence().filter { it in parentCellSet && graph.routingReceivers[it] in parentCellSet }
             .associateWith { graph.routingReceivers[it] }
         val destinations = graph.routingReceivers.indices.asSequence().filter { it in parentCellSet }
             .associateWith { graph.routingReceivers[it] }
         val terms = physicalInventory.filter { ownership.owner(it.cell) == region }.map { item ->
-            val dryP = item.precipitationM3PerYear - item.lakePrecipitationM3PerYear
-            val dryLoss = item.lossesM3PerYear - item.lakeLossesM3PerYear
+            val split = PhysicalWaterTermSplitter.split(item)
             RegionalCellPhysicalTerms(item.cell, item.precipitationM3PerYear, item.lossesM3PerYear,
-                dryP - dryLoss, item.floodedFraction, item.lakeId)
+                split.landNetRunoffM3PerYear, item.floodedFraction, item.lakeId,
+                split.landPrecipitationM3PerYear, split.landLossesM3PerYear,
+                split.lakePrecipitationM3PerYear, split.lakeLossesM3PerYear)
         }
         val lakeContracts = lakeIds.sorted().associateWith { lakeId ->
             val nodeId = "lake-node:$lakeId"
             val equilibrium = graph.lakeEquilibria.single { it.lakeNodeId == nodeId }
             val physicalItems = physicalInventory.filter { ownership.owner(it.cell) == region && it.lakeId == lakeId }
+            val refinedFragment = refinedLakeFootprints[lakeId]
+            val routeParents = parentCells.filter { lakeDestinationByCell.getOrNull(it) == lakeId }.toSet()
             val lakeEdges = graph.edges.filter { it.from == nodeId || it.to == nodeId }
             val outgoing = lakeEdges.filter { it.from == nodeId }
             val incoming = lakeEdges.filter { it.to == nodeId }
             val spill = graph.spillwayByLakeNode[nodeId]
+            val lakeCellIds = refinedFragment?.physicalParentCells.orEmpty()
+            val physicalCrossings = transfers.filter { transfer ->
+                transfer.fromCell in lakeCellIds || transfer.toCell in lakeCellIds
+            }
+            val lakeAccounting = lakeTransfers.filter { it.lakeId == lakeId && (it.fromRegion == region || it.toRegion == region) }
+            val imports = lakeAccounting.filter { it.toRegion == region }
             val relatedLakeIds = graph.lakeEquilibria.map { it.lakeNodeId }.toSet()
             val upstream = incoming.mapNotNull { edge -> edge.from.takeIf { it in relatedLakeIds }?.removePrefix("lake-node:") }.toSet()
             val downstream = outgoing.mapNotNull { edge -> edge.to.takeIf { it in relatedLakeIds }?.removePrefix("lake-node:") }.toSet()
             RegionalLakeContract(lakeId, equilibrium.surfaceElevationM,
-                physicalItems.filter { it.floodedFraction > 0.0 }.associate { it.cell to it.floodedFraction },
-                physicalItems.map { it.cell }.toSet(), physicalItems.associate { it.cell to region },
+                refinedFragment?.authoritativeParentFractions.orEmpty(),
+                refinedFragment?.physicalParentCells.orEmpty(), physicalItems.map { it.cell }.toSet(), routeParents,
+                refinedFragment?.parentCellOwnership.orEmpty(),
                 physicalItems.sumOf { it.lakePrecipitationM3PerYear },
-                physicalItems.sumOf { it.lakeLossesM3PerYear }, incoming, outgoing, spill,
+                physicalItems.sumOf { it.lakeLossesM3PerYear }, lakeRegionResidualsM3[lakeId to region] ?: 0.0,
+                imports, lakeAccounting,
+                physicalCrossings.filter { it.toCell in lakeCellIds },
+                physicalCrossings.filter { it.fromCell in lakeCellIds }, incoming, outgoing, spill,
+                spill?.second,
                 nodeId in graph.terminals, upstream, downstream)
         }
+        val lakeDestinations = parentCells.mapNotNull { cell ->
+            lakeDestinationByCell.getOrNull(cell)?.let { cell to it }
+        }.toMap()
         fun selected(values: DoubleArray): Map<Int, Double> = if (values.size == ownership.byCell.size)
             parentCells.associateWith { values[it] } else emptyMap()
         return RegionalHydrologyContract(region,
@@ -208,7 +381,9 @@ data class RegionalPartitionResult(
             Collections.unmodifiableList(ArrayList(terms)),
             Collections.unmodifiableMap(graph.spillwayByLakeNode.filterKeys { it.removePrefix("lake-node:") in lakeIds }),
             terms.sumOf { it.netRunoffM3PerYear },
-            Collections.unmodifiableMap(LinkedHashMap(lakeContracts)))
+            Collections.unmodifiableMap(LinkedHashMap(lakeContracts)),
+            Collections.unmodifiableMap(LinkedHashMap(lakeDestinations)),
+            Collections.unmodifiableMap(LinkedHashMap(refinedLakeFootprints)))
     }
 }
 

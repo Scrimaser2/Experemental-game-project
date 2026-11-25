@@ -72,7 +72,11 @@ data class RegionalTerrainResult(
     val adaptiveRefinementPatches: List<AdaptiveRefinementPatch> = emptyList(),
     val adaptiveFlowPaths: List<AdaptiveFlowPath> = emptyList(),
     val typedAdaptiveConnectorRoutes: List<TypedAdaptiveConnectorRoute> = emptyList(),
-    val sharedBoundaryElevationByCrossing: Map<String, Double> = emptyMap()
+    val sharedBoundaryElevationByCrossing: Map<String, Double> = emptyMap(),
+    val lakeInflowByTerminalCellM3PerYear: Map<Int, Double> = emptyMap(),
+    val lakeInflowByLakeM3PerYear: Map<String, Double> = emptyMap(),
+    val regionalLakeGraph: RegionalLakeGraph? = null,
+    val refinedLakeFootprints: Map<String, RegionalLakeFootprintFragment> = emptyMap()
 )
 
 /** Builds 250 m L1 terrain and conservative land-water inputs from one authoritative L0 solution. */
@@ -199,32 +203,49 @@ object RegionalTerrainGenerator {
         for (item in physicalInventory) {
             if (partition.ownership.owner(item.cell) != bounds.id) continue
             parentToChild[item.cell] = childFor(item.cell)
-            if (item.lakeId != null || item.floodedFraction > 0.0 || item.lakePrecipitationM3PerYear > 0.0) {
-                val empty = RegionalDrainageResult("UNSATISFIED_CONSTRAINTS", IntArray(count) { -2 }, originalElevation.copyOf(),
-                    DoubleArray(count), emptySet(), emptySet(), 0.0, DoubleArray(count), Double.NaN,
-                    "Regional lake refinement is not qualified in Phase 3A.2")
-                return RegionalTerrainResult("UNSUPPORTED_LAKE_CASE", bounds.id, bounds, cellSizeM, width, height,
-                    parentElevation, originalElevation, originalElevation.copyOf(), precipitation, losses, localRunoff,
-                    empty, 0, Double.NaN, graphIdentity(graph), "Lake ownership intersects this region",
-                    physicalBoundaryPorts = regionalTransitPorts, spatialFlowContract = spatialContract)
-            }
             val child = parentToChild[item.cell]
-            val source = (item.precipitationM3PerYear - item.lakePrecipitationM3PerYear).coerceAtLeast(0.0)
-            val loss = (item.lossesM3PerYear - item.lakeLossesM3PerYear).coerceAtLeast(0.0)
+            val physicalTerms = PhysicalWaterTermSplitter.split(item)
             val ownedChildren = childCellsByAnchor[child].orEmpty()
             val weights = footprintWeights(item, child, ownedChildren, bounds, width, height, cellSizeM, parentSpacing, size)
-            weights.forEach { (childCell, weight) ->
-                precipitation[childCell] += source * weight
-                losses[childCell] += loss * weight
-                localRunoff[childCell] += (source - loss) * weight
-                if (source > 0.0 && weight > 0.0) physicalSourceParentsByChild[childCell] += item.cell
+            val allocatedTerms = PhysicalWaterTermSplitter.allocate(physicalTerms, weights)
+            weights.forEach { (childCell, _) ->
+                val allocated = allocatedTerms.getValue(childCell)
+                precipitation[childCell] += allocated.landPrecipitationM3PerYear
+                losses[childCell] += allocated.landLossesM3PerYear
+                localRunoff[childCell] += allocated.landNetRunoffM3PerYear
+                if (allocated.landPrecipitationM3PerYear > 0.0) physicalSourceParentsByChild[childCell] += item.cell
                 val terms = physicalTermsByChildParent[childCell].getOrPut(item.cell) { DoubleArray(2) }
-                terms[0] += source * weight
-                terms[1] += loss * weight
+                terms[0] += allocated.landPrecipitationM3PerYear
+                terms[1] += allocated.landLossesM3PerYear
             }
         }
 
+        val refinedLakeFootprints = RegionalLakeFootprintRefiner.refine(
+            physicalInventory.asSequence().filter { it.lakeId != null && it.floodedFraction > 0.0 && it.physicalAreaM2 > 0.0 }
+                .map { item ->
+                    val x = item.cell % size * parentSpacing
+                    val y = item.cell / size * parentSpacing
+                    AuthoritativeLakeParentFraction(item.lakeId!!, item.cell, item.floodedFraction,
+                        item.physicalAreaM2, x, y, partition.ownership.owner(item.cell))
+                }.toList(), bounds, width, height, cellSizeM)
+
         val terminals = linkedSetOf<Int>()
+        val lakeIdByTerminalChild = linkedMapOf<Int, String>()
+        graph.floodedLakeByCell.toSortedMap().forEach { (parentCell, lakeNodeId) ->
+            if (parentCell !in partition.ownership.byCell.indices || partition.ownership.owner(parentCell) != bounds.id) return@forEach
+            val child = childFor(parentCell)
+            val lakeId = lakeNodeId.removePrefix("lake-node:")
+            val previous = lakeIdByTerminalChild.putIfAbsent(child, lakeId)
+            if (previous != null && previous != lakeId) {
+                val failed = RegionalDrainageResult("UNSATISFIED_CONSTRAINTS", IntArray(count) { -2 }, originalElevation.copyOf(),
+                    DoubleArray(count), terminals, emptySet(), 0.0, DoubleArray(count), Double.NaN,
+                    "Distinct logical lakes $previous and $lakeId map to one coarse child cell $child")
+                return RegionalTerrainResult("UNSUPPORTED_LAKE_GEOMETRY", bounds.id, bounds, cellSizeM, width, height,
+                    parentElevation, originalElevation, originalElevation.copyOf(), precipitation, losses, localRunoff,
+                    failed, 0, Double.NaN, graphIdentity(graph), failed.message, spatialFlowContract = spatialContract)
+            }
+        }
+        terminals += lakeIdByTerminalChild.keys
         val expectedByTerminal = linkedMapOf<Int, Double>()
         outgoingTransfers.sortedBy { it.id }.forEach { transfer ->
             val child = portChildByTransferId.getValue(transfer.id)
@@ -273,10 +294,19 @@ object RegionalTerrainGenerator {
         for (anchor in zoneAnchorByChild.distinct()) {
             val parentStart = parentCellByAnchor[anchor]
             if (parentStart !in receiver.indices) continue
+            if (graph.floodedLakeByCell.containsKey(parentStart)) {
+                expectedTerminalByAnchor[anchor] = childFor(parentStart)
+                continue
+            }
             var parent = parentStart
             val seen = hashSetOf<Int>()
             while (parent in receiver.indices && seen.add(parent)) {
                 val next = receiver[parent]
+                val lakeDestination = graph.floodedLakeByCell[next]?.removePrefix("lake-node:")
+                if (lakeDestination != null && partition.ownership.owner(next) == bounds.id) {
+                    expectedTerminalByAnchor[anchor] = childFor(next)
+                    break
+                }
                 if (!world.fields.landMask[parent / size][parent % size] || next !in receiver.indices ||
                     partition.ownership.owner(next) != bounds.id || !world.fields.landMask[next / size][next % size]) {
                     val exit = outgoingTransfers.firstOrNull { it.fromCell == parent }
@@ -288,6 +318,7 @@ object RegionalTerrainGenerator {
                 parent = next
             }
         }
+        lakeIdByTerminalChild.keys.forEach { lakeCell -> expectedTerminalByAnchor[lakeCell] = lakeCell }
         val expectedTerminalByChild = IntArray(count) { child -> expectedTerminalByAnchor[zoneAnchorByChild[child]] ?: -1 }
         if (expectedTerminalByChild.any { it < 0 }) {
             val message = "Authoritative L0 destination is unavailable for one or more L1 catchments"
@@ -813,18 +844,28 @@ object RegionalTerrainGenerator {
                 markTerminal()
                 continue
             }
+            // Standing-water interiors collapse to one logical lake node; their parent D8
+            // receivers are not terrestrial L1 edges.
+            if (graph.floodedLakeByCell.containsKey(parentCell)) continue
             val nextParent = receiver[parentCell]
             if (nextParent !in receiver.indices) {
                 markTerminal()
                 continue
             }
-            if (graph.floodedLakeByCell.containsKey(nextParent) || graph.lakeOwnershipByCell.containsKey(nextParent)) {
-                val failure = RegionalDrainageResult("UNSATISFIED_CONSTRAINTS", IntArray(count) { -2 }, originalElevation.copyOf(),
-                    DoubleArray(count), terminals, emptySet(), 0.0, DoubleArray(count), Double.NaN,
-                    "Parent route enters an unsupported lake at cell $nextParent")
-                return RegionalTerrainResult("UNSUPPORTED_LAKE_CASE", bounds.id, bounds, cellSizeM, width, height,
-                    parentElevation, originalElevation, originalElevation.copyOf(), precipitation, losses, localRunoff,
-                    failure, 0, Double.NaN, graphIdentity(graph), failure.message, spatialFlowContract = spatialContract)
+            if (graph.floodedLakeByCell.containsKey(nextParent)) {
+                if (partition.ownership.owner(nextParent) != bounds.id) {
+                    markTerminal()
+                    continue
+                }
+                val lakeChild = childFor(nextParent)
+                if (fromChild != lakeChild) {
+                    if (expectedTerminalByChild[fromChild] != lakeChild || expectedTerminalByChild[lakeChild] != lakeChild) {
+                        conflict = "Parent route $parentCell->$nextParent does not terminate at its authoritative lake child"
+                        continue
+                    }
+                    connectPath(fromChild, lakeChild, lakeChild, "lake-inflow:$parentCell:$nextParent")
+                }
+                continue
             }
             if (partition.ownership.owner(nextParent) != bounds.id || !world.fields.landMask[nextParent / size][nextParent % size]) {
                 markTerminal()
@@ -1073,7 +1114,10 @@ object RegionalTerrainGenerator {
         val totalIncoming = imported.values.sum()
         val totalOut = terminals.sumOf { drainage.accumulationM3PerYear.getOrElse(it) { 0.0 } }
         val residual = if (flowMeasured) totalIncoming + localRunoff.sum() - totalOut else Double.NaN
-        val graphSourcesByCell = graph.sources.filter { it.physicalCellId != null }
+        // Lake precipitation is physically attributed to the same parent cell, but enters
+        // the global graph at the logical lake node. Compare only terrestrial cell sources
+        // against the terrestrial runoff routed through this regional D8 graph.
+        val graphSourcesByCell = graph.sources.filter { it.physicalCellId != null && it.nodeId.startsWith("cell:") }
             .filter { partition.ownership.owner(it.physicalCellId!!) == bounds.id }
             .groupBy { it.physicalCellId!! }.mapValues { (_, terms) -> terms.sumOf { it.annualVolumeM3 } }
         val graphLossesByCell = graph.losses.filter { it.nodeId.startsWith("cell:") }
@@ -1083,9 +1127,8 @@ object RegionalTerrainGenerator {
         val sourceDiscrepancy = physicalInventory.asSequence().filter { partition.ownership.owner(it.cell) == bounds.id }
             .sumOf { item ->
                 val expected = (graphSourcesByCell[item.cell] ?: 0.0) - (graphLossesByCell[item.cell] ?: 0.0)
-                val actual = (item.precipitationM3PerYear - item.lakePrecipitationM3PerYear) -
-                    (item.lossesM3PerYear - item.lakeLossesM3PerYear)
-                kotlin.math.abs(actual - expected)
+                val terms = PhysicalWaterTermSplitter.split(item)
+                kotlin.math.abs(terms.landNetRunoffM3PerYear - expected)
             }
         val destinationDiagnostic = if (drainage.status == "PASS") null else {
             fun terminal(start: Int): Int? {
@@ -1174,15 +1217,30 @@ object RegionalTerrainGenerator {
                     last.conditionedElevationM >= drainage.conditionedElevationM.getOrElse(route.terminalChildCell) { Double.POSITIVE_INFINITY } + .009
                 } == true
         }
+        val lakeInflowByTerminalCell = lakeIdByTerminalChild.keys.sorted().associateWith { cell ->
+            drainage.accumulationM3PerYear.getOrElse(cell) { 0.0 }
+        }
+        val lakeInflowByLake = lakeIdByTerminalChild.entries.groupBy({ it.value }, { it.key })
+            .mapValues { (_, cells) -> cells.sumOf { lakeInflowByTerminalCell[it] ?: 0.0 } }
+        val regionalLakeGraph = buildRegionalLakeGraph(drainage, lakeIdByTerminalChild, lakeInflowByTerminalCell)
+        val lakeGraphValidation = RegionalLakeGraphValidator.validate(regionalLakeGraph)
+        val fractionalFootprintsValid = refinedLakeFootprints.values.all { it.geometryValid }
+        val shorelineQualified = refinedLakeFootprints.isEmpty() // fractional coverage alone does not define a unique shoreline polyline
         val accepted = drainage.status == "PASS" && discrepancy <= 1.0 && portDiscrepancy <= 1.0 &&
-            kotlin.math.abs(residual) <= 1.0 && sourceDiscrepancy <= 1.0 && duplicateOutputCell == null && connectorElevationValid
+            kotlin.math.abs(residual) <= 1.0 && sourceDiscrepancy <= 1.0 && duplicateOutputCell == null && connectorElevationValid &&
+            lakeGraphValidation.valid && fractionalFootprintsValid && shorelineQualified
         val status = when {
             accepted -> "PASS"
+            !fractionalFootprintsValid -> "UNSATISFIED_LAKE_FOOTPRINT"
+            !shorelineQualified -> "UNSUPPORTED_LAKE_SHORELINE"
             duplicateOutputCell != null -> "UNSUPPORTED_PHYSICAL_PORTS"
             else -> "UNSATISFIED_CONSTRAINTS"
         }
         val message = if (status == "PASS") null else listOfNotNull(drainage.message,
             destinationDiagnostic,
+            lakeGraphValidation.issues.takeIf { it.isNotEmpty() }?.joinToString("; "),
+            if (!fractionalFootprintsValid) "Fractional flooded-area footprint exceeds the declared area contract" else null,
+            if (!shorelineQualified) "Fractional flooded coverage does not define a validated vector shoreline" else null,
             duplicateOutputCell?.let { "Distinct outgoing ports ${it.crossingIds} share L1 terminal cell ${it.rasterCell}" },
             if (!connectorElevationValid) "Adaptive connector elevation profile is invalid or exceeds its shared boundary constraint" else null,
             "Boundary discrepancy=$discrepancy m³/year", "Port discrepancy=$portDiscrepancy m³/year", "Regional residual=$residual m³/year",
@@ -1219,7 +1277,32 @@ object RegionalTerrainGenerator {
             expectedTerminalByChild = expectedTerminalByChild.copyOf(),
             adaptiveRefinementPatches = adaptivePatches.toList(), adaptiveFlowPaths = adaptiveFlowPaths.toList(),
             typedAdaptiveConnectorRoutes = typedAdaptiveConnectorRoutes.toList(),
-            sharedBoundaryElevationByCrossing = sharedBoundaryElevationByCrossing.toMap())
+            sharedBoundaryElevationByCrossing = sharedBoundaryElevationByCrossing.toMap(),
+            lakeInflowByTerminalCellM3PerYear = lakeInflowByTerminalCell,
+            lakeInflowByLakeM3PerYear = lakeInflowByLake,
+            regionalLakeGraph = regionalLakeGraph,
+            refinedLakeFootprints = refinedLakeFootprints)
+    }
+
+    private fun buildRegionalLakeGraph(
+        drainage: RegionalDrainageResult,
+        lakeIdByTerminalChild: Map<Int, String>,
+        lakeInflowByTerminalCell: Map<Int, Double>
+    ): RegionalLakeGraph {
+        val cellCount = drainage.downstream.size
+        val nodes = (0 until cellCount).map { "cell:$it" }.toMutableSet()
+        lakeIdByTerminalChild.values.forEach { nodes += "lake-node:$it" }
+        val edges = mutableListOf<RegionalLakeGraphEdge>()
+        for (from in 0 until cellCount) {
+            val to = drainage.downstream[from]
+            if (to >= 0) edges += RegionalLakeGraphEdge("land:$from:$to", "cell:$from", "cell:$to",
+                RegionalLakeEdgeKind.LAND_DRAINAGE, drainage.accumulationM3PerYear.getOrElse(from) { 0.0 })
+        }
+        lakeIdByTerminalChild.toSortedMap().forEach { (child, lakeId) ->
+            edges += RegionalLakeGraphEdge("shoreline:$lakeId:$child", "cell:$child", "lake-node:$lakeId",
+                RegionalLakeEdgeKind.SHORELINE_INFLOW, lakeInflowByTerminalCell[child] ?: 0.0)
+        }
+        return RegionalLakeGraph(nodes, edges)
     }
 
     private fun childLine(start: Int, end: Int, width: Int): IntArray {
