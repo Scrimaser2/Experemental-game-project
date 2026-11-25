@@ -79,6 +79,32 @@ data class RegionalCellPhysicalTerms(
     val lakeId: String?
 )
 
+/** Immutable regional view of one authoritative logical lake. Fragments never own a water level. */
+data class RegionalLakeContract(
+    val lakeId: String,
+    val authoritativeSurfaceElevationM: Double,
+    val parentCellFloodedFractions: Map<Int, Double>,
+    val physicalParentCells: Set<Int>,
+    val parentCellOwnership: Map<Int, RegionId>,
+    val lakePrecipitationM3PerYear: Double,
+    val lakeLossesM3PerYear: Double,
+    val incomingLakeEdges: List<EffectiveFlowEdge>,
+    val outgoingLakeEdges: List<EffectiveFlowEdge>,
+    val spillwayParentCells: Pair<Int, Int>?,
+    val terminal: Boolean,
+    val upstreamLakeIds: Set<String>,
+    val downstreamLakeIds: Set<String>
+) {
+    init {
+        require(lakeId.isNotBlank())
+        require(authoritativeSurfaceElevationM.isFinite())
+        require(parentCellFloodedFractions.values.all { it.isFinite() && it in 0.0..1.0 })
+        require(lakePrecipitationM3PerYear.isFinite() && lakePrecipitationM3PerYear >= 0.0)
+        require(lakeLossesM3PerYear.isFinite() && lakeLossesM3PerYear >= 0.0)
+        require(physicalParentCells.containsAll(parentCellFloodedFractions.keys))
+    }
+}
+
 data class RegionalHydrologyContract(
     val region: RegionId,
     val physicalBoundaryConstraints: List<PhysicalBoundaryTransfer>,
@@ -98,7 +124,9 @@ data class RegionalHydrologyContract(
     val parentDrainageDestinations: Map<Int, Int> = emptyMap(),
     val physicalTermsByParentCell: List<RegionalCellPhysicalTerms> = emptyList(),
     val spillwayGeometry: Map<String, Pair<Int, Int>> = emptyMap(),
-    val localNetRunoffBudgetM3PerYear: Double = 0.0
+    val localNetRunoffBudgetM3PerYear: Double = 0.0,
+    /** Regional physical fragments referencing global logical lake contracts. */
+    val regionalLakes: Map<String, RegionalLakeContract> = emptyMap()
 )
 
 data class RegionalPartitionResult(
@@ -144,6 +172,24 @@ data class RegionalPartitionResult(
             RegionalCellPhysicalTerms(item.cell, item.precipitationM3PerYear, item.lossesM3PerYear,
                 dryP - dryLoss, item.floodedFraction, item.lakeId)
         }
+        val lakeContracts = lakeIds.sorted().associateWith { lakeId ->
+            val nodeId = "lake-node:$lakeId"
+            val equilibrium = graph.lakeEquilibria.single { it.lakeNodeId == nodeId }
+            val physicalItems = physicalInventory.filter { ownership.owner(it.cell) == region && it.lakeId == lakeId }
+            val lakeEdges = graph.edges.filter { it.from == nodeId || it.to == nodeId }
+            val outgoing = lakeEdges.filter { it.from == nodeId }
+            val incoming = lakeEdges.filter { it.to == nodeId }
+            val spill = graph.spillwayByLakeNode[nodeId]
+            val relatedLakeIds = graph.lakeEquilibria.map { it.lakeNodeId }.toSet()
+            val upstream = incoming.mapNotNull { edge -> edge.from.takeIf { it in relatedLakeIds }?.removePrefix("lake-node:") }.toSet()
+            val downstream = outgoing.mapNotNull { edge -> edge.to.takeIf { it in relatedLakeIds }?.removePrefix("lake-node:") }.toSet()
+            RegionalLakeContract(lakeId, equilibrium.surfaceElevationM,
+                physicalItems.filter { it.floodedFraction > 0.0 }.associate { it.cell to it.floodedFraction },
+                physicalItems.map { it.cell }.toSet(), physicalItems.associate { it.cell to region },
+                physicalItems.sumOf { it.lakePrecipitationM3PerYear },
+                physicalItems.sumOf { it.lakeLossesM3PerYear }, incoming, outgoing, spill,
+                nodeId in graph.terminals, upstream, downstream)
+        }
         fun selected(values: DoubleArray): Map<Int, Double> = if (values.size == ownership.byCell.size)
             parentCells.associateWith { values[it] } else emptyMap()
         return RegionalHydrologyContract(region,
@@ -161,7 +207,8 @@ data class RegionalPartitionResult(
             Collections.unmodifiableMap(LinkedHashMap(destinations)),
             Collections.unmodifiableList(ArrayList(terms)),
             Collections.unmodifiableMap(graph.spillwayByLakeNode.filterKeys { it.removePrefix("lake-node:") in lakeIds }),
-            terms.sumOf { it.netRunoffM3PerYear })
+            terms.sumOf { it.netRunoffM3PerYear },
+            Collections.unmodifiableMap(LinkedHashMap(lakeContracts)))
     }
 }
 
