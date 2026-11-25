@@ -908,9 +908,140 @@ object RegionalTerrainGenerator {
         val fixed = mandatory.filterKeys { it !in terminals }
         val duplicateOutputCell = SpatialTransferProjector.validateDistinctOutgoingPortCells(
             outgoingSpatialPorts.map { it to crossingChild.getValue(it.crossingId) }).firstOrNull()
-        val resolvedDrainage = RegionalDrainageResolver.resolve(width, height, originalElevation, localRunoff, terminals,
+        val (alignedTransitTerminals, alignedTransitAnchors) = AdaptiveRegionalRefinement.alignTypedTransitTerminals(
+            expectedTerminalByChild, zoneAnchorByChild, localRunoff, imported,
+            physicalSourceParentsByChild.indices.filterTo(linkedSetOf()) { physicalSourceParentsByChild[it].isNotEmpty() },
+            typedAdaptiveConnectorRoutes)
+        alignedTransitTerminals.copyInto(expectedTerminalByChild)
+        alignedTransitAnchors.copyInto(zoneAnchorByChild)
+        var resolvedDrainage = RegionalDrainageResolver.resolve(width, height, originalElevation, localRunoff, terminals,
             fixed, imported, config.riverThresholdM3PerYear, 1.0, config.maxConditioningM,
             zoneAnchorByChild, expectedTerminalByChild)
+        var adaptiveLocalSourceRouteDiagnostic: String? = null
+        fun resolvedTerminal(start: Int): Int {
+            var at = start
+            val seen = hashSetOf<Int>()
+            while (at in resolvedDrainage.downstream.indices && seen.add(at)) {
+                val next = resolvedDrainage.downstream[at]
+                if (next < 0) return at
+                at = next
+            }
+            return -1
+        }
+        // If a weighted local source enters the transit-only coarse branch, route that source
+        // through its own 4x corridor to the authoritative outlet and inject its volume once.
+        // Transit water remains at the typed connector's separate terminal.
+        if (resolvedDrainage.downstream.all { it >= -1 } && typedAdaptiveConnectorRoutes.isNotEmpty()) {
+            var localRouteAttempt = 0
+            while (localRouteAttempt++ < 16) {
+                val sourceCell = physicalSourceParentsByChild.indices.asSequence()
+                    .filter { localRunoff[it] > 1.0 && physicalSourceParentsByChild[it].isNotEmpty() }
+                    .sorted().firstOrNull { cell -> resolvedTerminal(cell) != expectedTerminalByChild[cell] }
+                    ?: break
+                val observedTerminal = resolvedTerminal(sourceCell)
+                val selectedParents = physicalSourceParentsByChild[sourceCell].filter { parent ->
+                    val destination = expectedTerminalByAnchor[parentToChild[parent]] ?: -1
+                    destination >= 0 && destination != observedTerminal
+                }.sorted()
+                if (selectedParents.isEmpty()) break
+                val target = expectedTerminalByAnchor[parentToChild[selectedParents.first()]] ?: break
+                val parents = selectedParents.filter { expectedTerminalByAnchor[parentToChild[it]] == target }
+                val contributions = parents.mapNotNull { parent ->
+                    physicalTermsByChildParent[sourceCell][parent]?.let { parent to it }
+                }.filter { (_, terms) -> terms[0] - terms[1] > 0.0 }
+                val volume = contributions.sumOf { (_, terms) -> (terms[0] - terms[1]).coerceAtLeast(0.0) }
+                if (volume <= 1.0 || target !in terminals || volume > localRunoff[sourceCell] + 1.0) break
+
+                val fineWidth = width * 4; val fineHeight = height * 4; val fineSize = cellSizeM / 4.0
+                val fineElevation = DoubleArray(fineWidth * fineHeight)
+                val allowed = BooleanArray(fineElevation.size)
+                val startX = bounds.minX + (sourceCell % width + .5) * cellSizeM
+                val startY = bounds.minY + (sourceCell / width + .5) * cellSizeM
+                val targetX = bounds.minX + (target % width + .5) * cellSizeM
+                val targetY = bounds.minY + (target / width + .5) * cellSizeM
+                fun corridorDistance(x: Double, y: Double): Double {
+                    val dx = targetX - startX; val dy = targetY - startY
+                    val length2 = dx * dx + dy * dy
+                    val t = if (length2 == 0.0) 0.0 else (((x - startX) * dx + (y - startY) * dy) / length2).coerceIn(0.0, 1.0)
+                    return kotlin.math.hypot(x - (startX + t * dx), y - (startY + t * dy)) / cellSizeM
+                }
+                for (fy in 0 until fineHeight) for (fx in 0 until fineWidth) {
+                    val fine = fy * fineWidth + fx
+                    val coarse = (fy / 4) * width + fx / 4
+                    val x = bounds.minX + (fx + .5) * fineSize
+                    val y = bounds.minY + (fy + .5) * fineSize
+                    if (corridorDistance(x, y) > 4.0) continue
+                    val anchorParent = parentCellByAnchor[zoneAnchorByChild[coarse]]
+                    if (anchorParent !in 0 until size * size || !world.fields.landMask[anchorParent / size][anchorParent % size]) continue
+                    fineElevation[fine] = HierarchyPhase3A.sampleTerrain(world, x, y,
+                        config.detail2KmPeakAmplitudeM, config.detail1KmPeakAmplitudeM)
+                    allowed[fine] = true
+                }
+                fun fineIndex(x: Double, y: Double): Int {
+                    val fx = kotlin.math.round((x - bounds.minX) / fineSize - .5).toInt().coerceIn(0, fineWidth - 1)
+                    val fy = kotlin.math.round((y - bounds.minY) / fineSize - .5).toInt().coerceIn(0, fineHeight - 1)
+                    return fy * fineWidth + fx
+                }
+                val startFine = fineIndex(startX, startY); val targetFine = fineIndex(targetX, targetY)
+                allowed[startFine] = true; allowed[targetFine] = true
+                val sourceId = "local-source:$sourceCell:$target:${parents.joinToString("+")}"
+                val route = AdaptiveRegionalRefinement.routeTypedConnector(
+                    crossingId = sourceId, crossingX_M = startX, crossingY_M = startY,
+                    bounds = bounds, width = width, height = height, cellSizeM = cellSizeM,
+                    terminalChildCell = target, terminalElevationM = conditioningReferenceElevationM[target],
+                    volumeM3PerYear = volume, fineElevationM = fineElevation, allowedFineCells = allowed,
+                    maxConditioningM = config.maxConditioningM,
+                    crossingOriginalElevationM = HierarchyPhase3A.sampleTerrain(world, startX, startY,
+                        config.detail2KmPeakAmplitudeM, config.detail1KmPeakAmplitudeM))
+                if (route == null) {
+                    adaptiveLocalSourceRouteDiagnostic = "No bounded fine route for local source child=$sourceCell outlet=$target parents=${parents.joinToString()}; actualCoarseOutlet=$observedTerminal"
+                    break
+                }
+                val endPointIsInTarget = route.vertices.lastOrNull()?.let { vertex ->
+                    vertex.xM >= bounds.minX + (target % width) * cellSizeM &&
+                        vertex.xM <= bounds.minX + (target % width + 1) * cellSizeM &&
+                        vertex.yM >= bounds.minY + (target / width) * cellSizeM &&
+                        vertex.yM <= bounds.minY + (target / width + 1) * cellSizeM
+                } ?: false
+                if (!endPointIsInTarget) {
+                    adaptiveLocalSourceRouteDiagnostic = "Fine route for local source child=$sourceCell does not transition into outlet child=$target"
+                    break
+                }
+                localRunoff[sourceCell] = (localRunoff[sourceCell] - volume).coerceAtLeast(0.0)
+                localRunoff[target] += volume
+                parents.forEach { parent ->
+                    physicalSourceParentsByChild[sourceCell].remove(parent)
+                    physicalSourceParentsByChild[target].add(parent)
+                }
+                val remainingSourceVolume = physicalSourceParentsByChild[sourceCell].sumOf { parent ->
+                    (physicalTermsByChildParent[sourceCell][parent]?.let { it[0] - it[1] } ?: 0.0).coerceAtLeast(0.0)
+                }
+                if (localRunoff[sourceCell] <= 1.0 && remainingSourceVolume <= 1.0) {
+                    expectedTerminalByChild[sourceCell] = observedTerminal
+                    zoneAnchorByChild[sourceCell] = observedTerminal
+                }
+                typedAdaptiveConnectorRoutes += route
+                resolvedDrainage = RegionalDrainageResolver.resolve(width, height, originalElevation, localRunoff, terminals,
+                    fixed, imported, config.riverThresholdM3PerYear, 1.0, config.maxConditioningM,
+                    zoneAnchorByChild, expectedTerminalByChild)
+                if (resolvedDrainage.status != "PASS") break
+            }
+        }
+        if (resolvedDrainage.downstream.all { it >= -1 }) {
+            val resolvedTerminals = IntArray(count) { resolvedTerminal(it) }
+            val activeSourceCells = physicalSourceParentsByChild.indices
+                .filterTo(linkedSetOf()) { physicalSourceParentsByChild[it].isNotEmpty() }
+            val protectedCells = (terminals + expectedByTerminal.keys + crossingChild.values + imported.keys).toSet()
+            val reconciled = AdaptiveRegionalRefinement.reconcileDryCellDestinations(
+                expectedTerminalByChild, resolvedTerminals, localRunoff, imported,
+                resolvedDrainage.accumulationM3PerYear, activeSourceCells, protectedCells)
+            reconciled.copyInto(expectedTerminalByChild)
+            val (alignedTerminals, alignedAnchors) = AdaptiveRegionalRefinement.alignTypedTransitTerminals(
+                expectedTerminalByChild, zoneAnchorByChild, localRunoff, imported, activeSourceCells,
+                typedAdaptiveConnectorRoutes)
+            alignedTerminals.copyInto(expectedTerminalByChild)
+            alignedAnchors.copyInto(zoneAnchorByChild)
+        }
         val sharedProfileElevation = resolvedDrainage.conditionedElevationM.copyOf()
         spatialPorts.filter { it.destinationRegion == bounds.id }.sortedBy { it.crossingId }.forEach { port ->
             val shared = sharedBoundaryElevationByCrossing[port.crossingId] ?: return@forEach
@@ -974,10 +1105,30 @@ object RegionalTerrainGenerator {
             mismatch?.let { cell ->
                 val expectedTerminal = expectedTerminalByChild[cell]
                 val actualTerminal = terminal(cell)
+                fun trace(start: Int): List<Int> {
+                    val path = mutableListOf<Int>()
+                    val seen = hashSetOf<Int>()
+                    var at = start
+                    while (at in drainage.downstream.indices && seen.add(at) && path.size <= drainage.downstream.size) {
+                        path += at
+                        val next = drainage.downstream[at]
+                        if (next < 0) break
+                        at = next
+                    }
+                    return path
+                }
                 val expectedParents = physicalInventory.filter { item ->
                     partition.ownership.owner(item.cell) == bounds.id && item.precipitationM3PerYear > item.lossesM3PerYear &&
                         expectedTerminalByAnchor[parentToChild[item.cell]] == expectedTerminal
                 }.map { it.cell }.toSet()
+                val parentRoutes = expectedParents.sorted().joinToString(";") { parent ->
+                    val anchor = parentToChild[parent]
+                    "$parent@$anchor=>${expectedTerminalByAnchor[anchor]}/actual:${terminal(anchor)}"
+                }
+                val observedPath = trace(cell).joinToString(";") { child ->
+                    val next = drainage.downstream[child]
+                    "$child>${if (next < 0) "TERM" else next}${if (mandatory[child] == next) "!" else ""}"
+                }
                 val actualParents = physicalInventory.filter { item ->
                     partition.ownership.owner(item.cell) == bounds.id && item.precipitationM3PerYear > item.lossesM3PerYear &&
                         actualTerminal != null && terminal(parentToChild[item.cell]) == actualTerminal
@@ -992,7 +1143,10 @@ object RegionalTerrainGenerator {
                     at = to
                 }
                 "Destination mismatch child=$cell expectedTerminal=$expectedTerminal actualTerminal=$actualTerminal " +
+                    "localRunoff=${localRunoff.getOrElse(cell) { Double.NaN }} importedFlow=${imported[cell] ?: 0.0} " +
+                    "zoneAnchor=${zoneAnchorByChild.getOrElse(cell) { -1 }} physicalSources=${physicalSourceParentsByChild.getOrElse(cell) { emptySet() }.sorted()} " +
                     "expectedParentSources=${expectedParents.sorted()} actualParentSources=${actualParents.sorted()} " +
+                    "sourceRoutes=[$parentRoutes] actualPath=[$observedPath] " +
                     "unexpectedParentSources=${(actualParents - expectedParents).sorted()} " +
                     "missingParentSources=${(expectedParents - actualParents).sorted()} firstIncompatibleChildEdge=${incompatible ?: "NONE"}"
             }

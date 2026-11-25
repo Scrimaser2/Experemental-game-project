@@ -33,7 +33,7 @@ object TerrainHierarchyPhase3A2bReplay {
         val selectedCases = caseFilter?.let { wanted -> cases.filter { it in wanted } } ?: cases
         require(!out.exists() || out.isDirectory) { "Output path must be a directory: $out" }
         out.mkdirs()
-        val rows = mutableListOf("seed,transfer_id,region,role,status,annual_volume_m3_y,actual_port_discrepancy_m3_y,regional_residual_m3_y,conditioning_m,conditioning_mode,fill_conditioning_m,breach_candidate_m,conditioning_max_cell,mandatory_connections,transit_path_cells,adaptive_connector_vertex_count,adaptive_connector_path,adaptive_connector_conditioning_m,ablation_no_mandatory_m,ablation_no_anchors_m,conditioning_origin,contract_hash,route_hash,deterministic_three_orders,message")
+        val rows = mutableListOf("seed,transfer_id,region,role,status,annual_volume_m3_y,actual_port_discrepancy_m3_y,regional_residual_m3_y,conditioning_m,conditioning_mode,fill_conditioning_m,breach_candidate_m,conditioning_max_cell,mandatory_connections,transit_path_cells,adaptive_connector_vertex_count,adaptive_connector_path,adaptive_connector_conditioning_m,ablation_no_mandatory_m,ablation_no_anchors_m,conditioning_origin,contract_hash,route_hash,deterministic_three_orders,message,adaptive_local_source_route_count,adaptive_local_source_route_volumes_m3_y,adaptive_local_source_route_paths")
         val crossElevationRows = mutableListOf("seed,transfer_id,crossing_id,x_m,y_m,upstream_region,downstream_region,original_upstream_crossing_m,original_downstream_crossing_m,conditioned_upstream_crossing_m,conditioned_downstream_crossing_m,upstream_connector_profile_m,downstream_connector_profile_m,max_elevation_discontinuity_m,flow_direction,conditioning_delta_upstream_m,conditioning_delta_downstream_m,connector_geometry_status,stitched_validation_status")
         selectedCases.groupBy({ it.first }, { it.second }).toSortedMap().forEach { (seed, transferIds) ->
             val hydrologyConfig = HydrologyConfig()
@@ -46,7 +46,7 @@ object TerrainHierarchyPhase3A2bReplay {
             transferIds.forEach { transferId ->
                 val transfer = transferById[transferId]
                 if (transfer == null) {
-                    rows += listOf(seed, transferId, "", "MISSING_TRANSFER", "UNSUPPORTED", "", "", "", "", "", "", "", "", "", "", "0", "", "0", "NOT_COMPARABLE", "NOT_COMPARABLE", "", "", "", "false", "transfer absent from authoritative partition").joinToString(",") { csv(it.toString()) }
+                    rows += listOf(seed, transferId, "", "MISSING_TRANSFER", "UNSUPPORTED", "", "", "", "", "", "", "", "", "", "", "0", "", "0", "NOT_COMPARABLE", "NOT_COMPARABLE", "", "", "", "false", "transfer absent from authoritative partition", "0", "", "").joinToString(",") { csv(it.toString()) }
                     return@forEach
                 }
                 val projected = SpatialTransferProjector.project(listOf(transfer))
@@ -188,6 +188,17 @@ object TerrainHierarchyPhase3A2bReplay {
                         route.vertices.map { kotlin.math.abs(it.conditionedElevationM - it.originalElevationM) } +
                             kotlin.math.abs(route.crossingConditionedElevationM - route.crossingOriginalElevationM)
                     }.maxOrNull() ?: 0.0
+                    val localSourceRoutes = result.typedAdaptiveConnectorRoutes
+                        .filter { it.crossingId.startsWith("local-source:") }
+                        .sortedBy { it.crossingId }
+                    val localSourceRouteVolumes = localSourceRoutes.joinToString("|") {
+                        "${it.crossingId}:${it.volumeM3PerYear}"
+                    }
+                    val localSourceRoutePaths = localSourceRoutes.joinToString("|") { route ->
+                        "${route.crossingId}:" + route.vertices.joinToString(";") {
+                            "${it.id.coarseCell}/${it.id.level}/${it.id.subcell}"
+                        } + "->${route.terminalChildCell}"
+                    }
                     val deterministic = routeHash == hashResult(reverseResults.getValue(region)) &&
                         routeHash == hashResult(randomizedResults.getValue(region))
                     val maximumRaiseCell = result.conditionedElevationM.indices.maxByOrNull {
@@ -230,16 +241,17 @@ object TerrainHierarchyPhase3A2bReplay {
                         adaptiveVertices.toString(), adaptivePath, adaptiveConditioning.toString(),
                         noMandatoryConditioning?.toString() ?: "NOT_COMPARABLE", noAnchorsConditioning?.toString() ?: "NOT_COMPARABLE",
                         conditioningOrigin, hashContract(regionalContract, projectionHash), routeHash, deterministic.toString(),
-                        result.message.orEmpty()).joinToString(",") { csv(it) }
+                        result.message.orEmpty(), localSourceRoutes.size.toString(), localSourceRouteVolumes,
+                        localSourceRoutePaths).joinToString(",") { csv(it) }
                 }
                 writeStitchedMap(File(out, "seed-$seed-${transferId.replace(':', '-')}-stitched.png"), transfer, projected, results, 250)
             }
         }
         File(out, "transit-replay.csv").writeText(rows.joinToString("\n") + "\n")
         File(out, "cross-region-elevation.csv").writeText(crossElevationRows.joinToString("\n") + "\n")
-        File(out, "README.md").writeText("""# Phase 3A.2c conflict-aware transit replay
+        File(out, "README.md").writeText("""# Phase 3A.2d adaptive transit qualification replay
 
-This diagnostic replays the nine prescribed physical parent transfers plus the four requested conflict transfers and the seed 229668 colliding-port case, at 16 km / 250 m with the existing terrain detail configuration. Each CSV row is one touched spatial region. Ownership transfers remain the authoritative accounting edges; transit ports are projected from ordered physical crossings. `contract_hash` covers the complete canonical hydrology and spatial projection contracts. `route_hash` covers the downstream array, source allocation, conditioned elevation, resolved flow quantities, port geometry, and transit paths. `deterministic_three_orders` compares normal, reversed, and deterministically randomized region generation order. Conditioning columns report the selected method, fill-only maximum adjustment, and bounded breach candidate maximum. Unsupported lake and topology cases remain explicit; this replay is not a blanket qualification pass.
+This diagnostic replays the nine prescribed physical parent transfers plus the four requested conflict transfers and the seed 229668 colliding-port case, at 16 km / 250 m with the existing terrain detail configuration. Each CSV row is one touched spatial region. Ownership transfers remain the authoritative accounting edges; transit ports are projected from ordered physical crossings. `contract_hash` covers the complete canonical hydrology and spatial projection contracts. `route_hash` covers the downstream array, source allocation, conditioned elevation, resolved flow quantities, port geometry, coarse transit paths, and adaptive local-source routes. `deterministic_three_orders` compares normal, reversed, and deterministically randomized region generation order. Conditioning columns report the selected method, fill-only maximum adjustment, and bounded breach candidate maximum. Local adaptive source routes, when needed, are exported separately from transit connectors. Unsupported lake cases remain explicit.
 """)
     }
 

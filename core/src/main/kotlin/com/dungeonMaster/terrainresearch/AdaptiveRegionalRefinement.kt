@@ -161,6 +161,62 @@ object SharedBoundaryElevationResolver {
 
 /** Builds level-1 2x2 or level-2 4x4 overlays without changing the base grid or source budget. */
 object AdaptiveRegionalRefinement {
+    /** Pins an imported connector's coarse terminal only when that footprint has no local
+     * runoff owner. If unrelated runoff shares the same terminal cell, keep both destinations
+     * unresolved so the caller must refine that footprint instead of merging the flows. */
+    fun alignTypedTransitTerminals(
+        expectedTerminalByCell: IntArray,
+        zoneAnchorByCell: IntArray,
+        localRunoffM3PerYear: DoubleArray,
+        importedFlowM3PerYear: Map<Int, Double>,
+        physicalSourceCells: Set<Int>,
+        routes: List<TypedAdaptiveConnectorRoute>,
+        toleranceM3PerYear: Double = 1.0
+    ): Pair<IntArray, IntArray> {
+        val count = expectedTerminalByCell.size
+        require(zoneAnchorByCell.size == count && localRunoffM3PerYear.size == count)
+        require(toleranceM3PerYear >= 0.0 && toleranceM3PerYear.isFinite())
+        val expected = expectedTerminalByCell.copyOf()
+        val anchors = zoneAnchorByCell.copyOf()
+        routes.sortedBy { it.crossingId }.forEach { route ->
+            val cell = route.terminalChildCell
+            if (cell !in 0 until count || cell in physicalSourceCells ||
+                localRunoffM3PerYear[cell] > toleranceM3PerYear ||
+                (importedFlowM3PerYear[cell] ?: 0.0) + toleranceM3PerYear < route.volumeM3PerYear) return@forEach
+            expected[cell] = cell
+            anchors[cell] = cell
+        }
+        return expected to anchors
+    }
+
+    /** Reconciles only dry, source-free coarse cells to the terminal their resolved graph uses.
+     * Active runoff, imported flow, source ownership, and physical ports are never rewritten. */
+    fun reconcileDryCellDestinations(
+        authoritativeTerminalByCell: IntArray,
+        resolvedTerminalByCell: IntArray,
+        localRunoffM3PerYear: DoubleArray,
+        importedFlowM3PerYear: Map<Int, Double>,
+        accumulatedFlowM3PerYear: DoubleArray,
+        physicalSourceCells: Set<Int>,
+        protectedCells: Set<Int>,
+        toleranceM3PerYear: Double = 1.0
+    ): IntArray {
+        val count = authoritativeTerminalByCell.size
+        require(resolvedTerminalByCell.size == count && localRunoffM3PerYear.size == count &&
+            accumulatedFlowM3PerYear.size == count)
+        require(toleranceM3PerYear >= 0.0 && toleranceM3PerYear.isFinite())
+        val result = authoritativeTerminalByCell.copyOf()
+        for (cell in 0 until count) {
+            if (resolvedTerminalByCell[cell] < 0 || resolvedTerminalByCell[cell] == result[cell] ||
+                cell in physicalSourceCells || cell in protectedCells) continue
+            if (localRunoffM3PerYear[cell] > toleranceM3PerYear ||
+                (importedFlowM3PerYear[cell] ?: 0.0) > toleranceM3PerYear ||
+                accumulatedFlowM3PerYear[cell] > toleranceM3PerYear) continue
+            result[cell] = resolvedTerminalByCell[cell]
+        }
+        return result
+    }
+
     fun coarseNode(coarseCell: Int, xM: Double, yM: Double, cellSizeM: Double, elevationM: Double) =
         RefinedNode(RefinedCellId(coarseCell, 0, 0), xM, yM, cellSizeM, elevationM,
             0.0, 0.0, 0.0, emptyList())

@@ -134,6 +134,35 @@ class AdaptiveRegionalRefinementTest {
             terminal.otherTerminalDischargeM3PerYear, 1e-9)
     }
 
+    @Test fun `dry zero flow cells adopt resolved outlet without moving active sources`() {
+        val reconciled = AdaptiveRegionalRefinement.reconcileDryCellDestinations(
+            authoritativeTerminalByCell = intArrayOf(4, 4, 2, 4),
+            resolvedTerminalByCell = intArrayOf(2, 2, 2, 2),
+            localRunoffM3PerYear = doubleArrayOf(0.0, 0.0, 0.0, 3.0),
+            importedFlowM3PerYear = mapOf(3 to 4.0),
+            accumulatedFlowM3PerYear = doubleArrayOf(0.0, 2.0, 9.0, 3.0),
+            physicalSourceCells = setOf(1),
+            protectedCells = setOf(2)
+        )
+        assertArrayEquals(intArrayOf(2, 4, 2, 4), reconciled)
+    }
+
+    @Test fun `typed transit outlet is aligned only when its coarse footprint has no local source`() {
+        val route = TypedAdaptiveConnectorRoute("crossing:transit", 0.0, 0.0, 2, 100.0,
+            10.0, 10.0, listOf(AdaptiveConnectorVertex(RefinedCellId(2, 2, 0), 10.0, 10.0, 9.0, 9.0)))
+        val separated = AdaptiveRegionalRefinement.alignTypedTransitTerminals(
+            intArrayOf(4, 4, 4), intArrayOf(9, 9, 9), doubleArrayOf(0.0, 0.0, 0.0),
+            mapOf(2 to 100.0), emptySet(), listOf(route))
+        assertArrayEquals(intArrayOf(4, 4, 2), separated.first)
+        assertArrayEquals(intArrayOf(9, 9, 2), separated.second)
+
+        val collocated = AdaptiveRegionalRefinement.alignTypedTransitTerminals(
+            intArrayOf(4, 4, 4), intArrayOf(9, 9, 9), doubleArrayOf(0.0, 0.0, 50.0),
+            mapOf(2 to 100.0), setOf(2), listOf(route))
+        assertArrayEquals(intArrayOf(4, 4, 4), collocated.first)
+        assertArrayEquals(intArrayOf(9, 9, 9), collocated.second)
+    }
+
     @Test fun `fine route conditioning stays bounded and rejects an impossible coarse exit`() {
         val source = RefinedPhysicalSource(42, 100.0, 20.0, 80.0, "outlet", 0)
         val patch = AdaptiveRegionalRefinement.refine(1, 0, 0, 250.0, 10.0,

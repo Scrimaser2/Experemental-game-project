@@ -7,6 +7,7 @@ import com.dungeonMaster.generation.WorldSeed
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Test
 
 class RegionalTerrainGeneratorTest {
@@ -205,6 +206,100 @@ class RegionalTerrainGeneratorTest {
         val lakeRegion = partition.ownership.bounds.single { it.id == partition.ownership.owner(lakeCell) }
         val lakeResult = RegionalTerrainGenerator.generate(world, lakeRegion, 16_000.0, 250, graph, partition, inventory)
         assertEquals("UNSUPPORTED_LAKE_CASE", lakeResult.status)
+    }
+
+    @Test
+    fun `seed 285101 routes local source and imported transit to separate authoritative outlets`() {
+        val seed = 285101L
+        val config = HydrologyConfig()
+        val world = WorldModelGenerator(175).generate(WorldSeed(seed), config)
+        val resolved = ConservativeHydrologyResolver.resolveTerrain(world.fields, world.hydrology, config)
+        val graph = EffectiveHydrologyGraphBuilder.fromConservative(world, resolved)
+        val inventory = ConservativeRegionPartitioner.physicalInventory(world, resolved, config)
+        val partition = ConservativeRegionPartitioner.partition(graph, inventory, 16_000.0, seed = seed)
+        val transfer = partition.physicalTransfers.single { it.id == "raster:22495:22321" }
+        val projected = SpatialTransferProjector.project(listOf(transfer))
+        val regions = projected.keys.sorted()
+        val preliminary = regions.associateWith { id ->
+            val bounds = partition.ownership.bounds.single { it.id == id }
+            RegionalTerrainGenerator.generate(world, bounds, 16_000.0, 250, graph, partition, inventory)
+        }
+
+        fun sample(result: RegionalTerrainResult, values: DoubleArray, x: Double, y: Double): Double {
+            val gx = ((x - result.bounds.minX) / result.cellSizeM - .5).coerceIn(0.0, result.width - 1.0)
+            val gy = ((y - result.bounds.minY) / result.cellSizeM - .5).coerceIn(0.0, result.height - 1.0)
+            val x0 = gx.toInt(); val y0 = gy.toInt()
+            val x1 = (x0 + 1).coerceAtMost(result.width - 1); val y1 = (y0 + 1).coerceAtMost(result.height - 1)
+            val fx = gx - x0; val fy = gy - y0
+            val a = values[y0 * result.width + x0]; val b = values[y0 * result.width + x1]
+            val c = values[y1 * result.width + x0]; val d = values[y1 * result.width + x1]
+            return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
+        }
+        val constraints = linkedMapOf<RegionId, MutableMap<String, Double>>()
+        projected.values.flatMap { it.ports }.distinctBy { it.crossingId }.forEach { port ->
+            val upstream = preliminary.getValue(port.sourceRegion)
+            val downstream = preliminary.getValue(port.destinationRegion)
+            val upPort = upstream.physicalBoundaryPorts.single { it.crossingId == port.crossingId }
+            val downPort = downstream.physicalBoundaryPorts.single { it.crossingId == port.crossingId }
+            fun center(result: RegionalTerrainResult, cell: Int) =
+                result.bounds.minX + (cell % result.width + .5) * result.cellSizeM to
+                    result.bounds.minY + (cell / result.width + .5) * result.cellSizeM
+            val upCenter = center(upstream, upPort.adjacentChildCell)
+            val downCenter = center(downstream, downPort.routingEntryChildCell)
+            val upConditioned = sample(upstream, upstream.conditionedElevationM, upCenter.first, upCenter.second)
+            val downConditioned = sample(downstream, downstream.conditionedElevationM, downCenter.first, downCenter.second)
+            val grade = minOf(.25, ((upConditioned - downConditioned) / 2.0).coerceAtLeast(0.0))
+            val shared = SharedBoundaryElevationResolver.resolve(port.crossingId, port.xM, port.yM,
+                sample(upstream, upstream.originalElevationM, port.xM, port.yM),
+                sample(downstream, downstream.originalElevationM, port.xM, port.yM), 100.0,
+                upConditioned + grade, downConditioned + grade)
+            assertTrue(shared.withinConditioningLimit)
+            constraints.getOrPut(port.sourceRegion) { linkedMapOf() }[port.crossingId] = shared.sharedConditionedM
+            constraints.getOrPut(port.destinationRegion) { linkedMapOf() }[port.crossingId] = shared.sharedConditionedM
+        }
+
+        val transitRegion = RegionId(12, 16)
+        val result = RegionalTerrainGenerator.generate(world,
+            partition.ownership.bounds.single { it.id == transitRegion }, 16_000.0, 250, graph,
+            partition, inventory, sharedBoundaryElevationByCrossing = constraints[transitRegion].orEmpty())
+        assertEquals("PASS", result.status, result.message)
+        assertTrue(kotlin.math.abs(result.drainage.regionalResidualM3PerYear) <= 1.0)
+        assertTrue(result.drainage.maximumConditioningM <= 100.0)
+
+        val parentSources = setOf(22496, 22671, 22846, 23021, 23196)
+        val expectedLocalRunoff = inventory.filter { it.cell in parentSources }
+            .sumOf { (it.precipitationM3PerYear - it.lakePrecipitationM3PerYear -
+                it.lossesM3PerYear + it.lakeLossesM3PerYear).coerceAtLeast(0.0) }
+        fun terminal(start: Int): Int {
+            var at = start; val seen = hashSetOf<Int>()
+            while (at in result.drainage.downstream.indices && seen.add(at)) {
+                val next = result.drainage.downstream[at]
+                if (next < 0) return at
+                at = next
+            }
+            return -1
+        }
+        val routedLocalSourceCells = result.physicalSourceParentsByChild.filterValues { parents ->
+            parents.any { it in parentSources }
+        }
+        assertTrue(routedLocalSourceCells.isNotEmpty())
+        assertTrue(routedLocalSourceCells.keys.all { terminal(it) == 4 },
+            "Physical source cells must retain outlet 4: ${routedLocalSourceCells.keys.associateWith(::terminal)}")
+        assertTrue(result.drainage.accumulationM3PerYear[4] + 1.0 >= expectedLocalRunoff)
+
+        val transitRoute = result.typedAdaptiveConnectorRoutes.single {
+            it.crossingId == "${transfer.id}#crossing:0"
+        }
+        assertEquals(2, transitRoute.terminalChildCell)
+        assertEquals(transfer.annualVolumeM3, transitRoute.volumeM3PerYear, 0.0)
+        assertEquals(transfer.annualVolumeM3,
+            result.importedBoundaryFlowByTransfer.getValue("${transfer.id}#crossing:0"), 0.0)
+        val localSourceSumBeforeRouting = inventory.filter { partition.ownership.owner(it.cell) == transitRegion }
+            .sumOf { it.precipitationM3PerYear - it.lossesM3PerYear }
+        assertEquals(localSourceSumBeforeRouting, result.localNetRunoffM3PerYear.sum(), 1.0)
+        assertNotNull(result.sharedBoundaryElevationByCrossing["${transfer.id}#crossing:0"])
+
+        parentSources.forEach { parent -> assertEquals(4, terminal(result.parentCellToChild.getValue(parent))) }
     }
 
     private fun RegionalTerrainResult.downstreamCount(): Int = drainage.downstream.size
