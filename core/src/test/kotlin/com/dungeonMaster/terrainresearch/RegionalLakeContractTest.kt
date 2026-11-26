@@ -51,6 +51,60 @@ class RegionalLakeContractTest {
         assertEquals(true, fragment.regionBoundaryIntersectionCount > 0)
     }
 
+    @Test fun `one logical lake footprint conserves across two neighboring regions`() {
+        val parent = AuthoritativeLakeParentFraction("lake-span", 7, .5, 1_000_000.0,
+            1000.0, 500.0, RegionId(0, 0))
+        val west = RegionalLakeFootprintRefiner.refine(listOf(parent),
+            OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, 1000.0, 1000.0), 4, 4, 250).getValue("lake-span")
+        val east = RegionalLakeFootprintRefiner.refine(listOf(parent),
+            OwnedRegionBounds(RegionId(1, 0), 1000.0, 0.0, 2000.0, 1000.0), 4, 4, 250).getValue("lake-span")
+
+        assertEquals(250_000.0, west.authoritativeFloodedAreaM2)
+        assertEquals(250_000.0, east.authoritativeFloodedAreaM2)
+        assertEquals(500_000.0, west.authoritativeFloodedAreaM2 + east.authoritativeFloodedAreaM2)
+    }
+
+    @Test fun `one authoritative flooded cell conserves across a four region corner`() {
+        val parent = AuthoritativeLakeParentFraction("lake-corner", 8, .25, 1_000_000.0,
+            1000.0, 1000.0, RegionId(0, 0))
+        val bounds = listOf(
+            OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, 1000.0, 1000.0),
+            OwnedRegionBounds(RegionId(1, 0), 1000.0, 0.0, 2000.0, 1000.0),
+            OwnedRegionBounds(RegionId(0, 1), 0.0, 1000.0, 1000.0, 2000.0),
+            OwnedRegionBounds(RegionId(1, 1), 1000.0, 1000.0, 2000.0, 2000.0)
+        )
+        val fragments = bounds.map { region ->
+            RegionalLakeFootprintRefiner.refine(listOf(parent), region, 4, 4, 250).getValue("lake-corner")
+        }
+
+        assertEquals(listOf(62_500.0, 62_500.0, 62_500.0, 62_500.0),
+            fragments.map { it.authoritativeFloodedAreaM2 })
+        assertEquals(250_000.0, fragments.sumOf { it.refinedFloodedAreaM2 })
+    }
+
+    @Test fun `disconnected fragments retain one logical lake identity`() {
+        val bounds = OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, 2000.0, 1000.0)
+        val fragment = RegionalLakeFootprintRefiner.refine(listOf(
+            AuthoritativeLakeParentFraction("lake-disconnected", 4, .5, 10_000.0, 250.0, 250.0, RegionId(0, 0)),
+            AuthoritativeLakeParentFraction("lake-disconnected", 5, .5, 10_000.0, 1750.0, 750.0, RegionId(0, 0))
+        ), bounds, 8, 4, 250).getValue("lake-disconnected")
+
+        assertEquals(2, fragment.connectedComponents)
+        assertEquals(10_000.0, fragment.authoritativeFloodedAreaM2)
+        assertEquals(setOf(4, 5), fragment.physicalParentCells)
+    }
+
+    @Test fun `lakes outside regional bounds do not create empty ghost fragments`() {
+        val bounds = OwnedRegionBounds(RegionId(1, 0), 1000.0, 0.0, 2000.0, 1000.0)
+        val fragments = RegionalLakeFootprintRefiner.refine(listOf(
+            AuthoritativeLakeParentFraction("near", 4, .5, 1_000_000.0, 1000.0, 500.0, RegionId(0, 0)),
+            AuthoritativeLakeParentFraction("far", 5, .5, 1_000_000.0, -5000.0, 500.0, RegionId(-5, 0))
+        ), bounds, 4, 4, 250)
+
+        assertEquals(setOf("near"), fragments.keys)
+        assertEquals(true, fragments.getValue("near").floodedCoverageByL1Cell.isNotEmpty())
+    }
+
     @Test fun `nearby independent lakes retain independent footprint identities`() {
         val bounds = OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, 2000.0, 1000.0)
         val fragments = RegionalLakeFootprintRefiner.refine(listOf(
@@ -61,6 +115,18 @@ class RegionalLakeContractTest {
         assertEquals(setOf("lake-a", "lake-b"), fragments.keys)
         assertEquals(1, fragments.getValue("lake-a").connectedComponents)
         assertEquals(1, fragments.getValue("lake-b").connectedComponents)
+    }
+
+    @Test fun `independent lake shorelines preserve a narrow dry barrier`() {
+        val bounds = OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, 1000.0, 1000.0)
+        val west = RegionalLakeShorelineRasterizer.rasterize("west", 70.0, setOf(5), bounds, 4, 4, 250.0)
+        val east = RegionalLakeShorelineRasterizer.rasterize("east", 71.0, setOf(7), bounds, 4, 4, 250.0)
+
+        assertEquals(1, west.connectedComponents)
+        assertEquals(1, east.connectedComponents)
+        assertEquals(5, west.wetL1Cells.single())
+        assertEquals(7, east.wetL1Cells.single())
+        assertEquals(false, west.wetL1Cells.intersect(east.wetL1Cells).isNotEmpty())
     }
 
     @Test fun `shoreline rasterizer exports canonical closed cell-edge geometry`() {
@@ -85,6 +151,25 @@ class RegionalLakeContractTest {
         assertEquals(8, geometry.shorelineSegments.size)
     }
 
+    @Test fun `shoreline rasterizer accounts fractional subcell area without rounding it away`() {
+        val bounds = OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, 1000.0, 1000.0)
+        val geometry = RegionalLakeShorelineRasterizer.rasterize("lake-4", 72.0,
+            setOf(5), bounds, 4, 4, 250.0, mapOf(5 to .125))
+
+        assertEquals(7_812.5, geometry.floodedAreaM2)
+        assertEquals(.125, geometry.wetSubcellCoverage.getValue(5))
+        assertEquals(1, geometry.wetL1Cells.size)
+    }
+
+    @Test fun `submerged bed reconciliation changes only wet subcells and preserves lake surface`() {
+        val bed = RegionalLakeShorelineRasterizer.reconcileSubmergedBed(72.0,
+            mapOf(3 to 75.0, 4 to 65.0))
+
+        assertEquals(71.99, bed.getValue(3))
+        assertEquals(65.0, bed.getValue(4))
+        assertEquals(true, bed.values.all { it < 72.0 })
+    }
+
     @Test fun `parent route lake destination resolver does not invent lake for a cycle`() {
         assertEquals(null, ParentRouteLakeDestinationResolver.resolve(0, intArrayOf(1, 0), emptyMap()))
     }
@@ -98,6 +183,55 @@ class RegionalLakeContractTest {
         val validation = RegionalLakeGraphValidator.validate(graph)
 
         assertEquals(true, validation.valid, validation.issues.toString())
+    }
+
+    @Test fun `authoritative spillway may cross a regional boundary as one typed physical edge`() {
+        val graph = RegionalLakeGraph(setOf("lake-node:4", "port:4:east"), listOf(
+            RegionalLakeGraphEdge("lake4-spillway-east", "lake-node:4", "port:4:east",
+                RegionalLakeEdgeKind.SPILLWAY_OUTFLOW, 837_915_266.4489746)
+        ))
+
+        val validation = RegionalLakeGraphValidator.validate(graph,
+            authoritativeOutletByLake = mapOf("4" to "port:4:east"))
+        assertEquals(true, validation.valid, validation.issues.toString())
+    }
+
+    @Test fun `two lake cascade conserves multiple tributaries through the authoritative outlet`() {
+        val graph = RegionalLakeGraph(setOf("cell:r1", "cell:r2", "lake-node:a", "lake-node:b", "cell:outlet"), listOf(
+            RegionalLakeGraphEdge("r1-a", "cell:r1", "lake-node:a", RegionalLakeEdgeKind.SHORELINE_INFLOW, 5.0),
+            RegionalLakeGraphEdge("r2-a", "cell:r2", "lake-node:a", RegionalLakeEdgeKind.SHORELINE_INFLOW, 7.0),
+            RegionalLakeGraphEdge("a-b", "lake-node:a", "lake-node:b", RegionalLakeEdgeKind.LAKE_CASCADE, 12.0),
+            RegionalLakeGraphEdge("b-out", "lake-node:b", "cell:outlet", RegionalLakeEdgeKind.SPILLWAY_OUTFLOW, 12.0)
+        ))
+
+        val validation = RegionalLakeGraphValidator.validate(graph,
+            authoritativeOutletByLake = mapOf("a" to "lake-node:b", "b" to "cell:outlet"),
+            authoritativeLakeByInflowSource = mapOf("cell:r1" to "a", "cell:r2" to "a"))
+
+        assertEquals(true, validation.valid, validation.issues.toString())
+        assertEquals(12.0, graph.edges.filter { it.toNode == "lake-node:a" }.sumOf { it.annualVolumeM3PerYear })
+        assertEquals(12.0, graph.edges.single { it.id == "a-b" }.annualVolumeM3PerYear)
+        assertEquals(12.0, graph.edges.single { it.id == "b-out" }.annualVolumeM3PerYear)
+    }
+
+    @Test fun `neighboring shoreline geometry stitches edge masks and rejects incompatible lake identity`() {
+        val westBounds = OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, 1000.0, 1000.0)
+        val eastBounds = OwnedRegionBounds(RegionId(1, 0), 1000.0, 0.0, 2000.0, 1000.0)
+        val west = RegionalLakeShorelineRasterizer.rasterize("lake-4", 72.0, setOf(7), westBounds, 4, 4, 250.0)
+        val eastAligned = RegionalLakeShorelineRasterizer.rasterize("lake-4", 72.0, setOf(4), eastBounds, 4, 4, 250.0)
+        val eastCracked = RegionalLakeShorelineRasterizer.rasterize("lake-4", 72.0, setOf(8), eastBounds, 4, 4, 250.0)
+        val wrongIdentity = RegionalLakeShorelineRasterizer.rasterize("lake-5", 72.0, setOf(4), eastBounds, 4, 4, 250.0)
+
+        val aligned = RegionalLakeBoundaryValidator.validate(westBounds, west, eastBounds, eastAligned, 4, 4, 250.0)
+        assertEquals(true, aligned.valid, aligned.issues.toString())
+        assertEquals(1, aligned.sharedEdgeWetCellOverlapCount)
+        assertEquals(0, aligned.sharedEdgeWetCellSymmetricDifferenceCount)
+        val edgeMaskDifference = RegionalLakeBoundaryValidator.validate(westBounds, west, eastBounds, eastCracked, 4, 4, 250.0)
+        assertEquals(true, edgeMaskDifference.valid, edgeMaskDifference.issues.toString())
+        assertEquals(2, edgeMaskDifference.sharedEdgeWetCellSymmetricDifferenceCount)
+        val incompatible = RegionalLakeBoundaryValidator.validate(westBounds, west, eastBounds, wrongIdentity, 4, 4, 250.0)
+        assertEquals(false, incompatible.valid)
+        assertEquals(true, incompatible.issues.any { it.startsWith("INCOMPATIBLE_LAKE_ID:") })
     }
 
     @Test fun `logical lake graph rejects lake cascade cycle`() {
@@ -135,6 +269,24 @@ class RegionalLakeContractTest {
 
         assertEquals(false, validation.valid)
         assertEquals(true, validation.issues.any { it.startsWith("UNAUTHORIZED_SECONDARY_SPILLWAY:") })
+    }
+
+    @Test fun `authoritative terminal lake remains valid without an outlet`() {
+        val graph = RegionalLakeGraph(setOf("cell:river", "lake-node:end"), listOf(
+            RegionalLakeGraphEdge("in", "cell:river", "lake-node:end", RegionalLakeEdgeKind.SHORELINE_INFLOW, 8.0)
+        ))
+        val validation = RegionalLakeGraphValidator.validate(graph,
+            authoritativeOutletByLake = mapOf("end" to null),
+            authoritativeLakeByInflowSource = mapOf("cell:river" to "end"))
+
+        assertEquals(true, validation.valid, validation.issues.toString())
+    }
+
+    @Test fun `spillway profile must descend from the authoritative lake surface`() {
+        assertEquals(true, LakeSpillwayProfileValidator.validate(72.0, listOf(72.0, 70.0, 64.0)).valid)
+        val invalid = LakeSpillwayProfileValidator.validate(72.0, listOf(72.0, 70.0, 71.0))
+        assertEquals(false, invalid.valid)
+        assertEquals(true, invalid.issues.any { it.startsWith("INVALID_DOWNSTREAM_SPILLWAY_ELEVATION:") })
     }
 
     @Test fun `land and lake water terms conserve independently`() {
@@ -212,6 +364,16 @@ class RegionalLakeContractTest {
         val east = regionalFragment("lake-17", 143.25, 11, RegionId(1, 0))
 
         assertEquals(true, RegionalLakeFragmentValidator.validate(listOf(west, east)).valid)
+    }
+
+    @Test fun `regional lake fragments reject duplicate physical ownership and flooded fractions`() {
+        val west = regionalFragment("lake-17", 143.25, 10, RegionId(0, 0))
+        val east = regionalFragment("lake-17", 143.25, 10, RegionId(1, 0))
+        val validation = RegionalLakeFragmentValidator.validate(listOf(west, east))
+
+        assertEquals(false, validation.valid)
+        assertEquals(true, validation.issues.any { it.startsWith("DUPLICATED_LAKE_PHYSICAL_OWNERSHIP:") })
+        assertEquals(true, validation.issues.any { it.startsWith("DUPLICATED_FLOODED_FRACTION:") })
     }
 
     @Test fun `regional fragment validator identifies inconsistent lake levels`() {

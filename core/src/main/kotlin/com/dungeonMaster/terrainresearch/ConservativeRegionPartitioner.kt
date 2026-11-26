@@ -309,8 +309,8 @@ data class RegionalPartitionResult(
         }.toList()
         val footprintWidth = kotlin.math.floor((bounds.maxX - bounds.minX) / 250.0).toInt()
         val footprintHeight = kotlin.math.floor((bounds.maxY - bounds.minY) / 250.0).toInt()
-        val refinedLakeFootprints = RegionalLakeFootprintRefiner.refine(footprintInputs, bounds,
-            footprintWidth, footprintHeight, 250)
+        val refinedLakeFootprints = if (footprintWidth <= 0 || footprintHeight <= 0) emptyMap() else
+            RegionalLakeFootprintRefiner.refine(footprintInputs, bounds, footprintWidth, footprintHeight, 250)
         val lakeIds = parentCells.asSequence().mapNotNull { cell ->
             (graph.floodedLakeByCell[cell] ?: graph.lakeOwnershipByCell[cell])?.removePrefix("lake-node:")
                 ?: lakeDestinationByCell.getOrNull(cell)

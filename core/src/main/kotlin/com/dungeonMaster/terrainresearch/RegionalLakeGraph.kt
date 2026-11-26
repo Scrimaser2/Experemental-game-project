@@ -45,6 +45,25 @@ data class RegionalLakeGraph(
 
 data class RegionalLakeGraphValidation(val valid: Boolean, val issues: List<String>)
 
+data class LakeSpillwayProfileValidation(val valid: Boolean, val issues: List<String>)
+
+/** Validates a physical lake-surface-to-outlet profile without changing its authoritative endpoint. */
+object LakeSpillwayProfileValidator {
+    fun validate(surfaceElevationM: Double, profileElevationsM: List<Double>, toleranceM: Double = 1e-9): LakeSpillwayProfileValidation {
+        require(surfaceElevationM.isFinite() && toleranceM >= 0.0 && toleranceM.isFinite())
+        val issues = mutableListOf<String>()
+        if (profileElevationsM.isEmpty()) return LakeSpillwayProfileValidation(false, listOf("EMPTY_SPILLWAY_PROFILE"))
+        if (profileElevationsM.any { !it.isFinite() }) return LakeSpillwayProfileValidation(false, listOf("NONFINITE_SPILLWAY_PROFILE"))
+        if (kotlin.math.abs(profileElevationsM.first() - surfaceElevationM) > toleranceM)
+            issues += "SPILLWAY_PROFILE_DOES_NOT_START_AT_AUTHORITATIVE_SURFACE:${profileElevationsM.first()}:$surfaceElevationM"
+        profileElevationsM.zipWithNext().forEachIndexed { index, (upstream, downstream) ->
+            if (downstream > upstream + toleranceM)
+                issues += "INVALID_DOWNSTREAM_SPILLWAY_ELEVATION:$index:$upstream:$downstream"
+        }
+        return LakeSpillwayProfileValidation(issues.isEmpty(), issues)
+    }
+}
+
 /** Graph checks for the stitched graph after standing-water interiors collapse to logical lake nodes. */
 object RegionalLakeGraphValidator {
     fun validate(

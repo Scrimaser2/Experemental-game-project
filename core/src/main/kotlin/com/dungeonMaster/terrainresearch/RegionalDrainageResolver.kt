@@ -46,7 +46,10 @@ object RegionalDrainageResolver {
     ): RegionalDrainageResult {
         val count = width * height
         require(width > 0 && height > 0 && elevationM.size == count && localNetRunoffM3PerYear.size == count)
-        require(elevationM.all { it.isFinite() } && localNetRunoffM3PerYear.all { it.isFinite() && it >= 0.0 })
+        require(elevationM.all { it.isFinite() } && localNetRunoffM3PerYear.all { it.isFinite() && it >= 0.0 }) {
+            val invalid = localNetRunoffM3PerYear.indexOfFirst { !it.isFinite() || it < 0.0 }
+            "Invalid local physical runoff at child $invalid: ${localNetRunoffM3PerYear.getOrNull(invalid)}"
+        }
         require(riverThresholdM3PerYear >= 0.0 && toleranceM3PerYear >= 0.0 && maxConditioningM >= 0.0)
         if (routingAnchorByCell != null && (routingAnchorByCell.size != count ||
                 routingAnchorByCell.indices.any { routingAnchorByCell[it] !in 0 until count || routingAnchorByCell[routingAnchorByCell[it]] != routingAnchorByCell[it] }))

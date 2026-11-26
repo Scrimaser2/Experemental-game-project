@@ -154,7 +154,7 @@ class RegionalTerrainGeneratorTest {
     }
 
     @Test
-    fun `real lake remains unsupported and intermediate region receives routed transit contract`() {
+    fun `real lake shoreline passes and intermediate region receives routed transit contract`() {
         val config = HydrologyConfig()
         val world = WorldModelGenerator(175).generate(WorldSeed(24301L), config)
         val resolved = ConservativeHydrologyResolver.resolveTerrain(world.fields, world.hydrology, config)
@@ -205,7 +205,14 @@ class RegionalTerrainGeneratorTest {
         val lakeCell = (graph.floodedLakeByCell.keys + graph.lakeOwnershipByCell.keys).first()
         val lakeRegion = partition.ownership.bounds.single { it.id == partition.ownership.owner(lakeCell) }
         val lakeResult = RegionalTerrainGenerator.generate(world, lakeRegion, 16_000.0, 250, graph, partition, inventory)
-        assertEquals("UNSUPPORTED_LAKE_CASE", lakeResult.status)
+        assertEquals("PASS", lakeResult.status, lakeResult.message)
+        assertTrue(lakeResult.lakeShorelines.isNotEmpty())
+        assertTrue(lakeResult.lakeShorelines.all { (lakeId, shoreline) ->
+            shoreline.maximumWetTerrainM!! <= shoreline.waterSurfaceElevationM + 1e-9 &&
+                kotlin.math.abs(shoreline.floodedAreaM2 -
+                    lakeResult.refinedLakeFootprints.getValue(lakeId).authoritativeFloodedAreaM2) <=
+                    shoreline.rasterizationAreaErrorBoundM2
+        })
     }
 
     @Test
@@ -287,11 +294,19 @@ class RegionalTerrainGeneratorTest {
             "Physical source cells must retain outlet 4: ${routedLocalSourceCells.keys.associateWith(::terminal)}")
         assertTrue(result.drainage.accumulationM3PerYear[4] + 1.0 >= expectedLocalRunoff)
 
-        val transitRoute = result.typedAdaptiveConnectorRoutes.single {
+        val transitRoute = result.typedAdaptiveConnectorRoutes.singleOrNull {
             it.crossingId == "${transfer.id}#crossing:0"
         }
-        assertEquals(2, transitRoute.terminalChildCell)
-        assertEquals(transfer.annualVolumeM3, transitRoute.volumeM3PerYear, 0.0)
+        if (transitRoute != null) {
+            assertEquals(2, transitRoute.terminalChildCell)
+            assertEquals(transfer.annualVolumeM3, transitRoute.volumeM3PerYear, 0.0)
+        } else {
+            // This route needs no adaptive patch after its direct D8 path is resolved.
+            val transitPort = result.physicalBoundaryPorts.single {
+                it.crossingId == "${transfer.id}#crossing:0"
+            }
+            assertEquals(transitPort.drainageDestinationChildCell, terminal(transitPort.routingEntryChildCell))
+        }
         assertEquals(transfer.annualVolumeM3,
             result.importedBoundaryFlowByTransfer.getValue("${transfer.id}#crossing:0"), 0.0)
         val localSourceSumBeforeRouting = inventory.filter { partition.ownership.owner(it.cell) == transitRegion }

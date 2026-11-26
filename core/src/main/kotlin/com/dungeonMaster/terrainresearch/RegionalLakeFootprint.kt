@@ -41,8 +41,19 @@ object RegionalLakeFootprintRefiner {
         require(width > 0 && height > 0 && cellSizeM > 0)
         require(kotlin.math.abs(bounds.maxX - bounds.minX - width * cellSizeM) <= 1e-6)
         require(kotlin.math.abs(bounds.maxY - bounds.minY - height * cellSizeM) <= 1e-6)
-        val grouped = parentFractions.groupBy { it.lakeId }.toSortedMap()
-        return grouped.mapValues { (lakeId, cells) ->
+        // Keep only positive-area parent squares that physically intersect this region.
+        // Otherwise mapValues emits empty "ghost" fragments for every lake in the
+        // global inventory, even when that lake is nowhere near these bounds.
+        val grouped = parentFractions.filter { parent ->
+            require(parent.floodedFraction.isFinite() && parent.floodedFraction in 0.0..1.0)
+            require(parent.physicalAreaM2.isFinite() && parent.physicalAreaM2 > 0.0)
+            require(parent.centerX_M.isFinite() && parent.centerY_M.isFinite())
+            if (parent.floodedFraction == 0.0) return@filter false
+            val side = sqrt(parent.physicalAreaM2)
+            parent.centerX_M + side / 2.0 > bounds.minX && parent.centerX_M - side / 2.0 < bounds.maxX &&
+                parent.centerY_M + side / 2.0 > bounds.minY && parent.centerY_M - side / 2.0 < bounds.maxY
+        }.groupBy { it.lakeId }.toSortedMap()
+        return grouped.mapNotNull { (lakeId, cells) ->
             val coverageArea = DoubleArray(width * height)
             var authoritativeArea = 0.0
             val physicalParents = linkedSetOf<Int>()
@@ -88,10 +99,11 @@ object RegionalLakeFootprintRefiner {
                 cell % width == 0 || cell % width == width - 1 || cell / width == 0 || cell / width == height - 1
             }
             val coverageValid = coverage.values.all { it.isFinite() && it > 0.0 && it <= 1.0 + 1e-9 }
-            RegionalLakeFootprintFragment(lakeId, coverage, parentFractions, physicalParents, parentOwners,
+            if (coverage.isEmpty()) return@mapNotNull null
+            lakeId to RegionalLakeFootprintFragment(lakeId, coverage, parentFractions, physicalParents, parentOwners,
                 authoritativeArea, refinedArea, discrepancy, relative,
                 components, fractional, boundaryIntersections, coverageValid && relative <= 1e-9)
-        }
+        }.toMap()
     }
 
     private fun countComponents(cells: Set<Int>, width: Int, height: Int): Int {
