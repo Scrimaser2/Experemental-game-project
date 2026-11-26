@@ -690,11 +690,13 @@ object RegionalTerrainGenerator {
                         val occupiedByOtherFlow = (imported[cell] ?: 0.0) > 0.0 || (cell in terminals && cell != oldCell)
                         sourceConflict || claimedElsewhere || occupiedByOtherFlow
                     }
-                    val available = SpatialTransferProjector.boundaryCellCandidates(port, bounds, width, height, cellSizeM, excluded)
+                    val available = SpatialTransferProjector.boundaryCellCandidates(port, bounds, width, height, cellSizeM,
+                        excluded, maximumDistanceInCells = 4.0)
                     val outsideX = when { port.xM < bounds.minX -> bounds.minX - port.xM; port.xM > bounds.maxX -> port.xM - bounds.maxX; else -> 0.0 }
                     val outsideY = when { port.yM < bounds.minY -> bounds.minY - port.yM; port.yM > bounds.maxY -> port.yM - bounds.maxY; else -> 0.0 }
                     val outsideDistance = kotlin.math.hypot(outsideX, outsideY)
-                    val geometricCandidates = SpatialTransferProjector.boundaryCellCandidates(port, bounds, width, height, cellSizeM)
+                    val geometricCandidates = SpatialTransferProjector.boundaryCellCandidates(port, bounds, width, height,
+                        cellSizeM, maximumDistanceInCells = 4.0)
                     val blockedCandidates = geometricCandidates.filter { it in excluded }.joinToString(";") { cell ->
                         val reasons = mutableListOf<String>()
                         if (localRunoff[cell] > 0.0) reasons += "localRunoff=${localRunoff[cell]}->${physicalSourceParentsByChild[cell].mapNotNull { expectedTerminalByAnchor[parentToChild[it]] }.distinct().sorted()}"
@@ -704,10 +706,10 @@ object RegionalTerrainGenerator {
                         "$cell:${reasons.joinToString("+")}"
                     }
                     relocationDiagnostics += "$portId@(${port.xM},${port.yM}):regionBounds=(${bounds.minX},${bounds.minY},${bounds.maxX},${bounds.maxY})," +
-                        "distanceOutsideBounds=${outsideDistance}m,geometricCellsWithin_${cellSizeM * 1.5}m=${geometricCandidates.joinToString(";")}," +
+                        "distanceOutsideBounds=${outsideDistance}m,geometricCellsWithin_${cellSizeM * 4.0}m=${geometricCandidates.joinToString(";")}," +
                         "eligible=${available.joinToString(";")},blocked=$blockedCandidates"
                     val candidate = SpatialTransferProjector.assignDistinctBoundaryCells(listOf(port), bounds,
-                        width, height, cellSizeM, excluded)?.get(portId) ?: return null
+                        width, height, cellSizeM, excluded, maximumDistanceInCells = 4.0)?.get(portId) ?: return null
                     if (candidate == oldCell) return null
                     if (entry) {
                         val rest = (imported[oldCell] ?: 0.0) - transitVolume

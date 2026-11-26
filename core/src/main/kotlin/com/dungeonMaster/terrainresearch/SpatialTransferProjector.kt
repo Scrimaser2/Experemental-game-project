@@ -38,11 +38,11 @@ object SpatialTransferProjector {
     /** Assign distinct boundary-adjacent raster cells to physical outgoing crossings when a snap collides. */
     fun assignDistinctBoundaryCells(
         ports: List<SpatialBoundaryPort>, bounds: OwnedRegionBounds, width: Int, height: Int, cellSizeM: Int,
-        excludedCells: Set<Int> = emptySet()
+        excludedCells: Set<Int> = emptySet(), maximumDistanceInCells: Double = 1.5
     ): Map<String, Int>? {
         if (ports.isEmpty()) return emptyMap()
         val candidates = ports.sortedBy { it.crossingId }.associate { port ->
-            port.crossingId to boundaryCellCandidates(port, bounds, width, height, cellSizeM, excludedCells)
+            port.crossingId to boundaryCellCandidates(port, bounds, width, height, cellSizeM, excludedCells, maximumDistanceInCells)
         }
         if (candidates.values.any { it.isEmpty() }) return null
         val cellOwner = mutableMapOf<Int, String>()
@@ -59,8 +59,10 @@ object SpatialTransferProjector {
     }
 
     fun boundaryCellCandidates(port: SpatialBoundaryPort, bounds: OwnedRegionBounds, width: Int, height: Int,
-                               cellSizeM: Int, excludedCells: Set<Int> = emptySet()): List<Int> {
-        val sideAllowance = cellSizeM * 1.5
+                               cellSizeM: Int, excludedCells: Set<Int> = emptySet(),
+                               maximumDistanceInCells: Double = 1.5): List<Int> {
+        require(maximumDistanceInCells.isFinite() && maximumDistanceInCells > 0.0)
+        val sideAllowance = cellSizeM * maximumDistanceInCells
         val px = port.xM.coerceIn(bounds.minX, bounds.maxX)
         val py = port.yM.coerceIn(bounds.minY, bounds.maxY)
         val sides = buildList {
