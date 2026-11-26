@@ -4,6 +4,7 @@ import com.dungeonMaster.generation.GeneratedWorld
 import java.security.MessageDigest
 import java.util.PriorityQueue
 import kotlin.math.floor
+import kotlin.math.roundToInt
 
 data class RegionalTerrainConfig(
     val detail2KmPeakAmplitudeM: Double = 12.0,
@@ -76,7 +77,8 @@ data class RegionalTerrainResult(
     val lakeInflowByTerminalCellM3PerYear: Map<Int, Double> = emptyMap(),
     val lakeInflowByLakeM3PerYear: Map<String, Double> = emptyMap(),
     val regionalLakeGraph: RegionalLakeGraph? = null,
-    val refinedLakeFootprints: Map<String, RegionalLakeFootprintFragment> = emptyMap()
+    val refinedLakeFootprints: Map<String, RegionalLakeFootprintFragment> = emptyMap(),
+    val lakeShorelines: Map<String, RegionalLakeShorelineGeometry> = emptyMap()
 )
 
 /** Builds 250 m L1 terrain and conservative land-water inputs from one authoritative L0 solution. */
@@ -228,6 +230,33 @@ object RegionalTerrainGenerator {
                     AuthoritativeLakeParentFraction(item.lakeId!!, item.cell, item.floodedFraction,
                         item.physicalAreaM2, x, y, partition.ownership.owner(item.cell))
                 }.toList(), bounds, width, height, cellSizeM)
+        val lakeSurfaceById = graph.lakeEquilibria.associate { it.lakeNodeId.removePrefix("lake-node:") to it.surfaceElevationM }
+        val shorelineRefinement = 4
+        val shorelineCellSize = cellSizeM.toDouble() / shorelineRefinement
+        val shorelineWidth = width * shorelineRefinement
+        val shorelineHeight = height * shorelineRefinement
+        val shorelineTerrain = DoubleArray(shorelineWidth * shorelineHeight)
+        val shorelineParentCell = IntArray(shorelineTerrain.size)
+        for (child in shorelineTerrain.indices) {
+            val x = child % shorelineWidth; val y = child / shorelineWidth
+            val wx = bounds.minX + (x + .5) * shorelineCellSize
+            val wy = bounds.minY + (y + .5) * shorelineCellSize
+            shorelineParentCell[child] = (wy / parentSpacing).roundToInt().coerceIn(0, size - 1) * size +
+                (wx / parentSpacing).roundToInt().coerceIn(0, size - 1)
+            shorelineTerrain[child] = HierarchyPhase3A.sampleTerrain(world, wx, wy,
+                config.detail2KmPeakAmplitudeM, config.detail1KmPeakAmplitudeM)
+        }
+        val lakeShorelines = refinedLakeFootprints.keys.sorted().associateWith { lakeId ->
+            val lakeNodeId = "lake-node:$lakeId"
+            val surface = lakeSurfaceById.getValue(lakeId)
+            val wet = (0 until shorelineWidth * shorelineHeight).filterTo(linkedSetOf()) { child ->
+                val parent = shorelineParentCell[child]
+                graph.floodedLakeByCell[parent] == lakeNodeId &&
+                    shorelineTerrain[child] < surface
+            }
+            RegionalLakeShorelineRasterizer.rasterize(lakeId, surface, wet, bounds, shorelineWidth,
+                shorelineHeight, shorelineCellSize)
+        }
 
         val terminals = linkedSetOf<Int>()
         val lakeIdByTerminalChild = linkedMapOf<Int, String>()
@@ -1281,7 +1310,8 @@ object RegionalTerrainGenerator {
             lakeInflowByTerminalCellM3PerYear = lakeInflowByTerminalCell,
             lakeInflowByLakeM3PerYear = lakeInflowByLake,
             regionalLakeGraph = regionalLakeGraph,
-            refinedLakeFootprints = refinedLakeFootprints)
+            refinedLakeFootprints = refinedLakeFootprints,
+            lakeShorelines = lakeShorelines)
     }
 
     private fun buildRegionalLakeGraph(

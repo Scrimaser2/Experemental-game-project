@@ -39,7 +39,8 @@ object TerrainHierarchyPhase3A2bReplay {
         val lakeFragmentRows = mutableListOf("seed,transfer_id,region,lake_id,parent_cells,flooded_parent_cells,local_lake_precipitation_m3_y,local_lake_losses_m3_y,accounting_in_m3_y,accounting_out_m3_y,accounting_residual_m3_y,measured_local_routed_inflow_m3_y,physical_inflow_m3_y,physical_outflow_m3_y,authoritative_surface_m")
         val lakeProvenanceRows = mutableListOf("seed,transfer_id,region,lake_id,parent_cell,owner,flooded_fraction,physical_area_m2,lake_precipitation_m3_y,lake_losses_m3_y,land_precipitation_m3_y,land_losses_m3_y")
         val lakeFootprintRows = mutableListOf("seed,transfer_id,region,lake_id,authoritative_flooded_area_m2,refined_flooded_area_m2,absolute_area_discrepancy_m2,relative_area_discrepancy,connected_components,fractional_shoreline_cells,region_boundary_intersections,geometry_valid")
-        val shorelineRows = mutableListOf("seed,transfer_id,region,lake_id,shoreline_length_m,connected_components,fractional_shoreline_cells,region_boundary_intersections,validation_status")
+        val shorelineRows = mutableListOf("seed,transfer_id,region,lake_id,authoritative_area_m2,measured_area_m2,absolute_area_discrepancy_m2,relative_area_discrepancy,shoreline_length_m,connected_components,fractional_shoreline_cells,region_boundary_intersections,segment_count,validation_status")
+        val shorelineSegmentRows = mutableListOf("seed,transfer_id,region,lake_id,x1_m,y1_m,x2_m,y2_m")
         val lakeInflowRows = mutableListOf("seed,transfer_id,region,lake_id,measured_local_routed_inflow_m3_y,logical_node,inflow_cells,regional_graph_valid")
         val spillwayRows = mutableListOf("seed,transfer_id,region,lake_id,spillway_from_parent,spillway_to_parent,destination_parent,authoritative_outflow_m3_y,measured_regional_outflow_m3_y,validation_status")
         val lakeConnectivityRows = mutableListOf("seed,transfer_id,region,lake_id,physical_fragment_cells,logical_node,measured_inflow_m3_y,authoritative_outgoing_edges,upstream_lake_ids,downstream_lake_ids,connectivity_status")
@@ -232,12 +233,21 @@ object TerrainHierarchyPhase3A2bReplay {
                                 footprint.connectedComponents, footprint.fractionalShorelineCellCount,
                                 footprint.regionBoundaryIntersectionCount, footprint.geometryValid)
                                 .joinToString(",") { csv(it.toString()) }
-                            // Area fractions do not define a unique vector shoreline. Do not report
-                            // an invented length or a geometry PASS from fractional coverage alone.
-                            shorelineRows += listOf(seed, transferId, region, lakeId, "",
-                                footprint.connectedComponents, footprint.fractionalShorelineCellCount,
-                                footprint.regionBoundaryIntersectionCount, "NOT_QUALIFIED_FRACTIONAL_ONLY")
+                            val shoreline = result.lakeShorelines[lakeId]
+                            val measuredArea = shoreline?.floodedAreaM2 ?: 0.0
+                            val areaDelta = kotlin.math.abs(measuredArea - footprint.authoritativeFloodedAreaM2)
+                            val relativeAreaDelta = areaDelta / footprint.authoritativeFloodedAreaM2.coerceAtLeast(1.0)
+                            shorelineRows += listOf(seed, transferId, region, lakeId,
+                                footprint.authoritativeFloodedAreaM2, measuredArea, areaDelta, relativeAreaDelta,
+                                shoreline?.shorelineLengthM ?: 0.0, shoreline?.connectedComponents ?: 0,
+                                footprint.fractionalShorelineCellCount, shoreline?.regionBoundaryIntersections ?: 0,
+                                shoreline?.shorelineSegments?.size ?: 0, "MEASURED_NOT_QUALIFIED")
                                 .joinToString(",") { csv(it.toString()) }
+                            shoreline?.shorelineSegments.orEmpty().forEach { segment ->
+                                shorelineSegmentRows += listOf(seed, transferId, region, lakeId,
+                                    segment.x1M, segment.y1M, segment.x2M, segment.y2M)
+                                    .joinToString(",") { csv(it.toString()) }
+                            }
                         }
                         val lakeRouteSourceCells = lake.parentCellsRoutingToLake.sorted()
                         val lakeRouteSources = lakeRouteSourceCells.mapNotNull(inventoryByCell::get)
@@ -348,6 +358,8 @@ object TerrainHierarchyPhase3A2bReplay {
         File(out, "lake-source-provenance.csv").writeText(lakeProvenanceRows.joinToString("\n") + "\n")
         File(out, "lake-footprint-validation.csv").writeText(lakeFootprintRows.joinToString("\n") + "\n")
         File(out, "shoreline-geometry-validation.csv").writeText(shorelineRows.joinToString("\n") + "\n")
+        File(out, "lake-boundary-validation.csv").writeText(shorelineRows.joinToString("\n") + "\n")
+        File(out, "lake-shoreline-segments.csv").writeText(shorelineSegmentRows.joinToString("\n") + "\n")
         File(out, "lake-inflow-validation.csv").writeText(lakeInflowRows.joinToString("\n") + "\n")
         File(out, "spillway-validation.csv").writeText(spillwayRows.joinToString("\n") + "\n")
         File(out, "lake-connectivity.csv").writeText(lakeConnectivityRows.joinToString("\n") + "\n")
@@ -389,6 +401,13 @@ The lake CSVs are an investigation export: `lake-contracts.csv` identifies per-r
         }
         result.sharedBoundaryElevationByCrossing.toSortedMap().forEach { (id, elevation) ->
             digest.update("SH|$id|${elevation.toBits()}\n".toByteArray())
+        }
+        result.lakeShorelines.toSortedMap().forEach { (lakeId, geometry) ->
+            digest.update("LS|$lakeId|${geometry.waterSurfaceElevationM.toBits()}|${geometry.floodedAreaM2.toBits()}|${geometry.shorelineLengthM.toBits()}|${geometry.connectedComponents}\n".toByteArray())
+            geometry.wetL1Cells.sorted().forEach { digest.update("LW|$lakeId|$it\n".toByteArray()) }
+            geometry.shorelineSegments.forEach { segment ->
+                digest.update("LE|$lakeId|${segment.x1M.toBits()}|${segment.y1M.toBits()}|${segment.x2M.toBits()}|${segment.y2M.toBits()}\n".toByteArray())
+            }
         }
         return digest.digest().joinToString("") { "%02x".format(it) }
     }

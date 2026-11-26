@@ -47,6 +47,28 @@ class RegionalLakeContractTest {
         assertEquals(1, fragments.getValue("lake-b").connectedComponents)
     }
 
+    @Test fun `shoreline rasterizer exports canonical closed cell-edge geometry`() {
+        val bounds = OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, 1000.0, 1000.0)
+        val geometry = RegionalLakeShorelineRasterizer.rasterize("lake-4", 72.0,
+            setOf(5, 6, 9, 10), bounds, 4, 4, 250.0)
+
+        assertEquals(250_000.0, geometry.floodedAreaM2)
+        assertEquals(2_000.0, geometry.shorelineLengthM)
+        assertEquals(1, geometry.connectedComponents)
+        assertEquals(8, geometry.shorelineSegments.size)
+        assertEquals(72.0, geometry.waterSurfaceElevationM)
+    }
+
+    @Test fun `shoreline rasterizer preserves distinct nearby lake components`() {
+        val bounds = OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, 1000.0, 1000.0)
+        val geometry = RegionalLakeShorelineRasterizer.rasterize("lake-4", 72.0,
+            setOf(5, 7), bounds, 4, 4, 250.0)
+
+        assertEquals(2, geometry.connectedComponents)
+        assertEquals(2, geometry.wetL1Cells.size)
+        assertEquals(8, geometry.shorelineSegments.size)
+    }
+
     @Test fun `parent route lake destination resolver does not invent lake for a cycle`() {
         assertEquals(null, ParentRouteLakeDestinationResolver.resolve(0, intArrayOf(1, 0), emptyMap()))
     }
