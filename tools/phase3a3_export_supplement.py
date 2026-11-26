@@ -41,6 +41,7 @@ def main(out: Path):
     auxiliary_determinism = read(out / "lake-auxiliary-determinism.csv") if (out / "lake-auxiliary-determinism.csv").exists() else []
     stitched_geometry = read(out / "lake-stitched-geometry-validation.csv") if (out / "lake-stitched-geometry-validation.csv").exists() else []
     lake_boundaries = read(out / "lake-boundary-validation.csv") if (out / "lake-boundary-validation.csv").exists() else []
+    spillway_sources = read(out / "lake-spillway-source-reconstruction.csv") if (out / "lake-spillway-source-reconstruction.csv").exists() else []
     footprint_by_key = {(r["seed"], r["transfer_id"], r["region"]): r for r in footprints}
     replay_by_key = {(r["seed"], r["transfer_id"], r["region"]): r for r in replay}
 
@@ -101,6 +102,12 @@ def main(out: Path):
     max_port = max((abs(float(r["actual_port_discrepancy_m3_y"] or 0.0)) for r in replay), default=0.0)
     max_conditioning = max((float(r["conditioning_m"]) for r in replay), default=0.0)
     deterministic = sum(r["deterministic_three_orders"] == "true" for r in replay)
+    spillway_source_statuses = defaultdict(int)
+    for row in spillway_sources:
+        spillway_source_statuses[row.get("measurement_status", "MISSING_STATUS")] += 1
+    maximum_spillway_source_residual = max(
+        (abs(float(r["source_balance_residual_m3_y"])) for r in spillway_sources
+         if r.get("source_balance_residual_m3_y")), default=0.0)
     elapsed = out / "replay-wall-time-seconds.txt"
     measured_elapsed = elapsed.read_text().strip() if elapsed.exists() else "NOT_INSTRUMENTED"
     performance = [
@@ -125,6 +132,11 @@ def main(out: Path):
         {"metric": "lake_boundary_nonpass_count", "value": sum(not r["shoreline_join_status"].startswith("PASS") for r in lake_boundaries), "unit": "region-edge rows", "measurement": "measured"},
         {"metric": "lake_boundary_unchecked_count", "value": sum(r["shoreline_join_status"] == "NOT_CHECKED_NEIGHBOR_NOT_GENERATED" for r in lake_boundaries), "unit": "region-edge rows", "measurement": "measured"},
         {"metric": "stitched_lake_geometry_failures", "value": sum(r["validation_status"] != "PASS_STITCHED_CANONICAL_MASK" for r in stitched_geometry), "unit": "lake rows", "measurement": "measured"},
+        {"metric": "reconstructed_spillway_source_rows", "value": len(spillway_sources), "unit": "source rows", "measurement": "measured"},
+        {"metric": "reconstructed_lake_cascade_rows", "value": spillway_source_statuses.get("PASS_SOURCE_RECONSTRUCTED_CASCADE", 0), "unit": "source rows", "measurement": "measured"},
+        {"metric": "reconstructed_spatial_outlet_rows", "value": spillway_source_statuses.get("PASS_SOURCE_RECONSTRUCTED_SPATIAL_OUTLET", 0), "unit": "source rows", "measurement": "measured"},
+        {"metric": "spillway_source_balance_failures", "value": sum(not r.get("measurement_status", "").startswith("PASS_SOURCE_RECONSTRUCTED") for r in spillway_sources), "unit": "source rows", "measurement": "measured"},
+        {"metric": "maximum_spillway_source_balance_residual", "value": maximum_spillway_source_residual, "unit": "m3/year", "measurement": "measured"},
     ]
     write(out / "performance.csv", ["metric", "value", "unit", "measurement"], performance)
 
@@ -138,6 +150,8 @@ def main(out: Path):
 This directory contains the selected 14-transfer corpus replay at 16 km / 250 m. The original ledger has {len(replay)} rows, with {sum(r['status'] == 'PASS' for r in replay)} PASS. The original eight unsupported rows are recorded separately in `failure-inventory.csv`. Generated support regions are separate in `lake-auxiliary-regions.csv`: {len(auxiliary)} rows, {sum(r['status'] == 'PASS' for r in auxiliary)} PASS, {sum(r['status'] != 'PASS' for r in auxiliary)} UNSATISFIED. Auxiliary three-order determinism is {sum(r['deterministic'] == 'true' for r in auxiliary_determinism)}/{len(auxiliary_determinism)}.
 
 Lake-boundary ledger: {boundary_pass}/{len(lake_boundaries)} neighboring rows PASS; {sum(r['shoreline_join_status'] == 'NOT_CHECKED_NEIGHBOR_NOT_GENERATED' for r in lake_boundaries)} have no generated neighbor. Canonical stitched-mask geometry: {stitched_pass}/{len(stitched_geometry)} PASS. Spillway result counts: {dict(sorted(spillway_statuses.items()))}. These figures are measurements of the generated subset and do not establish full-catchment lake conservation.
+
+Authoritative lake overflow source reconstruction: {spillway_source_statuses.get('PASS_SOURCE_RECONSTRUCTED_CASCADE', 0)} logical cascade rows and {spillway_source_statuses.get('PASS_SOURCE_RECONSTRUCTED_SPATIAL_OUTLET', 0)} spatial outlet rows pass the source-balance check; maximum residual is {maximum_spillway_source_residual:.6g} m³/year. This reconstructs authoritative lake-node outflow from incoming graph terms, precipitation, and losses. Logical cascade edges are preserved as lake-to-lake edges and are not injected into land runoff; spatial outlets are imported into their outlet-owner region. This source reconstruction does not prove downstream physical routing or whole-catchment conservation.
 
 Machine-readable artifacts include authoritative contracts, lake and regional ledgers, fractional footprints, subcell shoreline coverage and segments, bed corrections, inlet/spillway checks, physical port ledgers, cross-region elevation checks, source provenance, route hashes, failure inventory, and performance summaries. PNGs show original/conditioned L1 terrain, conditioning deltas, parent/refined lake footprints, adaptive patches, flow, lake bed corrections, and lake inflow/spillway markers. Per-cell tables provide terrain, routing, accumulated flow, and lake ID/area fractions.
 

@@ -18,6 +18,33 @@ data class RegionalTerrainConfig(
     }
 }
 
+/** Source-reconstructed logical lake outflow routed into its authoritative outlet-owner region. */
+data class RegionalLakeSpillwayImport(
+    val lakeId: String,
+    val spillwayEdgeId: String,
+    val outletParentCell: Int,
+    val downstreamNode: String,
+    val annualVolumeM3PerYear: Double
+) {
+    init {
+        require(lakeId.isNotBlank() && spillwayEdgeId.isNotBlank() && downstreamNode.isNotBlank())
+        require(outletParentCell >= 0 && annualVolumeM3PerYear.isFinite() && annualVolumeM3PerYear >= 0.0)
+    }
+}
+
+/** Reconstructed authoritative transfer between two logical lakes; never injected into land runoff. */
+data class RegionalLakeCascadeTransfer(
+    val id: String,
+    val fromLakeId: String,
+    val toLakeId: String,
+    val annualVolumeM3PerYear: Double
+) {
+    init {
+        require(id.isNotBlank() && fromLakeId.isNotBlank() && toLakeId.isNotBlank() && fromLakeId != toLakeId)
+        require(annualVolumeM3PerYear.isFinite() && annualVolumeM3PerYear >= 0.0)
+    }
+}
+
 data class RegionalPhysicalBoundaryPort(
     val transferId: String,
     val crossingX_M: Double,
@@ -44,6 +71,7 @@ data class RegionalResolvedWaterLedger(
     val lakeLossesM3PerYear: Double,
     val physicalBoundaryInflowM3PerYear: Double,
     val transitInflowM3PerYear: Double,
+    val lakeSpillwayInflowM3PerYear: Double,
     val lakeAccountingInflowM3PerYear: Double,
     val physicalBoundaryOutflowM3PerYear: Double,
     val transitOutflowM3PerYear: Double,
@@ -116,7 +144,9 @@ object RegionalTerrainGenerator {
         partition: RegionalPartitionResult,
         physicalInventory: List<PhysicalCellInventory>,
         config: RegionalTerrainConfig = RegionalTerrainConfig(),
-        sharedBoundaryElevationByCrossing: Map<String, Double> = emptyMap()
+        sharedBoundaryElevationByCrossing: Map<String, Double> = emptyMap(),
+        lakeSpillwayImports: List<RegionalLakeSpillwayImport> = emptyList(),
+        lakeCascadeTransfers: List<RegionalLakeCascadeTransfer> = emptyList()
     ): RegionalTerrainResult {
         require(cellSizeM == 250 || cellSizeM == 125)
         require(regionSizeM > 0.0 && bounds.maxX > bounds.minX && bounds.maxY > bounds.minY)
@@ -394,6 +424,9 @@ object RegionalTerrainGenerator {
         }
         val imported = linkedMapOf<Int, Double>()
         val importedByPort = linkedMapOf<String, Double>()
+        val externalLakeSpillwayInflowByLake = linkedMapOf<String, Double>()
+        val lakeSpillwayOutflowM3PerYear = linkedMapOf<String, Double>()
+        val lakeSpillwayOutletChildByLake = linkedMapOf<String, Int>()
         incomingTransfers.sortedBy { it.id }.forEach { transfer ->
             val child = portChildByTransferId.getValue(transfer.id)
             imported[child] = (imported[child] ?: 0.0) + transfer.annualVolumeM3
@@ -404,6 +437,20 @@ object RegionalTerrainGenerator {
             val entry = crossingChild[segment.fromPortId] ?: error("Missing transit entry ${segment.fromPortId}")
             imported[entry] = (imported[entry] ?: 0.0) + segment.annualVolumeM3PerYear
             importedByPort[segment.fromPortId] = segment.annualVolumeM3PerYear
+        }
+        lakeSpillwayImports.sortedBy { it.lakeId }.forEach { spillway ->
+            require(spillway.outletParentCell in partition.ownership.byCell.indices &&
+                partition.ownership.owner(spillway.outletParentCell) == bounds.id) {
+                "Lake ${spillway.lakeId} spillway outlet ${spillway.outletParentCell} is not owned by ${bounds.id}"
+            }
+            if (spillway.lakeId in lakeIdByTerminalChild.values) return@forEach
+            val child = childFor(spillway.outletParentCell)
+            imported[child] = (imported[child] ?: 0.0) + spillway.annualVolumeM3PerYear
+            terminals += child
+            expectedByTerminal[child] = (expectedByTerminal[child] ?: 0.0) + spillway.annualVolumeM3PerYear
+            externalLakeSpillwayInflowByLake[spillway.lakeId] = spillway.annualVolumeM3PerYear
+            lakeSpillwayOutflowM3PerYear[spillway.lakeId] = spillway.annualVolumeM3PerYear
+            lakeSpillwayOutletChildByLake[spillway.lakeId] = child
         }
 
         val receiver =
@@ -1437,8 +1484,6 @@ object RegionalTerrainGenerator {
             fixed, imported, config.riverThresholdM3PerYear, 1.0, config.maxConditioningM,
             zoneAnchorByChild, expectedTerminalByChild
         )
-        val lakeSpillwayOutflowM3PerYear = linkedMapOf<String, Double>()
-        val lakeSpillwayOutletChildByLake = linkedMapOf<String, Int>()
         val actualLakeSpillImports = linkedMapOf<Int, Double>()
         val spillwayLakeTerminalCells = linkedSetOf<Int>()
         if (resolvedDrainage.status == "PASS") {
@@ -1799,9 +1844,11 @@ object RegionalTerrainGenerator {
         val terminalDischarge = (totalOut - physicalBoundaryOutflow - transitOutflow).coerceAtLeast(0.0)
         val resolvedWaterLedger = RegionalResolvedWaterLedger(
             bounds.id, landPrecipitationBudget, lakePrecipitationBudget, landLossBudget, lakeLossBudget,
-            physicalBoundaryInflow, transitInflow, lakeAccountingIn, physicalBoundaryOutflow, transitOutflow,
+            physicalBoundaryInflow, transitInflow, externalLakeSpillwayInflowByLake.values.sum(), lakeAccountingIn,
+            physicalBoundaryOutflow, transitOutflow,
             lakeAccountingOut, terminalDischarge,
-            landPrecipitationBudget + physicalBoundaryInflow + transitInflow + routedLakeNodeInput -
+            landPrecipitationBudget + physicalBoundaryInflow + transitInflow +
+                externalLakeSpillwayInflowByLake.values.sum() + routedLakeNodeInput -
                 landLossBudget - physicalBoundaryOutflow - transitOutflow - terminalDischarge
         )
         val expectedByPort = buildMap {
@@ -1830,7 +1877,7 @@ object RegionalTerrainGenerator {
         val lakeInflowByLake = lakeIdByTerminalChild.entries.groupBy({ it.value }, { it.key })
             .mapValues { (_, cells) -> cells.sumOf { lakeInflowByTerminalCell[it] ?: 0.0 } }
         val regionalLakeGraph = buildRegionalLakeGraph(drainage, lakeIdByTerminalChild, lakeInflowByTerminalCell,
-            lakeSpillwayOutflowM3PerYear, lakeSpillwayOutletChildByLake)
+            lakeSpillwayOutflowM3PerYear, lakeSpillwayOutletChildByLake, lakeCascadeTransfers)
         val lakeGraphValidation = RegionalLakeGraphValidator.validate(regionalLakeGraph,
             lakeSpillwayOutletChildByLake.mapValues { (_, child) -> "cell:$child" })
         val fractionalFootprintsValid = refinedLakeFootprints.values.all { it.geometryValid }
@@ -1969,11 +2016,17 @@ object RegionalTerrainGenerator {
         lakeIdByTerminalChild: Map<Int, String>,
         lakeInflowByTerminalCell: Map<Int, Double>,
         spillwayOutflowByLake: Map<String, Double>,
-        spillwayOutletChildByLake: Map<String, Int>
+        spillwayOutletChildByLake: Map<String, Int>,
+        lakeCascadeTransfers: List<RegionalLakeCascadeTransfer> = emptyList()
     ): RegionalLakeGraph {
         val cellCount = drainage.downstream.size
         val nodes = (0 until cellCount).map { "cell:$it" }.toMutableSet()
         lakeIdByTerminalChild.values.forEach { nodes += "lake-node:$it" }
+        spillwayOutflowByLake.keys.forEach { nodes += "lake-node:$it" }
+        lakeCascadeTransfers.forEach { edge ->
+            nodes += "lake-node:${edge.fromLakeId}"
+            nodes += "lake-node:${edge.toLakeId}"
+        }
         val edges = mutableListOf<RegionalLakeGraphEdge>()
         for (from in 0 until cellCount) {
             val to = drainage.downstream[from]
@@ -1991,6 +2044,10 @@ object RegionalTerrainGenerator {
             val outlet = spillwayOutletChildByLake[lakeId] ?: return@forEach
             edges += RegionalLakeGraphEdge("spillway:$lakeId:$outlet", "lake-node:$lakeId", "cell:$outlet",
                 RegionalLakeEdgeKind.SPILLWAY_OUTFLOW, volume)
+        }
+        lakeCascadeTransfers.sortedBy { it.id }.forEach { edge ->
+            edges += RegionalLakeGraphEdge(edge.id, "lake-node:${edge.fromLakeId}", "lake-node:${edge.toLakeId}",
+                RegionalLakeEdgeKind.LAKE_CASCADE, edge.annualVolumeM3PerYear)
         }
         return RegionalLakeGraph(nodes, edges)
     }
