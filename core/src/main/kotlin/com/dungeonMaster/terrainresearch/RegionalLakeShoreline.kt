@@ -11,7 +11,10 @@ data class RegionalLakeShorelineGeometry(
     val floodedAreaM2: Double,
     val shorelineLengthM: Double,
     val connectedComponents: Int,
-    val regionBoundaryIntersections: Int
+    val regionBoundaryIntersections: Int,
+    val candidateSubcellCount: Int = 0,
+    val minimumCandidateTerrainM: Double? = null,
+    val maximumCandidateTerrainM: Double? = null
 )
 
 /** Extracts a deterministic cell-edge contour from a canonical L1 wet-cell mask. */

@@ -236,26 +236,31 @@ object RegionalTerrainGenerator {
         val shorelineWidth = width * shorelineRefinement
         val shorelineHeight = height * shorelineRefinement
         val shorelineTerrain = DoubleArray(shorelineWidth * shorelineHeight)
-        val shorelineParentCell = IntArray(shorelineTerrain.size)
         for (child in shorelineTerrain.indices) {
             val x = child % shorelineWidth; val y = child / shorelineWidth
             val wx = bounds.minX + (x + .5) * shorelineCellSize
             val wy = bounds.minY + (y + .5) * shorelineCellSize
-            shorelineParentCell[child] = (wy / parentSpacing).roundToInt().coerceIn(0, size - 1) * size +
-                (wx / parentSpacing).roundToInt().coerceIn(0, size - 1)
             shorelineTerrain[child] = HierarchyPhase3A.sampleTerrain(world, wx, wy,
                 config.detail2KmPeakAmplitudeM, config.detail1KmPeakAmplitudeM)
         }
         val lakeShorelines = refinedLakeFootprints.keys.sorted().associateWith { lakeId ->
-            val lakeNodeId = "lake-node:$lakeId"
             val surface = lakeSurfaceById.getValue(lakeId)
-            val wet = (0 until shorelineWidth * shorelineHeight).filterTo(linkedSetOf()) { child ->
-                val parent = shorelineParentCell[child]
-                graph.floodedLakeByCell[parent] == lakeNodeId &&
-                    shorelineTerrain[child] < surface
+            val footprintCells = refinedLakeFootprints.getValue(lakeId).floodedCoverageByL1Cell.keys
+            val parentAtChild = IntArray(shorelineTerrain.size) { -1 }
+            for (child in shorelineTerrain.indices) {
+                val x = child % shorelineWidth; val y = child / shorelineWidth
+                val l1Cell = (y / shorelineRefinement) * width + x / shorelineRefinement
+                if (l1Cell in footprintCells) parentAtChild[child] = l1Cell
             }
-            RegionalLakeShorelineRasterizer.rasterize(lakeId, surface, wet, bounds, shorelineWidth,
+            val candidateCells = shorelineTerrain.indices.filter { parentAtChild[it] >= 0 }
+            val wet = (0 until shorelineWidth * shorelineHeight).filterTo(linkedSetOf()) { child ->
+                parentAtChild[child] >= 0 && shorelineTerrain[child] < surface
+            }
+            val contour = RegionalLakeShorelineRasterizer.rasterize(lakeId, surface, wet, bounds, shorelineWidth,
                 shorelineHeight, shorelineCellSize)
+            contour.copy(candidateSubcellCount = candidateCells.size,
+                minimumCandidateTerrainM = candidateCells.minOfOrNull { shorelineTerrain[it] },
+                maximumCandidateTerrainM = candidateCells.maxOfOrNull { shorelineTerrain[it] })
         }
 
         val terminals = linkedSetOf<Int>()

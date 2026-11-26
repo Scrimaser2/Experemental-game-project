@@ -39,7 +39,7 @@ object TerrainHierarchyPhase3A2bReplay {
         val lakeFragmentRows = mutableListOf("seed,transfer_id,region,lake_id,parent_cells,flooded_parent_cells,local_lake_precipitation_m3_y,local_lake_losses_m3_y,accounting_in_m3_y,accounting_out_m3_y,accounting_residual_m3_y,measured_local_routed_inflow_m3_y,physical_inflow_m3_y,physical_outflow_m3_y,authoritative_surface_m")
         val lakeProvenanceRows = mutableListOf("seed,transfer_id,region,lake_id,parent_cell,owner,flooded_fraction,physical_area_m2,lake_precipitation_m3_y,lake_losses_m3_y,land_precipitation_m3_y,land_losses_m3_y")
         val lakeFootprintRows = mutableListOf("seed,transfer_id,region,lake_id,authoritative_flooded_area_m2,refined_flooded_area_m2,absolute_area_discrepancy_m2,relative_area_discrepancy,connected_components,fractional_shoreline_cells,region_boundary_intersections,geometry_valid")
-        val shorelineRows = mutableListOf("seed,transfer_id,region,lake_id,authoritative_area_m2,measured_area_m2,absolute_area_discrepancy_m2,relative_area_discrepancy,shoreline_length_m,connected_components,fractional_shoreline_cells,region_boundary_intersections,segment_count,validation_status")
+        val shorelineRows = mutableListOf("seed,transfer_id,region,lake_id,shoreline_lookup_found,shoreline_result_ids,authoritative_area_m2,measured_area_m2,absolute_area_discrepancy_m2,relative_area_discrepancy,shoreline_length_m,connected_components,fractional_shoreline_cells,region_boundary_intersections,segment_count,footprint_candidate_subcells,min_candidate_terrain_m,max_candidate_terrain_m,water_surface_m,validation_status")
         val shorelineSegmentRows = mutableListOf("seed,transfer_id,region,lake_id,x1_m,y1_m,x2_m,y2_m")
         val lakeInflowRows = mutableListOf("seed,transfer_id,region,lake_id,measured_local_routed_inflow_m3_y,logical_node,inflow_cells,regional_graph_valid")
         val spillwayRows = mutableListOf("seed,transfer_id,region,lake_id,spillway_from_parent,spillway_to_parent,destination_parent,authoritative_outflow_m3_y,measured_regional_outflow_m3_y,validation_status")
@@ -234,14 +234,18 @@ object TerrainHierarchyPhase3A2bReplay {
                                 footprint.regionBoundaryIntersectionCount, footprint.geometryValid)
                                 .joinToString(",") { csv(it.toString()) }
                             val shoreline = result.lakeShorelines[lakeId]
-                            val measuredArea = shoreline?.floodedAreaM2 ?: 0.0
-                            val areaDelta = kotlin.math.abs(measuredArea - footprint.authoritativeFloodedAreaM2)
-                            val relativeAreaDelta = areaDelta / footprint.authoritativeFloodedAreaM2.coerceAtLeast(1.0)
-                            shorelineRows += listOf(seed, transferId, region, lakeId,
-                                footprint.authoritativeFloodedAreaM2, measuredArea, areaDelta, relativeAreaDelta,
-                                shoreline?.shorelineLengthM ?: 0.0, shoreline?.connectedComponents ?: 0,
-                                footprint.fractionalShorelineCellCount, shoreline?.regionBoundaryIntersections ?: 0,
-                                shoreline?.shorelineSegments?.size ?: 0, "MEASURED_NOT_QUALIFIED")
+                            val measuredArea = shoreline?.floodedAreaM2
+                            val areaDelta = measuredArea?.let { kotlin.math.abs(it - footprint.authoritativeFloodedAreaM2) }
+                            val relativeAreaDelta = areaDelta?.div(footprint.authoritativeFloodedAreaM2.coerceAtLeast(1.0))
+                            shorelineRows += listOf(seed, transferId, region, lakeId, shoreline != null,
+                                result.lakeShorelines.keys.sorted().joinToString("|"),
+                                footprint.authoritativeFloodedAreaM2, measuredArea ?: "", areaDelta ?: "", relativeAreaDelta ?: "",
+                                shoreline?.shorelineLengthM ?: "", shoreline?.connectedComponents ?: "",
+                                footprint.fractionalShorelineCellCount, shoreline?.regionBoundaryIntersections ?: "",
+                                shoreline?.shorelineSegments?.size ?: "", shoreline?.candidateSubcellCount ?: "",
+                                shoreline?.minimumCandidateTerrainM ?: "", shoreline?.maximumCandidateTerrainM ?: "",
+                                shoreline?.waterSurfaceElevationM ?: "",
+                                if (shoreline == null) "NOT_GENERATED_REGION_FAILURE:${result.status}" else "MEASURED_NOT_QUALIFIED")
                                 .joinToString(",") { csv(it.toString()) }
                             shoreline?.shorelineSegments.orEmpty().forEach { segment ->
                                 shorelineSegmentRows += listOf(seed, transferId, region, lakeId,
