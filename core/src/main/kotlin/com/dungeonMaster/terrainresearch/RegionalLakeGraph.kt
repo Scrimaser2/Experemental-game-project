@@ -3,6 +3,33 @@ package com.dungeonMaster.terrainresearch
 /** Typed edges keep shoreline entry and spillway flow distinct from ordinary D8 drainage. */
 enum class RegionalLakeEdgeKind { LAND_DRAINAGE, SHORELINE_INFLOW, SPILLWAY_OUTFLOW, LAKE_CASCADE, PHYSICAL_PORT }
 
+/** Typed terminal identity prevents separate shoreline cells from becoming separate lakes. */
+sealed interface RegionalRouteDestination {
+    data class LandCell(val childCell: Int) : RegionalRouteDestination
+    data class LogicalLake(val lakeId: String) : RegionalRouteDestination
+    data class PhysicalPort(val crossingId: String) : RegionalRouteDestination
+}
+
+object RegionalLakeDestinationResolver {
+    /** Resolves a parent route to its first logical lake; cycles and invalid receivers fail closed. */
+    fun resolve(startParentCell: Int, receivers: IntArray, floodedLakeByCell: Map<Int, String>): RegionalRouteDestination? {
+        if (startParentCell !in receivers.indices) return null
+        val seen = hashSetOf<Int>()
+        var cell = startParentCell
+        while (cell in receivers.indices && seen.add(cell)) {
+            floodedLakeByCell[cell]?.let { node ->
+                val lakeId = node.removePrefix("lake-node:")
+                if (lakeId.isNotBlank() && lakeId != node) return RegionalRouteDestination.LogicalLake(lakeId)
+                return null
+            }
+            val next = receivers[cell]
+            if (next < 0 || next !in receivers.indices) return null
+            cell = next
+        }
+        return null
+    }
+}
+
 data class RegionalLakeGraphEdge(
     val id: String,
     val fromNode: String,

@@ -406,6 +406,9 @@ The lake CSVs are an investigation export: `lake-contracts.csv` identifies per-r
         result.sharedBoundaryElevationByCrossing.toSortedMap().forEach { (id, elevation) ->
             digest.update("SH|$id|${elevation.toBits()}\n".toByteArray())
         }
+        result.logicalDestinationByAnchor.toSortedMap().forEach { (anchor, destination) ->
+            digest.update("LD|$anchor|$destination\n".toByteArray())
+        }
         result.lakeShorelines.toSortedMap().forEach { (lakeId, geometry) ->
             digest.update("LS|$lakeId|${geometry.waterSurfaceElevationM.toBits()}|${geometry.floodedAreaM2.toBits()}|${geometry.shorelineLengthM.toBits()}|${geometry.connectedComponents}\n".toByteArray())
             geometry.wetL1Cells.sorted().forEach { digest.update("LW|$lakeId|$it\n".toByteArray()) }

@@ -12,6 +12,22 @@ class RegionalLakeContractTest {
         assertEquals("17", destination)
     }
 
+    @Test fun `different shoreline entry cells resolve to one logical lake destination`() {
+        val receivers = intArrayOf(2, 3, -1, -1)
+        val lakes = mapOf(2 to "lake-node:17", 3 to "lake-node:17")
+
+        assertEquals(RegionalRouteDestination.LogicalLake("17"),
+            RegionalLakeDestinationResolver.resolve(0, receivers, lakes))
+        assertEquals(RegionalRouteDestination.LogicalLake("17"),
+            RegionalLakeDestinationResolver.resolve(1, receivers, lakes))
+    }
+
+    @Test fun `typed lake destination resolver preserves separate lake identities and rejects cycles`() {
+        assertEquals(RegionalRouteDestination.LogicalLake("18"),
+            RegionalLakeDestinationResolver.resolve(0, intArrayOf(1, -1), mapOf(1 to "lake-node:18")))
+        assertEquals(null, RegionalLakeDestinationResolver.resolve(0, intArrayOf(1, 0), emptyMap()))
+    }
+
     @Test fun `fractional parent water area is conserved on fixed L1 grid`() {
         val bounds = OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, 1000.0, 1000.0)
         val fragment = RegionalLakeFootprintRefiner.refine(listOf(

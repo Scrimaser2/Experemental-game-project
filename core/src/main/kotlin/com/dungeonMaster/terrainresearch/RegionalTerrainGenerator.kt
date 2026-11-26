@@ -78,7 +78,8 @@ data class RegionalTerrainResult(
     val lakeInflowByLakeM3PerYear: Map<String, Double> = emptyMap(),
     val regionalLakeGraph: RegionalLakeGraph? = null,
     val refinedLakeFootprints: Map<String, RegionalLakeFootprintFragment> = emptyMap(),
-    val lakeShorelines: Map<String, RegionalLakeShorelineGeometry> = emptyMap()
+    val lakeShorelines: Map<String, RegionalLakeShorelineGeometry> = emptyMap(),
+    val logicalDestinationByAnchor: Map<Int, RegionalRouteDestination> = emptyMap()
 )
 
 /** Builds 250 m L1 terrain and conservative land-water inputs from one authoritative L0 solution. */
@@ -354,6 +355,15 @@ object RegionalTerrainGenerator {
         }
         lakeIdByTerminalChild.keys.forEach { lakeCell -> expectedTerminalByAnchor[lakeCell] = lakeCell }
         val expectedTerminalByChild = IntArray(count) { child -> expectedTerminalByAnchor[zoneAnchorByChild[child]] ?: -1 }
+        val logicalDestinationByAnchor = zoneAnchorByChild.distinct().mapNotNull { anchor ->
+            val parentStart = parentCellByAnchor[anchor]
+            val terminalChild = expectedTerminalByAnchor[anchor] ?: return@mapNotNull null
+            val destination = ParentRouteLakeDestinationResolver.resolve(parentStart, receiver,
+                graph.floodedLakeByCell)?.let(RegionalRouteDestination::LogicalLake)
+                ?: lakeIdByTerminalChild[terminalChild]?.let(RegionalRouteDestination::LogicalLake)
+                ?: RegionalRouteDestination.LandCell(terminalChild)
+            anchor to destination
+        }.toMap()
         if (expectedTerminalByChild.any { it < 0 }) {
             val message = "Authoritative L0 destination is unavailable for one or more L1 catchments"
             val failure = RegionalDrainageResult("UNSATISFIED_CONSTRAINTS", IntArray(count) { -2 }, originalElevation.copyOf(),
@@ -1316,7 +1326,8 @@ object RegionalTerrainGenerator {
             lakeInflowByLakeM3PerYear = lakeInflowByLake,
             regionalLakeGraph = regionalLakeGraph,
             refinedLakeFootprints = refinedLakeFootprints,
-            lakeShorelines = lakeShorelines)
+            lakeShorelines = lakeShorelines,
+            logicalDestinationByAnchor = logicalDestinationByAnchor)
     }
 
     private fun buildRegionalLakeGraph(
