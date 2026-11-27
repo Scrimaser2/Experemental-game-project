@@ -13,6 +13,22 @@ import javax.imageio.ImageIO
 
 /** Bounded spatial-transit qualification and conflict replay. */
 object TerrainHierarchyPhase3A2bReplay {
+    private fun graphHasPath(graph: RegionalLakeGraph, startNode: String, targetNode: String): Boolean {
+        if (startNode == targetNode) return true
+        val outgoing = graph.edges.groupBy { it.fromNode }
+        val seen = hashSetOf(startNode)
+        val queue = ArrayDeque<String>()
+        queue += startNode
+        while (queue.isNotEmpty()) {
+            val node = queue.removeFirst()
+            for (edge in outgoing[node].orEmpty()) {
+                if (edge.toNode == targetNode) return true
+                if (seen.add(edge.toNode)) queue += edge.toNode
+            }
+        }
+        return false
+    }
+
     private val cases = listOf(
         24301L to "raster:27905:28079", 24301L to "raster:26505:26679",
         24301L to "raster:25279:25105",
@@ -85,11 +101,15 @@ object TerrainHierarchyPhase3A2bReplay {
                         x * parentSpacing, y * parentSpacing,
                         partition.ownership.owner(item.cell))
                 }
-                val lakeNeighborhoodRegions = partition.ownership.bounds.filter { regionBounds ->
-                    val width = kotlin.math.round((regionBounds.maxX - regionBounds.minX) / 250.0).toInt()
-                    val height = kotlin.math.round((regionBounds.maxY - regionBounds.minY) / 250.0).toInt()
-                    RegionalLakeFootprintRefiner.refine(lakeParents, regionBounds, width, height, 250).keys.any(lakeIdsTouchingTransfer::contains)
-                }.map { it.id }.toSet()
+                val lakeFragmentRegionsById = lakeIdsTouchingTransfer.associateWith { lakeId ->
+                    partition.ownership.bounds.filter { regionBounds ->
+                        val width = kotlin.math.round((regionBounds.maxX - regionBounds.minX) / 250.0).toInt()
+                        val height = kotlin.math.round((regionBounds.maxY - regionBounds.minY) / 250.0).toInt()
+                        RegionalLakeFootprintRefiner.refine(lakeParents.filter { it.lakeId == lakeId },
+                            regionBounds, width, height, 250).containsKey(lakeId)
+                    }.mapTo(linkedSetOf()) { it.id }
+                }
+                val lakeNeighborhoodRegions = lakeFragmentRegionsById.values.flatten().toSet()
                 val outletRegions = linkedSetOf<RegionId>()
                 val pendingLakeIds = lakeIdsTouchingTransfer.toMutableSet()
                 val visitedLakeIds = linkedSetOf<String>()
@@ -139,7 +159,9 @@ object TerrainHierarchyPhase3A2bReplay {
                     if (reconstructed < 0.0 || kotlin.math.abs(residual) > 1.0) return@mapNotNull null
                     when {
                         overflow.to.startsWith("lake-node:") -> RegionalLakeCascadeTransfer(
-                            overflow.id, lakeId, overflow.to.removePrefix("lake-node:"), reconstructed)
+                            overflow.id, lakeId, overflow.to.removePrefix("lake-node:"), reconstructed,
+                            overflow.parentRasterPath.firstOrNull(), overflow.parentRasterPath.getOrNull(1),
+                            overflow.parentRasterPath)
                         outletCell != null && outletCell in partition.ownership.byCell.indices -> {
                             outletRegions += partition.ownership.owner(outletCell)
                             RegionalLakeSpillwayImport(lakeId, overflow.id, outletCell, overflow.to, reconstructed)
@@ -255,9 +277,18 @@ object TerrainHierarchyPhase3A2bReplay {
                     result.lakeShorelines.toSortedMap().forEach { (lakeId, shoreline) ->
                         val neighbors = results.values.filter { other -> other.region != result.region &&
                             sharedBoundary(result, other) != null && other.lakeShorelines.containsKey(lakeId) }
-                        if (neighbors.isEmpty()) lakeBoundaryRows += listOf(seed, transferId, lakeId, result.region,
-                            "", "", shoreline.waterSurfaceElevationM, "", "", "", "", "NOT_CHECKED_NEIGHBOR_NOT_GENERATED")
+                        if (neighbors.isEmpty()) {
+                            val adjacentLakeFragmentExists = lakeFragmentRegionsById[lakeId].orEmpty().any { neighborId ->
+                                neighborId != result.region && partition.ownership.bounds.any { bounds ->
+                                    bounds.id == neighborId && sharedBoundary(result, results[neighborId] ?: return@any false) != null
+                                }
+                            }
+                            lakeBoundaryRows += listOf(seed, transferId, lakeId, result.region,
+                                "", "", shoreline.waterSurfaceElevationM, "", "", "", "",
+                                if (adjacentLakeFragmentExists) "NOT_CHECKED_NEIGHBOR_NOT_GENERATED"
+                                else "PASS_NO_ADJACENT_LAKE_FRAGMENT")
                             .joinToString(",") { csv(it.toString()) }
+                        }
                         neighbors.forEach { neighbor ->
                             val other = neighbor.lakeShorelines.getValue(lakeId)
                             val delta = kotlin.math.abs(shoreline.waterSurfaceElevationM - other.waterSurfaceElevationM)
@@ -403,15 +434,62 @@ object TerrainHierarchyPhase3A2bReplay {
                         val authoritativeOutflow = lake.outgoingLakeEdges.sumOf { it.annualVolumeM3 }
                         val outletChild = result.lakeSpillwayOutletChildByLake[lakeId]
                         val spillwayEdgeValid = outletChild != null && result.regionalLakeGraph?.edges?.any { edge ->
-                            edge.id == "spillway:$lakeId:$outletChild" && edge.fromNode == "lake-node:$lakeId" &&
+                            edge.kind == RegionalLakeEdgeKind.SPILLWAY_OUTFLOW && edge.fromNode == "lake-node:$lakeId" &&
                                 edge.toNode == "cell:$outletChild" && measuredOutflow != null &&
                                 kotlin.math.abs(edge.annualVolumeM3PerYear - measuredOutflow) <= 1.0
                         } == true
+                        val logicalCascadeEdges = lake.outgoingLakeEdges.filter { it.to.startsWith("lake-node:") }
+                        val logicalCascadeValid = logicalCascadeEdges.isNotEmpty() && logicalCascadeEdges.all { authoritative ->
+                            result.regionalLakeGraph?.edges?.any { regional ->
+                                regional.id == authoritative.id && regional.kind == RegionalLakeEdgeKind.LAKE_CASCADE &&
+                                    regional.fromNode == "lake-node:$lakeId" && regional.toNode == authoritative.to &&
+                                    kotlin.math.abs(regional.annualVolumeM3PerYear - authoritative.annualVolumeM3) <= 1.0
+                            } == true
+                        }
+                        val physicalCascadeHandoffValid = logicalCascadeEdges.isNotEmpty() &&
+                            result.lakeSpillwayOutletNodeByLake[lakeId]?.startsWith("port:") == true &&
+                            logicalCascadeEdges.all { authoritative ->
+                                val portNode = result.lakeSpillwayOutletNodeByLake.getValue(lakeId)
+                                val crossingId = portNode.removePrefix("port:")
+                                val sourceEdge = result.regionalLakeGraph?.edges?.singleOrNull { edge ->
+                                    edge.fromNode == "lake-node:$lakeId" && edge.toNode == portNode &&
+                                        edge.kind == RegionalLakeEdgeKind.SPILLWAY_OUTFLOW
+                                }
+                                val destinationResult = results.values.firstOrNull { candidate ->
+                                    candidate.physicalBoundaryPorts.any { it.crossingId == crossingId && it.direction == "IN" }
+                                }
+                                val targetEdge = destinationResult?.regionalLakeGraph?.edges?.singleOrNull { edge ->
+                                    edge.fromNode == portNode && edge.kind == RegionalLakeEdgeKind.PHYSICAL_PORT
+                                }
+                                sourceEdge != null && targetEdge != null && destinationResult?.status == "PASS" &&
+                                    kotlin.math.abs(sourceEdge.annualVolumeM3PerYear - authoritative.annualVolumeM3) <= 1.0 &&
+                                    kotlin.math.abs(targetEdge.annualVolumeM3PerYear - authoritative.annualVolumeM3) <= 1.0 &&
+                                    graphHasPath(destinationResult.regionalLakeGraph!!, targetEdge.toNode, authoritative.to)
+                            }
+                        val spatialOutlet = lake.outgoingLakeEdges.singleOrNull { edge ->
+                            edge.to.startsWith("cell:") || edge.to.startsWith("ocean:") || edge.to.startsWith("boundary:")
+                        }
+                        val remoteOutletParent = spatialOutlet?.to?.substringAfter(':')?.toIntOrNull()
+                        val remoteOutletRegion = remoteOutletParent?.takeIf { it in partition.ownership.byCell.indices }
+                            ?.let(partition.ownership::owner)
+                        val remoteOutletResult = remoteOutletRegion?.let(results::get)
+                        val remoteOutletChild = remoteOutletParent?.let { remoteOutletResult?.parentCellToChild?.get(it) }
+                        val remoteMeasuredOutflow = remoteOutletResult?.lakeSpillwayOutflowM3PerYear?.get(lakeId)
+                        val remoteSpillwayEdgeValid = remoteOutletResult?.status == "PASS" && remoteOutletChild != null &&
+                            remoteOutletResult.regionalLakeGraph?.edges?.any { edge ->
+                                edge.kind == RegionalLakeEdgeKind.SPILLWAY_OUTFLOW && edge.fromNode == "lake-node:$lakeId" &&
+                                    edge.toNode == "cell:$remoteOutletChild" && remoteMeasuredOutflow != null &&
+                                    kotlin.math.abs(edge.annualVolumeM3PerYear - remoteMeasuredOutflow) <= 1.0
+                            } == true && remoteMeasuredOutflow != null &&
+                            kotlin.math.abs(remoteMeasuredOutflow - authoritativeOutflow) <= 1.0
                         val spillwayStatus = when {
                             lake.physicalParentCells.isEmpty() -> "NO_LOCAL_LAKE_FRAGMENT"
                             lake.terminal && lake.spillwayParentCells == null -> "PASS_TERMINAL_LAKE"
                             spillwayEdgeValid && measuredOutflow != null &&
                                 kotlin.math.abs(measuredOutflow - authoritativeOutflow) <= 1.0 -> "PASS"
+                            logicalCascadeValid -> "PASS_LOGICAL_LAKE_CASCADE"
+                            physicalCascadeHandoffValid -> "PASS_CROSS_REGION_LAKE_CASCADE"
+                            remoteSpillwayEdgeValid -> "PASS_REMOTE_OUTLET_REGION"
                             lake.spillwayDestinationParentCell?.let { partition.ownership.owner(it) != region } == true -> "OUTLET_NOT_LOCAL"
                             else -> "FAIL_SPILLWAY_ROUTE"
                         }
@@ -428,6 +506,9 @@ object TerrainHierarchyPhase3A2bReplay {
                                 lake.physicalParentCells.isEmpty() -> "NO_LOCAL_LAKE_FRAGMENT"
                                 lake.terminal -> "TERMINAL_LAKE_VALID"
                                 spillwayEdgeValid -> "SPILLWAY_ROUTE_VALID"
+                                logicalCascadeValid -> "LOGICAL_LAKE_CASCADE_VALID"
+                                physicalCascadeHandoffValid -> "CROSS_REGION_LAKE_CASCADE_VALID"
+                                remoteSpillwayEdgeValid -> "REMOTE_SPILLWAY_ROUTE_VALID"
                                 else -> "SPILLWAY_ROUTE_UNRESOLVED"
                             })
                             .joinToString(",") { csv(it.toString()) }
