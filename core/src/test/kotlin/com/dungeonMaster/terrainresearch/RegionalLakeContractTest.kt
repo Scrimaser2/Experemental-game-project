@@ -40,6 +40,19 @@ class RegionalLakeContractTest {
         assertEquals(.375, fragment.floodedCoverageByL1Cell.values.first())
     }
 
+    @Test fun `a fully flooded lake parent remains contained in its one regional footprint`() {
+        val bounds = OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, 1000.0, 1000.0)
+        val fragment = RegionalLakeFootprintRefiner.refine(listOf(
+            AuthoritativeLakeParentFraction("contained", 4, 1.0, 250_000.0,
+                500.0, 500.0, RegionId(0, 0))
+        ), bounds, 4, 4, 250).getValue("contained")
+
+        assertEquals(250_000.0, fragment.authoritativeFloodedAreaM2)
+        assertEquals(250_000.0, fragment.refinedFloodedAreaM2)
+        assertEquals(1, fragment.connectedComponents)
+        assertEquals(1, fragment.physicalParentCells.size)
+    }
+
     @Test fun `region clipping preserves only the physical lake fragment`() {
         val bounds = OwnedRegionBounds(RegionId(1, 0), 1000.0, 0.0, 2000.0, 1000.0)
         val fragment = RegionalLakeFootprintRefiner.refine(listOf(
@@ -214,6 +227,55 @@ class RegionalLakeContractTest {
         assertEquals(12.0, graph.edges.single { it.id == "b-out" }.annualVolumeM3PerYear)
     }
 
+    @Test fun `imported regional transit reaches the authoritative lake through typed shoreline inflow`() {
+        val graph = RegionalLakeGraph(
+            setOf("port:west", "cell:receiver", "lake-node:17", "port:east"),
+            listOf(
+                RegionalLakeGraphEdge("transit-in", "port:west", "cell:receiver",
+                    RegionalLakeEdgeKind.PHYSICAL_PORT, 23.0),
+                RegionalLakeGraphEdge("shoreline-entry", "cell:receiver", "lake-node:17",
+                    RegionalLakeEdgeKind.SHORELINE_INFLOW, 23.0),
+                RegionalLakeGraphEdge("authoritative-spillway", "lake-node:17", "port:east",
+                    RegionalLakeEdgeKind.SPILLWAY_OUTFLOW, 23.0)
+            )
+        )
+
+        val validation = RegionalLakeGraphValidator.validate(
+            graph,
+            authoritativeOutletByLake = mapOf("17" to "port:east"),
+            authoritativeLakeByInflowSource = mapOf("cell:receiver" to "17")
+        )
+
+        assertEquals(true, validation.valid, validation.issues.toString())
+        assertEquals(23.0, graph.edges.single { it.kind == RegionalLakeEdgeKind.SHORELINE_INFLOW }.annualVolumeM3PerYear)
+    }
+
+    @Test fun `cascade source spillway excludes same terminal shoreline inflow from discharge measurement`() {
+        val localShorelineInflow = 155_088_908.47
+        val reconstructedCascade = 9_362_051_532.18
+
+        assertEquals(reconstructedCascade,
+            LakeCascadePortFlowResolver.measuredOutflow(localShorelineInflow, reconstructedCascade,
+                sourceLakeTerminalAtCrossing = true), .01)
+        assertEquals(reconstructedCascade + 10_000.0,
+            LakeCascadePortFlowResolver.measuredOutflow(10_000.0, reconstructedCascade,
+                sourceLakeTerminalAtCrossing = false), .01)
+    }
+
+    @Test fun `lake footprint and shoreline output do not depend on parent input order`() {
+        val bounds = OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, 2000.0, 1000.0)
+        val parents = listOf(
+            AuthoritativeLakeParentFraction("stable", 4, .375, 250_000.0, 500.0, 500.0, RegionId(0, 0)),
+            AuthoritativeLakeParentFraction("stable", 5, .625, 250_000.0, 1500.0, 500.0, RegionId(0, 0))
+        )
+        fun output(input: List<AuthoritativeLakeParentFraction>) = RegionalLakeFootprintRefiner
+            .refine(input, bounds, 8, 4, 250).getValue("stable")
+        val forward = output(parents)
+        val reverse = output(parents.reversed())
+
+        assertEquals(forward, reverse)
+    }
+
     @Test fun `neighboring shoreline geometry stitches edge masks and rejects incompatible lake identity`() {
         val westBounds = OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, 1000.0, 1000.0)
         val eastBounds = OwnedRegionBounds(RegionId(1, 0), 1000.0, 0.0, 2000.0, 1000.0)
@@ -374,6 +436,27 @@ class RegionalLakeContractTest {
         assertEquals(false, validation.valid)
         assertEquals(true, validation.issues.any { it.startsWith("DUPLICATED_LAKE_PHYSICAL_OWNERSHIP:") })
         assertEquals(true, validation.issues.any { it.startsWith("DUPLICATED_FLOODED_FRACTION:") })
+    }
+
+    @Test fun `regional lake contract rejects duplicated accounting and physical crossing IDs`() {
+        val region = RegionId(0, 0)
+        val accounting = LakeAccountingTransfer("lake-in:17:west-east", "lake-17", region,
+            RegionId(1, 0), 5.0)
+        val crossing = PhysicalBoundaryTransfer("raster:9:10", 9, 10, RegionId(-1, 0), region,
+            5.0, 0.0, 0.0)
+        val base = regionalFragment("lake-17", 143.25, 10, region)
+
+        assertThrows(IllegalArgumentException::class.java) {
+            base.copy(lakeAccountingTransfers = listOf(accounting, accounting))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            base.copy(physicalInflowCrossings = listOf(crossing, crossing))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            base.copy(lakeAccountingTransfers = listOf(accounting), physicalInflowCrossings = listOf(
+                crossing.copy(id = accounting.id)
+            ))
+        }
     }
 
     @Test fun `regional fragment validator identifies inconsistent lake levels`() {

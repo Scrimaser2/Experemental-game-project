@@ -47,6 +47,20 @@ data class RegionalLakeGraphValidation(val valid: Boolean, val issues: List<Stri
 
 data class LakeSpillwayProfileValidation(val valid: Boolean, val issues: List<String>)
 
+/** Measures a cascade spillway crossing without double-counting same-cell shoreline inflows. */
+object LakeCascadePortFlowResolver {
+    fun measuredOutflow(
+        ordinaryL1AccumulationM3PerYear: Double,
+        sourceReconstructedCascadeM3PerYear: Double,
+        sourceLakeTerminalAtCrossing: Boolean
+    ): Double {
+        require(ordinaryL1AccumulationM3PerYear.isFinite() && ordinaryL1AccumulationM3PerYear >= 0.0)
+        require(sourceReconstructedCascadeM3PerYear.isFinite() && sourceReconstructedCascadeM3PerYear >= 0.0)
+        return if (sourceLakeTerminalAtCrossing) sourceReconstructedCascadeM3PerYear
+        else ordinaryL1AccumulationM3PerYear + sourceReconstructedCascadeM3PerYear
+    }
+}
+
 /** Validates a physical lake-surface-to-outlet profile without changing its authoritative endpoint. */
 object LakeSpillwayProfileValidator {
     fun validate(surfaceElevationM: Double, profileElevationsM: List<Double>, toleranceM: Double = 1e-9): LakeSpillwayProfileValidation {

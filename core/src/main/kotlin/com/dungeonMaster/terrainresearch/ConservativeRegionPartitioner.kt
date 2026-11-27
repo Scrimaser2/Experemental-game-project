@@ -204,6 +204,20 @@ data class RegionalLakeContract(
         require(outgoingLakeEdges.all { it.from == "lake-node:$lakeId" })
         require(importedLakeInflows.all { it.lakeId == lakeId })
         require(lakeAccountingTransfers.all { it.lakeId == lakeId })
+        require(lakeAccountingTransfers.map { it.id }.distinct().size == lakeAccountingTransfers.size) {
+            "Duplicate lake accounting transfer IDs for $lakeId"
+        }
+        require(physicalInflowCrossings.map { it.id }.distinct().size == physicalInflowCrossings.size) {
+            "Duplicate physical lake inflow crossing IDs for $lakeId"
+        }
+        require(physicalOutflowCrossings.map { it.id }.distinct().size == physicalOutflowCrossings.size) {
+            "Duplicate physical lake outflow crossing IDs for $lakeId"
+        }
+        val accountingIds = lakeAccountingTransfers.mapTo(hashSetOf()) { it.id }
+        require((physicalInflowCrossings.asSequence() + physicalOutflowCrossings.asSequence())
+            .none { it.id in accountingIds }) {
+            "A lake transfer cannot be both a physical crossing and an accounting transfer for $lakeId"
+        }
         require(physicalInflowCrossings.all { it.toCell in physicalParentCells })
         require(physicalOutflowCrossings.all { it.fromCell in physicalParentCells })
     }
