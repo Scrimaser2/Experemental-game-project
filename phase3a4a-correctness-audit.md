@@ -43,11 +43,11 @@ The latest instrumented phase totals were 90.25 seconds for world/graph/partitio
 
 **L1 physical qualification is incomplete. Do not proceed to Phase 3A.4b.** Mandatory acceptance criteria remain unsatisfied:
 
-1. All 47 emitted logical lake balances are incomplete; contributing regions include external boundaries or generated failures. Actual outlet flow/connectivity is unavailable for the affected records.
-2. The selected replay includes 6 failed original transit rows, 17 unsatisfied auxiliary regions, and 130 unsupported auxiliary shorelines.
-3. Terrain-threshold area, stitched masks, shared boundary intersections, and 1,779 bathymetry/depth cells fail or remain unqualified.
-4. A regional conservation record has a 49.34 million m³/year residual and an unsatisfied route/shoreline contract.
+1. All 69 emitted logical lake balances are incomplete; contributing regions include external boundaries or generated failures. Actual outlet flow/connectivity is unavailable for the affected records.
+2. The selected replay includes 6 failed original transit rows, 29 unsatisfied auxiliary regions, and 209 unsupported auxiliary shorelines.
+3. Terrain-threshold area, stitched masks, shared boundary intersections, and 3,603 bathymetry/depth cells fail or remain unqualified.
+4. A regional conservation record has a 244.33 million m³/year residual and an unsatisfied route/shoreline contract.
 5. The runner writes atomic completion manifests but cannot safely resume. Performance stage instrumentation and dependency graph visuals remain incomplete.
 6. The full original ten-region/nine-chain regression stage and every historical Stage C fixture matrix were not rerun in this final catchment corpus. Their prior results remain historical evidence only.
 
-Preserve the affected scenarios as unqualified. Production generation defaults, gameplay behavior, and global hydrology design remain unchanged. The audited implementation and fixtures are committed as `6355bda` (`phase3a4a: qualify physical lake gates and closure`), on top of `644c6dc` (`phase3a4a: make lake qualification gaps explicit`).
+Preserve the affected scenarios as unqualified. Production generation defaults, gameplay behavior, and global hydrology design remain unchanged. The audited implementation is committed as `20dde8e` (`phase3a4a: close recursive lake measurement scope`), `d20d3b3` (`phase3a4a: include all qualification failures in inventory`), `6355bda` (`phase3a4a: qualify physical lake gates and closure`), and `644c6dc` (`phase3a4a: make lake qualification gaps explicit`).
