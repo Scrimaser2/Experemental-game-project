@@ -192,24 +192,24 @@ object TerrainHierarchyPhase3A2bReplay {
                         .filter { partition.ownership.owner(it) in originalRegions }
                         .mapNotNull { lakeDestinationByParentCell[it] }.toList())
                     .toSortedSet()
-                val lakeParents = inventory.filter { item -> item.lakeId?.let(lakeIdsTouchingTransfer::contains) == true }.map { item ->
-                    val x = item.cell % world.size
-                    val y = item.cell / world.size
-                    val parentSpacing = 350_000.0 / (world.size - 1)
-                    AuthoritativeLakeParentFraction(item.lakeId!!, item.cell, item.floodedFraction,
-                        parentSpacing * parentSpacing,
-                        x * parentSpacing, y * parentSpacing,
-                        partition.ownership.owner(item.cell))
-                }
-                val lakeFragmentRegionsById = lakeIdsTouchingTransfer.associateWith { lakeId ->
-                    partition.ownership.bounds.filter { regionBounds ->
-                        val width = kotlin.math.round((regionBounds.maxX - regionBounds.minX) / 250.0).toInt()
-                        val height = kotlin.math.round((regionBounds.maxY - regionBounds.minY) / 250.0).toInt()
-                        RegionalLakeFootprintRefiner.refine(lakeParents.filter { it.lakeId == lakeId },
-                            regionBounds, width, height, 250).containsKey(lakeId)
+                val parentSpacing = 350_000.0 / (world.size - 1)
+                val physicalLakeInventoryById = inventory.asSequence()
+                    .filter { it.lakeId != null && it.floodedFraction > 0.0 && it.physicalAreaM2 > 0.0 }
+                    .groupBy { it.lakeId!! }
+                fun physicalFragmentRegions(lakeId: String): Set<RegionId> = partition.ownership.bounds
+                    .filter { regionBounds ->
+                        physicalLakeInventoryById[lakeId].orEmpty().any { item ->
+                            val x = item.cell % world.size
+                            val y = item.cell / world.size
+                            val halfSide = kotlin.math.sqrt(item.physicalAreaM2) / 2.0
+                            val centerX = x * parentSpacing
+                            val centerY = y * parentSpacing
+                            centerX + halfSide > regionBounds.minX && centerX - halfSide < regionBounds.maxX &&
+                                centerY + halfSide > regionBounds.minY && centerY - halfSide < regionBounds.maxY
+                        }
                     }.mapTo(linkedSetOf()) { it.id }
-                }
-                val lakeNeighborhoodRegions = lakeFragmentRegionsById.values.flatten().toSet()
+                val lakeFragmentRegionsById = lakeIdsTouchingTransfer.associateWith(::physicalFragmentRegions).toMutableMap()
+                var lakeNeighborhoodRegions = lakeFragmentRegionsById.values.flatten().toSet()
                 val outletRegions = linkedSetOf<RegionId>()
                 val pendingLakeIds = lakeIdsTouchingTransfer.toMutableSet()
                 val visitedLakeIds = linkedSetOf<String>()
@@ -232,6 +232,13 @@ object TerrainHierarchyPhase3A2bReplay {
                         }
                     }
                 }
+                // Upstream lakes discovered through cascades are part of the same measurement
+                // closure, including their physical fragments. Their fragment-owner regions must
+                // be generated before the balance code can call the closure complete.
+                visitedLakeIds.filterNot { it in lakeFragmentRegionsById }.forEach { lakeId ->
+                    lakeFragmentRegionsById[lakeId] = physicalFragmentRegions(lakeId)
+                }
+                lakeNeighborhoodRegions = lakeFragmentRegionsById.values.flatten().toSet()
                 val reconstructedLakeOutflows = visitedLakeIds.sorted().mapNotNull { lakeId ->
                     val overflow = graph.edges.singleOrNull { it.from == "lake-node:$lakeId" && it.type == "LAKE_OVERFLOW" }
                         ?: return@mapNotNull null
@@ -273,8 +280,8 @@ object TerrainHierarchyPhase3A2bReplay {
                 val measuredSpillwayImports = reconstructedLakeOutflows.filterIsInstance<RegionalLakeSpillwayImport>()
                 val measuredLakeCascades = reconstructedLakeOutflows.filterIsInstance<RegionalLakeCascadeTransfer>()
                 val spillwayImportsByRegion = measuredSpillwayImports.groupBy { partition.ownership.owner(it.outletParentCell) }
-                val spillwayPathLakeIds = lakeIdsTouchingTransfer.toMutableSet()
-                val pendingDownstreamLakeIds = lakeIdsTouchingTransfer.toMutableSet()
+                val spillwayPathLakeIds = visitedLakeIds.toMutableSet()
+                val pendingDownstreamLakeIds = visitedLakeIds.toMutableSet()
                 while (pendingDownstreamLakeIds.isNotEmpty()) {
                     val lakeId = pendingDownstreamLakeIds.minOrNull()!!
                     pendingDownstreamLakeIds.remove(lakeId)
@@ -432,11 +439,16 @@ object TerrainHierarchyPhase3A2bReplay {
                     }
                     val sourceCells = sources.mapNotNull { it.physicalCellId }.toSet()
                     val incomingEdges = graph.edges.filter { it.to == nodeId }
-                    val routeRegions = incomingEdges.flatMap { edge ->
+                    val outgoingEdges = graph.edges.filter { it.from == nodeId }
+                    val routeRegions = (incomingEdges + outgoingEdges).flatMap { edge ->
                         (edge.parentRasterPath + listOfNotNull(edge.parentCell))
                             .filter { it in partition.ownership.byCell.indices }.map(partition.ownership::owner)
                     }.toSet()
-                    val requiredRegions = sourceCells.map(partition.ownership::owner).toSet() + routeRegions
+                    // A logical lake measurement must include its physical fragment owners as well
+                    // as catchment/import paths and the resolved outlet route. Otherwise a region
+                    // can contribute an outlet measurement without belonging to the declared scope.
+                    val fragmentRegions = lakeFragmentRegionsById[lakeId].orEmpty()
+                    val requiredRegions = sourceCells.map(partition.ownership::owner).toSet() + routeRegions + fragmentRegions
                     val externalRegions = requiredRegions - results.keys
                     val failedRegions = requiredRegions.intersect(results.keys)
                         .filterTo(linkedSetOf()) { results[it]?.status != "PASS" }
@@ -461,8 +473,10 @@ object TerrainHierarchyPhase3A2bReplay {
                         externalDirectInflow,
                         incomingEdges.filterNot { it.from.startsWith("lake-node:") }.sumOf { it.annualVolumeM3 },
                         incomingEdges.filter { it.from.startsWith("lake-node:") }.sumOf { it.annualVolumeM3 },
-                        results.values.sumOf { localSourceRunoffRoutedToLake(it, lakeId) },
-                        results.values.sumOf { incomingPortFlowsRoutedToLake(it, lakeId).first },
+                        results.values.filter { it.region in requiredRegions }
+                            .sumOf { localSourceRunoffRoutedToLake(it, lakeId) },
+                        results.values.filter { it.region in requiredRegions }
+                            .sumOf { incomingPortFlowsRoutedToLake(it, lakeId).first },
                         graph.sources.filter { it.nodeId == nodeId }.sumOf { it.annualVolumeM3 },
                         terms.sumOf { it.lakePrecipitationM3PerYear },
                         graph.losses.filter { it.nodeId == nodeId }.sumOf { it.annualVolumeM3 },
@@ -510,9 +524,12 @@ object TerrainHierarchyPhase3A2bReplay {
                     } else emptyMap()
                     val outgoing = graph.edges.filter { it.from == nodeId }
                     val terminal = nodeId in graph.terminals
-                    val actualOutletMeasurements = results.values.mapNotNull { it.lakeSpillwayOutflowM3PerYear[lakeId] }.distinct()
+                    val actualOutletMeasurements = results.values.asSequence()
+                        .filter { it.region in scope.requiredRegions }
+                        .mapNotNull { it.lakeSpillwayOutflowM3PerYear[lakeId] }.distinct().toList()
                     val outletEdge = outgoing.singleOrNull()
-                    val actualOutletRouteResolved = outletEdge != null && results.values.any { result ->
+                    val actualOutletRouteResolved = outletEdge != null && results.values.asSequence()
+                        .filter { it.region in scope.requiredRegions }.any { result ->
                         result.regionalLakeGraph?.edges.orEmpty().any { edge ->
                             edge.id == outletEdge.id && edge.toNode == outletEdge.to &&
                                 edge.kind in setOf(RegionalLakeEdgeKind.SPILLWAY_OUTFLOW, RegionalLakeEdgeKind.LAKE_CASCADE)
