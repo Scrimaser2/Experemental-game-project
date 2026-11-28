@@ -183,6 +183,35 @@ class RegionalLakeContractTest {
         assertEquals(true, bed.values.all { it < 72.0 })
     }
 
+    @Test fun `bathymetry audit combines conditioning and bed correction in one terrain budget`() {
+        val audit = RegionalLakeBathymetryAuditor.auditCell(
+            originalElevationM = 200.0,
+            conditionedElevationM = 150.0,
+            lakeBedCandidateElevationM = 150.0,
+            finalLakeBedElevationM = 99.99,
+            authoritativeWaterSurfaceM = 100.0
+        )
+
+        assertEquals(50.0, audit.hydrologicalCorrectionM)
+        assertEquals(50.01, audit.additionalBedCorrectionM, 1e-9)
+        assertEquals(100.01, audit.totalEffectiveDisplacementM, 1e-9)
+        assertEquals(false, audit.withinTerrainBudget)
+    }
+
+    @Test fun `bathymetry audit counts water depth separately from terrain displacement`() {
+        val audit = RegionalLakeBathymetryAuditor.auditCell(
+            originalElevationM = 70.0,
+            conditionedElevationM = 75.0,
+            lakeBedCandidateElevationM = 65.0,
+            finalLakeBedElevationM = 65.0,
+            authoritativeWaterSurfaceM = 72.0
+        )
+
+        assertEquals(5.0, audit.totalEffectiveDisplacementM)
+        assertEquals(7.0, audit.waterDepthM)
+        assertEquals(true, audit.withinTerrainBudget)
+    }
+
     @Test fun `parent route lake destination resolver does not invent lake for a cycle`() {
         assertEquals(null, ParentRouteLakeDestinationResolver.resolve(0, intArrayOf(1, 0), emptyMap()))
     }

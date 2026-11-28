@@ -108,7 +108,7 @@ object TerrainHierarchyPhase3A2bReplay {
         val lakeConditioningRows = CsvRowStream(File(out, "lake-conditioning.csv"), lakeConditioningHeader)
         val auxiliaryRegionRows = mutableListOf("seed,transfer_id,region,reason,status,lake_ids,regional_residual_m3_y,conditioning_m,message")
         val auxiliaryDeterminismRows = mutableListOf("seed,transfer_id,region,normal_route_hash,reversed_route_hash,randomized_route_hash,isolated_route_hash,deterministic")
-        val spillwayReconstructionRows = mutableListOf("seed,transfer_id,lake_id,spillway_edge_id,downstream_node,outlet_parent_cell,outlet_owner,measured_inflow_m3_y,lake_precipitation_m3_y,lake_losses_m3_y,reconstructed_outflow_m3_y,authoritative_outflow_m3_y,source_balance_residual_m3_y,measurement_status")
+        val spillwayReconstructionRows = mutableListOf("seed,transfer_id,lake_id,spillway_edge_id,downstream_node,outlet_parent_cell,outlet_owner,authoritative_incoming_edge_volume_m3_y,authoritative_lake_precipitation_m3_y,authoritative_lake_losses_m3_y,graph_derived_outflow_m3_y,authoritative_outflow_m3_y,graph_balance_residual_m3_y,measurement_status")
         val stitchedShorelineRows = mutableListOf("seed,transfer_id,lake_id,x1_m,y1_m,x2_m,y2_m")
         val stitchedGeometryRows = mutableListOf("seed,transfer_id,lake_id,source_fragments,stitched_wet_subcells,authoritative_area_m2,refined_area_m2,absolute_area_discrepancy_m2,area_error_bound_m2,outline_segments,connected_components,open_outline_vertices,validation_status")
         val lakeInflowRows = mutableListOf("seed,transfer_id,region,lake_id,measured_local_routed_inflow_m3_y,logical_node,inflow_cells,regional_graph_valid")
@@ -187,24 +187,25 @@ object TerrainHierarchyPhase3A2bReplay {
                     val overflow = graph.edges.singleOrNull { it.from == "lake-node:$lakeId" && it.type == "LAKE_OVERFLOW" }
                         ?: return@mapNotNull null
                     val lakeNode = "lake-node:$lakeId"
-                    val measuredInflow = graph.edges.filter { it.to == lakeNode }.sumOf { it.annualVolumeM3 }
+                    // This is an authoritative graph sum, not a regional routing measurement.
+                    val authoritativeInflow = graph.edges.filter { it.to == lakeNode }.sumOf { it.annualVolumeM3 }
                     val lakePrecipitation = graph.sources.filter { it.nodeId == lakeNode }.sumOf { it.annualVolumeM3 }
                     val lakeLosses = graph.losses.filter { it.nodeId == lakeNode }.sumOf { it.annualVolumeM3 }
-                    val reconstructed = measuredInflow + lakePrecipitation - lakeLosses
+                    val reconstructed = authoritativeInflow + lakePrecipitation - lakeLosses
                     val residual = reconstructed - overflow.annualVolumeM3
                     val outletCell = overflow.to.takeIf { it.startsWith("cell:") || it.startsWith("ocean:") ||
                         it.startsWith("boundary:") }?.substringAfter(':')?.toIntOrNull()
                     val owner = outletCell?.takeIf { it in partition.ownership.byCell.indices }
                         ?.let(partition.ownership::owner)?.toString() ?: "LOGICAL_LAKE_NODE"
                     val status = when {
-                        reconstructed < 0.0 || kotlin.math.abs(residual) > 1.0 -> "FAIL_SOURCE_BALANCE"
-                        overflow.to.startsWith("lake-node:") -> "PASS_SOURCE_RECONSTRUCTED_CASCADE"
-                        outletCell != null && outletCell in partition.ownership.byCell.indices -> "PASS_SOURCE_RECONSTRUCTED_SPATIAL_OUTLET"
-                        else -> "UNSUPPORTED_OUTLET_NODE"
+                        reconstructed < 0.0 || kotlin.math.abs(residual) > 1.0 -> "FAIL_AUTHORITATIVE_GRAPH_BALANCE"
+                        overflow.to.startsWith("lake-node:") -> "AUTHORITATIVE_CASCADE_CONSISTENCY_UNQUALIFIED"
+                        outletCell != null && outletCell in partition.ownership.byCell.indices -> "AUTHORITATIVE_SPATIAL_OUTLET_CONSISTENCY_UNQUALIFIED"
+                        else -> "UNSUPPORTED_OUTLET_NODE_UNQUALIFIED"
                     }
                     spillwayReconstructionRows += listOf(seed, transferId, lakeId, overflow.id, overflow.to,
                         outletCell ?: "", owner,
-                        measuredInflow, lakePrecipitation, lakeLosses, reconstructed, overflow.annualVolumeM3,
+                        authoritativeInflow, lakePrecipitation, lakeLosses, reconstructed, overflow.annualVolumeM3,
                         residual, status)
                         .joinToString(",") { csv(it.toString()) }
                     if (reconstructed < 0.0 || kotlin.math.abs(residual) > 1.0) return@mapNotNull null

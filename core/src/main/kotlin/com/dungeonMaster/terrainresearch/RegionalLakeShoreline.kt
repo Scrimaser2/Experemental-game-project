@@ -31,6 +31,46 @@ data class RegionalLakeBoundaryValidation(
     val sharedEdgeWetCellSymmetricDifferenceCount: Int = 0
 )
 
+/** Per-subcell terrain budget audit; water depth is not counted as terrain displacement. */
+data class RegionalLakeBathymetryCellAudit(
+    val originalElevationM: Double,
+    val conditionedElevationM: Double,
+    val lakeBedCandidateElevationM: Double,
+    val finalLakeBedElevationM: Double,
+    val authoritativeWaterSurfaceM: Double,
+    val hydrologicalCorrectionM: Double,
+    val additionalBedCorrectionM: Double,
+    val totalEffectiveDisplacementM: Double,
+    val waterDepthM: Double,
+    val withinTerrainBudget: Boolean
+)
+
+/** Audits hydrological conditioning and bathymetry as one terrain modification budget. */
+object RegionalLakeBathymetryAuditor {
+    fun auditCell(
+        originalElevationM: Double,
+        conditionedElevationM: Double,
+        lakeBedCandidateElevationM: Double,
+        finalLakeBedElevationM: Double,
+        authoritativeWaterSurfaceM: Double,
+        maximumTerrainDisplacementM: Double = 100.0,
+        elevationToleranceM: Double = 1e-9
+    ): RegionalLakeBathymetryCellAudit {
+        val values = listOf(originalElevationM, conditionedElevationM, lakeBedCandidateElevationM,
+            finalLakeBedElevationM, authoritativeWaterSurfaceM, maximumTerrainDisplacementM, elevationToleranceM)
+        require(values.all { it.isFinite() } && maximumTerrainDisplacementM >= 0.0 && elevationToleranceM >= 0.0)
+        val hydroCorrection = kotlin.math.abs(conditionedElevationM - originalElevationM)
+        val bedCorrection = kotlin.math.abs(finalLakeBedElevationM - lakeBedCandidateElevationM)
+        // Both corrections act on the same physical column, so their magnitudes consume one budget.
+        val totalDisplacement = hydroCorrection + bedCorrection
+        val depth = authoritativeWaterSurfaceM - finalLakeBedElevationM
+        return RegionalLakeBathymetryCellAudit(originalElevationM, conditionedElevationM,
+            lakeBedCandidateElevationM, finalLakeBedElevationM, authoritativeWaterSurfaceM,
+            hydroCorrection, bedCorrection, totalDisplacement, depth,
+            totalDisplacement <= maximumTerrainDisplacementM + elevationToleranceM && depth > 0.0)
+    }
+}
+
 /** Checks authoritative lake identity, surface and wet-cell continuity at a shared regional edge. */
 object RegionalLakeBoundaryValidator {
     fun validate(
