@@ -47,4 +47,4 @@ The instrumented phase totals were 88.86 seconds for world/graph/partition contr
 5. The runner writes atomic completion manifests but cannot safely resume. Performance stage instrumentation and dependency graph visuals remain incomplete.
 6. The full original ten-region/nine-chain regression stage and every historical Stage C fixture matrix were not rerun in this final catchment corpus. Their prior results remain historical evidence only.
 
-Preserve the affected scenarios as unqualified. Production generation defaults, gameplay behavior, and global hydrology design remain unchanged. The latest implementation changes are uncommitted at the time of this audit; commit them before handoff.
+Preserve the affected scenarios as unqualified. Production generation defaults, gameplay behavior, and global hydrology design remain unchanged. The audited implementation and fixtures are committed as `6355bda` (`phase3a4a: qualify physical lake gates and closure`), on top of `644c6dc` (`phase3a4a: make lake qualification gaps explicit`).
