@@ -111,6 +111,8 @@ object TerrainHierarchyPhase3A2bReplay {
         val bathymetryHeader = "seed,transfer_id,region,lake_id,subcell_id,original_elevation_m,conditioned_elevation_m,lake_bed_candidate_m,final_lake_bed_m,authoritative_water_surface_m,hydrological_correction_m,additional_bed_correction_m,total_effective_displacement_m,water_depth_m,qualification_status"
         val bathymetryRows = CsvRowStream(File(out, "lake-bathymetry-validation.csv"), bathymetryHeader)
         val displacementRows = CsvRowStream(File(out, "terrain-displacement-budget.csv"), bathymetryHeader)
+        val reconciliationHeader = "seed,transfer_id,region,lake_id,subcell_id,is_wet_subcell,original_elevation_m,conditioned_hydrology_elevation_m,final_reconciled_elevation_m,water_surface_m,hydrological_correction_m,local_reconciliation_correction_m,total_effective_displacement_m,water_depth_m,qualification_status"
+        val reconciliationRows = CsvRowStream(File(out, "lake-terrain-reconciliation.csv"), reconciliationHeader)
         val auxiliaryRegionRows = mutableListOf("seed,transfer_id,region,reason,status,lake_ids,regional_residual_m3_y,conditioning_m,message")
         val auxiliaryDeterminismRows = mutableListOf("seed,transfer_id,region,normal_route_hash,reversed_route_hash,randomized_route_hash,isolated_route_hash,deterministic")
         val spillwayReconstructionRows = mutableListOf("seed,transfer_id,lake_id,spillway_edge_id,downstream_node,outlet_parent_cell,outlet_owner,authoritative_incoming_edge_volume_m3_y,authoritative_lake_precipitation_m3_y,authoritative_lake_losses_m3_y,graph_derived_outflow_m3_y,authoritative_outflow_m3_y,graph_balance_residual_m3_y,measurement_status")
@@ -1223,6 +1225,17 @@ object TerrainHierarchyPhase3A2bReplay {
                                         .joinToString(",") { csv(it.toString()) }
                                 }
                             }
+                            shoreline?.bathymetryAuditBySubcell?.toSortedMap()?.forEach { (cell, audit) ->
+                                val localCorrection = if (audit.isWetSubcell) audit.additionalBedCorrectionM
+                                    else shoreline.terrainReconciliationCorrectionBySubcellM[cell] ?: 0.0
+                                reconciliationRows += listOf(seed, transferId, region, lakeId, cell,
+                                    audit.isWetSubcell, audit.originalElevationM, audit.conditionedElevationM,
+                                    audit.finalLakeBedElevationM, audit.authoritativeWaterSurfaceM,
+                                    audit.hydrologicalCorrectionM, localCorrection, audit.totalEffectiveDisplacementM,
+                                    audit.waterDepthM,
+                                    if (audit.withinTerrainBudget) "PASS" else "UNQUALIFIED_BUDGET_OR_WATER_SIDE")
+                                    .joinToString(",") { csv(it.toString()) }
+                            }
                             shoreline?.terrainFloodMeasurement?.let { measurement ->
                                 val physicalContour = RegionalLakeShorelineRasterizer.rasterize(
                                     lakeId, shoreline.waterSurfaceElevationM, measurement.floodedCells,
@@ -1437,6 +1450,7 @@ object TerrainHierarchyPhase3A2bReplay {
         lakeConditioningRows.close()
         bathymetryRows.close()
         displacementRows.close()
+        reconciliationRows.close()
         File(out, "lake-auxiliary-regions.csv").writeText(auxiliaryRegionRows.joinToString("\n") + "\n")
         File(out, "lake-auxiliary-determinism.csv").writeText(auxiliaryDeterminismRows.joinToString("\n") + "\n")
         File(out, "lake-spillway-source-reconstruction.csv").writeText(spillwayReconstructionRows.joinToString("\n") + "\n")
@@ -1702,7 +1716,10 @@ This replay evaluates the selected Phase 3A.2d transfer set at 16 km / 250 m wit
                 digest.update(("BA|$lakeId|$cell|${audit.originalElevationM.toBits()}|${audit.conditionedElevationM.toBits()}|" +
                     "${audit.lakeBedCandidateElevationM.toBits()}|${audit.finalLakeBedElevationM.toBits()}|" +
                     "${audit.authoritativeWaterSurfaceM.toBits()}|${audit.totalEffectiveDisplacementM.toBits()}|" +
-                    "${audit.waterDepthM.toBits()}|${audit.withinTerrainBudget}\n").toByteArray())
+                    "${audit.waterDepthM.toBits()}|${audit.isWetSubcell}|${audit.withinTerrainBudget}\n").toByteArray())
+            }
+            geometry.terrainReconciliationCorrectionBySubcellM.toSortedMap().forEach { (cell, correction) ->
+                digest.update("LRC|$lakeId|$cell|${correction.toBits()}\n".toByteArray())
             }
             geometry.terrainFloodMeasurement?.let { measurement ->
                 digest.update("TF|$lakeId|${measurement.floodedAreaM2.toBits()}|${measurement.shorelineLengthM.toBits()}|${measurement.seedCellCount}|${measurement.floodedCellsOutsideAuthoritativeFootprint}|${measurement.floodedBoundaryCellCount}|${measurement.minimumUniformRaiseToDryLeakM.toBits()}\n".toByteArray())

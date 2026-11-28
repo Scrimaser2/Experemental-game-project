@@ -2140,33 +2140,89 @@ object RegionalTerrainGenerator {
             .mapValues { (_, cells) -> cells.sumOf { lakeInflowByTerminalCell[it] ?: 0.0 } }
         val bathymetryAuditedLakeShorelines = lakeShorelines.mapValues { (_, shoreline) ->
             val fineWidth = width * 4
-            val audits = shoreline.bedCorrectionBySubcellM.toSortedMap().mapValues { (fineCell, bedCorrection) ->
+            val lakeId = shoreline.lakeId
+            val footprintParents = refinedLakeFootprints.getValue(lakeId).floodedCoverageByL1Cell.keys
+            val footprintSubcells = buildSet {
+                footprintParents.forEach { l1Cell ->
+                    val coarseX = l1Cell % width
+                    val coarseY = l1Cell / width
+                    for (sy in 0 until 4) for (sx in 0 until 4) {
+                        add((coarseY * 4 + sy) * fineWidth + coarseX * 4 + sx)
+                    }
+                }
+            }
+            val wetSubcells = shoreline.bedCorrectionBySubcellM.keys
+            val audits = linkedMapOf<Int, RegionalLakeBathymetryCellAudit>()
+            shoreline.bedCorrectionBySubcellM.toSortedMap().forEach { (fineCell, bedCorrection) ->
                 val x = fineCell % fineWidth
                 val y = fineCell / fineWidth
                 val l1Cell = (y / 4) * width + x / 4
                 val finalBed = shoreline.submergedBedElevationM.getValue(fineCell)
-                val candidateBed = finalBed + bedCorrection
+                val sampledBed = finalBed + bedCorrection
                 val hydroDelta = drainage.conditionedElevationM[l1Cell] - originalElevation[l1Cell]
                 val availableBedBudget = (config.maxConditioningM - kotlin.math.abs(hydroDelta)).coerceAtLeast(0.0)
-                val requiredBedCorrection = (candidateBed - (shoreline.waterSurfaceElevationM - .01)).coerceAtLeast(0.0)
-                val boundedFinalBed = candidateBed - minOf(requiredBedCorrection, availableBedBudget)
-                RegionalLakeBathymetryAuditor.auditCell(
-                    originalElevationM = candidateBed,
-                    conditionedElevationM = candidateBed + hydroDelta,
-                    lakeBedCandidateElevationM = candidateBed,
+                val conditionedBed = sampledBed + hydroDelta
+                val requiredBedCorrection = (conditionedBed - (shoreline.waterSurfaceElevationM - .01)).coerceAtLeast(0.0)
+                val boundedFinalBed = conditionedBed - minOf(requiredBedCorrection, availableBedBudget)
+                audits[fineCell] = RegionalLakeBathymetryAuditor.auditCell(
+                    originalElevationM = sampledBed,
+                    conditionedElevationM = conditionedBed,
+                    lakeBedCandidateElevationM = conditionedBed,
                     finalLakeBedElevationM = boundedFinalBed,
                     authoritativeWaterSurfaceM = shoreline.waterSurfaceElevationM,
                     maximumTerrainDisplacementM = config.maxConditioningM
                 )
             }
-            val finalBeds = audits.mapValues { (_, audit) -> audit.finalLakeBedElevationM }
-            val finalCorrections = audits.mapValues { (_, audit) -> audit.additionalBedCorrectionM }
+            val dryTerrainCorrections = linkedMapOf<Int, Double>()
+            (footprintSubcells - wetSubcells).sorted().forEach { fineCell ->
+                val candidate = shorelineTerrain[fineCell]
+                val x = fineCell % fineWidth
+                val y = fineCell / fineWidth
+                val l1Cell = (y / 4) * width + x / 4
+                val hydroDelta = drainage.conditionedElevationM[l1Cell] - originalElevation[l1Cell]
+                val conditionedCandidate = candidate + hydroDelta
+                if (conditionedCandidate > shoreline.waterSurfaceElevationM && kotlin.math.abs(hydroDelta) <= 1e-12) return@forEach
+                val availableTerrainBudget = (config.maxConditioningM - kotlin.math.abs(hydroDelta)).coerceAtLeast(0.0)
+                val requiredRaise = (shoreline.waterSurfaceElevationM + .01 - conditionedCandidate).coerceAtLeast(0.0)
+                val finalDryTerrain = conditionedCandidate + minOf(requiredRaise, availableTerrainBudget)
+                val audit = RegionalLakeBathymetryAuditor.auditCell(
+                    originalElevationM = candidate,
+                    conditionedElevationM = conditionedCandidate,
+                    lakeBedCandidateElevationM = conditionedCandidate,
+                    finalLakeBedElevationM = finalDryTerrain,
+                    authoritativeWaterSurfaceM = shoreline.waterSurfaceElevationM,
+                    maximumTerrainDisplacementM = config.maxConditioningM,
+                    isWetSubcell = false
+                )
+                audits[fineCell] = audit
+                dryTerrainCorrections[fineCell] = audit.finalLakeBedElevationM - conditionedCandidate
+            }
+            val finalBeds = wetSubcells.sorted().associateWith { fineCell ->
+                audits.getValue(fineCell).finalLakeBedElevationM
+            }
+            val finalCorrections = wetSubcells.sorted().associateWith { fineCell ->
+                audits.getValue(fineCell).additionalBedCorrectionM
+            }
+            val reconciledTerrain = shorelineTerrain.copyOf()
+            for (fineCell in reconciledTerrain.indices) {
+                val x = fineCell % fineWidth
+                val y = fineCell / fineWidth
+                val l1Cell = (y / 4) * width + x / 4
+                reconciledTerrain[fineCell] += drainage.conditionedElevationM[l1Cell] - originalElevation[l1Cell]
+            }
+            audits.forEach { (fineCell, audit) -> reconciledTerrain[fineCell] = audit.finalLakeBedElevationM }
+            val reconciledTerrainFlood = RegionalLakeTerrainFloodMeasurer.measureConnectedFlood(
+                reconciledTerrain, wetSubcells, shorelineWidth, shorelineHeight, shorelineCellSize,
+                shoreline.waterSurfaceElevationM, authoritativeFootprintSubcells = footprintSubcells
+            )
             shoreline.copy(
                 submergedBedElevationM = finalBeds,
                 bedCorrectionBySubcellM = finalCorrections,
                 maximumBedCorrectionM = finalCorrections.values.maxOrNull() ?: 0.0,
                 maximumWetTerrainM = finalBeds.values.maxOrNull(),
-                bathymetryAuditBySubcell = audits
+                bathymetryAuditBySubcell = audits,
+                terrainReconciliationCorrectionBySubcellM = dryTerrainCorrections,
+                terrainFloodMeasurement = reconciledTerrainFlood
             )
         }
         val physicalPortGraphEdges = buildList {
@@ -2229,7 +2285,9 @@ object RegionalTerrainGenerator {
                     "lake $lakeId independent terrain-threshold flooded area discrepancy $terrainAreaDiscrepancy m² exceeds geometric bound $terrainAreaErrorBound m²"
                 shoreline.bathymetryAuditBySubcell.values.any { !it.withinTerrainBudget } -> {
                     val invalid = shoreline.bathymetryAuditBySubcell.values.filterNot { it.withinTerrainBudget }
-                    "lake $lakeId has ${invalid.size} wet subcells over the combined ${config.maxConditioningM} m terrain budget or without positive depth; " +
+                    val invalidWet = invalid.count { it.isWetSubcell }
+                    val invalidDry = invalid.size - invalidWet
+                    "lake $lakeId has $invalidWet wet / $invalidDry dry subcells over the combined ${config.maxConditioningM} m terrain budget or on the wrong side of the water surface; " +
                         "maximum displacement=${invalid.maxOfOrNull { it.totalEffectiveDisplacementM } ?: 0.0} m"
                 }
                 else -> null

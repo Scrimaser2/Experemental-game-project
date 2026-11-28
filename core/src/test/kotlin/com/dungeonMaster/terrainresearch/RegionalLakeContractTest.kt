@@ -215,6 +215,32 @@ class RegionalLakeContractTest {
         assertEquals(true, audit.withinTerrainBudget)
     }
 
+    @Test fun `dry footprint reconciliation must clear the water surface within the shared budget`() {
+        val raised = RegionalLakeBathymetryAuditor.auditCell(
+            originalElevationM = 68.0,
+            conditionedElevationM = 63.0,
+            lakeBedCandidateElevationM = 68.0,
+            finalLakeBedElevationM = 70.01,
+            authoritativeWaterSurfaceM = 70.0,
+            maximumTerrainDisplacementM = 10.0,
+            isWetSubcell = false
+        )
+        val overBudget = RegionalLakeBathymetryAuditor.auditCell(
+            originalElevationM = 68.0,
+            conditionedElevationM = 63.0,
+            lakeBedCandidateElevationM = 68.0,
+            finalLakeBedElevationM = 70.01,
+            authoritativeWaterSurfaceM = 70.0,
+            maximumTerrainDisplacementM = 6.0,
+            isWetSubcell = false
+        )
+
+        assertEquals(7.01, raised.totalEffectiveDisplacementM, 1e-9)
+        assertEquals(true, raised.withinTerrainBudget)
+        assertEquals(false, overBudget.withinTerrainBudget)
+        assertEquals(false, raised.isWetSubcell)
+    }
+
     @Test fun `terrain threshold flood measures connected geometry independently from allocated fraction`() {
         val terrain = DoubleArray(15) { 80.0 }.also {
             it[5] = 60.0

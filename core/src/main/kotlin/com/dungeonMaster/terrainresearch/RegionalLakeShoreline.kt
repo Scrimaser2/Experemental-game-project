@@ -24,6 +24,8 @@ data class RegionalLakeShorelineGeometry(
     val maximumBedCorrectionM: Double = 0.0,
     /** Combined conditioning and bed displacement audit for each physical wet subcell. */
     val bathymetryAuditBySubcell: Map<Int, RegionalLakeBathymetryCellAudit> = emptyMap(),
+    /** Signed local terrain edits used to keep dry subcells dry inside the authoritative parent support. */
+    val terrainReconciliationCorrectionBySubcellM: Map<Int, Double> = emptyMap(),
     /** Independent threshold-flood measurement over sampled terrain, not allocated coverage weights. */
     val terrainFloodMeasurement: RegionalLakeTerrainFloodMeasurement? = null
 )
@@ -48,6 +50,7 @@ data class RegionalLakeBathymetryCellAudit(
     val additionalBedCorrectionM: Double,
     val totalEffectiveDisplacementM: Double,
     val waterDepthM: Double,
+    val isWetSubcell: Boolean,
     val withinTerrainBudget: Boolean
 )
 
@@ -142,7 +145,8 @@ object RegionalLakeBathymetryAuditor {
         finalLakeBedElevationM: Double,
         authoritativeWaterSurfaceM: Double,
         maximumTerrainDisplacementM: Double = 100.0,
-        elevationToleranceM: Double = 1e-9
+        elevationToleranceM: Double = 1e-9,
+        isWetSubcell: Boolean = true
     ): RegionalLakeBathymetryCellAudit {
         val values = listOf(originalElevationM, conditionedElevationM, lakeBedCandidateElevationM,
             finalLakeBedElevationM, authoritativeWaterSurfaceM, maximumTerrainDisplacementM, elevationToleranceM)
@@ -152,10 +156,11 @@ object RegionalLakeBathymetryAuditor {
         // Both corrections act on the same physical column, so their magnitudes consume one budget.
         val totalDisplacement = hydroCorrection + bedCorrection
         val depth = authoritativeWaterSurfaceM - finalLakeBedElevationM
+        val validWaterSide = if (isWetSubcell) depth > 0.0 else depth <= 0.0
         return RegionalLakeBathymetryCellAudit(originalElevationM, conditionedElevationM,
             lakeBedCandidateElevationM, finalLakeBedElevationM, authoritativeWaterSurfaceM,
-            hydroCorrection, bedCorrection, totalDisplacement, depth,
-            totalDisplacement <= maximumTerrainDisplacementM + elevationToleranceM && depth > 0.0)
+            hydroCorrection, bedCorrection, totalDisplacement, depth, isWetSubcell,
+            totalDisplacement <= maximumTerrainDisplacementM + elevationToleranceM && validWaterSide)
     }
 }
 

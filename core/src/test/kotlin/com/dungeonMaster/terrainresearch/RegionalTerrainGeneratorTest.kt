@@ -154,7 +154,7 @@ class RegionalTerrainGeneratorTest {
     }
 
     @Test
-    fun `real lake shoreline with terrain area mismatch remains unqualified`() {
+    fun `real lake terrain threshold matches its footprint after bounded reconciliation`() {
         val config = HydrologyConfig()
         val world = WorldModelGenerator(175).generate(WorldSeed(24301L), config)
         val resolved = ConservativeHydrologyResolver.resolveTerrain(world.fields, world.hydrology, config)
@@ -205,18 +205,19 @@ class RegionalTerrainGeneratorTest {
         val lakeCell = (graph.floodedLakeByCell.keys + graph.lakeOwnershipByCell.keys).first()
         val lakeRegion = partition.ownership.bounds.single { it.id == partition.ownership.owner(lakeCell) }
         val lakeResult = RegionalTerrainGenerator.generate(world, lakeRegion, 16_000.0, 250, graph, partition, inventory)
-        assertEquals("UNSUPPORTED_LAKE_SHORELINE", lakeResult.status, lakeResult.message)
-        assertTrue(lakeResult.message.orEmpty().contains("independent terrain-threshold flooded area discrepancy"))
+        assertEquals("PASS", lakeResult.status, lakeResult.message)
         assertTrue(lakeResult.lakeShorelines.isNotEmpty())
         assertTrue(lakeResult.lakeShorelines.all { (_, shoreline) ->
             shoreline.terrainFloodMeasurement != null && shoreline.terrainFloodMeasurement.seedCellCount > 0
         })
-        assertTrue(lakeResult.lakeShorelines.any { (lakeId, shoreline) ->
-            kotlin.math.abs(shoreline.terrainFloodMeasurement!!.floodedAreaM2 -
-                lakeResult.refinedLakeFootprints.getValue(lakeId).authoritativeFloodedAreaM2) >
+        assertTrue(lakeResult.lakeShorelines.all { (lakeId, shoreline) ->
+            val measurement = shoreline.terrainFloodMeasurement!!
+            kotlin.math.abs(measurement.floodedAreaM2 -
+                lakeResult.refinedLakeFootprints.getValue(lakeId).authoritativeFloodedAreaM2) <=
                 RegionalLakeShorelineRasterizer.rasterizationAreaErrorBoundM2(
-                    shoreline.terrainFloodMeasurement.shorelineLengthM, lakeResult.cellSizeM / 4.0
-                )
+                    measurement.shorelineLengthM, lakeResult.cellSizeM / 4.0
+                ) && measurement.floodedCellsOutsideAuthoritativeFootprint == 0 &&
+                shoreline.bathymetryAuditBySubcell.values.all { it.withinTerrainBudget }
         })
     }
 
