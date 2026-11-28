@@ -352,27 +352,11 @@ object RegionalTerrainGenerator {
                 if (l1Cell in footprintCells) parentAtChild[child] = l1Cell
             }
             val candidateCells = shorelineTerrain.indices.filter { parentAtChild[it] >= 0 }
-            val wet = linkedSetOf<Int>()
-            val wetSubcellCoverage = linkedMapOf<Int, Double>()
-            footprint.floodedCoverageByL1Cell.toSortedMap().forEach { (l1Cell, fraction) ->
-                var remainingSubcellArea = fraction.coerceIn(0.0, 1.0) * shorelineRefinement * shorelineRefinement
-                val coarseX = l1Cell % width; val coarseY = l1Cell / width
-                val candidates = buildList {
-                    for (sy in 0 until shorelineRefinement) for (sx in 0 until shorelineRefinement) {
-                        add((coarseY * shorelineRefinement + sy) * shorelineWidth + coarseX * shorelineRefinement + sx)
-                    }
-                }.sortedWith(compareBy<Int>({ shorelineTerrain[it] }, { it }))
-                for (child in candidates) {
-                    if (remainingSubcellArea <= 1e-12) break
-                    val coverage = minOf(1.0, remainingSubcellArea)
-                    wet += child
-                    wetSubcellCoverage[child] = coverage
-                    remainingSubcellArea -= coverage
-                }
-                check(remainingSubcellArea <= 1e-9) {
-                    "Lake $lakeId L1 cell $l1Cell exceeds its 4x shoreline subcell capacity by $remainingSubcellArea"
-                }
-            }
+            val wetSubcellCoverage = RegionalLakeWetSubcellSelector.selectDeepInterior(
+                shorelineTerrain, width, height, shorelineRefinement,
+                footprint.floodedCoverageByL1Cell
+            )
+            val wet = wetSubcellCoverage.keys
             val contour = RegionalLakeShorelineRasterizer.rasterize(
                 lakeId, surface, wet, bounds, shorelineWidth,
                 shorelineHeight, shorelineCellSize, wetSubcellCoverage

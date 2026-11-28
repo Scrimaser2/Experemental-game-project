@@ -136,6 +136,82 @@ object RegionalLakeTerrainFloodMeasurer {
     }
 }
 
+/** Deterministically chooses the required wet area in the interior of each authoritative support. */
+object RegionalLakeWetSubcellSelector {
+    fun selectDeepInterior(
+        terrainElevationM: DoubleArray,
+        width: Int,
+        height: Int,
+        refinement: Int,
+        floodedCoverageByL1Cell: Map<Int, Double>
+    ): Map<Int, Double> {
+        require(width > 0 && height > 0 && refinement > 0)
+        val fineWidth = width * refinement
+        val fineHeight = height * refinement
+        require(terrainElevationM.size == fineWidth * fineHeight && terrainElevationM.all { it.isFinite() })
+        require(floodedCoverageByL1Cell.keys.all { it in 0 until width * height })
+        require(floodedCoverageByL1Cell.values.all { it.isFinite() && it in 0.0..1.0 })
+        val support = buildSet {
+            floodedCoverageByL1Cell.keys.sorted().forEach { parent ->
+                val px = parent % width
+                val py = parent / width
+                for (sy in 0 until refinement) for (sx in 0 until refinement)
+                    add((py * refinement + sy) * fineWidth + px * refinement + sx)
+            }
+        }
+        val distance = IntArray(terrainElevationM.size) { Int.MAX_VALUE }
+        val queue = IntArray(support.size)
+        var head = 0
+        var tail = 0
+        fun neighbors(cell: Int): IntArray {
+            val x = cell % fineWidth
+            val y = cell / fineWidth
+            return intArrayOf(
+                if (y > 0) cell - fineWidth else -1,
+                if (x + 1 < fineWidth) cell + 1 else -1,
+                if (y + 1 < fineHeight) cell + fineWidth else -1,
+                if (x > 0) cell - 1 else -1
+            )
+        }
+        support.forEach { cell ->
+            if (neighbors(cell).any { it < 0 || it !in support }) {
+                distance[cell] = 0
+                queue[tail++] = cell
+            }
+        }
+        while (head < tail) {
+            val cell = queue[head++]
+            neighbors(cell).filter { it in support }.forEach { next ->
+                if (distance[next] > distance[cell] + 1) {
+                    distance[next] = distance[cell] + 1
+                    queue[tail++] = next
+                }
+            }
+        }
+        val selected = linkedMapOf<Int, Double>()
+        floodedCoverageByL1Cell.toSortedMap().forEach { (parent, fraction) ->
+            var remainingArea = fraction * refinement * refinement
+            val px = parent % width
+            val py = parent / width
+            val candidates = buildList {
+                for (sy in 0 until refinement) for (sx in 0 until refinement)
+                    add((py * refinement + sy) * fineWidth + px * refinement + sx)
+            }.sortedWith(compareByDescending<Int> { distance[it] }
+                .thenBy { terrainElevationM[it] }.thenBy { it })
+            for (cell in candidates) {
+                if (remainingArea <= 1e-12) break
+                val coverage = minOf(1.0, remainingArea)
+                selected[cell] = coverage
+                remainingArea -= coverage
+            }
+            check(remainingArea <= 1e-9) {
+                "L1 cell $parent exceeds its $refinement x $refinement shoreline subcell capacity by $remainingArea"
+            }
+        }
+        return selected
+    }
+}
+
 /** Audits hydrological conditioning and bathymetry as one terrain modification budget. */
 object RegionalLakeBathymetryAuditor {
     fun auditCell(

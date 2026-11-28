@@ -235,6 +235,18 @@ tasks.register('terrainHierarchyPhase3A2bReplay', JavaExec) {
   }
 }
 
+tasks.register('terrainPhase3A4aOriginalStageCReplay', JavaExec) {
+  group = 'research'
+  description = 'Replay the original ten Phase 3A.3 Stage C regions with reverse-order seam and full-state checks.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A4aOriginalStageCReplay'
+  workingDir rootProject.projectDir
+  maxHeapSize = '2g'
+  if (project.hasProperty('researchArgs')) {
+    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
+  }
+}
+
 tasks.register('terrainHierarchyPhase3A1bImplementation', JavaExec) {
   group = 'research'
   description = 'Run the opt-in conservative lake solver on the approved Phase 3A.1b seed set.'

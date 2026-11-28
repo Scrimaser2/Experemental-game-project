@@ -177,6 +177,22 @@ class RegionalLakeContractTest {
         assertEquals(1, geometry.wetL1Cells.size)
     }
 
+    @Test fun `wet subcell selection preserves each parent area and prefers footprint interior`() {
+        val width = 3
+        val refinement = 4
+        val fineWidth = width * refinement
+        val coverage = (0 until 9).associateWith { if (it == 4) .125 else 1.0 }
+        val terrain = DoubleArray(fineWidth * fineWidth)
+        val selected = RegionalLakeWetSubcellSelector.selectDeepInterior(
+            terrain, width, width, refinement, coverage
+        )
+
+        assertEquals(130.0, selected.values.sum(), 1e-12)
+        assertEquals(2, selected.keys.count { (it / fineWidth / refinement) * width + (it % fineWidth) / refinement == 4 })
+        assertTrue(selected.keys.any { (it / fineWidth / refinement) * width + (it % fineWidth) / refinement == 4 })
+        assertTrue(selected.values.all { it in 0.0..1.0 })
+    }
+
     @Test fun `submerged bed reconciliation changes only wet subcells and preserves lake surface`() {
         val bed = RegionalLakeShorelineRasterizer.reconcileSubmergedBed(72.0,
             mapOf(3 to 75.0, 4 to 65.0))

@@ -222,6 +222,160 @@ class RegionalTerrainGeneratorTest {
     }
 
     @Test
+    fun `lake 114 alternative deterministic wet selections are independently measured`() {
+        val seed = 229668L
+        val config = HydrologyConfig()
+        val world = WorldModelGenerator(175).generate(WorldSeed(seed), config)
+        val resolved = ConservativeHydrologyResolver.resolveTerrain(world.fields, world.hydrology, config)
+        val graph = EffectiveHydrologyGraphBuilder.fromConservative(world, resolved)
+        val inventory = ConservativeRegionPartitioner.physicalInventory(world, resolved, config)
+        val partition = ConservativeRegionPartitioner.partition(graph, inventory, 16_000.0, seed = seed)
+        val targetTransfer = partition.physicalTransfers.single { it.id == "raster:22567:22393" }
+        assertTrue(targetTransfer.id.isNotBlank())
+        val bounds = partition.ownership.bounds.single { it.id == RegionId(20, 13) }
+        val result = RegionalTerrainGenerator.generate(world, bounds, 16_000.0, 250, graph, partition, inventory)
+        val lakeId = "114"
+        val footprint = result.refinedLakeFootprints.getValue(lakeId)
+        val surface = result.lakeShorelines.getValue(lakeId).waterSurfaceElevationM
+        val width = result.width
+        val fineWidth = width * 4
+        val fineHeight = result.height * 4
+        val step = result.cellSizeM / 4.0
+        val raw = DoubleArray(fineWidth * fineHeight)
+        val conditioned = DoubleArray(raw.size)
+        val hydroDeltaByParent = DoubleArray(width * result.height) { i ->
+            result.conditionedElevationM[i] - result.originalElevationM[i]
+        }
+        for (cell in raw.indices) {
+            val x = cell % fineWidth
+            val y = cell / fineWidth
+            raw[cell] = HierarchyPhase3A.sampleTerrain(
+                world,
+                result.bounds.minX + (x + .5) * step,
+                result.bounds.minY + (y + .5) * step,
+                RegionalTerrainConfig().detail2KmPeakAmplitudeM,
+                RegionalTerrainConfig().detail1KmPeakAmplitudeM
+            )
+            val parent = (y / 4) * width + x / 4
+            conditioned[cell] = raw[cell] + hydroDeltaByParent[parent]
+        }
+        val supportParents = footprint.floodedCoverageByL1Cell.keys
+        val support = buildSet {
+            supportParents.forEach { parent ->
+                val px = parent % width
+                val py = parent / width
+                for (sy in 0 until 4) for (sx in 0 until 4) add((py * 4 + sy) * fineWidth + px * 4 + sx)
+            }
+        }
+        val distanceFromSupportEdge = IntArray(raw.size) { Int.MAX_VALUE }
+        val queue = java.util.ArrayDeque<Int>()
+        support.forEach { cell ->
+            val x = cell % fineWidth
+            val y = cell / fineWidth
+            val touchesOutside = listOf(if (y > 0) cell - fineWidth else -1,
+                if (x + 1 < fineWidth) cell + 1 else -1,
+                if (y + 1 < fineHeight) cell + fineWidth else -1,
+                if (x > 0) cell - 1 else -1).any { it < 0 || it !in support }
+            if (touchesOutside) {
+                distanceFromSupportEdge[cell] = 0
+                queue.addLast(cell)
+            }
+        }
+        while (queue.isNotEmpty()) {
+            val cell = queue.removeFirst()
+            val x = cell % fineWidth
+            val y = cell / fineWidth
+            listOf(if (y > 0) cell - fineWidth else -1,
+                if (x + 1 < fineWidth) cell + 1 else -1,
+                if (y + 1 < fineHeight) cell + fineWidth else -1,
+                if (x > 0) cell - 1 else -1).filter { it in support }.forEach { neighbor ->
+                if (distanceFromSupportEdge[neighbor] > distanceFromSupportEdge[cell] + 1) {
+                    distanceFromSupportEdge[neighbor] = distanceFromSupportEdge[cell] + 1
+                    queue.addLast(neighbor)
+                }
+            }
+        }
+
+        fun evaluate(strategy: String): Triple<Int, Double, Int> {
+            val wet = linkedSetOf<Int>()
+            footprint.floodedCoverageByL1Cell.toSortedMap().forEach { (parent, fraction) ->
+                var area = fraction * 16.0
+                val px = parent % width
+                val py = parent / width
+                val candidates = (0 until 4).flatMap { sy -> (0 until 4).map { sx -> (py * 4 + sy) * fineWidth + px * 4 + sx } }
+                val ordered = when (strategy) {
+                    "LOWEST_TERRAIN" -> candidates.sortedWith(compareBy<Int>({ conditioned[it] }, { it }))
+                    "DEEPEST_INTERIOR" -> candidates.sortedWith(compareByDescending<Int> { distanceFromSupportEdge[it] }
+                        .thenBy { conditioned[it] }.thenBy { it })
+                    "AVOID_LOW_EXTERNAL_NEIGHBORS" -> candidates.sortedWith(compareBy<Int>({ cell ->
+                        val x = cell % fineWidth
+                        val y = cell / fineWidth
+                        listOf(if (y > 0) cell - fineWidth else -1,
+                            if (x + 1 < fineWidth) cell + 1 else -1,
+                            if (y + 1 < fineHeight) cell + fineWidth else -1,
+                            if (x > 0) cell - 1 else -1).count { it < 0 || it !in support && conditioned[it] <= surface }
+                    }, { conditioned[it] }, { it }))
+                    else -> error("Unknown selection strategy: $strategy")
+                }
+                for (cell in ordered) {
+                    if (area <= 1e-12) break
+                    wet += cell
+                    area -= minOf(1.0, area)
+                }
+                assertTrue(area <= 1e-9)
+            }
+            val terrain = conditioned.copyOf()
+            val failedBudgetCells = mutableSetOf<Int>()
+            support.forEach { cell ->
+                val parent = (cell / fineWidth / 4) * width + (cell % fineWidth) / 4
+                val hydro = hydroDeltaByParent[parent]
+                val available = (100.0 - kotlin.math.abs(hydro)).coerceAtLeast(0.0)
+                val candidate = conditioned[cell]
+                val finalElevation = if (cell in wet) {
+                    candidate - minOf((candidate - (surface - .01)).coerceAtLeast(0.0), available)
+                } else {
+                    candidate + minOf((surface + .01 - candidate).coerceAtLeast(0.0), available)
+                }
+                val local = kotlin.math.abs(finalElevation - candidate)
+                if (kotlin.math.abs(hydro) + local > 100.0 + 1e-9 ||
+                    (cell in wet && finalElevation >= surface) || (cell !in wet && finalElevation <= surface))
+                    failedBudgetCells += cell
+                terrain[cell] = finalElevation
+            }
+            val measurement = RegionalLakeTerrainFloodMeasurer.measureConnectedFlood(
+                terrain, wet, fineWidth, fineHeight, step, surface, support
+            )
+            val discrepancy = kotlin.math.abs(measurement.floodedAreaM2 - footprint.authoritativeFloodedAreaM2)
+            val bound = RegionalLakeShorelineRasterizer.rasterizationAreaErrorBoundM2(measurement.shorelineLengthM, step)
+            println("LAKE114_SELECTION strategy=$strategy wet=${wet.size} flood=${measurement.floodedCells.size} " +
+                "outside=${measurement.floodedCellsOutsideAuthoritativeFootprint} areaError=$discrepancy " +
+                "bound=$bound budgetFailures=${failedBudgetCells.size} boundary=${measurement.floodedBoundaryCellCount}")
+            return Triple(measurement.floodedCellsOutsideAuthoritativeFootprint, discrepancy, failedBudgetCells.size)
+        }
+
+        val lowest = evaluate("LOWEST_TERRAIN")
+        val interior = evaluate("DEEPEST_INTERIOR")
+        val protected = evaluate("AVOID_LOW_EXTERNAL_NEIGHBORS")
+        assertTrue(lowest.first > 0, "The original elevation-first mask must retain the known leak")
+        assertEquals(0, interior.first)
+        assertEquals(0, protected.first)
+        val generated = result.lakeShorelines.getValue(lakeId)
+        val generatedMeasurement = generated.terrainFloodMeasurement!!
+        assertEquals(lakeId, generated.lakeId)
+        assertEquals(surface, generated.waterSurfaceElevationM, 0.0)
+        assertEquals(footprint.authoritativeFloodedAreaM2, generated.floodedAreaM2, 1e-6)
+        assertEquals(footprint.refinedFloodedAreaM2,
+            generated.wetSubcellCoverage.values.sum() * step * step, 1e-6)
+        val generatedAreaBound = RegionalLakeShorelineRasterizer.rasterizationAreaErrorBoundM2(
+            generatedMeasurement.shorelineLengthM, step
+        )
+        assertEquals(0, generatedMeasurement.floodedCellsOutsideAuthoritativeFootprint)
+        assertTrue(kotlin.math.abs(generatedMeasurement.floodedAreaM2 - footprint.authoritativeFloodedAreaM2) <=
+            generatedAreaBound)
+        assertTrue(generated.bathymetryAuditBySubcell.values.all { it.withinTerrainBudget })
+    }
+
+    @Test
     fun `seed 285101 routes local source and imported transit to separate authoritative outlets`() {
         val seed = 285101L
         val config = HydrologyConfig()
