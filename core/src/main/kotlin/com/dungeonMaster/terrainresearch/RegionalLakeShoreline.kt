@@ -21,14 +21,20 @@ data class RegionalLakeShorelineGeometry(
     /** Per-wet-subcell bed elevation after reconciling the parent lake fraction. */
     val submergedBedElevationM: Map<Int, Double> = emptyMap(),
     val bedCorrectionBySubcellM: Map<Int, Double> = emptyMap(),
-    val maximumBedCorrectionM: Double = 0.0
+    val maximumBedCorrectionM: Double = 0.0,
+    /** Combined conditioning and bed displacement audit for each physical wet subcell. */
+    val bathymetryAuditBySubcell: Map<Int, RegionalLakeBathymetryCellAudit> = emptyMap(),
+    /** Independent threshold-flood measurement over sampled terrain, not allocated coverage weights. */
+    val terrainFloodMeasurement: RegionalLakeTerrainFloodMeasurement? = null
 )
 
 data class RegionalLakeBoundaryValidation(
     val valid: Boolean,
     val issues: List<String>,
     val sharedEdgeWetCellOverlapCount: Int = 0,
-    val sharedEdgeWetCellSymmetricDifferenceCount: Int = 0
+    val sharedEdgeWetCellSymmetricDifferenceCount: Int = 0,
+    val terrainThresholdEdgeOverlapCount: Int = 0,
+    val terrainThresholdEdgeSymmetricDifferenceCount: Int = 0
 )
 
 /** Per-subcell terrain budget audit; water depth is not counted as terrain displacement. */
@@ -44,6 +50,68 @@ data class RegionalLakeBathymetryCellAudit(
     val waterDepthM: Double,
     val withinTerrainBudget: Boolean
 )
+
+data class RegionalLakeTerrainFloodMeasurement(
+    val floodedCells: Set<Int>,
+    val floodedAreaM2: Double,
+    val shorelineLengthM: Double,
+    val seedCellCount: Int
+)
+
+/** Measures terrain below a lake surface as a connected physical footprint, independent of fractional allocation. */
+object RegionalLakeTerrainFloodMeasurer {
+    fun measureConnectedFlood(
+        terrainElevationM: DoubleArray,
+        seedCells: Set<Int>,
+        width: Int,
+        height: Int,
+        cellSizeM: Double,
+        waterSurfaceM: Double
+    ): RegionalLakeTerrainFloodMeasurement {
+        require(width > 0 && height > 0 && terrainElevationM.size == width * height)
+        require(cellSizeM.isFinite() && cellSizeM > 0.0 && waterSurfaceM.isFinite())
+        require(terrainElevationM.all { it.isFinite() } && seedCells.all { it in terrainElevationM.indices })
+        val visited = BooleanArray(terrainElevationM.size)
+        val queue = IntArray(terrainElevationM.size)
+        var head = 0
+        var tail = 0
+        var validSeeds = 0
+        seedCells.sorted().forEach { seed ->
+            if (!visited[seed] && terrainElevationM[seed] <= waterSurfaceM) {
+                visited[seed] = true
+                queue[tail++] = seed
+                validSeeds++
+            }
+        }
+        val wet = linkedSetOf<Int>()
+        var perimeterEdges = 0
+        while (head < tail) {
+            val cell = queue[head++]
+            wet += cell
+            val x = cell % width
+            val y = cell / width
+            val neighbors = intArrayOf(
+                if (y > 0) cell - width else -1,
+                if (x + 1 < width) cell + 1 else -1,
+                if (y + 1 < height) cell + width else -1,
+                if (x > 0) cell - 1 else -1
+            )
+            neighbors.forEach { neighbor ->
+                if (neighbor < 0 || terrainElevationM[neighbor] > waterSurfaceM) perimeterEdges++
+                else if (!visited[neighbor]) {
+                    visited[neighbor] = true
+                    queue[tail++] = neighbor
+                }
+            }
+        }
+        return RegionalLakeTerrainFloodMeasurement(
+            wet,
+            wet.size * cellSizeM * cellSizeM,
+            perimeterEdges * cellSizeM,
+            validSeeds
+        )
+    }
+}
 
 /** Audits hydrological conditioning and bathymetry as one terrain modification budget. */
 object RegionalLakeBathymetryAuditor {
@@ -120,6 +188,8 @@ object RegionalLakeBoundaryValidator {
         }
         var overlapCount = 0
         var symmetricDifferenceCount = 0
+        var terrainOverlapCount = 0
+        var terrainSymmetricDifferenceCount = 0
         if (!vertical && !horizontal) {
             issues += "REGIONS_DO_NOT_SHARE_CANONICAL_EDGE"
         } else if (vertical) {
@@ -141,7 +211,33 @@ object RegionalLakeBoundaryValidator {
             overlapCount = a.intersect(b).size
             symmetricDifferenceCount = a.union(b).size - overlapCount
         }
-        return RegionalLakeBoundaryValidation(issues.isEmpty(), issues, overlapCount, symmetricDifferenceCount)
+        val firstTerrainMask = firstGeometry.terrainFloodMeasurement?.floodedCells
+        val secondTerrainMask = secondGeometry.terrainFloodMeasurement?.floodedCells
+        if ((firstTerrainMask == null) != (secondTerrainMask == null)) {
+            issues += "MISSING_TERRAIN_THRESHOLD_BOUNDARY_MEASUREMENT"
+        } else if (firstTerrainMask != null && secondTerrainMask != null && (vertical || horizontal)) {
+            val a: Set<Int>
+            val b: Set<Int>
+            if (vertical) {
+                fun edgeY(cells: Set<Int>, xCell: Int): Set<Int> = cells.asSequence()
+                    .filter { it % fineWidth == xCell }.map { it / fineWidth }.toSet()
+                val firstAtWest = kotlin.math.abs(firstBounds.maxX - secondBounds.minX) <= 1e-6
+                a = edgeY(firstTerrainMask, if (firstAtWest) fineWidth - 1 else 0)
+                b = edgeY(secondTerrainMask, if (firstAtWest) 0 else fineWidth - 1)
+            } else {
+                fun edgeX(cells: Set<Int>, yCell: Int): Set<Int> = cells.asSequence()
+                    .filter { it / fineWidth == yCell }.map { it % fineWidth }.toSet()
+                val firstAtNorth = kotlin.math.abs(firstBounds.maxY - secondBounds.minY) <= 1e-6
+                a = edgeX(firstTerrainMask, if (firstAtNorth) fineHeight - 1 else 0)
+                b = edgeX(secondTerrainMask, if (firstAtNorth) 0 else fineHeight - 1)
+            }
+            terrainOverlapCount = a.intersect(b).size
+            terrainSymmetricDifferenceCount = a.union(b).size - terrainOverlapCount
+            if (terrainSymmetricDifferenceCount > 0)
+                issues += "INCOMPATIBLE_TERRAIN_THRESHOLD_BOUNDARY_WET_INTERVALS:$terrainSymmetricDifferenceCount"
+        }
+        return RegionalLakeBoundaryValidation(issues.isEmpty(), issues, overlapCount, symmetricDifferenceCount,
+            terrainOverlapCount, terrainSymmetricDifferenceCount)
     }
 }
 

@@ -154,7 +154,7 @@ class RegionalTerrainGeneratorTest {
     }
 
     @Test
-    fun `real lake shoreline passes and intermediate region receives routed transit contract`() {
+    fun `real lake shoreline with terrain area mismatch remains unqualified`() {
         val config = HydrologyConfig()
         val world = WorldModelGenerator(175).generate(WorldSeed(24301L), config)
         val resolved = ConservativeHydrologyResolver.resolveTerrain(world.fields, world.hydrology, config)
@@ -205,13 +205,18 @@ class RegionalTerrainGeneratorTest {
         val lakeCell = (graph.floodedLakeByCell.keys + graph.lakeOwnershipByCell.keys).first()
         val lakeRegion = partition.ownership.bounds.single { it.id == partition.ownership.owner(lakeCell) }
         val lakeResult = RegionalTerrainGenerator.generate(world, lakeRegion, 16_000.0, 250, graph, partition, inventory)
-        assertEquals("PASS", lakeResult.status, lakeResult.message)
+        assertEquals("UNSUPPORTED_LAKE_SHORELINE", lakeResult.status, lakeResult.message)
+        assertTrue(lakeResult.message.orEmpty().contains("independent terrain-threshold flooded area discrepancy"))
         assertTrue(lakeResult.lakeShorelines.isNotEmpty())
-        assertTrue(lakeResult.lakeShorelines.all { (lakeId, shoreline) ->
-            shoreline.maximumWetTerrainM!! <= shoreline.waterSurfaceElevationM + 1e-9 &&
-                kotlin.math.abs(shoreline.floodedAreaM2 -
-                    lakeResult.refinedLakeFootprints.getValue(lakeId).authoritativeFloodedAreaM2) <=
-                    shoreline.rasterizationAreaErrorBoundM2
+        assertTrue(lakeResult.lakeShorelines.all { (_, shoreline) ->
+            shoreline.terrainFloodMeasurement != null && shoreline.terrainFloodMeasurement.seedCellCount > 0
+        })
+        assertTrue(lakeResult.lakeShorelines.any { (lakeId, shoreline) ->
+            kotlin.math.abs(shoreline.terrainFloodMeasurement!!.floodedAreaM2 -
+                lakeResult.refinedLakeFootprints.getValue(lakeId).authoritativeFloodedAreaM2) >
+                RegionalLakeShorelineRasterizer.rasterizationAreaErrorBoundM2(
+                    shoreline.terrainFloodMeasurement.shorelineLengthM, lakeResult.cellSizeM / 4.0
+                )
         })
     }
 

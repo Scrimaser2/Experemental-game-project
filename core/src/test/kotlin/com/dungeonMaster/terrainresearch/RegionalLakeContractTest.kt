@@ -1,7 +1,10 @@
 package com.dungeonMaster.terrainresearch
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Assertions.assertThrows
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 class RegionalLakeContractTest {
@@ -210,6 +213,196 @@ class RegionalLakeContractTest {
         assertEquals(5.0, audit.totalEffectiveDisplacementM)
         assertEquals(7.0, audit.waterDepthM)
         assertEquals(true, audit.withinTerrainBudget)
+    }
+
+    @Test fun `terrain threshold flood measures connected geometry independently from allocated fraction`() {
+        val terrain = DoubleArray(15) { 80.0 }.also {
+            it[5] = 60.0
+            it[6] = 65.0
+            it[7] = 68.0
+            it[14] = 60.0 // A disconnected low pocket is not part of this lake's flooded basin.
+        }
+        val measured = RegionalLakeTerrainFloodMeasurer.measureConnectedFlood(
+            terrainElevationM = terrain,
+            seedCells = setOf(5),
+            width = 5,
+            height = 3,
+            cellSizeM = 10.0,
+            waterSurfaceM = 70.0
+        )
+
+        assertEquals(setOf(5, 6, 7), measured.floodedCells)
+        assertEquals(300.0, measured.floodedAreaM2)
+        assertEquals(1, measured.seedCellCount)
+    }
+
+    @Test fun `shared lake boundary rejects mismatched terrain threshold wet intervals`() {
+        val westBounds = OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, 1000.0, 1000.0)
+        val eastBounds = OwnedRegionBounds(RegionId(1, 0), 1000.0, 0.0, 2000.0, 1000.0)
+        val west = RegionalLakeShorelineRasterizer.rasterize("lake-4", 72.0, setOf(5), westBounds, 4, 4, 250.0)
+            .copy(terrainFloodMeasurement = RegionalLakeTerrainFloodMeasurement(
+                floodedCells = setOf(2 * 16 + 15), floodedAreaM2 = 100.0, shorelineLengthM = 4.0, seedCellCount = 1))
+        val east = RegionalLakeShorelineRasterizer.rasterize("lake-4", 72.0, setOf(0), eastBounds, 4, 4, 250.0)
+            .copy(terrainFloodMeasurement = RegionalLakeTerrainFloodMeasurement(
+                floodedCells = setOf(3 * 16), floodedAreaM2 = 100.0, shorelineLengthM = 4.0, seedCellCount = 1))
+
+        val validation = RegionalLakeBoundaryValidator.validate(
+            westBounds, west, eastBounds, east, 4, 4, 250.0, refinement = 4)
+
+        assertFalse(validation.valid)
+        assertEquals(2, validation.terrainThresholdEdgeSymmetricDifferenceCount)
+        assertTrue(validation.issues.any { it.startsWith("INCOMPATIBLE_TERRAIN_THRESHOLD_BOUNDARY_WET_INTERVALS") })
+    }
+
+    @Test fun `independent lake outflow comes from measured inputs and expected edge is comparison only`() {
+        val evidence = IndependentLakeWaterBalanceEvidence(
+            expectedInflowM3PerYear = 100.0,
+            measuredLocalTerrestrialInflowM3PerYear = 80.0,
+            measuredPhysicalPortInflowM3PerYear = 20.0,
+            expectedUpstreamLakeInflowM3PerYear = 0.0,
+            measuredUpstreamLakeInflowM3PerYear = 0.0,
+            expectedLakePrecipitationM3PerYear = 10.0,
+            measuredLakePrecipitationM3PerYear = 10.0,
+            expectedLakeLossesM3PerYear = 5.0,
+            measuredLakeLossesM3PerYear = 5.0,
+            expectedOutflowM3PerYear = 103.0,
+            dependencyClosureComplete = true,
+            outletDestinationResolved = true,
+            outgoingEdgeCount = 1,
+            measuredOutletDischargeM3PerYear = 105.0
+        )
+
+        val result = IndependentLakeWaterBalanceReconstructor.reconstruct(evidence)
+
+        assertEquals(105.0, result.measuredOutflowM3PerYear)
+        assertEquals(2.0, result.outflowDiscrepancyM3PerYear)
+        assertEquals("FAIL_MEASURED_OUTFLOW_DISCREPANCY", result.measurementCompleteness)
+        assertEquals(false, result.passed)
+    }
+
+    @Test fun `measured upstream discharge enters downstream cascade once`() {
+        val upstream = IndependentLakeWaterBalanceReconstructor.reconstruct(
+            IndependentLakeWaterBalanceEvidence(
+                expectedInflowM3PerYear = 80.0,
+                measuredLocalTerrestrialInflowM3PerYear = 80.0,
+                measuredPhysicalPortInflowM3PerYear = 0.0,
+                expectedUpstreamLakeInflowM3PerYear = 0.0,
+                measuredUpstreamLakeInflowM3PerYear = 0.0,
+                expectedLakePrecipitationM3PerYear = 20.0,
+                measuredLakePrecipitationM3PerYear = 20.0,
+                expectedLakeLossesM3PerYear = 5.0,
+                measuredLakeLossesM3PerYear = 5.0,
+                expectedOutflowM3PerYear = 95.0,
+                dependencyClosureComplete = true,
+                outletDestinationResolved = true,
+                outgoingEdgeCount = 1,
+                measuredOutletDischargeM3PerYear = 95.0
+            )
+        )
+        val downstream = IndependentLakeWaterBalanceReconstructor.reconstruct(
+            IndependentLakeWaterBalanceEvidence(
+                expectedInflowM3PerYear = 125.0,
+                measuredLocalTerrestrialInflowM3PerYear = 30.0,
+                measuredPhysicalPortInflowM3PerYear = 0.0,
+                expectedUpstreamLakeInflowM3PerYear = 95.0,
+                measuredUpstreamLakeInflowM3PerYear = upstream.measuredOutflowM3PerYear,
+                expectedLakePrecipitationM3PerYear = 10.0,
+                measuredLakePrecipitationM3PerYear = 10.0,
+                expectedLakeLossesM3PerYear = 5.0,
+                measuredLakeLossesM3PerYear = 5.0,
+                expectedOutflowM3PerYear = 130.0,
+                dependencyClosureComplete = upstream.passed,
+                outletDestinationResolved = true,
+                outgoingEdgeCount = 1,
+                measuredOutletDischargeM3PerYear = 130.0
+            )
+        )
+
+        assertEquals(95.0, upstream.measuredOutflowM3PerYear)
+        assertEquals(95.0, downstream.measuredInflowM3PerYear!! - 30.0)
+        assertEquals(130.0, downstream.measuredOutflowM3PerYear)
+        assertEquals(true, downstream.passed)
+    }
+
+    @Test fun `lake with unmeasured upstream contribution cannot publish measured outflow`() {
+        val result = IndependentLakeWaterBalanceReconstructor.reconstruct(
+            IndependentLakeWaterBalanceEvidence(
+                expectedInflowM3PerYear = 100.0,
+                measuredLocalTerrestrialInflowM3PerYear = 80.0,
+                measuredPhysicalPortInflowM3PerYear = 0.0,
+                expectedUpstreamLakeInflowM3PerYear = 20.0,
+                measuredUpstreamLakeInflowM3PerYear = null,
+                expectedLakePrecipitationM3PerYear = 0.0,
+                measuredLakePrecipitationM3PerYear = 0.0,
+                expectedLakeLossesM3PerYear = 0.0,
+                measuredLakeLossesM3PerYear = 0.0,
+                expectedOutflowM3PerYear = 100.0,
+                dependencyClosureComplete = false,
+                outletDestinationResolved = true,
+                outgoingEdgeCount = 1
+            )
+        )
+
+        assertEquals(null, result.measuredOutflowM3PerYear)
+        assertEquals("INCOMPLETE_MEASUREMENT_SCOPE", result.measurementCompleteness)
+    }
+
+    @Test fun `conservation reconstruction without measured outlet route is unqualified`() {
+        val evidence = IndependentLakeWaterBalanceEvidence(
+            expectedInflowM3PerYear = 80.0,
+            measuredLocalTerrestrialInflowM3PerYear = 80.0,
+            measuredPhysicalPortInflowM3PerYear = 0.0,
+            expectedUpstreamLakeInflowM3PerYear = 0.0,
+            measuredUpstreamLakeInflowM3PerYear = 0.0,
+            expectedLakePrecipitationM3PerYear = 10.0,
+            measuredLakePrecipitationM3PerYear = 10.0,
+            expectedLakeLossesM3PerYear = 5.0,
+            measuredLakeLossesM3PerYear = 5.0,
+            expectedOutflowM3PerYear = 85.0,
+            dependencyClosureComplete = true,
+            outletDestinationResolved = true,
+            outgoingEdgeCount = 1
+        )
+        val result = IndependentLakeWaterBalanceReconstructor.reconstruct(evidence)
+        assertFalse(result.passed)
+        assertEquals("UNQUALIFIED_ACTUAL_OUTLET_DISCHARGE_MISSING", result.measurementCompleteness)
+        assertEquals(null, result.measuredOutflowM3PerYear)
+    }
+
+    @Test fun `regional state fingerprint includes coverage bed and physical source terms`() {
+        val bounds = OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, 250.0, 250.0)
+        val drainage = RegionalDrainageResult("PASS", intArrayOf(-1), doubleArrayOf(10.0),
+            doubleArrayOf(2.0), setOf(0), emptySet(), 0.0, doubleArrayOf(0.0), 0.0)
+        val geometry = RegionalLakeShorelineGeometry("lake-a", 20.0, setOf(0), mapOf(0 to .5),
+            emptyList(), 31_250.0, 0.0, 1, 0, submergedBedElevationM = mapOf(0 to 5.0))
+        val baseline = RegionalTerrainResult("PASS", bounds.id, bounds, 250, 1, 1,
+            doubleArrayOf(10.0), doubleArrayOf(10.0), doubleArrayOf(10.0), doubleArrayOf(4.0),
+            doubleArrayOf(1.0), doubleArrayOf(3.0), drainage, 0, 0.0, "graph",
+            lakeShorelines = mapOf("lake-a" to geometry))
+        val baselineHash = TerrainHierarchyPhase3A2bReplay.hashResult(baseline)
+
+        assertNotEquals(baselineHash, TerrainHierarchyPhase3A2bReplay.hashResult(baseline.copy(
+            lakeShorelines = mapOf("lake-a" to geometry.copy(wetSubcellCoverage = mapOf(0 to .75))))))
+        assertNotEquals(baselineHash, TerrainHierarchyPhase3A2bReplay.hashResult(baseline.copy(
+            lakeShorelines = mapOf("lake-a" to geometry.copy(submergedBedElevationM = mapOf(0 to 4.5))))))
+        assertNotEquals(baselineHash, TerrainHierarchyPhase3A2bReplay.hashResult(
+            baseline.copy(localNetRunoffM3PerYear = doubleArrayOf(2.5))))
+    }
+
+    @Test fun `graph identity streams records and is independent of input ordering`() {
+        val nodes = (0 until 20_000).map { EffectiveHydrologyNode("node:$it", "CELL") }
+        val edges = (0 until 20_000).map { index ->
+            EffectiveFlowEdge("edge:$index", "node:$index", "node:${index + 1}", index.toDouble(),
+                "D8", provenance = "fixture")
+        }
+        val sources = (0 until 20_000).map { index ->
+            HydrologicalSource("source:$index", "node:$index", index.toDouble(), "PRECIPITATION", index)
+        }
+        val forward = EffectiveHydrologyGraphV1(nodes, edges, sources, emptyList(), emptySet())
+        val reversed = forward.copy(nodes = nodes.reversed(), edges = edges.reversed(), sources = sources.reversed())
+        assertEquals(RegionalTerrainGenerator.graphIdentity(forward), RegionalTerrainGenerator.graphIdentity(reversed))
+        assertNotEquals(RegionalTerrainGenerator.graphIdentity(forward),
+            RegionalTerrainGenerator.graphIdentity(forward.copy(edges = edges.dropLast(1) + edges.last().copy(annualVolumeM3 = -1.0))))
     }
 
     @Test fun `parent route lake destination resolver does not invent lake for a cycle`() {

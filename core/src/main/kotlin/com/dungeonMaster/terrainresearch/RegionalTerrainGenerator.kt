@@ -383,6 +383,9 @@ object RegionalTerrainGenerator {
                 (shorelineTerrain[child] - submergedBed.getValue(child)).coerceAtLeast(0.0)
             }
             val maximumBedCorrection = bedCorrections.values.maxOrNull() ?: 0.0
+            val terrainFloodMeasurement = RegionalLakeTerrainFloodMeasurer.measureConnectedFlood(
+                shorelineTerrain, wet, shorelineWidth, shorelineHeight, shorelineCellSize, surface
+            )
             contour.copy(
                 candidateSubcellCount = candidateCells.size,
                 minimumCandidateTerrainM = candidateCells.minOfOrNull { shorelineTerrain[it] },
@@ -391,6 +394,7 @@ object RegionalTerrainGenerator {
                 submergedBedElevationM = submergedBed,
                 bedCorrectionBySubcellM = bedCorrections,
                 maximumBedCorrectionM = maximumBedCorrection,
+                terrainFloodMeasurement = terrainFloodMeasurement,
                 rasterizationAreaErrorBoundM2 = contour.rasterizationAreaErrorBoundM2)
         }
 
@@ -2133,6 +2137,37 @@ object RegionalTerrainGenerator {
         }
         val lakeInflowByLake = lakeIdByTerminalChild.entries.groupBy({ it.value }, { it.key })
             .mapValues { (_, cells) -> cells.sumOf { lakeInflowByTerminalCell[it] ?: 0.0 } }
+        val bathymetryAuditedLakeShorelines = lakeShorelines.mapValues { (_, shoreline) ->
+            val fineWidth = width * 4
+            val audits = shoreline.bedCorrectionBySubcellM.toSortedMap().mapValues { (fineCell, bedCorrection) ->
+                val x = fineCell % fineWidth
+                val y = fineCell / fineWidth
+                val l1Cell = (y / 4) * width + x / 4
+                val finalBed = shoreline.submergedBedElevationM.getValue(fineCell)
+                val candidateBed = finalBed + bedCorrection
+                val hydroDelta = drainage.conditionedElevationM[l1Cell] - originalElevation[l1Cell]
+                val availableBedBudget = (config.maxConditioningM - kotlin.math.abs(hydroDelta)).coerceAtLeast(0.0)
+                val requiredBedCorrection = (candidateBed - (shoreline.waterSurfaceElevationM - .01)).coerceAtLeast(0.0)
+                val boundedFinalBed = candidateBed - minOf(requiredBedCorrection, availableBedBudget)
+                RegionalLakeBathymetryAuditor.auditCell(
+                    originalElevationM = candidateBed,
+                    conditionedElevationM = candidateBed + hydroDelta,
+                    lakeBedCandidateElevationM = candidateBed,
+                    finalLakeBedElevationM = boundedFinalBed,
+                    authoritativeWaterSurfaceM = shoreline.waterSurfaceElevationM,
+                    maximumTerrainDisplacementM = config.maxConditioningM
+                )
+            }
+            val finalBeds = audits.mapValues { (_, audit) -> audit.finalLakeBedElevationM }
+            val finalCorrections = audits.mapValues { (_, audit) -> audit.additionalBedCorrectionM }
+            shoreline.copy(
+                submergedBedElevationM = finalBeds,
+                bedCorrectionBySubcellM = finalCorrections,
+                maximumBedCorrectionM = finalCorrections.values.maxOrNull() ?: 0.0,
+                maximumWetTerrainM = finalBeds.values.maxOrNull(),
+                bathymetryAuditBySubcell = audits
+            )
+        }
         val physicalPortGraphEdges = buildList {
             spatialPorts.sortedBy { it.crossingId }.forEach { port ->
                 val portNode = "port:${port.crossingId}"
@@ -2164,9 +2199,15 @@ object RegionalTerrainGenerator {
             lakeSpillwayOutletChildByLake.mapValues { (_, child) -> "cell:$child" } + lakeSpillwayOutletNodeByLake)
         val fractionalFootprintsValid = refinedLakeFootprints.values.all { it.geometryValid }
         val shorelineFailure = refinedLakeFootprints.entries.firstNotNullOfOrNull { (lakeId, footprint) ->
-            val shoreline = lakeShorelines[lakeId]
+            val shoreline = bathymetryAuditedLakeShorelines[lakeId]
                 ?: return@firstNotNullOfOrNull "lake $lakeId has no generated shoreline fragment"
             val areaDiscrepancy = kotlin.math.abs(shoreline.floodedAreaM2 - footprint.authoritativeFloodedAreaM2)
+            val terrainMeasurement = shoreline.terrainFloodMeasurement
+                ?: return@firstNotNullOfOrNull "lake $lakeId has no independent terrain-threshold flood measurement"
+            val terrainAreaDiscrepancy = kotlin.math.abs(terrainMeasurement.floodedAreaM2 - footprint.authoritativeFloodedAreaM2)
+            val terrainAreaErrorBound = RegionalLakeShorelineRasterizer.rasterizationAreaErrorBoundM2(
+                terrainMeasurement.shorelineLengthM, cellSizeM.toDouble() / 4.0
+            )
             val surface = lakeSurfaceById[lakeId]
             when {
                 surface == null || kotlin.math.abs(shoreline.waterSurfaceElevationM - surface) > 1e-9 ->
@@ -2183,6 +2224,13 @@ object RegionalTerrainGenerator {
                 } -> "lake $lakeId shoreline segment lies outside its regional bounds"
                 areaDiscrepancy > shoreline.rasterizationAreaErrorBoundM2 + 1e-9 ->
                     "lake $lakeId shoreline area discrepancy $areaDiscrepancy m² exceeds the fixed ${shoreline.rasterizationAreaErrorBoundM2} m² rasterization bound"
+                terrainAreaDiscrepancy > terrainAreaErrorBound + 1e-9 ->
+                    "lake $lakeId independent terrain-threshold flooded area discrepancy $terrainAreaDiscrepancy m² exceeds geometric bound $terrainAreaErrorBound m²"
+                shoreline.bathymetryAuditBySubcell.values.any { !it.withinTerrainBudget } -> {
+                    val invalid = shoreline.bathymetryAuditBySubcell.values.filterNot { it.withinTerrainBudget }
+                    "lake $lakeId has ${invalid.size} wet subcells over the combined ${config.maxConditioningM} m terrain budget or without positive depth; " +
+                        "maximum displacement=${invalid.maxOfOrNull { it.totalEffectiveDisplacementM } ?: 0.0} m"
+                }
                 else -> null
             }
         }
@@ -2288,7 +2336,7 @@ object RegionalTerrainGenerator {
             lakeInflowByLakeM3PerYear = lakeInflowByLake,
             regionalLakeGraph = regionalLakeGraph,
             refinedLakeFootprints = refinedLakeFootprints,
-            lakeShorelines = lakeShorelines,
+            lakeShorelines = bathymetryAuditedLakeShorelines,
             logicalDestinationByAnchor = logicalDestinationByAnchor,
             lakeSpillwayOutflowM3PerYear = lakeSpillwayOutflowM3PerYear.toMap(),
             lakeSpillwayOutletChildByLake = lakeSpillwayOutletChildByLake.toMap(),
@@ -2464,20 +2512,26 @@ object RegionalTerrainGenerator {
     }
 
     internal fun graphIdentity(graph: EffectiveHydrologyGraphV1): String {
-        val canonical = buildString {
-            graph.nodes.sortedBy { it.id }
-                .forEach { append("N|").append(it.id).append('|').append(it.kind).append('\n') }
-            graph.edges.sortedBy { it.id }.forEach {
-                append("E|").append(it.id).append('|').append(it.from).append('|')
-                    .append(it.to).append('|').append(java.lang.Double.toHexString(it.annualVolumeM3)).append('|')
-                    .append(it.type).append('\n')
-            }
-            graph.sources.sortedBy { it.id }.forEach {
-                append("S|").append(it.id).append('|').append(java.lang.Double.toHexString(it.annualVolumeM3))
-                    .append('\n')
+        val digest = MessageDigest.getInstance("SHA-256")
+        val record = StringBuilder(256)
+        fun emit(write: StringBuilder.() -> Unit) {
+            record.setLength(0)
+            record.write()
+            digest.update(record.toString().toByteArray(Charsets.UTF_8))
+        }
+        graph.nodes.sortedBy { it.id }.forEach { node ->
+            emit { append("N|").append(node.id).append('|').append(node.kind).append('\n') }
+        }
+        graph.edges.sortedBy { it.id }.forEach { edge ->
+            emit {
+                append("E|").append(edge.id).append('|').append(edge.from).append('|')
+                    .append(edge.to).append('|').append(java.lang.Double.toHexString(edge.annualVolumeM3)).append('|')
+                    .append(edge.type).append('\n')
             }
         }
-        return MessageDigest.getInstance("SHA-256").digest(canonical.toByteArray())
-            .joinToString("") { "%02x".format(it) }
+        graph.sources.sortedBy { it.id }.forEach { source ->
+            emit { append("S|").append(source.id).append('|').append(java.lang.Double.toHexString(source.annualVolumeM3)).append('\n') }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
     }
 }
