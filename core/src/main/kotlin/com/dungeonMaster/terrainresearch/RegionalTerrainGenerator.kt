@@ -384,7 +384,8 @@ object RegionalTerrainGenerator {
             }
             val maximumBedCorrection = bedCorrections.values.maxOrNull() ?: 0.0
             val terrainFloodMeasurement = RegionalLakeTerrainFloodMeasurer.measureConnectedFlood(
-                shorelineTerrain, wet, shorelineWidth, shorelineHeight, shorelineCellSize, surface
+                shorelineTerrain, wet, shorelineWidth, shorelineHeight, shorelineCellSize, surface,
+                authoritativeFootprintSubcells = candidateCells.toSet()
             )
             contour.copy(
                 candidateSubcellCount = candidateCells.size,

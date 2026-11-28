@@ -228,12 +228,16 @@ class RegionalLakeContractTest {
             width = 5,
             height = 3,
             cellSizeM = 10.0,
-            waterSurfaceM = 70.0
+            waterSurfaceM = 70.0,
+            authoritativeFootprintSubcells = setOf(5, 6)
         )
 
         assertEquals(setOf(5, 6, 7), measured.floodedCells)
         assertEquals(300.0, measured.floodedAreaM2)
         assertEquals(1, measured.seedCellCount)
+        assertEquals(1, measured.floodedCellsOutsideAuthoritativeFootprint)
+        assertEquals(1, measured.floodedBoundaryCellCount)
+        assertEquals(2.000000001, measured.minimumUniformRaiseToDryLeakM, 1e-12)
     }
 
     @Test fun `shared lake boundary rejects mismatched terrain threshold wet intervals`() {

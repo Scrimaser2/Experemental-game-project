@@ -55,7 +55,13 @@ data class RegionalLakeTerrainFloodMeasurement(
     val floodedCells: Set<Int>,
     val floodedAreaM2: Double,
     val shorelineLengthM: Double,
-    val seedCellCount: Int
+    val seedCellCount: Int,
+    /** Connected terrain-threshold wet cells outside all positive-area authoritative parent cells. */
+    val floodedCellsOutsideAuthoritativeFootprint: Int = 0,
+    /** Count of flooded cells touching the regional raster edge. */
+    val floodedBoundaryCellCount: Int = 0,
+    /** Minimum uniform terrain uplift needed to dry every currently flooded cell outside the footprint. */
+    val minimumUniformRaiseToDryLeakM: Double = 0.0
 )
 
 /** Measures terrain below a lake surface as a connected physical footprint, independent of fractional allocation. */
@@ -66,7 +72,8 @@ object RegionalLakeTerrainFloodMeasurer {
         width: Int,
         height: Int,
         cellSizeM: Double,
-        waterSurfaceM: Double
+        waterSurfaceM: Double,
+        authoritativeFootprintSubcells: Set<Int>? = null
     ): RegionalLakeTerrainFloodMeasurement {
         require(width > 0 && height > 0 && terrainElevationM.size == width * height)
         require(cellSizeM.isFinite() && cellSizeM > 0.0 && waterSurfaceM.isFinite())
@@ -104,11 +111,24 @@ object RegionalLakeTerrainFloodMeasurer {
                 }
             }
         }
+        val floodedOutsideFootprint = authoritativeFootprintSubcells?.let { footprint ->
+            wet.filter { it !in footprint }
+        }.orEmpty()
+        val minimumUniformRaiseToDryLeakM = floodedOutsideFootprint.maxOfOrNull { cell ->
+            (waterSurfaceM - terrainElevationM[cell]).coerceAtLeast(0.0)
+        }?.plus(1e-9) ?: 0.0
         return RegionalLakeTerrainFloodMeasurement(
             wet,
             wet.size * cellSizeM * cellSizeM,
             perimeterEdges * cellSizeM,
-            validSeeds
+            validSeeds,
+            floodedOutsideFootprint.size,
+            wet.count { cell ->
+                val x = cell % width
+                val y = cell / width
+                x == 0 || x == width - 1 || y == 0 || y == height - 1
+            },
+            minimumUniformRaiseToDryLeakM
         )
     }
 }
