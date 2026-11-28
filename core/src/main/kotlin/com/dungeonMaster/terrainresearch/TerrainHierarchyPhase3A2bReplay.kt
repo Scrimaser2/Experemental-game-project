@@ -577,10 +577,15 @@ object TerrainHierarchyPhase3A2bReplay {
                         if (auxiliary.region in lakeNeighborhoodRegions) add("LAKE_FOOTPRINT_NEIGHBOR")
                         if (auxiliary.region in outletRegions) add("AUTHORITATIVE_LAKE_EDGE_OWNER")
                     }.joinToString("|")
+                    val auxiliaryStatus = if (sharedBoundaryConstraintsReproducible) auxiliary.status else "UNQUALIFIED_SHARED_BOUNDARY_CONSTRAINT_REPRODUCIBILITY"
                     auxiliaryRegionRows += listOf(seed, transferId, auxiliary.region, reason,
-                        if (sharedBoundaryConstraintsReproducible) auxiliary.status else "UNQUALIFIED_SHARED_BOUNDARY_CONSTRAINT_REPRODUCIBILITY",
+                        auxiliaryStatus,
                         lakesHere.joinToString("|"), auxiliary.drainage.regionalResidualM3PerYear,
                         auxiliary.drainage.maximumConditioningM, auxiliary.message.orEmpty()).joinToString(",") { csv(it.toString()) }
+                    if (auxiliaryStatus != "PASS") failureRows += listOf(seed, transferId, auxiliary.region,
+                        "selected dependency closure", "auxiliary region", auxiliaryStatus, "PASS regional contract",
+                        auxiliary.drainage.regionalResidualM3PerYear, "existing regional limits", auxiliary.message.orEmpty())
+                        .joinToString(",") { csv(it.toString()) }
                     val normalHash = hashResult(auxiliary)
                     val reversedHash = reverseRouteHashes[auxiliary.region] ?: "MISSING"
                     val randomizedHash = randomizedRouteHashes[auxiliary.region] ?: "MISSING"
@@ -628,6 +633,10 @@ object TerrainHierarchyPhase3A2bReplay {
                             discrepancy, geometricBound, terrainStitched.segments.size,
                             terrainStitched.connectedComponents, terrainStitched.openOutlineVertices, status)
                             .joinToString(",") { csv(it.toString()) }
+                        if (status != "PASS_INDEPENDENT_TERRAIN_THRESHOLD_STITCH") failureRows += listOf(seed,
+                            transferId, "stitched", "terrain shoreline union", lakeId, status, authoritativeArea,
+                            measuredTerrainArea, geometricBound, "terrain area discrepancy=$discrepancy")
+                            .joinToString(",") { csv(it.toString()) }
                         terrainStitched.segments.forEach { segment ->
                             terrainStitchedSegmentRows += listOf(seed, transferId, "STITCHED", lakeId,
                                 segment.x1M, segment.y1M, segment.x2M, segment.y2M)
@@ -637,6 +646,10 @@ object TerrainHierarchyPhase3A2bReplay {
                         terrainStitchedGeometryRows += listOf(seed, transferId, lakeId,
                             "INCOMPLETE_MISSING_REGION_TERRAIN_MASK", 0, 0, "", "", "", "", "", "", "",
                             "UNQUALIFIED_TERRAIN_STITCH_INPUTS").joinToString(",") { csv(it.toString()) }
+                        failureRows += listOf(seed, transferId, "stitched", "terrain shoreline union", lakeId,
+                            "UNQUALIFIED_TERRAIN_STITCH_INPUTS", "all required region masks", "missing mask", "complete closure",
+                            "terrain threshold mask unavailable")
+                            .joinToString(",") { csv(it.toString()) }
                     }
                 }
                 fun sharedBoundary(a: RegionalTerrainResult, b: RegionalTerrainResult): String? = when {
@@ -665,6 +678,11 @@ object TerrainHierarchyPhase3A2bReplay {
                                 if (adjacentLakeFragmentExists) "NOT_CHECKED_NEIGHBOR_NOT_GENERATED"
                                 else "PASS_NO_ADJACENT_LAKE_FRAGMENT", "", "", "NOT_CHECKED_NO_GENERATED_NEIGHBOR")
                             .joinToString(",") { csv(it.toString()) }
+                            if (adjacentLakeFragmentExists) failureRows += listOf(seed, transferId, result.region,
+                                "shared lake boundary", "neighbor generation", "NOT_CHECKED_NO_GENERATED_NEIGHBOR",
+                                "adjacent authoritative lake fragment generated", "neighbor missing", "neighbor required",
+                                "lake=$lakeId")
+                                .joinToString(",") { csv(it.toString()) }
                         }
                         neighbors.forEach { neighbor ->
                             val other = neighbor.lakeShorelines.getValue(lakeId)
@@ -685,6 +703,13 @@ object TerrainHierarchyPhase3A2bReplay {
                                     shoreline.terrainFloodMeasurement != null && other.terrainFloodMeasurement != null)
                                     "PASS_TERRAIN_THRESHOLD_EDGE_MASK" else "FAIL_OR_UNMEASURED_TERRAIN_THRESHOLD_EDGE")
                                 .joinToString(",") { csv(it.toString()) }
+                            if (join.terrainThresholdEdgeSymmetricDifferenceCount != 0 ||
+                                shoreline.terrainFloodMeasurement == null || other.terrainFloodMeasurement == null)
+                                failureRows += listOf(seed, transferId, result.region, "shared lake boundary",
+                                    "terrain threshold edge intersection", "FAIL_OR_UNMEASURED_TERRAIN_THRESHOLD_EDGE",
+                                    "matching measured physical wet intervals", join.terrainThresholdEdgeSymmetricDifferenceCount,
+                                    "0 subcell symmetric difference", "lake=$lakeId neighbor=${neighbor.region}")
+                                    .joinToString(",") { csv(it.toString()) }
                         }
                     }
                 }
@@ -780,6 +805,11 @@ object TerrainHierarchyPhase3A2bReplay {
                         resolvedLedger?.terminalDischargeM3PerYear ?: "",
                         resolvedLedger?.residualM3PerYear ?: "")
                         .joinToString(",") { csv(it.toString()) }
+                    if (resolvedLedger != null && kotlin.math.abs(resolvedLedger.residualM3PerYear) > 1.0)
+                        failureRows += listOf(seed, transferId, region, "regional physical ledger", "regional conservation",
+                            "FAIL_RESIDUAL", "0 m3/year residual", resolvedLedger.residualM3PerYear,
+                            "existing regional tolerance", "Regional generation status=${result.status}")
+                            .joinToString(",") { csv(it.toString()) }
                     regionalContract.regionalLakes.toSortedMap().forEach { (lakeId, lake) ->
                         val lakeNode = "lake-node:$lakeId"
                         val authoritativeSources = graph.sources.filter { it.nodeId == lakeNode }
@@ -902,6 +932,11 @@ object TerrainHierarchyPhase3A2bReplay {
                                     portIdAliases, ownershipIdAliases, measuredOutflow ?: "", outflowDelta ?: "",
                                     balance.measurementCompleteness, identityStatus
                                 ).joinToString(",") { csv(it.toString()) }
+                                if (identityStatus != "CANONICAL_TRANSFER_IDENTITY_VALID") failureRows += listOf(seed,
+                                    outEdge.id, outEdge.from, "lake transfer identity", "canonical representation", identityStatus,
+                                    "one canonical transfer and valid destination", canonicalCascade?.id ?: "missing",
+                                    "exact identity", "to=${outEdge.to}; physical aliases=$portIdAliases; ownership aliases=$ownershipIdAliases")
+                                    .joinToString(",") { csv(it.toString()) }
                                 if (destinationLakeId != null) {
                                     val downstreamMeasurement = lakeMeasurementCache[destinationLakeId]
                                         ?: independentlyMeasureLake(destinationLakeId)
@@ -927,6 +962,11 @@ object TerrainHierarchyPhase3A2bReplay {
                                         matchingRegionalEdges.size, matchingRegionalEdges.map { it.second }.distinct().size,
                                         portIdAliases, ownershipIdAliases, cascadeStatus
                                     ).joinToString(",") { csv(it.toString()) }
+                                    if (cascadeStatus != "PASS_INDEPENDENT_CASCADE_TRANSFER") failureRows += listOf(seed,
+                                        outEdge.id, lakeId, "logical lake cascade", "independent transfer", cascadeStatus,
+                                        outEdge.annualVolumeM3, measuredOutflow ?: "", "1 m3/year",
+                                        "downstream=$destinationLakeId measured_in=${downstreamMeasuredCascadeInflow ?: "unavailable"}")
+                                        .joinToString(",") { csv(it.toString()) }
                                 }
                             }
                         }
@@ -1036,6 +1076,13 @@ object TerrainHierarchyPhase3A2bReplay {
                             independentOutflow?.minus(authoritativeOutflow) ?: "",
                             independentLakeBalance?.measurementCompleteness ?: "INDEPENDENT_MEASUREMENT_UNAVAILABLE")
                             .joinToString(",") { csv(it.toString()) }
+                        if (independentLakeBalance?.passed != true || spillwayStatus !in setOf("PASS", "PASS_TERMINAL_LAKE",
+                                "PASS_LOGICAL_LAKE_CASCADE", "PASS_CROSS_REGION_LAKE_CASCADE", "PASS_REMOTE_OUTLET_REGION"))
+                            failureRows += listOf(seed, transferId, region, "regional spillway", "actual outlet measurement",
+                                independentLakeBalance?.measurementCompleteness ?: spillwayStatus,
+                                authoritativeOutflow, independentOutflow ?: "", "1 m3/year",
+                                "lake=$lakeId outlet_node=${result.lakeSpillwayOutletNodeByLake[lakeId].orEmpty()}")
+                                .joinToString(",") { csv(it.toString()) }
                         lakeConnectivityRows += listOf(seed, transferId, region, lakeId, lake.physicalParentCells.size,
                             "lake-node:$lakeId", measuredLakeInflow,
                             lake.outgoingLakeEdges.joinToString("|") { "${it.id}:${it.to}->${it.annualVolumeM3}" },
