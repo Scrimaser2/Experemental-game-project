@@ -27,8 +27,14 @@ data class RegionalLakeShorelineGeometry(
     /** Signed local terrain edits used to keep dry subcells dry inside the authoritative parent support. */
     val terrainReconciliationCorrectionBySubcellM: Map<Int, Double> = emptyMap(),
     /** Independent threshold-flood measurement over sampled terrain, not allocated coverage weights. */
-    val terrainFloodMeasurement: RegionalLakeTerrainFloodMeasurement? = null
-)
+    val terrainFloodMeasurement: RegionalLakeTerrainFloodMeasurement? = null,
+    /** Area enclosed by the exported cell-edge contour, independent of fractional accounting area. */
+    val contourPolygonAreaM2: Double
+) {
+    val fractionalAreaMatchesContour: Boolean
+        get() = kotlin.math.abs(contourPolygonAreaM2 - floodedAreaM2) <=
+            maxOf(1e-6, kotlin.math.abs(floodedAreaM2) * 1e-12)
+}
 
 data class RegionalLakeBoundaryValidation(
     val valid: Boolean,
@@ -440,7 +446,8 @@ object RegionalLakeShorelineRasterizer {
         return RegionalLakeShorelineGeometry(lakeId, surfaceElevationM, wetCells.toSortedSet(),
             wetSubcellCoverage.toSortedMap(), segments, floodedArea, perimeterEdges * cellSizeM,
             components, boundaryIntersections,
-            rasterizationAreaErrorBoundM2 = rasterizationAreaErrorBoundM2(perimeterEdges * cellSizeM, cellSizeM))
+            rasterizationAreaErrorBoundM2 = rasterizationAreaErrorBoundM2(perimeterEdges * cellSizeM, cellSizeM),
+            contourPolygonAreaM2 = wetCells.size * cellSizeM * cellSizeM)
     }
 
     /** Conservative area uncertainty for a cell-edge raster contour at the declared raster size. */

@@ -108,7 +108,7 @@ object TerrainHierarchyPhase3A2bReplay {
         val lakeFragmentRows = mutableListOf("seed,transfer_id,region,lake_id,parent_cells,flooded_parent_cells,local_lake_precipitation_m3_y,local_lake_losses_m3_y,accounting_in_m3_y,accounting_out_m3_y,authoritative_accounting_residual_m3_y,measured_local_routed_inflow_m3_y,measured_spillway_outflow_m3_y,authoritative_fragment_balance_residual_m3_y,physical_inflow_m3_y,physical_outflow_m3_y,authoritative_surface_m")
         val lakeProvenanceRows = mutableListOf("seed,transfer_id,region,lake_id,parent_cell,owner,flooded_fraction,physical_area_m2,lake_precipitation_m3_y,lake_losses_m3_y,land_precipitation_m3_y,land_losses_m3_y")
         val lakeFootprintRows = mutableListOf("seed,transfer_id,region,lake_id,authoritative_flooded_area_m2,refined_flooded_area_m2,absolute_area_discrepancy_m2,relative_area_discrepancy,connected_components,fractional_shoreline_cells,region_boundary_intersections,geometry_valid")
-        val shorelineRows = mutableListOf("seed,transfer_id,region,lake_id,shoreline_lookup_found,shoreline_result_ids,authoritative_area_m2,measured_fractional_area_m2,fractional_area_discrepancy_m2,relative_area_discrepancy,shoreline_area_error_bound_m2,shoreline_length_m,connected_components,fractional_shoreline_cells,region_boundary_intersections,segment_count,footprint_candidate_subcells,min_candidate_terrain_m,max_candidate_terrain_m,max_wet_terrain_m,water_surface_m,validation_status,independent_terrain_threshold_area_m2,terrain_area_discrepancy_m2,terrain_geometric_error_bound_m2,terrain_connected_wet_subcells,flooded_subcells_outside_authoritative_parent_support,flooded_boundary_subcells,minimum_uniform_raise_to_dry_leak_m")
+        val shorelineRows = mutableListOf("seed,transfer_id,region,lake_id,shoreline_lookup_found,shoreline_result_ids,authoritative_area_m2,measured_fractional_area_m2,fractional_area_discrepancy_m2,relative_area_discrepancy,contour_polygon_area_m2,accounting_vs_contour_area_discrepancy_m2,contour_geometry_area_valid,shoreline_area_error_bound_m2,shoreline_length_m,connected_components,fractional_shoreline_cells,region_boundary_intersections,segment_count,footprint_candidate_subcells,min_candidate_terrain_m,max_candidate_terrain_m,max_wet_terrain_m,water_surface_m,validation_status,independent_terrain_threshold_area_m2,terrain_area_discrepancy_m2,terrain_geometric_error_bound_m2,terrain_connected_wet_subcells,flooded_subcells_outside_authoritative_parent_support,flooded_boundary_subcells,minimum_uniform_raise_to_dry_leak_m")
         val lakeBoundaryRows = mutableListOf("seed,transfer_id,lake_id,region,neighbor_region,shared_boundary,authoritative_surface_m,neighbor_surface_m,surface_discontinuity_m,shared_edge_wet_overlap_subcells,shared_edge_wet_symmetric_difference_subcells,shoreline_join_status,terrain_threshold_edge_overlap_subcells,terrain_threshold_edge_symmetric_difference_subcells,terrain_threshold_edge_status")
         val shorelineSegmentHeader = "seed,transfer_id,region,lake_id,x1_m,y1_m,x2_m,y2_m"
         val shorelineCoverageHeader = "seed,transfer_id,region,lake_id,subcell_id,area_fraction"
@@ -1169,6 +1169,8 @@ object TerrainHierarchyPhase3A2bReplay {
                             val measuredArea = shoreline?.floodedAreaM2
                             val areaDelta = measuredArea?.let { kotlin.math.abs(it - footprint.authoritativeFloodedAreaM2) }
                             val relativeAreaDelta = areaDelta?.div(footprint.authoritativeFloodedAreaM2.coerceAtLeast(1.0))
+                            val contourAreaDelta = shoreline?.let { kotlin.math.abs(it.contourPolygonAreaM2 - it.floodedAreaM2) }
+                            val contourGeometryAreaValid = shoreline?.fractionalAreaMatchesContour == true
                             val terrainMeasurement = shoreline?.terrainFloodMeasurement
                             val terrainAreaDelta = terrainMeasurement?.let {
                                 kotlin.math.abs(it.floodedAreaM2 - footprint.authoritativeFloodedAreaM2)
@@ -1193,18 +1195,21 @@ object TerrainHierarchyPhase3A2bReplay {
                                         segment.y1M in result.bounds.minY..result.bounds.maxY &&
                                         segment.y2M in result.bounds.minY..result.bounds.maxY
                                 } && areaDelta != null && areaDelta <= shoreline.rasterizationAreaErrorBoundM2 + 1e-9 &&
+                                contourGeometryAreaValid &&
                                 terrainGeometryValid && shoreline.bathymetryAuditBySubcell.values.all { it.withinTerrainBudget }
                             val shorelineStatus = if (shoreline == null) "NOT_GENERATED_REGION_FAILURE:${result.status}"
                                 else if (shoreline.maximumWetTerrainM?.let { it > lake.authoritativeSurfaceElevationM + 1e-9 } == true)
                                     "FAIL_WET_TERRAIN_ABOVE_SURFACE"
                                 else if (areaDelta != null && areaDelta > shoreline.rasterizationAreaErrorBoundM2 + 1e-9)
                                     "FAIL_AREA_TOLERANCE"
+                                else if (!contourGeometryAreaValid) "UNQUALIFIED_FRACTIONAL_GEOMETRY_AREA_MISMATCH"
                                 else if (!terrainGeometryValid) "UNQUALIFIED_INDEPENDENT_TERRAIN_GEOMETRY"
                                 else if (shoreline.bathymetryAuditBySubcell.values.any { !it.withinTerrainBudget }) "UNQUALIFIED_COMBINED_TERRAIN_BUDGET"
                                 else if (shorelineValid) "PASS_WITH_RASTERIZATION_TOLERANCE" else "FAIL_SHORELINE_GEOMETRY"
                             shorelineRows += listOf(seed, transferId, region, lakeId, shoreline != null,
                                 result.lakeShorelines.keys.sorted().joinToString("|"),
                                 footprint.authoritativeFloodedAreaM2, measuredArea ?: "", areaDelta ?: "", relativeAreaDelta ?: "",
+                                shoreline?.contourPolygonAreaM2 ?: "", contourAreaDelta ?: "", contourGeometryAreaValid,
                                 shoreline?.rasterizationAreaErrorBoundM2 ?: "",
                                 shoreline?.shorelineLengthM ?: "", shoreline?.connectedComponents ?: "",
                                 footprint.fractionalShorelineCellCount, shoreline?.regionBoundaryIntersections ?: "",

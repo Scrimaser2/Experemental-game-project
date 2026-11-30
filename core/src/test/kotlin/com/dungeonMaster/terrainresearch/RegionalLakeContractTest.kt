@@ -167,6 +167,8 @@ class RegionalLakeContractTest {
             setOf(5, 6, 9, 10), bounds, 4, 4, 250.0)
 
         assertEquals(250_000.0, geometry.floodedAreaM2)
+        assertEquals(250_000.0, geometry.contourPolygonAreaM2)
+        assertTrue(geometry.fractionalAreaMatchesContour)
         assertEquals(2_000.0, geometry.shorelineLengthM)
         assertEquals(1, geometry.connectedComponents)
         assertEquals(8, geometry.shorelineSegments.size)
@@ -191,6 +193,9 @@ class RegionalLakeContractTest {
         assertEquals(7_812.5, geometry.floodedAreaM2)
         assertEquals(.125, geometry.wetSubcellCoverage.getValue(5))
         assertEquals(1, geometry.wetL1Cells.size)
+        assertEquals(62_500.0, geometry.contourPolygonAreaM2)
+        assertFalse(geometry.fractionalAreaMatchesContour,
+            "fractional accounting must not qualify the full-cell contour as measured geometric area")
     }
 
     @Test fun `wet subcell selection preserves each parent area and prefers footprint interior`() {
@@ -494,7 +499,8 @@ class RegionalLakeContractTest {
         val drainage = RegionalDrainageResult("PASS", intArrayOf(-1), doubleArrayOf(10.0),
             doubleArrayOf(2.0), setOf(0), emptySet(), 0.0, doubleArrayOf(0.0), 0.0)
         val geometry = RegionalLakeShorelineGeometry("lake-a", 20.0, setOf(0), mapOf(0 to .5),
-            emptyList(), 31_250.0, 0.0, 1, 0, submergedBedElevationM = mapOf(0 to 5.0))
+            emptyList(), 31_250.0, 0.0, 1, 0, submergedBedElevationM = mapOf(0 to 5.0),
+            contourPolygonAreaM2 = 62_500.0)
         val baseline = RegionalTerrainResult("PASS", bounds.id, bounds, 250, 1, 1,
             doubleArrayOf(10.0), doubleArrayOf(10.0), doubleArrayOf(10.0), doubleArrayOf(4.0),
             doubleArrayOf(1.0), doubleArrayOf(3.0), drainage, 0, 0.0, "graph",
