@@ -193,6 +193,24 @@ class RegionalLakeContractTest {
         assertTrue(selected.values.all { it in 0.0..1.0 })
     }
 
+    @Test fun `wet subcell selection chooses assignments feasible within the shared terrain budget`() {
+        val refinement = 4
+        val terrain = DoubleArray(refinement * refinement) { cell ->
+            val x = cell % refinement
+            val y = cell / refinement
+            if ((x == 1 && y == 1) || (x == 1 && y == 2)) 20.0 else 0.0
+        }
+        val selected = RegionalLakeWetSubcellSelector.selectDeepInterior(
+            terrain, 1, 1, refinement, mapOf(0 to .125),
+            waterSurfaceElevationM = 10.0,
+            hydrologyCorrectionByL1CellM = doubleArrayOf(0.0),
+            maximumTerrainModificationM = 5.0
+        )
+        assertEquals(2.0, selected.values.sum(), 1e-12)
+        assertTrue(selected.keys.all { terrain[it] < 10.0 },
+            "Select the eight subcells that can be wet within the shared 5 m budget")
+    }
+
     @Test fun `submerged bed reconciliation changes only wet subcells and preserves lake surface`() {
         val bed = RegionalLakeShorelineRasterizer.reconcileSubmergedBed(72.0,
             mapOf(3 to 75.0, 4 to 65.0))

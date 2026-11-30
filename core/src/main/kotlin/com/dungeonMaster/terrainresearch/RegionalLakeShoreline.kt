@@ -143,7 +143,11 @@ object RegionalLakeWetSubcellSelector {
         width: Int,
         height: Int,
         refinement: Int,
-        floodedCoverageByL1Cell: Map<Int, Double>
+        floodedCoverageByL1Cell: Map<Int, Double>,
+        waterSurfaceElevationM: Double? = null,
+        hydrologyCorrectionByL1CellM: DoubleArray? = null,
+        maximumTerrainModificationM: Double = 100.0,
+        minimumWetDepthM: Double = 0.01
     ): Map<Int, Double> {
         require(width > 0 && height > 0 && refinement > 0)
         val fineWidth = width * refinement
@@ -151,6 +155,12 @@ object RegionalLakeWetSubcellSelector {
         require(terrainElevationM.size == fineWidth * fineHeight && terrainElevationM.all { it.isFinite() })
         require(floodedCoverageByL1Cell.keys.all { it in 0 until width * height })
         require(floodedCoverageByL1Cell.values.all { it.isFinite() && it in 0.0..1.0 })
+        require(maximumTerrainModificationM.isFinite() && maximumTerrainModificationM >= 0.0)
+        require(minimumWetDepthM.isFinite() && minimumWetDepthM > 0.0)
+        require((waterSurfaceElevationM == null) == (hydrologyCorrectionByL1CellM == null))
+        require(hydrologyCorrectionByL1CellM == null ||
+            (hydrologyCorrectionByL1CellM.size == width * height && hydrologyCorrectionByL1CellM.all { it.isFinite() }))
+        require(waterSurfaceElevationM == null || waterSurfaceElevationM.isFinite())
         val support = buildSet {
             floodedCoverageByL1Cell.keys.sorted().forEach { parent ->
                 val px = parent % width
@@ -197,7 +207,29 @@ object RegionalLakeWetSubcellSelector {
                 for (sy in 0 until refinement) for (sx in 0 until refinement)
                     add((py * refinement + sy) * fineWidth + px * refinement + sx)
             }.sortedWith(compareByDescending<Int> { distance[it] }
-                .thenBy { terrainElevationM[it] }.thenBy { it })
+                .thenBy { cell ->
+                    val surface = waterSurfaceElevationM ?: return@thenBy 0
+                    val hydro = requireNotNull(hydrologyCorrectionByL1CellM)[parent]
+                    val conditioned = terrainElevationM[cell] + hydro
+                    val available = (maximumTerrainModificationM - kotlin.math.abs(hydro)).coerceAtLeast(0.0)
+                    val wetCorrection = (conditioned - (surface - minimumWetDepthM)).coerceAtLeast(0.0)
+                    val wetFinal = conditioned - minOf(wetCorrection, available)
+                    val wetValid = kotlin.math.abs(hydro) + minOf(wetCorrection, available) <=
+                        maximumTerrainModificationM + 1e-9 && wetFinal < surface
+                    val dryCorrection = (surface + minimumWetDepthM - conditioned).coerceAtLeast(0.0)
+                    val dryFinal = conditioned + minOf(dryCorrection, available)
+                    val dryValid = kotlin.math.abs(hydro) + minOf(dryCorrection, available) <=
+                        maximumTerrainModificationM + 1e-9 && dryFinal >= surface
+                    (if (wetValid) 0 else 1) - (if (dryValid) 0 else 1)
+                }.thenBy { cell ->
+                    val surface = waterSurfaceElevationM ?: return@thenBy 0.0
+                    val hydro = requireNotNull(hydrologyCorrectionByL1CellM)[parent]
+                    val conditioned = terrainElevationM[cell] + hydro
+                    val available = (maximumTerrainModificationM - kotlin.math.abs(hydro)).coerceAtLeast(0.0)
+                    val wetCorrection = minOf((conditioned - (surface - minimumWetDepthM)).coerceAtLeast(0.0), available)
+                    val dryCorrection = minOf((surface + minimumWetDepthM - conditioned).coerceAtLeast(0.0), available)
+                    wetCorrection - dryCorrection
+                }.thenBy { terrainElevationM[it] }.thenBy { it })
             for (cell in candidates) {
                 if (remainingArea <= 1e-12) break
                 val coverage = minOf(1.0, remainingArea)

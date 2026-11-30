@@ -340,49 +340,6 @@ object RegionalTerrainGenerator {
                 config.detail2KmPeakAmplitudeM, config.detail1KmPeakAmplitudeM
             )
         }
-        val lakeShorelines = refinedLakeFootprints.keys.sorted().associateWith { lakeId ->
-            val surface = lakeSurfaceById.getValue(lakeId)
-            val footprint = refinedLakeFootprints.getValue(lakeId)
-            val footprintCells = footprint.floodedCoverageByL1Cell.keys
-            val parentAtChild = IntArray(shorelineTerrain.size) { -1 }
-            for (child in shorelineTerrain.indices) {
-                val x = child % shorelineWidth;
-                val y = child / shorelineWidth
-                val l1Cell = (y / shorelineRefinement) * width + x / shorelineRefinement
-                if (l1Cell in footprintCells) parentAtChild[child] = l1Cell
-            }
-            val candidateCells = shorelineTerrain.indices.filter { parentAtChild[it] >= 0 }
-            val wetSubcellCoverage = RegionalLakeWetSubcellSelector.selectDeepInterior(
-                shorelineTerrain, width, height, shorelineRefinement,
-                footprint.floodedCoverageByL1Cell
-            )
-            val wet = wetSubcellCoverage.keys
-            val contour = RegionalLakeShorelineRasterizer.rasterize(
-                lakeId, surface, wet, bounds, shorelineWidth,
-                shorelineHeight, shorelineCellSize, wetSubcellCoverage
-            )
-            val submergedBed = RegionalLakeShorelineRasterizer.reconcileSubmergedBed(
-                surface, wet.associateWith { shorelineTerrain[it] })
-            val bedCorrections = wet.associateWith { child ->
-                (shorelineTerrain[child] - submergedBed.getValue(child)).coerceAtLeast(0.0)
-            }
-            val maximumBedCorrection = bedCorrections.values.maxOrNull() ?: 0.0
-            val terrainFloodMeasurement = RegionalLakeTerrainFloodMeasurer.measureConnectedFlood(
-                shorelineTerrain, wet, shorelineWidth, shorelineHeight, shorelineCellSize, surface,
-                authoritativeFootprintSubcells = candidateCells.toSet()
-            )
-            contour.copy(
-                candidateSubcellCount = candidateCells.size,
-                minimumCandidateTerrainM = candidateCells.minOfOrNull { shorelineTerrain[it] },
-                maximumCandidateTerrainM = candidateCells.maxOfOrNull { shorelineTerrain[it] },
-                maximumWetTerrainM = submergedBed.values.maxOrNull(),
-                submergedBedElevationM = submergedBed,
-                bedCorrectionBySubcellM = bedCorrections,
-                maximumBedCorrectionM = maximumBedCorrection,
-                terrainFloodMeasurement = terrainFloodMeasurement,
-                rasterizationAreaErrorBoundM2 = contour.rasterizationAreaErrorBoundM2)
-        }
-
         val terminals = linkedSetOf<Int>()
         val lakeIdByTerminalChild = linkedMapOf<Int, String>()
         graph.floodedLakeByCell.toSortedMap().forEach { (parentCell, lakeNodeId) ->
@@ -1897,6 +1854,52 @@ object RegionalTerrainGenerator {
             message = if (actualMaximumConditioning > config.maxConditioningM + 1e-9)
                 "Shared-boundary conditioning exceeds ${config.maxConditioningM} m" else resolvedDrainage.message
         )
+        val hydrologyCorrectionByL1CellM = DoubleArray(count) { cell ->
+            drainage.conditionedElevationM[cell] - originalElevation[cell]
+        }
+        val lakeShorelines = refinedLakeFootprints.keys.sorted().associateWith { lakeId ->
+            val surface = lakeSurfaceById.getValue(lakeId)
+            val footprint = refinedLakeFootprints.getValue(lakeId)
+            val footprintCells = footprint.floodedCoverageByL1Cell.keys
+            val parentAtChild = IntArray(shorelineTerrain.size) { -1 }
+            for (child in shorelineTerrain.indices) {
+                val x = child % shorelineWidth
+                val y = child / shorelineWidth
+                val l1Cell = (y / shorelineRefinement) * width + x / shorelineRefinement
+                if (l1Cell in footprintCells) parentAtChild[child] = l1Cell
+            }
+            val candidateCells = shorelineTerrain.indices.filter { parentAtChild[it] >= 0 }
+            val wetSubcellCoverage = RegionalLakeWetSubcellSelector.selectDeepInterior(
+                shorelineTerrain, width, height, shorelineRefinement,
+                footprint.floodedCoverageByL1Cell, surface, hydrologyCorrectionByL1CellM,
+                config.maxConditioningM
+            )
+            val wet = wetSubcellCoverage.keys
+            val contour = RegionalLakeShorelineRasterizer.rasterize(
+                lakeId, surface, wet, bounds, shorelineWidth,
+                shorelineHeight, shorelineCellSize, wetSubcellCoverage
+            )
+            val submergedBed = RegionalLakeShorelineRasterizer.reconcileSubmergedBed(
+                surface, wet.associateWith { shorelineTerrain[it] })
+            val bedCorrections = wet.associateWith { child ->
+                (shorelineTerrain[child] - submergedBed.getValue(child)).coerceAtLeast(0.0)
+            }
+            val maximumBedCorrection = bedCorrections.values.maxOrNull() ?: 0.0
+            val terrainFloodMeasurement = RegionalLakeTerrainFloodMeasurer.measureConnectedFlood(
+                shorelineTerrain, wet, shorelineWidth, shorelineHeight, shorelineCellSize, surface,
+                authoritativeFootprintSubcells = candidateCells.toSet()
+            )
+            contour.copy(
+                candidateSubcellCount = candidateCells.size,
+                minimumCandidateTerrainM = candidateCells.minOfOrNull { shorelineTerrain[it] },
+                maximumCandidateTerrainM = candidateCells.maxOfOrNull { shorelineTerrain[it] },
+                maximumWetTerrainM = submergedBed.values.maxOrNull(),
+                submergedBedElevationM = submergedBed,
+                bedCorrectionBySubcellM = bedCorrections,
+                maximumBedCorrectionM = maximumBedCorrection,
+                terrainFloodMeasurement = terrainFloodMeasurement,
+                rasterizationAreaErrorBoundM2 = contour.rasterizationAreaErrorBoundM2)
+        }
         val flowMeasured = drainage.regionalResidualM3PerYear.isFinite() && drainage.downstream.all { it >= -1 }
         // Land inflow cells feeding a logical lake that immediately spills through a
         // reconstructed cascade are lake-node inputs, not separate regional discharges.

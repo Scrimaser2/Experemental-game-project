@@ -294,6 +294,13 @@ object TerrainHierarchyPhase3A2bReplay {
                             if (spillwayPathLakeIds.add(downstream)) pendingDownstreamLakeIds += downstream
                         }
                 }
+                // The independent balance scope also includes downstream lakes reached from an
+                // observed lake. Register their physical fragments explicitly; route traces alone
+                // do not prove that the downstream lake's physical owner regions were generated.
+                spillwayPathLakeIds.sorted().forEach { lakeId ->
+                    lakeFragmentRegionsById.putIfAbsent(lakeId, physicalFragmentRegions(lakeId))
+                }
+                lakeNeighborhoodRegions = lakeFragmentRegionsById.values.flatten().toSet()
                 val lakePathRegions = graph.edges.asSequence()
                     .filter { it.from.startsWith("lake-node:") && it.from.removePrefix("lake-node:") in spillwayPathLakeIds }
                     .flatMap { it.parentRasterPath.asSequence() }
@@ -313,8 +320,25 @@ object TerrainHierarchyPhase3A2bReplay {
                     .filter { it in partition.ownership.byCell.indices }
                     .map(partition.ownership::owner)
                     .toSet()
+                fun independentlyRequiredLakeRegions(lakeId: String): Set<RegionId> {
+                    val nodeId = "lake-node:$lakeId"
+                    val sourceRegions = graph.sources.asSequence().filter { source ->
+                        source.annualVolumeM3 > 0.0 && source.nodeId.startsWith("cell:") &&
+                            source.physicalCellId?.let { cell ->
+                                cell in lakeDestinationByParentCell.indices && lakeDestinationByParentCell[cell] == lakeId &&
+                                    graph.floodedLakeByCell[cell] == null
+                            } == true
+                    }.mapNotNull { it.physicalCellId }.map(partition.ownership::owner).toSet()
+                    val routeRegions = graph.edges.asSequence().filter { it.from == nodeId || it.to == nodeId }
+                        .flatMap { (it.parentRasterPath + listOfNotNull(it.parentCell)).asSequence() }
+                        .filter { it in partition.ownership.byCell.indices }
+                        .map(partition.ownership::owner).toSet()
+                    return sourceRegions + routeRegions + lakeFragmentRegionsById[lakeId].orEmpty()
+                }
+                val independentLakeRequiredRegions = (spillwayPathLakeIds + lakeIdsTouchingTransfer)
+                    .flatMapTo(linkedSetOf(), ::independentlyRequiredLakeRegions)
                 val supportRegions = (originalRegions + lakeNeighborhoodRegions + outletRegions + lakePathRegions +
-                    lakeCatchmentRegions + lakeIncomingPathRegions)
+                    lakeCatchmentRegions + lakeIncomingPathRegions + independentLakeRequiredRegions)
                 val normalOrder = supportRegions.sorted()
                 val reverseOrder = normalOrder.reversed()
                 val randomizedOrder = normalOrder.sortedBy { (it.x.toLong() * 73856093L) xor (it.y.toLong() * 19349663L) }
