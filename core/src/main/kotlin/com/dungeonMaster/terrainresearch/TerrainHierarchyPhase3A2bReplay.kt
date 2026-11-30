@@ -11,6 +11,15 @@ import java.io.File
 import java.security.MessageDigest
 import javax.imageio.ImageIO
 
+internal fun canonicalLakeCascadeIdentity(
+    edgeId: String,
+    downstreamLakeId: String?,
+    graphEdgeIdCount: Int,
+    destinationNodeExists: Boolean
+): String? = downstreamLakeId?.takeIf {
+    edgeId.isNotBlank() && graphEdgeIdCount == 1 && destinationNodeExists
+}?.let { edgeId }
+
 /** Bounded spatial-transit qualification and conflict replay. */
 object TerrainHierarchyPhase3A2bReplay {
     private class CsvRowStream(file: File, header: String) : AutoCloseable {
@@ -234,6 +243,18 @@ object TerrainHierarchyPhase3A2bReplay {
                         }
                     }
                 }
+                val spillwayPathLakeIds = visitedLakeIds.toMutableSet()
+                val pendingDownstreamLakeIds = visitedLakeIds.toMutableSet()
+                while (pendingDownstreamLakeIds.isNotEmpty()) {
+                    val lakeId = pendingDownstreamLakeIds.minOrNull()!!
+                    pendingDownstreamLakeIds.remove(lakeId)
+                    graph.edges.asSequence()
+                        .filter { it.from == "lake-node:$lakeId" && it.to.startsWith("lake-node:") }
+                        .map { it.to.removePrefix("lake-node:") }
+                        .forEach { downstream ->
+                            if (spillwayPathLakeIds.add(downstream)) pendingDownstreamLakeIds += downstream
+                        }
+                }
                 // Upstream lakes discovered through cascades are part of the same measurement
                 // closure, including their physical fragments. Their fragment-owner regions must
                 // be generated before the balance code can call the closure complete.
@@ -241,7 +262,7 @@ object TerrainHierarchyPhase3A2bReplay {
                     lakeFragmentRegionsById[lakeId] = physicalFragmentRegions(lakeId)
                 }
                 lakeNeighborhoodRegions = lakeFragmentRegionsById.values.flatten().toSet()
-                val reconstructedLakeOutflows = visitedLakeIds.sorted().mapNotNull { lakeId ->
+                val reconstructedLakeOutflows = spillwayPathLakeIds.sorted().mapNotNull { lakeId ->
                     val overflow = graph.edges.singleOrNull { it.from == "lake-node:$lakeId" && it.type == "LAKE_OVERFLOW" }
                         ?: return@mapNotNull null
                     val lakeNode = "lake-node:$lakeId"
@@ -282,18 +303,6 @@ object TerrainHierarchyPhase3A2bReplay {
                 val measuredSpillwayImports = reconstructedLakeOutflows.filterIsInstance<RegionalLakeSpillwayImport>()
                 val measuredLakeCascades = reconstructedLakeOutflows.filterIsInstance<RegionalLakeCascadeTransfer>()
                 val spillwayImportsByRegion = measuredSpillwayImports.groupBy { partition.ownership.owner(it.outletParentCell) }
-                val spillwayPathLakeIds = visitedLakeIds.toMutableSet()
-                val pendingDownstreamLakeIds = visitedLakeIds.toMutableSet()
-                while (pendingDownstreamLakeIds.isNotEmpty()) {
-                    val lakeId = pendingDownstreamLakeIds.minOrNull()!!
-                    pendingDownstreamLakeIds.remove(lakeId)
-                    graph.edges.asSequence()
-                        .filter { it.from == "lake-node:$lakeId" && it.to.startsWith("lake-node:") }
-                        .map { it.to.removePrefix("lake-node:") }
-                        .forEach { downstream ->
-                            if (spillwayPathLakeIds.add(downstream)) pendingDownstreamLakeIds += downstream
-                        }
-                }
                 // The independent balance scope also includes downstream lakes reached from an
                 // observed lake. Register their physical fragments explicitly; route traces alone
                 // do not prove that the downstream lake's physical owner regions were generated.
@@ -947,9 +956,15 @@ object TerrainHierarchyPhase3A2bReplay {
                             graph.edges.filter { it.from == lakeNode }.sortedBy { it.id }.forEach { outEdge ->
                                 val destinationLakeId = outEdge.to.removePrefix("lake-node:")
                                     .takeIf { outEdge.to.startsWith("lake-node:") }
-                                val canonicalCascade = destinationLakeId?.let { downstream ->
-                                    measuredLakeCascades.singleOrNull { it.id == outEdge.id && it.fromLakeId == lakeId && it.toLakeId == downstream }
-                                }
+                                // The graph edge is the canonical logical transfer identity. The
+                                // measuredLakeCascades list is only the subset materialized for
+                                // this region's generation closure; using membership in that
+                                // subset as an identity check incorrectly marked out-of-closure
+                                // graph cascades as missing transfers.
+                                val canonicalCascadeId = canonicalLakeCascadeIdentity(
+                                    outEdge.id, destinationLakeId, graph.edges.count { it.id == outEdge.id },
+                                    destinationLakeId?.let { downstream -> graph.nodes.any { it.id == "lake-node:$downstream" } } == true
+                                )
                                 val portIdAliases = crossingPorts.count { port ->
                                     port.parentTransferId == outEdge.id || port.crossingId == outEdge.id || port.crossingId.startsWith("${outEdge.id}#")
                                 }
@@ -962,13 +977,13 @@ object TerrainHierarchyPhase3A2bReplay {
                                     graphIdCount != 1 -> "FAIL_DUPLICATE_CANONICAL_GRAPH_TRANSFER_ID"
                                     !destinationValid -> "FAIL_MISSING_CANONICAL_DESTINATION"
                                     portIdAliases > 0 || ownershipIdAliases > 0 -> "FAIL_DUPLICATE_TRANSFER_REPRESENTATION_ID"
-                                    destinationLakeId != null && canonicalCascade == null -> "FAIL_MISSING_CANONICAL_CASCADE_TRANSFER"
+                                    destinationLakeId != null && canonicalCascadeId == null -> "FAIL_MISSING_CANONICAL_CASCADE_TRANSFER"
                                     else -> "CANONICAL_TRANSFER_IDENTITY_VALID"
                                 }
                                 transferIdentityRowsBySeedAndEdge[seed to outEdge.id] = listOf(
                                     seed, outEdge.id, outEdge.from, outEdge.to, outEdge.type,
                                     destinationValid, graphIdCount,
-                                    canonicalCascade?.id ?: "",
+                                    canonicalCascadeId ?: "",
                                     if (destinationLakeId != null) "LOGICAL_LAKE_CASCADE_NO_SPATIAL_RIVER_REQUIRED"
                                     else if (outEdge.parentRasterPath.size > 1) "SPATIAL_ROUTE_TRACE_METADATA"
                                     else "AUTHORITATIVE_OUTLET_EDGE",
@@ -977,7 +992,7 @@ object TerrainHierarchyPhase3A2bReplay {
                                 ).joinToString(",") { csv(it.toString()) }
                                 if (identityStatus != "CANONICAL_TRANSFER_IDENTITY_VALID") failureRows += listOf(seed,
                                     outEdge.id, outEdge.from, "lake transfer identity", "canonical representation", identityStatus,
-                                    "one canonical transfer and valid destination", canonicalCascade?.id ?: "missing",
+                                    "one canonical transfer and valid destination", canonicalCascadeId ?: "missing",
                                     "exact identity", "to=${outEdge.to}; physical aliases=$portIdAliases; ownership aliases=$ownershipIdAliases")
                                     .joinToString(",") { csv(it.toString()) }
                                 if (destinationLakeId != null) {
@@ -991,7 +1006,7 @@ object TerrainHierarchyPhase3A2bReplay {
                                     val cascadeResidual = if (measuredOutflow != null && downstreamMeasuredCascadeInflow != null)
                                         downstreamMeasuredCascadeInflow - measuredOutflow else null
                                     val cascadeStatus = when {
-                                        canonicalCascade == null -> "FAIL_MISSING_CANONICAL_CASCADE_TRANSFER"
+                                        canonicalCascadeId == null -> "FAIL_MISSING_CANONICAL_CASCADE_TRANSFER"
                                         measuredOutflow == null || downstreamMeasuredCascadeInflow == null -> "UNQUALIFIED_INDEPENDENT_CASCADE_MEASUREMENT"
                                         kotlin.math.abs(cascadeResidual ?: Double.POSITIVE_INFINITY) > 1.0 -> "FAIL_CASCADE_SOURCE_DESTINATION_DISCREPANCY"
                                         identityStatus != "CANONICAL_TRANSFER_IDENTITY_VALID" -> identityStatus

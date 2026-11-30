@@ -8,6 +8,22 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 class RegionalLakeContractTest {
+    @Test fun `graph cascade identity does not depend on regional closure membership`() {
+        // The canonical graph edge remains the transfer identity when this run does not
+        // materialize it in the regional generation subset. Physical measurement status is
+        // qualified separately by the replay runner.
+        assertEquals("lake-overflow:61",
+            canonicalLakeCascadeIdentity("lake-overflow:61", "56", 1, true))
+        assertEquals(null,
+            canonicalLakeCascadeIdentity("lake-overflow:61", "56", 2, true))
+        assertEquals(null,
+            canonicalLakeCascadeIdentity("lake-overflow:61", "56", 1, false))
+        assertEquals(null,
+            canonicalLakeCascadeIdentity("", "56", 1, true))
+        assertEquals(null,
+            canonicalLakeCascadeIdentity("lake-overflow:61", null, 1, true))
+    }
+
     @Test fun `parent route destination is the first authoritative flooded lake`() {
         val destination = ParentRouteLakeDestinationResolver.resolve(0, intArrayOf(1, 2, 3, -1),
             mapOf(2 to "lake-node:17", 3 to "lake-node:secondary"))
