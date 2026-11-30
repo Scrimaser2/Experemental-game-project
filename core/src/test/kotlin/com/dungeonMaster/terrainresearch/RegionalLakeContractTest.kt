@@ -291,6 +291,46 @@ class RegionalLakeContractTest {
         assertEquals(false, raised.isWetSubcell)
     }
 
+    @Test fun `fractional lake footprint stays unqualified when no dry subcell fits the terrain budget`() {
+        val surface = 1417.8211669921875
+        val conditioned = doubleArrayOf(
+            1314.2370961057763, 1317.0, 1319.77, 1322.55,
+            1314.90, 1317.68, 1320.45, 1323.23,
+            1315.59, 1318.37, 1321.15, 1323.93,
+            1316.31, 1319.10, 1321.88, 1324.6674206115588
+        )
+        val original = doubleArrayOf(
+            1263.42, 1266.18, 1268.95, 1271.73,
+            1264.08, 1266.85, 1269.63, 1272.41,
+            1264.77, 1267.54, 1270.32, 1273.11,
+            1265.49, 1268.28, 1271.06, 1273.8461532703122
+        )
+        val requiredWetCells = 15 // Authoritative fractional area is 15/16 of this L1 parent.
+        val hydrologyCorrection = 50.82126734124654
+        val availableDryRaise = 100.0 - hydrologyCorrection
+        val minimumRequiredDryRaise = surface + 0.01 - conditioned.maxOrNull()!!
+
+        assertEquals(16, conditioned.size)
+        assertTrue(minimumRequiredDryRaise > availableDryRaise)
+        assertTrue(conditioned.all { surface + 0.01 - it > availableDryRaise })
+
+        val dryCandidate = RegionalLakeBathymetryAuditor.auditCell(
+            originalElevationM = original.last(),
+            conditionedElevationM = conditioned.last(),
+            lakeBedCandidateElevationM = conditioned.last(),
+            finalLakeBedElevationM = conditioned.last() + availableDryRaise,
+            authoritativeWaterSurfaceM = surface,
+            maximumTerrainDisplacementM = 100.0,
+            isWetSubcell = false
+        )
+
+        assertEquals(15, requiredWetCells)
+        assertEquals(100.0, dryCandidate.totalEffectiveDisplacementM, 1e-9)
+        assertTrue(dryCandidate.waterDepthM > 0.0)
+        assertFalse(dryCandidate.withinTerrainBudget,
+            "A 15/16 footprint needs one dry cell, but every candidate remains below water after the full budget")
+    }
+
     @Test fun `terrain threshold flood measures connected geometry independently from allocated fraction`() {
         val terrain = DoubleArray(15) { 80.0 }.also {
             it[5] = 60.0
