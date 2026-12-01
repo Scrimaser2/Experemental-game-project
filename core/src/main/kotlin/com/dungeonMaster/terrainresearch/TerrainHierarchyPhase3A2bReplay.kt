@@ -8,7 +8,9 @@ import java.awt.BasicStroke
 import java.awt.Color
 import java.awt.image.BufferedImage
 import java.io.File
+import java.io.OutputStreamWriter
 import java.security.MessageDigest
+import java.util.zip.GZIPOutputStream
 import javax.imageio.ImageIO
 
 internal fun canonicalLakeCascadeIdentity(
@@ -23,7 +25,9 @@ internal fun canonicalLakeCascadeIdentity(
 /** Bounded spatial-transit qualification and conflict replay. */
 object TerrainHierarchyPhase3A2bReplay {
     private class CsvRowStream(file: File, header: String) : AutoCloseable {
-        private val writer = file.bufferedWriter()
+        private val writer = if (file.name.endsWith(".csv.gz"))
+            OutputStreamWriter(GZIPOutputStream(file.outputStream().buffered()), Charsets.UTF_8).buffered()
+        else file.bufferedWriter()
         private var rowsWritten = 0
 
         init {
@@ -94,6 +98,8 @@ object TerrainHierarchyPhase3A2bReplay {
 
     @JvmStatic fun main(args: Array<String>) {
         val out = File(args.firstOrNull() ?: "build/terrain-research/hierarchy-phase-3a2b-transit")
+        val gzipLargeCsv = java.lang.Boolean.getBoolean("terrain.research.csv.gz")
+        fun streamedCsv(name: String) = File(out, name + if (gzipLargeCsv) ".gz" else "")
         val caseFilter = args.getOrNull(1)?.split(',')?.mapNotNull { value ->
             val (seed, id) = value.split(':', limit = 2).let { if (it.size == 2) it[0].toLongOrNull() to it[1] else null to null }
             if (seed == null || id == null) null else seed to "raster:$id"
@@ -114,23 +120,23 @@ object TerrainHierarchyPhase3A2bReplay {
         val shorelineCoverageHeader = "seed,transfer_id,region,lake_id,subcell_id,area_fraction"
         val shorelinePolygonHeader = "seed,transfer_id,region,lake_id,subcell_id,vertex_index,x_m,y_m"
         val lakeConditioningHeader = "seed,transfer_id,region,lake_id,subcell_id,water_surface_m,original_bed_m,refined_bed_m,bed_correction_m,wet_area_fraction,maximum_correction_m"
-        val shorelineSegmentRows = CsvRowStream(File(out, "lake-shoreline-segments.csv"), shorelineSegmentHeader)
-        val shorelineCoverageRows = CsvRowStream(File(out, "shoreline-subcell-coverage.csv"), shorelineCoverageHeader)
-        val shorelinePolygonRows = CsvRowStream(File(out, "shoreline-subcell-polygons.csv"), shorelinePolygonHeader)
-        val lakeConditioningRows = CsvRowStream(File(out, "lake-conditioning.csv"), lakeConditioningHeader)
-        val terrainShorelineRows = CsvRowStream(File(out, "terrain-threshold-shoreline-segments.csv"), shorelineSegmentHeader)
+        val shorelineSegmentRows = CsvRowStream(streamedCsv("lake-shoreline-segments.csv"), shorelineSegmentHeader)
+        val shorelineCoverageRows = CsvRowStream(streamedCsv("shoreline-subcell-coverage.csv"), shorelineCoverageHeader)
+        val shorelinePolygonRows = CsvRowStream(streamedCsv("shoreline-subcell-polygons.csv"), shorelinePolygonHeader)
+        val lakeConditioningRows = CsvRowStream(streamedCsv("lake-conditioning.csv"), lakeConditioningHeader)
+        val terrainShorelineRows = CsvRowStream(streamedCsv("terrain-threshold-shoreline-segments.csv"), shorelineSegmentHeader)
         val bathymetryHeader = "seed,transfer_id,region,lake_id,subcell_id,original_elevation_m,conditioned_elevation_m,lake_bed_candidate_m,final_lake_bed_m,authoritative_water_surface_m,hydrological_correction_m,additional_bed_correction_m,total_effective_displacement_m,water_depth_m,qualification_status"
-        val bathymetryRows = CsvRowStream(File(out, "lake-bathymetry-validation.csv"), bathymetryHeader)
-        val displacementRows = CsvRowStream(File(out, "terrain-displacement-budget.csv"), bathymetryHeader)
+        val bathymetryRows = CsvRowStream(streamedCsv("lake-bathymetry-validation.csv"), bathymetryHeader)
+        val displacementRows = CsvRowStream(streamedCsv("terrain-displacement-budget.csv"), bathymetryHeader)
         val reconciliationHeader = "seed,transfer_id,region,lake_id,subcell_id,is_wet_subcell,original_elevation_m,conditioned_hydrology_elevation_m,final_reconciled_elevation_m,water_surface_m,hydrological_correction_m,local_reconciliation_correction_m,total_effective_displacement_m,water_depth_m,qualification_status"
-        val reconciliationRows = CsvRowStream(File(out, "lake-terrain-reconciliation.csv"), reconciliationHeader)
+        val reconciliationRows = CsvRowStream(streamedCsv("lake-terrain-reconciliation.csv"), reconciliationHeader)
         val auxiliaryRegionRows = mutableListOf("seed,transfer_id,region,reason,status,lake_ids,regional_residual_m3_y,conditioning_m,message")
         val auxiliaryDeterminismRows = mutableListOf("seed,transfer_id,region,normal_route_hash,reversed_route_hash,randomized_route_hash,isolated_route_hash,deterministic")
         val spillwayReconstructionRows = mutableListOf("seed,transfer_id,lake_id,spillway_edge_id,downstream_node,outlet_parent_cell,outlet_owner,authoritative_incoming_edge_volume_m3_y,authoritative_lake_precipitation_m3_y,authoritative_lake_losses_m3_y,graph_derived_outflow_m3_y,authoritative_outflow_m3_y,graph_balance_residual_m3_y,measurement_status")
         val stitchedShorelineRows = mutableListOf("seed,transfer_id,lake_id,x1_m,y1_m,x2_m,y2_m")
         val stitchedGeometryRows = mutableListOf("seed,transfer_id,lake_id,source_fragments,stitched_wet_subcells,authoritative_area_m2,refined_area_m2,absolute_area_discrepancy_m2,area_error_bound_m2,outline_segments,connected_components,open_outline_vertices,validation_status")
         val terrainStitchedGeometryRows = mutableListOf("seed,transfer_id,lake_id,measurement_scope,source_fragments,terrain_threshold_wet_subcells,authoritative_area_m2,measured_terrain_area_m2,absolute_area_discrepancy_m2,geometric_error_bound_m2,outline_segments,connected_components,open_outline_vertices,validation_status")
-        val terrainStitchedSegmentRows = CsvRowStream(File(out, "terrain-stitched-shoreline-segments.csv"), shorelineSegmentHeader)
+        val terrainStitchedSegmentRows = CsvRowStream(streamedCsv("terrain-stitched-shoreline-segments.csv"), shorelineSegmentHeader)
         val lakeInflowRows = mutableListOf("seed,transfer_id,region,lake_id,measured_local_routed_inflow_m3_y,logical_node,inflow_cells,regional_graph_valid")
         val spillwayRows = mutableListOf("seed,transfer_id,region,lake_id,spillway_from_parent,spillway_to_parent,destination_parent,destination_l1_child,authoritative_outflow_m3_y,measured_regional_outflow_m3_y,validation_status,local_spillway_edge_valid,logical_cascade_edge_valid,physical_cascade_handoff_valid,remote_spillway_edge_valid,spillway_outlet_node,independently_reconstructed_outflow_m3_y,independent_outflow_discrepancy_m3_y,independent_measurement_status")
         val lakeConnectivityRows = mutableListOf("seed,transfer_id,region,lake_id,physical_fragment_cells,logical_node,measured_inflow_m3_y,authoritative_outgoing_edges,upstream_lake_ids,downstream_lake_ids,connectivity_status")
@@ -1604,6 +1610,8 @@ This replay evaluates the selected Phase 3A.2d transfer set at 16 km / 250 m wit
 `independent-lake-water-ledger.csv`, `lake-measurement-completeness.csv`, `lake-dependency-closure.csv`, and `lake-source-contributions.csv` separate measured contributions from expected graph terms and expose external dependency regions. `spillway-measurement-validation.csv`, `cascade-accounting-validation.csv`, and `lake-transfer-identity-validation.csv` keep outlet measurement and transfer identity explicit. Bathymetry and shoreline CSVs contain per-cell terrain displacement and connected terrain-threshold area measurements. A passing transit row does not qualify every auxiliary region or a full lake catchment. Incomplete closure, missing measured outlet flow, shoreline mismatch, and terrain-budget/depth conflict remain blockers.
 
 `phase-performance.csv` and `generation-dependency-metrics.csv` time world/graph/partition setup, regional generation, lake closure, and rendering. `qualification-checkpoints.csv` is atomically updated after each transfer, but currently records `RERUN_REQUIRED_CHECKPOINT_NOT_RESTARTABLE`; it is not a safe resume facility. Visual artifacts are diagnostic and do not determine acceptance. See the repository `phase3a4a-correctness-audit.md` for the measured verdict and remaining gates.
+
+Large streamed per-cell CSV exports may use the `.csv.gz` suffix in compressed qualification runs. These are standard gzip-compressed UTF-8 CSV files and preserve every exported row and column.
 """)
     }
 

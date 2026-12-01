@@ -233,6 +233,9 @@ tasks.register('terrainHierarchyPhase3A2bReplay', JavaExec) {
   if (project.hasProperty('researchArgs')) {
     args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
   }
+  if (project.hasProperty('compressedResearchArtifacts')) {
+    systemProperty 'terrain.research.csv.gz', project.property('compressedResearchArtifacts').toString()
+  }
 }
 
 tasks.register('terrainPhase3A4aOriginalStageCReplay', JavaExec) {

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
 import os
 import shutil
@@ -21,8 +22,8 @@ CASES = [
     (871107, "16760:16936"), (871107, "15360:15536"), (871107, "16768:16944"),
     (285101, "22495:22321"), (285101, "22487:22313"),
 ]
-CONFIG = "cellSize=16000;terrainStep=250;resolution=250;order=canonical,reversed,randomized,isolated;closure=phase3a4a-v1"
-SCHEMA = "phase3a4a-resumable-v1"
+CONFIG = "cellSize=16000;terrainStep=250;resolution=250;order=canonical,reversed,randomized,isolated;closure=phase3a4a-v1;artifactFormat=streamed-gzip-csv-v1"
+SCHEMA = "phase3a4a-resumable-v2"
 CHECKPOINT_HEADER = (
     "schema_version,source_revision,worktree_fingerprint,generation_config,seed,transfer_id,"
     "input_fingerprint,completion_status,resume_status,output_fingerprint"
@@ -123,18 +124,22 @@ def merge_seed_outputs(seed_dirs: list[Path], destination: Path, checkpoint_rows
     if stage.exists():
         shutil.rmtree(stage)
     stage.mkdir(parents=True)
-    csv_names = sorted({p.name for d in seed_dirs for p in d.glob("*.csv") if p.name != "qualification-checkpoints.csv"})
+    csv_names = sorted({p.name for d in seed_dirs for p in d.iterdir()
+                        if p.is_file() and (p.name.endswith(".csv") or p.name.endswith(".csv.gz"))
+                        and p.name != "qualification-checkpoints.csv"})
     for name in csv_names:
         out_path = stage / name
         wrote_header = False
         writer_header = None
-        with out_path.open("w", newline="") as out_stream:
+        open_out = gzip.open if name.endswith(".csv.gz") else open
+        with open_out(out_path, "wt", newline="", encoding="utf-8") as out_stream:
             writer = csv.writer(out_stream)
             for seed_dir in seed_dirs:
                 source = seed_dir / name
                 if not source.is_file():
                     continue
-                with source.open(newline="") as in_stream:
+                open_in = gzip.open if name.endswith(".csv.gz") else open
+                with open_in(source, "rt", newline="", encoding="utf-8") as in_stream:
                     reader = csv.reader(in_stream)
                     header = next(reader, None)
                     if header is None:
@@ -153,7 +158,8 @@ def merge_seed_outputs(seed_dirs: list[Path], destination: Path, checkpoint_rows
     copied: dict[str, str] = {}
     for seed_dir in seed_dirs:
         for source in sorted(seed_dir.iterdir()):
-            if not source.is_file() or source.suffix == ".csv" or source.name == "qualification-checkpoints.csv":
+            if (not source.is_file() or source.name.endswith(".csv") or source.name.endswith(".csv.gz")
+                    or source.name == "qualification-checkpoints.csv"):
                 continue
             if source.name == "README.md":
                 if "README.md" not in copied:
@@ -231,7 +237,7 @@ def main() -> None:
             shutil.rmtree(staging)
         staging.mkdir(parents=True)
         filter_arg = ",".join(f"{seed}:{transfer}" for transfer in transfers)
-        command = ["./gradlew", ":core:terrainHierarchyPhase3A2bReplay",
+        command = ["./gradlew", ":core:terrainHierarchyPhase3A2bReplay", "-PcompressedResearchArtifacts=true",
                    f"-PresearchArgs={staging.relative_to(REPO).as_posix()} {filter_arg}"]
         log_path = output_root / f"seed-{seed}.gradle.log"
         with log_path.open("wb") as log:
