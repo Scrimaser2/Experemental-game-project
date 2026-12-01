@@ -210,7 +210,7 @@ def main() -> None:
     for seed, transfers in sorted(batches.items()):
         seed_dir = output_root / f"seed-{seed}"
         current_rows = rows_by_seed.get(seed, [])
-        expected = set(transfers)
+        expected = {f"raster:{transfer}" for transfer in transfers}
         if current_rows:
             recorded_transfers = {row[5] for row in current_rows}
             if recorded_transfers != expected or len(current_rows) != len(expected):
@@ -241,10 +241,10 @@ def main() -> None:
         validate_seed_output(staging, expected)
         os.replace(staging, seed_dir)
         output_hash = tree_fingerprint(seed_dir)
-        seed_rows = [[SCHEMA, revision, worktree, CONFIG, str(seed), transfer,
-                      input_fingerprint(revision, worktree, seed, transfer),
+        seed_rows = [[SCHEMA, revision, worktree, CONFIG, str(seed), transfer_id,
+                      input_fingerprint(revision, worktree, seed, transfer_id),
                       "SEED_BATCH_EXPORTS_COMPLETED", "SAFE_RESUME_AT_SEED_BOUNDARY", output_hash]
-                     for transfer in transfers]
+                     for transfer_id in sorted(expected)]
         rows_by_seed[seed] = seed_rows
         existing_rows = [row for value in sorted(rows_by_seed) for row in rows_by_seed[value]]
         write_manifest_atomic(manifest_path, existing_rows)
