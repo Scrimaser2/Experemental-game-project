@@ -109,12 +109,14 @@ object TerrainHierarchyPhase3A2bReplay {
         val lakeProvenanceRows = mutableListOf("seed,transfer_id,region,lake_id,parent_cell,owner,flooded_fraction,physical_area_m2,lake_precipitation_m3_y,lake_losses_m3_y,land_precipitation_m3_y,land_losses_m3_y")
         val lakeFootprintRows = mutableListOf("seed,transfer_id,region,lake_id,authoritative_flooded_area_m2,refined_flooded_area_m2,absolute_area_discrepancy_m2,relative_area_discrepancy,connected_components,fractional_shoreline_cells,region_boundary_intersections,geometry_valid")
         val shorelineRows = mutableListOf("seed,transfer_id,region,lake_id,shoreline_lookup_found,shoreline_result_ids,authoritative_area_m2,measured_fractional_area_m2,fractional_area_discrepancy_m2,relative_area_discrepancy,contour_polygon_area_m2,accounting_vs_contour_area_discrepancy_m2,contour_geometry_area_valid,shoreline_area_error_bound_m2,shoreline_length_m,connected_components,fractional_shoreline_cells,region_boundary_intersections,segment_count,footprint_candidate_subcells,min_candidate_terrain_m,max_candidate_terrain_m,max_wet_terrain_m,water_surface_m,validation_status,independent_terrain_threshold_area_m2,terrain_area_discrepancy_m2,terrain_geometric_error_bound_m2,terrain_connected_wet_subcells,flooded_subcells_outside_authoritative_parent_support,flooded_boundary_subcells,minimum_uniform_raise_to_dry_leak_m")
-        val lakeBoundaryRows = mutableListOf("seed,transfer_id,lake_id,region,neighbor_region,shared_boundary,authoritative_surface_m,neighbor_surface_m,surface_discontinuity_m,shared_edge_wet_overlap_subcells,shared_edge_wet_symmetric_difference_subcells,shoreline_join_status,terrain_threshold_edge_overlap_subcells,terrain_threshold_edge_symmetric_difference_subcells,terrain_threshold_edge_status")
+        val lakeBoundaryRows = mutableListOf("seed,transfer_id,lake_id,region,neighbor_region,shared_boundary,authoritative_surface_m,neighbor_surface_m,surface_discontinuity_m,shared_edge_wet_overlap_subcells,shared_edge_wet_symmetric_difference_subcells,shoreline_join_status,terrain_threshold_edge_overlap_subcells,terrain_threshold_edge_symmetric_difference_subcells,terrain_threshold_edge_status,geometric_wet_interval_overlap_m,geometric_wet_interval_symmetric_difference_m")
         val shorelineSegmentHeader = "seed,transfer_id,region,lake_id,x1_m,y1_m,x2_m,y2_m"
         val shorelineCoverageHeader = "seed,transfer_id,region,lake_id,subcell_id,area_fraction"
+        val shorelinePolygonHeader = "seed,transfer_id,region,lake_id,subcell_id,vertex_index,x_m,y_m"
         val lakeConditioningHeader = "seed,transfer_id,region,lake_id,subcell_id,water_surface_m,original_bed_m,refined_bed_m,bed_correction_m,wet_area_fraction,maximum_correction_m"
         val shorelineSegmentRows = CsvRowStream(File(out, "lake-shoreline-segments.csv"), shorelineSegmentHeader)
         val shorelineCoverageRows = CsvRowStream(File(out, "shoreline-subcell-coverage.csv"), shorelineCoverageHeader)
+        val shorelinePolygonRows = CsvRowStream(File(out, "shoreline-subcell-polygons.csv"), shorelinePolygonHeader)
         val lakeConditioningRows = CsvRowStream(File(out, "lake-conditioning.csv"), lakeConditioningHeader)
         val terrainShorelineRows = CsvRowStream(File(out, "terrain-threshold-shoreline-segments.csv"), shorelineSegmentHeader)
         val bathymetryHeader = "seed,transfer_id,region,lake_id,subcell_id,original_elevation_m,conditioned_elevation_m,lake_bed_candidate_m,final_lake_bed_m,authoritative_water_surface_m,hydrological_correction_m,additional_bed_correction_m,total_effective_displacement_m,water_depth_m,qualification_status"
@@ -728,7 +730,7 @@ object TerrainHierarchyPhase3A2bReplay {
                             lakeBoundaryRows += listOf(seed, transferId, lakeId, result.region,
                                 "", "", shoreline.waterSurfaceElevationM, "", "", "", "",
                                 if (adjacentLakeFragmentExists) "NOT_CHECKED_NEIGHBOR_NOT_GENERATED"
-                                else "PASS_NO_ADJACENT_LAKE_FRAGMENT", "", "", "NOT_CHECKED_NO_GENERATED_NEIGHBOR")
+                                else "PASS_NO_ADJACENT_LAKE_FRAGMENT", "", "", "NOT_CHECKED_NO_GENERATED_NEIGHBOR", "", "")
                             .joinToString(",") { csv(it.toString()) }
                             if (adjacentLakeFragmentExists) failureRows += listOf(seed, transferId, result.region,
                                 "shared lake boundary", "neighbor generation", "NOT_CHECKED_NO_GENERATED_NEIGHBOR",
@@ -753,7 +755,8 @@ object TerrainHierarchyPhase3A2bReplay {
                                 join.terrainThresholdEdgeSymmetricDifferenceCount,
                                 if (join.terrainThresholdEdgeSymmetricDifferenceCount == 0 &&
                                     shoreline.terrainFloodMeasurement != null && other.terrainFloodMeasurement != null)
-                                    "PASS_TERRAIN_THRESHOLD_EDGE_MASK" else "FAIL_OR_UNMEASURED_TERRAIN_THRESHOLD_EDGE")
+                                    "PASS_TERRAIN_THRESHOLD_EDGE_MASK" else "FAIL_OR_UNMEASURED_TERRAIN_THRESHOLD_EDGE",
+                                join.sharedEdgeWetOverlapLengthM, join.sharedEdgeWetSymmetricDifferenceLengthM)
                                 .joinToString(",") { csv(it.toString()) }
                             if (join.terrainThresholdEdgeSymmetricDifferenceCount != 0 ||
                                 shoreline.terrainFloodMeasurement == null || other.terrainFloodMeasurement == null)
@@ -1269,6 +1272,12 @@ object TerrainHierarchyPhase3A2bReplay {
                                         .joinToString(",") { csv(it.toString()) }
                                 }
                             }
+                            shoreline?.fractionalCellPolygons.orEmpty().forEach { (cell, polygon) ->
+                                polygon.forEachIndexed { vertex, point ->
+                                    shorelinePolygonRows += listOf(seed, transferId, region, lakeId, cell, vertex,
+                                        point.xM, point.yM).joinToString(",") { csv(it.toString()) }
+                                }
+                            }
                             shoreline?.bathymetryAuditBySubcell?.toSortedMap()?.forEach { (cell, audit) ->
                                 val localCorrection = if (audit.isWetSubcell) audit.additionalBedCorrectionM
                                     else shoreline.terrainReconciliationCorrectionBySubcellM[cell] ?: 0.0
@@ -1491,6 +1500,7 @@ object TerrainHierarchyPhase3A2bReplay {
         terrainStitchedSegmentRows.close()
         terrainShorelineRows.close()
         shorelineCoverageRows.close()
+        shorelinePolygonRows.close()
         lakeConditioningRows.close()
         bathymetryRows.close()
         displacementRows.close()
@@ -1753,6 +1763,9 @@ This replay evaluates the selected Phase 3A.2d transfer set at 16 km / 250 m wit
             geometry.wetSubcellCoverage.toSortedMap().forEach { (cell, fraction) ->
                 digest.update("LC|$lakeId|$cell|${fraction.toBits()}\n".toByteArray())
             }
+            geometry.fractionalCellPolygons.toSortedMap().forEach { (cell, polygon) ->
+                digest.update("LCP|$lakeId|$cell|${polygon.joinToString(";") { "${it.xM.toBits()},${it.yM.toBits()}" }}\n".toByteArray())
+            }
             geometry.submergedBedElevationM.toSortedMap().forEach { (cell, elevation) ->
                 digest.update("LB|$lakeId|$cell|${elevation.toBits()}\n".toByteArray())
             }
@@ -1915,9 +1928,45 @@ This replay evaluates the selected Phase 3A.2d transfer set at 16 km / 250 m wit
         val riverFlow = BufferedImage(stitchedWidth, stitchedHeight, BufferedImage.TYPE_INT_RGB)
         val bedCorrection = BufferedImage(stitchedWidth, stitchedHeight, BufferedImage.TYPE_INT_RGB)
         val lakeRouting = BufferedImage(stitchedWidth, stitchedHeight, BufferedImage.TYPE_INT_RGB)
+        val shorelinePolygons = BufferedImage(stitchedWidth * 4, stitchedHeight * 4, BufferedImage.TYPE_INT_RGB)
         listOf(parentLakes, adaptivePatches).forEach { layer ->
             for (y in 0 until stitchedHeight) for (x in 0 until stitchedWidth) layer.setRGB(x, y, Color.WHITE.rgb)
         }
+        for (y in 0 until shorelinePolygons.height) for (x in 0 until shorelinePolygons.width)
+            shorelinePolygons.setRGB(x, y, Color.WHITE.rgb)
+        val shorelineGraphics = shorelinePolygons.createGraphics()
+        shorelineGraphics.stroke = BasicStroke(1f)
+        val fineCellSizeM = results.values.firstOrNull()?.cellSizeM?.div(4.0) ?: 1.0
+        regions.forEach { region ->
+            val result = results.getValue(region)
+            val ox = (region.x - minRegionX) * tileWidth * 4
+            val oy = (maxRegionY - region.y) * tileHeight * 4
+            result.lakeShorelines.toSortedMap().forEach { (lakeId, geometry) ->
+                val color = lakeColor[lakeId] ?: Color.BLUE
+                geometry.fractionalCellPolygons.toSortedMap().values.forEach { polygon ->
+                    if (polygon.size >= 3) {
+                        val path = java.awt.geom.Path2D.Double()
+                        polygon.forEachIndexed { index, point ->
+                            val px = ox + kotlin.math.round((point.xM - result.bounds.minX) / fineCellSizeM).toInt()
+                            val py = oy + tileHeight * 4 - 1 - kotlin.math.round((point.yM - result.bounds.minY) / fineCellSizeM).toInt()
+                            if (index == 0) path.moveTo(px.toDouble(), py.toDouble()) else path.lineTo(px.toDouble(), py.toDouble())
+                        }
+                        path.closePath()
+                        shorelineGraphics.color = color
+                        shorelineGraphics.fill(path)
+                    }
+                }
+                shorelineGraphics.color = Color.BLACK
+                geometry.shorelineSegments.forEach { segment ->
+                    val x1 = ox + kotlin.math.round((segment.x1M - result.bounds.minX) / fineCellSizeM).toInt()
+                    val y1 = oy + tileHeight * 4 - 1 - kotlin.math.round((segment.y1M - result.bounds.minY) / fineCellSizeM).toInt()
+                    val x2 = ox + kotlin.math.round((segment.x2M - result.bounds.minX) / fineCellSizeM).toInt()
+                    val y2 = oy + tileHeight * 4 - 1 - kotlin.math.round((segment.y2M - result.bounds.minY) / fineCellSizeM).toInt()
+                    shorelineGraphics.drawLine(x1, y1, x2, y2)
+                }
+            }
+        }
+        shorelineGraphics.dispose()
         val csv = StringBuilder("region,l1_cell,x_m,y_m,original_terrain_m,conditioned_hydrology_m,conditioning_delta_m,downstream_cell,accumulated_flow_m3_y,river_cell,lake_id_area_fractions\n")
         regions.forEach { region ->
             val result = results.getValue(region)
@@ -2023,6 +2072,7 @@ This replay evaluates the selected Phase 3A.2d transfer set at 16 km / 250 m wit
         save(riverFlow, "effective-flow")
         save(bedCorrection, "lake-bed-correction")
         save(lakeRouting, "lake-inflow-spillway-routes")
+        save(shorelinePolygons, "fractional-shoreline-polygons")
         File(file.parentFile, "$stem-l1-terrain-and-flow.csv").writeText(csv.toString())
     }
 

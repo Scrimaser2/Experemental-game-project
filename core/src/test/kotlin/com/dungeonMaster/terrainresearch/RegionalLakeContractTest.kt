@@ -193,9 +193,16 @@ class RegionalLakeContractTest {
         assertEquals(7_812.5, geometry.floodedAreaM2)
         assertEquals(.125, geometry.wetSubcellCoverage.getValue(5))
         assertEquals(1, geometry.wetL1Cells.size)
-        assertEquals(62_500.0, geometry.contourPolygonAreaM2)
-        assertFalse(geometry.fractionalAreaMatchesContour,
-            "fractional accounting must not qualify the full-cell contour as measured geometric area")
+        assertEquals(7_812.5, geometry.contourPolygonAreaM2)
+        assertTrue(geometry.fractionalAreaMatchesContour)
+        val incorrectFullCellContour = geometry.copy(fractionalCellPolygons = mapOf(5 to listOf(
+            RegionalShorelinePoint(250.0, 250.0), RegionalShorelinePoint(500.0, 250.0),
+            RegionalShorelinePoint(500.0, 500.0), RegionalShorelinePoint(250.0, 500.0)
+        )))
+        assertEquals(7_812.5, incorrectFullCellContour.floodedAreaM2)
+        assertEquals(62_500.0, incorrectFullCellContour.contourPolygonAreaM2)
+        assertFalse(incorrectFullCellContour.fractionalAreaMatchesContour,
+            "matching accounting area must fail when exported polygon geometry encloses a full cell")
     }
 
     @Test fun `wet subcell selection preserves each parent area and prefers footprint interior`() {
@@ -500,7 +507,9 @@ class RegionalLakeContractTest {
             doubleArrayOf(2.0), setOf(0), emptySet(), 0.0, doubleArrayOf(0.0), 0.0)
         val geometry = RegionalLakeShorelineGeometry("lake-a", 20.0, setOf(0), mapOf(0 to .5),
             emptyList(), 31_250.0, 0.0, 1, 0, submergedBedElevationM = mapOf(0 to 5.0),
-            contourPolygonAreaM2 = 62_500.0)
+            fractionalCellPolygons = mapOf(0 to listOf(RegionalShorelinePoint(0.0, 0.0),
+                RegionalShorelinePoint(125.0, 0.0), RegionalShorelinePoint(125.0, 250.0),
+                RegionalShorelinePoint(0.0, 250.0))))
         val baseline = RegionalTerrainResult("PASS", bounds.id, bounds, 250, 1, 1,
             doubleArrayOf(10.0), doubleArrayOf(10.0), doubleArrayOf(10.0), doubleArrayOf(4.0),
             doubleArrayOf(1.0), doubleArrayOf(3.0), drainage, 0, 0.0, "graph",
@@ -637,8 +646,17 @@ class RegionalLakeContractTest {
         assertEquals(1, aligned.sharedEdgeWetCellOverlapCount)
         assertEquals(0, aligned.sharedEdgeWetCellSymmetricDifferenceCount)
         val edgeMaskDifference = RegionalLakeBoundaryValidator.validate(westBounds, west, eastBounds, eastCracked, 4, 4, 250.0)
-        assertEquals(true, edgeMaskDifference.valid, edgeMaskDifference.issues.toString())
+        assertEquals(false, edgeMaskDifference.valid, edgeMaskDifference.issues.toString())
         assertEquals(2, edgeMaskDifference.sharedEdgeWetCellSymmetricDifferenceCount)
+        assertEquals(true, edgeMaskDifference.issues.any { it.startsWith("INCOMPATIBLE_GEOMETRIC_BOUNDARY_WET_INTERVALS_M:") })
+        val westFraction = RegionalLakeShorelineRasterizer.rasterize("lake-4", 72.0, setOf(7),
+            westBounds, 4, 4, 250.0, mapOf(7 to .5))
+        val eastFraction = RegionalLakeShorelineRasterizer.rasterize("lake-4", 72.0, setOf(4),
+            eastBounds, 4, 4, 250.0, mapOf(4 to .25))
+        val fractionalMismatch = RegionalLakeBoundaryValidator.validate(
+            westBounds, westFraction, eastBounds, eastFraction, 4, 4, 250.0)
+        assertEquals(false, fractionalMismatch.valid)
+        assertEquals(62.5, fractionalMismatch.sharedEdgeWetSymmetricDifferenceLengthM)
         val incompatible = RegionalLakeBoundaryValidator.validate(westBounds, west, eastBounds, wrongIdentity, 4, 4, 250.0)
         assertEquals(false, incompatible.valid)
         assertEquals(true, incompatible.issues.any { it.startsWith("INCOMPATIBLE_LAKE_ID:") })

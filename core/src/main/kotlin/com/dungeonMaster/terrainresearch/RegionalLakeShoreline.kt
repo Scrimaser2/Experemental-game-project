@@ -2,6 +2,7 @@ package com.dungeonMaster.terrainresearch
 
 /** One canonical world-coordinate shoreline segment on the L1 raster cell boundary. */
 data class RegionalShorelineSegment(val x1M: Double, val y1M: Double, val x2M: Double, val y2M: Double)
+data class RegionalShorelinePoint(val xM: Double, val yM: Double)
 
 data class RegionalLakeShorelineGeometry(
     val lakeId: String,
@@ -28,12 +29,25 @@ data class RegionalLakeShorelineGeometry(
     val terrainReconciliationCorrectionBySubcellM: Map<Int, Double> = emptyMap(),
     /** Independent threshold-flood measurement over sampled terrain, not allocated coverage weights. */
     val terrainFloodMeasurement: RegionalLakeTerrainFloodMeasurement? = null,
-    /** Area enclosed by the exported cell-edge contour, independent of fractional accounting area. */
-    val contourPolygonAreaM2: Double
+    /** Exact clipped subcell polygons used to derive the exported shoreline contour. */
+    val fractionalCellPolygons: Map<Int, List<RegionalShorelinePoint>> = emptyMap()
 ) {
+    /** Area of the exported polygons, computed from their coordinates rather than coverage weights. */
+    val contourPolygonAreaM2: Double
+        get() = fractionalCellPolygons.values.sumOf { polygonArea(it) }
+
     val fractionalAreaMatchesContour: Boolean
         get() = kotlin.math.abs(contourPolygonAreaM2 - floodedAreaM2) <=
             maxOf(1e-6, kotlin.math.abs(floodedAreaM2) * 1e-12)
+
+    private fun polygonArea(points: List<RegionalShorelinePoint>): Double {
+        if (points.size < 3) return 0.0
+        return kotlin.math.abs(points.indices.sumOf { i ->
+            val a = points[i]
+            val b = points[(i + 1) % points.size]
+            a.xM * b.yM - b.xM * a.yM
+        }) / 2.0
+    }
 }
 
 data class RegionalLakeBoundaryValidation(
@@ -42,7 +56,9 @@ data class RegionalLakeBoundaryValidation(
     val sharedEdgeWetCellOverlapCount: Int = 0,
     val sharedEdgeWetCellSymmetricDifferenceCount: Int = 0,
     val terrainThresholdEdgeOverlapCount: Int = 0,
-    val terrainThresholdEdgeSymmetricDifferenceCount: Int = 0
+    val terrainThresholdEdgeSymmetricDifferenceCount: Int = 0,
+    val sharedEdgeWetOverlapLengthM: Double = 0.0,
+    val sharedEdgeWetSymmetricDifferenceLengthM: Double = 0.0
 )
 
 /** Per-subcell terrain budget audit; water depth is not counted as terrain displacement. */
@@ -327,6 +343,8 @@ object RegionalLakeBoundaryValidator {
         }
         var overlapCount = 0
         var symmetricDifferenceCount = 0
+        var geometricOverlapLength = 0.0
+        var geometricSymmetricDifferenceLength = 0.0
         var terrainOverlapCount = 0
         var terrainSymmetricDifferenceCount = 0
         if (!vertical && !horizontal) {
@@ -349,6 +367,48 @@ object RegionalLakeBoundaryValidator {
                 boundaryX(secondGeometry, 0) else boundaryX(secondGeometry, fineHeight - 1)
             overlapCount = a.intersect(b).size
             symmetricDifferenceCount = a.union(b).size - overlapCount
+        }
+        if (vertical || horizontal) {
+            fun edgeIntervals(geometry: RegionalLakeShorelineGeometry, coordinate: Double): List<Pair<Double, Double>> {
+                val intervals = geometry.fractionalCellPolygons.values.flatMap { polygon ->
+                    polygon.indices.mapNotNull { i ->
+                        val a = polygon[i]
+                        val b = polygon[(i + 1) % polygon.size]
+                        val onEdge = if (vertical) kotlin.math.abs(a.xM - coordinate) <= 1e-6 &&
+                            kotlin.math.abs(b.xM - coordinate) <= 1e-6
+                        else kotlin.math.abs(a.yM - coordinate) <= 1e-6 && kotlin.math.abs(b.yM - coordinate) <= 1e-6
+                        if (!onEdge) null else {
+                            val first = if (vertical) a.yM else a.xM
+                            val second = if (vertical) b.yM else b.xM
+                            minOf(first, second) to maxOf(first, second)
+                        }
+                    }
+                }.filter { it.second - it.first > 1e-9 }.sortedBy { it.first }
+                val merged = mutableListOf<Pair<Double, Double>>()
+                intervals.forEach { interval ->
+                    val last = merged.lastOrNull()
+                    if (last != null && interval.first <= last.second + 1e-6)
+                        merged[merged.lastIndex] = last.first to maxOf(last.second, interval.second)
+                    else merged += interval
+                }
+                return merged
+            }
+            val sharedCoordinate = when {
+                vertical -> if (kotlin.math.abs(firstBounds.maxX - secondBounds.minX) <= 1e-6)
+                    firstBounds.maxX else firstBounds.minX
+                else -> if (kotlin.math.abs(firstBounds.maxY - secondBounds.minY) <= 1e-6)
+                    firstBounds.maxY else firstBounds.minY
+            }
+            val firstIntervals = edgeIntervals(firstGeometry, sharedCoordinate)
+            val secondIntervals = edgeIntervals(secondGeometry, sharedCoordinate)
+            geometricOverlapLength = firstIntervals.sumOf { a ->
+                secondIntervals.sumOf { b -> (minOf(a.second, b.second) - maxOf(a.first, b.first)).coerceAtLeast(0.0) }
+            }
+            val firstLength = firstIntervals.sumOf { it.second - it.first }
+            val secondLength = secondIntervals.sumOf { it.second - it.first }
+            geometricSymmetricDifferenceLength = (firstLength + secondLength - 2.0 * geometricOverlapLength).coerceAtLeast(0.0)
+            if (geometricSymmetricDifferenceLength > 1e-6)
+                issues += "INCOMPATIBLE_GEOMETRIC_BOUNDARY_WET_INTERVALS_M:${geometricSymmetricDifferenceLength}"
         }
         val firstTerrainMask = firstGeometry.terrainFloodMeasurement?.floodedCells
         val secondTerrainMask = secondGeometry.terrainFloodMeasurement?.floodedCells
@@ -376,7 +436,7 @@ object RegionalLakeBoundaryValidator {
                 issues += "INCOMPATIBLE_TERRAIN_THRESHOLD_BOUNDARY_WET_INTERVALS:$terrainSymmetricDifferenceCount"
         }
         return RegionalLakeBoundaryValidation(issues.isEmpty(), issues, overlapCount, symmetricDifferenceCount,
-            terrainOverlapCount, terrainSymmetricDifferenceCount)
+            terrainOverlapCount, terrainSymmetricDifferenceCount, geometricOverlapLength, geometricSymmetricDifferenceLength)
     }
 }
 
@@ -409,23 +469,76 @@ object RegionalLakeShorelineRasterizer {
         require(wetCells.all { it in 0 until width * height })
         require(wetSubcellCoverage.keys.all { it in wetCells } &&
             wetSubcellCoverage.values.all { it.isFinite() && it > 0.0 && it <= 1.0 })
-        val segments = mutableListOf<RegionalShorelineSegment>()
-        var perimeterEdges = 0
+        data class Rect(val x0: Double, val y0: Double, val x1: Double, val y1: Double)
+        val rectangles = linkedMapOf<Int, Rect>()
+        val polygons = linkedMapOf<Int, List<RegionalShorelinePoint>>()
         var boundaryIntersections = 0
         fun wet(x: Int, y: Int) = x in 0 until width && y in 0 until height && y * width + x in wetCells
         wetCells.sorted().forEach { cell ->
             val x = cell % width; val y = cell / width
             val x0 = bounds.minX + x * cellSizeM
-            val x1 = x0 + cellSizeM
+            val x1 = bounds.minX + (x + 1) * cellSizeM
             val y0 = bounds.minY + y * cellSizeM
-            val y1 = y0 + cellSizeM
-            if (!wet(x, y - 1)) { segments += RegionalShorelineSegment(x0, y0, x1, y0); perimeterEdges++ }
-            if (!wet(x + 1, y)) { segments += RegionalShorelineSegment(x1, y0, x1, y1); perimeterEdges++ }
-            if (!wet(x, y + 1)) { segments += RegionalShorelineSegment(x1, y1, x0, y1); perimeterEdges++ }
-            if (!wet(x - 1, y)) { segments += RegionalShorelineSegment(x0, y1, x0, y0); perimeterEdges++ }
+            val y1 = bounds.minY + (y + 1) * cellSizeM
+            val coverage = wetSubcellCoverage[cell] ?: 1.0
+            val horizontalNeighbors = (if (wet(x - 1, y)) 1 else 0) + (if (wet(x + 1, y)) 1 else 0)
+            val verticalNeighbors = (if (wet(x, y - 1)) 1 else 0) + (if (wet(x, y + 1)) 1 else 0)
+            val rect = when {
+                coverage >= 1.0 -> Rect(x0, y0, x1, y1)
+                horizontalNeighbors >= verticalNeighbors -> {
+                    val stripHeight = cellSizeM * coverage
+                    val startAtTop = wet(x, y + 1) && !wet(x, y - 1)
+                    if (startAtTop) Rect(x0, y1 - stripHeight, x1, y1)
+                    else Rect(x0, y0, x1, y0 + stripHeight)
+                }
+                else -> {
+                    val stripWidth = cellSizeM * coverage
+                    val startAtRight = wet(x + 1, y) && !wet(x - 1, y)
+                    if (startAtRight) Rect(x1 - stripWidth, y0, x1, y1)
+                    else Rect(x0, y0, x0 + stripWidth, y1)
+                }
+            }
+            rectangles[cell] = rect
+            polygons[cell] = listOf(
+                RegionalShorelinePoint(rect.x0, rect.y0), RegionalShorelinePoint(rect.x1, rect.y0),
+                RegionalShorelinePoint(rect.x1, rect.y1), RegionalShorelinePoint(rect.x0, rect.y1)
+            )
             if ((x == 0 && wetCells.contains(cell)) || (x == width - 1 && wetCells.contains(cell)) ||
                 (y == 0 && wetCells.contains(cell)) || (y == height - 1 && wetCells.contains(cell))) boundaryIntersections++
         }
+
+        // Build the polygon union boundary: split collinear edges at every endpoint and cancel
+        // coincident oppositely directed intervals shared by adjacent clipped polygons.
+        data class Edge(val start: Double, val end: Double, val direction: Int)
+        val edgeGroups = linkedMapOf<Pair<Boolean, Long>, MutableList<Edge>>()
+        fun addEdge(horizontal: Boolean, fixed: Double, a: Double, b: Double) {
+            if (a == b) return
+            val direction = if (b > a) 1 else -1
+            edgeGroups.getOrPut(horizontal to fixed.toBits()) { mutableListOf() } +=
+                Edge(minOf(a, b), maxOf(a, b), direction)
+        }
+        rectangles.values.forEach { r ->
+            addEdge(true, r.y0, r.x0, r.x1)
+            addEdge(false, r.x1, r.y0, r.y1)
+            addEdge(true, r.y1, r.x1, r.x0)
+            addEdge(false, r.x0, r.y1, r.y0)
+        }
+        val segments = mutableListOf<RegionalShorelineSegment>()
+        edgeGroups.forEach { (key, edges) ->
+            val (horizontal, fixedBits) = key
+            val fixed = java.lang.Double.longBitsToDouble(fixedBits)
+            val breaks = edges.flatMap { listOf(it.start, it.end) }.distinct().sorted()
+            breaks.zipWithNext().forEach { (a, b) ->
+                if (b <= a) return@forEach
+                val direction = edges.filter { it.start <= a && it.end >= b }.sumOf { it.direction }
+                if (direction == 0) return@forEach
+                val from = if (direction > 0) a else b
+                val to = if (direction > 0) b else a
+                segments += if (horizontal) RegionalShorelineSegment(from, fixed, to, fixed)
+                    else RegionalShorelineSegment(fixed, from, fixed, to)
+            }
+        }
+
         val remaining = wetCells.toMutableSet()
         var components = 0
         while (remaining.isNotEmpty()) {
@@ -434,20 +547,29 @@ object RegionalLakeShorelineRasterizer {
             queue += remaining.first().also(remaining::remove)
             while (queue.isNotEmpty()) {
                 val c = queue.removeFirst(); val x = c % width; val y = c / width
-                listOfNotNull((x - 1).takeIf { it >= 0 }?.let { y * width + it },
+                val neighbors = listOfNotNull((x - 1).takeIf { it >= 0 }?.let { y * width + it },
                     (x + 1).takeIf { it < width }?.let { y * width + it },
                     (y - 1).takeIf { it >= 0 }?.let { it * width + x },
                     (y + 1).takeIf { it < height }?.let { it * width + x })
-                    .filter { remaining.remove(it) }.forEach(queue::addLast)
+                neighbors.forEach { n ->
+                    if (n !in remaining) return@forEach
+                    val a = rectangles.getValue(c); val b = rectangles.getValue(n)
+                    val touching = when {
+                        n == c - 1 || n == c + 1 ->
+                            (a.y1.coerceAtMost(b.y1) - a.y0.coerceAtLeast(b.y0)) > 1e-9
+                        else -> (a.x1.coerceAtMost(b.x1) - a.x0.coerceAtLeast(b.x0)) > 1e-9
+                    }
+                    if (touching && remaining.remove(n)) queue.addLast(n)
+                }
             }
         }
-        val floodedArea = if (wetSubcellCoverage.isEmpty()) wetCells.size * cellSizeM * cellSizeM
-            else wetSubcellCoverage.values.sum() * cellSizeM * cellSizeM
+        val floodedArea = wetCells.sumOf { wetSubcellCoverage[it] ?: 1.0 } * cellSizeM * cellSizeM
+        val shorelineLength = segments.sumOf { kotlin.math.hypot(it.x2M - it.x1M, it.y2M - it.y1M) }
         return RegionalLakeShorelineGeometry(lakeId, surfaceElevationM, wetCells.toSortedSet(),
-            wetSubcellCoverage.toSortedMap(), segments, floodedArea, perimeterEdges * cellSizeM,
+            wetSubcellCoverage.toSortedMap(), segments, floodedArea, shorelineLength,
             components, boundaryIntersections,
-            rasterizationAreaErrorBoundM2 = rasterizationAreaErrorBoundM2(perimeterEdges * cellSizeM, cellSizeM),
-            contourPolygonAreaM2 = wetCells.size * cellSizeM * cellSizeM)
+            rasterizationAreaErrorBoundM2 = rasterizationAreaErrorBoundM2(shorelineLength, cellSizeM),
+            fractionalCellPolygons = polygons.toSortedMap())
     }
 
     /** Conservative area uncertainty for a cell-edge raster contour at the declared raster size. */
