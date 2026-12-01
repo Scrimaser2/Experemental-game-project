@@ -115,8 +115,14 @@ object TerrainHierarchyPhase3A4aOriginalStageCReplay {
             val constraintsReproducible = canonical(constraints) == canonical(reverseConstraints)
             val finalResults = generate(requestedOrder, constraints)
             val reversedResults = generate(reversedOrder, constraints)
-            val hashes = requestedOrder.associateWith { TerrainHierarchyPhase3A2bReplay.hashResult(finalResults.getValue(it)) }
-            val reverseHashes = reversedOrder.associateWith { TerrainHierarchyPhase3A2bReplay.hashResult(reversedResults.getValue(it)) }
+            val hashes = requestedOrder.associateWith {
+                TerrainHierarchyPhase3A2bReplay.regionalStateFingerprint(finalResults.getValue(it), pair.seed,
+                    config, regionalConfig).sha256
+            }
+            val reverseHashes = reversedOrder.associateWith {
+                TerrainHierarchyPhase3A2bReplay.regionalStateFingerprint(reversedResults.getValue(it), pair.seed,
+                    config, regionalConfig).sha256
+            }
             val deterministicByRegion = requestedOrder.associateWith { hashes[it] == reverseHashes[it] }
 
             var maxPortDiscrepancy = 0.0

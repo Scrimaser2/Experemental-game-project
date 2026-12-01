@@ -106,7 +106,7 @@ object TerrainHierarchyPhase3A2bReplay {
         val crossElevationRows = mutableListOf("seed,transfer_id,crossing_id,x_m,y_m,upstream_region,downstream_region,original_upstream_crossing_m,original_downstream_crossing_m,conditioned_upstream_crossing_m,conditioned_downstream_crossing_m,upstream_connector_profile_m,downstream_connector_profile_m,max_elevation_discontinuity_m,flow_direction,conditioning_delta_upstream_m,conditioning_delta_downstream_m,connector_geometry_status,stitched_validation_status")
         val lakeContractRows = mutableListOf("seed,transfer_id,region,role,regional_status,failure_reason,lake_id,surface_elevation_m,terminal,spillway_from_parent,spillway_to_parent,spillway_destination_parent,flooded_parent_cells,accounting_parent_cells,authoritative_flooded_area_m2,lake_precipitation_m3_y,lake_losses_m3_y,imported_accounting_in_m3_y,routed_parent_source_cells,routed_land_precipitation_m3_y,routed_land_losses_m3_y,routed_land_net_runoff_m3_y,accounting_transfers,physical_inflow_crossings,physical_outflow_crossings,incoming_edges,outgoing_edges,upstream_lake_ids,downstream_lake_ids")
         val lakeFragmentRows = mutableListOf("seed,transfer_id,region,lake_id,parent_cells,flooded_parent_cells,local_lake_precipitation_m3_y,local_lake_losses_m3_y,accounting_in_m3_y,accounting_out_m3_y,authoritative_accounting_residual_m3_y,measured_local_routed_inflow_m3_y,measured_spillway_outflow_m3_y,authoritative_fragment_balance_residual_m3_y,physical_inflow_m3_y,physical_outflow_m3_y,authoritative_surface_m")
-        val lakeProvenanceRows = mutableListOf("seed,transfer_id,region,lake_id,parent_cell,owner,flooded_fraction,physical_area_m2,lake_precipitation_m3_y,lake_losses_m3_y,land_precipitation_m3_y,land_losses_m3_y")
+        val lakeProvenanceRows = mutableListOf("seed,transfer_id,region,lake_id,parent_cell,owner,flooded_fraction,physical_area_m2,lake_precipitation_m3_y,lake_losses_m3_y,land_precipitation_m3_y,land_losses_m3_y,measurement_scope,regional_generation_status,lake_measurement_completeness,external_unmeasured_region_count,failed_generated_dependency_region_count")
         val lakeFootprintRows = mutableListOf("seed,transfer_id,region,lake_id,authoritative_flooded_area_m2,refined_flooded_area_m2,absolute_area_discrepancy_m2,relative_area_discrepancy,connected_components,fractional_shoreline_cells,region_boundary_intersections,geometry_valid")
         val shorelineRows = mutableListOf("seed,transfer_id,region,lake_id,shoreline_lookup_found,shoreline_result_ids,authoritative_area_m2,measured_fractional_area_m2,fractional_area_discrepancy_m2,relative_area_discrepancy,contour_polygon_area_m2,accounting_vs_contour_area_discrepancy_m2,contour_geometry_area_valid,shoreline_area_error_bound_m2,shoreline_length_m,connected_components,fractional_shoreline_cells,region_boundary_intersections,segment_count,footprint_candidate_subcells,min_candidate_terrain_m,max_candidate_terrain_m,max_wet_terrain_m,water_surface_m,validation_status,independent_terrain_threshold_area_m2,terrain_area_discrepancy_m2,terrain_geometric_error_bound_m2,terrain_connected_wet_subcells,flooded_subcells_outside_authoritative_parent_support,flooded_boundary_subcells,minimum_uniform_raise_to_dry_leak_m")
         val lakeBoundaryRows = mutableListOf("seed,transfer_id,lake_id,region,neighbor_region,shared_boundary,authoritative_surface_m,neighbor_surface_m,surface_discontinuity_m,shared_edge_wet_overlap_subcells,shared_edge_wet_symmetric_difference_subcells,shoreline_join_status,terrain_threshold_edge_overlap_subcells,terrain_threshold_edge_symmetric_difference_subcells,terrain_threshold_edge_status,geometric_wet_interval_overlap_m,geometric_wet_interval_symmetric_difference_m")
@@ -150,6 +150,7 @@ object TerrainHierarchyPhase3A2bReplay {
         val phasePerformanceRows = mutableListOf("seed,transfer_id,stage,execution_kind,elapsed_ms,region_count,unique_region_count,repeated_region_generations,heap_used_bytes,completion_status")
         val dependencyMetricRows = mutableListOf("seed,transfer_id,required_regions,unique_regions,generated_region_instances,auxiliary_regions,dependency_closure_ms")
         val stateFingerprintRows = mutableListOf("seed,transfer_id,region,generation_scope,full_state_sha256,deterministic_status")
+        val stateComponentFingerprintRows = mutableListOf("seed,transfer_id,region,component,component_sha256")
         val determinismDifferenceRows = mutableListOf("seed,transfer_id,region,component,canonical_hash,comparison_hash,comparison,status")
         val stitchedLedgerRows = mutableListOf("seed,transfer_id,measurement_scope,generated_regions,land_precipitation_m3_y,lake_precipitation_m3_y,land_losses_m3_y,lake_losses_m3_y,physical_boundary_in_m3_y,physical_boundary_out_m3_y,transit_in_m3_y,transit_out_m3_y,lake_spillway_in_m3_y,lake_accounting_in_m3_y,lake_accounting_out_m3_y,terminal_discharge_m3_y,regional_residual_sum_m3_y,scope_note")
         val checkpointRows = mutableListOf("schema_version,source_revision,dirty_worktree_fingerprint,generation_config,seed,transfer_id,input_fingerprint,completion_status,resume_status")
@@ -353,6 +354,7 @@ object TerrainHierarchyPhase3A2bReplay {
                 val normalOrder = supportRegions.sorted()
                 val reverseOrder = normalOrder.reversed()
                 val randomizedOrder = normalOrder.sortedBy { (it.x.toLong() * 73856093L) xor (it.y.toLong() * 19349663L) }
+                val regionalConfig = RegionalTerrainConfig()
                 var generatedRegionInstances = 0
                 val generationCountByRegion = mutableMapOf<RegionId, Int>()
                 fun generateInOrder(order: List<RegionId>, constraints: Map<RegionId, Map<String, Double>> = emptyMap()): Map<RegionId, RegionalTerrainResult> = buildMap {
@@ -360,6 +362,7 @@ object TerrainHierarchyPhase3A2bReplay {
                         val bounds = partition.ownership.bounds.single { it.id == region }
                         val started = System.nanoTime()
                         put(region, RegionalTerrainGenerator.generate(world, bounds, 16_000.0, 250, graph, partition, inventory,
+                            config = regionalConfig,
                             sharedBoundaryElevationByCrossing = constraints[region].orEmpty(),
                             lakeSpillwayImports = spillwayImportsByRegion[region].orEmpty(),
                             lakeCascadeTransfers = measuredLakeCascades))
@@ -430,10 +433,10 @@ object TerrainHierarchyPhase3A2bReplay {
                         .joinToString(",") { csv(it.toString()) }
                 }
                 val results = generateInOrder(normalOrder, constraintMap)
-                fun fingerprintInOrder(order: List<RegionId>): Map<RegionId, String> = buildMap {
+                fun fingerprintInOrder(order: List<RegionId>): Map<RegionId, RegionalStateFingerprint> = buildMap {
                     order.forEach { region ->
                         val singleResult = generateInOrder(listOf(region), constraintMap).getValue(region)
-                        put(region, hashResult(singleResult))
+                        put(region, regionalStateFingerprint(singleResult, seed, hydrologyConfig, regionalConfig))
                     }
                 }
                 val reverseRouteHashes = fingerprintInOrder(reverseOrder)
@@ -640,10 +643,10 @@ object TerrainHierarchyPhase3A2bReplay {
                         "selected dependency closure", "auxiliary region", auxiliaryStatus, "PASS regional contract",
                         auxiliary.drainage.regionalResidualM3PerYear, "existing regional limits", auxiliary.message.orEmpty())
                         .joinToString(",") { csv(it.toString()) }
-                    val normalHash = hashResult(auxiliary)
-                    val reversedHash = reverseRouteHashes[auxiliary.region] ?: "MISSING"
-                    val randomizedHash = randomizedRouteHashes[auxiliary.region] ?: "MISSING"
-                    val isolatedHash = isolatedRouteHashes[auxiliary.region] ?: "MISSING"
+                    val normalHash = regionalStateFingerprint(auxiliary, seed, hydrologyConfig, regionalConfig).sha256
+                    val reversedHash = reverseRouteHashes[auxiliary.region]?.sha256 ?: "MISSING"
+                    val randomizedHash = randomizedRouteHashes[auxiliary.region]?.sha256 ?: "MISSING"
+                    val isolatedHash = isolatedRouteHashes[auxiliary.region]?.sha256 ?: "MISSING"
                     auxiliaryDeterminismRows += listOf(seed, transferId, auxiliary.region, normalHash,
                         reversedHash, randomizedHash, isolatedHash,
                         normalHash == reversedHash && normalHash == randomizedHash && normalHash == isolatedHash &&
@@ -877,6 +880,8 @@ object TerrainHierarchyPhase3A2bReplay {
                             "existing regional tolerance", "Regional generation status=${result.status}")
                             .joinToString(",") { csv(it.toString()) }
                     regionalContract.regionalLakes.toSortedMap().forEach { (lakeId, lake) ->
+                        val lakeMeasurement = independentlyMeasureLake(lakeId)
+                        val lakeScope = lakeMeasurement.scope
                         val lakeNode = "lake-node:$lakeId"
                         val authoritativeSources = graph.sources.filter { it.nodeId == lakeNode }
                         val authoritativeLosses = graph.losses.filter { it.nodeId == lakeNode }
@@ -1340,7 +1345,14 @@ object TerrainHierarchyPhase3A2bReplay {
                             lakeProvenanceRows += listOf(seed, transferId, region, lakeId, cell, region,
                                 item.floodedFraction, item.physicalAreaM2, item.lakePrecipitationM3PerYear,
                                 item.lakeLossesM3PerYear, item.precipitationM3PerYear - item.lakePrecipitationM3PerYear,
-                                item.lossesM3PerYear - item.lakeLossesM3PerYear).joinToString(",") { csv(it.toString()) }
+                                item.lossesM3PerYear - item.lakeLossesM3PerYear,
+                                when {
+                                    region in lakeScope.generatedRegions && result.status == "PASS" -> "GENERATED_REGION_IN_DECLARED_LAKE_SCOPE"
+                                    region in lakeScope.externalRegions -> "EXTERNAL_UNMEASURED_REGION"
+                                    else -> "OUTSIDE_OR_FAILED_DECLARED_LAKE_SCOPE"
+                                }, result.status, lakeMeasurement.balance.measurementCompleteness,
+                                lakeScope.externalRegions.size, lakeScope.failedRegions.size)
+                                .joinToString(",") { csv(it.toString()) }
                         }
                         lake.parentCellFloodedFractions.toSortedMap().forEach { (cell, fraction) ->
                             val child = result.parentCellToChild[cell]
@@ -1389,6 +1401,7 @@ object TerrainHierarchyPhase3A2bReplay {
                     val expected = flowIds.maxOfOrNull { it.annualVolumeM3PerYear } ?: transfer.annualVolumeM3
                     val discrepancy = flowIds.mapNotNull { result.actualBoundaryFlowByPort[it.crossingId]?.let { actual -> kotlin.math.abs(actual - it.annualVolumeM3PerYear) } }.maxOrNull()
                     val routeHash = hashResult(result)
+                    val physicalState = regionalStateFingerprint(result, seed, hydrologyConfig, regionalConfig, routeHash)
                     val adaptiveRoutes = result.typedAdaptiveConnectorRoutes.filter { it.crossingId.startsWith("$transferId#crossing:") }
                     val adaptiveVertices = adaptiveRoutes.sumOf { it.vertices.size }
                     val adaptivePath = adaptiveRoutes.joinToString("|") { route ->
@@ -1409,17 +1422,32 @@ object TerrainHierarchyPhase3A2bReplay {
                             "${it.id.coarseCell}/${it.id.level}/${it.id.subcell}"
                         } + "->${route.terminalChildCell}"
                     }
-                    val isolatedHash = isolatedRouteHashes.getValue(region)
-                    val deterministic = routeHash == reverseRouteHashes.getValue(region) &&
-                        routeHash == randomizedRouteHashes.getValue(region) && routeHash == isolatedHash
-                    stateFingerprintRows += listOf(seed, transferId, region, "FULL_REGIONAL_PHYSICAL_STATE", routeHash,
+                    val isolatedFingerprint = isolatedRouteHashes.getValue(region)
+                    val isolatedHash = isolatedFingerprint.sha256
+                    val reverseFingerprint = reverseRouteHashes.getValue(region)
+                    val randomizedFingerprint = randomizedRouteHashes.getValue(region)
+                    val deterministic = physicalState.sha256 == reverseFingerprint.sha256 &&
+                        physicalState.sha256 == randomizedFingerprint.sha256 && physicalState.sha256 == isolatedFingerprint.sha256
+                    stateFingerprintRows += listOf(seed, transferId, region, "FULL_REGIONAL_PHYSICAL_STATE", physicalState.sha256,
                         if (deterministic) "MATCHES_REVERSED_RANDOMIZED_ISOLATED" else "MISMATCH")
                         .joinToString(",") { csv(it.toString()) }
-                    listOf("reversed" to reverseRouteHashes.getValue(region), "randomized" to randomizedRouteHashes.getValue(region),
-                        "isolated" to isolatedHash).forEach { (comparison, hash) ->
-                        determinismDifferenceRows += listOf(seed, transferId, region, "WHOLE_STATE_HASH_ONLY", routeHash, hash,
-                            comparison, if (routeHash == hash) "NO_DIFFERENCE" else "MISMATCH_COMPONENT_BREAKDOWN_UNAVAILABLE")
+                    physicalState.components.toSortedMap().forEach { (component, hash) ->
+                        stateComponentFingerprintRows += listOf(seed, transferId, region, component, hash)
                             .joinToString(",") { csv(it.toString()) }
+                    }
+                    listOf("reversed" to reverseFingerprint, "randomized" to randomizedFingerprint,
+                        "isolated" to isolatedFingerprint).forEach { (comparison, fingerprint) ->
+                        determinismDifferenceRows += listOf(seed, transferId, region, "FULL_REGIONAL_PHYSICAL_STATE",
+                            physicalState.sha256, fingerprint.sha256, comparison,
+                            if (physicalState.sha256 == fingerprint.sha256) "NO_DIFFERENCE" else "MISMATCH")
+                            .joinToString(",") { csv(it.toString()) }
+                        physicalState.components.toSortedMap().forEach { (component, canonicalHash) ->
+                            val comparisonHash = fingerprint.components[component] ?: "MISSING_COMPONENT"
+                            determinismDifferenceRows += listOf(seed, transferId, region, component, canonicalHash,
+                                comparisonHash, comparison,
+                                if (canonicalHash == comparisonHash) "NO_DIFFERENCE" else "MISMATCH")
+                                .joinToString(",") { csv(it.toString()) }
+                        }
                     }
                     val maximumRaiseCell = result.conditionedElevationM.indices.maxByOrNull {
                         result.conditionedElevationM[it] - result.originalElevationM[it]
@@ -1564,6 +1592,7 @@ object TerrainHierarchyPhase3A2bReplay {
         File(out, "phase-performance.csv").writeText(phasePerformanceRows.joinToString("\n") + "\n")
         File(out, "generation-dependency-metrics.csv").writeText(dependencyMetricRows.joinToString("\n") + "\n")
         File(out, "regional-state-fingerprints.csv").writeText(stateFingerprintRows.joinToString("\n") + "\n")
+        File(out, "regional-state-component-fingerprints.csv").writeText(stateComponentFingerprintRows.joinToString("\n") + "\n")
         File(out, "determinism-component-differences.csv").writeText(determinismDifferenceRows.joinToString("\n") + "\n")
         File(out, "stitched-water-ledger.csv").writeText(stitchedLedgerRows.joinToString("\n") + "\n")
         File(out, "README.md").writeText("""# Phase 3A.4a qualification replay
@@ -1798,6 +1827,191 @@ This replay evaluates the selected Phase 3A.2d transfer set at 16 km / 250 m wit
             }
         }
         return digest.digest().joinToString("") { "%02x".format(it) }
+    }
+
+    /** Canonical subsystem hashes for explaining a full-state mismatch. Floating values use raw IEEE bits. */
+    internal fun hashResultComponents(
+        result: RegionalTerrainResult,
+        seed: Long,
+        hydrologyConfig: HydrologyConfig,
+        config: RegionalTerrainConfig
+    ): Map<String, String> {
+        fun component(name: String, records: ( (String) -> Unit ) -> Unit): String {
+            val digest = MessageDigest.getInstance("SHA-256")
+            val emit: (String) -> Unit = { record ->
+                digest.update(record.toByteArray(Charsets.UTF_8)); digest.update('\n'.code.toByte())
+            }
+            emit("component=$name;schema=regional-state-v1")
+            records(emit)
+            return digest.digest().joinToString("") { "%02x".format(it) }
+        }
+        fun bits(value: Double) = value.toBits().toString(16)
+        fun array(name: String, values: DoubleArray, emit: (String) -> Unit) {
+            emit("array=$name;size=${values.size}")
+            values.forEachIndexed { index, value -> emit("$name|$index|${bits(value)}") }
+        }
+        fun intArray(name: String, values: IntArray, emit: (String) -> Unit) {
+            emit("int-array=$name;size=${values.size}")
+            values.forEachIndexed { index, value -> emit("$name|$index|$value") }
+        }
+        val runConfig = listOf(seed, result.cellSizeM, result.width, result.height,
+            hydrologyConfig.cellSizeMeters.toBits(), hydrologyConfig.elevationRangeMeters.toBits(),
+            hydrologyConfig.depressionMinDepthMeters.toBits(), hydrologyConfig.minimumLakeAreaCells,
+            hydrologyConfig.minimumLakeDepthMeters.toBits(), hydrologyConfig.lakeInfiltrationMmPerYear.toBits(),
+            hydrologyConfig.minimumRiverDischargeM3PerYear.toBits(), hydrologyConfig.maximumRiverSources,
+            config.detail2KmPeakAmplitudeM.toBits(), config.detail1KmPeakAmplitudeM.toBits(),
+            config.maxConditioningM.toBits(), config.riverThresholdM3PerYear.toBits()).joinToString("|")
+        val identity = component("run_identity") { emit ->
+            emit("seed=$seed|config=$runConfig|region=${result.region}|bounds=" +
+                listOf(result.bounds.minX, result.bounds.minY, result.bounds.maxX, result.bounds.maxY)
+                    .joinToString(",") { bits(it) })
+            emit("status=${result.status}|graph=${result.graphIdentity}")
+        }
+        val terrainAndSources = component("terrain_and_sources") { emit ->
+            emit("boundary_volume_discrepancy=${bits(result.boundaryVolumeDiscrepancyM3PerYear)}")
+            emit("mandatory_connection_count=${result.mandatoryConnectionCount}")
+            array("parent_elevation", result.parentElevationM, emit)
+            array("original_elevation", result.originalElevationM, emit)
+            array("conditioned_elevation", result.conditionedElevationM, emit)
+            array("precipitation", result.precipitationM3PerYear, emit)
+            array("losses", result.lossesM3PerYear, emit)
+            array("local_runoff", result.localNetRunoffM3PerYear, emit)
+            result.physicalSourceParentsByChild.toSortedMap().forEach { (child, parents) ->
+                emit("source_parents|$child|${parents.sorted().joinToString(",")}")
+            }
+            result.resolvedWaterLedger?.let { ledger -> emit("water_ledger|" + listOf(
+                ledger.landPrecipitationM3PerYear, ledger.lakePrecipitationM3PerYear,
+                ledger.landLossesM3PerYear, ledger.lakeLossesM3PerYear,
+                ledger.physicalBoundaryInflowM3PerYear, ledger.transitInflowM3PerYear,
+                ledger.lakeSpillwayInflowM3PerYear, ledger.lakeAccountingInflowM3PerYear,
+                ledger.physicalBoundaryOutflowM3PerYear, ledger.transitOutflowM3PerYear,
+                ledger.lakeAccountingOutflowM3PerYear, ledger.terminalDischargeM3PerYear,
+                ledger.residualM3PerYear).joinToString("|") { bits(it) }) }
+        }
+        val routing = component("drainage_and_destinations") { emit ->
+            emit("drainage_status=${result.drainage.status}|conditioning_mode=${result.drainage.conditioningMode}|" +
+                "max_conditioning=${bits(result.drainage.maximumConditioningM)}|fill=${bits(result.drainage.fillMaximumConditioningM)}|" +
+                "breach=${bits(result.drainage.breachMaximumConditioningM)}|regional_residual=${bits(result.drainage.regionalResidualM3PerYear)}")
+            intArray("downstream", result.drainage.downstream, emit)
+            array("accumulation", result.drainage.accumulationM3PerYear, emit)
+            array("node_residual", result.drainage.nodeResidualM3PerYear, emit)
+            result.drainage.terminalCells.sorted().forEach { emit("terminal|$it") }
+            result.drainage.riverCells.sorted().forEach { emit("river|$it") }
+            result.inheritedRiverCells.sorted().forEach { emit("inherited_river|$it") }
+            result.transitPathCells.sorted().forEach { emit("transit_path|$it") }
+            result.routingAnchorByChild?.let { intArray("routing_anchor", it, emit) }
+            result.expectedTerminalByChild?.let { intArray("expected_terminal", it, emit) }
+            result.mandatoryDownstream.toSortedMap().forEach { (from, to) -> emit("mandatory|$from|$to") }
+            result.parentCellToChild.toSortedMap().forEach { (parent, child) -> emit("parent_child|$parent|$child") }
+            result.authoritativeDestinationByAnchor.toSortedMap().forEach { (anchor, child) -> emit("authority_destination|$anchor|$child") }
+            result.logicalDestinationByAnchor.toSortedMap().forEach { (anchor, destination) -> emit("logical_destination|$anchor|$destination") }
+        }
+        val portsAndConnectors = component("physical_ports_and_connectors") { emit ->
+            result.actualBoundaryFlowByChild.toSortedMap().forEach { (cell, value) -> emit("actual_child_flow|$cell|${bits(value)}") }
+            result.expectedBoundaryFlowByChild.toSortedMap().forEach { (cell, value) -> emit("expected_child_flow|$cell|${bits(value)}") }
+            result.importedBoundaryFlowByChild.toSortedMap().forEach { (cell, value) -> emit("imported_child_flow|$cell|${bits(value)}") }
+            result.importedBoundaryFlowByTransfer.toSortedMap().forEach { (id, value) -> emit("imported_transfer_flow|$id|${bits(value)}") }
+            result.actualBoundaryFlowByPort.toSortedMap().forEach { (id, value) -> emit("actual_port_flow|$id|${bits(value)}") }
+            result.expectedBoundaryFlowByPort.toSortedMap().forEach { (id, value) -> emit("expected_port_flow|$id|${bits(value)}") }
+            result.physicalBoundaryPorts.sortedWith(compareBy({ it.crossingId }, { it.direction })).forEach { p ->
+                emit("port|${p.transferId}|${p.crossingId}|${p.crossingSequenceIndex}|${bits(p.crossingX_M)}|${bits(p.crossingY_M)}|${p.direction}|${bits(p.annualVolumeM3PerYear)}|${p.fromCell}|${p.toCell}|${p.adjacentChildCell}|${p.drainageDestinationChildCell}|${p.routingEntryChildCell}|${p.intermediateRegions.joinToString(";")}|${p.adaptiveConnectorPath.joinToString(";")}")
+            }
+            result.spatialFlowContract?.ports.orEmpty().sortedBy { it.crossingId }.forEach { p ->
+                emit("authority_port|${p.crossingId}|${bits(p.xM)}|${bits(p.yM)}|${bits(p.annualVolumeM3PerYear)}|${p.parentFromCell}|${p.parentToCell}|${p.parentDrainageDestination}")
+            }
+            result.spatialFlowContract?.transitSegments.orEmpty().sortedBy { it.fromPortId }.forEach { emit("transit_segment|$it") }
+            result.spatialFlowContract?.ownershipTransfers.orEmpty().sortedBy { it.id }.forEach { t ->
+                emit("ownership_transfer|${t.id}|${t.fromCell}|${t.toCell}|${t.fromRegion}|${t.toRegion}|${bits(t.annualVolumeM3)}|${bits(t.crossingX_M)}|${bits(t.crossingY_M)}|${t.intermediateRegions.joinToString(";")}|${t.crossings.joinToString(";")}")
+            }
+            result.typedAdaptiveConnectorRoutes.sortedBy { it.crossingId }.forEach { route ->
+                emit("typed_route|${route.crossingId}|${route.terminalChildCell}|${bits(route.volumeM3PerYear)}|${bits(route.crossingConditionedElevationM)}")
+                route.vertices.forEach { v -> emit("typed_vertex|${v.id}|${bits(v.xM)}|${bits(v.yM)}|${bits(v.originalElevationM)}|${bits(v.conditionedElevationM)}") }
+            }
+            result.sharedBoundaryElevationByCrossing.toSortedMap().forEach { (id, elevation) -> emit("shared_elevation|$id|${bits(elevation)}") }
+        }
+        val adaptive = component("adaptive_refinement") { emit ->
+            result.adaptiveRefinementPatches.sortedBy { it.coarseCell }.forEach { patch ->
+                emit("patch|${patch.coarseCell}|${patch.level}")
+                patch.nodes.sortedBy { it.id }.forEach { node ->
+                    emit("node|${node.id}|${bits(node.xM)}|${bits(node.yM)}|${bits(node.cellSizeM)}|${bits(node.elevationM)}|${bits(node.conditionedElevationM)}|${bits(node.precipitationM3PerYear)}|${bits(node.lossesM3PerYear)}|${bits(node.runoffM3PerYear)}")
+                    node.sourceContributions.sortedWith(compareBy({ it.parentCell }, { it.destinationId })).forEach { c ->
+                        emit("node_source|${c.parentCell}|${c.destinationId}|${bits(c.runoffM3PerYear)}")
+                    }
+                }
+                patch.connectors.sortedBy { it.crossingId }.forEach { c ->
+                    emit("patch_connector|${c.crossingId}|${c.nodeId}|${bits(c.xM)}|${bits(c.yM)}|${bits(c.volumeM3PerYear)}|${c.source}|${c.destination}")
+                }
+            }
+            result.adaptiveFlowPaths.sortedBy { it.flowId }.forEach { path ->
+                emit("flow_path|${path.flowId}|${path.destinationId}|${bits(path.volumeM3PerYear)}|${path.importedTransit}|${path.coarseTransitionChildCell}|${path.path.joinToString(";")}|${path.coarseContinuationChildCells.joinToString(";")}")
+            }
+        }
+        val lakeNetwork = component("lake_network_and_transfers") { emit ->
+            result.lakeInflowByTerminalCellM3PerYear.toSortedMap().forEach { (cell, value) -> emit("lake_terminal_inflow|$cell|${bits(value)}") }
+            result.lakeInflowByLakeM3PerYear.toSortedMap().forEach { (lake, value) -> emit("lake_inflow|$lake|${bits(value)}") }
+            result.lakeSpillwayOutflowM3PerYear.toSortedMap().forEach { (lake, value) ->
+                emit("spillway|$lake|${bits(value)}|${result.lakeSpillwayOutletChildByLake[lake]}|${result.lakeSpillwayOutletNodeByLake[lake]}")
+            }
+            result.regionalLakeGraph?.let { graph ->
+                graph.nodes.sorted().forEach { emit("lake_node|$it") }
+                graph.edges.sortedBy { it.id }.forEach { e -> emit("lake_edge|${e.id}|${e.fromNode}|${e.toNode}|${e.kind}|${bits(e.annualVolumeM3PerYear)}") }
+            }
+        }
+        val lakeGeometry = component("lake_geometry_and_bathymetry") { emit ->
+            result.refinedLakeFootprints.toSortedMap().forEach { (lake, f) ->
+                emit("footprint|$lake|${bits(f.authoritativeFloodedAreaM2)}|${bits(f.refinedFloodedAreaM2)}|${bits(f.absoluteAreaDiscrepancyM2)}|${bits(f.relativeAreaDiscrepancy)}|${f.connectedComponents}|${f.fractionalShorelineCellCount}|${f.regionBoundaryIntersectionCount}|${f.geometryValid}")
+                f.floodedCoverageByL1Cell.toSortedMap().forEach { (cell, value) -> emit("coverage|$lake|$cell|${bits(value)}") }
+                f.authoritativeParentFractions.toSortedMap().forEach { (cell, value) -> emit("parent_fraction|$lake|$cell|${bits(value)}|${f.parentCellOwnership[cell]}") }
+                f.physicalParentCells.sorted().forEach { emit("physical_parent|$lake|$it|${f.parentCellOwnership[it]}") }
+            }
+            result.lakeShorelines.toSortedMap().forEach { (lake, g) ->
+                emit("shoreline|$lake|${bits(g.waterSurfaceElevationM)}|${bits(g.floodedAreaM2)}|${bits(g.shorelineLengthM)}|${g.connectedComponents}|${g.regionBoundaryIntersections}|${g.candidateSubcellCount}|${g.minimumCandidateTerrainM?.let(::bits)}|${g.maximumCandidateTerrainM?.let(::bits)}|${g.maximumWetTerrainM?.let(::bits)}|${bits(g.maximumBedCorrectionM)}|${bits(g.rasterizationAreaErrorBoundM2)}")
+                g.wetL1Cells.sorted().forEach { emit("wet_cell|$lake|$it") }
+                g.wetSubcellCoverage.toSortedMap().forEach { (cell, value) -> emit("wet_coverage|$lake|$cell|${bits(value)}") }
+                g.fractionalCellPolygons.toSortedMap().forEach { (cell, polygon) -> emit("fractional_polygon|$lake|$cell|${polygon.joinToString(";") { "${bits(it.xM)},${bits(it.yM)}" }}") }
+                g.submergedBedElevationM.toSortedMap().forEach { (cell, value) -> emit("bed|$lake|$cell|${bits(value)}") }
+                g.bedCorrectionBySubcellM.toSortedMap().forEach { (cell, value) -> emit("bed_correction|$lake|$cell|${bits(value)}") }
+                g.bathymetryAuditBySubcell.toSortedMap().forEach { (cell, a) ->
+                    emit("bathymetry|$lake|$cell|${bits(a.originalElevationM)}|${bits(a.conditionedElevationM)}|${bits(a.lakeBedCandidateElevationM)}|${bits(a.finalLakeBedElevationM)}|${bits(a.authoritativeWaterSurfaceM)}|${bits(a.hydrologicalCorrectionM)}|${bits(a.additionalBedCorrectionM)}|${bits(a.totalEffectiveDisplacementM)}|${bits(a.waterDepthM)}|${a.isWetSubcell}|${a.withinTerrainBudget}")
+                }
+                g.terrainReconciliationCorrectionBySubcellM.toSortedMap().forEach { (cell, value) -> emit("terrain_correction|$lake|$cell|${bits(value)}") }
+                g.terrainFloodMeasurement?.let { m ->
+                    emit("terrain_flood|$lake|${bits(m.floodedAreaM2)}|${bits(m.shorelineLengthM)}|${m.seedCellCount}|${m.floodedCellsOutsideAuthoritativeFootprint}|${m.floodedBoundaryCellCount}|${bits(m.minimumUniformRaiseToDryLeakM)}")
+                    m.floodedCells.sorted().forEach { emit("terrain_wet_cell|$lake|$it") }
+                }
+                g.shorelineSegments.forEach { s -> emit("shoreline_segment|$lake|${bits(s.x1M)}|${bits(s.y1M)}|${bits(s.x2M)}|${bits(s.y2M)}") }
+            }
+        }
+        return sortedMapOf(
+            "run_identity" to identity,
+            "terrain_and_sources" to terrainAndSources,
+            "drainage_and_destinations" to routing,
+            "physical_ports_and_connectors" to portsAndConnectors,
+            "adaptive_refinement" to adaptive,
+            "lake_network_and_transfers" to lakeNetwork,
+            "lake_geometry_and_bathymetry" to lakeGeometry
+        )
+    }
+
+    internal data class RegionalStateFingerprint(
+        val sha256: String,
+        val components: Map<String, String>
+    )
+
+    internal fun regionalStateFingerprint(
+        result: RegionalTerrainResult,
+        seed: Long,
+        hydrologyConfig: HydrologyConfig,
+        regionalConfig: RegionalTerrainConfig,
+        existingWholeStateHash: String = hashResult(result)
+    ): RegionalStateFingerprint {
+        val components = hashResultComponents(result, seed, hydrologyConfig, regionalConfig)
+        val digest = MessageDigest.getInstance("SHA-256")
+        digest.update("regional-physical-state-v2|$seed|$existingWholeStateHash\n".toByteArray(Charsets.UTF_8))
+        components.toSortedMap().forEach { (component, hash) ->
+            digest.update("$component|$hash\n".toByteArray(Charsets.UTF_8))
+        }
+        return RegionalStateFingerprint(digest.digest().joinToString("") { "%02x".format(it) }, components)
     }
 
     private fun hashContract(contract: RegionalHydrologyContract, spatialHash: String): String {

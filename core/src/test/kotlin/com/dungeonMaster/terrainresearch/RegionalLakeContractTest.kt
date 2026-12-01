@@ -515,13 +515,35 @@ class RegionalLakeContractTest {
             doubleArrayOf(1.0), doubleArrayOf(3.0), drainage, 0, 0.0, "graph",
             lakeShorelines = mapOf("lake-a" to geometry))
         val baselineHash = TerrainHierarchyPhase3A2bReplay.hashResult(baseline)
+        val baselineFingerprint = TerrainHierarchyPhase3A2bReplay.regionalStateFingerprint(baseline, 42L,
+            com.dungeonMaster.generation.HydrologyConfig(), RegionalTerrainConfig())
 
-        assertNotEquals(baselineHash, TerrainHierarchyPhase3A2bReplay.hashResult(baseline.copy(
-            lakeShorelines = mapOf("lake-a" to geometry.copy(wetSubcellCoverage = mapOf(0 to .75))))))
-        assertNotEquals(baselineHash, TerrainHierarchyPhase3A2bReplay.hashResult(baseline.copy(
-            lakeShorelines = mapOf("lake-a" to geometry.copy(submergedBedElevationM = mapOf(0 to 4.5))))))
-        assertNotEquals(baselineHash, TerrainHierarchyPhase3A2bReplay.hashResult(
-            baseline.copy(localNetRunoffM3PerYear = doubleArrayOf(2.5))))
+        val coverageChanged = baseline.copy(lakeShorelines = mapOf("lake-a" to
+            geometry.copy(wetSubcellCoverage = mapOf(0 to .75))))
+        val bedChanged = baseline.copy(lakeShorelines = mapOf("lake-a" to
+            geometry.copy(submergedBedElevationM = mapOf(0 to 4.5))))
+        val sourceChanged = baseline.copy(localNetRunoffM3PerYear = doubleArrayOf(2.5))
+        val coverageFingerprint = TerrainHierarchyPhase3A2bReplay.regionalStateFingerprint(coverageChanged, 42L,
+            com.dungeonMaster.generation.HydrologyConfig(), RegionalTerrainConfig())
+        val bedFingerprint = TerrainHierarchyPhase3A2bReplay.regionalStateFingerprint(bedChanged, 42L,
+            com.dungeonMaster.generation.HydrologyConfig(), RegionalTerrainConfig())
+        val sourceFingerprint = TerrainHierarchyPhase3A2bReplay.regionalStateFingerprint(sourceChanged, 42L,
+            com.dungeonMaster.generation.HydrologyConfig(), RegionalTerrainConfig())
+        assertNotEquals(baselineHash, TerrainHierarchyPhase3A2bReplay.hashResult(coverageChanged))
+        assertNotEquals(baselineHash, TerrainHierarchyPhase3A2bReplay.hashResult(bedChanged))
+        assertNotEquals(baselineHash, TerrainHierarchyPhase3A2bReplay.hashResult(sourceChanged))
+        assertNotEquals(baselineFingerprint.sha256, coverageFingerprint.sha256)
+        assertNotEquals(baselineFingerprint.components["lake_geometry_and_bathymetry"],
+            coverageFingerprint.components["lake_geometry_and_bathymetry"])
+        assertNotEquals(baselineFingerprint.components["lake_geometry_and_bathymetry"],
+            bedFingerprint.components["lake_geometry_and_bathymetry"])
+        assertNotEquals(baselineFingerprint.components["terrain_and_sources"],
+            sourceFingerprint.components["terrain_and_sources"])
+        assertEquals(baselineFingerprint.components.keys, coverageFingerprint.components.keys)
+        val changedRunConfig = TerrainHierarchyPhase3A2bReplay.regionalStateFingerprint(baseline, 43L,
+            com.dungeonMaster.generation.HydrologyConfig(minimumLakeDepthMeters = .75f), RegionalTerrainConfig())
+        assertNotEquals(baselineFingerprint.sha256, changedRunConfig.sha256)
+        assertNotEquals(baselineFingerprint.components["run_identity"], changedRunConfig.components["run_identity"])
     }
 
     @Test fun `graph identity streams records and is independent of input ordering`() {
