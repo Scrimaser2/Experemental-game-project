@@ -203,7 +203,7 @@ def main() -> None:
         for row in existing_rows:
             if row[0] != SCHEMA or row[1] != revision or row[2] != worktree or row[3] != CONFIG:
                 raise RuntimeError("Checkpoint inputs changed; use a new output root instead of mixing runs")
-    elif any(output_root.glob("seed-*")):
+    elif any(path.name[5:].isdigit() for path in output_root.glob("seed-*") if path.is_dir()):
         raise RuntimeError("Output root contains seed data without a valid checkpoint manifest")
 
     completed_dirs: dict[int, Path] = {}
