@@ -1,0 +1,125 @@
+inventory_date,scope,path,allocated_bytes,category
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/.DS_Store,36864,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/flow-phase-2c,12288,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/flow-phase-2c-e-d8-compatibility,30982144,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/flow-phase-2c-full,455868416,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/flow-phase-2c-performance,57344,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/flow-phase-2c-pilot-validated,49188864,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/flow-phase-2c1,517033984,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/hierarchy-phase-3a1b,77824,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/hierarchy-phase-3a1c-stage-b,45056,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/noise-benchmark-v1,3768320,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/noise-benchmark-v2,3837952,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/noise-benchmark-v3,3899392,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/noise-benchmark-v4,3919872,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/noise-phase-2b,44908544,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/noise-phase-2b-interrupted-pre-capture,12288,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/noise-phase-2b-pilot-final,4206592,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/noise-phase-2b-pilot-pre-biome,4198400,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/noise-phase-2b-pilot-pre-capture,4198400,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/noise-phase-2b-pilot-pre-direct-total,12288,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/noise-phase-2b-pre-biome-interruption,12288,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/noise-phase-2b-ridged-g,6369280,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/noise-pilot,360448,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/noise-pilot-final,3641344,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/noise-pilot-perf-v1,3661824,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/noise-pilot-verified,2936832,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a2d-dry-node-fix,16384,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a2d-final,90112,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a2d-focused,16384,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a2d-full,90112,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a2d-local-route,16384,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a2d-postfix,90112,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a2d-postfix-ten-regions,1536000,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a2d-source-provenance,16384,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a2d-ten-regions,1536000,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a2d-terminal-fix,16384,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a2d-trace,16384,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-cascade-lake114-probe,16891904,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-diagnostics-final,356352,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-eight-rows-after-ghost,4153344,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-eight-rows-with-lake-bed-reconciliation,13168640,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-eight-rows-with-stitched-l1-layers,21663744,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-extended-replay-after-ghost,4481024,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-extended-replay-final,4861952,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-extended-replay-with-lake-bed-reconciliation,13565952,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-extended-replay-with-stitched-l1-layers,31088640,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-final,4112384,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-final-audit-20261127,848048128,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-final-audit-rerun-20261127,29171712,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-final-audit-streamed-20261127,306929664,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-final-audit-streaming-20261127,848396288,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-final-current-20261127,98549760,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-final-full,74108928,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-final-full-20261127,74846208,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-final-full-current,74125312,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-final-full-with-aux,118829056,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-final-qualification-20261127,858701824,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-final-stitched-layers,37560320,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-final-verified,4489216,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-focused-current,294912,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-focused-final,64598016,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-fragment-ledger-check-24301,5390336,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-fragment-ledger-check-24301-v2,5390336,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-full-after-lake-land-routing,90898432,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-full-after-lake-route-discovery,98627584,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-lake61-confirm-20261127,51552256,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-lake61-diagnostic-20261127,51552256,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-outlet-fix-probe-20261127,51638272,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-spillway-lake114-probe,19091456,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-spillway-probe-20261127,310591488,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-stagec-final-20261127,1540096,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-stagec-original-ten,1544192,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-stagec-original-ten-after-bed-reconciliation,1536000,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a3-support-probe,7335936,Phase 3A.3
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-baseline-replay-20261128,858296320,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-boundary-global-support-v4,1290178560,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-cascade-closure-focused-v7,1284710400,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-cascade-identity-focused-v8,1284706304,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-closure-complete-v5,1284710400,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-component-provenance-v15,75485184,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-gzip-smoke-v15,17641472,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-original-stagec-20261128,20480,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-original-stagec-v14,20480,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-original-stagec-v15,20480,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-qualification-compressed-v15,2361073664,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-qualification-replay-20261128,4401823744,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-qualification-replay-20261128-closure-complete-v5,5720395776,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-qualification-replay-20261128-conditioned-terrain-v2,5734207488,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-qualification-replay-20261128-interior-first-v3,5720395776,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-qualification-replay-20261128-reconciled,566902784,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-qualification-replay-20261130-budget-aware-v6,5720395776,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-qualification-replay-20261130-cascade-closure-v9,5720387584,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-qualification-replay-20261130-cascade-identity-v10,5721579520,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-qualification-replay-20261130-fractional-geometry-v11,5720498176,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-qualification-replay-20261130-fractional-polygons-v12,1371914240,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-qualification-resumable-v13,15430361088,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/phase3a4a-qualification-resumable-v14,14463877120,Phase 3A.4a
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/qualification-phase-2f,173182976,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/qualification-phase-2f-pilot,569344,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/qualification-phase-2f-pilot-complete,2600960,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/qualification-phase-2f-pilot-final,577536,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/qualification-phase-2f-pilot-final2,483328,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/qualification-phase-2f-pilot-final3,487424,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/qualification-phase-2f-pilot-final4,487424,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/qualification-phase-2f-pilot-final5,2977792,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/qualification-phase-2f-pilot-optimized,2973696,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/qualification-phase-2f-pilot-retry,577536,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/qualification-phase-2f-pilot-validation,2973696,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/resolution-phase-2d,9613312,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/resolution-phase-2d-pilot,5324800,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/resolution-phase-2d-pilot-v2,5414912,other
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/terrain-baseline-v1,126382080,terrain baseline
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/terrain-baseline-v2,126238720,terrain baseline
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/terrain-baseline-v3,128438272,terrain baseline
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/terrain-baseline-v4,128442368,terrain baseline
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/terrain-baseline-v5,128438272,terrain baseline
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/terrain-baseline-v6,129466368,terrain baseline
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/terrain-baseline-v6-complete,129499136,terrain baseline
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/terrain-baseline-v6-final,129466368,terrain baseline
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/terrain-baseline-v6-final-regenerated-report.md,12288,terrain baseline
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/terrain-baseline-v6-verified,129466368,terrain baseline
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/terrain-smoke,389120,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/terrain-smoke-final,389120,other terrain research
+2026-12-01,core/build/terrain-research direct child,core/build/terrain-research/topology-phase-2e,7499776,other
+2026-12-01,core/build/terrain-research total,core/build/terrain-research,91518345216,TOTAL
