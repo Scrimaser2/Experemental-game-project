@@ -723,14 +723,25 @@ object TerrainHierarchyPhase3A2bReplay {
                             sharedBoundary(result, other) != null && other.lakeShorelines.containsKey(lakeId) }
                         if (neighbors.isEmpty()) {
                             val adjacentLakeFragmentExists = lakeFragmentRegionsById[lakeId].orEmpty().any { neighborId ->
-                                neighborId != result.region && partition.ownership.bounds.any { bounds ->
-                                    bounds.id == neighborId && sharedBoundary(result, results[neighborId] ?: return@any false) != null
+                                if (neighborId == result.region) false else {
+                                    val bounds = partition.ownership.bounds.firstOrNull { it.id == neighborId }
+                                    bounds != null && (
+                                        (kotlin.math.abs(result.bounds.maxX - bounds.minX) <= 1e-6 &&
+                                            minOf(result.bounds.maxY, bounds.maxY) > maxOf(result.bounds.minY, bounds.minY)) ||
+                                        (kotlin.math.abs(bounds.maxX - result.bounds.minX) <= 1e-6 &&
+                                            minOf(result.bounds.maxY, bounds.maxY) > maxOf(result.bounds.minY, bounds.minY)) ||
+                                        (kotlin.math.abs(result.bounds.maxY - bounds.minY) <= 1e-6 &&
+                                            minOf(result.bounds.maxX, bounds.maxX) > maxOf(result.bounds.minX, bounds.minX)) ||
+                                        (kotlin.math.abs(bounds.maxY - result.bounds.minY) <= 1e-6 &&
+                                            minOf(result.bounds.maxX, bounds.maxX) > maxOf(result.bounds.minX, bounds.minX))
+                                    )
                                 }
                             }
                             lakeBoundaryRows += listOf(seed, transferId, lakeId, result.region,
                                 "", "", shoreline.waterSurfaceElevationM, "", "", "", "",
                                 if (adjacentLakeFragmentExists) "NOT_CHECKED_NEIGHBOR_NOT_GENERATED"
-                                else "PASS_NO_ADJACENT_LAKE_FRAGMENT", "", "", "NOT_CHECKED_NO_GENERATED_NEIGHBOR", "", "")
+                                else "PASS_PROVEN_NO_ADJACENT_AUTHORITATIVE_FRAGMENT", "", "",
+                                    "PASS_PROVEN_NO_ADJACENT_AUTHORITATIVE_FRAGMENT", "", "")
                             .joinToString(",") { csv(it.toString()) }
                             if (adjacentLakeFragmentExists) failureRows += listOf(seed, transferId, result.region,
                                 "shared lake boundary", "neighbor generation", "NOT_CHECKED_NO_GENERATED_NEIGHBOR",

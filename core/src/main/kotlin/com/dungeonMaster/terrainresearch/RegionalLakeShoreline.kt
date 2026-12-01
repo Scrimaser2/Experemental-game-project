@@ -42,10 +42,15 @@ data class RegionalLakeShorelineGeometry(
 
     private fun polygonArea(points: List<RegionalShorelinePoint>): Double {
         if (points.size < 3) return 0.0
+        // Translate before applying the shoelace sum. World coordinates can be millions of
+        // metres while individual subcells are only tens of metres wide; multiplying the
+        // unshifted coordinates loses enough low bits to fail the unchanged area tolerance.
+        val origin = points.first()
         return kotlin.math.abs(points.indices.sumOf { i ->
             val a = points[i]
             val b = points[(i + 1) % points.size]
-            a.xM * b.yM - b.xM * a.yM
+            (a.xM - origin.xM) * (b.yM - origin.yM) -
+                (b.xM - origin.xM) * (a.yM - origin.yM)
         }) / 2.0
     }
 }
