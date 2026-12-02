@@ -1,0 +1,12 @@
+measurement,fixture,samples,value,unit,scope
+world_initialization,seed24301-provider,1,30.147,ms,provider setup stage
+conservative_hydrology,seed24301-provider,1,5724.779,ms,provider setup stage
+regional_graph,seed24301-provider,1,194.025,ms,provider setup stage
+partition,seed24301-provider,1,605.609,ms,provider setup stage
+spatial_contracts,seed24301-provider,1,77.242,ms,provider setup stage
+graph_identity,seed24301-provider,1,134.682,ms,provider setup stage
+chunk_scheduling,seed24301-region10-19,1,12.624,ms,manager updateInterest wall time after provider initialized
+queue_wait,seed24301-region10-19,1,5.311,ms,enqueue to worker start
+chunk_materialization,seed24301-region10-19,1,739.325,ms,one 250m chunk at 25m spacing; includes L1 regional cache miss
+end_to_end_latency,seed24301-region10-19,1,744.636,ms,enqueue through coordinator publication; includes one result only
+initial_active_set,seed24301-region10-19,1,1,chunks,radius-zero fixture; not the configured 25-chunk baseline working set

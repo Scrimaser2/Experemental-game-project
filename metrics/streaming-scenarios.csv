@@ -1,0 +1,11 @@
+scenario,fixture,status,samples,notes
+A,seed24301-region10-19-one-chunk,PARTIAL,1,"Actual one-chunk asynchronous materialization; full 25-chunk working set not settled as a measured scenario"
+B,deterministic-fake,PASS,1,"Movement, overlap and cache release covered by lifecycle test"
+C,seed24301-region10-19-to-11-19,RESTRICTED,1,"Source seam remains unqualified; streaming display must preserve unsatisfied source status"
+D,deterministic-fake,PARTIAL,1,"Obsolete running result is rejected; full movement trace not executed"
+E,synthetic,NOT_RUN,0,"Teleport timing not measured"
+F,deterministic-fake,PASS,1,"Two overlapping consumers share candidate work"
+G,deterministic-fake,PASS_SYNTHETIC,1,"LRU eviction and deterministic regeneration test included; final run pending"
+H,seed229668-or-lake46,PARTIAL,1,"Inherited source tests cover UNSAT/unsupported propagation; streaming integration not run"
+I,deterministic-fake,PARTIAL,1,"Failure and no per-frame retry covered; bounded shutdown during slow worker pending"
+J,world-edge-fixture,PASS,1,"Upper-right world edge clips to four active chunks"

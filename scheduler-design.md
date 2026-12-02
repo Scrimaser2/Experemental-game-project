@@ -1,0 +1,3 @@
+# Scheduler Design
+
+A coordinator-owned `PriorityQueue` is rebuilt only when interest changes. Ordering is active before prefetch, then explicit consumer priority with a five-second aging boost, nearer squared chunk distance, then a stable coordinate/profile tie key. Queue capacity is configured (128 by default). At most one task is submitted to the provider-safe worker and completion queue capacity is one. Active and prefetch candidate budgets are 64 each; overflow is deferred and exposed as `deferredCandidates`. Interest sources are bounded to 16, and radius to 8 chunks. Repeated equivalent interests map to one request key and one in-flight operation.

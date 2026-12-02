@@ -1,0 +1,5 @@
+# Diagnostic Prototype
+
+Opt-in launcher: `./gradlew :lwjgl3:runStreamingDiagnostic`. The window process started and remained running after the lifecycle race fix until controlled shutdown. The desktop accessibility inventory did not expose a Java app surface for pixel-level inspection, so the interactive visual layout and screenshots remain unverified.
+
+Controls: WASD/arrows move, plus/minus zoom, 1 returns to seed 24301 region (10,19), 2 moves to the known regional boundary, 3 to the world edge, 4 to a corner, comma/period changes active radius, P toggles prefetch, B/R toggle chunk/region boundaries, Space pauses scheduling, and C clears eligible inactive cache entries. Tiles show queued, generating, active, cached, restricted and failed states. Yellow and blue outlines show active and prefetch radii; cyan lines show regions. Elevation dots use actual source values and remain labeled nearest-cell baseline. Purple shows restricted lake/source geometry; river crossings are drawn as canonical points and no channels are invented. The UI shows coordinates, queue/cache counters, timing and L1 statistics.

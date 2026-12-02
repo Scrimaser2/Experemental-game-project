@@ -21,6 +21,9 @@ interface RegionalTerrainProvider {
     /** Returns aggregated cache and setup counters. */
     fun cacheStatistics(): RegionCacheStatistics
 
+    /** Stable provider configuration fingerprint for request/cache isolation. */
+    fun authoritativeContextRevision(): String = "provider-context-unspecified"
+
     /** Async-compatible boundary. The current provider serializes misses to protect shared context. */
     fun getRegionAsync(key: RegionId): CompletableFuture<RegionalTerrainSnapshot> =
         CompletableFuture.supplyAsync { getRegion(key) }
@@ -208,6 +211,7 @@ class CachedRegionalTerrainProvider(
     private val inventory: List<PhysicalCellInventory>
     private val spatialContracts: Map<RegionId, RegionalSpatialFlowContract>
     private val graphIdentity: String
+    private val contextRevision: String
     private val boundsByRegion: Map<RegionId, OwnedRegionBounds>
     private val cache = LinkedHashMap<RegionCacheKey, RegionalTerrainResult>(16, .75f, true)
     private var requests = 0L
@@ -226,6 +230,10 @@ class CachedRegionalTerrainProvider(
         require(mapSize >= 96 && mapSize % 32 == 0)
         require(regionSizeM > 0.0 && cellSizeM in setOf(125, 250))
         require(cacheCapacity > 0)
+        contextRevision = java.security.MessageDigest.getInstance("SHA-256").digest(
+            listOf(seed, mapSize, hydrologyConfig, regionSizeM, cellSizeM, regionalConfig, "regional-terrain-v1")
+                .joinToString("|").toByteArray(java.nio.charset.StandardCharsets.UTF_8)
+        ).joinToString("") { "%02x".format(it) }
         val started = System.nanoTime()
         world = WorldModelGenerator(mapSize / 32).generate(WorldSeed(seed), hydrologyConfig)
         worldInitializationNanos = System.nanoTime() - started
@@ -247,6 +255,8 @@ class CachedRegionalTerrainProvider(
         graphIdentityNanos = System.nanoTime() - stage
         boundsByRegion = partition.ownership.bounds.associateBy { it.id }
     }
+
+    override fun authoritativeContextRevision(): String = contextRevision
 
     override fun getRegion(key: RegionId): RegionalTerrainSnapshot = synchronized(lock) {
         requests++

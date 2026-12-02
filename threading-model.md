@@ -1,0 +1,3 @@
+# Thread Ownership
+
+The manager serializes interest, state, queue and cache changes under one monitor. A fixed single-thread `ThreadPoolExecutor` performs chunk generation; it preserves the existing provider's serialized generation assumptions. The worker publishes immutable completion records to a thread-safe queue. The application/update thread calls `update()` to validate and publish at most the configured number/time budget of completed records; it never calls `Future.get()` or waits on generation. The diagnostic bootstrap also initializes the heavy L1 provider off the render thread. ShapeRenderer, SpriteBatch, BitmapFont and camera changes remain on LibGDX's render thread. Manager disposal bounds worker shutdown and leaves no worker per chunk.

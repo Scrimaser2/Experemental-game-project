@@ -144,6 +144,10 @@ class L1SpatialContract(
         require(kotlin.math.ceil(worldExtentM / regionSizeM) <= Int.MAX_VALUE) { "Region grid exceeds supported integer coordinates" }
     }
     val worldBounds = SpatialBounds(0.0, 0.0, worldExtentM, worldExtentM)
+    fun authoritativeContextRevision(): String = java.security.MessageDigest.getInstance("SHA-256").digest(
+        "${provider.authoritativeContextRevision()}|$worldExtentM|$regionSizeM|$cellSizeM".toByteArray(StandardCharsets.UTF_8)
+    ).joinToString("") { "%02x".format(it) }
+    fun providerCacheStatistics(): RegionCacheStatistics = provider.cacheStatistics()
 
     fun regionAt(position: WorldPosition): RegionId {
         require(position.xMeters in 0.0..worldExtentM && position.yMeters in 0.0..worldExtentM) { "Position outside world" }
@@ -235,13 +239,25 @@ class L1SpatialContract(
     internal fun providerSnapshotView(region: RegionId) = provider.getRegion(region)
 }
 
-data class ChunkConfig(val chunkSizeM: Int = 250, val sampleSpacingM: Int = 250, val algorithmVersion: String = "experimental-l2-v3", val maximumSamples: Int = 1_000_000) {
+data class ChunkConfig(val chunkSizeM: Int = 250, val sampleSpacingM: Int = 25, val algorithmVersion: String = "experimental-l2-v3", val maximumSamples: Int = 1_000_000) {
     init { require(chunkSizeM > 0 && sampleSpacingM > 0 && maximumSamples in 1..HARD_MAXIMUM_SAMPLES && algorithmVersion.isNotBlank()) }
     companion object { const val HARD_MAXIMUM_SAMPLES = 1_000_000 }
 }
 
-class ExperimentalChunkGenerator(private val l1: L1SpatialContract, private val config: ChunkConfig = ChunkConfig()) {
-    fun generate(key: ChunkKey): ExperimentalChunkSnapshot {
+interface ChunkMaterializer {
+    val config: ChunkConfig
+    fun identityContext(): Pair<String, String>
+    fun authoritativeContextRevision(): String = identityContext().let { "${it.first}|${it.second}" }
+    fun providerCacheStatistics(): RegionCacheStatistics? = null
+    fun generate(key: ChunkKey): ExperimentalChunkSnapshot
+}
+
+class ExperimentalChunkGenerator(private val l1: L1SpatialContract, override val config: ChunkConfig = ChunkConfig()) : ChunkMaterializer {
+    override fun identityContext(): Pair<String, String> = l1.worldId to l1.configurationId
+    override fun authoritativeContextRevision(): String = l1.authoritativeContextRevision()
+    override fun providerCacheStatistics(): RegionCacheStatistics = l1.providerCacheStatistics()
+
+    override fun generate(key: ChunkKey): ExperimentalChunkSnapshot {
         val minX = key.x.toDouble() * config.chunkSizeM
         val minY = key.y.toDouble() * config.chunkSizeM
         require(minX < l1.worldExtentM && minY < l1.worldExtentM && minX + config.chunkSizeM > 0 && minY + config.chunkSizeM > 0) { "Chunk outside world" }
@@ -279,6 +295,24 @@ class ExperimentalChunkGenerator(private val l1: L1SpatialContract, private val 
             capabilitiesByRegion.getOrPut(region) { l1.capability(snapshot) }
             original[y * nx + x] = sample.originalM
             conditioned[y * nx + x] = sample.conditionedM
+        }
+        // Include every L1 region intersecting the physical chunk footprint, even when
+        // sparse samples do not land inside a narrow edge region.
+        val lastX = Math.nextDown(bounds.maxX)
+        val lastY = Math.nextDown(bounds.maxY)
+        if (lastX >= bounds.minX && lastY >= bounds.minY) {
+            val first = l1.regionAt(WorldPosition(bounds.minX, bounds.minY))
+            val last = l1.regionAt(WorldPosition(lastX, lastY))
+            for (ry in first.y..last.y) for (rx in first.x..last.x) {
+                val region = RegionId(rx, ry)
+                val regionBounds = l1.regionBounds(region)
+                if (regionBounds.minX < bounds.maxX && bounds.minX < regionBounds.maxX &&
+                    regionBounds.minY < bounds.maxY && bounds.minY < regionBounds.maxY) {
+                    val snapshot = snapshots.getOrPut(region) { l1.providerSnapshotView(region) }
+                    regions += region
+                    capabilitiesByRegion.getOrPut(region) { l1.capability(snapshot) }
+                }
+            }
         }
         val statuses = regions.associateWith { snapshots.getValue(it).status }
         val caps = regions.flatMap { capabilitiesByRegion.getValue(it) }.distinctBy { it.component }.map { cap ->

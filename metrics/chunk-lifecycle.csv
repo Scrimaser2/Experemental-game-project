@@ -1,0 +1,10 @@
+scenario,from_state,to_state,evidence,count_or_scope
+synthetic-initial,UNLOADED,QUEUED,manager scheduling,asserted
+synthetic-worker,QUEUED,GENERATING,single worker state,asserted
+synthetic-success,GENERATING,ACTIVE,supported fake snapshot,asserted
+synthetic-deactivation,ACTIVE,CACHED,interest moved,asserted
+synthetic-cache,CACHED,UNLOADED,LRU eviction,asserted
+synthetic-stale,GENERATING,CANCELLED,epoch invalidated and stale completion discarded,1
+synthetic-failure,GENERATING,FAILED,controlled exception,1
+synthetic-restriction,GENERATING,RESTRICTED,UNSATISFIED source status preserved,1
+real-seed24301,GENERATING,ACTIVE,region 10 19 PASS source,1 chunk

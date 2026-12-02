@@ -1,0 +1,4 @@
+fixture,capacity,hits,misses,evictions,active_pinned,inactive_entries,estimated_retained_bytes,evidence
+seed24301-one-chunk,4,0,1,0,1,0,7264,"Real provider integration; default complete-snapshot estimator"
+deterministic-lru-fixture,1,NOT_RECORDED,NOT_RECORDED,GE_1,1,LE_1,2048,"Four fake generations; deterministic return after eviction"
+active-budget-fixture,2,NOT_RECORDED,NOT_RECORDED,1,1,0,2048,"Inactive cache evicted before required active snapshot admission"

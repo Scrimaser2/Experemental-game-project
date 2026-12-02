@@ -51,7 +51,8 @@ class SpatialTerrainContractTest {
     @Test fun `experimental chunks reproduce content and share absolute-coordinate edges`() {
         val provider = CachedRegionalTerrainProvider(seed = 24301L, mapSize = 5_600, cacheCapacity = 2)
         val l1 = L1SpatialContract(provider, "seed:24301", "regional-terrain-v1|250m")
-        val generator = ExperimentalChunkGenerator(l1)
+        // This historical seam fixture compares adjacent 250 m samples; Phase 3B.1's stream profile is 25 m.
+        val generator = ExperimentalChunkGenerator(l1, ChunkConfig(sampleSpacingM = 250))
         val runtime = Runtime.getRuntime()
         val heapBefore = runtime.totalMemory() - runtime.freeMemory()
         lateinit var west: ExperimentalChunkSnapshot

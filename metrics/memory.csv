@@ -1,0 +1,2 @@
+fixture,primitive_elevation_payload_bytes,estimated_complete_snapshot_bytes,live_heap_bytes,process_rss_bytes,notes
+seed24301-one-chunk,1936,7264,NOT_MEASURED,NOT_MEASURED,"11 x 11 samples, two DoubleArrays; complete estimate includes coordinate arrays, metadata and feature allowance. Estimate is not a measured heap or RSS value."

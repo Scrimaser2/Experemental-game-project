@@ -1,0 +1,3 @@
+# Recommended Next Phase
+
+Proceed to **Phase 3B.2 — Terrain Visualization and Render LOD Foundation** after closing the remaining streaming acceptance gaps. Add renderer-owned immutable surface meshes, continuous surface reconstruction only where source contracts support it, separate geographic/materialization/render/simulation resolutions, seam-safe visual edges, and bounded renderer resource disposal. Measure frame and upload costs. Keep nearest-cell samples labeled as baseline, and preserve unsupported physical seams, lake shoreline/bathymetry, and adaptive dependency closure as explicit restrictions.

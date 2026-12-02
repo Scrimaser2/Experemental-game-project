@@ -1,0 +1,11 @@
+# Source Limitations: Phase 3B.1 Preflight
+
+## Case C — seed 285101, region (12,16)
+
+**Outcome: ACCEPTED_EXPERIMENTAL_LIMITATION.** The current runtime provider uses default `HydrologyConfig` and `RegionalTerrainConfig`, as does the Phase 3A.4b benchmark's direct `RegionalTerrainGenerator` call. The bounded provider constructs the canonical world, conservative graph, partition and transfer projection once, then generates a requested region with the bounded local provider contract. The historical Phase 3A.2b replay adds selected-transfer dependency closure, support regions, lake cascade imports and measured boundary constraints. The Phase 3A.4b benchmark explicitly records that its runtime provider request has “no dependency closure.” Existing acceptance evidence reports provider `PASS` but 0 adaptive patch nodes, 0 route vertices and 0 typed routes. This is a source-contract/scope and missing dependency-closure limitation, not an adapter dropping available observations or a demonstrated config mismatch. A small adapter cannot recover absent source observations without rerunning the larger selected dependency replay. No adaptive data was fabricated.
+
+## Case D — boundary pair
+
+**Outcome: BLOCKED.** The only explicit current L2 boundary verification is seed 24301, regions (10,19)/(11,19): the canonical shared coordinate is x=176000 m and sampled values agree, but the east region is `UNSATISFIED_CONSTRAINTS`, there are no common crossing IDs, and no independent source seam is qualified. Earlier Phase 3A.2d documentation reports 17/17 accepted neighboring pairs, but the corresponding detailed rows are not present in the compact evidence available to this bounded preflight, and some underlying historical qualification used unsupported topology classifications. A replacement supported pair cannot be independently established from current compact evidence without additional source research. We retain the known blocked pair as a streaming boundary/restriction exercise. No historical terrain/lake correction, seam smoothing or gameplay continuity claim was made.
+
+Coordinate agreement and canonical sample agreement are distinct from independent source seam evidence, water continuity and physical qualification.

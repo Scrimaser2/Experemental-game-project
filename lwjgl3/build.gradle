@@ -70,6 +70,17 @@ run {
   if (os.contains('mac')) jvmArgs += "-XstartOnFirstThread"
 }
 
+tasks.register('runStreamingDiagnostic', JavaExec) {
+  group = 'verification'
+  description = 'Launches the opt-in Phase 3B.1 chunk streaming diagnostic.'
+  dependsOn classes
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.dungeonMaster.lwjgl3.StreamingDiagnosticLauncher'
+  workingDir = rootProject.file('assets').path
+  jvmArgs += '--enable-native-access=ALL-UNNAMED'
+  if (os.contains('mac')) jvmArgs += '-XstartOnFirstThread'
+}
+
 tasks.register('generateTerrainAtlas', JavaExec) {
   group = 'assets'
   description = 'Generates the procedural pixel-art terrain atlas and its metadata.'
