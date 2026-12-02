@@ -1,0 +1,2 @@
+seed,region,chunk_key,unique_chunks,repeat_count,samples_per_chunk,first_generation_seconds_run_1,first_generation_seconds_run_2,median_seconds,source_status
+24301,"10,19","640,1216;641,1216",2,1,4,0.783412875,0.767813708,0.775613292,"source status available from provider; no lake geometry in selected chunk"

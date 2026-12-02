@@ -1,0 +1,5 @@
+case,input_m,expected_region,result
+world_origin,"0;0","0,0",PASS
+exact_region_boundary,"16000;16000","1,1",PASS
+closed_world_edge,"350000;350000","21,21",PASS
+negative_coordinate,"-0.001;0","reject",PASS

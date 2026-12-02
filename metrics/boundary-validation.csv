@@ -1,0 +1,2 @@
+case,shared_coordinate_m,comparisons,original_elevation_equal,conditioned_elevation_equal,source_scope,physical_seam_qualified
+lake_free_neighbor_chunks,"160250;304000",2,true,true,"within RegionId(10,19)","not established by this check"

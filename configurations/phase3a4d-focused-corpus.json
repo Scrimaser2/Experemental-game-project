@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "worldId": "seed:24301",
+  "configurationId": "regional-terrain-v1|region=16000m|cell=250m",
+  "worldExtentM": 350000,
+  "chunkSizeM": 250,
+  "sampleSpacingM": 250,
+  "region": {"x": 10, "y": 19},
+  "chunkKeys": [{"x": 640, "y": 1216}, {"x": 641, "y": 1216}],
+  "repeatChunkKey": {"x": 640, "y": 1216}
+}

@@ -1,0 +1,4 @@
+measurement,samples,median,value,units,notes
+first_chunk_generation,2,0.775613292,,seconds,"Single-run JVM test timing; no broad performance claim"
+primitive_elevation_payload,1,,64,bytes,"2 arrays x 4 doubles; excludes object and runtime overhead"
+live_heap_delta,2,,,"bytes","Observed GC-sensitive deltas varied from -4.6 MiB to +21.7 MiB; peak memory not established"

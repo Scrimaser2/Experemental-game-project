@@ -1,0 +1,7 @@
+component,contract_state,measurement
+original_elevation,"available for selected lake-free source","4 samples/chunk; repeat equality verified"
+conditioned_elevation,"available for selected lake-free source","4 samples/chunk; repeat equality verified"
+effective_drainage,"source qualification carried","not independently qualified by this L2 check"
+physical_river_crossings,"available through L1 detail contract","no river case run"
+lake_footprint,"absent in selected corpus case","lake-bearing propagation test not run"
+lake_shoreline_bathymetry,"unsupported for gameplay","inherited qualification remains incomplete"

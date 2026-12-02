@@ -1,0 +1,1 @@
+No new diagnostic image was generated. Existing map diagnostics do not directly expose chunk shared coordinates and capability markers; adding a useful visualization would exceed this bounded pass. Numerical seam equality is recorded in metrics/boundary-validation.csv.

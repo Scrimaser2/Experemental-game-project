@@ -1,0 +1,7 @@
+case,seed,region,chunks,status,notes
+lake_free,24301,"10,19",2,VERIFIED,"Neighbor chunk edge and repeat deterministic checks"
+spatial_river,285101,"11,16",0,NOT_RUN,"Crossing identity case remains"
+adaptive_routing,285101,"12,16",0,NOT_RUN,"L1 regionView implemented; case remains"
+regional_boundary,24301,"10,19 / 11,19",0,NOT_RUN,"Physical seam status remains unverified"
+lake_bearing,24301,"9,14",0,NOT_RUN,"Unsupported component propagation remains"
+known_unsatisfied,229668,"13,18",0,NOT_RUN,"Status propagation remains"
