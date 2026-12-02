@@ -69,4 +69,4 @@ Proceed to **Phase 3B.1 — Gameplay Chunk Materialization and Streaming Foundat
 
 ## Reproduction
 
-Commands and source references are in [reproduction.md](reproduction.md). Implementation baseline was HEAD `b182771`; source history includes Phase 3A.4d commit `416e52d`. The final Phase 3A.4d.1 commit is recorded after commit creation.
+Commands and source references are in [reproduction.md](reproduction.md). Implementation baseline was HEAD `b182771`; source history includes Phase 3A.4d commit `416e52d`. Implementation and acceptance artifacts: commit `d9d580e79465cccf4dae00741948d77145f6d544`.
