@@ -1,0 +1,5 @@
+sample_spacing_m,sample_count,generation_ns_post_warmup,allocated_bytes_post_warmup,primitive_elevation_payload_bytes,notes
+250,4,468500,65360,64,"Two warm-ups; one measured cached-region generation"
+25,121,513084,91200,1936,"Two warm-ups; one measured cached-region generation"
+5,2601,3206041,554304,41616,"Two warm-ups; one measured cached-region generation"
+1,63001,74846416,11316336,1008016,"Two warm-ups; nearest-cell resampling, not finer physical terrain"

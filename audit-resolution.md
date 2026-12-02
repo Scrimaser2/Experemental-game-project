@@ -1,0 +1,16 @@
+# Phase 3A.4d.1 Audit Resolution
+
+| Review item | Finding | Resolution / evidence |
+|---|---|---|
+| Per-sample regional array copies | Confirmed. `sampleElevation` called both copy-returning array accessors for each point. | Added scalar `originalAt` / `conditionedAt`; 2,601-read measurement shows 5,202 copies and 170,542,368 B before, 0 copies and 0 B after. Spatial adapters use narrow detail facades rather than regional `copyResult()`. |
+| Missing terminal sample | Confirmed. Floor division omitted a non-divisible terminal bound. | Integer-indexed axes include exact min/max and actual coordinates; 250/60 m gives 160000, 160060, …, 160240, 160250. Partial world edge is tested. |
+| Boundary ownership docs mismatch | Confirmed. Docs said lower-index ties while implementation used floor. | Half-open positive-side ownership documented and tested at exact region boundaries; maximum world edge is closed. |
+| Chunk identity collision | Confirmed. Physical dimensions were absent from identity. | Schema v2 identity includes `partitionId=square:<chunkSize>m@0,0`; sampling spacing remains outside spatial identity. Tests distinguish 250 m and 500 m partitions and preserve identity across resolutions. |
+| Incomplete content fingerprint | Confirmed. It omitted bounds, coordinate grid, metadata, capabilities, and adaptive content. | Length/count-delimited binary SHA-256 v3 includes exact coordinates/elevations, identity, source revisions, scope/status, capabilities, water coordinates/geometry/ownership/visibility/clipping, and adaptive nodes/vertices. Tests cover equivalent order, changed coordinates, capabilities, water geometry, sampling spacing, identity, and adaptive detail. |
+| River crossing coordinates lost | Confirmed. The old feature carried ID only. | Crossing coordinate, endpoint regions when present, direction, reported flow, connector vertices, owner and scope retained; physical continuity remains explicitly unqualified. |
+| Lake identifiers on unrelated chunks | Source refiner finding rejected; adapter finding confirmed. | `RegionalLakeFootprintRefiner` already removed global non-intersecting lakes. L2 previously attached every lake in sampled regions to each chunk. L2 now computes footprint bounds from positive-coverage cells, requires positive-area intersection, and supplies clipped bounds. Lake 46 case tests hit/dry chunks. |
+| Capability semantics incomplete | Confirmed. Non-PASS states collapsed and lake-free absence implied availability. | Added `UNSATISFIED`, `NOT_EVALUATED`, and `NOT_APPLICABLE`; UNSAT propagates. Lake-free geometry is not applicable; lake-bearing shoreline is unsupported. Explicit chunk suitability prevents false gameplay qualification. |
+| Mutable snapshot exposure | Confirmed for nested collections; elevation getters already detached. | Snapshot lists/maps/coordinates, feature geometry, content source revisions, boundary descriptors, and adaptive data are copied and unmodifiable. Mutation tests cover arrays and nested collections. |
+| Omitted cases | Confirmed in Phase 3A.4d report. | All six scenarios now have executable test methods and outcomes; C and D are blocked by actual source limitations, not omitted. |
+
+No geographic generator, hydrological algorithm, historical lake balance, or 100 m terrain displacement limit was modified.

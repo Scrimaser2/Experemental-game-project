@@ -1,0 +1,3 @@
+path,sample_count,allocated_bytes,elapsed_ns,full_regional_array_copies,notes
+previous_bulk-copy-equivalent,2601,170542368,13941375,5202,"Repeated both detached DoubleArray getters for each point"
+indexed-scalar,2601,0,329834,0,"Same cached RegionalTerrainSnapshot; ThreadMXBean measurement"

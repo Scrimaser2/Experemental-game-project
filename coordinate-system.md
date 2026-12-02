@@ -1,18 +1,15 @@
 # Canonical Coordinate System
 
-## Existing source convention
+World positions are finite `Double` meters from origin `(0,0)`, with axes increasing with the source raster indices. `SpatialBounds` requires finite endpoints and nonnegative extents. The current default world extent is 350,000 m, region size is 16,000 m, and L1 cell size is 250 m.
 
-The regional partitioner represents physical positions and region bounds in meters. The world origin is `(0,0)` and both axes increase with the corresponding raster index. The current partition extent is 350,000 m, region bounds are half-open, and the final world edge is closed and assigned to the final region. A region can be partial at the world edge. L1 terrain values are stored at cell centers: `min + (index + 0.5) * cellSizeM`.
+## Ownership
 
-## Public contract
+Region and base-cell ownership are half-open: an exact internal boundary belongs to the region or cell on its positive X/Y side (`floor((coordinate - origin) / size)`). The world maximum edge is closed and assigned to the final region and final valid cell. Origin belongs to region/cell `(0,0)`. Negative, beyond-world, NaN, and infinite coordinates are rejected; there is no wraparound or general clamping.
 
-- `WorldPosition(xMeters, yMeters)`: finite coordinates in meters from origin `(0,0)`.
-- `RegionId(x,y)`: stable integer region grid coordinate.
-- `ChunkKey(x,y)`: stable signed integer chunk grid coordinate, chunk size is configuration.
-- `SpatialBounds`: physical half-open bounds for ownership; world maximum edges are accepted by lookup and belong to the last region.
-- Elevations and conditioning are meters relative to the source terrain elevation datum; this phase does not assert an external geodetic datum.
-- Out-of-world sampling throws. No wrapping is applied.
+A sample reports the requested absolute position and the original/conditioned values of its owning L1 cell. No interpolation is performed. Adaptive nodes are separate observations with their own stable refined-cell IDs, absolute positions, and elevations; they do not imply a continuous fine-resolution surface.
 
-Region ownership is `floor(position / regionSize)` except an exact maximum world coordinate, which maps to the last region. L1 lookup uses `floor((position - region.min) / cellSize)` and clamps only to valid cell indices for the closed world edge. This is a nearest cell-center *ownership* lookup, not interpolation. Coordinates remain `Double` to retain meter precision at the current world scale.
+## Chunks
 
-Chunk bounds are derived from integer key times configured chunk size, clipped to world bounds; therefore edge chunks can be partial. Chunk sample positions are absolute world positions, so adjacent chunks query identical values at a shared coordinate. The current 250 m chunk and 250 m sample spacing yields four corner samples for a full chunk. This is an experimental contract, not a gameplay resolution recommendation.
+Chunk keys address a square partition aligned to world origin. Bounds are `[min,max)` except for clipped closed maximum world edges. A sampling axis starts at the exact minimum, advances by integer multiples of requested spacing, then includes the exact maximum once. A shorter terminal interval is represented by the stored absolute coordinate. This avoids coordinate reconstruction and floating accumulation drift. Adjacent chunks derive shared boundary coordinates from the same integer chunk boundary. Sample count is checked before coordinate or elevation arrays are allocated. `ChunkConfig.maximumSamples` defaults to and cannot exceed the hard 1,000,000-sample limit.
+
+A partial world-edge chunk stores its clipped bounds and exact terminal coordinates. Invalid zero/negative chunk dimensions or spacing are rejected by configuration validation. Out-of-world chunks are rejected; only the closed maximum world edge is accepted.

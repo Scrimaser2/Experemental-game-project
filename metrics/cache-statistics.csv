@@ -1,0 +1,3 @@
+case,requests,hits,misses,generated_regions,evictions,capacity,entries,notes
+seed24301_region10_19_acceptance,22,20,2,2,0,2,2,"Includes edge partial chunk region request"
+capacity1_eviction_regeneration,3,0,3,3,2,1,1,"Three successive chunk requests across region 10,19 / 11,19 / 10,19"

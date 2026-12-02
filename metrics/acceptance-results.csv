@@ -1,0 +1,7 @@
+case,seed,region,verdict,evidence,limitation
+A,24301,"10,19",PASS,"4-way corners; resolution grids; no lake; mutation isolation; eviction/regeneration deterministic","Regional generation only"
+B,285101,"11,16",PASS,"Canonical crossing position, endpoints, direction, reported annual volume, qualification scope, stable repeat","Physical route continuity not independently qualified"
+C,285101,"12,16",BLOCKED_BY_SOURCE_LIMITATION,"Source PASS; adapter preserves source inventory","0 adaptive nodes, 0 route vertices, 0 typed routes; bounded provider lacks benchmark dependency-closure inputs"
+D,24301,"10,19 / 11,19",BLOCKED_BY_SOURCE_LIMITATION,"Shared x=176000 m coordinate and samples agree; west PASS; east UNSATISFIED_CONSTRAINTS","0 common crossings; regional seam not qualified"
+E,24301,"9,14; lake 46",PASS,"Chunk footprint query and dry chunk filtering; shoreline capability explicit","Shoreline/bathymetry unsupported"
+F,229668,"13,18",PASS,"UNSATISFIED_CONSTRAINTS and capability propagate to L2","Chunk explicitly unsuitable"

@@ -1,26 +1,13 @@
-# Phase 3A.4d Spatial Architecture
+# Spatial Architecture — Phase 3A.4d.1
 
-```mermaid
-flowchart TD
-  W[CachedRegionalTerrainProvider] --> L[L1SpatialContract]
-  L -->|absolute meter position| S[Nearest L1 cell-center elevation]
-  L -->|source region| C[Component capability + qualification]
-  L --> F[Canonical water crossing IDs]
-  L --> G[ExperimentalChunkGenerator]
-  G --> I[Stable spatial identity]
-  G --> R[Content revision + fingerprint]
-  G --> X[Immutable ExperimentalChunkSnapshot]
-```
+The spatial adapter remains renderer-independent and derives its data from the existing bounded `RegionalTerrainProvider`. `L1SpatialContract` owns coordinate interpretation, indexed base-elevation reads, regional detail views, and capability propagation. `ExperimentalChunkGenerator` samples clipped absolute-coordinate grids and snapshots materialized geographic observations only. It does not own persistent entities, settlements, armies, simulation state, or renderer resources.
 
-The provider remains authoritative and bounded. The adapter does not generate terrain, route water, or hide incomplete regional qualification. Chunk snapshots contain data only; renderer, collision, navigation, persistence, and simulation state are outside this phase.
+A chunk snapshot retains source region IDs/statuses, component capabilities, detached elevation arrays, explicit X/Y sample coordinates, source provenance per sample, water feature records, immutable boundary descriptors, spatial identity, and a deterministic content revision. Base L1 samples, adaptive nodes, and unavailable geometry remain distinct. Adaptive nodes do not define a continuous terrain field.
 
-## Implemented
+Snapshots copy incoming arrays and collections. Bulk elevation getters return detached arrays; scalar indexed getters avoid regional array copies. Public nested lists/maps are defensive, unmodifiable copies. Boundary descriptors include orientation, absolute positions, both elevation layers, sampled source regions/statuses, visible canonical crossing IDs, and boundary capability.
 
-- `L1SpatialContract` maps positions to the existing `RegionId`, exposes elevation and component qualification, and reuses the supplied provider.
-- `ExperimentalChunkGenerator` materializes bounded chunks on demand at configurable dimensions and sampling spacing (250 m defaults).
-- Chunk identity is stable for world/configuration/schema/location. Content revision fingerprints the sampled values and feature identities.
-- Elevation arrays are copy-returning, and source qualification is carried into each chunk.
+Water crossings preserve their canonical ID, absolute crossing position, direction, reported annual volume, qualification scope, endpoint regions when the source spatial-flow record supplies them, and only the available adaptive connector vertices. A complete river route is not implied. Adjacent chunk queries may both expose a boundary-touching feature with the same ID; owner region, shared-boundary visibility, and clipped lake bounds are explicit, and visibility is not duplicate flow ownership. Lake records are emitted only for chunk intersections with bounds derived from positive-area regional footprint cells. Shoreline and bathymetry remain unsupported for lake-bearing chunks.
 
-## Limits
+Chunk suitability is explicit: `EXPERIMENTAL_BASELINE_ONLY` means the source passed its regional checks and the selected component contract is usable for research. It never means gameplay-ready or globally qualified. `UNSUITABLE` marks unresolved/unsupported source components.
 
-The experimental sample operator is nearest L1 cell center, with lower-index tie behavior. It does not interpolate, stitch, or smooth. Canonical river features currently expose physical regional crossing identities only. Lake footprints are marked unsupported for gameplay; shoreline and bathymetry remain explicitly unsupported. These outputs do not establish global qualification.
+Production geography generation and the Phase 3A.4a verdict are unchanged. Existing physical blockers include incomplete independent lake balances/cascades, unqualified shoreline geometry and regional seams, and the unchanged 100 m terrain displacement limit (203.621 m maximum in the established report).

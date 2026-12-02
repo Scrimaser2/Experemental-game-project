@@ -1,5 +1,5 @@
-# Phase 3B Requirements
+# Phase 3B.1 Recommendation
 
-Proceed to **Phase 3B.1 — Gameplay Chunk Materialization and Streaming Foundation** only after the focused source-backed chunk and seam checks pass. Establish a camera-independent chunk lifecycle, bounded cache, priority requests, cancellation, asynchronous-compatible generation, spatial activation, and initial visualization integration.
+Proceed with **Phase 3B.1 — Gameplay Chunk Materialization and Streaming Foundation** after recording dispositions for blocked source cases C and D. The lifecycle work can remain camera-independent and renderer-independent: bounded chunk cache, prioritized and deduplicated requests, cancellation, asynchronous-compatible generation, activation/deactivation, and explicit resource budgets.
 
-Keep the geographic baseline renderer-independent. Preserve per-component qualification and stable spatial identity. Define how generation configuration revisions affect content revisions while persistent modifications remain keyed to stable spatial locations. Do not treat this experimental 250 m resolution or current nearest-cell sampler as permanent gameplay requirements. Keep lake geometry excluded until its qualification is resolved independently.
+Keep per-component qualification gates in the materialization request path. Exclude lake terrain with unsupported shoreline/bathymetry and regions carrying `UNSATISFIED_CONSTRAINTS`. Case C detail must remain absent/unsupported until the provider can supply its dependency-closure observations. Do not treat 250 m spacing or nearest-cell sampling as gameplay detail requirements. Do not implement any of Phase 3B.1 in this iteration.

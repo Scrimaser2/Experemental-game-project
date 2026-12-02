@@ -1,13 +1,9 @@
 # L1 Spatial Contract
 
-`L1SpatialContract` wraps `RegionalTerrainProvider`; callers do not need `GeneratedWorld`, the regional generator, or hydrology graph internals. It exposes world extent and bounds, deterministic region lookup, original and conditioned elevation, and component capability states.
+`L1SpatialContract` wraps `RegionalTerrainProvider` without exposing its mutable result arrays. Point queries use safe indexed reads and reuse one `RegionalTerrainSnapshot` per chunk request. Bulk copies remain available for callers that need ownership of an array.
 
-Capability states are `AVAILABLE`, `PARTIALLY_QUALIFIED`, and `UNSUPPORTED`. Each capability can carry the source diagnostic. Regional status remains independently available on chunk snapshots. `PASS` means only the existing regional generation checks passed; it does not imply independent lake closure or global seam correctness.
+Coordinates are finite meters from world origin. Region and base-cell ownership are half-open with east/north ownership at exact internal boundaries; only the maximum world edge is closed. Lookup rejects out-of-world coordinates. Base terrain is sampled by floor-owned L1 cell with no interpolation. Adaptive observations are separately exposed as refined-cell ID, absolute position, cell size, original and conditioned elevations, and region qualification status.
 
-## Sampling
+Capability states distinguish available, partially qualified, unsupported, unsatisfied, not evaluated, and not applicable. A regional `PASS` is scoped to the regional source checks and does not qualify every component. Lake-free regions mark lake geometry not applicable. Lake-bearing regions retain explicit shoreline/bathymetry restrictions. An unsatisfied source remains unsatisfied in L2.
 
-`sampleElevation` returns both original and conditioned values from the nearest owned L1 cell, plus the exact queried position and source region. No interpolation is performed across cell or region boundaries. Consumers can inspect adaptive routing data only through the lower-level regional snapshot API at this experimental stage; the contract does not flatten that representation into a false high-resolution elevation field.
-
-## Water
-
-Physical regional ports expose canonical crossing IDs and their original crossing coordinates. IDs include the source transfer/crossing identity and do not depend on chunk order. A matching crossing does not certify its physical route. Lake IDs are discoverable, but lake shoreline and bathymetry remain unsupported for gameplay. Lake footprint geometry is not promoted to a qualified chunk surface.
+River crossings preserve source coordinates, direction, flow value, and available adaptive connector geometry. Source/destination region IDs are included only when present in the authoritative spatial-flow port. No missing route geometry or flow is fabricated.

@@ -1,0 +1,4 @@
+case,feature,canonical_id,position_preserved,owner_or_endpoints,flow_metadata,spatial_filtering,qualification
+B,river crossing,"river:<source crossing ID>",true,"source/destination region IDs retained",reported annual volume and direction retained,"chunk-intersecting query", "physical continuity unqualified"
+E,lake footprint,lake:46,not_point_geometry,"global lake identity retained",not independently qualified,"positive-area chunk intersection; clipped bounds", "shoreline and bathymetry unsupported"
+A,lake footprint,none,true,not_applicable,not_applicable,"lake-free region returns no lake feature",not_applicable

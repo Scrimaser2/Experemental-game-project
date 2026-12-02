@@ -1,0 +1,5 @@
+suite,test_count,passed,failed,errors,skipped
+SpatialTerrainContractTest,7,7,0,0,0
+Phase3A4d1AcceptanceTest,5,5,0,0,0
+core-test-total,235,235,0,0,0
+core-suite-count,26,26,0,0,0

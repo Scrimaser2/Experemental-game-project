@@ -1,2 +1,3 @@
-case,shared_coordinate_m,comparisons,original_elevation_equal,conditioned_elevation_equal,source_scope,physical_seam_qualified
-lake_free_neighbor_chunks,"160250;304000",2,true,true,"within RegionId(10,19)","not established by this check"
+case,boundary_x_m,west_source_status,east_source_status,coordinate_agreement,sample_agreement,common_crossing_ids,source_seam_qualified,verdict
+within_region_neighbors,160250,PASS,PASS,true,true,NA,not_applicable,PASS
+actual_L1_region_pair,176000,PASS,UNSATISFIED_CONSTRAINTS,true,true,0,false,BLOCKED_BY_SOURCE_LIMITATION

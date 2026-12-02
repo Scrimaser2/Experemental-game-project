@@ -1,4 +1,8 @@
-measurement,samples,median,value,units,notes
-first_chunk_generation,2,0.775613292,,seconds,"Single-run JVM test timing; no broad performance claim"
-primitive_elevation_payload,1,,64,bytes,"2 arrays x 4 doubles; excludes object and runtime overhead"
-live_heap_delta,2,,,"bytes","Observed GC-sensitive deltas varied from -4.6 MiB to +21.7 MiB; peak memory not established"
+measurement,samples,elapsed_ns,allocated_bytes,primitive_payload_bytes,notes
+first_chunk_generation_A,4,204242541,NA,64,"One cold request including regional generation; not a broad runtime claim"
+chunk_spacing_250m,4,468500,65360,64,"Post two warm-ups; one cached-region observation"
+chunk_spacing_25m,121,513084,91200,1936,"Post two warm-ups; one cached-region observation"
+chunk_spacing_5m,2601,3206041,554304,41616,"Post two warm-ups; one cached-region observation"
+chunk_spacing_1m,63001,74846416,11316336,1008016,"Post two warm-ups; nearest-cell sampling, not increased physical detail"
+point_query_bulk_copy_before,2601,13941375,170542368,NA,"5,202 regional DoubleArray copies"
+point_query_indexed_after,2601,329834,0,NA,"0 regional DoubleArray copies; ThreadMXBean measurement"

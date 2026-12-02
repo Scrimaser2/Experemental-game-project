@@ -1,2 +1,2 @@
-seed,region,chunk_key,unique_chunks,repeat_count,samples_per_chunk,first_generation_seconds_run_1,first_generation_seconds_run_2,median_seconds,source_status
-24301,"10,19","640,1216;641,1216",2,1,4,0.783412875,0.767813708,0.775613292,"source status available from provider; no lake geometry in selected chunk"
+seed,region,chunk_key,unique_chunks,repeat_count,samples_per_spacing,generation_ns_by_spacing,allocated_bytes_by_spacing,primitive_payload_bytes_by_spacing
+24301,"10,19","640,1216",1,1,"250:4;25:121;5:2601;1:63001","250:468500;25:513084;5:3206041;1:74846416","250:65360;25:91200;5:554304;1:11316336","250:64;25:1936;5:41616;1:1008016"

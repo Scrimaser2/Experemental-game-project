@@ -1,2 +1,7 @@
-case,repeat_count,stable_spatial_id,stable_content_fingerprint,request_order_independent
-seed24301_region10_19,1,true,true,"same-chunk repeat checked; broad request-order corpus not run"
+check,result,evidence
+same request repeat,PASS,"Spatial identity, arrays, and spatial-content-v3 fingerprint repeat"
+sampling resolution identity,PASS,"250 m and 5 m spacing preserve physical partition identity"
+sampling content revision,PASS,"250 m, 300 m, 25 m, 5 m, and 1 m grids have content revisions tied to spacing/grid"
+request-order canonicalization,PASS,"Source/capability/feature collection order is canonicalized in fingerprint test"
+cache eviction regeneration,PASS,"Capacity-1 cache evicts between regions; regenerated identity, arrays, and fingerprint match"
+consumer mutation isolation,PASS,"Array getters detached; nested snapshot lists and geometry reject mutation"

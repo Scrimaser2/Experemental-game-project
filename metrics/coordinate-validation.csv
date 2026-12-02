@@ -1,5 +1,10 @@
-case,input_m,expected_region,result
-world_origin,"0;0","0,0",PASS
-exact_region_boundary,"16000;16000","1,1",PASS
-closed_world_edge,"350000;350000","21,21",PASS
-negative_coordinate,"-0.001;0","reject",PASS
+case,expected,result
+world_origin,"RegionId(0,0), positive-side base cell 0",PASS
+internal_region_boundary_x16000,"RegionId(1,0)",PASS
+internal_L1_boundary_x176000,"RegionId(11,19) owns exact boundary",PASS
+closed_maximum_world_edge_x350000,"Final region RegionId(21,21)",PASS
+negative_or_beyond_world,"Reject",PASS
+NaN_or_infinite,"Reject at WorldPosition construction",PASS
+250m_chunk_60m_spacing,"Exact min/max; final 10m interval",PASS
+partial_world_edge,"Exact clipped max 350123m",PASS
+oversized_grid,"Reject before coordinate/elevation allocation; hard 1000000 sample cap",PASS
