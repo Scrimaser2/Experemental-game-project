@@ -64,4 +64,4 @@ Do not treat this focused adapter evidence as full acceptance for Phase 3B.1. Fi
 
 - Baseline inspected: `35c1115` (`feat: add bounded L1 regional runtime provider`), worktree initially clean.
 - Earlier phase references: Phase 3A.3 `ed0cda2`; Phase 3A.4a implementation `e781bbc`; Phase 3A.4a finalization `08b9694`; Phase 3A.4b implementation `763a969b9ecda323a2ae05ddace61fae057a5ac2`.
-- This report describes the implementation and focused measurements in the current working tree. A phase commit was not created.
+- Phase 3A.4d implementation commit: `416e52d` (`feat: add experimental L1-L2 spatial contract`).
