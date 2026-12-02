@@ -153,7 +153,10 @@ object RegionalTerrainGenerator {
         config: RegionalTerrainConfig = RegionalTerrainConfig(),
         sharedBoundaryElevationByCrossing: Map<String, Double> = emptyMap(),
         lakeSpillwayImports: List<RegionalLakeSpillwayImport> = emptyList(),
-        lakeCascadeTransfers: List<RegionalLakeCascadeTransfer> = emptyList()
+        lakeCascadeTransfers: List<RegionalLakeCascadeTransfer> = emptyList(),
+        precomputedSpatialContracts: Map<RegionId, RegionalSpatialFlowContract>? = null,
+        precomputedGraphIdentity: String? = null,
+        metrics: RegionalGenerationMetrics? = null
     ): RegionalTerrainResult {
         require(cellSizeM == 250 || cellSizeM == 125)
         require(regionSizeM > 0.0 && bounds.maxX > bounds.minX && bounds.maxY > bounds.minY)
@@ -161,6 +164,7 @@ object RegionalTerrainGenerator {
         val height = floor((bounds.maxY - bounds.minY) / cellSizeM).toInt()
         require(width > 1 && height > 1)
         val count = width * height
+        val terrainStarted = metrics?.let { System.nanoTime() }
         val parentElevation = DoubleArray(count)
         val originalElevation = DoubleArray(count)
         var index = 0
@@ -174,6 +178,7 @@ object RegionalTerrainGenerator {
             )
             index++
         }
+        terrainStarted?.let { metrics?.record("regional_terrain_refinement", System.nanoTime() - it) }
 
         val precipitation = DoubleArray(count)
         val losses = DoubleArray(count)
@@ -204,7 +209,9 @@ object RegionalTerrainGenerator {
             return y * width + x
         }
 
-        val spatialContracts = SpatialTransferProjector.project(partition)
+        val contractStarted = metrics?.let { System.nanoTime() }
+        val spatialContracts = precomputedSpatialContracts ?: SpatialTransferProjector.project(partition)
+        contractStarted?.let { metrics?.record("contract_projection_or_lookup", System.nanoTime() - it) }
         val spatialContract = spatialContracts[bounds.id]
         val spatialPorts = spatialContract?.ports.orEmpty()
         val crossingChild = spatialPorts.associate { it.crossingId to boundaryChild(it.xM, it.yM) }.toMutableMap()
@@ -311,6 +318,7 @@ object RegionalTerrainGenerator {
             if (localRunoff[child] < 0.0 && localRunoff[child] >= -1e-9) localRunoff[child] = 0.0
         }
 
+        val footprintStarted = metrics?.let { System.nanoTime() }
         val refinedLakeFootprints = RegionalLakeFootprintRefiner.refine(
             physicalInventory.asSequence()
                 .filter { it.lakeId != null && it.floodedFraction > 0.0 && it.physicalAreaM2 > 0.0 }
@@ -323,13 +331,18 @@ object RegionalTerrainGenerator {
                     )
                 }.toList(), bounds, width, height, cellSizeM
         )
+        footprintStarted?.let { metrics?.record("lake_footprint_allocation", System.nanoTime() - it) }
         val lakeSurfaceById =
             graph.lakeEquilibria.associate { it.lakeNodeId.removePrefix("lake-node:") to it.surfaceElevationM }
         val shorelineRefinement = 4
         val shorelineCellSize = cellSizeM.toDouble() / shorelineRefinement
         val shorelineWidth = width * shorelineRefinement
         val shorelineHeight = height * shorelineRefinement
-        val shorelineTerrain = DoubleArray(shorelineWidth * shorelineHeight)
+        val overlayStarted = metrics?.let { System.nanoTime() }
+        // A 4× elevation overlay is only consumed by local lake refinement below. Avoid
+        // allocating and sampling 65k cells for the common lake-free regional request.
+        val shorelineTerrain = if (refinedLakeFootprints.isEmpty()) DoubleArray(0)
+        else DoubleArray(shorelineWidth * shorelineHeight)
         for (child in shorelineTerrain.indices) {
             val x = child % shorelineWidth;
             val y = child / shorelineWidth
@@ -340,6 +353,7 @@ object RegionalTerrainGenerator {
                 config.detail2KmPeakAmplitudeM, config.detail1KmPeakAmplitudeM
             )
         }
+        overlayStarted?.let { metrics?.record("lake_overlay_generation", System.nanoTime() - it) }
         val terminals = linkedSetOf<Int>()
         val lakeIdByTerminalChild = linkedMapOf<Int, String>()
         graph.floodedLakeByCell.toSortedMap().forEach { (parentCell, lakeNodeId) ->
@@ -356,7 +370,7 @@ object RegionalTerrainGenerator {
                 return RegionalTerrainResult(
                     "UNSUPPORTED_LAKE_GEOMETRY", bounds.id, bounds, cellSizeM, width, height,
                     parentElevation, originalElevation, originalElevation.copyOf(), precipitation, losses, localRunoff,
-                    failed, 0, Double.NaN, graphIdentity(graph), failed.message, spatialFlowContract = spatialContract
+                    failed, 0, Double.NaN, precomputedGraphIdentity ?: graphIdentity(graph), failed.message, spatialFlowContract = spatialContract
                 )
             }
         }
@@ -540,7 +554,7 @@ object RegionalTerrainGenerator {
             return RegionalTerrainResult(
                 "UNSATISFIED_CONSTRAINTS", bounds.id, bounds, cellSizeM, width, height,
                 parentElevation, originalElevation, originalElevation.copyOf(), precipitation, losses, localRunoff,
-                failure, 0, Double.NaN, graphIdentity(graph), message, spatialFlowContract = spatialContract
+                failure, 0, Double.NaN, precomputedGraphIdentity ?: graphIdentity(graph), message, spatialFlowContract = spatialContract
             )
         }
         val conditioningReferenceElevationM = DoubleArray(count) { cell ->
@@ -562,6 +576,7 @@ object RegionalTerrainGenerator {
         val expectedBeforeTransit = expectedTerminalByChild.copyOf()
         val anchorsBeforeTransit = zoneAnchorByChild.copyOf()
         val boundaryDestinationsBeforeTransit = boundaryPathDestination.copyOf()
+        val adaptiveRoutingStarted = metrics?.let { System.nanoTime() }
         var conflict: String? = null
         var searchBudgetExhausted = false
         var lastPathSearchDiagnostic = "NOT_RUN"
@@ -1586,6 +1601,7 @@ object RegionalTerrainGenerator {
             }
             path.asList().zipWithNext().forEach { (from, to) -> mandatory.putIfAbsent(from, to) }
         }
+        adaptiveRoutingStarted?.let { metrics?.record("adaptive_and_base_route_embedding", System.nanoTime() - it) }
         if (conflict != null) {
             val finalConflict = conflict ?: error("Missing regional routing failure detail")
             val transitRepresentabilityFailure =
@@ -1603,7 +1619,7 @@ object RegionalTerrainGenerator {
             return RegionalTerrainResult(
                 conflictStatus, bounds.id, bounds, cellSizeM, width, height,
                 parentElevation, originalElevation, originalElevation.copyOf(), precipitation, losses, localRunoff,
-                failure, mandatory.size, Double.NaN, graphIdentity(graph), finalConflict,
+                failure, mandatory.size, Double.NaN, precomputedGraphIdentity ?: graphIdentity(graph), finalConflict,
                 physicalBoundaryPorts = regionalTransitPorts, spatialFlowContract = spatialContract,
                 parentCellToChild = parentToChild.indices.filter { parentToChild[it] >= 0 }
                     .associateWith { parentToChild[it] },
@@ -1623,11 +1639,13 @@ object RegionalTerrainGenerator {
         )
         alignedTransitTerminals.copyInto(expectedTerminalByChild)
         alignedTransitAnchors.copyInto(zoneAnchorByChild)
+        val drainageStarted = metrics?.let { System.nanoTime() }
         var resolvedDrainage = RegionalDrainageResolver.resolve(
             width, height, originalElevation, localRunoff, terminals,
             fixed, imported, config.riverThresholdM3PerYear, 1.0, config.maxConditioningM,
             zoneAnchorByChild, expectedTerminalByChild
         )
+        drainageStarted?.let { metrics?.record("base_drainage_and_conditioning", System.nanoTime() - it) }
         val actualLakeSpillImports = linkedMapOf<Int, Double>()
         val spillwayLakeTerminalCells = linkedSetOf<Int>()
         if (resolvedDrainage.status == "PASS") {
@@ -1857,6 +1875,7 @@ object RegionalTerrainGenerator {
         val hydrologyCorrectionByL1CellM = DoubleArray(count) { cell ->
             drainage.conditionedElevationM[cell] - originalElevation[cell]
         }
+        val shorelineStarted = metrics?.let { System.nanoTime() }
         val lakeShorelines = refinedLakeFootprints.keys.sorted().associateWith { lakeId ->
             val surface = lakeSurfaceById.getValue(lakeId)
             val footprint = refinedLakeFootprints.getValue(lakeId)
@@ -1900,6 +1919,7 @@ object RegionalTerrainGenerator {
                 terrainFloodMeasurement = terrainFloodMeasurement,
                 rasterizationAreaErrorBoundM2 = contour.rasterizationAreaErrorBoundM2)
         }
+        shorelineStarted?.let { metrics?.record("shoreline_geometry_and_bathymetry", System.nanoTime() - it) }
         val flowMeasured = drainage.regionalResidualM3PerYear.isFinite() && drainage.downstream.all { it >= -1 }
         // Land inflow cells feeding a logical lake that immediately spills through a
         // reconstructed cascade are lake-node inputs, not separate regional discharges.
@@ -2068,6 +2088,7 @@ object RegionalTerrainGenerator {
             }
             importedByPort.forEach { (portId, volume) -> put(portId, volume) }
         }
+        val waterAccountingStarted = metrics?.let { System.nanoTime() }
         val landPrecipitationBudget = precipitation.sum()
         val landLossBudget = losses.sum()
         val lakeTerms = physicalInventory.asSequence()
@@ -2095,6 +2116,7 @@ object RegionalTerrainGenerator {
                 externalLakeSpillwayInflowByLake.values.sum() + routedLakeNodeInput -
                 landLossBudget - physicalBoundaryOutflow - transitOutflow - terminalDischarge
         )
+        waterAccountingStarted?.let { metrics?.record("water_accounting", System.nanoTime() - it) }
         val expectedByPort = buildMap {
             outgoingSpatialPorts.forEach { put(it.crossingId, it.annualVolumeM3PerYear) }
             importedByPort.forEach { (portId, volume) -> put(portId, volume) }
@@ -2236,6 +2258,7 @@ object RegionalTerrainGenerator {
                 }
             }
         }
+        val validationStarted = metrics?.let { System.nanoTime() }
         val regionalLakeGraph = buildRegionalLakeGraph(drainage, lakeIdByTerminalChild, lakeInflowByTerminalCell,
             lakeSpillwayOutflowM3PerYear, lakeSpillwayOutletChildByLake, lakeCascadeTransfers,
             lakeSpillwayOutletNodeByLake, physicalPortGraphEdges)
@@ -2310,6 +2333,7 @@ object RegionalTerrainGenerator {
             "Physical source budget discrepancy=$sourceDiscrepancy m³/year"
         )
             .joinToString("; ")
+        validationStarted?.let { metrics?.record("runtime_validation", System.nanoTime() - it) }
         return RegionalTerrainResult(
             status,
             bounds.id,
@@ -2326,7 +2350,7 @@ object RegionalTerrainGenerator {
             drainage,
             mandatory.size,
             discrepancy,
-            graphIdentity(graph),
+            precomputedGraphIdentity ?: graphIdentity(graph),
             message,
             inheritedRiverCells,
             buildMap {
