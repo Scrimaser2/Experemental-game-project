@@ -9,8 +9,7 @@ This implementation adds enforceable module/classpath gates, Detekt integration,
 ## Source revisions
 
 - Baseline revision: `89e7e331c189f3093d921a32545540a62130be00`.
-- Implementation source commit: recorded after the implementation commit is created.
-- Final documentation/package commit: recorded after review deliverables are complete.
+- Implementation source commit: `82fca66c1e72f596e8a1d10b4e6b30cdecc9e198`.
 
 The baseline was captured before production changes from a clean working tree. The baseline details and its one-sample limitations are in `baseline.md`.
 
@@ -31,8 +30,8 @@ The baseline was captured before production changes from a clean working tree. T
 - `architectureCheck`: PASS after extension; final observed analysis scope 64 core source files and 534 compiled class files.
 - Android lint completed. Android debug/release Kotlin compilation was included in the full Gradle invocation with no Android compile error reported.
 - After correcting one stale viewer/bootstrap reference, `:lwjgl3:compileKotlin` completed with `architectureCheck` exit code 0; targeted core/rendering/desktop tests reported no failures.
-- Detekt findings: core 290, rendering 10, lwjgl3 13, research 18, Android 0. `static-analysis.md` gives all exact diagnostics. Full `check` therefore fails on static analysis; it also encountered and then had corrected the bootstrap compile issue.
-- The bounded post-refactor benchmark uses the same workload configuration and sample count as baseline. Its exact-revision run and paired measurements are documented in `performance-comparison.md`.
+- Detekt findings: core 290, rendering 10, lwjgl3 13, research 18, Android 0. `static-analysis.md` gives all exact diagnostics. Final full `check` fails only on these four Detekt tasks; no compiler/test/lint failure was reported after the bootstrap compile fix.
+- The bounded post-refactor benchmark was repeated twice on the exact implementation commit, with the same workload and sample count as baseline. Single-sample timings vary substantially between runs; a representative conservative hydrology stage for seed `229668` measured 59.55 s at baseline and 133.71/72.24 s post. Allocation changed much less for most region cases, but the measurements do not support attributing timing changes or claiming a performance pass. See `performance-comparison.md`.
 - Graphical viewer process launched but no native viewer window could be observed through the available UI inventory. It was stopped; graphics acceptance is NOT_RUN.
 - No dedicated negative architecture fixtures or complete deterministic-output corpus were run.
 

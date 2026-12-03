@@ -18,7 +18,9 @@ Every module's `check` depends on Detekt. Kotlin production and research sources
 - `architectureCheck`: PASS.
 - Core, researchTest, rendering and lwjgl3 test XML from the completed run: 277 tests, 0 failures, 0 errors, 0 skipped.
 - Android lint completed (SDK XML v4 warning from installed tools); debug/release Kotlin compile tasks had no reported errors in the Gradle run.
-- Full `check`: FAIL. Detekt reported 331 findings. The first run also caught a stale bootstrap constructor reference; that source error was corrected, then `:lwjgl3:compileKotlin`, `:lwjgl3:test`, `:rendering:test`, `:core:test`, and `architectureCheck` were rerun. A full `check` after this compile correction was not repeated; it is expected to remain red on Detekt.
+- Full `check` after the compile correction: FAIL on four Detekt tasks only: core 290, rendering 10, lwjgl3 13, research 18 (331 total); Android Detekt reported zero. No compiler/test/lint failures appeared in that final check invocation. Core/rendering/lwjgl3 and research test XML totals from the completed run are 277 with zero failures/errors/skips.
+- Desktop `runTerrainViewer` launch: process started, but the available desktop UI inventory did not expose a Java/LibGDX window; the process was stopped without claiming graphical acceptance.
+- Bounded performance baseline and two post runs were executed on the exact source commit. Comparability limits and observed timing spreads are documented in `performance-comparison.md`; no performance pass is claimed.
 - Negative architecture fixtures: NOT_RUN / not implemented.
 - Headless isolated runtime fixture: NOT_RUN.
 - Graphical acceptance: NOT_RUN. `runTerrainViewer` launched a Java/LibGDX process, but no viewer window was available through the desktop UI inventory; the process was then stopped. See final report.
