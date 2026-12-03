@@ -49,6 +49,44 @@ data class ChunkContentRevision(val algorithmVersion: String, private val revisi
     val sourceRevisions: List<String> = java.util.Collections.unmodifiableList(revisions.toList())
 }
 
+/** Compact halo of canonical cell-centered L1 observations used by continuous reconstruction. */
+class L1SourceAnchorGrid(
+    xCentersM: DoubleArray, yCentersM: DoubleArray,
+    originalElevationM: DoubleArray, conditionedElevationM: DoubleArray,
+    qualificationStatuses: List<String>, sourceRevisions: List<String> = emptyList()
+) {
+    private val xs = xCentersM.copyOf()
+    private val ys = yCentersM.copyOf()
+    private val original = originalElevationM.copyOf()
+    private val conditioned = conditionedElevationM.copyOf()
+    val xCentersM: DoubleArray get() = xs.copyOf()
+    val yCentersM: DoubleArray get() = ys.copyOf()
+    val originalElevationM: DoubleArray get() = original.copyOf()
+    val conditionedElevationM: DoubleArray get() = conditioned.copyOf()
+    val qualificationStatuses: List<String> = java.util.Collections.unmodifiableList(qualificationStatuses.toList())
+    val sourceRevisions: List<String> = java.util.Collections.unmodifiableList(sourceRevisions.distinct().sorted())
+    init {
+        require(xCentersM.size >= 2 && yCentersM.size >= 2)
+        require(xCentersM.all { it.isFinite() } && yCentersM.all { it.isFinite() })
+        require(xCentersM.asList().zipWithNext().all { it.first < it.second } && yCentersM.asList().zipWithNext().all { it.first < it.second })
+        require(original.size == xs.size * ys.size && conditioned.size == original.size)
+        require(original.all { it.isFinite() } && conditioned.all { it.isFinite() })
+        require(this.qualificationStatuses.size == original.size)
+    }
+    internal fun conditionedAt(index: Int) = conditioned[index]
+    internal fun originalAt(index: Int) = original[index]
+    val fingerprint: String by lazy {
+        digest(buildString {
+            xs.forEach { append(java.lang.Double.toHexString(it)).append('|') }
+            ys.forEach { append(java.lang.Double.toHexString(it)).append('|') }
+            original.forEach { append(java.lang.Double.toHexString(it)).append('|') }
+            conditioned.forEach { append(java.lang.Double.toHexString(it)).append('|') }
+            this@L1SourceAnchorGrid.qualificationStatuses.forEach { append(it).append('|') }
+            this@L1SourceAnchorGrid.sourceRevisions.forEach { append(it).append('|') }
+        })
+    }
+}
+
 enum class ChunkBoundarySide { WEST, EAST, SOUTH, NORTH }
 class ChunkBoundaryDescriptor internal constructor(
     val side: ChunkBoundarySide,
@@ -87,7 +125,8 @@ class ExperimentalChunkSnapshot internal constructor(
     adaptiveNodes: List<SpatialAdaptiveNode>,
     adaptiveVertices: List<SpatialAdaptiveVertex>,
     waterFeatures: List<CanonicalWaterFeature>,
-    val contentRevision: ChunkContentRevision
+    val contentRevision: ChunkContentRevision,
+    val sourceAnchorGrid: L1SourceAnchorGrid? = null
 ) {
     val sourceRegions: List<RegionId> = java.util.Collections.unmodifiableList(sourceRegions.toList())
     val capabilities: List<ComponentCapability> = java.util.Collections.unmodifiableList(capabilities.toList())
@@ -296,6 +335,39 @@ class ExperimentalChunkGenerator(private val l1: L1SpatialContract, override val
             original[y * nx + x] = sample.originalM
             conditioned[y * nx + x] = sample.conditionedM
         }
+        // Fetch a one-cell L1 halo once per chunk so cell-centered interpolation has a
+        // complete stencil and both neighboring chunks evaluate the same boundary field.
+        val cell = l1.cellSizeM.toDouble()
+        val firstCellX = floor(bounds.minX / cell).toInt() - 1
+        val firstCellY = floor(bounds.minY / cell).toInt() - 1
+        val lastCellX = floor(bounds.maxX / cell).toInt() + 1
+        val lastCellY = floor(bounds.maxY / cell).toInt() + 1
+        val anchors = ArrayList<Triple<WorldPosition, ElevationSample, String>>()
+        val anchorSourceRevisions = linkedSetOf<String>()
+        for (cy in firstCellY..lastCellY) for (cx in firstCellX..lastCellX) {
+            val px = (cx * cell + cell / 2.0).coerceIn(0.0, l1.worldExtentM)
+            val py = (cy * cell + cell / 2.0).coerceIn(0.0, l1.worldExtentM)
+            val p = WorldPosition(px, py)
+            val region = l1.regionAt(p)
+            val regional = snapshots.getOrPut(region) { l1.providerSnapshotView(region) }
+            anchors += Triple(p, l1.sampleElevation(p, regional), regional.status)
+            anchorSourceRevisions += "${region.x},${region.y}:${regional.status}:${regional.graphIdentity}:${regional.qualificationScope}:${regional.regionalMeasurementsComplete}"
+        }
+        val anchorXs = anchors.map { it.first.xMeters }.distinct().sorted().toDoubleArray()
+        val anchorYs = anchors.map { it.first.yMeters }.distinct().sorted().toDoubleArray()
+        val anchorLookup = anchors.associateBy { it.first }
+        val anchorOriginal = DoubleArray(anchorXs.size * anchorYs.size)
+        val anchorConditioned = DoubleArray(anchorOriginal.size)
+        val anchorStatuses = MutableList(anchorOriginal.size) { "NOT_EVALUATED" }
+        for (ay in anchorYs.indices) for (ax in anchorXs.indices) {
+            val index = ay * anchorXs.size + ax
+            val point = WorldPosition(anchorXs[ax], anchorYs[ay])
+            val anchor = anchorLookup[point] ?: continue
+            anchorOriginal[index] = anchor.second.originalM
+            anchorConditioned[index] = anchor.second.conditionedM
+            anchorStatuses[index] = anchor.third
+        }
+        val sourceAnchorGrid = L1SourceAnchorGrid(anchorXs, anchorYs, anchorOriginal, anchorConditioned, anchorStatuses, anchorSourceRevisions.toList())
         // Include every L1 region intersecting the physical chunk footprint, even when
         // sparse samples do not land inside a narrow edge region.
         val lastX = Math.nextDown(bounds.maxX)
@@ -367,11 +439,12 @@ class ExperimentalChunkGenerator(private val l1: L1SpatialContract, override val
             "${it.x},${it.y}:${statuses.getValue(it)}:${source.graphIdentity}:${source.qualificationScope}:${source.regionalMeasurementsComplete}"
         }
         val identity = ChunkSpatialIdentity(l1.worldId, l1.configurationId, key, partitionId = "square:${config.chunkSizeM}m@0,0")
-        val content = spatialContentFingerprint(config.algorithmVersion, config.sampleSpacingM, identity, bounds, xs, ys, nx, ny,
+        val sampledContent = spatialContentFingerprint(config.algorithmVersion, config.sampleSpacingM, identity, bounds, xs, ys, nx, ny,
             original, conditioned, sources, caps, statuses, features, adaptiveNodes, adaptiveVertices)
+        val content = digest("$sampledContent|${sourceAnchorGrid.fingerprint}")
         return ExperimentalChunkSnapshot(identity, bounds, regions.sorted(), caps, statuses, config.sampleSpacingM, original, conditioned,
             nx, ny, xs.copyOf(), ys.copyOf(), sampleOwners, sampleStatuses, adaptiveNodes, adaptiveVertices, features,
-            ChunkContentRevision(config.algorithmVersion, sources, content))
+            ChunkContentRevision(config.algorithmVersion, sources, content), sourceAnchorGrid)
     }
 }
 

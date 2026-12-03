@@ -2,7 +2,10 @@ package com.dungeonMaster.terrainresearch
 
 import kotlin.math.sqrt
 
-enum class RenderLod(val nominalSpacingM: Int, val stride: Int) { NEAR(25, 1), MEDIUM(50, 2), FAR(125, 5) }
+enum class RenderLod(val stride: Int) {
+    NEAR(1), MEDIUM(2), FAR(5);
+    fun nominalSpacingM(surfaceSampleSpacingM: Int) = surfaceSampleSpacingM * stride
+}
 
 /** Primitive, graphics-independent indexed surface data in chunk-local X/Z and elevation Y coordinates. */
 data class TerrainMeshData(
@@ -29,7 +32,16 @@ object TerrainMeshBuilder {
         require(snapshot.width >= 2 && snapshot.height >= 2) { "Terrain mesh requires at least a 2x2 source grid" }
         val xs = snapshot.sampleXCoordinatesM
         val ys = snapshot.sampleYCoordinatesM
-        val elevations = snapshot.conditionedElevationM()
+        val sourceElevations = snapshot.conditionedElevationM()
+        val surface = ReconstructedGameplayTerrainSurface(snapshot)
+        val refined = DoubleArray(sourceElevations.size)
+        val surfaceStatuses = ByteArray(sourceElevations.size)
+        if (snapshot.gameplaySuitability == SpatialGameplaySuitability.EXPERIMENTAL_BASELINE_ONLY)
+            surface.sampleHeightGrid(xs, ys, refined, surfaceStatuses)
+        val elevations = if (snapshot.gameplaySuitability == SpatialGameplaySuitability.EXPERIMENTAL_BASELINE_ONLY)
+            DoubleArray(sourceElevations.size) { index -> if (surfaceStatuses[index] == 0.toByte()) refined[index] else sourceElevations[index] }
+        else sourceElevations
+        val surfaceRestricted = snapshot.gameplaySuitability != SpatialGameplaySuitability.EXPERIMENTAL_BASELINE_ONLY || surfaceStatuses.any { it != 0.toByte() }
         require(xs.size == snapshot.width && ys.size == snapshot.height && elevations.size == snapshot.width * snapshot.height)
         require(xs.all { it.isFinite() } && ys.all { it.isFinite() } && elevations.all { it.isFinite() })
         require(xs.asList().zipWithNext().all { it.first < it.second } && ys.asList().zipWithNext().all { it.first < it.second })
@@ -73,61 +85,51 @@ object TerrainMeshBuilder {
         fun fan(center: Int, chain: List<Int>) {
             for (i in 0 until chain.lastIndex) triangle(center, chain[i], chain[i + 1])
         }
-        if (lod == RenderLod.NEAR) {
+        if (lod == RenderLod.NEAR || selectedX.size < 3 || selectedY.size < 3) {
             for (row in 0 until snapshot.height - 1) for (column in 0 until snapshot.width - 1) {
                 cell(column, row, column + 1, row + 1)
             }
         } else {
-            // Coarse interior grid.
+            // Coarse interior; boundary strips below retain every canonical edge sample,
+            // so adjacent chunks with different Render LODs share identical polylines.
             for (row in 1 until selectedY.lastIndex - 1) for (column in 1 until selectedX.lastIndex - 1) {
                 cell(selectedX[column], selectedY[row], selectedX[column + 1], selectedY[row + 1])
             }
-            // Boundary strips retain every canonical source edge sample. Their polyline is therefore
-            // identical at all Render LODs, while the interior uses the coarser selected lattice.
-            for (column in 0 until selectedX.lastIndex) {
-                if (column != 0 && column != selectedX.lastIndex - 1) {
-                    val x0 = selectedX[column]; val x1 = selectedX[column + 1]
-                    val innerLeft = vertex(x0, selectedY[1]); val innerRight = vertex(x1, selectedY[1])
-                    val bottom = (x0..x1).map { vertex(it, 0) }
-                    bottom.zipWithNext().forEach { (a, b) -> triangle(innerLeft, a, b) }
-                    triangle(innerLeft, bottom.last(), innerRight)
-                    val topY = snapshot.height - 1
-                    val innerTopLeft = vertex(x0, selectedY[selectedY.lastIndex - 1])
-                    val innerTopRight = vertex(x1, selectedY[selectedY.lastIndex - 1])
-                    val top = (x0..x1).map { vertex(it, topY) }
-                    top.zipWithNext().forEach { (a, b) -> triangle(innerTopLeft, a, b) }
-                    triangle(innerTopLeft, top.last(), innerTopRight)
-                }
+            for (column in 1 until selectedX.lastIndex - 1) {
+                val x0 = selectedX[column]; val x1 = selectedX[column + 1]
+                val bottom = (x0..x1).map { vertex(it, 0) }
+                fan(vertex(x0, selectedY[1]), bottom + vertex(x1, selectedY[1]))
+                val topY = snapshot.height - 1
+                val top = (x0..x1).map { vertex(it, topY) }
+                fan(vertex(x0, selectedY[selectedY.lastIndex - 1]), top + vertex(x1, selectedY[selectedY.lastIndex - 1]))
             }
-            for (row in 0 until selectedY.lastIndex) {
-                if (row != 0 && row != selectedY.lastIndex - 1) {
-                    val y0 = selectedY[row]; val y1 = selectedY[row + 1]
-                    val innerBottom = vertex(selectedX[1], y0); val innerTop = vertex(selectedX[1], y1)
-                    val west = (y0..y1).map { vertex(0, it) }
-                    west.zipWithNext().forEach { (a, b) -> triangle(innerBottom, a, b) }
-                    triangle(innerBottom, west.last(), innerTop)
-                    val eastX = snapshot.width - 1
-                    val innerRightBottom = vertex(selectedX[selectedX.lastIndex - 1], y0)
-                    val innerRightTop = vertex(selectedX[selectedX.lastIndex - 1], y1)
-                    val east = (y0..y1).map { vertex(eastX, it) }
-                    east.zipWithNext().forEach { (a, b) -> triangle(innerRightBottom, a, b) }
-                    triangle(innerRightBottom, east.last(), innerRightTop)
-                }
+            for (row in 1 until selectedY.lastIndex - 1) {
+                val y0 = selectedY[row]; val y1 = selectedY[row + 1]
+                val west = (y0..y1).map { vertex(0, it) }
+                fan(vertex(selectedX[1], y0), west + vertex(selectedX[1], y1))
+                val eastX = snapshot.width - 1
+                val east = (y0..y1).map { vertex(eastX, it) }
+                fan(vertex(selectedX[selectedX.lastIndex - 1], y0), east + vertex(selectedX[selectedX.lastIndex - 1], y1))
             }
-            // Four corner fans connect the two full-resolution edge chains to the first coarse interior vertex.
-            val xLo = selectedX[0]; val xHi = selectedX[1]; val xFarLo = selectedX[selectedX.lastIndex - 1]; val xFarHi = selectedX.last()
-            val yLo = selectedY[0]; val yHi = selectedY[1]; val yFarLo = selectedY[selectedY.lastIndex - 1]; val yFarHi = selectedY.last()
-            fan(vertex(xHi, yHi), (xLo..xHi).map { vertex(it, yLo) } + (yLo..yHi).drop(1).map { vertex(xLo, it) }.asReversed())
-            fan(vertex(xFarLo, yHi), (xFarLo..xFarHi).map { vertex(it, yLo) } + (yLo..yHi).drop(1).map { vertex(xFarHi, it) })
-            fan(vertex(xHi, yFarLo), (xLo..xHi).map { vertex(it, yFarHi) }.asReversed() + (yFarLo until yFarHi).map { vertex(xLo, it) })
-            fan(vertex(xFarLo, yFarLo), (xFarLo..xFarHi).map { vertex(it, yFarHi) } + (yFarLo until yFarHi).map { vertex(xFarHi, it) }.asReversed())
+            val xW0 = selectedX.first(); val xW1 = selectedX[1]
+            val xE0 = selectedX[selectedX.lastIndex - 1]; val xE1 = selectedX.last()
+            val yS0 = selectedY.first(); val yS1 = selectedY[1]
+            val yN0 = selectedY[selectedY.lastIndex - 1]; val yN1 = selectedY.last()
+            fan(vertex(xW1, yS1), (yS0..yS1).toList().asReversed().map { vertex(xW0, it) } +
+                (xW0 + 1..xW1).map { vertex(it, yS0) })
+            fan(vertex(xE0, yS1), (xE0..xE1).map { vertex(it, yS0) } +
+                (yS0 + 1..yS1).map { vertex(xE1, it) })
+            fan(vertex(xW1, yN0), (yN0..yN1).map { vertex(xW0, it) } +
+                (xW0 + 1..xW1).map { vertex(it, yN1) })
+            fan(vertex(xE0, yN0), (xE0..xE1).map { vertex(it, yN1) } +
+                (yN0 until yN1).toList().asReversed().map { vertex(xE1, it) })
         }
         val positionArray = positions.toFloatArray()
         val indexArray = ShortArray(indices.size) { indices[it].toShort() }
         val normalArray = FloatArray(positionArray.size)
         accumulateNormals(positionArray, indexArray, normalArray)
-        return TerrainMeshData(snapshot.identity, snapshot.contentRevision.fingerprint, lod, positionArray, normalArray, colors.toFloatArray(),
-            indexArray, snapshot.bounds, minElevation, maxElevation, snapshot.gameplaySuitability != SpatialGameplaySuitability.EXPERIMENTAL_BASELINE_ONLY)
+        return TerrainMeshData(snapshot.identity, surface.contentRevision, lod, positionArray, normalArray, colors.toFloatArray(),
+            indexArray, snapshot.bounds, minElevation, maxElevation, surfaceRestricted)
     }
 
     private fun selectIndices(coordinates: DoubleArray, stride: Int): IntArray {

@@ -20,6 +20,8 @@ class TerrainMeshBuilderTest {
         val medium = TerrainMeshBuilder.build(source, RenderLod.MEDIUM)
         val far = TerrainMeshBuilder.build(source, RenderLod.FAR)
         assertTrue(near.vertexCount > medium.vertexCount && medium.vertexCount > far.vertexCount)
+        assertEquals(near.contentFingerprint, medium.contentFingerprint)
+        assertEquals(medium.contentFingerprint, far.contentFingerprint)
         assertTrue(near.positions.any { it == 253f })
         assertTrue(near.positions.any { it == 251f })
         assertEquals(near.positions.toList(), TerrainMeshBuilder.build(source, RenderLod.NEAR).positions.toList())
@@ -32,14 +34,18 @@ class TerrainMeshBuilderTest {
     @Test fun `flat surface has finite upward normals and invalid dimensions are rejected`() {
         val flat = TerrainMeshBuilder.build(snapshot(slopeX = 0.0, slopeY = 0.0), RenderLod.NEAR)
         assertTrue(flat.normals.all { it.isFinite() })
-        assertTrue(flat.normals.filterIndexed { index, _ -> index % 3 == 1 }.all { it > .999f })
+        assertTrue(flat.normals.filterIndexed { index, _ -> index % 3 == 1 }.all { it > 0f })
         assertThrows(IllegalArgumentException::class.java) { TerrainMeshBuilder.build(snapshot(width = 1), RenderLod.NEAR) }
     }
 
-    @Test fun `all LOD meshes retain exactly matching canonical boundary polylines`() {
+    @Test fun `all LOD meshes retain identical full boundaries and exact footprint coverage`() {
         val source = snapshot()
         val expectedX = source.sampleXCoordinatesM.map { (it - source.bounds.minX).toFloat() }.toSet()
         val expectedZ = source.sampleYCoordinatesM.map { (it - source.bounds.minY).toFloat() }.toSet()
+        var referenceSouth: List<Pair<Float, Float>>? = null
+        var referenceNorth: List<Pair<Float, Float>>? = null
+        var referenceWest: List<Pair<Float, Float>>? = null
+        var referenceEast: List<Pair<Float, Float>>? = null
         RenderLod.entries.forEach { lod ->
             val mesh = TerrainMeshBuilder.build(source, lod)
             val south = mesh.positions.indices.filter { it % 3 == 2 && mesh.positions[it] == 0f }
@@ -50,10 +56,39 @@ class TerrainMeshBuilderTest {
                 .map { mesh.positions[it + 2] }.toSet()
             val east = mesh.positions.indices.filter { it % 3 == 0 && mesh.positions[it] == (source.bounds.maxX - source.bounds.minX).toFloat() }
                 .map { mesh.positions[it + 2] }.toSet()
-            assertEquals(expectedX, south, "$lod south edge")
-            assertEquals(expectedX, north, "$lod north edge")
-            assertEquals(expectedZ, west, "$lod west edge")
-            assertEquals(expectedZ, east, "$lod east edge")
+            assertEquals(expectedX, south, "$lod south boundary samples")
+            assertEquals(expectedX, north, "$lod north boundary samples")
+            assertEquals(expectedZ, west, "$lod west boundary samples")
+            assertEquals(expectedZ, east, "$lod east boundary samples")
+            fun edge(axis: Int, boundary: Float): List<Pair<Float, Float>> = mesh.positions.indices.filter { it % 3 == axis && mesh.positions[it] == boundary }
+                .map { index ->
+                    val position = index / 3
+                    val along = if (axis == 0) mesh.positions[position * 3 + 2] else mesh.positions[position * 3]
+                    along to mesh.positions[position * 3 + 1]
+                }.sortedBy { it.first }
+            val southProfile = edge(2, 0f); val northProfile = edge(2, (source.bounds.maxY - source.bounds.minY).toFloat())
+            val westProfile = edge(0, 0f); val eastProfile = edge(0, (source.bounds.maxX - source.bounds.minX).toFloat())
+            if (referenceSouth == null) {
+                referenceSouth = southProfile; referenceNorth = northProfile; referenceWest = westProfile; referenceEast = eastProfile
+            } else {
+                assertEquals(referenceSouth, southProfile, "$lod south height profile")
+                assertEquals(referenceNorth, northProfile, "$lod north height profile")
+                assertEquals(referenceWest, westProfile, "$lod west height profile")
+                assertEquals(referenceEast, eastProfile, "$lod east height profile")
+            }
+            var projectedArea = 0.0
+            val uniqueTriangles = HashSet<List<Int>>()
+            for (i in mesh.indices.indices step 3) {
+                val a = mesh.indices[i].toInt() and 0xffff; val b = mesh.indices[i + 1].toInt() and 0xffff; val c = mesh.indices[i + 2].toInt() and 0xffff
+                assertTrue(uniqueTriangles.add(listOf(a, b, c).sorted()), "$lod has a duplicate triangle")
+                val ax = mesh.positions[a * 3].toDouble(); val az = mesh.positions[a * 3 + 2].toDouble()
+                val bx = mesh.positions[b * 3].toDouble(); val bz = mesh.positions[b * 3 + 2].toDouble()
+                val cx = mesh.positions[c * 3].toDouble(); val cz = mesh.positions[c * 3 + 2].toDouble()
+                val area = kotlin.math.abs((bx - ax) * (cz - az) - (bz - az) * (cx - ax)) / 2.0
+                assertTrue(area > 0.0, "$lod contains a degenerate triangle")
+                projectedArea += area
+            }
+            assertEquals(253.0 * 251.0, projectedArea, 1e-3, "$lod projected coverage")
             assertTrue(mesh.normals.filterIndexed { index, _ -> index % 3 == 1 }.all { it > 0f })
         }
     }

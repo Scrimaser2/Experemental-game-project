@@ -382,5 +382,9 @@ private class LinkedHashMapLru<K, V> {
 private fun estimateSnapshotBytes(snapshot: ExperimentalChunkSnapshot): Long {
     val cells = snapshot.width.toLong() * snapshot.height
     // Includes primitive arrays plus a conservative allowance for coordinates, boxed metadata and feature collections.
-    return cells * 48L + (snapshot.width + snapshot.height) * 8L + snapshot.sourceRegions.size * 256L + snapshot.waterFeatures.size * 512L + 1024L
+    val halo = snapshot.sourceAnchorGrid?.let { grid ->
+        val anchors = grid.xCentersM.size.toLong() * grid.yCentersM.size
+        anchors * 24L + (grid.xCentersM.size + grid.yCentersM.size) * 8L
+    } ?: 0L
+    return cells * 48L + (snapshot.width + snapshot.height) * 8L + halo + snapshot.sourceRegions.size * 256L + snapshot.waterFeatures.size * 512L + 1024L
 }

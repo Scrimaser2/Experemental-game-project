@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import kotlin.system.measureNanoTime
 import java.lang.management.ManagementFactory
 import org.junit.jupiter.api.Assertions.assertArrayEquals
+import org.junit.jupiter.api.Assertions.assertNotNull
 
 class SpatialTerrainContractTest {
     private fun emptyProvider() = object : RegionalTerrainProvider {
@@ -62,6 +63,10 @@ class SpatialTerrainContractTest {
         assertArrayEquals(west.originalElevationM(), repeated.originalElevationM())
         assertEquals(west.identity.stableId, repeated.identity.stableId)
         assertEquals(west.contentRevision.fingerprint, repeated.contentRevision.fingerprint)
+        assertNotNull(west.sourceAnchorGrid)
+        assertEquals(west.sourceAnchorGrid!!.fingerprint, repeated.sourceAnchorGrid!!.fingerprint)
+        assertEquals(ReconstructedGameplayTerrainSurface(west).contentRevision,
+            ReconstructedGameplayTerrainSurface(repeated).contentRevision)
         assertEquals(west.originalElevationM()[1], east.originalElevationM()[0])
         assertEquals(west.conditionedElevationM()[1], east.conditionedElevationM()[0])
         assertEquals(250.0, west.sampleXCoordinatesM.last() - west.sampleXCoordinatesM.first())
