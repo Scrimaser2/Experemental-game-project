@@ -1,0 +1,4 @@
+revision,scope,kotlin_source_files,physical_lines,method_complexity,note
+781810e498f5e87a20e0391db900a7660d03b24d,all non-test Kotlin under historical core/src/main,68,20346,NOT_MEASURED,"Baseline included runtime, application, and research in one source root"
+working-tree,all non-test Kotlin including isolated research source sets/modules,79,21551,NOT_MEASURED,All source remains in count; physical lines only
+working-tree,"production Kotlin, excluding core CPU research source set",61,13174,NOT_MEASURED,Physical lines only; research remains separately buildable

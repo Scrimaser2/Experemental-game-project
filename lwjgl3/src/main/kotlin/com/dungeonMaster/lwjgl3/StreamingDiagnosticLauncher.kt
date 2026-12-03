@@ -1,17 +1,14 @@
 package com.dungeonMaster.lwjgl3
 
+import com.dungeonMaster.geography.*
+import com.dungeonMaster.spatial.*
+import com.dungeonMaster.runtime.terrain.*
+import com.dungeonMaster.runtime.streaming.*
+import com.dungeonMaster.terrain.*
+import com.dungeonMaster.rendering.terrain.*
+
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration
-import com.dungeonMaster.terrainresearch.ChunkConfig
-import com.dungeonMaster.terrainresearch.ChunkKey
-import com.dungeonMaster.terrainresearch.ChunkStreamingConfig
-import com.dungeonMaster.terrainresearch.ChunkStreamingManager
-import com.dungeonMaster.terrainresearch.CachedRegionalTerrainProvider
-import com.dungeonMaster.terrainresearch.ExperimentalChunkGenerator
-import com.dungeonMaster.terrainresearch.InterestSourceId
-import com.dungeonMaster.terrainresearch.L1SpatialContract
-import com.dungeonMaster.terrainresearch.SpatialInterest
-import com.dungeonMaster.terrainresearch.WorldPosition
 import com.badlogic.gdx.Game
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.Input

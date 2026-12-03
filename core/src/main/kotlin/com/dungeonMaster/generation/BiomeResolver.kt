@@ -1,12 +1,12 @@
 package com.dungeonMaster.generation
 
-internal enum class Biome(val atlasRow: Int, val water: Boolean = false) {
+enum class Biome(val atlasRow: Int, val water: Boolean = false) {
     DEEP_WATER(0, true), SHALLOW_WATER(1, true), LAKE(1, true), COAST(2), PLAINS(3), FOREST(4), DESERT(5),
     MOUNTAIN(6), SNOW(7), MARSH(8), TAIGA(9)
 }
 
 /** Turns climate fields into biome IDs and applies a narrow coast shelf. */
-internal object BiomeResolver {
+object BiomeResolver {
     fun climateBiome(fields: NoiseFields, x: Int, y: Int): Biome = when {
         fields.height[y][x] > 0.78f -> Biome.MOUNTAIN
         fields.temperature[y][x] < 0.16f -> Biome.SNOW

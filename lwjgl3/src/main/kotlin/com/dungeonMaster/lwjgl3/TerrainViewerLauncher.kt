@@ -1,5 +1,12 @@
 package com.dungeonMaster.lwjgl3
 
+import com.dungeonMaster.geography.*
+import com.dungeonMaster.spatial.*
+import com.dungeonMaster.runtime.terrain.*
+import com.dungeonMaster.runtime.streaming.*
+import com.dungeonMaster.terrain.*
+import com.dungeonMaster.rendering.terrain.*
+
 import com.badlogic.gdx.Game
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.Input
@@ -19,7 +26,6 @@ import com.badlogic.gdx.graphics.glutils.ShaderProgram
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer
 import com.badlogic.gdx.math.Matrix4
 import com.badlogic.gdx.math.Vector3
-import com.dungeonMaster.terrainresearch.*
 import java.util.ArrayDeque
 import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor
@@ -67,6 +73,7 @@ private class TerrainViewerScreen : ScreenAdapter() {
     private var pitchDegrees = -42f
     private val lodSelector = RenderLodSelector(450.0, 900.0)
     private val previousLods = HashMap<ChunkKey, RenderLod>()
+    private val terrainSurfaceConfig = TerrainSurfaceConfig.forWorldSeed(24301L)
     private val requested = HashMap<ChunkKey, ResourceKey>()
     private val requestEpochs = HashMap<ChunkKey, Long>()
     private var nextRequestEpoch = 1L
@@ -201,7 +208,7 @@ private class TerrainViewerScreen : ScreenAdapter() {
         activeSnapshots = snapshots
         val activeChunkKeys = snapshots.map { it.identity.key }.toSet()
         terrainSurfaces.keys.retainAll(activeChunkKeys)
-        snapshots.forEach { terrainSurfaces.getOrPut(it.identity.key) { ReconstructedGameplayTerrainSurface(it) } }
+        snapshots.forEach { terrainSurfaces.getOrPut(it.identity.key) { ReconstructedGameplayTerrainSurface(it, terrainSurfaceConfig) } }
         requested.keys.retainAll(activeChunkKeys)
         requestEpochs.keys.retainAll(activeChunkKeys)
         previousLods.keys.retainAll(activeChunkKeys)
@@ -235,7 +242,7 @@ private class TerrainViewerScreen : ScreenAdapter() {
                     val start = System.nanoTime()
                     lastMeshQueueWaitMs = (start - requestNanos) / 1_000_000.0
                     try {
-                        val mesh = TerrainMeshBuilder.build(snapshot, lod)
+                        val mesh = TerrainMeshBuilder.build(snapshot, lod, terrainSurfaces.getValue(snapshot.identity.key))
                         built.offer(MeshBuildResult(epoch, mesh, System.nanoTime()))
                     } finally {
                         lastMeshBuildMs = (System.nanoTime() - start) / 1_000_000.0

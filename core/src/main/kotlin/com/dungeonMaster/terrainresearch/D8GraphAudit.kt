@@ -1,5 +1,11 @@
 package com.dungeonMaster.terrainresearch
 
+import com.dungeonMaster.geography.*
+import com.dungeonMaster.spatial.*
+import com.dungeonMaster.runtime.terrain.*
+import com.dungeonMaster.runtime.streaming.*
+import com.dungeonMaster.terrain.*
+
 internal data class D8GraphAuditResult(val invalidReferenceCount: Int, val cycleCount: Int)
 
 /** Linear-time checks for a one-receiver D8 graph; -1 is the only valid terminal reference. */

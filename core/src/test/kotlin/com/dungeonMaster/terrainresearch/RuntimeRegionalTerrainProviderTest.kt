@@ -1,5 +1,11 @@
 package com.dungeonMaster.terrainresearch
 
+import com.dungeonMaster.geography.*
+import com.dungeonMaster.spatial.*
+import com.dungeonMaster.runtime.terrain.*
+import com.dungeonMaster.runtime.streaming.*
+import com.dungeonMaster.terrain.*
+
 import com.dungeonMaster.generation.HydrologyConfig
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals

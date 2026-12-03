@@ -28,7 +28,7 @@ data class HydrologyConfig(
     val cellAreaM2: Double get() = cellSizeMeters.toDouble() * cellSizeMeters
 }
 
-internal data class DepressionBasin(
+data class DepressionBasin(
     val id: Int,
     val cells: IntArray,
     val spillCell: Int,
@@ -38,7 +38,7 @@ internal data class DepressionBasin(
     val catchmentAreaCells: Float
 )
 
-internal data class Lake(
+data class Lake(
     val id: Int,
     val basinId: Int,
     val cells: IntArray,
@@ -61,7 +61,7 @@ internal data class Lake(
 }
 
 /** Difference between the unmodified terrain flow and the flow that leaves a lake basin. */
-internal data class CascadeTransfer(
+data class CascadeTransfer(
     val fromBasinId: Int,
     val toBasinId: Int,
     val baselineFlowM3PerYear: Double,
@@ -73,7 +73,7 @@ internal data class CascadeTransfer(
 }
 
 /** Drainage directions and accumulated runoff derived only from the generated height field. */
-internal data class Hydrology(
+data class Hydrology(
     val downstream: IntArray,
     val accumulation: FloatArray,
     val localRunoffM3PerYear: FloatArray,

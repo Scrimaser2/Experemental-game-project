@@ -2,8 +2,11 @@
 .gradle/
 gradle-app.setting
 /build/
+/research/build/artifacts/
 /android/build/
 /core/build/
+/rendering/build/
+/research/build/
 /lwjgl2/build/
 /lwjgl3/build/
 /html/build/

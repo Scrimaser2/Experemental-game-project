@@ -4,7 +4,7 @@ import kotlin.math.floor
 import kotlin.math.max
 
 /** Subtile display mask; each pixel remains assigned to its model depression to preserve lake topology. */
-internal object LakeSurfaceMask {
+object LakeSurfaceMask {
     fun rasterize(fields: NoiseFields, hydrology: Hydrology, scale: Int = 4, depthOutput: FloatArray? = null): IntArray {
         require(scale >= 1)
         val size = fields.size

@@ -26,7 +26,7 @@ internal object CascadeTopology {
     }
 }
 
-internal data class CascadeAdjustmentTransfer(
+data class CascadeAdjustmentTransfer(
     val fromBasinId: Int,
     val toBasinId: Int,
     val adjustmentM3PerYear: Double,

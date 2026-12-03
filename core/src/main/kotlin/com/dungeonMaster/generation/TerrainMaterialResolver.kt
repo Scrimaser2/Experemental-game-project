@@ -3,7 +3,7 @@ package com.dungeonMaster.generation
 import kotlin.math.floor
 
 /** Visual-only material composition. It never changes the source biome or physical fields. */
-internal object TerrainMaterialResolver {
+object TerrainMaterialResolver {
     data class Weights(val grass: Float, val dryGrass: Float, val dirt: Float, val forestFloor: Float) {
         fun normalized(): Weights {
             val sum = grass + dryGrass + dirt + forestFloor

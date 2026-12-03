@@ -17,7 +17,7 @@ enum class TerrainNoiseConfig {
 }
 
 /** Height, temperature and moisture scalar fields sampled on the world tile grid. */
-internal data class NoiseFields(
+data class NoiseFields(
     val height: Array<FloatArray>,
     val temperature: Array<FloatArray>,
     val moisture: Array<FloatArray>,

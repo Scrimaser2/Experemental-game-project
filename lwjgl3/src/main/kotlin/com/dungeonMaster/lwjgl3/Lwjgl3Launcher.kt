@@ -1,5 +1,12 @@
 package com.dungeonMaster.lwjgl3
 
+import com.dungeonMaster.geography.*
+import com.dungeonMaster.spatial.*
+import com.dungeonMaster.runtime.terrain.*
+import com.dungeonMaster.runtime.streaming.*
+import com.dungeonMaster.terrain.*
+import com.dungeonMaster.rendering.terrain.*
+
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration
 import com.dungeonMaster.Main

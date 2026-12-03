@@ -2,91 +2,11 @@
 eclipse.project.name = appName + '-core'
 
 dependencies {
-  api "com.badlogicgames.ashley:ashley:$ashleyVersion"
-  api "com.badlogicgames.box2dlights:box2dlights:$box2dlightsVersion"
-  api "com.badlogicgames.gdx-controllers:gdx-controllers-core:$gdxControllersVersion"
-  api "com.badlogicgames.gdx:gdx-ai:$aiVersion"
-  api "com.badlogicgames.gdx:gdx-box2d:$gdxVersion"
-  api "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
-  api "com.badlogicgames.gdx:gdx:$gdxVersion"
-  api "com.crashinvaders.lml:gdx-autumn-mvc:$lmlVersion"
-  api "com.crashinvaders.lml:gdx-autumn:$lmlVersion"
-  api "com.crashinvaders.lml:gdx-kiwi:$lmlVersion"
-  api "com.crashinvaders.lml:gdx-lml:$lmlVersion"
-  api "com.github.MrStahlfelge.gdx-websockets:core:$websocketVersion"
-  api "com.github.crykn.guacamole:core:$guacamoleVersion"
-  api "com.github.crykn.guacamole:gdx:$guacamoleVersion"
-  api "com.github.crykn:libgdx-screenmanager:$screenManagerVersion"
-  api "com.github.raeleus.stripe:stripe:$stripeVersion"
-  api "com.github.raeleus:game-jolt-api:$gameJoltApiVersion"
-  api "com.github.tommyettinger:crux:$cruxVersion"
-  api "com.github.tommyettinger:digital:$digitalVersion"
-  api "com.github.tommyettinger:formic:$formicVersion"
-  api "com.github.tommyettinger:funderby:$funderbyVersion"
-  api "com.github.tommyettinger:jdkgdxds:$jdkgdxdsVersion"
-  api "com.github.tommyettinger:jdkgdxds_interop:$jdkgdxdsInteropVersion"
-  api "com.github.tommyettinger:juniper:$juniperVersion"
-  api "com.github.tommyettinger:libgdx-utils:$utilsVersion"
-  api "com.github.tommyettinger:regexodus:$regExodusVersion"
-  api "com.github.tommyettinger:tantrum-digital:$tantrumDigitalVersion"
-  api "com.github.tommyettinger:tantrum-jdkgdxds:$tantrumJdkgdxdsVersion"
-  api "com.github.tommyettinger:tantrum-regexodus:$tantrumRegExodusVersion"
-  api "com.kotcrab.vis:vis-ui:$visUiVersion"
-  api "com.squidpony:squidcore:$squidSquadVersion"
-  api "com.squidpony:squidgrid:$squidSquadVersion"
-  api "com.squidpony:squidpath:$squidSquadVersion"
-  api "com.squidpony:squidplace:$squidSquadVersion"
-  api "com.squidpony:squidstorecore:$squidSquadVersion"
-  api "com.squidpony:squidstoregrid:$squidSquadVersion"
-  api "com.squidpony:squidstorepath:$squidSquadVersion"
-  api "com.squidpony:squidstoretext:$squidSquadVersion"
-  api "com.squidpony:squidstoreworld:$squidSquadVersion"
-  api "com.squidpony:squidtext:$squidSquadVersion"
-  api "com.squidpony:squidworld:$squidSquadVersion"
-  api "com.squidpony:squidwrathcore:$squidSquadVersion"
-  api "com.squidpony:squidwrathgrid:$squidSquadVersion"
-  api "de.golfgl.gdxcontrollerutils:gdx-controllers-advanced:$controllerUtilsVersion"
-  api "de.golfgl.gdxcontrollerutils:gdx-controllerutils-mapping:$controllerMappingVersion"
-  api "de.golfgl.gdxcontrollerutils:gdx-controllerutils-scene2d:$controllerScene2DVersion"
-  api "io.github.libktx:ktx-actors:$ktxVersion"
-  api "io.github.libktx:ktx-ai:$ktxVersion"
-  api "io.github.libktx:ktx-app:$ktxVersion"
-  api "io.github.libktx:ktx-artemis:$ktxVersion"
-  api "io.github.libktx:ktx-ashley:$ktxVersion"
-  api "io.github.libktx:ktx-assets:$ktxVersion"
-  api "io.github.libktx:ktx-async:$ktxVersion"
-  api "io.github.libktx:ktx-box2d:$ktxVersion"
-  api "io.github.libktx:ktx-collections:$ktxVersion"
-  api "io.github.libktx:ktx-freetype-async:$ktxVersion"
-  api "io.github.libktx:ktx-freetype:$ktxVersion"
-  api "io.github.libktx:ktx-graphics:$ktxVersion"
-  api "io.github.libktx:ktx-i18n:$ktxVersion"
-  api "io.github.libktx:ktx-inject:$ktxVersion"
-  api "io.github.libktx:ktx-json:$ktxVersion"
-  api "io.github.libktx:ktx-log:$ktxVersion"
-  api "io.github.libktx:ktx-math:$ktxVersion"
-  api "io.github.libktx:ktx-preferences:$ktxVersion"
-  api "io.github.libktx:ktx-reflect:$ktxVersion"
-  api "io.github.libktx:ktx-scene2d:$ktxVersion"
-  api "io.github.libktx:ktx-style:$ktxVersion"
-  api "io.github.libktx:ktx-tiled:$ktxVersion"
-  api "io.github.libktx:ktx-vis-style:$ktxVersion"
-  api "io.github.libktx:ktx-vis:$ktxVersion"
-  api "net.onedaybeard.artemis:artemis-odb:$artemisOdbVersion"
-  api "org.apache.fory:fory-core:$foryVersion"
-  api "org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion"
-  api "org.jetbrains.kotlinx:kotlinx-coroutines-core:$kotlinxCoroutinesVersion"
-  annotationProcessor "org.projectlombok:lombok:$lombokVersion"
-  compileOnly "org.projectlombok:lombok:$lombokVersion"
+  implementation "com.squidpony:squidgrid:$squidSquadVersion"
   testImplementation "org.junit.jupiter:junit-jupiter-api:5.10.1"
   testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:5.10.1"
   testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.10.1"
-
-  if(enableGraalNative == 'true') {
-    implementation "io.github.berstanio:gdx-svmhelper-annotations:$graalHelperVersion"
-  }
 }
-
 jar {
   duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
@@ -96,197 +16,82 @@ tasks.withType(Test).configureEach {
   testLogging { events "passed", "failed", "skipped", "standardOut" }
 }
 
-tasks.register('terrainResearch', JavaExec) {
-  group = 'research'
-  description = 'Run the CPU-only Terrain Research baseline collector.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.TerrainResearch'
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
+sourceSets {
+  research {
+    kotlin.srcDir 'src/research/kotlin'
+    compileClasspath += sourceSets.main.output
+    runtimeClasspath += output + compileClasspath
+  }
+  researchTest {
+    kotlin.srcDir 'src/researchTest/kotlin'
+    compileClasspath += sourceSets.main.output + sourceSets.research.output + sourceSets.test.output
+    runtimeClasspath += output + compileClasspath
   }
 }
 
-tasks.register('terrainNoiseResearch', JavaExec) {
-  group = 'research'
-  description = 'Run the paired CPU-only comparative terrain noise benchmark.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.TerrainNoiseResearch'
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
-  }
+configurations {
+  researchImplementation.extendsFrom implementation
+  researchRuntimeOnly.extendsFrom runtimeOnly
+  researchTestImplementation.extendsFrom testImplementation, researchImplementation
+  researchTestRuntimeOnly.extendsFrom testRuntimeOnly, researchRuntimeOnly
 }
 
-tasks.register('terrainFlowResearch', JavaExec) {
-  group = 'research'
-  description = 'Run the paired CPU-only D8 vs D-infinity flow experiment.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.TerrainFlowResearch'
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
-  }
+tasks.named('compileResearchKotlin') {
+  compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+  compilerOptions.freeCompilerArgs.add("-Xfriend-paths=${layout.buildDirectory.dir('classes/kotlin/main').get().asFile.absolutePath}")
+}
+tasks.named('compileResearchTestKotlin') {
+  compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+  compilerOptions.freeCompilerArgs.add("-Xfriend-paths=${layout.buildDirectory.dir('classes/kotlin/main').get().asFile.absolutePath},${layout.buildDirectory.dir('classes/kotlin/research').get().asFile.absolutePath}")
 }
 
-tasks.register('terrainFlowPerformanceResearch', JavaExec) {
-  group = 'research'
-  description = 'Run the balanced detailed D8 vs D-infinity flow performance benchmark.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.TerrainFlowPerformanceResearch'
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
-  }
+tasks.register('researchTest', Test) {
+  group = 'verification'
+  description = 'Runs tests for the isolated CPU research source set.'
+  testClassesDirs = sourceSets.researchTest.output.classesDirs
+  classpath = sourceSets.researchTest.runtimeClasspath
+  useJUnitPlatform()
 }
+check.dependsOn researchTest
 
-tasks.register('terrainFlowScalingResearch', JavaExec) {
-  group = 'research'
-  description = 'Run independent-resolution D-infinity FLOW_ONLY scaling measurements.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.TerrainFlowScalingResearch'
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
-  }
-}
-
-tasks.register('terrainPhase2BCompatibility', JavaExec) {
-  group = 'research'
-  description = 'Replay calibrated E-D8 and compare with archived Phase 2B per-seed outputs.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.TerrainPhase2BCompatibilityResearch'
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
-  }
-}
-
-tasks.register('terrainResolutionResearch', JavaExec) {
-  group = 'research'
-  description = 'Run the CPU-only Phase 2D multi-resolution hydrology benchmark.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.TerrainResolutionResearch'
-  maxHeapSize = '1g'
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
-  }
-}
-
-tasks.register('terrainTopologyAudit', JavaExec) {
-  group = 'research'
-  description = 'Replay Phase 2D endpoints and audit production D8 downstream topology.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.TerrainTopologyAudit'
-  maxHeapSize = '1g'
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
-  }
-}
-
-tasks.register('terrainPhase2FResearch', JavaExec) {
-  group = 'research'
-  description = 'Run common-physical-coordinate Phase 2F spatial qualification exports.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.TerrainPhase2FResearch'
-  maxHeapSize = '2g'
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
-  }
-}
-
-tasks.register('terrainHierarchyPhase3A', JavaExec) {
-  group = 'research'
-  description = 'Write isolated Phase 3A hierarchical terrain research artifacts.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A'
-  workingDir rootProject.projectDir
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
-  }
-}
-
-tasks.register('terrainHierarchyPhase3A1', JavaExec) {
-  group = 'research'
-  description = 'Validate and partition authoritative production hydrology graphs for Phase 3A.1.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A1'
-  workingDir rootProject.projectDir
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
-  }
-}
-
-tasks.register('terrainHierarchyPhase3A2', JavaExec) {
-  group = 'research'
-  description = 'Run the seed-bounded Phase 3A.2 regional terrain and hydrology pilot.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A2'
-  workingDir rootProject.projectDir
-  maxHeapSize = '2g'
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
-  }
-}
-
-tasks.register('terrainHierarchyPhase3A2bReplay', JavaExec) {
-  group = 'research'
-  description = 'Replay spatial transit ports for Phase 3A.2b/3A.2c.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A2bReplay'
-  workingDir rootProject.projectDir
-  maxHeapSize = '2g'
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
-  }
-  if (project.hasProperty('compressedResearchArtifacts')) {
-    systemProperty 'terrain.research.csv.gz', project.property('compressedResearchArtifacts').toString()
-  }
-}
-
-tasks.register('terrainPhase3A4aOriginalStageCReplay', JavaExec) {
-  group = 'research'
-  description = 'Replay the original ten Phase 3A.3 Stage C regions with reverse-order seam and full-state checks.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A4aOriginalStageCReplay'
-  workingDir rootProject.projectDir
-  maxHeapSize = '2g'
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
-  }
-}
-
-tasks.register('terrainPhase3A4bRuntimeBenchmark', JavaExec) {
-  group = 'research'
-  description = 'Measure bounded Phase 3A.4b runtime region generation, contract reuse, and cache access.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.Phase3A4bRuntimeBenchmark'
-  workingDir rootProject.projectDir
-  maxHeapSize = '2g'
-  ['terrain.research.export', 'terrain.research.fullBudgetBytes',
-   'terrain.research.diagnosticBudgetBytes', 'terrain.research.selection'].each { propertyName ->
-    if (System.getProperty(propertyName) != null) {
-      systemProperty propertyName, System.getProperty(propertyName)
+def researchRunners = [
+  terrainResearch: 'com.dungeonMaster.terrainresearch.TerrainResearch',
+  terrainNoiseResearch: 'com.dungeonMaster.terrainresearch.TerrainNoiseResearch',
+  terrainFlowResearch: 'com.dungeonMaster.terrainresearch.TerrainFlowResearch',
+  terrainFlowPerformanceResearch: 'com.dungeonMaster.terrainresearch.TerrainFlowPerformanceResearch',
+  terrainFlowScalingResearch: 'com.dungeonMaster.terrainresearch.TerrainFlowScalingResearch',
+  terrainPhase2BCompatibility: 'com.dungeonMaster.terrainresearch.TerrainPhase2BCompatibilityResearch',
+  terrainResolutionResearch: 'com.dungeonMaster.terrainresearch.TerrainResolutionResearch',
+  terrainTopologyAudit: 'com.dungeonMaster.terrainresearch.TerrainTopologyAudit',
+  terrainPhase2FResearch: 'com.dungeonMaster.terrainresearch.TerrainPhase2FResearch',
+  terrainHierarchyPhase3A: 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A',
+  terrainHierarchyPhase3A1: 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A1',
+  terrainHierarchyPhase3A2: 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A2',
+  terrainHierarchyPhase3A2bReplay: 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A2bReplay',
+  terrainPhase3A4aOriginalStageCReplay: 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A4aOriginalStageCReplay',
+  terrainPhase3A4bRuntimeBenchmark: 'com.dungeonMaster.terrainresearch.Phase3A4bRuntimeBenchmark',
+  terrainHierarchyPhase3A1bImplementation: 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A1bImplementation',
+  terrainRegionalPartitionQualification: 'com.dungeonMaster.terrainresearch.TerrainRegionalPartitionQualification'
+]
+researchRunners.each { taskName, runnerClass ->
+  tasks.register(taskName, JavaExec) {
+    group = 'research'
+    description = "Run isolated CPU research workflow ${taskName}."
+    dependsOn tasks.named('researchClasses')
+    classpath = sourceSets.research.runtimeClasspath
+    mainClass = runnerClass
+    workingDir = rootProject.projectDir
+    if (taskName in ['terrainResolutionResearch', 'terrainHierarchyPhase3A2', 'terrainHierarchyPhase3A2bReplay',
+                     'terrainPhase3A4aOriginalStageCReplay', 'terrainPhase3A4bRuntimeBenchmark',
+                     'terrainRegionalPartitionQualification']) maxHeapSize = '2g'
+    if (project.hasProperty('researchArgs')) args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
+    if (taskName == 'terrainHierarchyPhase3A2bReplay' && project.hasProperty('compressedResearchArtifacts'))
+      systemProperty 'terrain.research.csv.gz', project.property('compressedResearchArtifacts').toString()
+    if (taskName == 'terrainPhase3A4bRuntimeBenchmark') {
+      ['terrain.research.export', 'terrain.research.fullBudgetBytes', 'terrain.research.diagnosticBudgetBytes',
+       'terrain.research.selection'].each { propertyName ->
+        if (System.getProperty(propertyName) != null) systemProperty propertyName, System.getProperty(propertyName)
+      }
     }
-  }
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
-  }
-}
-
-tasks.register('terrainHierarchyPhase3A1bImplementation', JavaExec) {
-  group = 'research'
-  description = 'Run the opt-in conservative lake solver on the approved Phase 3A.1b seed set.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A1bImplementation'
-  workingDir rootProject.projectDir
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
-  }
-}
-
-tasks.register('terrainRegionalPartitionQualification', JavaExec) {
-  group = 'research'
-  description = 'Replay conservative regional partitions for Phase 3A.1c equivalence and qualification.'
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.terrainresearch.TerrainRegionalPartitionQualification'
-  workingDir rootProject.projectDir
-  maxHeapSize = '2g'
-  if (project.hasProperty('researchArgs')) {
-    args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
   }
 }

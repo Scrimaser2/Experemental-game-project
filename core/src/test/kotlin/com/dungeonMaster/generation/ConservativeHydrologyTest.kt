@@ -1,13 +1,6 @@
 package com.dungeonMaster.generation
 
-import com.dungeonMaster.terrainresearch.EffectiveHydrologyGraphBuilder
-import com.dungeonMaster.terrainresearch.EffectiveHydrologyValidator
-import com.dungeonMaster.terrainresearch.EffectiveFlowEdge
-import com.dungeonMaster.terrainresearch.EffectiveHydrologyGraphV1
-import com.dungeonMaster.terrainresearch.EffectiveHydrologyNode
-import com.dungeonMaster.terrainresearch.HydrologicalSource
-import com.dungeonMaster.terrainresearch.LakeEquilibriumRecord
-import com.dungeonMaster.terrainresearch.RasterCoordinate
+import com.dungeonMaster.geography.*
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 

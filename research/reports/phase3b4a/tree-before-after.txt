@@ -1,0 +1,17 @@
+BASELINE 781810e498f5e87a20e0391db900a7660d03b24d
+core/src/main/
+  generation/       domain and world generation
+  terrainresearch/  production geography/runtime, application, renderer, research runners mixed together
+  test/             tests
+  assets/tools/reports/ metrics/ and visualizations at repository root
+
+CURRENT WORKING TREE
+core/src/main/       framework-free domain, geography, spatial contracts, terrain and runtime
+core/src/research/   optional CPU research workflows; excluded from production artifact
+rendering/src/main/  screens, assets, generation presentation, CPU mesh adapter
+lwjgl3/src/main/     desktop launcher and camera policy
+android/src/main/    Android composition root
+research/src/main/   explicit graphics diagnostics and atlas generation
+research/reports/    phase-organized historical and current evidence
+research/build/artifacts/ ignored generated outputs
+docs/architecture/   permanent contracts, gate coverage and ADRs

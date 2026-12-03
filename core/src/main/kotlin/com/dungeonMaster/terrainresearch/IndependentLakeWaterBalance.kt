@@ -1,5 +1,11 @@
 package com.dungeonMaster.terrainresearch
 
+import com.dungeonMaster.geography.*
+import com.dungeonMaster.spatial.*
+import com.dungeonMaster.runtime.terrain.*
+import com.dungeonMaster.runtime.streaming.*
+import com.dungeonMaster.terrain.*
+
 /** Independently collected terms for one logical lake within a declared dependency closure. */
 data class IndependentLakeWaterBalanceEvidence(
     val expectedInflowM3PerYear: Double,

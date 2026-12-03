@@ -31,6 +31,9 @@ if (JavaVersion.current().isJava9Compatible()) {
 kotlin.compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
 
 dependencies {
+  testImplementation "org.junit.jupiter:junit-jupiter-api:5.10.1"
+  testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:5.10.1"
+  testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.10.1"
   implementation "com.badlogicgames.gdx-controllers:gdx-controllers-desktop:$gdxControllersVersion"
   implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
   implementation "com.badlogicgames.gdx:gdx-box2d-platform:$gdxVersion:natives-desktop"
@@ -39,8 +42,9 @@ dependencies {
   implementation "com.crashinvaders.lml:gdx-autumn-fcs:$lmlVersion"
   implementation "com.github.MrStahlfelge.gdx-websockets:common:$websocketVersion"
   implementation "com.github.crykn.guacamole:gdx-desktop:$guacamoleVersion"
+  implementation "com.github.tommyettinger:formic:$formicVersion"
   implementation "de.golfgl.gdxcontrollerutils:gdx-controllers-jamepad:$controllerUtilsVersion"
-  implementation project(':core')
+  implementation project(':rendering')
   implementation("com.badlogicgames.gdx:gdx-tools:$gdxVersion"){exclude group: 'com.badlogicgames.gdx', module: 'gdx-backend-lwjgl'}
 
   if(enableGraalNative == 'true') {
@@ -95,8 +99,8 @@ tasks.register('runTerrainViewer', JavaExec) {
 tasks.register('generateTerrainAtlas', JavaExec) {
   group = 'assets'
   description = 'Generates the procedural pixel-art terrain atlas and its metadata.'
-  dependsOn classes
-  classpath = sourceSets.main.runtimeClasspath
+  dependsOn ':research:classes'
+  classpath = project(':research').sourceSets.main.runtimeClasspath
   mainClass.set('com.dungeonMaster.TerrainAtlasGenerator')
   args rootProject.file('assets/sprites').absolutePath
 }
@@ -104,8 +108,8 @@ tasks.register('generateTerrainAtlas', JavaExec) {
 tasks.register('generateTerrainAssetDiagnostics', JavaExec) {
   group = 'verification'
   description = 'Render the reference terrain seed on CPU with old and new atlases.'
-  dependsOn classes
-  classpath = sourceSets.main.runtimeClasspath
+  dependsOn ':research:classes'
+  classpath = project(':research').sourceSets.main.runtimeClasspath
   mainClass.set('com.dungeonMaster.generation.TerrainAssetDiagnostics')
   args rootProject.projectDir.absolutePath
 }
@@ -253,6 +257,8 @@ startScripts.classpath = project.tasks.jar.outputs.files
 tasks.withType(JavaExec.class).configureEach {
   environment("__GL_THREADED_OPTIMIZATIONS", 0)
 }
+
+tasks.withType(Test).configureEach { useJUnitPlatform() }
 
 if(enableGraalNative == 'true') {
   apply from: file("nativeimage.gradle")

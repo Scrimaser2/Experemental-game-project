@@ -3,10 +3,10 @@ package com.dungeonMaster.generation
 import kotlin.math.max
 import kotlin.math.min
 
-internal data class RiverPoint(val x: Float, val y: Float, val radius: Float)
+data class RiverPoint(val x: Float, val y: Float, val radius: Float)
 
 /** Subtile river centerline interpolation; flow-cell topology and junction anchors are unchanged. */
-internal object RiverGeometryResolver {
+object RiverGeometryResolver {
     fun smooth(path: IntArray, hydrology: Hydrology, tilePixels: Int = 32, stepsPerSegment: Int = 8): List<RiverPoint> {
         if (path.size < 2) return emptyList()
         require(stepsPerSegment >= 1)

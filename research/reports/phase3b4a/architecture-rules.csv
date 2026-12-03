@@ -1,0 +1,26 @@
+rule,description,enforcement,status
+ARCH-001,Forbidden dependency cycles,Gradle module DAG is acyclic; package cycle analyzer absent,PARTIAL
+ARCH-002,Core excludes app and desktop,architectureCheck core source scan,PASS
+ARCH-003,GPU absent from authoritative domain,Module/source boundaries and tests,PARTIAL
+ARCH-004,Runtime independent from research,Gradle dependency edge check,PASS
+ARCH-005,Streaming independent from concrete rendering,Core module boundary,PARTIAL
+ARCH-006,Terrain independent from presentation,Core module boundary and source scan,PARTIAL
+ARCH-007,Collision independent from camera/visual mesh,Spatial contract tests,PARTIAL
+ARCH-008,Infrastructure construction in composition roots,Manual composition-root review,PARTIAL
+ARCH-009,No unrelated internal package access,Not mechanically analyzed,NOT_ENFORCED
+ARCH-010,Shared domain has no higher-level dependencies,Core source scan and dependency graph,PARTIAL
+ARCH-011,Platform infrastructure isolated,Gradle module boundaries,PARTIAL
+ARCH-012,Production excludes test fixtures,Gradle source sets,PARTIAL
+ARCH-013,GPU ownership confined,Rendering placement; lifecycle tests incomplete,PARTIAL
+ARCH-014,Shared spatial configuration authoritative,Typed config and behavior tests,PARTIAL
+ARCH-015,Deterministic generation boundary,Existing deterministic tests; no static random/time rule,PARTIAL
+ARCH-016,Framework-independent core,Gradle dependencies and source scan,PASS
+ARCH-017,Framework-free public APIs,Core compile API boundary; source scan,PARTIAL
+ARCH-018,Research module isolation,Gradle dependency edge check,PASS
+ARCH-019,Allowed Gradle project edges,architectureCheck actual compileClasspath,PASS
+ARCH-020,Framework access confined,Source scan only in core; adapters reviewed,PARTIAL
+ARCH-021,GPU resource ownership,Rendering placement; no complete lifecycle static check,PARTIAL
+ARCH-022,Repository layout,Top-level classification gate,PASS
+ARCH-023,Research outputs isolated,Ignore policy and configured research paths,PARTIAL
+ARCH-024,Headless runtime execution,Pending separate process report,PENDING
+ARCH-025,Platform adapter isolation,Module boundaries and package review,PARTIAL

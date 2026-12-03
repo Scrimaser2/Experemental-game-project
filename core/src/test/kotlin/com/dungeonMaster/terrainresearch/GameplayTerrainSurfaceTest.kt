@@ -1,5 +1,11 @@
 package com.dungeonMaster.terrainresearch
 
+import com.dungeonMaster.geography.*
+import com.dungeonMaster.spatial.*
+import com.dungeonMaster.runtime.terrain.*
+import com.dungeonMaster.runtime.streaming.*
+import com.dungeonMaster.terrain.*
+
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 
@@ -21,9 +27,9 @@ class GameplayTerrainSurfaceTest {
 
     @Test fun `bilinear base preserves source anchors and deterministic detail is bounded`() {
         val source = snapshot()
-        val a = ReconstructedGameplayTerrainSurface(source, seed = 42)
-        val b = ReconstructedGameplayTerrainSurface(source, seed = 42)
-        val noDetail = ReconstructedGameplayTerrainSurface(source, maximumDetailM = 0.0, seed = 42)
+        val a = ReconstructedGameplayTerrainSurface(source, TerrainSurfaceConfig(seed = 42))
+        val b = ReconstructedGameplayTerrainSurface(source, TerrainSurfaceConfig(seed = 42))
+        val noDetail = ReconstructedGameplayTerrainSurface(source, TerrainSurfaceConfig(maximumDetailM = 0.0, seed = 42))
         source.sampleXCoordinatesM.indices.forEach { x -> source.sampleYCoordinatesM.indices.forEach { y ->
             val at = noDetail.sampleHeight(WorldPosition(x * 25.0, y * 25.0))
             assertEquals(source.conditionedAt(y * source.width + x), at.elevationM!!, 1e-9)
@@ -33,7 +39,7 @@ class GameplayTerrainSurfaceTest {
         val first = a.sampleHeight(point).elevationM!!
         assertEquals(first, b.sampleHeight(point).elevationM)
         assertEquals(a.contentRevision, b.contentRevision)
-        assertNotEquals(a.contentRevision, ReconstructedGameplayTerrainSurface(source, seed = 43).contentRevision)
+        assertNotEquals(a.contentRevision, ReconstructedGameplayTerrainSurface(source, TerrainSurfaceConfig(seed = 43)).contentRevision)
         assertTrue(kotlin.math.abs(first - (point.xMeters * .1 + point.yMeters * .2)) <= 3.0)
         assertEquals(TerrainQueryStatus.AVAILABLE, a.sampleSlope(point).status)
         assertEquals(TerrainQueryStatus.AVAILABLE, a.intersectVertical(point, 100.0).status)
@@ -52,12 +58,35 @@ class GameplayTerrainSurfaceTest {
         assertEquals(10, TerrainResolutionProfile.PROFILES.getValue("10m").chunkConfig().sampleSpacingM)
     }
 
-    @Test fun `terrain relative camera altitude works below at and above legacy elevation`() {
-        assertEquals(620.0, cameraWorldElevation(-120.0, 740.0))
-        assertEquals(620.0, cameraWorldElevation(0.0, 620.0))
-        assertEquals(1_120.0, cameraWorldElevation(800.0, 320.0))
-        assertEquals(250.0, cameraWorldElevation(null, 620.0, absoluteElevationMode = true, absoluteElevationM = 250.0))
-        assertNull(cameraWorldElevation(null, 620.0))
+    @Test fun `surface config derives world seed and preserves the reference terrain stream`() {
+        assertEquals(24301L, TerrainSurfaceConfig.forWorldSeed(24301L).seed)
+        assertNotEquals(TerrainSurfaceConfig.forWorldSeed(24301L).seed, TerrainSurfaceConfig.forWorldSeed(24302L).seed)
+    }
+
+    @Test fun `source anchor indexed access preserves snapshot encapsulation`() {
+        val anchors = L1SourceAnchorGrid(doubleArrayOf(125.0, 375.0), doubleArrayOf(125.0, 375.0),
+            doubleArrayOf(1.0, 2.0, 3.0, 4.0), doubleArrayOf(1.0, 2.0, 3.0, 4.0), List(4) { "PASS" })
+        val detached = anchors.xCentersM
+        detached[0] = -999.0
+        assertEquals(125.0, anchors.xCenterAt(0))
+        assertEquals(2, anchors.xCount)
+        assertEquals(2, anchors.yCount)
+    }
+
+    @Test fun `surface identity includes canonical protected feature geometry and config`() {
+        val base = snapshot(rasterStatus = "PASS")
+        val protectedFeature = CanonicalWaterFeature("feature-a", "river-crossing", null, false,
+            WorldPosition(90.0, 100.0), geometry = listOf(WorldPosition(80.0, 100.0), WorldPosition(90.0, 100.0)))
+        val withFeature = ExperimentalChunkSnapshot(base.identity, base.bounds, base.sourceRegions, base.capabilities,
+            base.qualificationStatuses, base.sampleSpacingM, base.originalElevationM(), base.conditionedElevationM(),
+            base.width, base.height, base.sampleXCoordinatesM, base.sampleYCoordinatesM,
+            List(base.width * base.height) { RegionId(0, 0) }, List(base.width * base.height) { "PASS" },
+            base.adaptiveNodes, base.adaptiveRouteVertices, listOf(protectedFeature),
+            base.contentRevision, base.sourceAnchorGrid)
+        assertNotEquals(ReconstructedGameplayTerrainSurface(base).contentRevision,
+            ReconstructedGameplayTerrainSurface(withFeature).contentRevision)
+        assertNotEquals(ReconstructedGameplayTerrainSurface(base).contentRevision,
+            ReconstructedGameplayTerrainSurface(base, TerrainSurfaceConfig(detailWavelengthM = 20.0)).contentRevision)
     }
 
     @Test fun `crossing observations never fabricate a connected river route`() {
@@ -80,7 +109,46 @@ class GameplayTerrainSurfaceTest {
             east.sampleHeight(WorldPosition(250.0, 125.0)).elevationM!!, 1e-9)
         val unsupported = ReconstructedGameplayTerrainSurface(snapshot(rasterStatus = "UNSATISFIED"))
         assertEquals(TerrainQueryStatus.RESTRICTED, unsupported.sampleHeight(WorldPosition(200.0, 125.0)).status)
-        assertTrue(TerrainMeshBuilder.build(snapshot(rasterStatus = "UNSATISFIED"), RenderLod.NEAR).restricted)
+    }
+
+    @Test fun `constraint halo gives neighboring chunks identical shared edge heights and normals`() {
+        val anchors = listOf(WorldPosition(249.0, 100.0), WorldPosition(250.0, 125.0),
+            WorldPosition(251.0, 150.0), WorldPosition(255.0, 255.0))
+        fun withHalo(source: ExperimentalChunkSnapshot): ExperimentalChunkSnapshot = ExperimentalChunkSnapshot(
+            source.identity, source.bounds, source.sourceRegions, source.capabilities, source.qualificationStatuses,
+            source.sampleSpacingM, source.originalElevationM(), source.conditionedElevationM(), source.width, source.height,
+            source.sampleXCoordinatesM, source.sampleYCoordinatesM, List(source.width * source.height) { RegionId(0, 0) },
+            List(source.width * source.height) { "PASS" }, source.adaptiveNodes, source.adaptiveRouteVertices,
+            source.waterFeatures, source.contentRevision, source.sourceAnchorGrid, anchors)
+        val west = ReconstructedGameplayTerrainSurface(withHalo(snapshot(rasterStatus = "PASS")))
+        val east = ReconstructedGameplayTerrainSurface(withHalo(snapshot(xStart = 250.0, rasterStatus = "PASS")))
+        for (point in listOf(WorldPosition(250.0, 100.0), WorldPosition(250.0, 125.0), WorldPosition(250.0, 150.0))) {
+            assertEquals(west.sampleHeight(point).elevationM, east.sampleHeight(point).elevationM)
+            val westNormal = west.sampleNormal(point)
+            val eastNormal = east.sampleNormal(point)
+            assertEquals(westNormal.status, eastNormal.status)
+            assertEquals(westNormal.x, eastNormal.x)
+            assertEquals(westNormal.y, eastNormal.y)
+            assertEquals(westNormal.z, eastNormal.z)
+        }
+    }
+
+    @Test fun `PASS source regions do not imply an unqualified seam`() {
+        val source = snapshot(rasterStatus = "PASS")
+        val base = source.sourceAnchorGrid!!
+        val regions = List(base.xCount * base.yCount) { index ->
+            RegionId(if (index % base.xCount == 0) 0 else 1, 0)
+        }
+        val seamGrid = L1SourceAnchorGrid(base.xCentersM, base.yCentersM, base.originalElevationM,
+            base.conditionedElevationM, List(regions.size) { "PASS" }, listOf("0,0:PASS", "1,0:PASS"), regions)
+        val seamSnapshot = ExperimentalChunkSnapshot(source.identity, source.bounds, listOf(RegionId(0, 0), RegionId(1, 0)),
+            source.capabilities, mapOf(RegionId(0, 0) to "PASS", RegionId(1, 0) to "PASS"), source.sampleSpacingM,
+            source.originalElevationM(), source.conditionedElevationM(), source.width, source.height, source.sampleXCoordinatesM,
+            source.sampleYCoordinatesM, List(source.width * source.height) { RegionId(0, 0) },
+            List(source.width * source.height) { "PASS" }, source.adaptiveNodes, source.adaptiveRouteVertices,
+            source.waterFeatures, source.contentRevision, seamGrid)
+        assertEquals(TerrainQueryStatus.RESTRICTED,
+            ReconstructedGameplayTerrainSurface(seamSnapshot).sampleHeight(WorldPosition(250.0, 125.0)).status)
     }
 
     @Test fun `surface identity is independent of render materialization spacing`() {

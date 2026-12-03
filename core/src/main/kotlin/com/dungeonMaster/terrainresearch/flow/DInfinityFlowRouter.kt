@@ -1,5 +1,11 @@
 package com.dungeonMaster.terrainresearch.flow
 
+import com.dungeonMaster.geography.*
+import com.dungeonMaster.spatial.*
+import com.dungeonMaster.runtime.terrain.*
+import com.dungeonMaster.runtime.streaming.*
+import com.dungeonMaster.terrain.*
+
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.max
