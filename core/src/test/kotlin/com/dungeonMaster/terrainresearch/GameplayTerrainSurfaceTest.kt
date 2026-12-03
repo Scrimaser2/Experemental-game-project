@@ -11,7 +11,8 @@ import org.junit.jupiter.api.Test
 
 class GameplayTerrainSurfaceTest {
     private fun snapshot(status: String = "PASS", xStart: Double = 0.0, rasterStatus: String? = null,
-                         snapshotRevision: String = "fixture"): ExperimentalChunkSnapshot {
+                         snapshotRevision: String = "fixture", sampleSpacingM: Int = 25,
+                         constraintInfluenceRadiusM: Double = TerrainConstraintDefaults.FEATURE_INFLUENCE_RADIUS_M): ExperimentalChunkSnapshot {
         val width = 11; val height = 11
         val xs = DoubleArray(width) { xStart + it * 25.0 }; val ys = DoubleArray(height) { it * 25.0 }
         val values = DoubleArray(width * height) { i -> xs[i % width] * .1 + ys[i / width] * .2 }
@@ -21,8 +22,9 @@ class GameplayTerrainSurfaceTest {
             List(9) { qualification }) }
         return ExperimentalChunkSnapshot(ChunkSpatialIdentity("surface", "test", ChunkKey((xStart / 250).toLong(), 0), partitionId = "surface-test"),
             SpatialBounds(xStart, 0.0, xStart + 250.0, 250.0), listOf(RegionId(0, 0)), emptyList(), mapOf(RegionId(0, 0) to status),
-            25, values, values, width, height, xs, ys, List(width * height) { RegionId(0, 0) }, List(width * height) { status },
-            emptyList(), emptyList(), emptyList(), ChunkContentRevision("fixture", emptyList(), snapshotRevision), raster)
+            sampleSpacingM, values, values, width, height, xs, ys, List(width * height) { RegionId(0, 0) }, List(width * height) { status },
+            emptyList(), emptyList(), emptyList(), ChunkContentRevision("fixture", emptyList(), snapshotRevision), raster,
+            constraintInfluenceRadiusM = constraintInfluenceRadiusM)
     }
 
     @Test fun `bilinear base preserves source anchors and deterministic detail is bounded`() {
@@ -56,6 +58,28 @@ class GameplayTerrainSurfaceTest {
         assertEquals(5, TerrainResolutionProfile.DEFAULT.sampleSpacingM)
         assertEquals(2_601, TerrainResolutionProfile.DEFAULT.maximumSamples)
         assertEquals(10, TerrainResolutionProfile.PROFILES.getValue("10m").chunkConfig().sampleSpacingM)
+    }
+
+    @Test fun `canonical normal query is independent of materialization spacing`() {
+        val point = WorldPosition(125.0, 125.0)
+        val config = TerrainSurfaceConfig(seed = 42)
+        val fine = ReconstructedGameplayTerrainSurface(snapshot(rasterStatus = "PASS", sampleSpacingM = 1), config)
+        val coarse = ReconstructedGameplayTerrainSurface(snapshot(rasterStatus = "PASS", sampleSpacingM = 25), config)
+        val a = fine.sampleNormal(point)
+        val b = coarse.sampleNormal(point)
+        assertEquals(TerrainQueryStatus.AVAILABLE, a.status)
+        assertEquals(a.x, b.x)
+        assertEquals(a.y, b.y)
+        assertEquals(a.z, b.z)
+    }
+
+    @Test fun `surface cannot request more protected feature influence than chunk halo captures`() {
+        val incomplete = snapshot(constraintInfluenceRadiusM = 25.0)
+        assertThrows(IllegalArgumentException::class.java) {
+            ReconstructedGameplayTerrainSurface(incomplete, TerrainSurfaceConfig(featureAttenuationRadiusM = 50.0))
+        }
+        val complete = snapshot(constraintInfluenceRadiusM = 50.0)
+        assertDoesNotThrow { ReconstructedGameplayTerrainSurface(complete, TerrainSurfaceConfig(featureAttenuationRadiusM = 50.0)) }
     }
 
     @Test fun `surface config derives world seed and preserves the reference terrain stream`() {

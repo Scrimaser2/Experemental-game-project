@@ -9,8 +9,6 @@ import com.dungeonMaster.rendering.terrain.*
 
 import com.badlogic.gdx.Game
 import com.badlogic.gdx.Gdx
-import com.badlogic.gdx.Input
-import com.badlogic.gdx.InputAdapter
 import com.badlogic.gdx.ScreenAdapter
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration
@@ -27,10 +25,6 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer
 import com.badlogic.gdx.math.Matrix4
 import com.badlogic.gdx.math.Vector3
 import java.util.ArrayDeque
-import java.util.concurrent.ArrayBlockingQueue
-import java.util.concurrent.ThreadPoolExecutor
-import java.util.concurrent.RejectedExecutionException
-import java.util.concurrent.TimeUnit
 import kotlin.math.*
 
 /** Experimental 3D terrain consumer. It is intentionally separate from production launchers. */
@@ -48,42 +42,36 @@ object TerrainViewerLauncher {
 
 private class TerrainViewerGame : Game() { override fun create() { setScreen(TerrainViewerScreen()) } }
 
-private data class ResourceKey(val chunk: ChunkKey, val lod: RenderLod, val fingerprint: String)
+private typealias ResourceKey = TerrainMeshRequestKey
 private data class GpuTerrain(val mesh: Mesh, val data: TerrainMeshData, val translation: Vector3, var lastUse: Long)
-private data class MeshBuildResult(val epoch: Long, val data: TerrainMeshData, val builtNanos: Long)
 
 private class TerrainViewerScreen : ScreenAdapter() {
     private val camera = PerspectiveCamera(55f, Gdx.graphics.width.toFloat(), Gdx.graphics.height.toFloat())
+    private val cameraController = TerrainViewerCameraController()
+    private val worldX get() = cameraController.worldX
+    private val worldZ get() = cameraController.worldZ
+    private val cameraHeight get() = cameraController.cameraHeight
+    private val absoluteElevationMode get() = cameraController.absoluteElevationMode
+    private val groundElevationM get() = cameraController.groundElevationM
+    private val groundLoadedForPosition get() = cameraController.groundLoadedForPosition
     private lateinit var shader: ShaderProgram
     private lateinit var batch: SpriteBatch
     private lateinit var font: BitmapFont
     private lateinit var lines: ShapeRenderer
     private var manager: ChunkStreamingManager? = null
+    private var runtime: TerrainViewerRuntime? = null
+    private var bootstrap: TerrainViewerBootstrap? = null
     @Volatile private var startup = "Bootstrapping procedural world…"
     @Volatile private var disposed = false
-    private var worldX = 169_000.0
-    private var worldZ = 305_000.0
-    private var cameraHeight = 620.0 // Altitude above supported terrain in terrain-relative mode.
-    private var absoluteElevationMode = false
-    private var absoluteCameraElevationM = 620.0
-    private var groundElevationM: Double? = null
-    private var groundLoadedForPosition = false
     private var cullingEnabled = true
-    private var yawDegrees = 0f
-    private var pitchDegrees = -42f
     private val lodSelector = RenderLodSelector(450.0, 900.0)
     private val previousLods = HashMap<ChunkKey, RenderLod>()
-    private val terrainSurfaceConfig = TerrainSurfaceConfig.forWorldSeed(24301L)
     private val requested = HashMap<ChunkKey, ResourceKey>()
     private val requestEpochs = HashMap<ChunkKey, Long>()
     private var nextRequestEpoch = 1L
-    private val building = HashSet<ResourceKey>()
-    private val meshTasks = HashMap<ResourceKey, Runnable>()
-    private val built = ArrayBlockingQueue<MeshBuildResult>(32)
-    private val uploadQueue = ArrayDeque<MeshBuildResult>()
+    private var meshScheduler: CpuTerrainMeshScheduler? = null
+    private val uploadQueue = ArrayDeque<TerrainMeshBuildResult>()
     private val resources = LinkedHashMap<ResourceKey, GpuTerrain>(16, .75f, true)
-    private val meshWorker = ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, ArrayBlockingQueue(63),
-        { task -> Thread(task, "terrain-cpu-mesh").apply { isDaemon = true } }, ThreadPoolExecutor.AbortPolicy())
     private var lastInterestChunk: ChunkKey? = null
     private var desiredResources: Set<ResourceKey> = emptySet()
     private val terrainSurfaces = HashMap<ChunkKey, GameplayTerrainSurface>()
@@ -111,47 +99,29 @@ private class TerrainViewerScreen : ScreenAdapter() {
 
     override fun show() {
         ShaderProgram.pedantic = false
-        shader = ShaderProgram(VERTEX_SHADER, FRAGMENT_SHADER)
+        shader = ShaderProgram(TerrainShaderSources.vertex, TerrainShaderSources.fragment)
         check(shader.isCompiled) { "Terrain shader compilation failed: ${shader.log}" }
         batch = SpriteBatch(); font = BitmapFont(); lines = ShapeRenderer()
-        camera.near = 1f; camera.far = 8_000f; updateCamera()
-        Gdx.input.inputProcessor = object : InputAdapter() {
-            override fun keyDown(keycode: Int): Boolean {
-                when (keycode) {
-                    Input.Keys.NUM_1 -> teleport(169_000.0, 305_000.0)
-                    Input.Keys.NUM_2 -> teleport(175_750.0, 304_000.0)
-                    Input.Keys.NUM_3 -> teleport(349_500.0, 349_500.0)
-                    Input.Keys.NUM_4 -> teleport(10_000.0, 10_000.0)
-                    Input.Keys.EQUALS, Input.Keys.PLUS -> if (absoluteElevationMode) absoluteCameraElevationM = (absoluteCameraElevationM - 100.0).coerceAtLeast(-500.0) else cameraHeight = (cameraHeight * .85).coerceAtLeast(20.0)
-                    Input.Keys.MINUS -> if (absoluteElevationMode) absoluteCameraElevationM = (absoluteCameraElevationM + 100.0).coerceAtMost(8_000.0) else cameraHeight = (cameraHeight * 1.18).coerceAtMost(4_000.0)
-                    Input.Keys.O -> { absoluteElevationMode = !absoluteElevationMode; absoluteCameraElevationM = camera.position.y.toDouble() }
-                    Input.Keys.C -> cullingEnabled = !cullingEnabled
-                    Input.Keys.HOME -> { worldX = 169_000.0; worldZ = 305_000.0; cameraHeight = 620.0; absoluteElevationMode = false; groundLoadedForPosition = false; updateInterest() }
-                    Input.Keys.Q -> yawDegrees -= 5f
-                    Input.Keys.E -> yawDegrees += 5f
-                    Input.Keys.R -> pitchDegrees = (pitchDegrees - 3f).coerceIn(-78f, -15f)
-                    Input.Keys.F -> pitchDegrees = (pitchDegrees + 3f).coerceIn(-78f, -15f)
-                }
-                updateCamera()
-                return true
-            }
-        }
-        Thread({
-            try {
-                val provider = CachedRegionalTerrainProvider(seed = 24301L, mapSize = 5_600, cacheCapacity = 8)
-                val contract = L1SpatialContract(provider, "seed:24301", "regional-terrain-v1|250m")
-                val generator = ExperimentalChunkGenerator(contract, ChunkConfig(chunkSizeM = 250, sampleSpacingM = 5, algorithmVersion = "experimental-l2-v3"))
-                val streaming = ChunkStreamingManager(generator, ChunkStreamingConfig(sampleSpacingM = 5,
-                    maximumActiveChunks = 81, maximumPrefetchChunks = 0, maximumQueuedRequests = 96, generationRevision = "experimental-l2-v3"))
-                if (disposed) streaming.close() else Gdx.app.postRunnable {
-                    if (disposed) streaming.close() else {
-                        manager = streaming
+        camera.near = 1f; camera.far = 8_000f
+        TerrainViewerCameraProjection.update(camera, cameraController, Gdx.graphics.width.toFloat(), Gdx.graphics.height.toFloat())
+        Gdx.input.inputProcessor = TerrainViewerInputController(cameraController,
+            toggleCulling = { cullingEnabled = !cullingEnabled }, interestChanged = ::updateInterest,
+            updateCamera = { TerrainViewerCameraProjection.update(camera, cameraController, Gdx.graphics.width.toFloat(), Gdx.graphics.height.toFloat()) })
+        bootstrap = TerrainViewerBootstrap().also { bootstrapRoot ->
+            bootstrapRoot.start(onReady = { createdRuntime ->
+                Gdx.app.postRunnable {
+                    if (disposed) createdRuntime.close() else {
+                        runtime = createdRuntime
+                        manager = createdRuntime.streaming
+                        meshScheduler = createdRuntime.meshScheduler
                         updateInterest()
                         startup = "Ready · seed 24301 · visual conditioned-elevation reconstruction"
                     }
                 }
-            } catch (failure: Throwable) { startup = "World initialization failed: ${failure::class.simpleName}: ${failure.message}" }
-        }, "terrain-viewer-bootstrap").apply { isDaemon = true; start() }
+            }, onFailure = { failure ->
+                startup = "World initialization failed: ${failure::class.simpleName}: ${failure.message}"
+            })
+        }
     }
 
     override fun render(delta: Float) {
@@ -170,37 +140,18 @@ private class TerrainViewerScreen : ScreenAdapter() {
     }
 
     private fun moveCamera(delta: Float) {
-        val speed = 700.0 * delta * (cameraHeight / 620.0)
-        val radians = Math.toRadians(yawDegrees.toDouble())
-        val forwardX = sin(radians); val forwardZ = -cos(radians)
-        if (Gdx.input.isKeyPressed(Input.Keys.W) || Gdx.input.isKeyPressed(Input.Keys.UP)) { worldX += forwardX * speed; worldZ += forwardZ * speed }
-        if (Gdx.input.isKeyPressed(Input.Keys.S) || Gdx.input.isKeyPressed(Input.Keys.DOWN)) { worldX -= forwardX * speed; worldZ -= forwardZ * speed }
-        if (Gdx.input.isKeyPressed(Input.Keys.A) || Gdx.input.isKeyPressed(Input.Keys.LEFT)) { worldX -= forwardZ * speed; worldZ += forwardX * speed }
-        if (Gdx.input.isKeyPressed(Input.Keys.D) || Gdx.input.isKeyPressed(Input.Keys.RIGHT)) { worldX += forwardZ * speed; worldZ -= forwardX * speed }
-        worldX = worldX.coerceIn(0.0, 350_000.0); worldZ = worldZ.coerceIn(0.0, 350_000.0)
+        cameraController.move(delta, Gdx.input::isKeyPressed)
         updateInterest()
-        updateCamera()
-    }
-
-    private fun updateCamera() {
-        camera.viewportWidth = Gdx.graphics.width.toFloat(); camera.viewportHeight = Gdx.graphics.height.toFloat()
-        val absoluteY = cameraWorldElevation(groundElevationM, cameraHeight, absoluteElevationMode, absoluteCameraElevationM)
-        camera.position.set(0f, (absoluteY ?: cameraHeight).toFloat(), 0f)
-        val yaw = Math.toRadians(yawDegrees.toDouble())
-        val pitch = Math.toRadians(pitchDegrees.toDouble())
-        val direction = Vector3((sin(yaw) * cos(pitch)).toFloat(), sin(pitch).toFloat(), (-cos(yaw) * cos(pitch)).toFloat())
-        camera.direction.set(direction).nor(); camera.up.set(Vector3.Y); camera.update()
+        TerrainViewerCameraProjection.update(camera, cameraController, Gdx.graphics.width.toFloat(), Gdx.graphics.height.toFloat())
     }
 
     private fun updateInterest() {
         val center = ChunkKey(chunkIndex(worldX), chunkIndex(worldZ))
         if (center == lastInterestChunk) return
-        groundLoadedForPosition = false
+        cameraController.invalidateGroundAtPosition()
         lastInterestChunk = center
         manager?.updateInterest(centerInterest, SpatialInterest(WorldPosition(worldX, worldZ), 4, 4, prefetchEnabled = false))
     }
-
-    private fun teleport(x: Double, z: Double) { worldX = x; worldZ = z; groundLoadedForPosition = false; updateCamera(); updateInterest() }
 
     private fun collectMeshes(streaming: ChunkStreamingManager) {
         val snapshots = streaming.lifecycle().filter { it.state == ChunkMaterializationState.ACTIVE || it.state == ChunkMaterializationState.RESTRICTED }
@@ -208,17 +159,15 @@ private class TerrainViewerScreen : ScreenAdapter() {
         activeSnapshots = snapshots
         val activeChunkKeys = snapshots.map { it.identity.key }.toSet()
         terrainSurfaces.keys.retainAll(activeChunkKeys)
-        snapshots.forEach { terrainSurfaces.getOrPut(it.identity.key) { ReconstructedGameplayTerrainSurface(it, terrainSurfaceConfig) } }
+        val surfaceConfig = runtime?.terrainSurfaceConfig ?: return
+        snapshots.forEach { terrainSurfaces.getOrPut(it.identity.key) { ReconstructedGameplayTerrainSurface(it, surfaceConfig) } }
         requested.keys.retainAll(activeChunkKeys)
         requestEpochs.keys.retainAll(activeChunkKeys)
         previousLods.keys.retainAll(activeChunkKeys)
         val groundSnapshot = snapshots.firstOrNull { worldX in it.bounds.minX..it.bounds.maxX && worldZ in it.bounds.minY..it.bounds.maxY }
         val sampledGround = groundSnapshot?.let { terrainSurfaces.getValue(it.identity.key).sampleHeight(WorldPosition(worldX, worldZ)) }
-        groundLoadedForPosition = sampledGround?.status == TerrainQueryStatus.AVAILABLE
-        if (sampledGround?.status == TerrainQueryStatus.AVAILABLE && groundElevationM != sampledGround.elevationM) {
-            groundElevationM = sampledGround.elevationM
-            updateCamera()
-        }
+        if (cameraController.onGroundSample(sampledGround?.status == TerrainQueryStatus.AVAILABLE, sampledGround?.elevationM))
+            TerrainViewerCameraProjection.update(camera, cameraController, Gdx.graphics.width.toFloat(), Gdx.graphics.height.toFloat())
         val desiredKeys = HashSet<ResourceKey>()
         lodCounts.keys.forEach { lodCounts[it] = 0 }
         snapshots.sortedBy { snapshot ->
@@ -235,34 +184,25 @@ private class TerrainViewerScreen : ScreenAdapter() {
             desiredKeys += request
             if (requested[key] != request) requestEpochs[key] = nextRequestEpoch++
             requested[key] = request
-            if (!resources.containsKey(request) && built.remainingCapacity() + uploadQueue.size < 64 && building.add(request)) {
+            if (!resources.containsKey(request) && uploadQueue.size < 32 && meshScheduler?.isPending(request) != true) {
                 val epoch = requestEpochs.getValue(key)
-                val requestNanos = System.nanoTime()
-                val task = Runnable {
-                    val start = System.nanoTime()
-                    lastMeshQueueWaitMs = (start - requestNanos) / 1_000_000.0
-                    try {
-                        val mesh = TerrainMeshBuilder.build(snapshot, lod, terrainSurfaces.getValue(snapshot.identity.key))
-                        built.offer(MeshBuildResult(epoch, mesh, System.nanoTime()))
-                    } finally {
-                        lastMeshBuildMs = (System.nanoTime() - start) / 1_000_000.0
-                        Gdx.app.postRunnable { building.remove(request); meshTasks.remove(request) }
-                    }
-                }
-                meshTasks[request] = task
-                try { meshWorker.execute(task) } catch (_: RejectedExecutionException) { building.remove(request); meshTasks.remove(request) }
+                val surface = terrainSurfaces.getValue(key)
+                meshScheduler?.submit(request, epoch, snapshot, surface)
             }
         }
         desiredResources = desiredKeys
-        meshTasks.toMap().forEach { (key, task) -> if (key !in desiredKeys && meshWorker.queue.remove(task)) { building.remove(key); meshTasks.remove(key) } }
-        while (built.isNotEmpty() && uploadQueue.size < 32) uploadQueue.addLast(built.poll())
-        built.removeIf { result ->
-            val data = result.data
-            requestEpochs[data.identity.key] != result.epoch || requested[data.identity.key] != ResourceKey(data.identity.key, data.lod, data.contentFingerprint)
+        meshScheduler?.cancelQueued { key -> key.chunk !in activeChunkKeys || requested[key.chunk] != key }
+        while (uploadQueue.size < 32) {
+            val result = meshScheduler?.pollCompleted() ?: break
+            lastMeshQueueWaitMs = result.queueWaitNanos / 1_000_000.0
+            lastMeshBuildMs = result.buildNanos / 1_000_000.0
+            uploadQueue.addLast(result)
         }
         uploadQueue.removeIf { result ->
             val data = result.data
-            requestEpochs[data.identity.key] != result.epoch || requested[data.identity.key] != ResourceKey(data.identity.key, data.lod, data.contentFingerprint)
+            val stale = data == null || requestEpochs[data.identity.key] != result.epoch || requested[data.identity.key] != result.key
+            if (stale) meshScheduler?.release(result.key)
+            stale
         }
         val iterator = resources.entries.iterator()
         while (iterator.hasNext()) {
@@ -277,20 +217,29 @@ private class TerrainViewerScreen : ScreenAdapter() {
         val start = System.nanoTime(); var count = 0
         while (count < 2 && uploadQueue.isNotEmpty() && System.nanoTime() - start < 2_000_000L) {
             val result = uploadQueue.removeFirst(); val data = result.data
-            val key = ResourceKey(data.identity.key, data.lod, data.contentFingerprint)
-            if (requestEpochs[data.identity.key] != result.epoch || requested[data.identity.key] != key || disposed) { count++; continue }
-            lastGpuQueueWaitMs = (System.nanoTime() - result.builtNanos) / 1_000_000.0
+            if (data == null) { meshScheduler?.release(result.key); count++; continue }
+            val key = result.key
+            if (requestEpochs[data.identity.key] != result.epoch || requested[data.identity.key] != key || disposed) {
+                meshScheduler?.release(key); count++; continue
+            }
+            lastGpuQueueWaitMs = (System.nanoTime() - result.completedNanos) / 1_000_000.0
             val old = resources.entries.firstOrNull { it.key.chunk == key.chunk && it.key != key }
             val candidateBytes = data.estimatedBytes
-            if (old != null) { old.value.mesh.dispose(); gpuDisposals++; resources.remove(old.key) }
-            evictForAdmission(candidateBytes)
-            if (resources.size >= MAX_GPU_MESHES || residentGpuBytes() + candidateBytes > MAX_GPU_BYTES) {
+            if (!makeRoomForPublication(candidateBytes, old?.key)) {
                 uploadQueue.addFirst(result); break
             }
             val mesh = Mesh(true, data.vertexCount, data.indices.size,
                 VertexAttribute(Usage.Position, 3, "a_position"), VertexAttribute(Usage.Normal, 3, "a_normal"), VertexAttribute(Usage.ColorUnpacked, 3, "a_color"))
-            mesh.setVertices(interleave(data)); mesh.setIndices(data.indices)
+            try {
+                mesh.setVertices(interleave(data)); mesh.setIndices(data.indices)
+            } catch (failure: Throwable) {
+                mesh.dispose()
+                meshScheduler?.release(key)
+                throw failure
+            }
+            if (old != null) { old.value.mesh.dispose(); gpuDisposals++; resources.remove(old.key) }
             resources[key] = GpuTerrain(mesh, data, Vector3(), System.nanoTime()); gpuCreates++; count++
+            meshScheduler?.release(key)
         }
         lastUploadMs = (System.nanoTime() - start) / 1_000_000.0
         if (lastUploadMs > 2.0) uploadOverruns++
@@ -309,12 +258,20 @@ private class TerrainViewerScreen : ScreenAdapter() {
 
     private fun residentGpuBytes() = resources.values.sumOf { it.data.estimatedBytes }
 
-    private fun evictForAdmission(incomingBytes: Long) {
-        while (resources.size >= MAX_GPU_MESHES || residentGpuBytes() + incomingBytes > MAX_GPU_BYTES) {
-            val victim = resources.entries.filter { it.key !in desiredResources }
-                .minByOrNull { it.value.lastUse } ?: return
+    private fun makeRoomForPublication(incomingBytes: Long, replacing: ResourceKey?): Boolean {
+        if (incomingBytes > MAX_GPU_BYTES) return false
+        fun overBudget(): Boolean {
+            val replaced = replacing?.let { resources[it] }
+            val countAfterSwap = resources.size - if (replaced == null) 0 else 1
+            val bytesAfterSwap = residentGpuBytes() - (replaced?.data?.estimatedBytes ?: 0L)
+            return countAfterSwap >= MAX_GPU_MESHES || bytesAfterSwap + incomingBytes > MAX_GPU_BYTES
+        }
+        while (overBudget()) {
+            val victim = resources.entries.filter { it.key !in desiredResources && it.key != replacing }
+                .minByOrNull { it.value.lastUse } ?: return false
             victim.value.mesh.dispose(); gpuDisposals++; resources.remove(victim.key)
         }
+        return true
     }
 
     private fun resourceBounds(key: ResourceKey, resource: GpuTerrain): com.badlogic.gdx.math.collision.BoundingBox {
@@ -429,7 +386,7 @@ private class TerrainViewerScreen : ScreenAdapter() {
             "World (${worldX.toLong()}, ${worldZ.toLong()}) m · FPS ${Gdx.graphics.framesPerSecond} · frame median ${"%.2f".format(median)} ms · P95 ${"%.2f".format(p95)} ms",
             "Region (${floor(worldX / 16_000).toInt()},${floor(worldZ / 16_000).toInt()}) · chunk (${chunkIndex(worldX)},${chunkIndex(worldZ)}) · ground ${groundElevationM?.let { "%.1f".format(it) + if (groundLoadedForPosition) "m" else "m last valid/loading" } ?: "loading/restricted"} · camera ${"%.1f".format(camera.position.y)}m (${if (absoluteElevationMode) "absolute" else if (groundLoadedForPosition) "AGL ${cameraHeight.toInt()}m" else "terrain reference loading"})",
             "Geo active ${view?.activeChunks ?: 0} · prefetch candidates ${view?.prefetchCandidates ?: 0} · queue ${view?.queuedRequests ?: 0} · deferred ${view?.deferredCandidates ?: 0} · in-flight ${view?.inFlightTasks ?: 0}",
-            "CPU builds ${building.size} (worker queue ${meshWorker.queue.size}/63) · completed ${built.size}/32 · GPU uploads ${uploadQueue.size}/32 · resident ${resources.size}/$MAX_GPU_MESHES · visible $visible · culled $culled · culling ${if (cullingEnabled) "on" else "off"}",
+            "CPU worker queue ${meshScheduler?.workerQueueSize() ?: 0}/63 · completed ${meshScheduler?.completionQueueSize() ?: 0}/32 · GPU uploads ${uploadQueue.size}/32 · resident ${resources.size}/$MAX_GPU_MESHES · visible $visible · culled $culled · culling ${if (cullingEnabled) "on" else "off"}",
             "LOD near ${lodCounts[RenderLod.NEAR]} · medium ${lodCounts[RenderLod.MEDIUM]} · far ${lodCounts[RenderLod.FAR]} · estimated GPU buffers ${residentGpuBytes() / 1024} KiB / ${MAX_GPU_BYTES / 1024 / 1024} MiB · GPU create/dispose $gpuCreates/$gpuDisposals",
             "Geo wait/gen ${"%.1f".format((view?.lastQueueWaitNanos ?: 0L) / 1e6)}/${"%.1f".format((view?.lastMaterializationNanos ?: 0L) / 1e6)} ms · mesh wait/build ${"%.2f".format(lastMeshQueueWaitMs)}/${"%.2f".format(lastMeshBuildMs)} ms · GPU wait/upload ${"%.2f".format(lastGpuQueueWaitMs)}/${"%.2f".format(lastUploadMs)} ms · first visible ${firstTerrainVisibleMs?.let { "%.0f".format(it) } ?: "pending"} ms",
             "Provider L1 hits ${view?.l1ProviderCache?.hits ?: 0} · misses ${view?.l1ProviderCache?.misses ?: 0} · cached ${view?.l1ProviderCache?.currentEntries ?: 0}",
@@ -438,9 +395,9 @@ private class TerrainViewerScreen : ScreenAdapter() {
         var y = Gdx.graphics.height - 18f; lines.forEach { font.draw(batch, it, 12f, y); y -= 20f }; batch.end()
     }
 
-    override fun resize(width: Int, height: Int) { camera.viewportWidth = width.toFloat(); camera.viewportHeight = height.toFloat(); camera.update() }
+    override fun resize(width: Int, height: Int) { TerrainViewerCameraProjection.update(camera, cameraController, width.toFloat(), height.toFloat()) }
     override fun dispose() {
-        disposed = true; manager?.close(); meshWorker.shutdownNow()
+        disposed = true; bootstrap?.close(); runtime?.close()
         resources.values.forEach { it.mesh.dispose(); gpuDisposals++ }; resources.clear()
         shader.dispose(); batch.dispose(); font.dispose(); lines.dispose()
     }
@@ -449,29 +406,5 @@ private class TerrainViewerScreen : ScreenAdapter() {
         private const val MAX_GPU_MESHES = 128
         private const val MAX_GPU_BYTES = 64L * 1024 * 1024
         private const val OVERLAY_OFFSET_M = 0.75
-        private const val VERTEX_SHADER = """
-            attribute vec3 a_position;
-            attribute vec3 a_normal;
-            attribute vec3 a_color;
-            uniform mat4 u_projView;
-            uniform mat4 u_world;
-            varying vec3 v_normal;
-            varying vec3 v_color;
-            void main() { v_normal = a_normal; v_color = a_color; gl_Position = u_projView * u_world * vec4(a_position, 1.0); }
-        """
-        private const val FRAGMENT_SHADER = """
-            #ifdef GL_ES
-            precision mediump float;
-            #endif
-            uniform vec3 u_lightDir;
-            uniform float u_restricted;
-            varying vec3 v_normal;
-            varying vec3 v_color;
-            void main() {
-                float light = 0.35 + 0.65 * max(dot(normalize(v_normal), normalize(-u_lightDir)), 0.0);
-                vec3 base = mix(v_color, vec3(0.58, 0.12, 0.72), u_restricted);
-                gl_FragColor = vec4(base * light, 1.0);
-            }
-        """
     }
 }

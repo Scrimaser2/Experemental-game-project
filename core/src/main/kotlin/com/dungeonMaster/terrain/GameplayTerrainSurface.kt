@@ -8,8 +8,9 @@ import kotlin.math.*
 /** Sampling density for materialized gameplay surfaces; this never changes physical chunk identity. */
 data class TerrainResolutionProfile(val id: String, val sampleSpacingM: Int, val maximumSamples: Int = 1_000_000) {
     init { require(id.isNotBlank() && sampleSpacingM > 0 && maximumSamples > 0) }
-    fun chunkConfig(chunkSizeM: Int = 250, algorithmVersion: String = "gameplay-surface-v1") =
-        ChunkConfig(chunkSizeM, sampleSpacingM, algorithmVersion, maximumSamples)
+    fun chunkConfig(chunkSizeM: Int = 250, algorithmVersion: String = "gameplay-surface-v1",
+                    constraintInfluenceRadiusM: Double = TerrainConstraintDefaults.FEATURE_INFLUENCE_RADIUS_M) =
+        ChunkConfig(chunkSizeM, sampleSpacingM, algorithmVersion, maximumSamples, constraintInfluenceRadiusM)
     companion object {
         val PROFILES = listOf(1, 2, 5, 10, 25).associate { spacing ->
             val intervals = ceil(250.0 / spacing).toInt()
@@ -31,7 +32,7 @@ data class TerrainWaterClassification(val classification: TerrainWaterClass, val
 data class TerrainSurfaceConfig(
     val maximumDetailM: Double = 3.0,
     val detailWavelengthM: Double = 32.0,
-    val featureAttenuationRadiusM: Double = 25.0,
+    val featureAttenuationRadiusM: Double = TerrainConstraintDefaults.FEATURE_INFLUENCE_RADIUS_M,
     val sourceCellSizeM: Double = 250.0,
     val seed: Long = 24301L,
     val algorithmVersion: String = "gameplay-surface-v2"
@@ -119,6 +120,9 @@ class ReconstructedGameplayTerrainSurface(
 
     init {
         require(xs.size == snapshot.width && ys.size == snapshot.height && heights.size == snapshot.width * snapshot.height)
+        require(config.featureAttenuationRadiusM <= snapshot.constraintInfluenceRadiusM) {
+            "Chunk constraint halo ${snapshot.constraintInfluenceRadiusM}m is smaller than surface influence ${config.featureAttenuationRadiusM}m"
+        }
     }
 
     private fun surfaceSourceRevision(): String = digest(buildString {
@@ -171,7 +175,7 @@ class ReconstructedGameplayTerrainSurface(
     override fun sampleNormal(position: WorldPosition): TerrainNormalResult {
         val center = sampleHeight(position)
         if (center.status != TerrainQueryStatus.AVAILABLE) return TerrainNormalResult(center.status, null, null, null, contentRevision, center.reason)
-        val step = minOf(config.detailWavelengthM / 16.0, snapshot.sampleSpacingM.toDouble() / 4.0).coerceAtLeast(.25)
+        val step = minOf(config.detailWavelengthM / 16.0, config.sourceCellSizeM / 16.0).coerceAtLeast(.25)
         val left = heightForDerivative(position.xMeters - step, position.yMeters)
         val right = heightForDerivative(position.xMeters + step, position.yMeters)
         val down = heightForDerivative(position.xMeters, position.yMeters - step)

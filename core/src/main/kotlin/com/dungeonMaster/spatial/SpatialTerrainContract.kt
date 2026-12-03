@@ -7,6 +7,11 @@ import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import kotlin.math.floor
 
+/** Shared default for terrain feature attenuation and the materializer's protected-feature halo. */
+object TerrainConstraintDefaults {
+    const val FEATURE_INFLUENCE_RADIUS_M: Double = 25.0
+}
+
 /** Canonical L1/L2 coordinates. X and Y are meters from the southwest (0,0) world origin. */
 data class WorldPosition(val xMeters: Double, val yMeters: Double) {
     init { require(xMeters.isFinite() && yMeters.isFinite()) }
@@ -138,7 +143,8 @@ class ExperimentalChunkSnapshot internal constructor(
     waterFeatures: List<CanonicalWaterFeature>,
     val contentRevision: ChunkContentRevision,
     val sourceAnchorGrid: L1SourceAnchorGrid? = null,
-    protectedFeatureAnchors: List<WorldPosition> = emptyList()
+    protectedFeatureAnchors: List<WorldPosition> = emptyList(),
+    val constraintInfluenceRadiusM: Double = TerrainConstraintDefaults.FEATURE_INFLUENCE_RADIUS_M
 ) {
     val sourceRegions: List<RegionId> = java.util.Collections.unmodifiableList(sourceRegions.toList())
     val capabilities: List<ComponentCapability> = java.util.Collections.unmodifiableList(capabilities.toList())
@@ -296,8 +302,17 @@ class L1SpatialContract(
     internal fun providerSnapshotView(region: RegionId) = provider.getRegion(region)
 }
 
-data class ChunkConfig(val chunkSizeM: Int = WorldSpatialConfig.BASELINE.chunkSizeM, val sampleSpacingM: Int = 25, val algorithmVersion: String = "experimental-l2-v3", val maximumSamples: Int = 1_000_000) {
-    init { require(chunkSizeM > 0 && sampleSpacingM > 0 && maximumSamples in 1..HARD_MAXIMUM_SAMPLES && algorithmVersion.isNotBlank()) }
+data class ChunkConfig(
+    val chunkSizeM: Int = WorldSpatialConfig.BASELINE.chunkSizeM,
+    val sampleSpacingM: Int = 25,
+    val algorithmVersion: String = "experimental-l2-v3",
+    val maximumSamples: Int = 1_000_000,
+    val constraintInfluenceRadiusM: Double = TerrainConstraintDefaults.FEATURE_INFLUENCE_RADIUS_M
+) {
+    init {
+        require(chunkSizeM > 0 && sampleSpacingM > 0 && maximumSamples in 1..HARD_MAXIMUM_SAMPLES && algorithmVersion.isNotBlank())
+        require(constraintInfluenceRadiusM.isFinite() && constraintInfluenceRadiusM >= 0.0)
+    }
     companion object { const val HARD_MAXIMUM_SAMPLES = 1_000_000 }
 }
 
@@ -462,7 +477,7 @@ class ExperimentalChunkGenerator(private val l1: L1SpatialContract, override val
         val identity = ChunkSpatialIdentity(l1.worldId, l1.configurationId, key, partitionId = "square:${config.chunkSizeM}m@0,0")
         val constraintAnchors = linkedSetOf<WorldPosition>()
         val constraintSources = linkedSetOf<String>()
-        val radius = 25.0
+        val radius = config.constraintInfluenceRadiusM
         val constraintBounds = SpatialBounds((bounds.minX - radius).coerceAtLeast(0.0), (bounds.minY - radius).coerceAtLeast(0.0),
             (bounds.maxX + radius).coerceAtMost(l1.worldExtentM), (bounds.maxY + radius).coerceAtMost(l1.worldExtentM))
         val firstConstraintRegion = l1.regionAt(WorldPosition(constraintBounds.minX, constraintBounds.minY))
@@ -501,11 +516,11 @@ class ExperimentalChunkGenerator(private val l1: L1SpatialContract, override val
         }
         val sampledContent = spatialContentFingerprint(config.algorithmVersion, config.sampleSpacingM, identity, bounds, xs, ys, nx, ny,
             original, conditioned, sources + constraintSources, caps, statuses, features, adaptiveNodes, adaptiveVertices, constraintAnchors.toList())
-        val content = digest("$sampledContent|${sourceAnchorGrid.fingerprint}")
+        val content = digest("$sampledContent|${sourceAnchorGrid.fingerprint}|constraint-radius=${config.constraintInfluenceRadiusM}")
         return ExperimentalChunkSnapshot(identity, bounds, regions.sorted(), caps, statuses, config.sampleSpacingM, original, conditioned,
             nx, ny, xs.copyOf(), ys.copyOf(), sampleOwners, sampleStatuses, adaptiveNodes, adaptiveVertices, features,
             ChunkContentRevision(config.algorithmVersion, (sources + constraintSources).distinct().sorted(), content), sourceAnchorGrid,
-            constraintAnchors.toList())
+            constraintAnchors.toList(), config.constraintInfluenceRadiusM)
     }
 }
 

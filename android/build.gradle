@@ -7,6 +7,17 @@ buildscript {
 }
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
+apply plugin: 'dev.detekt'
+
+detekt {
+  toolVersion = '2.0.0-alpha.3'
+  source = files('src/main/kotlin', 'src/main/java')
+  config.setFrom(rootProject.file('docs/architecture/detekt.yml'))
+  baseline = file('detekt-baseline.xml')
+  buildUponDefaultConfig = true
+  ignoreFailures = false
+}
+tasks.matching { it.name == 'check' }.configureEach { dependsOn tasks.named('detekt') }
 
 android {
   namespace = "com.dungeonMaster"

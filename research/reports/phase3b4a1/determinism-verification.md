@@ -1,0 +1,5 @@
+# Deterministic verification
+
+The repository's regular functional and research tests pass in the recorded run, including regional generation, conservative partitioning, effective hydrology, streaming, spatial contracts and terrain surface tests. New checks cover equivalent normals across materialization profiles and rejection when the constraint halo is smaller than the surface influence radius.
+
+The phase does not include the requested bounded pre/post deterministic corpus. No pre-edit output bundle was captured for lake-free regions, river transit, restricted regions, adaptive routes, chunk borders, partial world edges or mesh LODs. Therefore exact physical-ledger, canonical-identity, mesh-geometry and qualification equivalence is **not established**. The pre-refactoring benchmark did record shared-contract fingerprints as equivalent for its own regional benchmark cases, but those values are not a substitute for the full requested characterization corpus. No historical qualification status or physical-source classification was intentionally changed.

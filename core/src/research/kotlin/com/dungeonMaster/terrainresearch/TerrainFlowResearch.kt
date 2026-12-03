@@ -491,7 +491,7 @@ Lake metrics, fractional watersheds, D∞ river extraction, matched rendering, a
         return result.filterKeys { found[it] == SIZE * SIZE }
     }
     private fun landCount(f: NoiseFields) = f.landMask.sumOf { row -> row.count { it } }
-    private fun sourceHash(root: File) = sha(File(root, "core/src/main/kotlin/com/dungeonMaster/terrainresearch/flow/DInfinityFlowRouter.kt").readText() + File(root, "core/src/main/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt").readText())
+    private fun sourceHash(root: File) = sha(File(root, "core/src/research/kotlin/com/dungeonMaster/terrainresearch/flow/DInfinityFlowRouter.kt").readText() + File(root, "core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt").readText())
     private fun sha(text: String) = MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }
     private fun json(s: String) = s.replace("\\", "\\\\").replace("\"", "\\\"")
 }

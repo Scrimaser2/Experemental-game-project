@@ -30,7 +30,7 @@ data class MaterializationRequestKey(
     val worldId: String, val configurationId: String, val authoritativeContextRevision: String,
     val partitionId: String, val chunk: ChunkKey,
     val sampleSpacingM: Int, val spatialContractVersion: String, val generationRevision: String,
-    val profile: String
+    val constraintInfluenceRadiusM: Double, val profile: String
 )
 enum class ChunkMaterializationState { UNLOADED, QUEUED, GENERATING, READY, ACTIVE, CACHED, CANCELLED, FAILED, RESTRICTED }
 data class ChunkLifecycleView(val key: MaterializationRequestKey, val state: ChunkMaterializationState,
@@ -315,7 +315,8 @@ class ChunkStreamingManager(
 
     private fun requestKey(chunk: ChunkKey, profile: String) = MaterializationRequestKey(generatorWorldId(), generatorConfigurationId(),
         generator.authoritativeContextRevision(), "square:${config.chunkSizeM}m@0,0", chunk,
-        config.sampleSpacingM, config.spatialContractVersion, config.generationRevision, profile)
+        config.sampleSpacingM, config.spatialContractVersion, config.generationRevision,
+        generator.config.constraintInfluenceRadiusM, profile)
     private fun candidateOrder() = compareByDescending<Candidate> { it.active }
         .thenByDescending { it.priority + it.agingRank }
         .thenBy { it.queuedAtNanos }
