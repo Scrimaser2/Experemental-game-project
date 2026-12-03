@@ -2,7 +2,7 @@
 
 ## Verdict
 
-`PHASE_3B2_PARTIALLY_ACCEPTED`. The confirmed streaming defects have source fixes and focused regressions; CPU terrain mesh generation has three tested LOD levels; a separate LibGDX viewer compiles and was launched on the available macOS desktop. The live process remained in the application loop after shader compatibility was fixed. A visual screenshot was not captured because the desktop app inventory did not expose the Java window. Mixed-LOD transition geometry and bounded real movement/teleport/restriction/eviction scenarios remain incomplete; they are not PASS.
+`PHASE_3B2_PARTIALLY_ACCEPTED`. The confirmed streaming defects have source fixes and focused regressions; CPU terrain mesh generation has three tested LOD levels and tested boundary transition fans; a separate LibGDX viewer compiles and was launched on the available macOS desktop. The live process remained in the application loop after shader compatibility was fixed. A visual screenshot was not captured because the desktop app inventory did not expose the Java window. GPU visual acceptance of mixed-LOD seams and bounded real movement/teleport/restriction/eviction scenarios remain incomplete; they are not PASS.
 
 Historical verdicts remain unchanged: `PHASE_3A4A_PARTIALLY_QUALIFIED`, `PHASE_3A4D1_PARTIALLY_ACCEPTED`, `PHASE_3B1_PARTIALLY_ACCEPTED`.
 
@@ -32,6 +32,6 @@ Scenario A (25 required chunks), movement, rapid reversal/teleport, restricted t
 
 ## Acceptance boundary and next work
 
-The current three LODs select nested source sample strides. The mesh contract preserves exact source coordinates, but no transition triangles are implemented. Mixed-LOD seams therefore remain NOT ACCEPTED. The viewer also lacks complete regional/water overlays. GPU upload ownership and bounds are source-implemented, but repeated runtime resource creation/disposal and hardware timings are not measured.
+The three LODs select nested source sample strides. Medium and far use boundary transition fans, and CPU tests verify the same full source polyline on all four edges. This does not reconcile differing source elevations or prove driver-rendered visual quality; visual seam acceptance remains NOT RUN. The viewer renders available crossing markers, lake footprint outlines, chunk and regional boundaries, but complete qualification overlays are not accepted. GPU upload ownership and bounds are source-implemented, while repeated resource creation/disposal and hardware timings are not measured.
 
 Complete the outstanding matrix items before treating the phase as accepted. After acceptance, recommended next stage: Phase 3B.3 — Gameplay Terrain Refinement, River Geometry and Collision Foundation.
