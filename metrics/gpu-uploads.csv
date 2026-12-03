@@ -1,0 +1,3 @@
+operation,count,latency_ms,estimated_bytes,status,notes
+viewer-launch,1,,,EXECUTED,"OpenGL shader compiled after compatibility correction; no upload timing captured"
+terrain-upload,,,,NOT_MEASURED,"At most 2 per frame; soft target 2ms"

@@ -204,6 +204,7 @@ class CachedRegionalTerrainProvider(
     private val regionalConfig: RegionalTerrainConfig = RegionalTerrainConfig(),
     private val cacheCapacity: Int = 8
 ) : RegionalTerrainProvider {
+    private val publishedCacheStatistics = java.util.concurrent.atomic.AtomicReference<RegionCacheStatistics?>(null)
     private val lock = Any()
     private val world: com.dungeonMaster.generation.GeneratedWorld
     private val graph: EffectiveHydrologyGraphV1
@@ -264,7 +265,7 @@ class CachedRegionalTerrainProvider(
             regionalConfig, "regional-terrain-v1", graphIdentity, key)
         cache[cacheKey]?.let {
             hits++
-            return@synchronized RegionalTerrainSnapshot(it)
+            return@synchronized RegionalTerrainSnapshot(it).also { publishCacheStatistics() }
         }
         misses++
         val bounds = boundsByRegion[key] ?: throw IllegalArgumentException("Unknown region $key")
@@ -281,19 +282,25 @@ class CachedRegionalTerrainProvider(
             eldest.remove()
             evictions++
         }
-        RegionalTerrainSnapshot(result)
+        RegionalTerrainSnapshot(result).also { publishCacheStatistics() }
     }
 
     override fun invalidate(key: RegionId): Boolean = synchronized(lock) {
         val cacheKey = RegionCacheKey(seed, mapSize, hydrologyConfig, regionSizeM, cellSizeM,
             regionalConfig, "regional-terrain-v1", graphIdentity, key)
-        cache.remove(cacheKey) != null
+        (cache.remove(cacheKey) != null).also { publishCacheStatistics() }
     }
-    override fun clearRegionCache() = synchronized(lock) { cache.clear() }
+    override fun clearRegionCache() = synchronized(lock) { cache.clear(); publishCacheStatistics() }
 
-    override fun cacheStatistics(): RegionCacheStatistics = synchronized(lock) {
-        RegionCacheStatistics(requests, hits, misses, generations, evictions, cache.size, cacheCapacity,
+    /** Returns the last completed immutable telemetry publication; it may lag an in-progress generation. */
+    override fun cacheStatistics(): RegionCacheStatistics = publishedCacheStatistics.get() ?: RegionCacheStatistics(
+        0, 0, 0, 0, 0, 0, cacheCapacity,
+        0, worldInitializationNanos, conservativeHydrologyNanos, graphConstructionNanos,
+        partitionConstructionNanos, spatialContractConstructionNanos, graphIdentityNanos)
+
+    private fun publishCacheStatistics() {
+        publishedCacheStatistics.set(RegionCacheStatistics(requests, hits, misses, generations, evictions, cache.size, cacheCapacity,
             generations, worldInitializationNanos, conservativeHydrologyNanos, graphConstructionNanos,
-            partitionConstructionNanos, spatialContractConstructionNanos, graphIdentityNanos)
+            partitionConstructionNanos, spatialContractConstructionNanos, graphIdentityNanos))
     }
 }

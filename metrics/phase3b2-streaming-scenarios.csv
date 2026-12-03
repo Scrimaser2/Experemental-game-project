@@ -1,0 +1,8 @@
+scenario,source,seed,region,result,interest_ms,materialization_ms,update_samples,update_p95_ms,update_max_ms,notes
+focused-real-single-chunk,real-provider,24301,"10,19",PASS,17.8035,899.56,539620,0.000417,15.03975,"One required chunk; busy polling loop; not ordinary frame-time"
+initial-25-required,real-provider,24301,"10,19",NOT_RUN,,,,,,""
+movement,real-provider,24301,"10,19",NOT_RUN,,,,,,""
+rapid-reversal-teleport,real-provider,24301,"10,19",NOT_RUN,,,,,,""
+restricted-territory,real-provider,24301,"11,19",NOT_RUN,,,,,,"Inherited B1 seam/source limitation"
+eviction-return,real-provider,24301,"10,19",NOT_RUN,,,,,,"Fake-materializer lifecycle test exists; real regeneration scenario not run"
+controlled-shutdown,fake-controlled-generator,,,PARTIAL,,,,,,"Prompt close and eventual worker termination regression; late publication is structurally invalidated"

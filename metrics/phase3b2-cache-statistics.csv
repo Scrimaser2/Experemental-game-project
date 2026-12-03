@@ -1,0 +1,2 @@
+source,requests,hits,misses,generations,evictions,entries,capacity,notes
+seed24301-focused-test,2,1,1,1,0,1,2,"Provider snapshot published after completed operation; regional generation is included in 899.56 ms chunk materialization"

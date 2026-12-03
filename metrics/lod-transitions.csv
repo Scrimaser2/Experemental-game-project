@@ -1,0 +1,3 @@
+from,to,policy,status,notes
+NEAR,MEDIUM,"900m ±10% hysteresis",IMPLEMENTED,"No transition triangles; seam acceptance open"
+MEDIUM,FAR,"2500m ±10% hysteresis",IMPLEMENTED,"No transition triangles; seam acceptance open"

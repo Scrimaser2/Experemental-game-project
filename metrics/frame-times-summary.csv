@@ -1,0 +1,3 @@
+measurement,source,samples,p50_ms,p95_ms,max_ms,status,notes
+update-while-cold-generation,core-test-seed24301,539620,,0.000417,15.03975,MEASURED,"Manager update calls in a tight test loop, not rendered frame intervals"
+viewer-frame-time,desktop-viewer,,,,,NOT_MEASURED,"Viewer started; no persistent on-screen capture/telemetry export"

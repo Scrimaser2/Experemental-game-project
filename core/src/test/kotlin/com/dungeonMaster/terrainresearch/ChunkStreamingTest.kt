@@ -27,6 +27,80 @@ class ChunkStreamingTest {
         } finally { manager.close() }
     }
 
+    @Test fun `required chunks deferred by queue cap finish without another interest update`() {
+        val manager = manager(FakeMaterializer(), ChunkStreamingConfig(worldExtentM = 2_000.0, chunkSizeM = 250, sampleSpacingM = 25,
+            maximumActiveChunks = 4, maximumPrefetchChunks = 0, maximumQueuedRequests = 1, maximumCachedChunks = 4))
+        try {
+            manager.updateInterest(InterestSourceId("camera"), SpatialInterest(WorldPosition(1_000.0, 1_000.0), 1, 1, prefetchEnabled = false))
+            awaitCondition({ manager.update(); manager.statistics().completedRequests == 4L })
+            assertEquals(4, manager.activeChunks().size)
+            assertTrue(manager.statistics().deferredCandidates >= 0)
+        } finally { manager.close() }
+    }
+
+    @Test fun `required chunks that remain in prefetch lose active residency`() {
+        val manager = manager(FakeMaterializer(), config(radius = 0))
+        val id = InterestSourceId("camera")
+        try {
+            manager.updateInterest(id, SpatialInterest(WorldPosition(1_000.0, 1_000.0), 0, 1))
+            awaitCondition({ manager.update(); manager.activeChunks().size == 1 })
+            manager.updateInterest(id, SpatialInterest(WorldPosition(1_250.0, 1_000.0), 0, 1))
+            assertTrue(manager.activeChunks().none { it.identity.key == ChunkKey(4, 4) })
+            assertEquals(ChunkMaterializationState.CACHED, manager.lifecycle().first { it.key.chunk == ChunkKey(4, 4) }.state)
+        } finally { manager.close() }
+    }
+
+    @Test fun `closed maximum world coordinate maps to final valid chunk`() {
+        val manager = manager(FakeMaterializer(), ChunkStreamingConfig(worldExtentM = 1_025.0, chunkSizeM = 250, sampleSpacingM = 25,
+            maximumActiveChunks = 1, maximumPrefetchChunks = 0, maximumQueuedRequests = 1, maximumCachedChunks = 1))
+        try {
+            manager.updateInterest(InterestSourceId("camera"), SpatialInterest(WorldPosition(1_025.0, 1_025.0), 0, 0, prefetchEnabled = false))
+            assertEquals(ChunkKey(4, 4), manager.lifecycle().single().key.chunk)
+        } finally { manager.close() }
+    }
+
+    @Test fun `application statistics do not call a blocking provider telemetry accessor`() {
+        val telemetryStarted = CountDownLatch(1)
+        val releaseTelemetry = CountDownLatch(1)
+        val materializer = object : ChunkMaterializer {
+            override val config = ChunkConfig(250, 25)
+            override fun identityContext() = "test-world" to "test-config"
+            override fun generate(key: ChunkKey) = snapshot(key)
+            override fun providerCacheStatistics(): RegionCacheStatistics? {
+                telemetryStarted.countDown()
+                releaseTelemetry.await(2, TimeUnit.SECONDS)
+                return null
+            }
+        }
+        val manager = manager(materializer, config(radius = 0))
+        try {
+            manager.updateInterest(InterestSourceId("camera"), SpatialInterest(WorldPosition(1_000.0, 1_000.0), 0, 0, prefetchEnabled = false))
+            assertTrue(telemetryStarted.await(1, TimeUnit.SECONDS))
+            val start = System.nanoTime()
+            assertEquals(1, manager.statistics().inFlightTasks)
+            assertTrue(TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start) < 100)
+        } finally { releaseTelemetry.countDown(); manager.close() }
+    }
+
+    @Test fun `close initiates promptly and worker eventually terminates without late activation`() {
+        val started = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        val generator = FakeMaterializer(action = { key ->
+            started.countDown()
+            try { release.await(2, TimeUnit.SECONDS) } catch (_: InterruptedException) { release.await(2, TimeUnit.SECONDS) }
+            snapshot(key)
+        })
+        val manager = manager(generator, config(radius = 0))
+        manager.updateInterest(InterestSourceId("camera"), SpatialInterest(WorldPosition(1_000.0, 1_000.0), 0, 0, prefetchEnabled = false))
+        assertTrue(started.await(1, TimeUnit.SECONDS))
+        val start = System.nanoTime()
+        manager.close()
+        assertTrue(TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start) < 100)
+        assertTrue(manager.activeChunks().isEmpty())
+        release.countDown()
+        assertTrue(manager.awaitTermination(2, TimeUnit.SECONDS))
+    }
+
     @Test fun `world edges clip requests and overlapping consumers share work`() {
         val generated = AtomicInteger()
         val gate = CountDownLatch(1)
@@ -189,14 +263,18 @@ class ChunkStreamingTest {
             val schedulingNanos = System.nanoTime() - begin
             assertTrue(schedulingNanos < TimeUnit.SECONDS.toNanos(1), "interest update blocked on materialization")
             val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(30)
+            val updateNanos = ArrayList<Long>()
             while (manager.statistics().completedRequests == 0L && manager.statistics().failedRequests == 0L && System.nanoTime() < deadline) {
-                manager.update(); Thread.yield()
+                val updateStart = System.nanoTime(); manager.update(); updateNanos += System.nanoTime() - updateStart; Thread.yield()
             }
             manager.update()
             val view = manager.lifecycle().single()
             assertEquals(ChunkMaterializationState.ACTIVE, view.state, "${view.failure} ${manager.statistics()}")
             assertEquals("PASS", view.snapshot?.qualificationStatuses?.get(RegionId(10, 19)))
-            println("STREAMING_REAL seed=24301 region=(10,19) scheduling_ms=${schedulingNanos / 1e6} materialization_ms=${manager.statistics().lastMaterializationNanos / 1e6} source=${view.snapshot?.qualificationStatuses} streaming=${manager.statistics()} provider_cache=${provider.cacheStatistics()}")
+            val sortedUpdates = updateNanos.sorted()
+            val updateP95 = sortedUpdates.getOrNull((sortedUpdates.size * .95).toInt().coerceAtMost(sortedUpdates.lastIndex)) ?: 0L
+            val updateMax = sortedUpdates.maxOrNull() ?: 0L
+            println("STREAMING_REAL seed=24301 region=(10,19) scheduling_ms=${schedulingNanos / 1e6} materialization_ms=${manager.statistics().lastMaterializationNanos / 1e6} update_samples=${updateNanos.size} update_p95_ms=${updateP95 / 1e6} update_max_ms=${updateMax / 1e6} source=${view.snapshot?.qualificationStatuses} streaming=${manager.statistics()} provider_cache=${provider.cacheStatistics()}")
         } finally { manager.close() }
     }
 

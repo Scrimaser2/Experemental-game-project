@@ -1,0 +1,4 @@
+lod,nominal_spacing_m,regular_vertices,regular_triangles,cpu_build_ms,status,notes
+NEAR,25,121,200,,IMPLEMENTED,"Irregular terminal intervals can add row/column"
+MEDIUM,50,36,50,,IMPLEMENTED,"Stride 2 from existing materialized samples"
+FAR,125,9,8,,IMPLEMENTED,"Stride 5 from existing materialized samples"

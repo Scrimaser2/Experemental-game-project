@@ -1,0 +1,3 @@
+artifact,verification,status,notes
+chunk-content-fingerprint,"Inherited B1 deterministic cache-return test",PASS,""
+cpu-mesh,"Same snapshot and LOD produce equal positions",TESTED,"Focused test"

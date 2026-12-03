@@ -1,0 +1,5 @@
+scenario,result,resource_count,notes
+viewer-startup,EXECUTED,,,"Application reached render loop; screenshot unavailable"
+lod-replacement,IMPLEMENTED,,,"Old mesh disposal occurs on application thread"
+repeated-movement-disposal,NOT_RUN,,,""
+screen-shutdown,IMPLEMENTED,,,"Resident meshes disposed in screen dispose; not GPU integration-tested"

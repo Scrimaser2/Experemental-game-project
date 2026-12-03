@@ -1,0 +1,4 @@
+resource,estimate_bytes,measured_bytes,status,notes
+single-11x11-chunk-snapshot,7264,,ESTIMATED,"Phase 3B.1 conservative snapshot estimator"
+terrain-gpu-buffer,,,,NOT_MEASURED,"Primitive payload estimate surfaced in HUD"
+process-heap,,,,NOT_MEASURED,""

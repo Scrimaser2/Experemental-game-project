@@ -67,9 +67,10 @@ class ChunkStreamingManager(
         var failure: String? = null, var epoch: Long = 0, var queuedAtNanos: Long = 0L,
         var lastUse: Long = 0, var interested: Boolean = false)
     private data class Candidate(val key: MaterializationRequestKey, val active: Boolean, val distance: Double,
-        val priority: Int, val tie: String, val queuedAtNanos: Long)
+        val priority: Int, val tie: String, val queuedAtNanos: Long, val agingRank: Int = 0)
     private data class Completion(val key: MaterializationRequestKey, val epoch: Long,
-        val snapshot: ExperimentalChunkSnapshot?, val error: Throwable?, val elapsedNanos: Long)
+        val snapshot: ExperimentalChunkSnapshot?, val error: Throwable?, val elapsedNanos: Long,
+        val providerStatistics: RegionCacheStatistics?)
     private val lock = Any()
     private val interests = linkedMapOf<InterestSourceId, SpatialInterest>()
     private val entries = linkedMapOf<MaterializationRequestKey, Entry>()
@@ -79,6 +80,7 @@ class ChunkStreamingManager(
         java.util.concurrent.ArrayBlockingQueue(1), { task -> Thread(task, "chunk-materializer").apply { isDaemon = true } },
         ThreadPoolExecutor.AbortPolicy())
     private val queue = PriorityQueue<Candidate>(candidateOrder())
+    private val deferred = linkedMapOf<MaterializationRequestKey, Candidate>()
     private var running: MaterializationRequestKey? = null
     private var runningEpoch = 0L
     private var sequence = 0L
@@ -90,9 +92,11 @@ class ChunkStreamingManager(
     private var cancelledQueued = 0L; private var obsoleteRunning = 0L; private var discardedStale = 0L
     private var cacheHits = 0L; private var cacheMisses = 0L; private var evictions = 0L
     private var queueHigh = 0; private var deferredCandidates = 0; private var budgetOverruns = 0L
+    private var budgetDeferredCandidates = 0
     private var lastQueueWait = 0L; private var lastEndToEnd = 0L; private var lastMaterialize = 0L; private var totalMaterialize = 0L
     private val managerStartedNanos = System.nanoTime()
     private var retainedBytes = 0L
+    @Volatile private var lastProviderCacheStatistics: RegionCacheStatistics? = null
 
     init {
         require(workerCount == 1) { "Only one provider-safe materialization worker is currently supported" }
@@ -117,10 +121,13 @@ class ChunkStreamingManager(
     /** Publishes only already-finished work; generation never runs on this caller's thread. */
     fun update() = synchronized(lock) {
         checkOpen()
+        reprioritizeQueue()
+        refillQueue()
         val start = System.nanoTime(); var count = 0
         while (count < config.maxCompletionsPerUpdate && System.nanoTime() - start < config.completionBudgetNanos) {
             val result = completions.poll() ?: break
             count++
+            lastProviderCacheStatistics = result.providerStatistics ?: lastProviderCacheStatistics
             val entry = entries[result.key]
             if (running == result.key) running = null
             val valid = entry != null && entry.epoch == result.epoch && entry.interested && result.key.worldId == generatorWorldId() &&
@@ -160,6 +167,7 @@ class ChunkStreamingManager(
             }
         }
         if (completions.isNotEmpty() && System.nanoTime() - start >= config.completionBudgetNanos) budgetOverruns++
+        refillQueue()
         dispatchNext()
     }
 
@@ -174,14 +182,15 @@ class ChunkStreamingManager(
             entries.values.sumOf { it.snapshot?.let(estimatedBytes) ?: 0L }, queueHigh, deferredCandidates,
             budgetOverruns, lastQueueWait, lastEndToEnd, lastMaterialize, totalMaterialize,
             (totalMaterialize.toDouble() / (System.nanoTime() - managerStartedNanos).coerceAtLeast(1L) * 100.0).coerceAtMost(100.0),
-            generator.providerCacheStatistics())
+            lastProviderCacheStatistics)
     }
 
     private fun reconcile() {
         val candidates = linkedMapOf<MaterializationRequestKey, Candidate>()
         interests.values.forEach { interest ->
-            val centerX = floor(interest.position.xMeters / config.chunkSizeM).toLong()
-            val centerY = floor(interest.position.yMeters / config.chunkSizeM).toLong()
+            val lastChunk = kotlin.math.ceil(config.worldExtentM / config.chunkSizeM).toLong() - 1
+            val centerX = floor(interest.position.xMeters / config.chunkSizeM).toLong().coerceAtMost(lastChunk)
+            val centerY = floor(interest.position.yMeters / config.chunkSizeM).toLong().coerceAtMost(lastChunk)
             val maxRadius = if (interest.prefetchEnabled) interest.prefetchRadiusChunks else interest.activeRadiusChunks
             for (dy in -maxRadius..maxRadius) for (dx in -maxRadius..maxRadius) {
                 val x = centerX + dx; val y = centerY + dy
@@ -201,14 +210,15 @@ class ChunkStreamingManager(
         requiredCount = ordered.count { it.active }; prefetchCount = ordered.size - requiredCount
         val allowed = ordered.filter { it.active }.take(config.maximumActiveChunks) +
             ordered.filterNot { it.active }.take(config.maximumPrefetchChunks)
-        deferredCandidates = ordered.size - allowed.size
+        budgetDeferredCandidates = ordered.size - allowed.size
+        deferredCandidates = budgetDeferredCandidates
         val activeKeys = allowed.filter { it.active }.map { it.key }.toSet()
         entries.values.forEach { it.interested = false }
         entries.entries.toList().forEach { (key, entry) ->
             val desired = allowed.any { it.key == key }
             entry.interested = desired
             if (!desired && entry.state == ChunkMaterializationState.QUEUED) { entry.state = ChunkMaterializationState.CANCELLED; entry.epoch++; cancelledQueued++ }
-            if (!desired && (entry.state == ChunkMaterializationState.ACTIVE || entry.state == ChunkMaterializationState.RESTRICTED)) {
+            if ((!desired || key !in activeKeys) && (entry.state == ChunkMaterializationState.ACTIVE || entry.state == ChunkMaterializationState.RESTRICTED)) {
                 entry.state = if (entry.snapshot != null) ChunkMaterializationState.CACHED else ChunkMaterializationState.UNLOADED
                 entry.snapshot?.let { putCache(key, it) }
             }
@@ -219,6 +229,7 @@ class ChunkStreamingManager(
         }
         if (running != null && entries[running]?.interested == false) { obsoleteRunning++; entries[running]?.epoch = (entries[running]?.epoch ?: 0) + 1 }
         queue.clear()
+        deferred.clear()
         allowed.forEach { candidate ->
             val existing = entries[candidate.key]
             if (existing != null && existing.state == ChunkMaterializationState.QUEUED) { queue += candidate; return@forEach }
@@ -231,13 +242,45 @@ class ChunkStreamingManager(
                 return@forEach
             }
             cacheMisses++
-            if (queue.size >= config.maximumQueuedRequests) return@forEach
             val e = existing ?: Entry(ChunkMaterializationState.UNLOADED).also { entries[candidate.key] = it }
+            if (queue.size >= config.maximumQueuedRequests) { e.interested = true; deferred[candidate.key] = candidate; return@forEach }
             e.state = ChunkMaterializationState.QUEUED; e.interested = true; e.epoch++; e.queuedAtNanos = candidate.queuedAtNanos
             queue += candidate
         }
         queueHigh = max(queueHigh, queue.size)
+        deferredCandidates = budgetDeferredCandidates + deferred.size
+        reprioritizeQueue()
         dispatchNext()
+    }
+
+    /** Aging changes are applied only at explicit scheduler ticks, then the heap is rebuilt. */
+    private fun reprioritizeQueue() {
+        val now = System.nanoTime()
+        val queued = queue.toList().map { candidate ->
+            candidate.copy(agingRank = ((now - candidate.queuedAtNanos) / TimeUnit.SECONDS.toNanos(5)).toInt().coerceIn(0, 6))
+        }
+        queue.clear(); queue.addAll(queued)
+        deferred.replaceAll { _, candidate ->
+            candidate.copy(agingRank = ((now - candidate.queuedAtNanos) / TimeUnit.SECONDS.toNanos(5)).toInt().coerceIn(0, 6))
+        }
+    }
+
+    /** Promotes bounded deferred work whenever capacity opens, without requiring a new camera update. */
+    private fun refillQueue() {
+        if (closed || deferred.isEmpty()) return
+        val iterator = deferred.entries.iterator()
+        while (queue.size < config.maximumQueuedRequests && iterator.hasNext()) {
+            val (key, candidate) = iterator.next()
+            iterator.remove()
+            val entry = entries[key] ?: continue
+            if (!entry.interested || entry.state !in setOf(ChunkMaterializationState.UNLOADED, ChunkMaterializationState.CANCELLED)) continue
+            entry.state = ChunkMaterializationState.QUEUED
+            entry.epoch++
+            entry.queuedAtNanos = candidate.queuedAtNanos
+            queue += candidate
+        }
+        deferredCandidates = budgetDeferredCandidates + deferred.size
+        queueHigh = max(queueHigh, queue.size)
     }
 
     private fun dispatchNext() {
@@ -250,9 +293,14 @@ class ChunkStreamingManager(
         try {
             worker.execute {
                 val start = System.nanoTime()
-                try { completions.put(Completion(candidate.key, epoch, generator.generate(candidate.key.chunk), null, System.nanoTime() - start)) }
-                catch (t: Throwable) { completions.put(Completion(candidate.key, epoch, null, t, System.nanoTime() - start)) }
-                synchronized(lock) { if (!closed) dispatchNext() }
+                var snapshot: ExperimentalChunkSnapshot? = null
+                var error: Throwable? = null
+                try { snapshot = generator.generate(candidate.key.chunk) } catch (t: Throwable) { error = t }
+                val elapsed = System.nanoTime() - start
+                val providerStatistics = try { generator.providerCacheStatistics() } catch (_: Throwable) { null }
+                try { completions.put(Completion(candidate.key, epoch, snapshot, error, elapsed, providerStatistics)) }
+                catch (_: InterruptedException) { Thread.currentThread().interrupt() }
+                synchronized(lock) { if (!closed) { reprioritizeQueue(); refillQueue(); dispatchNext() } }
             }
         } catch (e: RuntimeException) { running = null; entry.state = ChunkMaterializationState.FAILED; entry.failure = e.message; failed++ }
     }
@@ -261,12 +309,15 @@ class ChunkStreamingManager(
         generator.authoritativeContextRevision(), "square:${config.chunkSizeM}m@0,0", chunk,
         config.sampleSpacingM, config.spatialContractVersion, config.generationRevision, profile)
     private fun candidateOrder() = compareByDescending<Candidate> { it.active }
-        .thenByDescending { it.priority + ((System.nanoTime() - it.queuedAtNanos) / TimeUnit.SECONDS.toNanos(5)).toInt().coerceAtMost(6) }
+        .thenByDescending { it.priority + it.agingRank }
+        .thenBy { it.queuedAtNanos }
         .thenBy { it.distance }.thenBy { it.tie }
     private fun generatorWorldId() = generator.identityContext().first
     private fun generatorConfigurationId() = generator.identityContext().second
     private fun isActive(chunk: ChunkKey): Boolean = interests.values.any { interest ->
-        val cx = floor(interest.position.xMeters / config.chunkSizeM).toLong(); val cy = floor(interest.position.yMeters / config.chunkSizeM).toLong()
+        val lastChunk = kotlin.math.ceil(config.worldExtentM / config.chunkSizeM).toLong() - 1
+        val cx = floor(interest.position.xMeters / config.chunkSizeM).toLong().coerceAtMost(lastChunk)
+        val cy = floor(interest.position.yMeters / config.chunkSizeM).toLong().coerceAtMost(lastChunk)
         kotlin.math.abs(chunk.x - cx) <= interest.activeRadiusChunks && kotlin.math.abs(chunk.y - cy) <= interest.activeRadiusChunks
     }
     private fun isSuitableForGameplay(snapshot: ExperimentalChunkSnapshot) = snapshot.gameplaySuitability == SpatialGameplaySuitability.EXPERIMENTAL_BASELINE_ONLY
@@ -295,15 +346,26 @@ class ChunkStreamingManager(
     private fun MaterializationRequestKey.resultKeyStableId(): String = ChunkSpatialIdentity(worldId, configurationId, chunk, partitionId = partitionId).stableId
     private fun Completion.resultKey() = key.resultKeyStableId()
     private fun checkOpen() = check(!closed) { "Chunk streaming manager is closed" }
+    /** Initiates cancellation without waiting for a possibly noninterruptible source generation. */
     override fun close() {
         synchronized(lock) {
             if (closed) return
             closed = true; queue.clear(); interests.clear()
+            deferred.clear()
+            entries.values.forEach { entry ->
+                if (entry.state == ChunkMaterializationState.QUEUED) entry.state = ChunkMaterializationState.CANCELLED
+                if (entry.state == ChunkMaterializationState.ACTIVE || entry.state == ChunkMaterializationState.RESTRICTED) {
+                    entry.state = ChunkMaterializationState.CACHED
+                }
+            }
             running?.let { key -> entries[key]?.let { it.interested = false; it.epoch++ } }
         }
         worker.shutdown()
-        if (!worker.awaitTermination(5, TimeUnit.SECONDS)) worker.shutdownNow()
+        worker.shutdownNow()
     }
+
+    /** Allows an owner outside the render/update thread to observe eventual worker termination. */
+    fun awaitTermination(timeout: Long, unit: TimeUnit): Boolean = worker.awaitTermination(timeout, unit)
 }
 
 private class LinkedHashMapLru<K, V> {
