@@ -8,7 +8,7 @@ Historical verdicts remain unchanged: `PHASE_3A4A_PARTIALLY_QUALIFIED`, `PHASE_3
 
 ## Source revision and changes
 
-Baseline HEAD before work: `a94a59f4210a98d2d388fb6529a57d438dbd8162` (Phase 3B.1 implementation; external package had no final implementation commit). Final implementation revision is recorded in the portable package manifest after commit.
+Baseline HEAD before work: `a94a59f4210a98d2d388fb6529a57d438dbd8162` (Phase 3B.1 implementation; external package had no final implementation commit). Phase 3B.2 implementation commit: `56e4a54954970bf79970a7328700200cc7e7c09c`.
 
 - Provider publishes immutable cache telemetry through `AtomicReference`; application-visible statistics no longer invoke provider telemetry under the streaming lock.
 - Required-to-prefetch transitions release active residency; independent REQUIRED consumers retain shared activation.
