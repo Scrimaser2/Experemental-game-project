@@ -2,8 +2,11 @@
   "phase": "3B.4a.2",
   "verdict": "PHASE_3B4A2_RENDERER_PARTIALLY_ACCEPTED",
   "baseline_commit": "d2d43a809760b3202f8097cddaf4ed2fca02d640",
-  "implementation_commit": "2773efc5995d731f9e1e8a0aad0422e35cb2db5e",
-  "review_package_commit": "a67d687",
+  "implementation_commits": [
+    "2773efc5995d731f9e1e8a0aad0422e35cb2db5e",
+    "79285a04a9bf2ded48dec95e258ec7ee3e93c03a"
+  ],
+  "review_commit": "315d548",
   "checksums_scope": "All files in this report tree except manifest.json itself.",
   "files": [
     {
@@ -18,8 +21,8 @@
     },
     {
       "path": "acceptance-matrix.md",
-      "sha256": "c4cf13336d7c2d65cd3faac9b9bb9fcbc0ba6954b0cf286604112693d5a8fe5a",
-      "bytes": 3196
+      "sha256": "84b174e4b02e17c8027085a0382c60dcfa1e10963eae815b8b4ff4000d6c0b0c",
+      "bytes": 3448
     },
     {
       "path": "architecture-tests/README.md",
@@ -88,8 +91,8 @@
     },
     {
       "path": "phase3b4a2-final-report.md",
-      "sha256": "c2be777a2a4be488cb8c137afea75138ff092feeb252c53dcecb54a99517f05a",
-      "bytes": 3560
+      "sha256": "da0e795b4e13cdcbbc18933cb3adf6b2b5533e48e666d56b3b22ac4c5e8cf477",
+      "bytes": 3781
     },
     {
       "path": "phase3b4a2-performance-comparison.md",
@@ -118,8 +121,8 @@
     },
     {
       "path": "reproduction.md",
-      "sha256": "f92c8e8cfed88ae9f264f3c53563bb9ea4a1b02cc48f8bd5fcaee36b7e10d987",
-      "bytes": 1323
+      "sha256": "47dbd71184bee6bc4e78cbbb1c2ddac6dcd2657d159c67d399df2f0d0c2921b2",
+      "bytes": 1408
     },
     {
       "path": "resource-lifecycle.md",
@@ -162,6 +165,11 @@
       "bytes": 11289
     },
     {
+      "path": "source/TerrainMeshLifecycle.kt",
+      "sha256": "334ebf5d30bce2806d30991d4aecb1af4bd5672d8b2ad575683ea6f6d33afdd8",
+      "bytes": 7902
+    },
+    {
       "path": "source/TerrainOverlayRenderer.kt",
       "sha256": "aa575f1e4d018f91e7cd07390d7261daa34135e058a63264f3cf540647813ff7",
       "bytes": 6144
@@ -188,8 +196,8 @@
     },
     {
       "path": "source/TerrainViewerLauncher.kt",
-      "sha256": "01bd14ec14b1a115d34f9b0ff6d9b4e446e1e3e05eb1862c630a0d19f3269c4f",
-      "bytes": 19814
+      "sha256": "b072d9983bad45a0b3274f27e76a2f81c2fc294b93dafb3fc941450605df56b6",
+      "bytes": 12809
     },
     {
       "path": "static-analysis.md",
@@ -210,6 +218,11 @@
       "path": "tests/TerrainGpuResourceManagerTest.kt",
       "sha256": "d174467bd7000dfaca96c6be981e8099853f1102b530af8c800896f1aea5955c",
       "bytes": 6317
+    },
+    {
+      "path": "tests/TerrainViewerBootstrapTest.kt",
+      "sha256": "c99fda2f567a050b7fb8e031dd1cb9c44c3c0275298a77f17249b0efca2680ee",
+      "bytes": 4550
     },
     {
       "path": "thread-ownership.md",
