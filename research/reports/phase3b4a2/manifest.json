@@ -6,9 +6,10 @@
     "2773efc5995d731f9e1e8a0aad0422e35cb2db5e",
     "79285a04a9bf2ded48dec95e258ec7ee3e93c03a",
     "7955396",
-    "743b520"
+    "743b520",
+    "b91cf92"
   ],
-  "review_commit": "743b520",
+  "review_commit": "b91cf92",
   "checksums_scope": "All files in this report tree except manifest.json itself.",
   "files": [
     {
@@ -18,13 +19,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "80eebd828cf5d30bff07e07018f7ae0687318f8b8335b6df0c48ebb6dd50f9b3",
-      "bytes": 889
+      "sha256": "5ad4e53166b248f5aa572363119204678317b4831fbd7dcc66b87e99021c0dcb",
+      "bytes": 944
     },
     {
       "path": "acceptance-matrix.md",
-      "sha256": "bb2f99b1c75461f2cc43801743266f2e2181d1c4190081b14a1349bc63c45269",
-      "bytes": 4189
+      "sha256": "a6711f23aa01c741484d4df7bc4aedf23040d8c3c3259634d87dc3c6ece20764",
+      "bytes": 4424
     },
     {
       "path": "architecture-tests/README.md",
@@ -83,8 +84,8 @@
     },
     {
       "path": "lifecycle-tests.md",
-      "sha256": "fb1db5be33298fede2a5e789ddd15cbb179dd45de4a06633826aec90bba82a75",
-      "bytes": 3160
+      "sha256": "d9b97e917f1b162b360ca6d242dcb6de5f66ccf7551c5069de2092081d729d7a",
+      "bytes": 3151
     },
     {
       "path": "metrics/performance-comparison.md",
@@ -103,8 +104,8 @@
     },
     {
       "path": "metrics/verification.csv",
-      "sha256": "9d5cd8bea02477a2b2db402f363abe9ec16dc510512155aeb23b2c943a1c624c",
-      "bytes": 919
+      "sha256": "ded2294694070f8246a0fcbbbaa7187fa32c2e6b7019c6f46d071f224375b5ab",
+      "bytes": 1031
     },
     {
       "path": "negative-fixtures/README.md",
@@ -138,8 +139,8 @@
     },
     {
       "path": "phase3b4a2-final-report.md",
-      "sha256": "bee2138c763baa04ca72c9f60674660170d1c2b9939004f0eeb89e994c741bc2",
-      "bytes": 4790
+      "sha256": "32e1409613e94209d6a1fad5c7f70459cfdff087cff45fb560f8f39539d4c40c",
+      "bytes": 5133
     },
     {
       "path": "phase3b4a2-performance-comparison.md",
@@ -148,8 +149,8 @@
     },
     {
       "path": "remaining-debt.md",
-      "sha256": "f752a123caae675bf16939b0b1fb7e090a065f1128c6d731fcbf1e4324925eaa",
-      "bytes": 1439
+      "sha256": "b2e8c1e791922536c6b2cb761b757f78c20c4bc17becc0ddc8fac0a13870f767",
+      "bytes": 1478
     },
     {
       "path": "renderer-architecture-after.md",
@@ -168,8 +169,8 @@
     },
     {
       "path": "reproduction.md",
-      "sha256": "1930453e70951597a07cbb9ea8cf9a49da2039c94658d20e9aafe4299972b7d7",
-      "bytes": 2092
+      "sha256": "2452c457d99230ca1c1a16c53db12b7d646b5d3d8bd701a75482392645acfa69",
+      "bytes": 2273
     },
     {
       "path": "resource-lifecycle.md",
@@ -178,8 +179,28 @@
     },
     {
       "path": "screenshots/README.md",
-      "sha256": "b36562499f6f9c8c3c09c0462229ca5e7d0a1d0f3882b4143bceedbbeb788115",
-      "bytes": 340
+      "sha256": "f109235abc797577edb4ab3c7cb49a4b6b9ddecb90063b5311c60b40ab71c5f1",
+      "bytes": 1061
+    },
+    {
+      "path": "screenshots/viewer-movement-lod.png",
+      "sha256": "21c99639dc791becce3f7c020485a9dbddd3da5566e6d08401c1759fdd325f9a",
+      "bytes": 1209104
+    },
+    {
+      "path": "screenshots/viewer-restricted-source.png",
+      "sha256": "0b566ecd3ed1d656ca6c672793f1f3885e34d814f66b6bce00ec86e0a6c211cc",
+      "bytes": 939987
+    },
+    {
+      "path": "screenshots/viewer-steady-resident-terrain.png",
+      "sha256": "703e0f100f43db27ecf079719b27ae997ff436a401d5fff7100e7ff7762aa459",
+      "bytes": 954999
+    },
+    {
+      "path": "screenshots/viewer-teleport-loading.png",
+      "sha256": "7310d16cd284e4c374ecfaaaddf795a629f39d2bfe75eace91fdc9c63d096ffc",
+      "bytes": 653078
     },
     {
       "path": "source/CpuTerrainMeshScheduler.kt",
@@ -283,8 +304,8 @@
     },
     {
       "path": "tests/SpatialInterestControllerTest.kt",
-      "sha256": "9b8850142c3f0d3b7ddfc2231f1e2512985c8eff7288c815dd1574ff82074439",
-      "bytes": 2587
+      "sha256": "a01b1d2035cf724bef5b6c50d982b14b6b26cc18917ab1e3bbc07084cf9ab448",
+      "bytes": 3273
     },
     {
       "path": "tests/TerrainGpuResourceManagerTest.kt",
