@@ -4,7 +4,7 @@ Statuses distinguish direct deterministic coverage from related but incomplete c
 
 | ID | Scenario | Evidence | Status |
 |---|---|---|---|
-| R01 | Stationary initial load after delayed bootstrap | Bootstrap latch test verifies delayed runtime success; SpatialInterestController test verifies first publication while stationary. Not yet one end-to-end screen/runtime integration test. | Partial |
+| R01 | Stationary initial load after delayed bootstrap | End-to-end bootstrap test holds runtime creation, performs updates with no runtime, publishes stationary camera interest after readiness, and observes the first active chunk without movement. | Pass |
 | R02 | Duplicate mesh requests | CpuTerrainMeshScheduler keeps equivalent requests deduplicated until release. | Pass |
 | R03 | Completion queue saturation | Scheduler test fills a one-entry completion queue and verifies bounded backpressure retains both results. | Pass |
 | R04 | GPU upload queue saturation | FairTerrainUploadQueue test rejects overflow explicitly and retains deferred work. | Pass |

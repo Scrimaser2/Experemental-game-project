@@ -4,7 +4,7 @@
 
 PHASE_3B4A2_RENDERER_PARTIALLY_ACCEPTED
 
-The renderer now has an independent GPU resource owner, graphics adapter, terrain renderer components, and a dedicated CPU mesh lifecycle. The screen was reduced from 410 to 213 lines, with composition and spatial-interest policy extracted. The phase remains partially accepted because full integrated R01–R18 lifecycle coverage and graphical acceptance are still incomplete. Paired 15-sample CPU measurements are now available; they are noisy and mixed, with no reliable aggregate speedup or slowdown conclusion.
+The renderer now has an independent GPU resource owner, graphics adapter, terrain renderer components, and a dedicated CPU mesh lifecycle. The screen was reduced from 410 to 213 lines, with composition and spatial-interest policy extracted. The phase remains partially accepted because integrated R02–R18 edge-case coverage and graphical acceptance are still incomplete. Paired 15-sample CPU measurements are now available; they are noisy and mixed, with no reliable aggregate speedup or slowdown conclusion.
 
 ## Revisions
 
@@ -26,7 +26,7 @@ The renderer now has an independent GPU resource owner, graphics adapter, terrai
 ## Verification
 
 - Rendering tests: 20 passed.
-- Desktop tests: 13 passed, including three bootstrap lifecycle tests, graphics-free lifecycle LOD/teleport tests and non-default spatial-interest tests.
+- Desktop tests: 14 passed, including the end-to-end delayed-bootstrap stationary-interest test through first active chunk, late completion and failure tests, graphics-free lifecycle LOD/teleport tests and non-default spatial-interest tests.
 - Final focused command for rendering tests, desktop tests, architectureCheck and Android compile completed successfully (rendering 20 tests, desktop 13 tests; Android SDK XML compatibility warning). Architecture output confirmed ARCH-002/016/017, ARCH-019 and ARCH-022. Android tooling emitted an SDK XML version warning.
 - Scoped Detekt reports no findings in the terrain renderer or viewer components. It still fails on seven existing findings in rendering MenuScreen/TileResolver and four in the separate desktop StreamingDiagnosticLauncher.
 - Required `./gradlew architectureCheck` and `./gradlew check` were run on the final source state. Architecture checks passed; `check` stops at core Detekt with 290 existing findings.

@@ -7,6 +7,11 @@ import com.dungeonMaster.spatial.ChunkConfig
 import com.dungeonMaster.spatial.ChunkKey
 import com.dungeonMaster.spatial.ChunkMaterializer
 import com.dungeonMaster.spatial.ExperimentalChunkSnapshot
+import com.dungeonMaster.spatial.ChunkContentRevision
+import com.dungeonMaster.spatial.ChunkSpatialIdentity
+import com.dungeonMaster.spatial.SpatialBounds
+import com.dungeonMaster.spatial.WorldPosition
+import com.dungeonMaster.geography.RegionId
 import com.dungeonMaster.terrain.TerrainSurfaceConfig
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
@@ -16,14 +21,14 @@ import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 
 class TerrainViewerBootstrapTest {
-    private fun runtime(config: TerrainViewerConfig): TerrainViewerRuntime {
+    private fun runtime(config: TerrainViewerConfig, materializerOverride: ChunkMaterializer? = null): TerrainViewerRuntime {
         val materializer = object : ChunkMaterializer {
             override val config = ChunkConfig(chunkSizeM = config.spatial.chunkSizeM, sampleSpacingM = config.sampleSpacingM)
             override fun identityContext() = "bootstrap-test" to "bootstrap-config"
             override fun generate(key: ChunkKey): ExperimentalChunkSnapshot = error("not used by bootstrap lifecycle test")
         }
         return TerrainViewerRuntime(
-            ChunkStreamingManager(materializer, ChunkStreamingConfig(worldExtentM = config.spatial.worldExtentM,
+            ChunkStreamingManager(materializerOverride ?: materializer, ChunkStreamingConfig(worldExtentM = config.spatial.worldExtentM,
                 chunkSizeM = config.spatial.chunkSizeM, sampleSpacingM = config.sampleSpacingM, maximumPrefetchChunks = 0)),
             CpuTerrainMeshScheduler(config.cpuQueueCapacity, config.completionQueueCapacity, config.cpuOutstandingBytes),
             TerrainSurfaceConfig.forWorldSeed(config.seed), config
@@ -57,6 +62,79 @@ class TerrainViewerBootstrapTest {
         assertNotNull(received)
         received?.close()
         bootstrap.close()
+    }
+
+    @Test
+    fun `stationary observer receives first chunk only after delayed runtime publishes interest`() {
+        val entered = CountDownLatch(1)
+        val releaseBootstrap = CountDownLatch(1)
+        val generationStarted = CountDownLatch(1)
+        val ready = CountDownLatch(1)
+        val cfg = TerrainViewerConfig(
+            spatial = com.dungeonMaster.spatial.WorldSpatialConfig(worldExtentM = 100.0, chunkSizeM = 50),
+            sampleSpacingM = 25,
+            interestRadiusChunks = 0
+        )
+        val materializer = object : ChunkMaterializer {
+            override val config = ChunkConfig(chunkSizeM = 50, sampleSpacingM = 25)
+            override fun identityContext() = "stationary-world" to "stationary-config"
+            override fun generate(key: ChunkKey): ExperimentalChunkSnapshot {
+                generationStarted.countDown()
+                val xs = doubleArrayOf(key.x * 50.0, key.x * 50.0 + 25.0, key.x * 50.0 + 50.0)
+                val zs = doubleArrayOf(key.y * 50.0, key.y * 50.0 + 25.0, key.y * 50.0 + 50.0)
+                val heights = DoubleArray(9) { 0.0 }
+                val region = RegionId(0, 0)
+                return ExperimentalChunkSnapshot(
+                    ChunkSpatialIdentity("stationary-world", "stationary-config", key, partitionId = "square:50m@0,0"),
+                    SpatialBounds(xs.first(), zs.first(), xs.last(), zs.last()), listOf(region), emptyList(),
+                    mapOf(region to "PASS"), 25, heights, heights, 3, 3, xs, zs, List(9) { region },
+                    List(9) { "PASS" }, emptyList(), emptyList(), emptyList(),
+                    ChunkContentRevision("stationary-fixture", emptyList(), "stable")
+                )
+            }
+        }
+        val bootstrap = TerrainViewerBootstrap(config = cfg, createRuntime = { _, config ->
+            entered.countDown()
+            awaitIgnoringInterrupt(releaseBootstrap)
+            runtime(config, materializer)
+        })
+        val runtimeRef = AtomicReference<TerrainViewerRuntime?>()
+        val interest = SpatialInterestController(cfg.spatial, cfg.interestRadiusChunks)
+        val stationaryPosition = WorldPosition(25.0, 25.0)
+        bootstrap.start({ active ->
+            runtimeRef.set(active)
+            interest.publishIfChanged(stationaryPosition) { id, value -> active.streaming.updateInterest(id, value) }
+            ready.countDown()
+        }, { throw AssertionError("Bootstrap failed", it) })
+
+        try {
+            assertTrue(entered.await(3, TimeUnit.SECONDS))
+            // Application updates during bootstrap have no runtime to publish into.
+            repeat(4) { runtimeRef.get()?.let { active ->
+                interest.publishIfChanged(stationaryPosition) { id, value -> active.streaming.updateInterest(id, value) }
+            } }
+            assertNull(runtimeRef.get())
+            releaseBootstrap.countDown()
+            assertTrue(ready.await(3, TimeUnit.SECONDS))
+            val active = requireNotNull(runtimeRef.get())
+            assertTrue(generationStarted.await(3, TimeUnit.SECONDS))
+
+            repeat(4) {
+                interest.publishIfChanged(stationaryPosition) { id, value -> active.streaming.updateInterest(id, value) }
+                active.streaming.update()
+            }
+            val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(3)
+            while (active.streaming.activeChunks().isEmpty() && System.nanoTime() < deadline) {
+                active.streaming.update()
+                Thread.yield()
+            }
+            assertEquals(1, active.streaming.activeChunks().size, active.streaming.lifecycle().toString())
+            assertEquals(ChunkKey(0, 0), active.streaming.activeChunks().single().identity.key)
+        } finally {
+            releaseBootstrap.countDown()
+            runtimeRef.get()?.close()
+            bootstrap.close()
+        }
     }
 
     @Test
