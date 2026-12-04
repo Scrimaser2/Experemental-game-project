@@ -1,24 +1,17 @@
-# Reproduction
+# Reproduction and verification
 
-Repository baseline revision: `d2d43a809760b3202f8097cddaf4ed2fca02d640`.
-
-Focused regression tests:
+From the repository root:
 
 ```bash
-./gradlew :rendering:test --tests 'com.dungeonMaster.terrainresearch.CpuTerrainMeshSchedulerTest' :lwjgl3:test --tests 'com.dungeonMaster.lwjgl3.InterestPublicationTrackerTest' --no-parallel --max-workers=1
-```
-
-Required repository gates:
-
-```bash
-./gradlew architectureCheck
-./gradlew check
-```
-
-Terrain viewer manual graphical procedure:
-
-```bash
+./gradlew :rendering:test :lwjgl3:test --no-parallel --max-workers=1
+./gradlew architectureCheck --no-parallel --max-workers=1
+./gradlew :rendering:detekt -x :core:detekt --no-parallel --max-workers=1
+./gradlew :lwjgl3:detekt -x :rendering:detekt -x :core:detekt --no-parallel --max-workers=1
+./gradlew architectureCheck check --no-parallel --max-workers=1
+./gradlew :android:compileDebugKotlin --no-parallel --max-workers=1
 ./gradlew :lwjgl3:runTerrainViewer
 ```
 
-Leave the observer stationary and verify terrain appears; cross several chunk boundaries, change altitude, exercise NEAR/MEDIUM/FAR LOD, reverse direction rapidly, teleport, inspect restricted source visualization and displayed queue/resource budgets, then close during pending work. Capture genuine screenshots only when graphical observation is available.
+Observed at implementation `2773efc5995d731f9e1e8a0aad0422e35cb2db5e`: rendering 17 tests pass; lwjgl3 5 pass; architectureCheck passes ARCH-002/016/017, ARCH-019 and ARCH-022; scoped Detekt reports no terrain viewer findings but fails on existing unrelated findings; `check` stops at core Detekt (290 findings). Android passed on an earlier run. Graphical command was not run for acceptance and screenshots were not captured.
+
+Manual graphical procedure: start viewer and wait stationary for terrain; cross several chunk boundaries; change altitude; exercise all three LODs; reverse rapidly; teleport; inspect restricted terrain and count/estimated-byte/queue HUD; close while work is pending. Record screenshots and machine/JVM details. Do not interpret absence of observation as a pass.

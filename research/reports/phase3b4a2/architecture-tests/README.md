@@ -1,1 +1,3 @@
-Renderer-specific executable dependency tests are not implemented in this partial phase. Global `architectureCheck` results and its existing rule matrix are summarized in the reports.
+# Renderer scoped architecture checks
+
+Status: not implemented for this checkpoint. The passing repository `architectureCheck` is broader module evidence but does not enforce all renderer ownership rules or negative fixtures. See `architecture-tests.md` and acceptance matrix.

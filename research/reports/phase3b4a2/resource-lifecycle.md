@@ -1,5 +1,7 @@
-# Resource lifecycle status
+# Resource lifecycle checkpoint
 
-CPU mesh jobs remain deduplicated by `TerrainMeshRequestKey` while outstanding. Worker inputs remain immutable values captured at `submit`. Completion publication now checks scheduler closure and cannot publish after close, even if the build function ignores interruption. `close()` remains non-blocking; termination can be observed through `workerTerminated()` or awaited with a caller-provided timeout.
+CPU scheduling uses `CpuTerrainMeshScheduler`: requests are deduplicated until caller release, queue/completion storage is bounded, outstanding byte estimates are reserved, worker inputs capture snapshot and surface, and closed schedulers do not publish late results. A non-interruptible worker may outlive close; termination is observable, not assumed.
 
-GPU lifecycle remains screen-owned and is not accepted. The existing budget calculation still does not account for temporary old/new LOD overlap. No GPU fake-device lifecycle suite or resource admission reservation model has been added in this partial implementation.
+GPU handles are owned by `TerrainGpuResourceManager`. It reserves count and estimated bytes before calling the device, includes resident plus candidate overlap, can evict caller-approved inactive entries, and returns `ADMITTED`, `DEFERRED`, `PERMANENTLY_INADMISSIBLE`, or `FAILED`. The LibGDX adapter owns Mesh creation, vertex/index upload and partial allocation cleanup. Replacement upload failure retains the old valid LOD in the tested case. Default budget remains 128 handles / 64 MiB estimated bytes and default per-frame upload settings remain 2 / 2 ms.
+
+Limits: estimates are not driver memory measurements; full failure taxonomy, disposal failure matrix, all transition scenarios and all R01–R18 tests are incomplete. Desktop screen still coordinates request epochs and upload queue lifecycle. See test XML/evidence in this package and acceptance matrix.

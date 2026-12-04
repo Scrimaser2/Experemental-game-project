@@ -1,265 +1,156 @@
-
 buildscript {
   repositories {
+    mavenCentral()
     gradlePluginPortal()
+    mavenLocal()
+    google()
+    maven { url = 'https://central.sonatype.com/repository/maven-snapshots/' }
   }
   dependencies {
-    classpath "io.github.fourlastor:construo:2.1.0"
-    if(enableGraalNative == 'true') {
-      classpath "org.graalvm.buildtools.native:org.graalvm.buildtools.native.gradle.plugin:0.9.28"
+    classpath "com.android.tools.build:gradle:8.9.3"
+    classpath "io.freefair.gradle:lombok-plugin:9.5.0"
+    classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion"
+    classpath "dev.detekt:detekt-gradle-plugin:2.0.0-alpha.3"
+
+  }
+}
+
+allprojects {
+  apply plugin: 'eclipse'
+  apply plugin: 'idea'
+
+  // This allows you to "Build and run using IntelliJ IDEA", an option in IDEA's Settings.
+  idea {
+    module {
+      outputDir = file('build/classes/java/main')
+      testOutputDir = file('build/classes/java/test')
     }
   }
 }
-plugins {
-  id "application"
-}
-apply plugin: 'io.github.fourlastor.construo'
-apply plugin: 'org.jetbrains.kotlin.jvm'
 
+configure(subprojects - project(':android')) {
+  apply plugin: 'java-library'
+  apply plugin: 'kotlin'
+  apply plugin: 'io.freefair.lombok'
+  apply plugin: 'dev.detekt'
+  java.sourceCompatibility = 11
 
-import io.github.fourlastor.construo.Target
+  // From https://lyze.dev/2021/04/29/libGDX-Internal-Assets-List/
+  // The article can be helpful when using assets.txt in your project.
+  tasks.register('generateAssetList') {
+    inputs.dir("${project.rootDir}/assets/")
+    // projectFolder/assets
+    File assetsFolder = new File("${project.rootDir}/assets/")
+    // projectFolder/assets/assets.txt
+    File assetsFile = new File(assetsFolder, "assets.txt")
+    // delete that file in case we've already created it
+    assetsFile.delete()
 
-sourceSets.main.resources.srcDirs += [ rootProject.file('assets').path ]
-application.mainClass = 'com.dungeonMaster.lwjgl3.Lwjgl3Launcher'
-application.applicationName = appName
-eclipse.project.name = appName + '-lwjgl3'
-java.sourceCompatibility = 11
-java.targetCompatibility = 11
-if (JavaVersion.current().isJava9Compatible()) {
-        compileJava.options.release.set(11)
-}
-kotlin.compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
-
-dependencies {
-  testImplementation "org.junit.jupiter:junit-jupiter-api:5.10.1"
-  testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:5.10.1"
-  testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.10.1"
-  implementation "com.badlogicgames.gdx-controllers:gdx-controllers-desktop:$gdxControllersVersion"
-  implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
-  implementation "com.badlogicgames.gdx:gdx-box2d-platform:$gdxVersion:natives-desktop"
-  implementation "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"
-  implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
-  implementation "com.crashinvaders.lml:gdx-autumn-fcs:$lmlVersion"
-  implementation "com.github.MrStahlfelge.gdx-websockets:common:$websocketVersion"
-  implementation "com.github.crykn.guacamole:gdx-desktop:$guacamoleVersion"
-  implementation "com.github.tommyettinger:formic:$formicVersion"
-  implementation "de.golfgl.gdxcontrollerutils:gdx-controllers-jamepad:$controllerUtilsVersion"
-  implementation project(':rendering')
-  implementation("com.badlogicgames.gdx:gdx-tools:$gdxVersion"){exclude group: 'com.badlogicgames.gdx', module: 'gdx-backend-lwjgl'}
-
-  if(enableGraalNative == 'true') {
-    implementation "io.github.berstanio:gdx-svmhelper-backend-lwjgl3:$graalHelperVersion"
-      implementation "io.github.berstanio:gdx-svmhelper-extension-box2d:$graalHelperVersion"
-      implementation "io.github.berstanio:gdx-svmhelper-extension-freetype:$graalHelperVersion"
-
+    // iterate through all files inside that folder
+    // convert it to a relative path
+    // and append it to the file assets.txt
+    fileTree(assetsFolder).collect { assetsFolder.relativePath(it) }.sort().each {
+      assetsFile.append(it + "\n")
+    }
   }
-  // Forces LWJGL3 to use at least $lwjgl3Version, currently 3.4.1, to avoid problems on Java 25 and up.
-  constraints{
-    implementation("org.lwjgl:lwjgl:$lwjgl3Version")
-    implementation("org.lwjgl:lwjgl-glfw:$lwjgl3Version")
-    implementation("org.lwjgl:lwjgl-jemalloc:$lwjgl3Version")
-    implementation("org.lwjgl:lwjgl-openal:$lwjgl3Version")
-    implementation("org.lwjgl:lwjgl-opengl:$lwjgl3Version")
-    implementation("org.lwjgl:lwjgl-stb:$lwjgl3Version")
+  processResources.dependsOn 'generateAssetList'
+
+  compileJava {
+    options.incremental = true
+  }
+  compileKotlin.compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+  compileTestKotlin.compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+
+  detekt {
+    toolVersion = '2.0.0-alpha.3'
+    source = files('src/main/kotlin', 'src/main/java', 'src/research/kotlin', 'src/research/java')
+    config.setFrom(rootProject.file('docs/architecture/detekt.yml'))
+    baseline = file('detekt-baseline.xml')
+    buildUponDefaultConfig = true
+    ignoreFailures = false
+  }
+  tasks.matching { it.name == 'check' }.configureEach { dependsOn tasks.named('detekt') }
+  
+}
+
+subprojects {
+  version = "$projectVersion"
+  ext.appName = 'Dungeon master'
+  repositories {
+    mavenCentral()
+    // You may want to remove the following line if you have errors downloading dependencies.
+    mavenLocal()
+    maven { url = 'https://central.sonatype.com/repository/maven-snapshots/' }
+    maven { url = 'https://jitpack.io' }
   }
 }
 
-def os = System.properties['os.name'].toLowerCase(Locale.ROOT)
+eclipse.project.name = 'Dungeon master' + '-parent'
 
-run {
-  workingDir = rootProject.file('assets').path
-// You can uncomment the next line if your IDE claims a build failure even when the app closed properly.
-  //setIgnoreExitValue(true)
-  jvmArgs += "--enable-native-access=ALL-UNNAMED"
-  if (os.contains('mac')) jvmArgs += "-XstartOnFirstThread"
-}
-
-tasks.register('runStreamingDiagnostic', JavaExec) {
+tasks.register('architectureCheck') {
   group = 'verification'
-  description = 'Launches the opt-in Phase 3B.1 chunk streaming diagnostic.'
-  dependsOn classes
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.lwjgl3.StreamingDiagnosticLauncher'
-  workingDir = rootProject.file('assets').path
-  jvmArgs += '--enable-native-access=ALL-UNNAMED'
-  if (os.contains('mac')) jvmArgs += '-XstartOnFirstThread'
-}
-
-tasks.register('runTerrainViewer', JavaExec) {
-  group = 'verification'
-  description = 'Launches the opt-in Phase 3B.2 streamed 3D terrain viewer.'
-  dependsOn classes
-  classpath = sourceSets.main.runtimeClasspath
-  mainClass = 'com.dungeonMaster.lwjgl3.TerrainViewerLauncher'
-  workingDir = rootProject.file('assets').path
-  jvmArgs += '--enable-native-access=ALL-UNNAMED'
-  if (os.contains('mac')) jvmArgs += '-XstartOnFirstThread'
-}
-
-tasks.register('generateTerrainAtlas', JavaExec) {
-  group = 'assets'
-  description = 'Generates the procedural pixel-art terrain atlas and its metadata.'
-  dependsOn ':research:classes'
-  classpath = project(':research').sourceSets.main.runtimeClasspath
-  mainClass.set('com.dungeonMaster.TerrainAtlasGenerator')
-  args rootProject.file('assets/sprites').absolutePath
-}
-
-tasks.register('generateTerrainAssetDiagnostics', JavaExec) {
-  group = 'verification'
-  description = 'Render the reference terrain seed on CPU with old and new atlases.'
-  dependsOn ':research:classes'
-  classpath = project(':research').sourceSets.main.runtimeClasspath
-  mainClass.set('com.dungeonMaster.generation.TerrainAssetDiagnostics')
-  args rootProject.projectDir.absolutePath
-}
-
-jar {
-// sets the name of the .jar file this produces to the name of the game or app, with the version after.
-  archiveFileName.set("${appName}-${projectVersion}.jar")
-// the duplicatesStrategy matters starting in Gradle 7.0; this setting works.
-  duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-  dependsOn configurations.runtimeClasspath
-  from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
-// these "exclude" lines remove some unnecessary duplicate files in the output JAR.
-  exclude('META-INF/INDEX.LIST', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA')
-  dependencies {
-    exclude('META-INF/INDEX.LIST', 'META-INF/maven/**')
-  }
-// setting the manifest makes the JAR runnable.
-// enabling native access helps avoid a warning when Java 24 or later runs the JAR.
-// setting Multi-Release to true allows LWJGL3 to use different classes on recent Java versions.
-  manifest {
-    attributes 'Main-Class': application.mainClass, 'Enable-Native-Access': 'ALL-UNNAMED', 'Multi-Release': 'true'
-  }
-// this last step may help on some OSes that need extra instruction to make runnable JARs.
+  description = 'Checks module direction, framework isolation, and repository layout.'
+  dependsOn ':core:classes'
   doLast {
-    file(archiveFile).setExecutable(true, false)
-  }
-}
-
-// Builds a JAR that only includes the files needed to run on macOS, not Windows or Linux.
-// The file size for a Mac-only JAR is about 7MB smaller than a cross-platform JAR.
-tasks.register("jarMac") {
-  dependsOn("jar")
-  group("build")
-  jar.archiveFileName.set("${appName}-${projectVersion}-mac.jar")
-  jar.exclude("windows/x86/**", "windows/x64/**", "linux/arm32/**", "linux/arm64/**", "linux/x64/**", "**/*.dll", "**/*.so",
-    'META-INF/INDEX.LIST', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA')
-  dependencies {
-    jar.exclude("windows/x86/**", "windows/x64/**", "linux/arm32/**", "linux/arm64/**", "linux/x64/**",
-      'META-INF/INDEX.LIST', 'META-INF/maven/**')
-  }
-}
-
-// Builds a JAR that only includes the files needed to run on Linux, not Windows or macOS.
-// The file size for a Linux-only JAR is about 5MB smaller than a cross-platform JAR.
-tasks.register("jarLinux") {
-  dependsOn("jar")
-  group("build")
-  jar.archiveFileName.set("${appName}-${projectVersion}-linux.jar")
-  jar.exclude("windows/x86/**", "windows/x64/**", "macos/arm64/**", "macos/x64/**", "**/*.dll", "**/*.dylib",
-    'META-INF/INDEX.LIST', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA')
-  dependencies {
-    jar.exclude("windows/x86/**", "windows/x64/**", "macos/arm64/**", "macos/x64/**",
-      'META-INF/INDEX.LIST', 'META-INF/maven/**')
-  }
-}
-
-// Builds a JAR that only includes the files needed to run on Windows, not Linux or macOS.
-// The file size for a Windows-only JAR is about 6MB smaller than a cross-platform JAR.
-tasks.register("jarWin") {
-  dependsOn("jar")
-  group("build")
-  jar.archiveFileName.set("${appName}-${projectVersion}-win.jar")
-  jar.exclude("macos/arm64/**", "macos/x64/**", "linux/arm32/**", "linux/arm64/**", "linux/x64/**", "**/*.dylib", "**/*.so",
-    'META-INF/INDEX.LIST', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA')
-  dependencies {
-    jar.exclude("macos/arm64/**", "macos/x64/**", "linux/arm32/**", "linux/arm64/**", "linux/x64/**",
-      'META-INF/INDEX.LIST', 'META-INF/maven/**')
-  }
-}
-
-construo {
-  // name of the executable
-  name.set(appName)
-  // human-readable name, used for example in the `.app` name for macOS
-  humanName.set(appName)
-  jlink {
-    guessModulesFromJar.set(false)
-    // You may need to add more modules, as needed.
-    modules.addAll("java.base", "java.management", "java.desktop", "jdk.unsupported")
-  }
-
-  targets.configure {
-    register("linuxX64", Target.Linux) {
-      architecture.set(Target.Architecture.X86_64)
-      jdkUrl.set("https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.10%2B7/OpenJDK21U-jdk_x64_linux_hotspot_21.0.10_7.tar.gz")
-      // Linux does not currently have a way to set the icon on the executable
-    }
-    register("macM1", Target.MacOs) {
-      architecture.set(Target.Architecture.AARCH64)
-      jdkUrl.set("https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.10%2B7/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.10_7.tar.gz")
-      // macOS needs an identifier
-      identifier.set("com.dungeonMaster." + appName)
-      // Optional: icon for macOS, as an ICNS file
-      macIcon.set(project.file("icons/logo.icns"))
-    }
-    register("macX64", Target.MacOs) {
-      architecture.set(Target.Architecture.X86_64)
-      jdkUrl.set("https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.10%2B7/OpenJDK21U-jdk_x64_mac_hotspot_21.0.10_7.tar.gz")
-      // macOS needs an identifier
-      identifier.set("com.dungeonMaster." + appName)
-      // Optional: icon for macOS, as an ICNS file
-      macIcon.set(project.file("icons/logo.icns"))
-    }
-    register("winX64", Target.Windows) {
-      architecture.set(Target.Architecture.X86_64)
-      // Optional: icon for Windows, as a PNG
-      icon.set(project.file("icons/logo.png"))
-      jdkUrl.set("https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.10%2B7/OpenJDK21U-jdk_x64_windows_hotspot_21.0.10_7.zip")
-      // Uncomment the next line to show a console when the game runs, to print messages.
-      //useConsole.set(true)
-    }
-  }
-}
-
-// Equivalent to the jar task; here for compatibility with gdx-setup.
-tasks.register('dist') {
-  dependsOn 'jar'
-}
-
-distributions {
-  main {
-    contents {
-      into('libs') {
-        project.configurations.runtimeClasspath.files.findAll { file ->
-          file.getName() != project.tasks.jar.outputs.files.singleFile.name
-        }.each { file ->
-          exclude file.name
-        }
+    def allowed = [core: [], rendering: ['core'], research: ['core', 'rendering'], lwjgl3: ['core', 'rendering'], android: ['core', 'rendering']]
+    allowed.each { name, targets ->
+      def project = project(":" + name)
+      def productionConfigurations = project.configurations.findAll { configuration ->
+        configuration.name in ['compileClasspath', 'runtimeClasspath', 'debugCompileClasspath', 'releaseCompileClasspath',
+                               'debugRuntimeClasspath', 'releaseRuntimeClasspath']
       }
+      if (productionConfigurations.isEmpty()) throw new GradleException("ARCH-019 no production classpath found for :${name}")
+      def edges = productionConfigurations.collectMany { configuration ->
+        configuration.allDependencies.withType(ProjectDependency).collect { dependency -> dependency.path.replace(':', '') }
+      }.unique()
+      def invalid = edges.findAll { !targets.contains(it) }
+      if (invalid) throw new GradleException("ARCH-019 forbidden :${name} project dependencies: ${invalid}; allowed ${targets}")
+      def resolvedProjects = productionConfigurations.collectMany { configuration ->
+        configuration.incoming.resolutionResult.allComponents.collect { component ->
+          component.id instanceof org.gradle.api.artifacts.component.ProjectComponentIdentifier && component.id.projectPath != project.path ? component.id.projectPath.replace(':', '') : null
+        }
+      }.findAll { it }.unique()
+      def forbiddenResolved = resolvedProjects.findAll { !targets.contains(it) }
+      if (forbiddenResolved) throw new GradleException("ARCH-019 forbidden transitive :${name} project components: ${forbiddenResolved}; allowed ${targets}")
     }
+    def coreSources = (fileTree('core/src/main') { include '**/*.kt', '**/*.java' }.files +
+        fileTree('core/src/research') { include '**/*.kt', '**/*.java' }.files).toSet()
+    if (coreSources.isEmpty()) throw new GradleException('ARCH-002 analysis scope is empty')
+    def coreProject = project(':core')
+    def coreConfigurations = ['compileClasspath', 'runtimeClasspath'].collect { coreProject.configurations.getByName(it) }
+    def coreArtifacts = coreConfigurations.collectMany { it.incoming.artifacts.artifacts }.unique { it.file }
+    def graphicsLibraries = coreArtifacts.findAll { artifact ->
+      def id = artifact.id.componentIdentifier
+      id instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier &&
+          (id.group == 'com.badlogicgames.gdx' || id.group.startsWith('org.lwjgl'))
+    }.collect { it.id.componentIdentifier.displayName }.unique()
+    def graphicsClasses = coreArtifacts.findAll { it.file.name.endsWith('.jar') }.findAll { artifact ->
+      def entries = zipTree(artifact.file).matching {
+        include 'com/badlogic/gdx/**', 'org/lwjgl/**', '**/com/badlogic/gdx/**', '**/org/lwjgl/**'
+      }.files
+      !entries.isEmpty()
+    }.collect { it.id.componentIdentifier.displayName }.unique()
+    if (graphicsLibraries || graphicsClasses) throw new GradleException("ARCH-016 forbidden graphics artifacts on core compile/runtime classpaths: modules=${graphicsLibraries}, class entries=${graphicsClasses}")
+    def forbidden = ~/com\.badlogic\.gdx|org\.lwjgl|com\.dungeonMaster\.(lwjgl3|rendering|Main|MenuScreen|WorldMapScreen)/
+    def violations = coreSources.findAll { it.text =~ forbidden }
+    if (violations) throw new GradleException('ARCH-002/016 forbidden framework or presentation references in core: ' + violations.collect { rootDir.toPath().relativize(it.toPath()) })
+    def coreClasses = fileTree('core/build/classes') { include '**/*.class' }.files
+    def bytecodeViolations = coreClasses.findAll { classFile ->
+      def constantPoolText = new String(classFile.bytes, java.nio.charset.StandardCharsets.ISO_8859_1)
+      constantPoolText.contains('com/badlogic/gdx/') || constantPoolText.contains('org/lwjgl/') ||
+          constantPoolText.contains('com/dungeonMaster/lwjgl3/') || constantPoolText.contains('com/dungeonMaster/rendering/')
+    }
+    if (bytecodeViolations) throw new GradleException('ARCH-017 forbidden framework/presentation symbols in core bytecode: ' + bytecodeViolations.collect { rootDir.toPath().relativize(it.toPath()) })
+    def topAllowed = ['.git', '.gradle', '.idea', '.kotlin', '.editorconfig', '.gitattributes', '.gitignore', 'AGENTS.md', 'README.md', 'android', 'assets', 'build', 'build.gradle', 'core', 'docs', 'gradle', 'gradle.properties', 'gradlew', 'gradlew.bat', 'local.properties', 'lwjgl3', 'rendering', 'research', 'settings.gradle', 'tools'] as Set
+    def misplaced = rootDir.listFiles().findAll { !topAllowed.contains(it.name) && it.name != '.DS_Store' }
+    if (misplaced) throw new GradleException('ARCH-022 unclassified repository root entries: ' + misplaced*.name)
+    println "ARCH-002/016/017: ${coreSources.size()} core main+research source files and ${coreClasses.size()} compiled class files scanned; full resolved compile/runtime classpaths and JAR entries have no graphics dependencies."
+    println 'ARCH-019: direct and resolved project components on JVM and Android production compile/runtime classpaths match the declared module direction.'
+    println 'ARCH-022: repository root entries match the layout policy.'
+    println 'ARCH-001..025: per-rule status, executable evidence, and known gaps are recorded in docs/architecture/rule-matrix.md.'
   }
 }
 
-startScripts.dependsOn(':lwjgl3:jar')
-startScripts.classpath = project.tasks.jar.outputs.files
-
-// Helps if debugging on Linux with an Nvidia GPU.
-// This means StartupHelper won't try to restart the JVM, which can prevent debugging.
-// This only applies to Gradle tasks, not main methods debugged when launching a main() method directly.
-// As a more general solution, set the environment variable __GL_THREADED_OPTIMIZATIONS to 0 globally, on Linux
-// machines with Nvidia GPUs where you need to debug LWJGL3 apps and games.
-// You can also set __GL_THREADED_OPTIMIZATIONS to 0 in run configurations, which you would need per main() method.
-// StartupHelper will still restart the JVM to set this environment variable when run as a distributable JAR, which is
-// a good thing for end users. They won't need to ever set the debug-specific environment variable.
-tasks.withType(JavaExec.class).configureEach {
-  environment("__GL_THREADED_OPTIMIZATIONS", 0)
-}
-
-tasks.withType(Test).configureEach { useJUnitPlatform() }
-
-if(enableGraalNative == 'true') {
-  apply from: file("nativeimage.gradle")
+subprojects { p ->
+  p.tasks.matching { it.name == 'check' }.configureEach { dependsOn rootProject.tasks.named('architectureCheck') }
 }

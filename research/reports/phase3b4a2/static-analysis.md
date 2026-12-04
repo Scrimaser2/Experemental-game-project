@@ -1,10 +1,12 @@
-# Static analysis
+# Scoped static analysis
 
-| Scope | Before | After | Status |
-|---|---:|---:|---|
-| rendering Detekt | 10 | 10 | Failed at 10 existing findings; no increase after helper extraction |
-| lwjgl3 Detekt | 13 | 13 | Failed at 13 baseline findings; new tracker has no finding |
-| core Detekt | 290 | 290 | Full `check` failed before downstream tasks |
-| research Detekt | 18 | Not isolated | User-provided historical baseline; current sub-count not separately captured |
+Baseline reported in the phase input: rendering 10 findings; lwjgl3 13; core 290; research 18; Android 0. This checkpoint does not contain a full measured before/after rerun on identical source revisions.
 
-`architectureCheck` emitted successful evidence for ARCH-002/016/017, ARCH-019, and ARCH-022. This does not upgrade the remaining repository-wide rules; see `docs/architecture/rule-matrix.md`.
+Final targeted runs:
+
+- `:rendering:detekt`: 7 findings remain in unrelated `MenuScreen.kt` and `generation/TileResolver.kt`. No terrain renderer findings were emitted.
+- `:lwjgl3:detekt`: 4 findings remain in unrelated `StreamingDiagnosticLauncher.kt`. No terrain viewer component findings were emitted.
+- `check`: failed at `:core:detekt` with 290 existing findings; downstream tasks did not run in that invocation.
+- `architectureCheck`: passed executable checks ARCH-002/016/017, ARCH-019, ARCH-022.
+
+No rules, thresholds or suppressions were changed to obtain these results. The global failure is not renderer acceptance evidence.

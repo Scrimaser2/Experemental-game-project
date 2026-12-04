@@ -1,7 +1,5 @@
 # Phase 3B.4a.2 review package
 
-This package records the repository state and the scoped work performed so far. The phase is **partially accepted**: the bootstrap interest-publication bug and CPU scheduler late-publication defect were addressed with deterministic tests. GPU lifecycle ownership, renderer decomposition, performance comparisons, renderer architecture tests, graphical verification, and the complete review archive are not yet complete.
+This is a partial renderer acceptance checkpoint. See `phase3b4a2-final-report.md` and `acceptance-matrix.md` for precise scope and evidence. Source and tests in this report correspond to implementation commit `2773efc5995d731f9e1e8a0aad0422e35cb2db5e`; baseline is `d2d43a809760b3202f8097cddaf4ed2fca02d640`.
 
-Implementation checkpoint: `c0b9d6adb3ae2af65a3897b0a073f8fece9f89af`.
-
-See `phase3b4a2-final-report.md` and `acceptance-matrix.md` for evidence and outstanding work.
+The GPU owner and renderer adapters are implemented and focused tests pass. CPU lifecycle extraction, scoped architecture negative fixtures, paired performance measurements and graphical acceptance remain outstanding.

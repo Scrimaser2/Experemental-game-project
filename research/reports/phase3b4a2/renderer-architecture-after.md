@@ -1,10 +1,12 @@
-# Renderer architecture after (partial)
+# Renderer architecture after checkpoint
 
-Implemented in this phase:
+- Desktop `TerrainViewerScreen` is 354 lines (baseline 410). It coordinates startup/input/frame work but still owns CPU request epochs, request maps, upload queue progression and several telemetry values; decomposition is incomplete.
+- `TerrainGpuResourceManager<R>` is renderer-framework-free and is the authoritative owner of resident GPU handles, admission reservations, retirement and disposal.
+- `LibGdxTerrainGpuDevice` confines LibGDX Mesh creation, vertex/index upload and partial-failure cleanup to the desktop adapter.
+- `TerrainRenderer` consumes admitted resource views and owns terrain draw submission and visibility/frustum calculations.
+- `TerrainOverlayRenderer` owns diagnostic geometry; `TerrainSurfaceRegistry` owns per-snapshot surface lookup; `TerrainHudFormatter` owns line formatting.
+- `TerrainViewerConfig` is immutable and feeds bootstrap, world spatial dimensions, queue and budget settings.
+- `CpuTerrainMeshScheduler` stays in rendering without desktop application dependencies, captures immutable snapshot/surface inputs and rejects late publication after close.
+- `TerrainMeshBuilder` topology assembly is split into helpers while deterministic traversal and arithmetic are preserved.
 
-- `InterestPublicationTracker` records only after the submission callback returns, and can be invalidated when a runtime is installed.
-- `TerrainViewerScreen.updateInterest()` does not update publication state while `manager` is null; installation invalidates state and submits the current observer interest.
-- CPU scheduler completion publication is now a bounded polling offer guarded by the scheduler close state. A non-interruptible builder that returns after close cannot publish into the completion queue.
-- The scheduler exposes worker termination state and a bounded await method.
-
-Not yet implemented: thin screen/session composition, independent GPU manager/device adapter, strict overlap reservations, transactional LOD replacement, queue starvation policy, extracted renderer/visibility/HUD/telemetry components, and renderer-specific architecture fixtures.
+Remaining scoped architecture tests and dependency negative fixtures are not implemented. Existing `architectureCheck` provides module/classpath checks for the wider repository, not the full renderer ownership contract.
