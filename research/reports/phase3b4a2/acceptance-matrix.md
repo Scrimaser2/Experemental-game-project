@@ -20,5 +20,5 @@
 | Full `check` | Fail, existing debt | Stops at `:core:detekt` with 290 findings. |
 | Android compile | Pass | `:android:compileDebugKotlin` passed in the final focused invocation; SDK emitted XML compatibility warning. |
 | Comparable performance baseline and final samples | Not run | No valid paired measurements; see performance comparison. |
-| Actual graphical smoke test and screenshots | Not run | Manual procedure recorded; no fabricated evidence. |
+| Actual graphical smoke test and screenshots | Not run (environment blocked) | Launch attempted; Mac was locked and GLFW failed in glfwGetMonitorPos with a null monitor before window creation. No screenshots. Manual procedure recorded. |
 | Compact package, integrity, separate exports | Pass | 53 KB archive; unzip integrity passed; previous archive preserved as r1; requested separate exports updated. |

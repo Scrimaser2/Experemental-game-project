@@ -35,7 +35,7 @@ The renderer now has an independent GPU resource owner, graphics adapter, terrai
 
 ## Remaining acceptance gaps
 
-Renderer-specific JVM dependency analysis and executable negative fixtures are not implemented. Bootstrap observer movement and multiple-update race combinations are not tested end to end. Full R01–R18 lifecycle coverage and explicit no-starvation progress tests are incomplete. No comparable five-sample performance run or graphical smoke test/screenshots were captured. See acceptance-matrix.md, remaining-debt.md and reproduction.md.
+Renderer-specific JVM dependency analysis and executable negative fixtures are not implemented. Bootstrap observer movement and multiple-update race combinations are not tested end to end. Full R01–R18 lifecycle coverage and explicit no-starvation progress tests are incomplete. No comparable five-sample performance run or graphical smoke test/screenshots were captured. The requested launch command was attempted, but the Mac was locked; GLFW failed at glfwGetMonitorPos with a null monitor before a viewer window could be observed. See acceptance-matrix.md, remaining-debt.md and reproduction.md.
 
 GPU byte values are estimates, not measured driver memory. No geographic generation, hydrology, collision, or qualification semantics were changed. This renderer verdict does not imply repository-wide architecture acceptance.
 
