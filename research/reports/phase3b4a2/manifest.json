@@ -5,9 +5,10 @@
   "implementation_commits": [
     "2773efc5995d731f9e1e8a0aad0422e35cb2db5e",
     "79285a04a9bf2ded48dec95e258ec7ee3e93c03a",
-    "7955396"
+    "7955396",
+    "743b520"
   ],
-  "review_commit": "0cc9d18",
+  "review_commit": "743b520",
   "checksums_scope": "All files in this report tree except manifest.json itself.",
   "files": [
     {
@@ -22,8 +23,8 @@
     },
     {
       "path": "acceptance-matrix.md",
-      "sha256": "3f12b9bea1bdf2cf53887f820f548dab63df7f00d4dbfe96966ed545344a7a6e",
-      "bytes": 4133
+      "sha256": "bb2f99b1c75461f2cc43801743266f2e2181d1c4190081b14a1349bc63c45269",
+      "bytes": 4189
     },
     {
       "path": "architecture-tests/README.md",
@@ -82,8 +83,8 @@
     },
     {
       "path": "lifecycle-tests.md",
-      "sha256": "2c4b4629b88d80d6ccabf7c81133beb59d87a52c8f61333b0722655cdffe26e9",
-      "bytes": 3158
+      "sha256": "fb1db5be33298fede2a5e789ddd15cbb179dd45de4a06633826aec90bba82a75",
+      "bytes": 3160
     },
     {
       "path": "metrics/performance-comparison.md",
@@ -102,8 +103,8 @@
     },
     {
       "path": "metrics/verification.csv",
-      "sha256": "e67f0212b1e6f3e6fb4720434fe3ae3f83b0450bf879c07553580a70ebfdbb55",
-      "bytes": 864
+      "sha256": "9d5cd8bea02477a2b2db402f363abe9ec16dc510512155aeb23b2c943a1c624c",
+      "bytes": 919
     },
     {
       "path": "negative-fixtures/README.md",
@@ -137,8 +138,8 @@
     },
     {
       "path": "phase3b4a2-final-report.md",
-      "sha256": "dc7ab1b78d99210f45359b56f4ec5cd7afa60b9993184b56f00dd69968d6384e",
-      "bytes": 4707
+      "sha256": "bee2138c763baa04ca72c9f60674660170d1c2b9939004f0eeb89e994c741bc2",
+      "bytes": 4790
     },
     {
       "path": "phase3b4a2-performance-comparison.md",
@@ -147,8 +148,8 @@
     },
     {
       "path": "remaining-debt.md",
-      "sha256": "74b7c3b7373970ac4454643abb5da8ebd523e2219e49d6f633715fa36ec86900",
-      "bytes": 1475
+      "sha256": "f752a123caae675bf16939b0b1fb7e090a065f1128c6d731fcbf1e4324925eaa",
+      "bytes": 1439
     },
     {
       "path": "renderer-architecture-after.md",
@@ -302,8 +303,8 @@
     },
     {
       "path": "tests/TerrainViewerBootstrapTest.kt",
-      "sha256": "c99fda2f567a050b7fb8e031dd1cb9c44c3c0275298a77f17249b0efca2680ee",
-      "bytes": 4550
+      "sha256": "8fe44bcd661d0f928d3522e17982049e596a7d7e4bf3f9b4560e106357d1da63",
+      "bytes": 8763
     },
     {
       "path": "thread-ownership.md",
