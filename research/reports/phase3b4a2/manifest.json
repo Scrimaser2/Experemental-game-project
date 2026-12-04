@@ -17,11 +17,6 @@
       "bytes": 561
     },
     {
-      "path": "README.md.tmp",
-      "sha256": "480e113b1a2e3cf085150ac17f849df4e3316daaaa2c53d79ba7c9f3640c49a4",
-      "bytes": 3398
-    },
-    {
       "path": "acceptance-matrix.md",
       "sha256": "c4cf13336d7c2d65cd3faac9b9bb9fcbc0ba6954b0cf286604112693d5a8fe5a",
       "bytes": 3196
