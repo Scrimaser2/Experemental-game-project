@@ -9,7 +9,7 @@ The renderer now has an independent GPU resource owner, graphics adapter, terrai
 ## Revisions
 
 - Baseline: d2d43a809760b3202f8097cddaf4ed2fca02d640 (actual recorded baseline; the prompt reference revision differs).
-- Implementation commits: 2773efc5995d731f9e1e8a0aad0422e35cb2db5e and 79285a04a9bf2ded48dec95e258ec7ee3e93c03a on codex/phase3b4a2-renderer-lifecycle.
+- Implementation commits: 2773efc5995d731f9e1e8a0aad0422e35cb2db5e, 79285a04a9bf2ded48dec95e258ec7ee3e93c03a, and 7955396 on codex/phase3b4a2-renderer-lifecycle.
 - Earlier partial checkpoint: c0b9d6adb3ae2af65a3897b0a073f8fece9f89af.
 
 ## Implemented
