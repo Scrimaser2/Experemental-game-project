@@ -7,7 +7,7 @@
     "79285a04a9bf2ded48dec95e258ec7ee3e93c03a",
     "7955396"
   ],
-  "review_commit": "7955396",
+  "review_commit": "0cc9d18",
   "checksums_scope": "All files in this report tree except manifest.json itself.",
   "files": [
     {
@@ -22,8 +22,8 @@
     },
     {
       "path": "acceptance-matrix.md",
-      "sha256": "869d2ba6be48803be11b6fbc1bc94b4a6f12bcd7dae7a883bb0c087d3f79acef",
-      "bytes": 4058
+      "sha256": "3f12b9bea1bdf2cf53887f820f548dab63df7f00d4dbfe96966ed545344a7a6e",
+      "bytes": 4133
     },
     {
       "path": "architecture-tests/README.md",
@@ -147,8 +147,8 @@
     },
     {
       "path": "remaining-debt.md",
-      "sha256": "64f4468561c8ff52f003878d59e028c7dfac753b092cbcc7714660662ab2ed4d",
-      "bytes": 1469
+      "sha256": "74b7c3b7373970ac4454643abb5da8ebd523e2219e49d6f633715fa36ec86900",
+      "bytes": 1475
     },
     {
       "path": "renderer-architecture-after.md",
@@ -167,8 +167,8 @@
     },
     {
       "path": "reproduction.md",
-      "sha256": "a21938a06872a62a7c446622912982de33ac9ef63113dc81a8cac5df9f800226",
-      "bytes": 1709
+      "sha256": "1930453e70951597a07cbb9ea8cf9a49da2039c94658d20e9aafe4299972b7d7",
+      "bytes": 2092
     },
     {
       "path": "resource-lifecycle.md",

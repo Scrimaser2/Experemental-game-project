@@ -21,4 +21,4 @@
 | Android compile | Pass | `:android:compileDebugKotlin` passed in the final focused invocation; SDK emitted XML compatibility warning. |
 | Comparable performance baseline and final samples | Partial | Paired 15-sample CPU microbenchmarks recorded on baseline and final tree; noisy mixed medians, with FAR mesh and scheduler submit needing a quieter rerun. No GPU/frame timing. |
 | Actual graphical smoke test and screenshots | Not run (environment blocked) | Launch attempted; Mac was locked and GLFW failed in glfwGetMonitorPos with a null monitor before window creation. No screenshots. Manual procedure recorded. |
-| Compact package, integrity, separate exports | In progress | Rebuild and verify archive and exports after final report/source snapshot refresh. |
+| Compact package, integrity, separate exports | Pass | Current archive is 83,370 bytes; 60 manifest checksums verified and ZIP test passed. Previous compact archives are preserved; separate report exports are refreshed. |
