@@ -84,8 +84,8 @@
     },
     {
       "path": "lifecycle-tests.md",
-      "sha256": "d9b97e917f1b162b360ca6d242dcb6de5f66ccf7551c5069de2092081d729d7a",
-      "bytes": 3151
+      "sha256": "1294907bcfd716fecb0fa2deafee4f4248300c1551e2dc04ccb86ba9b3e27793",
+      "bytes": 3265
     },
     {
       "path": "metrics/performance-comparison.md",
@@ -129,8 +129,8 @@
     },
     {
       "path": "performance-comparison.md",
-      "sha256": "fe396ed816f353905c82464b9181bd63d066715a12631e420e06303732022b12",
-      "bytes": 2796
+      "sha256": "feb1a298a2771ab0f8cc667a994f9d22192bb6c5fdbecfe022e080d2a9114aa5",
+      "bytes": 2854
     },
     {
       "path": "phase3b4a2-acceptance-matrix.md",
@@ -139,13 +139,13 @@
     },
     {
       "path": "phase3b4a2-final-report.md",
-      "sha256": "32e1409613e94209d6a1fad5c7f70459cfdff087cff45fb560f8f39539d4c40c",
-      "bytes": 5133
+      "sha256": "4737feae6745f3021d978b47458967e6feca4dce174c5d82ad5cf9f60c21b04c",
+      "bytes": 5254
     },
     {
       "path": "phase3b4a2-performance-comparison.md",
-      "sha256": "96c417f83e8f9d59a41d78d5a7a0217cb9611083fdc1c438e31df5419892d65b",
-      "bytes": 1018
+      "sha256": "63a9772ead91c83a295046577e2b4db95fd30b9b55e1ac6aea8146a078fa0fd9",
+      "bytes": 399
     },
     {
       "path": "remaining-debt.md",
@@ -174,8 +174,8 @@
     },
     {
       "path": "resource-lifecycle.md",
-      "sha256": "409abd83e3bbafdcd4a8ce3f4a4499608033e31b9138805c5725fc4130615ff7",
-      "bytes": 1254
+      "sha256": "1ac4560b00408896766706e813206f5131849819545b7de1ad8e9992a493f235",
+      "bytes": 1341
     },
     {
       "path": "screenshots/README.md",

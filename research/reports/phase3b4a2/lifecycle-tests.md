@@ -23,4 +23,4 @@ Statuses distinguish direct deterministic coverage from related but incomplete c
 | R17 | Exactly-once resource release | Repeated retire/close tests assert a handle is closed once and disposal count is exact. | Pass |
 | R18 | Non-default resource and spatial configuration | GPU count/byte limits and spatial chunk size are configurable and exercised with alternate values. | Pass |
 
-These tests prove only the transitions named in each row. They do not establish graphics-driver correctness; graphical observation remains separately NOT_RUN due the locked Mac environment.
+These tests prove only the transitions named in each row. They do not establish graphics-driver correctness. Graphical evidence is partial: genuine screenshots show resident terrain, movement/LOD and restricted-source states, but CUA could not bind the LWJGL window to verify every interaction directly.
