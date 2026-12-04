@@ -7,6 +7,7 @@ import com.dungeonMaster.terrain.ReconstructedGameplayTerrainSurface
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicInteger
 
 class CpuTerrainMeshSchedulerTest {
@@ -97,5 +98,34 @@ class CpuTerrainMeshSchedulerTest {
         } finally {
             scheduler.close()
         }
+    }
+
+    @Test fun `non interruptible build cannot publish after close`() {
+        val started = CountDownLatch(1)
+        val finish = CountDownLatch(1)
+        val builderFinished = CountDownLatch(1)
+        val scheduler = CpuTerrainMeshScheduler(build = { source, lod, surface ->
+            started.countDown()
+            var complete = false
+            while (!complete) {
+                try { finish.await(); complete = true } catch (_: InterruptedException) { }
+            }
+            builderFinished.countDown()
+            throw IllegalStateException("completed after close")
+        })
+        val source = snapshot(ChunkKey(7, 8))
+        val key = TerrainMeshRequestKey(source.identity.key, RenderLod.NEAR, "late")
+        assertTrue(scheduler.submit(key, 1, source, ReconstructedGameplayTerrainSurface(source)))
+        assertTrue(started.await(3, TimeUnit.SECONDS))
+        scheduler.close()
+        finish.countDown()
+        assertTrue(builderFinished.await(3, TimeUnit.SECONDS))
+        // The build completed, but executor termination is separately observable and not assumed here.
+        assertNull(scheduler.pollCompleted())
+        assertEquals(0L, scheduler.outstandingByteReservation())
+        assertThrows(IllegalStateException::class.java) {
+            scheduler.submit(key, 2, source, ReconstructedGameplayTerrainSurface(source))
+        }
+        scheduler.close()
     }
 }

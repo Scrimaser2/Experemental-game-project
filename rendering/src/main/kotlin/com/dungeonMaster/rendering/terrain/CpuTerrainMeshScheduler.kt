@@ -64,13 +64,7 @@ class CpuTerrainMeshScheduler(
             } finally {
                 synchronized(lock) { tasks.remove(key) }
             }
-            try {
-                // Back-pressure the worker instead of silently losing completed work when the render thread is busy.
-                completed.put(result)
-            } catch (_: InterruptedException) {
-                Thread.currentThread().interrupt()
-                synchronized(lock) { releaseLocked(key) }
-            }
+            publishCompletion(result)
         }
         tasks[key] = task
         try {
@@ -104,6 +98,21 @@ class CpuTerrainMeshScheduler(
     fun workerQueueSize(): Int = worker.queue.size
     fun completionQueueSize(): Int = completed.size
     fun outstandingByteReservation(): Long = synchronized(lock) { outstandingBytes }
+    /** A non-interruptible build may outlive close; callers can observe that honestly. */
+    fun workerTerminated(): Boolean = worker.isTerminated
+    fun awaitWorkerTermination(timeout: Long, unit: TimeUnit): Boolean = worker.awaitTermination(timeout, unit)
+
+    private fun publishCompletion(result: TerrainMeshBuildResult) {
+        while (true) {
+            val published = synchronized(lock) { !closed && completed.offer(result) }
+            if (published) return
+            if (closed || Thread.currentThread().isInterrupted) {
+                synchronized(lock) { releaseLocked(result.key) }
+                return
+            }
+            try { Thread.sleep(10) } catch (_: InterruptedException) { Thread.currentThread().interrupt() }
+        }
+    }
 
     private fun releaseLocked(key: TerrainMeshRequestKey): Boolean {
         if (!outstanding.remove(key)) return false

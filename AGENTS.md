@@ -17,3 +17,9 @@
 - Do not weaken architecture rules, thresholds, or suppressions to pass verification. Document narrow legacy exceptions with measured evidence and a remediation condition.
 - Run `./gradlew architectureCheck` and `./gradlew check` before reporting architectural completion. Both include mandatory static analysis and architecture verification.
 - Keep modules acyclic and use constructor injection/composition at actual replacement boundaries.
+- Application screens coordinate rendering but do not own resource admission, caching, or GPU lifecycle policy.
+- GPU resources have one authoritative owner; admission reservations include candidate allocations and temporary replacement overlap.
+- Worker tasks capture immutable inputs, and late results cannot reactivate disposed sessions.
+- Equivalent mesh requests remain deduplicated until terminal publication or disposal.
+- Bounded queues must surface, retain, or retry saturation; renderer policies must be testable without graphics initialization.
+- Render LOD changes presentation only and must not change authoritative terrain.

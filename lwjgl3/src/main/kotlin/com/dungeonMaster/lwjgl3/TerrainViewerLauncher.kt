@@ -72,7 +72,7 @@ private class TerrainViewerScreen : ScreenAdapter() {
     private var meshScheduler: CpuTerrainMeshScheduler? = null
     private val uploadQueue = ArrayDeque<TerrainMeshBuildResult>()
     private val resources = LinkedHashMap<ResourceKey, GpuTerrain>(16, .75f, true)
-    private var lastInterestChunk: ChunkKey? = null
+    private val interestPublication = InterestPublicationTracker()
     private var desiredResources: Set<ResourceKey> = emptySet()
     private val terrainSurfaces = HashMap<ChunkKey, GameplayTerrainSurface>()
     private var cullingDisabledFrames = 0L
@@ -114,6 +114,7 @@ private class TerrainViewerScreen : ScreenAdapter() {
                         runtime = createdRuntime
                         manager = createdRuntime.streaming
                         meshScheduler = createdRuntime.meshScheduler
+                        interestPublication.invalidate()
                         updateInterest()
                         startup = "Ready · seed 24301 · visual conditioned-elevation reconstruction"
                     }
@@ -147,10 +148,13 @@ private class TerrainViewerScreen : ScreenAdapter() {
 
     private fun updateInterest() {
         val center = ChunkKey(chunkIndex(worldX), chunkIndex(worldZ))
-        if (center == lastInterestChunk) return
+        if (center == interestPublication.lastPublished) return
         cameraController.invalidateGroundAtPosition()
-        lastInterestChunk = center
-        manager?.updateInterest(centerInterest, SpatialInterest(WorldPosition(worldX, worldZ), 4, 4, prefetchEnabled = false))
+        manager?.let { activeManager ->
+            interestPublication.publishIfChanged(center) {
+                activeManager.updateInterest(centerInterest, SpatialInterest(WorldPosition(worldX, worldZ), 4, 4, prefetchEnabled = false))
+            }
+        }
     }
 
     private fun collectMeshes(streaming: ChunkStreamingManager) {
