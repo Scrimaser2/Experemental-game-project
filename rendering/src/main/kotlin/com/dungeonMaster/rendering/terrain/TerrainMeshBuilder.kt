@@ -43,104 +43,32 @@ object TerrainMeshBuilder {
         val ys = snapshot.sampleYCoordinatesM
         val sourceElevations = snapshot.conditionedElevationM()
         val refined = DoubleArray(sourceElevations.size)
-        val surfaceStatuses = ByteArray(sourceElevations.size)
-        if (snapshot.gameplaySuitability == SpatialGameplaySuitability.EXPERIMENTAL_BASELINE_ONLY)
-            surface.sampleHeightGrid(xs, ys, refined, surfaceStatuses)
-        val elevations = if (snapshot.gameplaySuitability == SpatialGameplaySuitability.EXPERIMENTAL_BASELINE_ONLY)
-            DoubleArray(sourceElevations.size) { index -> if (surfaceStatuses[index] == 0.toByte()) refined[index] else sourceElevations[index] }
-        else sourceElevations
-        val surfaceRestricted = snapshot.gameplaySuitability != SpatialGameplaySuitability.EXPERIMENTAL_BASELINE_ONLY || surfaceStatuses.any { it != 0.toByte() }
+        val statuses = ByteArray(sourceElevations.size)
+        val experimental = snapshot.gameplaySuitability == SpatialGameplaySuitability.EXPERIMENTAL_BASELINE_ONLY
+        if (experimental) surface.sampleHeightGrid(xs, ys, refined, statuses)
+        val elevations = resolveElevations(sourceElevations, refined, statuses, experimental)
+        validateInputs(snapshot, xs, ys, elevations)
+        val restricted = snapshot.gameplaySuitability != SpatialGameplaySuitability.EXPERIMENTAL_BASELINE_ONLY || statuses.any { it != 0.toByte() }
+        val assembly = TerrainMeshAssembly(snapshot, lod, xs, ys, elevations)
+        assembly.buildTopology()
+        val positions = assembly.positions.toFloatArray()
+        val indices = ShortArray(assembly.indices.size) { assembly.indices[it].toShort() }
+        val normals = FloatArray(positions.size)
+        accumulateNormals(positions, indices, normals)
+        return TerrainMeshData(snapshot.identity, surface.contentRevision, lod, positions, normals, assembly.colors.toFloatArray(),
+            indices, snapshot.bounds, assembly.minElevation, assembly.maxElevation, restricted)
+    }
+
+    private fun resolveElevations(source: DoubleArray, refined: DoubleArray, statuses: ByteArray, experimental: Boolean): DoubleArray =
+        if (experimental) DoubleArray(source.size) { i -> if (statuses[i] == 0.toByte()) refined[i] else source[i] } else source
+
+    private fun validateInputs(snapshot: ExperimentalChunkSnapshot, xs: DoubleArray, ys: DoubleArray, elevations: DoubleArray) {
         require(xs.size == snapshot.width && ys.size == snapshot.height && elevations.size == snapshot.width * snapshot.height)
         require(xs.all { it.isFinite() } && ys.all { it.isFinite() } && elevations.all { it.isFinite() })
         require(xs.asList().zipWithNext().all { it.first < it.second } && ys.asList().zipWithNext().all { it.first < it.second })
-
-        val selectedX = selectIndices(xs, lod.stride)
-        val selectedY = selectIndices(ys, lod.stride)
-        val positions = ArrayList<Float>()
-        val normals: FloatArray
-        val colors = ArrayList<Float>()
-        val indices = ArrayList<Int>()
-        val sourceVertices = HashMap<Long, Int>()
-        var minElevation = Double.POSITIVE_INFINITY
-        var maxElevation = Double.NEGATIVE_INFINITY
-        fun vertex(xIndex: Int, yIndex: Int): Int {
-            val sourceKey = yIndex.toLong() * snapshot.width + xIndex
-            sourceVertices[sourceKey]?.let { return it }
-            val source = sourceKey.toInt()
-            val index = positions.size / 3
-            require(index < 65_535) { "Selected Render LOD exceeds unsigned-short index range" }
-            positions += (xs[xIndex] - snapshot.bounds.minX).toFloat()
-            positions += elevations[source].toFloat()
-            positions += (ys[yIndex] - snapshot.bounds.minY).toFloat()
-            val t = ((elevations[source] + 500.0) / 4_000.0).coerceIn(0.0, 1.0).toFloat()
-            colors += 0.12f + t * 0.42f; colors += 0.24f + t * 0.55f; colors += 0.10f + t * 0.35f
-            minElevation = minOf(minElevation, elevations[source]); maxElevation = maxOf(maxElevation, elevations[source])
-            sourceVertices[sourceKey] = index
-            return index
-        }
-        fun triangle(a: Int, b: Int, c: Int) {
-            val ax = positions[a * 3]; val az = positions[a * 3 + 2]
-            val bx = positions[b * 3]; val bz = positions[b * 3 + 2]
-            val cx = positions[c * 3]; val cz = positions[c * 3 + 2]
-            val area = (bx - ax) * (cz - az) - (bz - az) * (cx - ax)
-            if (area <= 0f) { indices += a; indices += b; indices += c }
-            else { indices += a; indices += c; indices += b }
-        }
-        fun cell(x0: Int, y0: Int, x1: Int, y1: Int) {
-            val sw = vertex(x0, y0); val se = vertex(x1, y0); val nw = vertex(x0, y1); val ne = vertex(x1, y1)
-            triangle(sw, nw, se); triangle(se, nw, ne)
-        }
-        fun fan(center: Int, chain: List<Int>) {
-            for (i in 0 until chain.lastIndex) triangle(center, chain[i], chain[i + 1])
-        }
-        if (lod == RenderLod.NEAR || selectedX.size < 3 || selectedY.size < 3) {
-            for (row in 0 until snapshot.height - 1) for (column in 0 until snapshot.width - 1) {
-                cell(column, row, column + 1, row + 1)
-            }
-        } else {
-            // Coarse interior; boundary strips below retain every canonical edge sample,
-            // so adjacent chunks with different Render LODs share identical polylines.
-            for (row in 1 until selectedY.lastIndex - 1) for (column in 1 until selectedX.lastIndex - 1) {
-                cell(selectedX[column], selectedY[row], selectedX[column + 1], selectedY[row + 1])
-            }
-            for (column in 1 until selectedX.lastIndex - 1) {
-                val x0 = selectedX[column]; val x1 = selectedX[column + 1]
-                val bottom = (x0..x1).map { vertex(it, 0) }
-                fan(vertex(x0, selectedY[1]), bottom + vertex(x1, selectedY[1]))
-                val topY = snapshot.height - 1
-                val top = (x0..x1).map { vertex(it, topY) }
-                fan(vertex(x0, selectedY[selectedY.lastIndex - 1]), top + vertex(x1, selectedY[selectedY.lastIndex - 1]))
-            }
-            for (row in 1 until selectedY.lastIndex - 1) {
-                val y0 = selectedY[row]; val y1 = selectedY[row + 1]
-                val west = (y0..y1).map { vertex(0, it) }
-                fan(vertex(selectedX[1], y0), west + vertex(selectedX[1], y1))
-                val eastX = snapshot.width - 1
-                val east = (y0..y1).map { vertex(eastX, it) }
-                fan(vertex(selectedX[selectedX.lastIndex - 1], y0), east + vertex(selectedX[selectedX.lastIndex - 1], y1))
-            }
-            val xW0 = selectedX.first(); val xW1 = selectedX[1]
-            val xE0 = selectedX[selectedX.lastIndex - 1]; val xE1 = selectedX.last()
-            val yS0 = selectedY.first(); val yS1 = selectedY[1]
-            val yN0 = selectedY[selectedY.lastIndex - 1]; val yN1 = selectedY.last()
-            fan(vertex(xW1, yS1), (yS0..yS1).toList().asReversed().map { vertex(xW0, it) } +
-                (xW0 + 1..xW1).map { vertex(it, yS0) })
-            fan(vertex(xE0, yS1), (xE0..xE1).map { vertex(it, yS0) } +
-                (yS0 + 1..yS1).map { vertex(xE1, it) })
-            fan(vertex(xW1, yN0), (yN0..yN1).map { vertex(xW0, it) } +
-                (xW0 + 1..xW1).map { vertex(it, yN1) })
-            fan(vertex(xE0, yN0), (xE0..xE1).map { vertex(it, yN1) } +
-                (yN0 until yN1).toList().asReversed().map { vertex(xE1, it) })
-        }
-        val positionArray = positions.toFloatArray()
-        val indexArray = ShortArray(indices.size) { indices[it].toShort() }
-        val normalArray = FloatArray(positionArray.size)
-        accumulateNormals(positionArray, indexArray, normalArray)
-        return TerrainMeshData(snapshot.identity, surface.contentRevision, lod, positionArray, normalArray, colors.toFloatArray(),
-            indexArray, snapshot.bounds, minElevation, maxElevation, surfaceRestricted)
     }
 
-    private fun selectIndices(coordinates: DoubleArray, stride: Int): IntArray {
+    internal fun selectIndices(coordinates: DoubleArray, stride: Int): IntArray {
         val selected = (coordinates.indices step stride).toMutableList()
         if (selected.last() != coordinates.lastIndex) selected += coordinates.lastIndex
         return selected.toIntArray()
@@ -161,6 +89,113 @@ object TerrainMeshBuilder {
             if (length > 0f) { normals[i] /= length; normals[i + 1] /= length; normals[i + 2] /= length }
             else normals[i + 1] = 1f
         }
+    }
+}
+
+
+private class TerrainMeshAssembly(
+    private val snapshot: ExperimentalChunkSnapshot,
+    private val lod: RenderLod,
+    private val xs: DoubleArray,
+    private val ys: DoubleArray,
+    private val elevations: DoubleArray
+) {
+    private val selectedX = TerrainMeshBuilder.selectIndices(xs, lod.stride)
+    private val selectedY = TerrainMeshBuilder.selectIndices(ys, lod.stride)
+    val positions = ArrayList<Float>()
+    val colors = ArrayList<Float>()
+    val indices = ArrayList<Int>()
+    private val sourceVertices = HashMap<Long, Int>()
+    var minElevation = Double.POSITIVE_INFINITY
+        private set
+    var maxElevation = Double.NEGATIVE_INFINITY
+        private set
+
+    fun buildTopology() {
+        if (lod == RenderLod.NEAR || selectedX.size < 3 || selectedY.size < 3) buildNearTopology()
+        else buildCoarseTopology()
+    }
+
+    private fun buildNearTopology() {
+        for (row in 0 until snapshot.height - 1) for (column in 0 until snapshot.width - 1) {
+            cell(column, row, column + 1, row + 1)
+        }
+    }
+
+    private fun buildCoarseTopology() {
+        for (row in 1 until selectedY.lastIndex - 1) for (column in 1 until selectedX.lastIndex - 1) {
+            cell(selectedX[column], selectedY[row], selectedX[column + 1], selectedY[row + 1])
+        }
+        buildEdgeStrips()
+        buildCornerFans()
+    }
+
+    private fun buildEdgeStrips() {
+        for (column in 1 until selectedX.lastIndex - 1) {
+            val x0 = selectedX[column]; val x1 = selectedX[column + 1]
+            val bottom = (x0..x1).map { vertex(it, 0) }
+            fan(vertex(x0, selectedY[1]), bottom + vertex(x1, selectedY[1]))
+            val topY = snapshot.height - 1
+            val top = (x0..x1).map { vertex(it, topY) }
+            fan(vertex(x0, selectedY[selectedY.lastIndex - 1]), top + vertex(x1, selectedY[selectedY.lastIndex - 1]))
+        }
+        for (row in 1 until selectedY.lastIndex - 1) {
+            val y0 = selectedY[row]; val y1 = selectedY[row + 1]
+            val west = (y0..y1).map { vertex(0, it) }
+            fan(vertex(selectedX[1], y0), west + vertex(selectedX[1], y1))
+            val eastX = snapshot.width - 1
+            val east = (y0..y1).map { vertex(eastX, it) }
+            fan(vertex(selectedX[selectedX.lastIndex - 1], y0), east + vertex(selectedX[selectedX.lastIndex - 1], y1))
+        }
+    }
+
+    private fun buildCornerFans() {
+        val west0 = selectedX.first(); val west1 = selectedX[1]
+        val east0 = selectedX[selectedX.lastIndex - 1]; val east1 = selectedX.last()
+        val south0 = selectedY.first(); val south1 = selectedY[1]
+        val north0 = selectedY[selectedY.lastIndex - 1]; val north1 = selectedY.last()
+        fan(vertex(west1, south1), (south0..south1).toList().asReversed().map { vertex(west0, it) } +
+            (west0 + 1..west1).map { vertex(it, south0) })
+        fan(vertex(east0, south1), (east0..east1).map { vertex(it, south0) } +
+            (south0 + 1..south1).map { vertex(east1, it) })
+        fan(vertex(west1, north0), (north0..north1).map { vertex(west0, it) } +
+            (west0 + 1..west1).map { vertex(it, north1) })
+        fan(vertex(east0, north0), (east0..east1).map { vertex(it, north1) } +
+            (north0 until north1).toList().asReversed().map { vertex(east1, it) })
+    }
+
+    private fun vertex(xIndex: Int, yIndex: Int): Int {
+        val sourceKey = yIndex.toLong() * snapshot.width + xIndex
+        sourceVertices[sourceKey]?.let { return it }
+        val source = sourceKey.toInt()
+        val index = positions.size / 3
+        require(index < 65_535) { "Selected Render LOD exceeds unsigned-short index range" }
+        positions += (xs[xIndex] - snapshot.bounds.minX).toFloat()
+        positions += elevations[source].toFloat()
+        positions += (ys[yIndex] - snapshot.bounds.minY).toFloat()
+        val t = ((elevations[source] + 500.0) / 4_000.0).coerceIn(0.0, 1.0).toFloat()
+        colors += 0.12f + t * 0.42f; colors += 0.24f + t * 0.55f; colors += 0.10f + t * 0.35f
+        minElevation = minOf(minElevation, elevations[source]); maxElevation = maxOf(maxElevation, elevations[source])
+        sourceVertices[sourceKey] = index
+        return index
+    }
+
+    private fun triangle(a: Int, b: Int, c: Int) {
+        val ax = positions[a * 3]; val az = positions[a * 3 + 2]
+        val bx = positions[b * 3]; val bz = positions[b * 3 + 2]
+        val cx = positions[c * 3]; val cz = positions[c * 3 + 2]
+        val area = (bx - ax) * (cz - az) - (bz - az) * (cx - ax)
+        if (area <= 0f) { indices += a; indices += b; indices += c }
+        else { indices += a; indices += c; indices += b }
+    }
+
+    private fun cell(x0: Int, y0: Int, x1: Int, y1: Int) {
+        val sw = vertex(x0, y0); val se = vertex(x1, y0); val nw = vertex(x0, y1); val ne = vertex(x1, y1)
+        triangle(sw, nw, se); triangle(se, nw, ne)
+    }
+
+    private fun fan(center: Int, chain: List<Int>) {
+        for (i in 0 until chain.lastIndex) triangle(center, chain[i], chain[i + 1])
     }
 }
 

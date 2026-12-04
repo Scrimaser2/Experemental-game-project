@@ -13,7 +13,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 internal class TerrainViewerRuntime(
     val streaming: ChunkStreamingManager,
     val meshScheduler: CpuTerrainMeshScheduler,
-    val terrainSurfaceConfig: TerrainSurfaceConfig
+    val terrainSurfaceConfig: TerrainSurfaceConfig,
+    val config: TerrainViewerConfig
 ) : AutoCloseable {
     private val closed = AtomicBoolean()
     override fun close() {
@@ -26,7 +27,8 @@ internal class TerrainViewerRuntime(
 /** Desktop composition root for the opt-in terrain viewer's immutable world context and streaming runtime. */
 internal class TerrainViewerBootstrap(
     private val terrainSurfaceConfig: TerrainSurfaceConfig = TerrainSurfaceConfig.forWorldSeed(24301L),
-    private val createRuntime: (TerrainSurfaceConfig) -> TerrainViewerRuntime = ::createTerrainViewerRuntime
+    private val config: TerrainViewerConfig = TerrainViewerConfig(),
+    private val createRuntime: (TerrainSurfaceConfig, TerrainViewerConfig) -> TerrainViewerRuntime = ::createTerrainViewerRuntime
 ) : AutoCloseable {
     @Volatile private var closed = false
     @Volatile private var worker: Thread? = null
@@ -35,7 +37,7 @@ internal class TerrainViewerBootstrap(
         check(worker == null) { "Terrain viewer bootstrap already started" }
         worker = Thread({
             try {
-                val runtime = createRuntime(terrainSurfaceConfig)
+                val runtime = createRuntime(terrainSurfaceConfig, config)
                 if (closed) runtime.close() else onReady(runtime)
             } catch (failure: Throwable) {
                 if (!closed) onFailure(failure)
@@ -49,16 +51,18 @@ internal class TerrainViewerBootstrap(
     }
 
     private companion object {
-        fun createTerrainViewerRuntime(surfaceConfig: TerrainSurfaceConfig): TerrainViewerRuntime {
-            val provider = CachedRegionalTerrainProvider(seed = 24301L, mapSize = 5_600, cacheCapacity = 8)
-            val contract = L1SpatialContract(provider, "seed:24301", "regional-terrain-v1|250m")
+        fun createTerrainViewerRuntime(surfaceConfig: TerrainSurfaceConfig, config: TerrainViewerConfig): TerrainViewerRuntime {
+            val provider = CachedRegionalTerrainProvider(seed = config.seed, mapSize = config.providerMapSize, cacheCapacity = 8)
+            val contract = L1SpatialContract(provider, "seed:${config.seed}", "regional-terrain-v1|${config.spatial.chunkSizeM}m")
             val generator = ExperimentalChunkGenerator(contract,
-                ChunkConfig(chunkSizeM = 250, sampleSpacingM = 5, algorithmVersion = "experimental-l2-v3",
+                ChunkConfig(chunkSizeM = config.spatial.chunkSizeM, sampleSpacingM = config.sampleSpacingM, algorithmVersion = "experimental-l2-v3",
                     constraintInfluenceRadiusM = surfaceConfig.featureAttenuationRadiusM))
-            val streaming = ChunkStreamingManager(generator, ChunkStreamingConfig(sampleSpacingM = 5,
-                maximumActiveChunks = 81, maximumPrefetchChunks = 0, maximumQueuedRequests = 96,
+            val streaming = ChunkStreamingManager(generator, ChunkStreamingConfig(worldExtentM = config.spatial.worldExtentM,
+                chunkSizeM = config.spatial.chunkSizeM, sampleSpacingM = config.sampleSpacingM,
+                maximumActiveChunks = config.maximumActiveChunks, maximumPrefetchChunks = 0, maximumQueuedRequests = config.maximumQueuedRequests,
                 generationRevision = "experimental-l2-v3"))
-            return TerrainViewerRuntime(streaming, CpuTerrainMeshScheduler(), surfaceConfig)
+            return TerrainViewerRuntime(streaming, CpuTerrainMeshScheduler(config.cpuQueueCapacity,
+                config.completionQueueCapacity, config.cpuOutstandingBytes), surfaceConfig, config)
         }
     }
 }

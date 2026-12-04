@@ -64,8 +64,7 @@ internal class TerrainViewerCameraController {
             Input.Keys.NUM_2 -> { teleport(175_750.0, 304_000.0); return true }
             Input.Keys.NUM_3 -> { teleport(349_500.0, 349_500.0); return true }
             Input.Keys.NUM_4 -> { teleport(10_000.0, 10_000.0); return true }
-            Input.Keys.EQUALS, Input.Keys.PLUS -> if (absoluteElevationMode) absoluteCameraElevationM = (absoluteCameraElevationM - 100.0).coerceAtLeast(-500.0) else cameraHeight = (cameraHeight * .85).coerceAtLeast(20.0)
-            Input.Keys.MINUS -> if (absoluteElevationMode) absoluteCameraElevationM = (absoluteCameraElevationM + 100.0).coerceAtMost(8_000.0) else cameraHeight = (cameraHeight * 1.18).coerceAtMost(4_000.0)
+            Input.Keys.EQUALS, Input.Keys.PLUS, Input.Keys.MINUS -> adjustAltitude(keycode)
             Input.Keys.O -> { absoluteElevationMode = !absoluteElevationMode; absoluteCameraElevationM = cameraElevationM }
             Input.Keys.C -> toggleCulling()
             Input.Keys.HOME -> { reset(); return true }
@@ -75,6 +74,17 @@ internal class TerrainViewerCameraController {
             Input.Keys.F -> pitchDegrees = (pitchDegrees + 3f).coerceIn(-78f, -15f)
         }
         return false
+    }
+
+    private fun adjustAltitude(keycode: Int) {
+        val increase = keycode == Input.Keys.MINUS
+        if (absoluteElevationMode) {
+            absoluteCameraElevationM = if (increase) (absoluteCameraElevationM + 100.0).coerceAtMost(8_000.0)
+            else (absoluteCameraElevationM - 100.0).coerceAtLeast(-500.0)
+        } else {
+            cameraHeight = if (increase) (cameraHeight * 1.18).coerceAtMost(4_000.0)
+            else (cameraHeight * .85).coerceAtLeast(20.0)
+        }
     }
 
     private companion object { const val WORLD_EXTENT_M = 350_000.0 }
