@@ -2,41 +2,41 @@
 
 ## Verdict
 
-`PHASE_3B4A2_RENDERER_PARTIALLY_ACCEPTED`
+PHASE_3B4A2_RENDERER_PARTIALLY_ACCEPTED
 
-This checkpoint includes renderer decomposition and a framework-free GPU resource owner, but the strict phase acceptance criteria are not all met. In particular, CPU upload/request state remains coordinated in the 354-line desktop screen; renderer-specific JVM dependency checks and negative fixtures are absent; comparable performance samples and a graphical smoke test were not captured.
+The renderer now has an independent GPU resource owner, graphics adapter, terrain renderer components, and a dedicated CPU mesh lifecycle. The screen was reduced from 410 to 218 lines. The phase remains partially accepted because renderer-specific dependency checks and negative fixtures, full R01–R18 lifecycle coverage, paired performance measurements, and graphical acceptance are still missing.
 
 ## Revisions
 
-- Baseline: `d2d43a809760b3202f8097cddaf4ed2fca02d640` (recorded actual baseline; prompt reference differs).
-- Implementation: `2773efc5995d731f9e1e8a0aad0422e35cb2db5e` on `codex/phase3b4a2-renderer-lifecycle`.
-- Earlier partial checkpoint: `c0b9d6adb3ae2af65a3897b0a073f8fece9f89af`.
+- Baseline: d2d43a809760b3202f8097cddaf4ed2fca02d640 (actual recorded baseline; the prompt reference revision differs).
+- Implementation commits: 2773efc5995d731f9e1e8a0aad0422e35cb2db5e and 79285a04a9bf2ded48dec95e258ec7ee3e93c03a on codex/phase3b4a2-renderer-lifecycle.
+- Earlier partial checkpoint: c0b9d6adb3ae2af65a3897b0a073f8fece9f89af.
 
 ## Implemented
 
-- Extracted LibGDX mesh allocation/upload into `LibGdxTerrainGpuDevice`; the screen contains no terrain `Mesh` construction or disposal.
-- Added `TerrainGpuResourceManager` with a graphics-thread guard, count/estimated-byte pre-allocation reservations, replacement overlap accounting, admission outcomes, retry-visible upload failure, bounded residency and idempotent close.
-- Added fake-device tests for budget rejection, reservation release, replacement, peak allocation accounting and preserving old geometry after recoverable candidate upload failure.
-- Extracted `TerrainRenderer`, `TerrainOverlayRenderer`, `TerrainSurfaceRegistry`, `TerrainHudFormatter`, and immutable `TerrainViewerConfig`.
-- Kept worker inputs as snapshot/surface values and preserved scheduler deduplication and closed-publication protection.
-- Refactored mesh assembly helpers without changing canonical terrain or LOD semantics.
-- Kept initial interest publication tied to successful manager submission and refreshed it after runtime activation.
+- LibGDX mesh allocation/upload is in LibGdxTerrainGpuDevice; the desktop screen does not construct or dispose terrain Mesh instances.
+- TerrainGpuResourceManager owns residency, disposal, admission and pre-allocation reservations for resident plus candidate count and estimated bytes.
+- TerrainMeshLifecycle owns request epochs, desired LOD requests, CPU completion reconciliation, deduplication coordination, bounded upload attempts, retries and deferred queue progression.
+- TerrainRenderer, TerrainOverlayRenderer, TerrainSurfaceRegistry, TerrainHudFormatter and immutable TerrainViewerConfig separate drawing, overlays, surface access, presentation formatting and settings.
+- Bootstrap late results are closed after disposal; deterministic latch tests cover delayed success, late completion after close and initialization failure.
+- CPU worker inputs capture immutable snapshots and surfaces; late scheduler publication after close is rejected.
+- Mesh assembly helpers were extracted without changing deterministic traversal or canonical terrain semantics.
+- Permanent architecture governance is in AGENTS.md.
 
 ## Verification
 
-- `:rendering:test`: 17 tests passed.
-- `:lwjgl3:test`: 5 tests passed.
-- `architectureCheck`: passed its executable ARCH-002/016/017, ARCH-019, and ARCH-022 checks.
-- `:rendering:detekt`: fails on 7 existing findings in `MenuScreen.kt` and `generation/TileResolver.kt`; no findings were reported in the terrain renderer changes.
-- `:lwjgl3:detekt`: fails on 4 existing findings in the separate `StreamingDiagnosticLauncher.kt`; no findings were reported in terrain viewer application components.
-- `architectureCheck check :android:compileDebugKotlin`: architecture checks passed; `check` stopped at `:core:detekt` with 290 existing findings, so the combined invocation did not reach Android compilation. A previous `:android:compileDebugKotlin` run passed before this checkpoint's desktop-only changes.
-- `git diff --check`: passed before implementation commit.
-- Graphical smoke test and comparative performance run: not performed.
+- Rendering tests: 17 passed.
+- Desktop tests: 8 passed, including three bootstrap lifecycle tests.
+- Final focused command for rendering tests, desktop tests, architectureCheck and Android compile completed successfully. Architecture output confirmed ARCH-002/016/017, ARCH-019 and ARCH-022. Android tooling emitted an SDK XML version warning.
+- Scoped Detekt reports no findings in the terrain renderer or viewer components. It still fails on seven existing findings in rendering MenuScreen/TileResolver and four in the separate desktop StreamingDiagnosticLauncher.
+- Required architectureCheck check was also run. Architecture checks passed; check stops at core Detekt with 290 existing findings.
+- git diff --check passed before each implementation commit.
+- The compact archive was verified with unzip -t; the previous archive was preserved as rpg-architecture-phase3b4a2-compact-r1.zip.
 
-## Limits and next work
+## Remaining acceptance gaps
 
-The GPU owner uses estimated mesh buffer bytes, not measured driver memory. Full transactional policy, all R01–R18 scenarios, bootstrap race matrix, scoped dependency-cycle enforcement with executable negative fixtures, CPU lifecycle extraction, five-sample performance comparison, and graphical observation remain incomplete. See `acceptance-matrix.md`, `remaining-debt.md`, and `reproduction.md`.
+Renderer-specific JVM dependency analysis and executable negative fixtures are not implemented. Bootstrap observer movement and multiple-update race combinations are not tested end to end. Full R01–R18 lifecycle coverage and explicit no-starvation progress tests are incomplete. No comparable five-sample performance run or graphical smoke test/screenshots were captured. See acceptance-matrix.md, remaining-debt.md and reproduction.md.
 
-No geographic generation, hydrology, collision, or qualification semantics were changed. This renderer verdict does not imply repository-wide architecture acceptance.
+GPU byte values are estimates, not measured driver memory. No geographic generation, hydrology, collision, or qualification semantics were changed. This renderer verdict does not imply repository-wide architecture acceptance.
 
-Recommended follow-up after this subsystem is accepted: **Phase 3B.4a.3 — Streaming and Spatial Contract Responsibility Decomposition**. Do not start it as part of this phase.
+After this subsystem is accepted, the recommended next phase is Phase 3B.4a.3 — Streaming and Spatial Contract Responsibility Decomposition. Do not start it as part of this phase.

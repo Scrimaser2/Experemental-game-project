@@ -12,6 +12,6 @@ From the repository root:
 ./gradlew :lwjgl3:runTerrainViewer
 ```
 
-Observed at implementation `2773efc5995d731f9e1e8a0aad0422e35cb2db5e`: rendering 17 tests pass; lwjgl3 5 pass; architectureCheck passes ARCH-002/016/017, ARCH-019 and ARCH-022; scoped Detekt reports no terrain viewer findings but fails on existing unrelated findings; `check` stops at core Detekt (290 findings). Android passed on an earlier run. Graphical command was not run for acceptance and screenshots were not captured.
+Observed at implementation `2773efc5995d731f9e1e8a0aad0422e35cb2db5e`: rendering 17 tests pass; lwjgl3 8 pass (including 3 latch-controlled bootstrap tests); architectureCheck passes ARCH-002/016/017, ARCH-019 and ARCH-022; scoped Detekt reports no terrain viewer findings but fails on existing unrelated findings; `check` stops at core Detekt (290 findings). Android compileDebugKotlin passed in the same final focused invocation. Graphical command was not run for acceptance and screenshots were not captured.
 
 Manual graphical procedure: start viewer and wait stationary for terrain; cross several chunk boundaries; change altitude; exercise all three LODs; reverse rapidly; teleport; inspect restricted terrain and count/estimated-byte/queue HUD; close while work is pending. Record screenshots and machine/JVM details. Do not interpret absence of observation as a pass.
