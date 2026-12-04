@@ -43,4 +43,4 @@ The repository-wide statuses above remain separate. The renderer-specific check 
 | GPU admission policy graphics independence | PASS | jdeps confirms TerrainGpuResourceManager bytecode has no LibGDX references; fake-device unit tests exercise policy without a GL context. | Driver behavior is not covered. |
 | Renderer research isolation | PASS | jdeps checks TerrainRenderer class dependencies for research tooling. | No full renderer package-cycle analysis. |
 | Negative fixture | PASS | Compiled TerrainMeshAllocationFixture deliberately references LibGDX Mesh; the same jdeps analyzer detects it. | Only this ownership violation has an executable negative fixture. |
-| Scoped logical dependency cycles | NOT_ENFORCED | No class graph cycle assertion is implemented. | Add package graph cycle/path fixtures. |
+| Scoped logical dependency cycles | PASS | JDK jdeps builds an explicit renderer production class graph and rejects cycles; a two-node cycle fixture verifies analyzer rejection. | The graph is explicit and must be extended when renderer classes are added. |

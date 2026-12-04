@@ -2,24 +2,25 @@
 
 ## Method
 
-The focused runner was executed on baseline `d2d43a809760b3202f8097cddaf4ed2fca02d640` and the final working tree with the same Java 21.0.6 OpenJDK 64-Bit Server VM, same host, configuration and runner source. Each run used 10 warmups and 15 recorded samples per metric. Mesh workloads build a procedural 250 m chunk at 5 m spacing (51 × 51 vertices), with batches of ten. Nine CPU metrics were recorded, for 135 samples per run. Allocation figures are bytes per operation as estimated by `ThreadMXBean`; async worker allocation is not included where the metric runs on the coordinating thread.
+The focused runner was executed twice on baseline `d2d43a809760b3202f8097cddaf4ed2fca02d640` and twice on the final tree, yielding 30 CPU samples per paired metric (10 warmups and 15 samples in each session). The workload uses a procedural 250 m chunk at 5 m spacing (51 × 51 vertices), with batches of ten mesh builds. All runs used Java 21.0.6 OpenJDK 64-Bit Server VM and the same host/configuration. The host reports arm64 while the JVM reports `Mac OS X x86_64`; core count and RAM were unavailable.
 
-The host reports arm64 while the JVM reports `Mac OS X x86_64`; this appears to be a translated JVM process. Core count and RAM could not be queried under the execution restrictions. These are CPU microbenchmarks, not GPU timings or full frame measurements.
+The final tree also measured the production `TerrainGpuResourceManager` admission path with a fake handle and no GL context: 256 candidates per sample, 15 samples, default limits of 128 handles and 64 MiB estimated bytes. The captured high-water marks were 127 resident + 1 reserved handle and 15,825,408 estimated bytes (about 15.1 MiB). These are estimates, not driver memory measurements. A paired GPU admission result is unavailable because the baseline kept this policy inside its private GL-backed screen.
 
-## Results
+## Paired CPU results
 
-Values are median nanoseconds/op with median absolute deviation (MAD), followed by median allocated bytes/op.
+Values are median nanoseconds/op with median absolute deviation (MAD), followed by median allocated bytes/op. Allocation comes from `ThreadMXBean` on the calling thread; scheduler worker allocations are excluded.
 
-| Metric | Baseline | Final | Interpretation |
+| Metric | Baseline (30 samples) | Final (30 samples) | Observation |
 |---|---:|---:|---|
-| Mesh NEAR | 2,745,058 (MAD 391,012); 3,344,859 B | 1,789,700 (MAD 324,095); 3,136,803 B | Lower time and allocation in this run |
-| Mesh MEDIUM | 1,762,316 (MAD 77,004); 2,134,979 B | 1,749,683 (MAD 701,900); 1,864,390 B | Similar median time, high final dispersion |
-| Mesh FAR | 1,354,862 (MAD 127,000); 1,802,091 B | 2,349,545 (MAD 1,137,317); 1,529,691 B | Higher final median, very high dispersion; needs another run |
-| Surface query | 105,966 (MAD 3,918); 161,827 B | 111,328 (MAD 34,416); 120,835 B | Similar median, lower allocation; final variance high |
-| Render coordination | 8,777 (MAD 285); 4,134 B | 5,227 (MAD 3,822); 4,134 B | Lower median, high final variance |
-| Scheduler submit | 20,458 (MAD 4,417); 1,000 B | 37,834 (MAD 14,375); 1,000 B | Higher final median; investigate in a less noisy environment |
-| Scheduler completion | 1,569,875 (MAD 62,542); 0 B | 1,456,625 (MAD 318,167); 0 B | Lower median, high final variance |
-| Scheduler reported queue wait | 34,250 (MAD 10,333) | 130,042 (MAD 70,292) | Sensitive to worker scheduling; not a controlled latency comparison |
-| Scheduler mesh build | 1,519,375 (MAD 67,000) | 1,213,542 (MAD 247,333) | Lower median, high final variance |
+| Mesh NEAR | 1,696,466 (MAD 558,256); 3,249,814 B | 1,212,272 (MAD 96,340); 3,335,010 B | Faster median; allocation +2.6%, final spread is broad across runs |
+| Mesh MEDIUM | 1,053,398 (MAD 50,412); 1,989,291 B | 967,044 (MAD 104,117); 2,093,259 B | Faster median; allocation +5.2% |
+| Mesh FAR | 886,304 (MAD 38,606); 1,656,371 B | 806,598 (MAD 52,846); 1,760,371 B | Faster median; allocation +6.3% |
+| Surface query | 80,797 (MAD 4,006); 147,491 B | 78,024 (MAD 8,149); 150,550 B | Similar median; allocation +2.1% |
+| Render coordination | 8,192 (MAD 2,198); 4,134 B | 5,320 (MAD 596); 4,134 B | Lower final median |
+| Scheduler submit | 21,896 (MAD 6,354); 1,000 B | 17,062 (MAD 5,688); 1,000 B | Lower final median |
+| Scheduler completion | 972,272 (MAD 61,874) | 982,333 (MAD 38,020) | Similar; median difference is within dispersion |
+| Scheduler reported queue wait | 46,271 (MAD 17,042) | 35,166 (MAD 9,250) | Worker-scheduling sensitive; lower final median |
+| Scheduler mesh build | 922,354 (MAD 41,354) | 937,084 (MAD 43,625) | Similar; median difference is within dispersion |
+| GPU admission accounting (final-only, 15 samples) | Not comparable | 1,200 (MAD 32); 336 B/op | Production owner with fake resource device; 127+1 peak count, 15,825,408 estimated-byte peak |
 
-The distributions are noisy and mixed: the NEAR mesh workload improved, while FAR mesh and submission medians increased. With 15 samples and overlapping/high MADs, this is not enough evidence to claim a significant regression or a general speedup. The complete raw records are in `metrics/phase3b4a2-renderer-{baseline,final}.csv`. GPU admission accounting is not timed because the runner has no graphics context; it reports CPU allocation/accounting boundaries only. Graphical smoke evidence is partial; see `screenshots/README.md` and acceptance-matrix.md.
+The repeated run did not reproduce the earlier FAR mesh or scheduler-submit slowdown. Paired CPU timing medians are equal to or faster in the final tree except for small scheduler completion/build differences within MAD. Mesh allocation medians are 2.6–6.3% higher; the final allocation samples vary more between runs, so this remains an unresolved modest allocation increase rather than a claimed speedup. True GPU timing and total frame timing are not measured. Raw samples are in `metrics/phase3b4a2-renderer-{baseline,final}.csv`.

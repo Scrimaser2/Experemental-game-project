@@ -4,4 +4,4 @@ This is a partial renderer acceptance checkpoint. See phase3b4a2-final-report.md
 
 Implemented: GPU owner/device boundary, generic graphics-free mesh lifecycle, fair bounded upload queue, spatial interest controller, composition root, terrain draw/overlay/surface/HUD extraction, jdeps architecture gate with Mesh and cycle negative fixtures, deterministic scheduler/bootstrap/lifecycle tests.
 
-Still incomplete: integrated R02–R18 edge-case lifecycle coverage and full graphical interaction coverage. Paired CPU measurements and genuine user-supplied GUI screenshots are included; measurements are mixed/noisy, and native CUA could not bind the LWJGL window.
+Still incomplete: broader retry/disposal failure-taxonomy coverage and complete graphical interaction coverage. Paired CPU measurements and genuine user-supplied GUI screenshots are included; measurements are mixed/noisy, and native CUA could not bind the LWJGL window.

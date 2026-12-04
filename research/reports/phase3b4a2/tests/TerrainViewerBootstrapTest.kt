@@ -138,6 +138,34 @@ class TerrainViewerBootstrapTest {
     }
 
     @Test
+    fun `runtime replacement republishes the same center and retires the previous runtime`() {
+        val cfg = TerrainViewerConfig(
+            spatial = com.dungeonMaster.spatial.WorldSpatialConfig(worldExtentM = 100.0, chunkSizeM = 50),
+            sampleSpacingM = 25,
+            interestRadiusChunks = 0
+        )
+        val controller = SpatialInterestController(cfg.spatial, cfg.interestRadiusChunks)
+        val position = WorldPosition(25.0, 25.0)
+        val activation = TerrainViewerRuntimeActivation<TerrainViewerRuntime>(controller::invalidate) { active ->
+            assertTrue(controller.publishIfChanged(position) { id, interest -> active.streaming.updateInterest(id, interest) })
+        }
+        val first = runtime(cfg)
+        val replacement = runtime(cfg)
+
+        try {
+            activation.activate(first)
+            assertEquals(1, first.streaming.lifecycle().size)
+            activation.activate(replacement)
+            assertTrue(first.meshScheduler.awaitWorkerTermination(3, TimeUnit.SECONDS))
+            assertEquals(1, replacement.streaming.lifecycle().size)
+            assertTrue(replacement.streaming.lifecycle().single().key.chunk == ChunkKey(0, 0))
+        } finally {
+            activation.close()
+        }
+        assertTrue(replacement.meshScheduler.awaitWorkerTermination(3, TimeUnit.SECONDS))
+    }
+
+    @Test
     fun `dispose before delayed bootstrap completion closes late runtime and never activates it`() {
         val entered = CountDownLatch(1)
         val release = CountDownLatch(1)

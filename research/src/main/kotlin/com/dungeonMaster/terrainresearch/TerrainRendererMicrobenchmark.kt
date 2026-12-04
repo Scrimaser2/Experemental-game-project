@@ -6,6 +6,10 @@ import com.dungeonMaster.rendering.terrain.RenderLodSelector
 import com.dungeonMaster.rendering.terrain.TerrainMeshBuilder
 import com.dungeonMaster.rendering.terrain.TerrainMeshRequestKey
 import com.dungeonMaster.rendering.terrain.TerrainMeshBuildResult
+import com.dungeonMaster.rendering.terrain.TerrainGpuBudget
+import com.dungeonMaster.rendering.terrain.TerrainGpuDevice
+import com.dungeonMaster.rendering.terrain.TerrainGpuResourceManager
+import com.dungeonMaster.rendering.terrain.TerrainGpuAdmission
 import com.dungeonMaster.rendering.terrain.cameraRelativePosition
 import com.dungeonMaster.runtime.terrain.CachedRegionalTerrainProvider
 import com.dungeonMaster.spatial.*
@@ -21,6 +25,7 @@ import kotlin.system.measureNanoTime
 object TerrainRendererMicrobenchmark {
     private data class Measurement(val metric: String, val sample: Int, val nanos: Long, val bytes: Long, val operations: Int)
     private val measurements = ArrayList<Measurement>()
+    private val metadata = ArrayList<String>()
     @Volatile private var sink = 0.0
 
     @JvmStatic fun main(args: Array<String>) {
@@ -33,6 +38,7 @@ object TerrainRendererMicrobenchmark {
         benchmarkQueries(surface, snapshot.bounds, warmups, samples)
         benchmarkCoordination(warmups, samples)
         benchmarkScheduler(snapshot, surface, warmups, samples)
+        benchmarkGpuAdmission(snapshot, surface, warmups, samples)
         writeResults(warmups, samples)
     }
 
@@ -107,6 +113,55 @@ object TerrainRendererMicrobenchmark {
         }
     }
 
+    private class BenchmarkGpuHandle : AutoCloseable {
+        override fun close() = Unit
+    }
+
+    /** Measures the live resource owner's admission/accounting path without initializing a GL context. */
+    private fun benchmarkGpuAdmission(snapshot: ExperimentalChunkSnapshot, surface: ReconstructedGameplayTerrainSurface,
+                                      warmups: Int, samples: Int) {
+        val data = TerrainMeshBuilder.build(snapshot, RenderLod.NEAR, surface)
+        var residentHighWater = 0
+        var reservedHighWater = 0
+        var estimatedByteHighWater = 0L
+        val operations = 256
+        val createManager = {
+            lateinit var manager: TerrainGpuResourceManager<BenchmarkGpuHandle>
+            manager = TerrainGpuResourceManager(
+                TerrainGpuDevice {
+                    residentHighWater = maxOf(residentHighWater, manager.residentCount)
+                    reservedHighWater = maxOf(reservedHighWater, manager.reservedCount)
+                    estimatedByteHighWater = maxOf(estimatedByteHighWater,
+                        manager.estimatedResidentBytes + manager.estimatedReservedBytes)
+                    BenchmarkGpuHandle()
+                },
+                TerrainGpuBudget(maxResources = 128, maxEstimatedBytes = 64L * 1024 * 1024)
+            )
+            manager
+        }
+        fun uploadBatch(manager: TerrainGpuResourceManager<BenchmarkGpuHandle>) {
+            repeat(operations) { index ->
+                val key = TerrainMeshRequestKey(ChunkKey(index.toLong(), 0), RenderLod.NEAR, "admission-$index")
+                check(manager.upload(key, data, evictable = { true }) == TerrainGpuAdmission.ADMITTED)
+                sink += manager.residentCount
+            }
+        }
+        repeat(warmups) { createManager().use { uploadBatch(it) } }
+        repeat(samples) { sample ->
+            val manager = createManager()
+            val beforeBytes = allocatedBytes()
+            val nanos = measureNanoTime { uploadBatch(manager) }
+            measurements += Measurement("gpu_admission_accounting", sample + 1, nanos,
+                allocatedDelta(beforeBytes), operations)
+            manager.close()
+        }
+        metadata += "# gpu_admission_high_water_resident=$residentHighWater"
+        metadata += "# gpu_admission_high_water_reserved=$reservedHighWater"
+        metadata += "# gpu_admission_high_water_estimated_bytes=$estimatedByteHighWater"
+        check(residentHighWater + reservedHighWater <= 128)
+        check(estimatedByteHighWater <= 64L * 1024 * 1024)
+    }
+
     private fun schedulerOperation(scheduler: CpuTerrainMeshScheduler, key: TerrainMeshRequestKey, epoch: Long,
                                    snapshot: ExperimentalChunkSnapshot, surface: ReconstructedGameplayTerrainSurface) {
         check(scheduler.submit(key, epoch, snapshot, surface))
@@ -152,7 +207,7 @@ object TerrainRendererMicrobenchmark {
             item.metric + "," + item.sample + "," + item.nanos / item.operations + "," +
                 (if (item.bytes < 0L) -1 else item.bytes / item.operations) + "," + item.operations
         }
-        Files.write(path, (header + rows).joinToString(System.lineSeparator()).toByteArray())
+        Files.write(path, (header + metadata + rows).joinToString(System.lineSeparator()).toByteArray())
         println("Wrote " + measurements.size + " samples to " + path + "; sink=" + sink)
     }
 }

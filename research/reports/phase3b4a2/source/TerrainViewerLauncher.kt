@@ -71,6 +71,17 @@ private class TerrainViewerScreen(private val session: TerrainViewerSession) : S
     private val meshLifecycle = session.meshLifecycle
     private val spatialInterest = session.spatialInterest
     private val terrainSurfaces = session.terrainSurfaces
+    private val runtimeActivation = TerrainViewerRuntimeActivation<TerrainViewerRuntime>(
+        invalidatePublication = spatialInterest::invalidate,
+        install = { createdRuntime ->
+            runtime = createdRuntime
+            manager = createdRuntime.streaming
+            meshScheduler = createdRuntime.meshScheduler
+            meshLifecycle.attachScheduler(createdRuntime.meshScheduler)
+            updateInterest()
+            startup = "Ready · seed 24301 · visual conditioned-elevation reconstruction"
+        }
+    )
     private val frameTimes = ArrayDeque<Float>()
     private var lastFrameTime = 0f
     private var firstTerrainVisibleMs: Double? = null
@@ -94,13 +105,7 @@ private class TerrainViewerScreen(private val session: TerrainViewerSession) : S
             bootstrapRoot.start(onReady = { createdRuntime ->
                 Gdx.app.postRunnable {
                     if (disposed) createdRuntime.close() else {
-                        runtime = createdRuntime
-                        manager = createdRuntime.streaming
-                        meshScheduler = createdRuntime.meshScheduler
-                        meshLifecycle.attachScheduler(createdRuntime.meshScheduler)
-                        spatialInterest.invalidate()
-                        updateInterest()
-                        startup = "Ready · seed 24301 · visual conditioned-elevation reconstruction"
+                        runtimeActivation.activate(createdRuntime)
                     }
                 }
             }, onFailure = { failure ->
@@ -203,7 +208,7 @@ private class TerrainViewerScreen(private val session: TerrainViewerSession) : S
 
     override fun resize(width: Int, height: Int) { TerrainViewerCameraProjection.update(camera, cameraController, width.toFloat(), height.toFloat()) }
     override fun dispose() {
-        disposed = true; bootstrap?.close(); runtime?.close()
+        disposed = true; bootstrap?.close(); runtimeActivation.close()
         gpuResources.close()
         shader.dispose(); batch.dispose(); font.dispose(); lines.dispose()
     }

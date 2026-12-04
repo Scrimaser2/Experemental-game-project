@@ -33,4 +33,5 @@ tasks.register('terrainRendererMicrobenchmark', JavaExec) {
   args(project.findProperty('rendererWarmups') ?: '10', project.findProperty('rendererSamples') ?: '15')
   systemProperty 'renderer.revision', project.findProperty('rendererRevision') ?: 'unspecified'
   outputs.file(layout.buildDirectory.file('artifacts/phase3b4a2-renderer-microbenchmark.csv'))
+  outputs.upToDateWhen { false }
 }

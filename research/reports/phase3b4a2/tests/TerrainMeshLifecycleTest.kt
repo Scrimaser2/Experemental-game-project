@@ -16,13 +16,15 @@ class TerrainMeshLifecycleTest {
         override fun close() { check(!closed); closed = true }
     }
 
-    private fun snapshot(): ExperimentalChunkSnapshot {
-        val coords = doubleArrayOf(0.0, 25.0, 50.0)
-        val elevations = DoubleArray(9) { index -> coords[index % 3] * .1 + coords[index / 3] * .2 }
+    private fun snapshot(key: ChunkKey = ChunkKey(0, 0)): ExperimentalChunkSnapshot {
+        val offsetX = key.x * 50.0
+        val coords = doubleArrayOf(offsetX, offsetX + 25.0, offsetX + 50.0)
+        val zCoords = doubleArrayOf(0.0, 25.0, 50.0)
+        val elevations = DoubleArray(9) { index -> coords[index % 3] * .1 + zCoords[index / 3] * .2 }
         return ExperimentalChunkSnapshot(
-            ChunkSpatialIdentity("lifecycle-world", "lifecycle-config", ChunkKey(0, 0)),
-            SpatialBounds(0.0, 0.0, 50.0, 50.0), listOf(RegionId(0, 0)), emptyList(),
-            mapOf(RegionId(0, 0) to "PASS"), 25, elevations, elevations, 3, 3, coords, coords,
+            ChunkSpatialIdentity("lifecycle-world", "lifecycle-config", key),
+            SpatialBounds(offsetX, 0.0, offsetX + 50.0, 50.0), listOf(RegionId(0, 0)), emptyList(),
+            mapOf(RegionId(0, 0) to "PASS"), 25, elevations, elevations, 3, 3, coords, zCoords,
             List(9) { RegionId(0, 0) }, List(9) { "PASS" }, emptyList(), emptyList(), emptyList(),
             ChunkContentRevision("lifecycle", emptyList(), "stable")
         )
@@ -35,7 +37,8 @@ class TerrainMeshLifecycleTest {
         farLodDistanceM = 100.0,
         cpuQueueCapacity = 4,
         completionQueueCapacity = 4,
-        uploadQueueCapacity = 4
+        uploadQueueCapacity = 4,
+        uploadBudgetNanos = 100_000_000L
     )
 
     private fun awaitCondition(description: String, condition: () -> Boolean) {
@@ -132,6 +135,76 @@ class TerrainMeshLifecycleTest {
             releaseOld.countDown()
             scheduler.close()
             manager.close()
+        }
+    }
+
+    @Test
+    fun deferredAdmissionDoesNotStarveAnAdmissiblePeerAndLaterMakesProgress() {
+        class FairAccess : TerrainGpuResourceAccess<Handle> {
+            private val residents = LinkedHashMap<TerrainMeshRequestKey, TerrainGpuResourceView<Handle>>()
+            private var deferredFirst = false
+            val attempts = mutableListOf<ChunkKey>()
+            override val residentCount: Int get() = residents.size
+            override val reservedCount: Int get() = 0
+            override val estimatedResidentBytes: Long get() = residents.values.sumOf { it.data.estimatedBytes }
+            override val estimatedReservedBytes: Long get() = 0L
+            override var disposalCount: Long = 0L
+                private set
+            override fun get(key: TerrainMeshRequestKey) = residents[key]
+            override fun snapshot() = residents.values.toList()
+            override fun upload(
+                key: TerrainMeshRequestKey,
+                data: TerrainMeshData,
+                replacing: TerrainMeshRequestKey?,
+                evictable: (TerrainMeshRequestKey) -> Boolean
+            ): TerrainGpuAdmission {
+                attempts += key.chunk
+                if (key.chunk == ChunkKey(0, 0) && !deferredFirst) {
+                    deferredFirst = true
+                    return TerrainGpuAdmission.DEFERRED
+                }
+                if (key in residents) return TerrainGpuAdmission.ADMITTED
+                if (replacing != null) retire(replacing)
+                residents[key] = TerrainGpuResourceView(key, data, Handle(), System.nanoTime())
+                return TerrainGpuAdmission.ADMITTED
+            }
+            override fun retire(key: TerrainMeshRequestKey): Boolean {
+                val removed = residents.remove(key) ?: return false
+                removed.resource.close(); disposalCount++
+                return true
+            }
+            override fun close() { residents.keys.toList().forEach(::retire) }
+        }
+
+        val cfg = config()
+        val sources = listOf(snapshot(ChunkKey(0, 0)), snapshot(ChunkKey(1, 0)))
+        val surfaceConfig = TerrainSurfaceConfig.forWorldSeed(cfg.seed)
+        val surfaces = TerrainSurfaceRegistry().also { registry -> sources.forEach { registry.resolve(it, surfaceConfig) } }
+        val gpu = FairAccess()
+        val scheduler = CpuTerrainMeshScheduler(queueCapacity = 4, completionCapacity = 4)
+        val lifecycle = TerrainMeshLifecycle(cfg, gpu, surfaces) { WorldPosition(25.0, 25.0) }
+        lifecycle.attachScheduler(scheduler)
+
+        try {
+            val keys = sources.map { it.identity.key }.toSet()
+            lifecycle.update(sources, keys, surfaceConfig) { true }
+            awaitCondition("both CPU mesh completions") { scheduler.completionQueueSize() == 2 }
+            lifecycle.update(sources, keys, surfaceConfig) { true }
+            assertEquals(2, lifecycle.uploadQueueSize)
+
+            lifecycle.uploadFrame()
+            assertEquals(listOf(ChunkKey(0, 0), ChunkKey(1, 0)), gpu.attempts)
+            assertEquals(1, gpu.residentCount, "the deferred first candidate must not block its peer")
+            assertEquals(1, lifecycle.uploadQueueSize)
+
+            lifecycle.uploadFrame()
+            assertEquals(2, gpu.residentCount)
+            assertEquals(0, lifecycle.uploadQueueSize)
+            assertEquals(2, gpu.attempts.count { it == ChunkKey(0, 0) })
+            assertEquals(0L, scheduler.outstandingByteReservation())
+        } finally {
+            scheduler.close()
+            gpu.close()
         }
     }
 }

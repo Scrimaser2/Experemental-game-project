@@ -316,6 +316,7 @@ tasks.register('terrainRendererArchitectureCheck') {
       file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainSurfaceRegistry.class'),
       file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainHudFormatter.class'),
       file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerConfig.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerRuntimeActivation.class'),
       file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/SpatialInterestController.class'),
       project(':rendering').file('build/classes/kotlin/main/com/dungeonMaster/rendering/terrain/FairTerrainUploadQueue.class'),
       file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/GpuTerrain.class'),
