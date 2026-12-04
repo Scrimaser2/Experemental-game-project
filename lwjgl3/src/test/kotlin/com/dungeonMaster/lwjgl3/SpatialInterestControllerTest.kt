@@ -37,6 +37,22 @@ class SpatialInterestControllerTest {
     }
 
     @Test
+    fun `rapid observer movement publishes every crossed chunk once`() {
+        val controller = SpatialInterestController(WorldSpatialConfig(worldExtentM = 1_000.0, chunkSizeM = 50), 1)
+        val centers = mutableListOf<Long>()
+        val submit: (InterestSourceId, SpatialInterest) -> Unit = { _, interest ->
+            centers += kotlin.math.floor(interest.position.xMeters / 50.0).toLong()
+        }
+
+        // Ten updates per chunk exercise fast motion without relying on frame sleeps.
+        repeat(101) { step ->
+            controller.publishIfChanged(WorldPosition(step * 5.0, 25.0), submit)
+        }
+
+        assertEquals((0L..10L).toList(), centers)
+    }
+
+    @Test
     fun `failed manager submission remains retryable and runtime replacement invalidates center`() {
         val controller = SpatialInterestController(WorldSpatialConfig.BASELINE, 3)
         val position = WorldPosition(25.0, 40.0)

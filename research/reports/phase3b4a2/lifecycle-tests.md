@@ -14,7 +14,7 @@ Statuses distinguish direct deterministic coverage from related but incomplete c
 | R08 | Failed GPU resource creation | Fake device throws; manager returns FAILED and releases reservation. | Pass |
 | R09 | Failed vertex/index upload | Fake device upload failure is covered generically; LibGDX vertex and index failures are not separately induced. | Partial |
 | R10 | Rapid LOD oscillation | Graphics-free TerrainMeshLifecycle test switches NEAR→MEDIUM→FAR→NEAR and asserts one current resource with stable world identity. | Pass |
-| R11 | Rapid observer movement | SpatialInterestController tests chunk-boundary movement with non-default chunk size; high-frequency movement sequence is not separately stress-tested. | Partial |
+| R11 | Rapid observer movement | Deterministic 101-position movement sequence crosses 10 chunk boundaries, publishes each center once, and deduplicates all within-chunk updates. | Pass |
 | R12 | Teleport with queued obsolete work | Latch-controlled lifecycle test changes epoch while old build is blocked, then asserts only FAR current candidate becomes resident. | Pass |
 | R13 | Late CPU result after shutdown | Non-interruptible scheduler build completes after close and cannot publish. | Pass |
 | R14 | Runtime replacement | Interest publication invalidation is tested; full streaming and resource runtime replacement integration is not. | Partial |

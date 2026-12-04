@@ -4,7 +4,7 @@
 
 PHASE_3B4A2_RENDERER_PARTIALLY_ACCEPTED
 
-The renderer now has an independent GPU resource owner, graphics adapter, terrain renderer components, and a dedicated CPU mesh lifecycle. The screen was reduced from 410 to 213 lines, with composition and spatial-interest policy extracted. The phase remains partially accepted because integrated R02–R18 edge-case coverage and graphical acceptance are still incomplete. Paired 15-sample CPU measurements are now available; they are noisy and mixed, with no reliable aggregate speedup or slowdown conclusion.
+The renderer now has an independent GPU resource owner, graphics adapter, terrain renderer components, and a dedicated CPU mesh lifecycle. The screen was reduced from 410 to 213 lines, with composition and spatial-interest policy extracted. The phase remains partially accepted because integrated R02–R18 edge-case coverage and complete graphical acceptance are still incomplete. Paired 15-sample CPU measurements are now available; they are noisy and mixed, with no reliable aggregate speedup or slowdown conclusion.
 
 ## Revisions
 
@@ -26,7 +26,7 @@ The renderer now has an independent GPU resource owner, graphics adapter, terrai
 ## Verification
 
 - Rendering tests: 20 passed.
-- Desktop tests: 14 passed, including the end-to-end delayed-bootstrap stationary-interest test through first active chunk, late completion and failure tests, graphics-free lifecycle LOD/teleport tests and non-default spatial-interest tests.
+- Desktop tests: 15 passed, including the end-to-end delayed-bootstrap stationary-interest test through first active chunk, deterministic high-frequency observer movement, late completion and failure tests, graphics-free lifecycle LOD/teleport tests and non-default spatial-interest tests.
 - Final focused command for rendering tests, desktop tests, architectureCheck and Android compile completed successfully (rendering 20 tests, desktop 13 tests; Android SDK XML compatibility warning). Architecture output confirmed ARCH-002/016/017, ARCH-019 and ARCH-022. Android tooling emitted an SDK XML version warning.
 - Scoped Detekt reports no findings in the terrain renderer or viewer components. It still fails on seven existing findings in rendering MenuScreen/TileResolver and four in the separate desktop StreamingDiagnosticLauncher.
 - Required `./gradlew architectureCheck` and `./gradlew check` were run on the final source state. Architecture checks passed; `check` stops at core Detekt with 290 existing findings.
@@ -35,7 +35,7 @@ The renderer now has an independent GPU resource owner, graphics adapter, terrai
 
 ## Remaining acceptance gaps
 
-A renderer-scoped jdeps gate and executable Mesh negative fixture now pass, but package-cycle enforcement and other negative fixtures remain unimplemented. Bootstrap observer movement and multiple-update race combinations are not tested end to end. Full R01–R18 lifecycle coverage and budget-integrated no-starvation tests are incomplete. A paired 15-sample CPU benchmark was captured; results and dispersion are in performance-comparison.md and raw CSVs. The FAR mesh and scheduler-submit medians need another run under quieter conditions. No graphical smoke test/screenshots were captured. The requested launch command was attempted, but the Mac was locked; GLFW failed at glfwGetMonitorPos with a null monitor before a viewer window could be observed. See acceptance-matrix.md, remaining-debt.md and reproduction.md.
+A renderer-scoped jdeps gate and executable Mesh negative fixture now pass, but package-cycle enforcement and other negative fixtures remain unimplemented. Bootstrap observer movement and multiple-update race combinations are not tested end to end. Full R01–R18 lifecycle coverage and budget-integrated no-starvation tests are incomplete. A paired 15-sample CPU benchmark was captured; results and dispersion are in performance-comparison.md and raw CSVs. The FAR mesh and scheduler-submit medians need another run under quieter conditions. Owner-supplied genuine viewer screenshots are included. They show ready terrain, changed coordinates/LOD/altitude, restricted-source rendering, queue/residency budgets, and a teleport/loading frame with one in-flight request. The viewer command remained active and was closed with SIGINT (exit 130). CUA could not bind to the native LWJGL window, so reverse-direction controls and resource teardown at the exact in-flight moment were not independently observed; graphical acceptance remains partial. See acceptance-matrix.md, remaining-debt.md and reproduction.md.
 
 GPU byte values are estimates, not measured driver memory. No geographic generation, hydrology, collision, or qualification semantics were changed. This renderer verdict does not imply repository-wide architecture acceptance.
 

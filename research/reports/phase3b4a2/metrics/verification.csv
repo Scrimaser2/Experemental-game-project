@@ -1,6 +1,6 @@
 check,result,detail
 rendering tests,PASS,20 tests; zero failures
-lwjgl3 tests,PASS,14 tests; zero failures including R01 delayed-bootstrap stationary first chunk
+lwjgl3 tests,PASS,15 tests; zero failures including R01 and rapid observer movement
 terrainRendererArchitectureCheck,PASS,jdeps checks ownership direction and scoped cycle graph; Mesh and two-node cycle fixtures detected
 architectureCheck,PASS,ARCH-002/016/017 ARCH-019 ARCH-022
 rendering detekt,FAIL,7 findings outside terrain renderer: MenuScreen and generation TileResolver
@@ -8,4 +8,4 @@ lwjgl3 detekt,FAIL,4 findings outside terrain viewer: StreamingDiagnosticLaunche
 check,FAIL,final rerun stops at core detekt with 290 existing findings
 android compile,PASS,compileDebugKotlin completed with SDK XML compatibility warning
 performance comparison,PASS,paired baseline and final CPU microbenchmarks; 15 samples per metric; mixed and noisy results
-GUI smoke test,NOT_RUN,Mac locked; GLFW failed at monitor lookup before window creation; no screenshots
+GUI smoke test,PARTIAL,Owner-supplied genuine screenshots show terrain movement LOD restricted source and budgets; viewer closed with SIGINT; native CUA could not bind so reverse input and exact in-flight teardown are unverified
