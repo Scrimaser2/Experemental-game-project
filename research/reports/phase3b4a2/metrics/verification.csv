@@ -1,0 +1,16 @@
+metric,value,notes
+baseline_revision,d2d43a809760b3202f8097cddaf4ed2fca02d640,Actual HEAD before changes
+reference_revision,82fca66c1e72f596e8a1d10b4e6b30cdecc9e198,Reference named by user task but not actual HEAD
+rendering_detekt_before,10,Task failed with existing findings
+rendering_detekt_after,10,Same count after refactor; no new renderer findings
+lwjgl3_detekt_before,13,User-provided Phase 3B.4a.1 baseline
+lwjgl3_detekt_after,13,Same count; no finding in new tracker code
+core_detekt_before,290,User-provided baseline
+core_detekt_after,290,Full check failure output
+research_detekt_before,18,User-provided baseline; separate current count not captured
+rendering_tests,12,All passed after final scheduler helper refactor
+lwjgl3_tests,5,All passed after final scheduler helper refactor
+architecture_passed_rules,5,ARCH-002/016/017, ARCH-019, ARCH-022
+resident_gpu_high_water,NOT_MEASURED,GPU lifecycle remains screen-owned
+estimated_gpu_bytes_high_water,NOT_MEASURED,No graphics runtime evidence
+performance_samples,0,No comparable focused baseline
