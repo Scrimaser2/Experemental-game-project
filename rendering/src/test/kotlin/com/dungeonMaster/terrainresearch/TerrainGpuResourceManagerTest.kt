@@ -129,4 +129,22 @@ class TerrainGpuResourceManagerTest {
         manager.close()
         assertEquals(1, disposed.get())
     }
+    @Test
+    fun repeatedManagerDisposalClosesEachAcceptedHandleExactlyOnce() {
+        val mesh = data()
+        val disposed = AtomicInteger()
+        val manager = TerrainGpuResourceManager(
+            TerrainGpuDevice { Handle(disposed) },
+            TerrainGpuBudget(2, mesh.estimatedBytes * 2)
+        )
+        val key = TerrainMeshRequestKey(ChunkKey(6, 9), RenderLod.NEAR, "close-once")
+        assertEquals(TerrainGpuAdmission.ADMITTED, manager.upload(key, mesh))
+        manager.close()
+        manager.close()
+        assertEquals(1, disposed.get())
+        assertEquals(1L, manager.disposalCount)
+        assertEquals(0, manager.residentCount)
+        assertThrows(IllegalStateException::class.java) { manager.upload(key, mesh) }
+    }
+
 }

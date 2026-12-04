@@ -22,3 +22,15 @@ tasks.register('generateTerrainAtlas', JavaExec) {
   mainClass = 'com.dungeonMaster.TerrainAtlasGenerator'
   workingDir = rootProject.projectDir
 }
+
+tasks.register('terrainRendererMicrobenchmark', JavaExec) {
+  group = 'research'
+  description = 'Measure focused CPU terrain renderer workloads and write CSV under ignored research/build/artifacts.'
+  dependsOn classes
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark'
+  workingDir = rootProject.projectDir
+  args(project.findProperty('rendererWarmups') ?: '10', project.findProperty('rendererSamples') ?: '15')
+  systemProperty 'renderer.revision', project.findProperty('rendererRevision') ?: 'unspecified'
+  outputs.file(layout.buildDirectory.file('artifacts/phase3b4a2-renderer-microbenchmark.csv'))
+}

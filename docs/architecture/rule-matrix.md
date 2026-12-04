@@ -31,3 +31,16 @@ Status reflects executable evidence in this revision. A source scan, a focused t
 | ARCH-025 platform dependencies do not leak into reusable runtime | PARTIAL | Physical dependency allowlist and core bytecode isolation. | No explicit desktop/Android adapter leakage fixtures. |
 
 The gate currently reports 8 PASS, 13 PARTIAL, 3 NOT_ENFORCED, and 1 NOT_RUN. These results do not establish full architectural acceptance.
+
+## Phase 3B.4a.2 renderer-scoped evidence
+
+The repository-wide statuses above remain separate. The renderer-specific check is partial, with executable evidence from :lwjgl3:terrainRendererArchitectureCheck:
+
+| Scoped boundary | Result | Evidence | Remaining gap |
+|---|---|---|---|
+| Terrain screen GPU allocation/owner boundary | PASS | jdeps confirms no Mesh or concrete manager/adapter reference in screen bytecode; construction is injected from TerrainViewerCompositionRoot. | Other screen-level infrastructure rules are not exhaustively checked. |
+| CPU scheduler desktop independence | PASS | jdeps scans compiled CpuTerrainMeshScheduler bytecode for lwjgl3 references. | Broader core/rendering package direction remains governed by ARCH-019. |
+| GPU admission policy graphics independence | PASS | jdeps confirms TerrainGpuResourceManager bytecode has no LibGDX references; fake-device unit tests exercise policy without a GL context. | Driver behavior is not covered. |
+| Renderer research isolation | PASS | jdeps checks TerrainRenderer class dependencies for research tooling. | No full renderer package-cycle analysis. |
+| Negative fixture | PASS | Compiled TerrainMeshAllocationFixture deliberately references LibGDX Mesh; the same jdeps analyzer detects it. | Only this ownership violation has an executable negative fixture. |
+| Scoped logical dependency cycles | NOT_ENFORCED | No class graph cycle assertion is implemented. | Add package graph cycle/path fixtures. |

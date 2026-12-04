@@ -1,12 +1,11 @@
 # Renderer architecture after checkpoint
 
-- Desktop `TerrainViewerScreen` is 354 lines (baseline 410). It coordinates startup/input/frame work but still owns CPU request epochs, request maps, upload queue progression and several telemetry values; decomposition is incomplete.
-- `TerrainGpuResourceManager<R>` is renderer-framework-free and is the authoritative owner of resident GPU handles, admission reservations, retirement and disposal.
-- `LibGdxTerrainGpuDevice` confines LibGDX Mesh creation, vertex/index upload and partial-failure cleanup to the desktop adapter.
-- `TerrainRenderer` consumes admitted resource views and owns terrain draw submission and visibility/frustum calculations.
-- `TerrainOverlayRenderer` owns diagnostic geometry; `TerrainSurfaceRegistry` owns per-snapshot surface lookup; `TerrainHudFormatter` owns line formatting.
-- `TerrainViewerConfig` is immutable and feeds bootstrap, world spatial dimensions, queue and budget settings.
-- `CpuTerrainMeshScheduler` stays in rendering without desktop application dependencies, captures immutable snapshot/surface inputs and rejects late publication after close.
-- `TerrainMeshBuilder` topology assembly is split into helpers while deterministic traversal and arithmetic are preserved.
+- TerrainViewerScreen is 213 lines (baseline 410). TerrainViewerCompositionRoot injects one per-window session.
+- SpatialInterestController owns successful-interest publication and derives chunk identity from immutable WorldSpatialConfig.
+- TerrainMeshLifecycle is generic over resource handles, owns request epochs/LOD requests/CPU completion reconciliation/retries and is free of LibGDX references. FairTerrainUploadQueue owns bounded queue saturation and deferral order.
+- TerrainGpuResourceManager is the sole residency/admission/disposal owner. TerrainGpuResourceAccess is the consumer port; LibGdxTerrainGpuDevice confines Mesh allocation and upload to the approved adapter.
+- TerrainRenderer consumes admitted views and owns terrain draw/culling. TerrainOverlayRenderer, TerrainSurfaceRegistry, TerrainHudFormatter and TerrainViewerConfig own presentation policies at their boundaries.
+- CpuTerrainMeshScheduler captures immutable worker inputs, keeps equivalent requests deduplicated and prevents late publication after close.
+- TerrainMeshBuilder uses a file-private index-selection helper to keep the extracted TerrainMeshAssembly dependency one-way and preserve deterministic traversal.
 
-Remaining scoped architecture tests and dependency negative fixtures are not implemented. Existing `architectureCheck` provides module/classpath checks for the wider repository, not the full renderer ownership contract.
+The JDK jdeps gate checks these enumerated bytecode classes for screen ownership, graphics-free policy, scheduler direction, research isolation and acyclicity. Mesh allocation and logical cycle negative fixtures are detected. This does not claim that every repository rule or future unlisted class is analyzed.

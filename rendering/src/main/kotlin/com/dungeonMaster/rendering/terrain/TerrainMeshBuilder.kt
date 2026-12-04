@@ -68,12 +68,6 @@ object TerrainMeshBuilder {
         require(xs.asList().zipWithNext().all { it.first < it.second } && ys.asList().zipWithNext().all { it.first < it.second })
     }
 
-    internal fun selectIndices(coordinates: DoubleArray, stride: Int): IntArray {
-        val selected = (coordinates.indices step stride).toMutableList()
-        if (selected.last() != coordinates.lastIndex) selected += coordinates.lastIndex
-        return selected.toIntArray()
-    }
-
     private fun accumulateNormals(positions: FloatArray, indices: ShortArray, normals: FloatArray) {
         for (i in indices.indices step 3) {
             val ia = (indices[i].toInt() and 0xffff) * 3
@@ -93,6 +87,12 @@ object TerrainMeshBuilder {
 }
 
 
+private fun selectTerrainMeshIndices(coordinates: DoubleArray, stride: Int): IntArray {
+    val selected = (coordinates.indices step stride).toMutableList()
+    if (selected.last() != coordinates.lastIndex) selected += coordinates.lastIndex
+    return selected.toIntArray()
+}
+
 private class TerrainMeshAssembly(
     private val snapshot: ExperimentalChunkSnapshot,
     private val lod: RenderLod,
@@ -100,8 +100,8 @@ private class TerrainMeshAssembly(
     private val ys: DoubleArray,
     private val elevations: DoubleArray
 ) {
-    private val selectedX = TerrainMeshBuilder.selectIndices(xs, lod.stride)
-    private val selectedY = TerrainMeshBuilder.selectIndices(ys, lod.stride)
+    private val selectedX = selectTerrainMeshIndices(xs, lod.stride)
+    private val selectedY = selectTerrainMeshIndices(ys, lod.stride)
     val positions = ArrayList<Float>()
     val colors = ArrayList<Float>()
     val indices = ArrayList<Int>()

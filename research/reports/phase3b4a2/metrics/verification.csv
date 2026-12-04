@@ -1,11 +1,11 @@
 check,result,detail
-rendering tests,PASS,17 tests; no failures
-lwjgl3 tests,PASS,5 tests; no failures
+rendering tests,PASS,20 tests; zero failures
+lwjgl3 tests,PASS,13 tests; zero failures
+terrainRendererArchitectureCheck,PASS,jdeps checks ownership direction and scoped cycle graph; Mesh and two-node cycle fixtures detected
 architectureCheck,PASS,ARCH-002/016/017 ARCH-019 ARCH-022
-rendering detekt,FAIL,7 existing findings in MenuScreen and generation TileResolver; none in terrain renderer files
-lwjgl3 detekt,FAIL,4 existing findings in StreamingDiagnosticLauncher; none in terrain viewer components
-check,FAIL,core detekt stops at 290 existing findings
-android compile,PASS_PREVIOUS,Earlier compileDebugKotlin passed before latest desktop-only edits; not reached in final combined invocation
-performance comparison,NOT_RUN,No paired five-sample baseline/final measurements
-GUI smoke test,NOT_RUN,No screenshot or graphical observation
-renderer negative fixtures,NOT_RUN,Not implemented
+rendering detekt,FAIL,7 findings outside terrain renderer: MenuScreen and generation TileResolver
+lwjgl3 detekt,FAIL,4 findings outside terrain viewer: StreamingDiagnosticLauncher
+check,FAIL,final rerun stops at core detekt with 290 existing findings
+android compile,PASS,compileDebugKotlin completed with SDK XML compatibility warning
+performance comparison,PASS,paired baseline and final CPU microbenchmarks; 15 samples per metric; mixed and noisy results
+GUI smoke test,NOT_RUN,Mac locked; GLFW failed at monitor lookup before window creation; no screenshots

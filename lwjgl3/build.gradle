@@ -263,3 +263,125 @@ tasks.withType(Test).configureEach { useJUnitPlatform() }
 if(enableGraalNative == 'true') {
   apply from: file("nativeimage.gradle")
 }
+
+tasks.register('terrainRendererArchitectureCheck') {
+  group = 'verification'
+  description = 'Checks renderer ownership boundaries with JVM bytecode dependency analysis and a negative fixture.'
+  dependsOn tasks.named('testClasses'), project(':rendering').tasks.named('classes')
+  doLast {
+    def jdeps = new File(System.getProperty('java.home'), 'bin/jdeps').absolutePath
+    def classpath = sourceSets.main.runtimeClasspath.asPath + File.pathSeparator + sourceSets.test.runtimeClasspath.asPath
+    def analyzeClass = { File classFile ->
+      if (!classFile.exists()) throw new GradleException("Missing architecture analysis fixture/class: ${classFile}")
+      def process = new ProcessBuilder(jdeps, '--multi-release', 'base', '-verbose:class', '-filter:none', '--class-path', classpath, classFile.absolutePath)
+          .redirectErrorStream(true).start()
+      def output = process.inputStream.getText('UTF-8')
+      if (process.waitFor() != 0) throw new GradleException("jdeps failed for ${classFile}: ${output}")
+      output
+    }
+    def screen = file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerScreen.class')
+    def scheduler = project(':rendering').file('build/classes/kotlin/main/com/dungeonMaster/rendering/terrain/CpuTerrainMeshScheduler.class')
+    def negative = file('build/classes/kotlin/test/com/dungeonMaster/lwjgl3/architecturefixtures/TerrainMeshAllocationFixture.class')
+    def resourceOwner = project(':rendering').file('build/classes/kotlin/main/com/dungeonMaster/rendering/terrain/TerrainGpuResourceManager.class')
+    def terrainRenderer = file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainRenderer.class')
+    def meshLifecycle = file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainMeshLifecycle.class')
+    def screenDependencies = analyzeClass(screen)
+    def schedulerDependencies = analyzeClass(scheduler)
+    def resourceOwnerDependencies = analyzeClass(resourceOwner)
+    def rendererDependencies = analyzeClass(terrainRenderer)
+    def lifecycleDependencies = analyzeClass(meshLifecycle)
+    def negativeDependencies = analyzeClass(negative)
+    if (screenDependencies.contains('com.badlogic.gdx.graphics.Mesh'))
+      throw new GradleException('Renderer ownership violation: TerrainViewerScreen bytecode references LibGDX Mesh.')
+    if (screenDependencies.contains('TerrainGpuResourceManager') || screenDependencies.contains('LibGdxTerrainGpuDevice'))
+      throw new GradleException('Composition violation: TerrainViewerScreen must receive GPU services from TerrainViewerCompositionRoot.')
+    if (schedulerDependencies.contains('com.dungeonMaster.lwjgl3.'))
+      throw new GradleException('Renderer dependency violation: CPU mesh scheduler bytecode references lwjgl3.')
+    if (resourceOwnerDependencies.contains('com.badlogic.gdx.'))
+      throw new GradleException('Framework isolation violation: TerrainGpuResourceManager bytecode references LibGDX.')
+    if (lifecycleDependencies.contains('com.badlogic.gdx.'))
+      throw new GradleException('Framework isolation violation: TerrainMeshLifecycle bytecode references LibGDX.')
+    if (rendererDependencies.contains('terrainresearch'))
+      throw new GradleException('Renderer dependency violation: TerrainRenderer bytecode references research tooling.')
+    if (!negativeDependencies.contains('com.badlogic.gdx.graphics.Mesh'))
+      throw new GradleException('ARCH fixture failed: jdeps did not detect the prohibited Mesh dependency.')
+
+    def classFiles = [
+      screen,
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerCompositionRoot.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerSession.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainMeshLifecycle.class'),
+      terrainRenderer,
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainOverlayRenderer.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainSurfaceRegistry.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainHudFormatter.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerConfig.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/SpatialInterestController.class'),
+      project(':rendering').file('build/classes/kotlin/main/com/dungeonMaster/rendering/terrain/FairTerrainUploadQueue.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/GpuTerrain.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/LibGdxTerrainGpuDevice.class'),
+      resourceOwner,
+      project(':rendering').file('build/classes/kotlin/main/com/dungeonMaster/rendering/terrain/TerrainGpuResourceAccess.class'),
+      scheduler,
+      project(':rendering').file('build/classes/kotlin/main/com/dungeonMaster/rendering/terrain/TerrainMeshBuilder.class'),
+      project(':rendering').file('build/classes/kotlin/main/com/dungeonMaster/rendering/terrain/TerrainMeshAssembly.class')
+    ]
+    def dependencyGraph = { List<File> files ->
+      def scopedNames = files.collect { it.name.replace('.class', '') }.toSet()
+      def graph = [:].withDefault { new LinkedHashSet<String>() }
+      files.each { graph[it.name.replace('.class', '')] }
+      files.each { classFile ->
+        def output = analyzeClass(classFile)
+        output.readLines().each { line ->
+          def matcher = line =~ /^\s*([^\s]+)\s+->\s+([^\s]+)\s+.*$/
+          if (matcher.matches()) {
+            def from = matcher[0][1].tokenize('.').last().replace('.class', '')
+            def to = matcher[0][2].tokenize('.').last().replace('.class', '')
+            if (from.contains('$')) from = from.substring(0, from.indexOf('$'))
+            if (to.contains('$')) to = to.substring(0, to.indexOf('$'))
+            if (from != to && scopedNames.contains(from) && scopedNames.contains(to)) graph[from] << to
+          }
+        }
+      }
+      graph
+    }
+    def cyclePath = { Map<String, Set<String>> graph ->
+      def visiting = []
+      def visited = new HashSet<String>()
+      def visit
+      visit = { String node ->
+        def cycleIndex = visiting.indexOf(node)
+        if (cycleIndex >= 0) return visiting.subList(cycleIndex, visiting.size()) + [node]
+        if (visited.contains(node)) return null
+        visiting << node
+        for (String next : (graph[node] ?: [])) {
+          def cycle = visit(next)
+          if (cycle != null) return cycle
+        }
+        visiting.remove(visiting.size() - 1)
+        visited << node
+        null
+      }
+      for (String node : graph.keySet()) {
+        def cycle = visit(node)
+        if (cycle != null) return cycle
+      }
+      null
+    }
+    def productionCycle = cyclePath(dependencyGraph(classFiles))
+    if (productionCycle != null)
+      throw new GradleException('Scoped renderer bytecode dependency cycle detected: ' + productionCycle.join(' -> '))
+
+    def cycleLeft = file('build/classes/kotlin/test/com/dungeonMaster/lwjgl3/architecturefixtures/TerrainCycleLeftFixture.class')
+    def cycleRight = file('build/classes/kotlin/test/com/dungeonMaster/lwjgl3/architecturefixtures/TerrainCycleRightFixture.class')
+    def cycleGraph = dependencyGraph([cycleLeft, cycleRight])
+    if (cyclePath(cycleGraph) == null) throw new GradleException('ARCH cycle fixture failed: jdeps graph analyzer did not detect the intentional cycle.')
+    println 'ARCH-TERRAIN: screen/resource ownership, graphics-free lifecycle, scheduler and research isolation passed; JVM cycle analysis passed; Mesh and cycle negative fixtures were detected.'
+  }
+}
+
+tasks.matching { it.name == 'check' }.configureEach { dependsOn tasks.named('terrainRendererArchitectureCheck') }
+
+tasks.named('compileTestKotlin') {
+  compilerOptions.freeCompilerArgs.add("-Xfriend-paths=${project(':core').layout.buildDirectory.dir('classes/kotlin/main').get().asFile.absolutePath}")
+}

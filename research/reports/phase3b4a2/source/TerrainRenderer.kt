@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.PerspectiveCamera
 import com.badlogic.gdx.graphics.glutils.ShaderProgram
 import com.badlogic.gdx.math.Matrix4
 import com.badlogic.gdx.math.Vector3
-import com.dungeonMaster.rendering.terrain.TerrainGpuResourceManager
+import com.dungeonMaster.rendering.terrain.TerrainGpuResourceAccess
 import com.dungeonMaster.rendering.terrain.TerrainGpuResourceView
 import com.dungeonMaster.rendering.terrain.TerrainMeshRequestKey
 
@@ -16,7 +16,7 @@ internal class TerrainRenderer {
     fun render(
         camera: PerspectiveCamera,
         shader: ShaderProgram,
-        gpuResources: TerrainGpuResourceManager<GpuTerrain>,
+        gpuResources: TerrainGpuResourceAccess<GpuTerrain>,
         resources: List<TerrainGpuResourceView<GpuTerrain>>,
         requested: Map<com.dungeonMaster.spatial.ChunkKey, TerrainMeshRequestKey>,
         worldX: Double,

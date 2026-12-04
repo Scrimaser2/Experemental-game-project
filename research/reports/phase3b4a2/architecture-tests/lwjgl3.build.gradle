@@ -1,0 +1,387 @@
+
+buildscript {
+  repositories {
+    gradlePluginPortal()
+  }
+  dependencies {
+    classpath "io.github.fourlastor:construo:2.1.0"
+    if(enableGraalNative == 'true') {
+      classpath "org.graalvm.buildtools.native:org.graalvm.buildtools.native.gradle.plugin:0.9.28"
+    }
+  }
+}
+plugins {
+  id "application"
+}
+apply plugin: 'io.github.fourlastor.construo'
+apply plugin: 'org.jetbrains.kotlin.jvm'
+
+
+import io.github.fourlastor.construo.Target
+
+sourceSets.main.resources.srcDirs += [ rootProject.file('assets').path ]
+application.mainClass = 'com.dungeonMaster.lwjgl3.Lwjgl3Launcher'
+application.applicationName = appName
+eclipse.project.name = appName + '-lwjgl3'
+java.sourceCompatibility = 11
+java.targetCompatibility = 11
+if (JavaVersion.current().isJava9Compatible()) {
+        compileJava.options.release.set(11)
+}
+kotlin.compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+
+dependencies {
+  testImplementation "org.junit.jupiter:junit-jupiter-api:5.10.1"
+  testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:5.10.1"
+  testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.10.1"
+  implementation "com.badlogicgames.gdx-controllers:gdx-controllers-desktop:$gdxControllersVersion"
+  implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+  implementation "com.badlogicgames.gdx:gdx-box2d-platform:$gdxVersion:natives-desktop"
+  implementation "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"
+  implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+  implementation "com.crashinvaders.lml:gdx-autumn-fcs:$lmlVersion"
+  implementation "com.github.MrStahlfelge.gdx-websockets:common:$websocketVersion"
+  implementation "com.github.crykn.guacamole:gdx-desktop:$guacamoleVersion"
+  implementation "com.github.tommyettinger:formic:$formicVersion"
+  implementation "de.golfgl.gdxcontrollerutils:gdx-controllers-jamepad:$controllerUtilsVersion"
+  implementation project(':rendering')
+  implementation("com.badlogicgames.gdx:gdx-tools:$gdxVersion"){exclude group: 'com.badlogicgames.gdx', module: 'gdx-backend-lwjgl'}
+
+  if(enableGraalNative == 'true') {
+    implementation "io.github.berstanio:gdx-svmhelper-backend-lwjgl3:$graalHelperVersion"
+      implementation "io.github.berstanio:gdx-svmhelper-extension-box2d:$graalHelperVersion"
+      implementation "io.github.berstanio:gdx-svmhelper-extension-freetype:$graalHelperVersion"
+
+  }
+  // Forces LWJGL3 to use at least $lwjgl3Version, currently 3.4.1, to avoid problems on Java 25 and up.
+  constraints{
+    implementation("org.lwjgl:lwjgl:$lwjgl3Version")
+    implementation("org.lwjgl:lwjgl-glfw:$lwjgl3Version")
+    implementation("org.lwjgl:lwjgl-jemalloc:$lwjgl3Version")
+    implementation("org.lwjgl:lwjgl-openal:$lwjgl3Version")
+    implementation("org.lwjgl:lwjgl-opengl:$lwjgl3Version")
+    implementation("org.lwjgl:lwjgl-stb:$lwjgl3Version")
+  }
+}
+
+def os = System.properties['os.name'].toLowerCase(Locale.ROOT)
+
+run {
+  workingDir = rootProject.file('assets').path
+// You can uncomment the next line if your IDE claims a build failure even when the app closed properly.
+  //setIgnoreExitValue(true)
+  jvmArgs += "--enable-native-access=ALL-UNNAMED"
+  if (os.contains('mac')) jvmArgs += "-XstartOnFirstThread"
+}
+
+tasks.register('runStreamingDiagnostic', JavaExec) {
+  group = 'verification'
+  description = 'Launches the opt-in Phase 3B.1 chunk streaming diagnostic.'
+  dependsOn classes
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.dungeonMaster.lwjgl3.StreamingDiagnosticLauncher'
+  workingDir = rootProject.file('assets').path
+  jvmArgs += '--enable-native-access=ALL-UNNAMED'
+  if (os.contains('mac')) jvmArgs += '-XstartOnFirstThread'
+}
+
+tasks.register('runTerrainViewer', JavaExec) {
+  group = 'verification'
+  description = 'Launches the opt-in Phase 3B.2 streamed 3D terrain viewer.'
+  dependsOn classes
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.dungeonMaster.lwjgl3.TerrainViewerLauncher'
+  workingDir = rootProject.file('assets').path
+  jvmArgs += '--enable-native-access=ALL-UNNAMED'
+  if (os.contains('mac')) jvmArgs += '-XstartOnFirstThread'
+}
+
+tasks.register('generateTerrainAtlas', JavaExec) {
+  group = 'assets'
+  description = 'Generates the procedural pixel-art terrain atlas and its metadata.'
+  dependsOn ':research:classes'
+  classpath = project(':research').sourceSets.main.runtimeClasspath
+  mainClass.set('com.dungeonMaster.TerrainAtlasGenerator')
+  args rootProject.file('assets/sprites').absolutePath
+}
+
+tasks.register('generateTerrainAssetDiagnostics', JavaExec) {
+  group = 'verification'
+  description = 'Render the reference terrain seed on CPU with old and new atlases.'
+  dependsOn ':research:classes'
+  classpath = project(':research').sourceSets.main.runtimeClasspath
+  mainClass.set('com.dungeonMaster.generation.TerrainAssetDiagnostics')
+  args rootProject.projectDir.absolutePath
+}
+
+jar {
+// sets the name of the .jar file this produces to the name of the game or app, with the version after.
+  archiveFileName.set("${appName}-${projectVersion}.jar")
+// the duplicatesStrategy matters starting in Gradle 7.0; this setting works.
+  duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+  dependsOn configurations.runtimeClasspath
+  from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
+// these "exclude" lines remove some unnecessary duplicate files in the output JAR.
+  exclude('META-INF/INDEX.LIST', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA')
+  dependencies {
+    exclude('META-INF/INDEX.LIST', 'META-INF/maven/**')
+  }
+// setting the manifest makes the JAR runnable.
+// enabling native access helps avoid a warning when Java 24 or later runs the JAR.
+// setting Multi-Release to true allows LWJGL3 to use different classes on recent Java versions.
+  manifest {
+    attributes 'Main-Class': application.mainClass, 'Enable-Native-Access': 'ALL-UNNAMED', 'Multi-Release': 'true'
+  }
+// this last step may help on some OSes that need extra instruction to make runnable JARs.
+  doLast {
+    file(archiveFile).setExecutable(true, false)
+  }
+}
+
+// Builds a JAR that only includes the files needed to run on macOS, not Windows or Linux.
+// The file size for a Mac-only JAR is about 7MB smaller than a cross-platform JAR.
+tasks.register("jarMac") {
+  dependsOn("jar")
+  group("build")
+  jar.archiveFileName.set("${appName}-${projectVersion}-mac.jar")
+  jar.exclude("windows/x86/**", "windows/x64/**", "linux/arm32/**", "linux/arm64/**", "linux/x64/**", "**/*.dll", "**/*.so",
+    'META-INF/INDEX.LIST', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA')
+  dependencies {
+    jar.exclude("windows/x86/**", "windows/x64/**", "linux/arm32/**", "linux/arm64/**", "linux/x64/**",
+      'META-INF/INDEX.LIST', 'META-INF/maven/**')
+  }
+}
+
+// Builds a JAR that only includes the files needed to run on Linux, not Windows or macOS.
+// The file size for a Linux-only JAR is about 5MB smaller than a cross-platform JAR.
+tasks.register("jarLinux") {
+  dependsOn("jar")
+  group("build")
+  jar.archiveFileName.set("${appName}-${projectVersion}-linux.jar")
+  jar.exclude("windows/x86/**", "windows/x64/**", "macos/arm64/**", "macos/x64/**", "**/*.dll", "**/*.dylib",
+    'META-INF/INDEX.LIST', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA')
+  dependencies {
+    jar.exclude("windows/x86/**", "windows/x64/**", "macos/arm64/**", "macos/x64/**",
+      'META-INF/INDEX.LIST', 'META-INF/maven/**')
+  }
+}
+
+// Builds a JAR that only includes the files needed to run on Windows, not Linux or macOS.
+// The file size for a Windows-only JAR is about 6MB smaller than a cross-platform JAR.
+tasks.register("jarWin") {
+  dependsOn("jar")
+  group("build")
+  jar.archiveFileName.set("${appName}-${projectVersion}-win.jar")
+  jar.exclude("macos/arm64/**", "macos/x64/**", "linux/arm32/**", "linux/arm64/**", "linux/x64/**", "**/*.dylib", "**/*.so",
+    'META-INF/INDEX.LIST', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA')
+  dependencies {
+    jar.exclude("macos/arm64/**", "macos/x64/**", "linux/arm32/**", "linux/arm64/**", "linux/x64/**",
+      'META-INF/INDEX.LIST', 'META-INF/maven/**')
+  }
+}
+
+construo {
+  // name of the executable
+  name.set(appName)
+  // human-readable name, used for example in the `.app` name for macOS
+  humanName.set(appName)
+  jlink {
+    guessModulesFromJar.set(false)
+    // You may need to add more modules, as needed.
+    modules.addAll("java.base", "java.management", "java.desktop", "jdk.unsupported")
+  }
+
+  targets.configure {
+    register("linuxX64", Target.Linux) {
+      architecture.set(Target.Architecture.X86_64)
+      jdkUrl.set("https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.10%2B7/OpenJDK21U-jdk_x64_linux_hotspot_21.0.10_7.tar.gz")
+      // Linux does not currently have a way to set the icon on the executable
+    }
+    register("macM1", Target.MacOs) {
+      architecture.set(Target.Architecture.AARCH64)
+      jdkUrl.set("https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.10%2B7/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.10_7.tar.gz")
+      // macOS needs an identifier
+      identifier.set("com.dungeonMaster." + appName)
+      // Optional: icon for macOS, as an ICNS file
+      macIcon.set(project.file("icons/logo.icns"))
+    }
+    register("macX64", Target.MacOs) {
+      architecture.set(Target.Architecture.X86_64)
+      jdkUrl.set("https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.10%2B7/OpenJDK21U-jdk_x64_mac_hotspot_21.0.10_7.tar.gz")
+      // macOS needs an identifier
+      identifier.set("com.dungeonMaster." + appName)
+      // Optional: icon for macOS, as an ICNS file
+      macIcon.set(project.file("icons/logo.icns"))
+    }
+    register("winX64", Target.Windows) {
+      architecture.set(Target.Architecture.X86_64)
+      // Optional: icon for Windows, as a PNG
+      icon.set(project.file("icons/logo.png"))
+      jdkUrl.set("https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.10%2B7/OpenJDK21U-jdk_x64_windows_hotspot_21.0.10_7.zip")
+      // Uncomment the next line to show a console when the game runs, to print messages.
+      //useConsole.set(true)
+    }
+  }
+}
+
+// Equivalent to the jar task; here for compatibility with gdx-setup.
+tasks.register('dist') {
+  dependsOn 'jar'
+}
+
+distributions {
+  main {
+    contents {
+      into('libs') {
+        project.configurations.runtimeClasspath.files.findAll { file ->
+          file.getName() != project.tasks.jar.outputs.files.singleFile.name
+        }.each { file ->
+          exclude file.name
+        }
+      }
+    }
+  }
+}
+
+startScripts.dependsOn(':lwjgl3:jar')
+startScripts.classpath = project.tasks.jar.outputs.files
+
+// Helps if debugging on Linux with an Nvidia GPU.
+// This means StartupHelper won't try to restart the JVM, which can prevent debugging.
+// This only applies to Gradle tasks, not main methods debugged when launching a main() method directly.
+// As a more general solution, set the environment variable __GL_THREADED_OPTIMIZATIONS to 0 globally, on Linux
+// machines with Nvidia GPUs where you need to debug LWJGL3 apps and games.
+// You can also set __GL_THREADED_OPTIMIZATIONS to 0 in run configurations, which you would need per main() method.
+// StartupHelper will still restart the JVM to set this environment variable when run as a distributable JAR, which is
+// a good thing for end users. They won't need to ever set the debug-specific environment variable.
+tasks.withType(JavaExec.class).configureEach {
+  environment("__GL_THREADED_OPTIMIZATIONS", 0)
+}
+
+tasks.withType(Test).configureEach { useJUnitPlatform() }
+
+if(enableGraalNative == 'true') {
+  apply from: file("nativeimage.gradle")
+}
+
+tasks.register('terrainRendererArchitectureCheck') {
+  group = 'verification'
+  description = 'Checks renderer ownership boundaries with JVM bytecode dependency analysis and a negative fixture.'
+  dependsOn tasks.named('testClasses'), project(':rendering').tasks.named('classes')
+  doLast {
+    def jdeps = new File(System.getProperty('java.home'), 'bin/jdeps').absolutePath
+    def classpath = sourceSets.main.runtimeClasspath.asPath + File.pathSeparator + sourceSets.test.runtimeClasspath.asPath
+    def analyzeClass = { File classFile ->
+      if (!classFile.exists()) throw new GradleException("Missing architecture analysis fixture/class: ${classFile}")
+      def process = new ProcessBuilder(jdeps, '--multi-release', 'base', '-verbose:class', '-filter:none', '--class-path', classpath, classFile.absolutePath)
+          .redirectErrorStream(true).start()
+      def output = process.inputStream.getText('UTF-8')
+      if (process.waitFor() != 0) throw new GradleException("jdeps failed for ${classFile}: ${output}")
+      output
+    }
+    def screen = file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerScreen.class')
+    def scheduler = project(':rendering').file('build/classes/kotlin/main/com/dungeonMaster/rendering/terrain/CpuTerrainMeshScheduler.class')
+    def negative = file('build/classes/kotlin/test/com/dungeonMaster/lwjgl3/architecturefixtures/TerrainMeshAllocationFixture.class')
+    def resourceOwner = project(':rendering').file('build/classes/kotlin/main/com/dungeonMaster/rendering/terrain/TerrainGpuResourceManager.class')
+    def terrainRenderer = file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainRenderer.class')
+    def meshLifecycle = file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainMeshLifecycle.class')
+    def screenDependencies = analyzeClass(screen)
+    def schedulerDependencies = analyzeClass(scheduler)
+    def resourceOwnerDependencies = analyzeClass(resourceOwner)
+    def rendererDependencies = analyzeClass(terrainRenderer)
+    def lifecycleDependencies = analyzeClass(meshLifecycle)
+    def negativeDependencies = analyzeClass(negative)
+    if (screenDependencies.contains('com.badlogic.gdx.graphics.Mesh'))
+      throw new GradleException('Renderer ownership violation: TerrainViewerScreen bytecode references LibGDX Mesh.')
+    if (screenDependencies.contains('TerrainGpuResourceManager') || screenDependencies.contains('LibGdxTerrainGpuDevice'))
+      throw new GradleException('Composition violation: TerrainViewerScreen must receive GPU services from TerrainViewerCompositionRoot.')
+    if (schedulerDependencies.contains('com.dungeonMaster.lwjgl3.'))
+      throw new GradleException('Renderer dependency violation: CPU mesh scheduler bytecode references lwjgl3.')
+    if (resourceOwnerDependencies.contains('com.badlogic.gdx.'))
+      throw new GradleException('Framework isolation violation: TerrainGpuResourceManager bytecode references LibGDX.')
+    if (lifecycleDependencies.contains('com.badlogic.gdx.'))
+      throw new GradleException('Framework isolation violation: TerrainMeshLifecycle bytecode references LibGDX.')
+    if (rendererDependencies.contains('terrainresearch'))
+      throw new GradleException('Renderer dependency violation: TerrainRenderer bytecode references research tooling.')
+    if (!negativeDependencies.contains('com.badlogic.gdx.graphics.Mesh'))
+      throw new GradleException('ARCH fixture failed: jdeps did not detect the prohibited Mesh dependency.')
+
+    def classFiles = [
+      screen,
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerCompositionRoot.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerSession.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainMeshLifecycle.class'),
+      terrainRenderer,
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainOverlayRenderer.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainSurfaceRegistry.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainHudFormatter.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerConfig.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/SpatialInterestController.class'),
+      project(':rendering').file('build/classes/kotlin/main/com/dungeonMaster/rendering/terrain/FairTerrainUploadQueue.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/GpuTerrain.class'),
+      file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/LibGdxTerrainGpuDevice.class'),
+      resourceOwner,
+      project(':rendering').file('build/classes/kotlin/main/com/dungeonMaster/rendering/terrain/TerrainGpuResourceAccess.class'),
+      scheduler,
+      project(':rendering').file('build/classes/kotlin/main/com/dungeonMaster/rendering/terrain/TerrainMeshBuilder.class'),
+      project(':rendering').file('build/classes/kotlin/main/com/dungeonMaster/rendering/terrain/TerrainMeshAssembly.class')
+    ]
+    def dependencyGraph = { List<File> files ->
+      def scopedNames = files.collect { it.name.replace('.class', '') }.toSet()
+      def graph = [:].withDefault { new LinkedHashSet<String>() }
+      files.each { graph[it.name.replace('.class', '')] }
+      files.each { classFile ->
+        def output = analyzeClass(classFile)
+        output.readLines().each { line ->
+          def matcher = line =~ /^\s*([^\s]+)\s+->\s+([^\s]+)\s+.*$/
+          if (matcher.matches()) {
+            def from = matcher[0][1].tokenize('.').last().replace('.class', '')
+            def to = matcher[0][2].tokenize('.').last().replace('.class', '')
+            if (from.contains('$')) from = from.substring(0, from.indexOf('$'))
+            if (to.contains('$')) to = to.substring(0, to.indexOf('$'))
+            if (from != to && scopedNames.contains(from) && scopedNames.contains(to)) graph[from] << to
+          }
+        }
+      }
+      graph
+    }
+    def cyclePath = { Map<String, Set<String>> graph ->
+      def visiting = []
+      def visited = new HashSet<String>()
+      def visit
+      visit = { String node ->
+        def cycleIndex = visiting.indexOf(node)
+        if (cycleIndex >= 0) return visiting.subList(cycleIndex, visiting.size()) + [node]
+        if (visited.contains(node)) return null
+        visiting << node
+        for (String next : (graph[node] ?: [])) {
+          def cycle = visit(next)
+          if (cycle != null) return cycle
+        }
+        visiting.remove(visiting.size() - 1)
+        visited << node
+        null
+      }
+      for (String node : graph.keySet()) {
+        def cycle = visit(node)
+        if (cycle != null) return cycle
+      }
+      null
+    }
+    def productionCycle = cyclePath(dependencyGraph(classFiles))
+    if (productionCycle != null)
+      throw new GradleException('Scoped renderer bytecode dependency cycle detected: ' + productionCycle.join(' -> '))
+
+    def cycleLeft = file('build/classes/kotlin/test/com/dungeonMaster/lwjgl3/architecturefixtures/TerrainCycleLeftFixture.class')
+    def cycleRight = file('build/classes/kotlin/test/com/dungeonMaster/lwjgl3/architecturefixtures/TerrainCycleRightFixture.class')
+    def cycleGraph = dependencyGraph([cycleLeft, cycleRight])
+    if (cyclePath(cycleGraph) == null) throw new GradleException('ARCH cycle fixture failed: jdeps graph analyzer did not detect the intentional cycle.')
+    println 'ARCH-TERRAIN: screen/resource ownership, graphics-free lifecycle, scheduler and research isolation passed; JVM cycle analysis passed; Mesh and cycle negative fixtures were detected.'
+  }
+}
+
+tasks.matching { it.name == 'check' }.configureEach { dependsOn tasks.named('terrainRendererArchitectureCheck') }
+
+tasks.named('compileTestKotlin') {
+  compilerOptions.freeCompilerArgs.add("-Xfriend-paths=${project(':core').layout.buildDirectory.dir('classes/kotlin/main').get().asFile.absolutePath}")
+}

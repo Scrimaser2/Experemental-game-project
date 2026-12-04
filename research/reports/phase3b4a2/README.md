@@ -1,5 +1,7 @@
 # Phase 3B.4a.2 review package
 
-This is a partial renderer acceptance checkpoint. See `phase3b4a2-final-report.md` and `acceptance-matrix.md` for precise scope and evidence. Source and tests in this report correspond to implementation commit `2773efc5995d731f9e1e8a0aad0422e35cb2db5e`; baseline is `d2d43a809760b3202f8097cddaf4ed2fca02d640`.
+This is a partial renderer acceptance checkpoint. See phase3b4a2-final-report.md and acceptance-matrix.md for the evidence and remaining limits. Source/tests correspond to implementation commits 2773efc5995d731f9e1e8a0aad0422e35cb2db5e and 79285a04a9bf2ded48dec95e258ec7ee3e93c03a; later source changes are listed in manifest.json.
 
-The GPU owner and renderer adapters are implemented and focused tests pass. CPU lifecycle extraction, scoped architecture negative fixtures, paired performance measurements and graphical acceptance remain outstanding.
+Implemented: GPU owner/device boundary, generic graphics-free mesh lifecycle, fair bounded upload queue, spatial interest controller, composition root, terrain draw/overlay/surface/HUD extraction, jdeps architecture gate with Mesh and cycle negative fixtures, deterministic scheduler/bootstrap/lifecycle tests.
+
+Still incomplete: full R01–R18 integrated lifecycle coverage, paired performance measurements, and graphical acceptance. GUI launch is blocked because the Mac was locked and GLFW failed before window creation.

@@ -1,16 +1,14 @@
 package com.dungeonMaster.lwjgl3
 
-import com.badlogic.gdx.graphics.Camera
 import com.dungeonMaster.rendering.terrain.*
 import com.dungeonMaster.spatial.*
 import com.dungeonMaster.terrain.TerrainSurfaceConfig
-import java.util.ArrayDeque
 import kotlin.math.hypot
 
 /** Owns desired CPU mesh requests, request generations, upload fairness and bounded retries for one viewer runtime. */
-internal class TerrainMeshLifecycle(
+internal class TerrainMeshLifecycle<R : AutoCloseable>(
     private val config: TerrainViewerConfig,
-    private val gpu: TerrainGpuResourceManager<GpuTerrain>,
+    private val gpu: TerrainGpuResourceAccess<R>,
     private val surfaces: TerrainSurfaceRegistry,
     private val worldPosition: () -> WorldPosition
 ) {
@@ -21,7 +19,7 @@ internal class TerrainMeshLifecycle(
     private val permanentlyInadmissible = HashSet<TerrainMeshRequestKey>()
     private val epochs = HashMap<ChunkKey, Long>()
     private var nextEpoch = 1L
-    private val uploadQueue = ArrayDeque<TerrainMeshBuildResult>(config.uploadQueueCapacity)
+    private val uploadQueue = FairTerrainUploadQueue<TerrainMeshBuildResult>(config.uploadQueueCapacity)
     private var scheduler: CpuTerrainMeshScheduler? = null
     private var desired: Set<TerrainMeshRequestKey> = emptySet()
     private val lodCounts = RenderLod.entries.associateWith { 0 }.toMutableMap()
@@ -51,8 +49,7 @@ internal class TerrainMeshLifecycle(
         snapshots: List<ExperimentalChunkSnapshot>,
         activeChunks: Set<ChunkKey>,
         surfaceConfig: TerrainSurfaceConfig,
-        camera: Camera,
-        resourceBounds: (GpuTerrain) -> com.badlogic.gdx.math.collision.BoundingBox
+        isVisible: (R) -> Boolean
     ) {
         requested.keys.retainAll(activeChunks)
         epochs.keys.retainAll(activeChunks)
@@ -64,7 +61,7 @@ internal class TerrainMeshLifecycle(
         scheduler?.cancelQueued { key -> key.chunk !in activeChunks || requested[key.chunk] != key }
         collectCompletions()
         gpu.snapshot().forEach { view ->
-            if (view.key !in nextDesired && !camera.frustum.boundsInFrustum(resourceBounds(view.resource))) gpu.retire(view.key)
+            if (view.key !in nextDesired && !isVisible(view.resource)) gpu.retire(view.key)
         }
     }
 
@@ -102,7 +99,7 @@ internal class TerrainMeshLifecycle(
             val result = scheduler?.pollCompleted() ?: break
             lastMeshQueueWaitMs = result.queueWaitNanos / 1_000_000.0
             lastMeshBuildMs = result.buildNanos / 1_000_000.0
-            uploadQueue.addLast(result)
+            check(uploadQueue.offer(result)) { "CPU completion queue capacity changed while collecting" }
         }
         uploadQueue.removeIf { result ->
             val data = result.data
@@ -122,9 +119,9 @@ internal class TerrainMeshLifecycle(
         var uploaded = 0
         var attempted = 0
         val candidateLimit = uploadQueue.size
-        while (uploaded < config.uploadsPerFrame && attempted < candidateLimit && uploadQueue.isNotEmpty() &&
+        while (uploaded < config.uploadsPerFrame && attempted < candidateLimit && uploadQueue.size > 0 &&
             System.nanoTime() - start < config.uploadBudgetNanos) {
-            val result = uploadQueue.removeFirst()
+            val result = checkNotNull(uploadQueue.poll())
             attempted++
             if (upload(result)) uploaded++
         }
@@ -156,7 +153,7 @@ internal class TerrainMeshLifecycle(
                 permanentlyInadmissible += key
                 scheduler?.release(key)
             }
-            TerrainGpuAdmission.DEFERRED -> uploadQueue.addLast(result)
+            TerrainGpuAdmission.DEFERRED -> uploadQueue.defer(result)
         }
         return false
     }

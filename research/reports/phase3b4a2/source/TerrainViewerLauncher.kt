@@ -36,12 +36,17 @@ object TerrainViewerLauncher {
     }
 }
 
-private class TerrainViewerGame : Game() { override fun create() { setScreen(TerrainViewerScreen()) } }
+private class TerrainViewerGame : Game() {
+    override fun create() {
+        val config = TerrainViewerConfig()
+        setScreen(TerrainViewerScreen(TerrainViewerCompositionRoot.create(config)))
+    }
+}
 
-private class TerrainViewerScreen : ScreenAdapter() {
-    private val viewerConfig = TerrainViewerConfig()
-    private val camera = PerspectiveCamera(55f, Gdx.graphics.width.toFloat(), Gdx.graphics.height.toFloat())
-    private val cameraController = TerrainViewerCameraController()
+private class TerrainViewerScreen(private val session: TerrainViewerSession) : ScreenAdapter() {
+    private val viewerConfig = session.config
+    private val camera = session.camera
+    private val cameraController = session.cameraController
     private val worldX get() = cameraController.worldX
     private val worldZ get() = cameraController.worldZ
     private val cameraHeight get() = cameraController.cameraHeight
@@ -54,8 +59,7 @@ private class TerrainViewerScreen : ScreenAdapter() {
     private lateinit var font: BitmapFont
     private lateinit var lines: ShapeRenderer
     private lateinit var overlayRenderer: TerrainOverlayRenderer
-    private val terrainRenderer = TerrainRenderer()
-    private lateinit var graphicsThread: Thread
+    private val terrainRenderer = session.terrainRenderer
     private var manager: ChunkStreamingManager? = null
     private var runtime: TerrainViewerRuntime? = null
     private var bootstrap: TerrainViewerBootstrap? = null
@@ -63,10 +67,10 @@ private class TerrainViewerScreen : ScreenAdapter() {
     @Volatile private var disposed = false
     private var cullingEnabled = true
     private var meshScheduler: CpuTerrainMeshScheduler? = null
-    private lateinit var gpuResources: TerrainGpuResourceManager<GpuTerrain>
-    private lateinit var meshLifecycle: TerrainMeshLifecycle
-    private val interestPublication = InterestPublicationTracker()
-    private val terrainSurfaces = TerrainSurfaceRegistry()
+    private val gpuResources = session.gpuResources
+    private val meshLifecycle = session.meshLifecycle
+    private val spatialInterest = session.spatialInterest
+    private val terrainSurfaces = session.terrainSurfaces
     private val frameTimes = ArrayDeque<Float>()
     private var lastFrameTime = 0f
     private var firstTerrainVisibleMs: Double? = null
@@ -74,7 +78,6 @@ private class TerrainViewerScreen : ScreenAdapter() {
     private var visible = 0
     private var culled = 0
     private var activeSnapshots: List<ExperimentalChunkSnapshot> = emptyList()
-    private val centerInterest = InterestSourceId("terrain-viewer-camera")
 
     override fun show() {
         ShaderProgram.pedantic = false
@@ -82,11 +85,6 @@ private class TerrainViewerScreen : ScreenAdapter() {
         check(shader.isCompiled) { "Terrain shader compilation failed: ${shader.log}" }
         batch = SpriteBatch(); font = BitmapFont(); lines = ShapeRenderer()
         overlayRenderer = TerrainOverlayRenderer(lines) { x, z -> surfaceAt(x, z) }
-        graphicsThread = Thread.currentThread()
-        gpuResources = TerrainGpuResourceManager(LibGdxTerrainGpuDevice(), TerrainGpuBudget(viewerConfig.gpuBudget, viewerConfig.gpuEstimatedBytes)) {
-            check(Thread.currentThread() === graphicsThread) { "Terrain GPU lifecycle must run on the graphics thread" }
-        }
-        meshLifecycle = TerrainMeshLifecycle(viewerConfig, gpuResources, terrainSurfaces) { WorldPosition(worldX, worldZ) }
         camera.near = 1f; camera.far = 8_000f
         TerrainViewerCameraProjection.update(camera, cameraController, Gdx.graphics.width.toFloat(), Gdx.graphics.height.toFloat())
         Gdx.input.inputProcessor = TerrainViewerInputController(cameraController,
@@ -100,7 +98,7 @@ private class TerrainViewerScreen : ScreenAdapter() {
                         manager = createdRuntime.streaming
                         meshScheduler = createdRuntime.meshScheduler
                         meshLifecycle.attachScheduler(createdRuntime.meshScheduler)
-                        interestPublication.invalidate()
+                        spatialInterest.invalidate()
                         updateInterest()
                         startup = "Ready · seed 24301 · visual conditioned-elevation reconstruction"
                     }
@@ -133,15 +131,11 @@ private class TerrainViewerScreen : ScreenAdapter() {
     }
 
     private fun updateInterest() {
-        val center = ChunkKey(chunkIndex(worldX), chunkIndex(worldZ))
-        if (center == interestPublication.lastPublished) return
-        cameraController.invalidateGroundAtPosition()
-        manager?.let { activeManager ->
-            interestPublication.publishIfChanged(center) {
-                activeManager.updateInterest(centerInterest, SpatialInterest(WorldPosition(worldX, worldZ), viewerConfig.interestRadiusChunks,
-                    viewerConfig.interestRadiusChunks, prefetchEnabled = false))
-            }
+        val activeManager = manager ?: return
+        val published = spatialInterest.publishIfChanged(WorldPosition(worldX, worldZ)) { source, interest ->
+            activeManager.updateInterest(source, interest)
         }
+        if (published) cameraController.invalidateGroundAtPosition()
     }
 
     private fun collectMeshes(streaming: ChunkStreamingManager) {
@@ -156,7 +150,9 @@ private class TerrainViewerScreen : ScreenAdapter() {
         val sampledGround = groundSnapshot?.let { terrainSurfaces[it.identity.key]?.sampleHeight(WorldPosition(worldX, worldZ)) }
         if (cameraController.onGroundSample(sampledGround?.status == TerrainQueryStatus.AVAILABLE, sampledGround?.elevationM))
             TerrainViewerCameraProjection.update(camera, cameraController, Gdx.graphics.width.toFloat(), Gdx.graphics.height.toFloat())
-        meshLifecycle.update(snapshots, activeChunkKeys, surfaceConfig, camera, ::resourceBounds)
+        meshLifecycle.update(snapshots, activeChunkKeys, surfaceConfig) { resource ->
+            camera.frustum.boundsInFrustum(resourceBounds(resource))
+        }
     }
 
     private fun resourceBounds(resource: GpuTerrain): com.badlogic.gdx.math.collision.BoundingBox {
@@ -208,7 +204,7 @@ private class TerrainViewerScreen : ScreenAdapter() {
     override fun resize(width: Int, height: Int) { TerrainViewerCameraProjection.update(camera, cameraController, width.toFloat(), height.toFloat()) }
     override fun dispose() {
         disposed = true; bootstrap?.close(); runtime?.close()
-        if (::gpuResources.isInitialized) gpuResources.close()
+        gpuResources.close()
         shader.dispose(); batch.dispose(); font.dispose(); lines.dispose()
     }
 

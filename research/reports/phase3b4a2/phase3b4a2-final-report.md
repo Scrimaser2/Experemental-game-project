@@ -4,7 +4,7 @@
 
 PHASE_3B4A2_RENDERER_PARTIALLY_ACCEPTED
 
-The renderer now has an independent GPU resource owner, graphics adapter, terrain renderer components, and a dedicated CPU mesh lifecycle. The screen was reduced from 410 to 218 lines. The phase remains partially accepted because renderer-specific dependency checks and negative fixtures, full R01–R18 lifecycle coverage, paired performance measurements, and graphical acceptance are still missing.
+The renderer now has an independent GPU resource owner, graphics adapter, terrain renderer components, and a dedicated CPU mesh lifecycle. The screen was reduced from 410 to 213 lines, with composition and spatial-interest policy extracted. The phase remains partially accepted because full integrated R01–R18 lifecycle coverage and graphical acceptance are still incomplete. Paired 15-sample CPU measurements are now available; they are noisy and mixed, with no reliable aggregate speedup or slowdown conclusion.
 
 ## Revisions
 
@@ -16,8 +16,8 @@ The renderer now has an independent GPU resource owner, graphics adapter, terrai
 
 - LibGDX mesh allocation/upload is in LibGdxTerrainGpuDevice; the desktop screen does not construct or dispose terrain Mesh instances.
 - TerrainGpuResourceManager owns residency, disposal, admission and pre-allocation reservations for resident plus candidate count and estimated bytes.
-- TerrainMeshLifecycle owns request epochs, desired LOD requests, CPU completion reconciliation, deduplication coordination, bounded upload attempts, retries and deferred queue progression.
-- TerrainRenderer, TerrainOverlayRenderer, TerrainSurfaceRegistry, TerrainHudFormatter and immutable TerrainViewerConfig separate drawing, overlays, surface access, presentation formatting and settings.
+- TerrainMeshLifecycle owns request epochs, desired LOD requests, CPU completion reconciliation, deduplication coordination, bounded upload attempts, retries and deferred queue progression. It is generic over GPU resource handles and contains no LibGDX dependency.
+- TerrainViewerCompositionRoot injects a per-window TerrainViewerSession. SpatialInterestController, TerrainRenderer, TerrainOverlayRenderer, TerrainSurfaceRegistry, TerrainHudFormatter and immutable TerrainViewerConfig separate composition, interest policy, drawing, overlays, surface access, presentation formatting and settings.
 - Bootstrap late results are closed after disposal; deterministic latch tests cover delayed success, late completion after close and initialization failure.
 - CPU worker inputs capture immutable snapshots and surfaces; late scheduler publication after close is rejected.
 - Mesh assembly helpers were extracted without changing deterministic traversal or canonical terrain semantics.
@@ -25,17 +25,17 @@ The renderer now has an independent GPU resource owner, graphics adapter, terrai
 
 ## Verification
 
-- Rendering tests: 17 passed.
-- Desktop tests: 8 passed, including three bootstrap lifecycle tests.
-- Final focused command for rendering tests, desktop tests, architectureCheck and Android compile completed successfully. Architecture output confirmed ARCH-002/016/017, ARCH-019 and ARCH-022. Android tooling emitted an SDK XML version warning.
+- Rendering tests: 20 passed.
+- Desktop tests: 13 passed, including three bootstrap lifecycle tests, graphics-free lifecycle LOD/teleport tests and non-default spatial-interest tests.
+- Final focused command for rendering tests, desktop tests, architectureCheck and Android compile completed successfully (rendering 20 tests, desktop 13 tests; Android SDK XML compatibility warning). Architecture output confirmed ARCH-002/016/017, ARCH-019 and ARCH-022. Android tooling emitted an SDK XML version warning.
 - Scoped Detekt reports no findings in the terrain renderer or viewer components. It still fails on seven existing findings in rendering MenuScreen/TileResolver and four in the separate desktop StreamingDiagnosticLauncher.
-- Required architectureCheck check was also run. Architecture checks passed; check stops at core Detekt with 290 existing findings.
+- Required `./gradlew architectureCheck` and `./gradlew check` were run on the final source state. Architecture checks passed; `check` stops at core Detekt with 290 existing findings.
 - git diff --check passed before each implementation commit.
 - The compact archive was verified with unzip -t; the previous archive was preserved as rpg-architecture-phase3b4a2-compact-r1.zip.
 
 ## Remaining acceptance gaps
 
-Renderer-specific JVM dependency analysis and executable negative fixtures are not implemented. Bootstrap observer movement and multiple-update race combinations are not tested end to end. Full R01–R18 lifecycle coverage and explicit no-starvation progress tests are incomplete. No comparable five-sample performance run or graphical smoke test/screenshots were captured. The requested launch command was attempted, but the Mac was locked; GLFW failed at glfwGetMonitorPos with a null monitor before a viewer window could be observed. See acceptance-matrix.md, remaining-debt.md and reproduction.md.
+A renderer-scoped jdeps gate and executable Mesh negative fixture now pass, but package-cycle enforcement and other negative fixtures remain unimplemented. Bootstrap observer movement and multiple-update race combinations are not tested end to end. Full R01–R18 lifecycle coverage and budget-integrated no-starvation tests are incomplete. A paired 15-sample CPU benchmark was captured; results and dispersion are in performance-comparison.md and raw CSVs. The FAR mesh and scheduler-submit medians need another run under quieter conditions. No graphical smoke test/screenshots were captured. The requested launch command was attempted, but the Mac was locked; GLFW failed at glfwGetMonitorPos with a null monitor before a viewer window could be observed. See acceptance-matrix.md, remaining-debt.md and reproduction.md.
 
 GPU byte values are estimates, not measured driver memory. No geographic generation, hydrology, collision, or qualification semantics were changed. This renderer verdict does not imply repository-wide architecture acceptance.
 

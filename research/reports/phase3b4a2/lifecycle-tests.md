@@ -1,0 +1,26 @@
+# R01–R18 lifecycle coverage
+
+Statuses distinguish direct deterministic coverage from related but incomplete component evidence.
+
+| ID | Scenario | Evidence | Status |
+|---|---|---|---|
+| R01 | Stationary initial load after delayed bootstrap | Bootstrap latch test verifies delayed runtime success; SpatialInterestController test verifies first publication while stationary. Not yet one end-to-end screen/runtime integration test. | Partial |
+| R02 | Duplicate mesh requests | CpuTerrainMeshScheduler keeps equivalent requests deduplicated until release. | Pass |
+| R03 | Completion queue saturation | Scheduler test fills a one-entry completion queue and verifies bounded backpressure retains both results. | Pass |
+| R04 | GPU upload queue saturation | FairTerrainUploadQueue test rejects overflow explicitly and retains deferred work. | Pass |
+| R05 | GPU count-budget exhaustion | Fake device verifies admission defers at configured count budget. | Pass |
+| R06 | GPU estimated-byte exhaustion | Oversized resource rejected and byte reservation released on upload failure. | Pass |
+| R07 | Temporary LOD replacement overlap | Fake device observes resident plus reserved high-water at allocation and checks count/estimated bytes. | Pass |
+| R08 | Failed GPU resource creation | Fake device throws; manager returns FAILED and releases reservation. | Pass |
+| R09 | Failed vertex/index upload | Fake device upload failure is covered generically; LibGDX vertex and index failures are not separately induced. | Partial |
+| R10 | Rapid LOD oscillation | Graphics-free TerrainMeshLifecycle test switches NEAR→MEDIUM→FAR→NEAR and asserts one current resource with stable world identity. | Pass |
+| R11 | Rapid observer movement | SpatialInterestController tests chunk-boundary movement with non-default chunk size; high-frequency movement sequence is not separately stress-tested. | Partial |
+| R12 | Teleport with queued obsolete work | Latch-controlled lifecycle test changes epoch while old build is blocked, then asserts only FAR current candidate becomes resident. | Pass |
+| R13 | Late CPU result after shutdown | Non-interruptible scheduler build completes after close and cannot publish. | Pass |
+| R14 | Runtime replacement | Interest publication invalidation is tested; full streaming and resource runtime replacement integration is not. | Partial |
+| R15 | Repeated disposal | GPU owner close idempotence and scheduler close idempotence are tested. | Pass |
+| R16 | Deferred admission without starvation | Bounded fair queue test proves a deferred head rotates behind admissible peers; GPU-budget progress is not integrated in that test. | Partial |
+| R17 | Exactly-once resource release | Repeated retire/close tests assert a handle is closed once and disposal count is exact. | Pass |
+| R18 | Non-default resource and spatial configuration | GPU count/byte limits and spatial chunk size are configurable and exercised with alternate values. | Pass |
+
+These tests prove only the transitions named in each row. They do not establish graphics-driver correctness; graphical observation remains separately NOT_RUN due the locked Mac environment.
