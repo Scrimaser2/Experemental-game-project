@@ -66,6 +66,33 @@ class TerrainGpuResourceManagerTest {
     }
 
     @Test
+    fun `typed upload failures distinguish invalid data permanent resources and missing context`() {
+        val mesh = data()
+        val key = TerrainMeshRequestKey(ChunkKey(0, 0), RenderLod.NEAR, "typed-failure")
+        val failures = listOf(
+            TerrainGpuFailureKind.INVALID_MESH_DATA to TerrainGpuAdmission.INVALID_MESH_DATA,
+            TerrainGpuFailureKind.RECOVERABLE_UPLOAD to TerrainGpuAdmission.FAILED,
+            TerrainGpuFailureKind.PERMANENT_RESOURCE to TerrainGpuAdmission.PERMANENT_RESOURCE_FAILURE,
+            TerrainGpuFailureKind.INVALID_GRAPHICS_CONTEXT to TerrainGpuAdmission.INVALID_GRAPHICS_CONTEXT
+        )
+        failures.forEachIndexed { index, (kind, admission) ->
+            val attempts = AtomicInteger()
+            val manager = TerrainGpuResourceManager(
+                TerrainGpuDevice<Handle> { attempts.incrementAndGet(); throw TerrainGpuUploadException(kind, kind.name) },
+                TerrainGpuBudget(2, mesh.estimatedBytes * 2)
+            )
+            assertEquals(admission, manager.upload(key.copy(fingerprint = "failure-$index"), mesh))
+            assertEquals(0, manager.reservedCount)
+            assertEquals(kind.name, manager.lastUploadFailure?.message)
+            if (kind == TerrainGpuFailureKind.INVALID_GRAPHICS_CONTEXT) {
+                assertEquals(admission, manager.upload(key.copy(fingerprint = "context-retry"), mesh))
+                assertEquals(1, attempts.get(), "unavailable context must stop repeated device calls")
+            }
+            manager.close()
+        }
+    }
+
+    @Test
     fun `successful lod replacement retains only candidate and releases previous resource once`() {
         val mesh = data()
         val closed = AtomicInteger()
@@ -237,6 +264,64 @@ class TerrainGpuResourceManagerTest {
         manager.close()
         assertEquals(1, disposed.get())
     }
+
+    @Test
+    fun `resident publication failure closes only the candidate and retains the old lod`() {
+        val mesh = data()
+        val candidateDisposals = AtomicInteger()
+        val oldDisposals = AtomicInteger()
+        val old = TerrainMeshRequestKey(ChunkKey(7, 4), RenderLod.FAR, "old-revision")
+        val candidate = TerrainMeshRequestKey(ChunkKey(7, 4), RenderLod.NEAR, "new-revision")
+        val backing = object : TerrainGpuResidentStore<Handle> {
+            private val entries = LinkedHashMap<TerrainMeshRequestKey, TerrainGpuResourceView<Handle>>()
+            override val size: Int get() = entries.size
+            override val estimatedBytes: Long get() = entries.values.sumOf { it.data.estimatedBytes }
+            override fun get(key: TerrainMeshRequestKey) = entries[key]
+            override fun put(view: TerrainGpuResourceView<Handle>) {
+                if (view.key == candidate) error("resident publication failed")
+                entries[view.key] = view
+            }
+            override fun remove(key: TerrainMeshRequestKey) = entries.remove(key)
+            override fun firstEvictable(
+                excludedKey: TerrainMeshRequestKey?,
+                evictable: (TerrainMeshRequestKey) -> Boolean
+            ): TerrainGpuResourceView<Handle>? {
+                for (resident in entries.values) {
+                    if (resident.key != excludedKey && evictable(resident.key)) return resident
+                }
+                return null
+            }
+            override fun snapshot() = entries.values.toList()
+            override fun clear() = entries.clear()
+        }
+        var creations = 0
+        val manager = TerrainGpuResourceManager(
+            TerrainGpuDevice {
+                creations++
+                val count = if (creations == 1) oldDisposals else candidateDisposals
+                Handle(count)
+            },
+            TerrainGpuBudget(2, mesh.estimatedBytes * 2),
+            residents = backing
+        )
+
+        assertEquals(TerrainGpuAdmission.ADMITTED, manager.upload(old, mesh))
+        assertEquals(TerrainGpuAdmission.FAILED, manager.upload(candidate, mesh, old))
+
+        assertNotNull(manager.get(old))
+        assertNull(manager.get(candidate))
+        assertEquals(1, manager.residentCount)
+        assertEquals(0, manager.reservedCount)
+        assertEquals(0L, manager.estimatedReservedBytes)
+        assertEquals(1, candidateDisposals.get(), "unpublished candidate must be released once")
+        assertEquals(0, oldDisposals.get(), "valid old LOD must remain owned")
+        assertEquals("resident publication failed", manager.lastUploadFailure?.message)
+
+        manager.close()
+        assertEquals(1, oldDisposals.get())
+        assertEquals(1, candidateDisposals.get())
+    }
+
     @Test
     fun repeatedManagerDisposalClosesEachAcceptedHandleExactlyOnce() {
         val mesh = data()

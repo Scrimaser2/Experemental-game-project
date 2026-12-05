@@ -9,7 +9,18 @@ data class TerrainGpuBudget(val maxResources: Int = 128, val maxEstimatedBytes: 
     init { require(maxResources > 0 && maxEstimatedBytes > 0L) }
 }
 
-enum class TerrainGpuAdmission { ADMITTED, DEFERRED, PERMANENTLY_INADMISSIBLE, FAILED }
+enum class TerrainGpuAdmission {
+    ADMITTED, DEFERRED, PERMANENTLY_INADMISSIBLE, FAILED,
+    INVALID_MESH_DATA, PERMANENT_RESOURCE_FAILURE, INVALID_GRAPHICS_CONTEXT
+}
+
+enum class TerrainGpuFailureKind { INVALID_MESH_DATA, RECOVERABLE_UPLOAD, PERMANENT_RESOURCE, INVALID_GRAPHICS_CONTEXT }
+
+class TerrainGpuUploadException(
+    val kind: TerrainGpuFailureKind,
+    message: String,
+    cause: Throwable? = null
+) : RuntimeException(message, cause)
 
 interface TerrainGpuResourceAccess<R : AutoCloseable> : AutoCloseable {
     val residentCount: Int
@@ -17,12 +28,48 @@ interface TerrainGpuResourceAccess<R : AutoCloseable> : AutoCloseable {
     val estimatedResidentBytes: Long
     val estimatedReservedBytes: Long
     val disposalCount: Long
+    val lastUploadFailure: Exception? get() = null
     val lastDisposalFailure: Exception? get() = null
     fun get(key: TerrainMeshRequestKey): TerrainGpuResourceView<R>?
     fun snapshot(): List<TerrainGpuResourceView<R>>
     fun upload(key: TerrainMeshRequestKey, data: TerrainMeshData, replacing: TerrainMeshRequestKey? = null,
                evictable: (TerrainMeshRequestKey) -> Boolean = { false }): TerrainGpuAdmission
     fun retire(key: TerrainMeshRequestKey): Boolean
+}
+
+/** Small inventory seam for deterministic failure injection at the resident-publication boundary. */
+interface TerrainGpuResidentStore<R : AutoCloseable> {
+    val size: Int
+    val estimatedBytes: Long
+    fun get(key: TerrainMeshRequestKey): TerrainGpuResourceView<R>?
+    fun put(view: TerrainGpuResourceView<R>)
+    fun remove(key: TerrainMeshRequestKey): TerrainGpuResourceView<R>?
+    fun firstEvictable(
+        excludedKey: TerrainMeshRequestKey?,
+        evictable: (TerrainMeshRequestKey) -> Boolean
+    ): TerrainGpuResourceView<R>?
+    fun snapshot(): List<TerrainGpuResourceView<R>>
+    fun clear()
+}
+
+private class AccessOrderedTerrainGpuResidentStore<R : AutoCloseable> : TerrainGpuResidentStore<R> {
+    private val values = LinkedHashMap<TerrainMeshRequestKey, TerrainGpuResourceView<R>>(16, .75f, true)
+    override val size: Int get() = values.size
+    override val estimatedBytes: Long get() = values.values.sumOf { it.data.estimatedBytes }
+    override fun get(key: TerrainMeshRequestKey): TerrainGpuResourceView<R>? = values[key]
+    override fun put(view: TerrainGpuResourceView<R>) { values[view.key] = view }
+    override fun remove(key: TerrainMeshRequestKey): TerrainGpuResourceView<R>? = values.remove(key)
+    override fun firstEvictable(
+        excludedKey: TerrainMeshRequestKey?,
+        evictable: (TerrainMeshRequestKey) -> Boolean
+    ): TerrainGpuResourceView<R>? {
+        for (resident in values.values) {
+            if (resident.key != excludedKey && evictable(resident.key)) return resident
+        }
+        return null
+    }
+    override fun snapshot(): List<TerrainGpuResourceView<R>> = values.values.toList()
+    override fun clear() = values.clear()
 }
 
 data class TerrainGpuResourceView<R : AutoCloseable>(
@@ -36,18 +83,19 @@ data class TerrainGpuResourceView<R : AutoCloseable>(
 class TerrainGpuResourceManager<R : AutoCloseable>(
     private val device: TerrainGpuDevice<R>,
     private val budget: TerrainGpuBudget = TerrainGpuBudget(),
-    private val assertGraphicsThread: () -> Unit = {}
+    private val assertGraphicsThread: () -> Unit = {},
+    private val residents: TerrainGpuResidentStore<R> = AccessOrderedTerrainGpuResidentStore()
 ) : TerrainGpuResourceAccess<R> {
     private data class Reservation(val id: Long, val key: TerrainMeshRequestKey, val bytes: Long)
-    private val residents = LinkedHashMap<TerrainMeshRequestKey, TerrainGpuResourceView<R>>(16, .75f, true)
     private val reservations = LinkedHashMap<Long, Reservation>()
     private var nextReservation = 1L
     private var reservedBytes = 0L
     private var closed = false
     private var resourceCreationDisabled = false
+    private var invalidGraphicsContext = false
     override var disposalCount: Long = 0L
         private set
-    var lastUploadFailure: Exception? = null
+    override var lastUploadFailure: Exception? = null
         private set
     override var lastDisposalFailure: Exception? = null
         private set
@@ -55,10 +103,10 @@ class TerrainGpuResourceManager<R : AutoCloseable>(
 
     override val residentCount: Int get() = residents.size
     override val reservedCount: Int get() = reservations.size
-    override val estimatedResidentBytes: Long get() = residents.values.sumOf { it.data.estimatedBytes }
+    override val estimatedResidentBytes: Long get() = residents.estimatedBytes
     override val estimatedReservedBytes: Long get() = reservedBytes
-    override fun get(key: TerrainMeshRequestKey): TerrainGpuResourceView<R>? = residents[key]
-    override fun snapshot(): List<TerrainGpuResourceView<R>> = residents.values.toList()
+    override fun get(key: TerrainMeshRequestKey): TerrainGpuResourceView<R>? = residents.get(key)
+    override fun snapshot(): List<TerrainGpuResourceView<R>> = residents.snapshot()
 
     override fun upload(
         key: TerrainMeshRequestKey,
@@ -68,36 +116,69 @@ class TerrainGpuResourceManager<R : AutoCloseable>(
     ): TerrainGpuAdmission {
         assertGraphicsThread()
         check(!closed) { "GPU resource manager is closed" }
-        if (resourceCreationDisabled) return TerrainGpuAdmission.FAILED
+        disabledAdmission()?.let { return it }
         if (data.estimatedBytes > budget.maxEstimatedBytes) return TerrainGpuAdmission.PERMANENTLY_INADMISSIBLE
-        if (key in residents) return TerrainGpuAdmission.ADMITTED
+        if (residents.get(key) != null) return TerrainGpuAdmission.ADMITTED
         admissionDisposalFailed = false
         val reservation = reserve(key, data.estimatedBytes, replacing, evictable)
-            ?: return if (admissionDisposalFailed) TerrainGpuAdmission.FAILED else TerrainGpuAdmission.DEFERRED
+            ?: return reservationFailureAdmission()
+        return uploadReservedCandidate(key, data, replacing, reservation)
+    }
+
+    private fun disabledAdmission(): TerrainGpuAdmission? = when {
+        !resourceCreationDisabled -> null
+        invalidGraphicsContext -> TerrainGpuAdmission.INVALID_GRAPHICS_CONTEXT
+        else -> TerrainGpuAdmission.FAILED
+    }
+
+    private fun reservationFailureAdmission(): TerrainGpuAdmission =
+        if (admissionDisposalFailed) TerrainGpuAdmission.FAILED else TerrainGpuAdmission.DEFERRED
+
+    private fun uploadReservedCandidate(
+        key: TerrainMeshRequestKey,
+        data: TerrainMeshData,
+        replacing: TerrainMeshRequestKey?,
+        reservation: Long
+    ): TerrainGpuAdmission {
         val candidate = try {
             device.upload(data)
         } catch (failure: Throwable) {
             release(reservation)
-            if (failure is Exception) {
-                lastUploadFailure = failure
-                return TerrainGpuAdmission.FAILED
-            }
-            throw failure
+            return classifyUploadFailure(failure)
         }
         release(reservation)
+        if (!publishCandidate(key, data, candidate)) return TerrainGpuAdmission.FAILED
+        replacing?.let(residents::remove)?.let { dispose(it.resource) }
+        return TerrainGpuAdmission.ADMITTED
+    }
+
+    private fun classifyUploadFailure(failure: Throwable): TerrainGpuAdmission {
+        if (failure !is Exception) throw failure
+        lastUploadFailure = failure
+        return when ((failure as? TerrainGpuUploadException)?.kind) {
+            TerrainGpuFailureKind.INVALID_MESH_DATA -> TerrainGpuAdmission.INVALID_MESH_DATA
+            TerrainGpuFailureKind.PERMANENT_RESOURCE -> TerrainGpuAdmission.PERMANENT_RESOURCE_FAILURE
+            TerrainGpuFailureKind.INVALID_GRAPHICS_CONTEXT -> {
+                resourceCreationDisabled = true
+                invalidGraphicsContext = true
+                TerrainGpuAdmission.INVALID_GRAPHICS_CONTEXT
+            }
+            TerrainGpuFailureKind.RECOVERABLE_UPLOAD, null -> TerrainGpuAdmission.FAILED
+        }
+    }
+
+    private fun publishCandidate(key: TerrainMeshRequestKey, data: TerrainMeshData, candidate: R): Boolean {
         try {
-            residents[key] = TerrainGpuResourceView(key, data, candidate, System.nanoTime())
+            residents.put(TerrainGpuResourceView(key, data, candidate, System.nanoTime()))
+            return true
         } catch (failure: Throwable) {
             try { candidate.close() } catch (cleanupFailure: Throwable) { failure.addSuppressed(cleanupFailure) }
             if (failure is Exception) {
                 lastUploadFailure = failure
-                return TerrainGpuAdmission.FAILED
+                return false
             }
             throw failure
         }
-        val previous = replacing?.let(residents::remove)
-        if (previous != null) dispose(previous.resource)
-        return TerrainGpuAdmission.ADMITTED
     }
 
     override fun retire(key: TerrainMeshRequestKey): Boolean {
@@ -128,11 +209,9 @@ class TerrainGpuResourceManager<R : AutoCloseable>(
         val id = nextReservation++
         while (residents.size + reservations.size + 1 > budget.maxResources ||
             estimatedResidentBytes + reservedBytes + bytes > budget.maxEstimatedBytes) {
-            val victim = residents.entries.firstOrNull { (residentKey, _) ->
-                residentKey != replacing && evictable(residentKey)
-            } ?: return null
+            val victim = residents.firstEvictable(replacing, evictable) ?: return null
             residents.remove(victim.key)
-            if (!dispose(victim.value.resource)) {
+            if (!dispose(victim.resource)) {
                 admissionDisposalFailed = true
                 return null
             }
@@ -152,7 +231,7 @@ class TerrainGpuResourceManager<R : AutoCloseable>(
         if (closed) return
         closed = true
         var firstFailure: Throwable? = null
-        residents.values.forEach { view ->
+        residents.snapshot().forEach { view ->
             disposalCount++
             try { view.resource.close() } catch (failure: Throwable) {
                 if (firstFailure == null) firstFailure = failure else firstFailure?.addSuppressed(failure)

@@ -25,7 +25,8 @@ class CpuTerrainMeshScheduler(
     queueCapacity: Int = 63,
     completionCapacity: Int = 32,
     private val maximumOutstandingBytes: Long = 64L * 1024 * 1024,
-    private val build: (ExperimentalChunkSnapshot, RenderLod, GameplayTerrainSurface) -> TerrainMeshData = TerrainMeshBuilder::build
+    private val build: (ExperimentalChunkSnapshot, RenderLod, GameplayTerrainSurface) -> TerrainMeshData = TerrainMeshBuilder::build,
+    private val onFatalWorkerFailure: ((Throwable) -> Unit)? = null
 ) : AutoCloseable {
     private val lock = Any()
     private val outstanding = HashSet<TerrainMeshRequestKey>()
@@ -33,7 +34,12 @@ class CpuTerrainMeshScheduler(
     private val tasks = HashMap<TerrainMeshRequestKey, Runnable>()
     private val completed = ArrayBlockingQueue<TerrainMeshBuildResult>(completionCapacity)
     private val worker = ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS,
-        ArrayBlockingQueue(queueCapacity), { task -> Thread(task, "terrain-cpu-mesh").apply { isDaemon = true } },
+        ArrayBlockingQueue(queueCapacity), { task -> Thread(task, "terrain-cpu-mesh").apply {
+            isDaemon = true
+            onFatalWorkerFailure?.let { handler ->
+                uncaughtExceptionHandler = Thread.UncaughtExceptionHandler { _, failure -> handler(failure) }
+            }
+        } },
         ThreadPoolExecutor.AbortPolicy())
     @Volatile private var closed = false
     private var outstandingBytes = 0L
@@ -58,9 +64,12 @@ class CpuTerrainMeshScheduler(
             val result = try {
                 TerrainMeshBuildResult(key, epoch, build(snapshot, key.lod, surface), null,
                     startedAt - queuedAt, System.nanoTime() - startedAt, System.nanoTime())
-            } catch (failure: Throwable) {
+            } catch (failure: Exception) {
                 TerrainMeshBuildResult(key, epoch, null, failure,
                     startedAt - queuedAt, System.nanoTime() - startedAt, System.nanoTime())
+            } catch (fatal: Throwable) {
+                synchronized(lock) { releaseLocked(key) }
+                throw fatal
             } finally {
                 synchronized(lock) { tasks.remove(key) }
             }
@@ -130,12 +139,16 @@ class CpuTerrainMeshScheduler(
         synchronized(lock) {
             if (closed) return
             closed = true
-            outstanding.clear()
-            reservedBytes.clear()
-            outstandingBytes = 0L
-            tasks.clear()
+            val cancelled = worker.shutdownNow()
+            cancelled.forEach { task ->
+                val key = tasks.entries.firstOrNull { it.value === task }?.key ?: return@forEach
+                tasks.remove(key)
+                releaseLocked(key)
+            }
+            while (true) {
+                val result = completed.poll() ?: break
+                releaseLocked(result.key)
+            }
         }
-        worker.shutdownNow()
-        completed.clear()
     }
 }

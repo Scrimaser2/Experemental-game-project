@@ -1,3 +1,3 @@
 # Performance comparison
 
-No focused renderer performance distribution was available in the pre-change baseline. CPU mesh build, render coordination, GPU accounting, isolated terrain surface queries, and rendering allocations were not measured. No comparable before/after performance claim is made. Graphical baseline and final acceptance were not run.
+Focused baseline and post-fix CPU samples, dispersion, allocation estimates and limits are in `../performance-comparison.md`. Post-fix mesh allocations are 0.7–6.5% below baseline across all LODs; scheduler completion and mesh-build medians need a controlled follow-up. GPU admission and graphical limits are listed there as well.

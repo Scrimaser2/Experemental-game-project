@@ -76,7 +76,9 @@ object TerrainMeshBuilder {
             val abx = positions[ib] - positions[ia]; val aby = positions[ib + 1] - positions[ia + 1]; val abz = positions[ib + 2] - positions[ia + 2]
             val acx = positions[ic] - positions[ia]; val acy = positions[ic + 1] - positions[ia + 1]; val acz = positions[ic + 2] - positions[ia + 2]
             val nx = aby * acz - abz * acy; val ny = abz * acx - abx * acz; val nz = abx * acy - aby * acx
-            for (vertex in intArrayOf(ia, ib, ic)) { normals[vertex] += nx; normals[vertex + 1] += ny; normals[vertex + 2] += nz }
+            normals[ia] += nx; normals[ia + 1] += ny; normals[ia + 2] += nz
+            normals[ib] += nx; normals[ib + 1] += ny; normals[ib + 2] += nz
+            normals[ic] += nx; normals[ic + 1] += ny; normals[ic + 2] += nz
         }
         for (i in normals.indices step 3) {
             val length = sqrt(normals[i] * normals[i] + normals[i + 1] * normals[i + 1] + normals[i + 2] * normals[i + 2])

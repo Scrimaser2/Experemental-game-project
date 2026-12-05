@@ -1,11 +1,11 @@
 check,result,detail
-rendering tests,PASS,25 tests; zero failures
-lwjgl3 tests,PASS,24 tests; zero failures including persistent failure/disposal/fatal cleanup, bounded telemetry and snapshot scenarios
+rendering tests,PASS,28 tests; zero failures including typed GPU upload outcomes and publication cleanup
+lwjgl3 tests,PASS,27 tests; zero failures including GL-context classification, reservation-safe shutdown and persistent failure/disposal cases
 terrainRendererArchitectureCheck,PASS,jdeps checks ownership direction and scoped cycle graph; Mesh and two-node cycle fixtures detected
 architectureCheck,PASS,ARCH-002/016/017 ARCH-019 ARCH-022
 rendering detekt,FAIL,7 findings outside terrain renderer: MenuScreen and generation TileResolver
 lwjgl3 detekt,FAIL,4 findings outside terrain viewer: StreamingDiagnosticLauncher
 check,FAIL,final rerun stops at core detekt with 290 existing findings
 android compile,PASS,compileDebugKotlin completed with SDK XML compatibility warning
-performance comparison,PARTIAL,30 paired CPU samples per metric across two sessions; no material timing slowdown reproduced; mesh allocation medians +2.6–6.3%; 15-sample paired pre-fix/final GPU admission; +2.3% median within MAD, 288 B/op; 127+1 and 15825408 estimated-byte high-water
-GUI smoke test,PARTIAL,Owner-supplied genuine screenshots show terrain movement LOD restricted source and budgets; viewer closed with SIGINT; native CUA could not bind so reverse input and exact in-flight teardown are unverified
+performance comparison,PARTIAL,Final post-fix CPU profile has 45 samples per metric across three sessions; mesh allocations 0.7–6.5% below baseline and medians remain within dispersion; isolated GPU admission 3,082 ns/MAD114 vs 3,119 ns/MAD116, both 288 B/op; peak 127+1 and 15825408 estimated bytes; no true GPU/frame timing
+GUI smoke test,PARTIAL,Owner-supplied genuine screenshots show terrain movement LOD restricted source and budgets; a viewer launch remained active and was closed with SIGINT; native CUA cannot expose LWJGL window so reverse input and exact in-flight teardown are unverified

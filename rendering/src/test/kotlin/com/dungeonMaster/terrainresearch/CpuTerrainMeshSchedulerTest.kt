@@ -115,17 +115,48 @@ class CpuTerrainMeshSchedulerTest {
         })
         val source = snapshot(ChunkKey(7, 8))
         val key = TerrainMeshRequestKey(source.identity.key, RenderLod.NEAR, "late")
+        val queuedSource = snapshot(ChunkKey(8, 8))
+        val queuedKey = TerrainMeshRequestKey(queuedSource.identity.key, RenderLod.NEAR, "cancelled")
         assertTrue(scheduler.submit(key, 1, source, ReconstructedGameplayTerrainSurface(source)))
+        assertTrue(scheduler.submit(queuedKey, 1, queuedSource, ReconstructedGameplayTerrainSurface(queuedSource)))
         assertTrue(started.await(3, TimeUnit.SECONDS))
+        val runningReservation = source.width.toLong() * source.height * 36L +
+            (source.width - 1L) * (source.height - 1L) * 12L
         scheduler.close()
+        assertTrue(scheduler.isPending(key), "running work owns its reservation until it exits")
+        assertFalse(scheduler.workerTerminated(), "close must not claim non-interruptible work has terminated")
+        assertFalse(scheduler.isPending(queuedKey), "queued work is cancelled during close")
+        assertEquals(runningReservation, scheduler.outstandingByteReservation())
         finish.countDown()
         assertTrue(builderFinished.await(3, TimeUnit.SECONDS))
         // The build completed, but executor termination is separately observable and not assumed here.
         assertNull(scheduler.pollCompleted())
+        val releasedDeadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(3)
+        while (scheduler.outstandingByteReservation() != 0L && System.nanoTime() < releasedDeadline) Thread.yield()
         assertEquals(0L, scheduler.outstandingByteReservation())
+        assertTrue(scheduler.awaitWorkerTermination(3, TimeUnit.SECONDS))
         assertThrows(IllegalStateException::class.java) {
             scheduler.submit(key, 2, source, ReconstructedGameplayTerrainSurface(source))
         }
+        scheduler.close()
+    }
+
+    @Test fun `fatal worker error is surfaced and releases its CPU reservation`() {
+        val surfaced = java.util.concurrent.atomic.AtomicReference<Throwable?>()
+        val observed = CountDownLatch(1)
+        val fatal = AssertionError("fatal mesh worker failure")
+        val scheduler = CpuTerrainMeshScheduler(
+            build = { _, _, _ -> throw fatal },
+            onFatalWorkerFailure = { surfaced.set(it); observed.countDown() }
+        )
+        val source = snapshot(ChunkKey(11, 12))
+        val key = TerrainMeshRequestKey(source.identity.key, RenderLod.NEAR, "fatal")
+        assertTrue(scheduler.submit(key, 1, source, ReconstructedGameplayTerrainSurface(source)))
+        assertTrue(observed.await(3, TimeUnit.SECONDS))
+        assertSame(fatal, surfaced.get())
+        assertFalse(scheduler.isPending(key))
+        assertEquals(0L, scheduler.outstandingByteReservation())
+        assertNull(scheduler.pollCompleted(), "fatal errors must not be converted to recoverable build results")
         scheduler.close()
     }
 }

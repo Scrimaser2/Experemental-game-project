@@ -242,4 +242,37 @@ class TerrainMeshLifecycleTest {
             manager.close()
         }
     }
+
+    @Test
+    fun invalidGpuMeshDataBecomesTerminalWithoutRetryingTheSameRequest() {
+        val source = snapshot()
+        val cfg = config()
+        val surfaceConfig = TerrainSurfaceConfig.forWorldSeed(cfg.seed)
+        val surfaces = TerrainSurfaceRegistry().also { it.resolve(source, surfaceConfig) }
+        val deviceAttempts = AtomicInteger()
+        val manager = TerrainGpuResourceManager<Handle>(
+            TerrainGpuDevice { deviceAttempts.incrementAndGet();
+                throw TerrainGpuUploadException(TerrainGpuFailureKind.INVALID_MESH_DATA, "invalid mesh")
+            },
+            TerrainGpuBudget(4, 4L * 1024 * 1024)
+        )
+        val scheduler = CpuTerrainMeshScheduler(queueCapacity = 4, completionCapacity = 4)
+        val lifecycle = TerrainMeshLifecycle(cfg, manager, surfaces) { WorldPosition(25.0, 25.0) }
+        lifecycle.attachScheduler(scheduler)
+
+        try {
+            lifecycle.update(listOf(source), setOf(source.identity.key), surfaceConfig) { true }
+            awaitCondition("CPU mesh completion") { scheduler.completionQueueSize() == 1 }
+            lifecycle.update(listOf(source), setOf(source.identity.key), surfaceConfig) { true }
+            lifecycle.uploadFrame()
+            assertEquals(1, lifecycle.permanentlyInadmissibleCount)
+            assertEquals(1, deviceAttempts.get())
+            lifecycle.update(listOf(source), setOf(source.identity.key), surfaceConfig) { true }
+            assertEquals(0, scheduler.completionQueueSize(), "invalid immutable mesh request must not be rebuilt")
+            assertEquals(1, deviceAttempts.get())
+        } finally {
+            scheduler.close()
+            manager.close()
+        }
+    }
 }

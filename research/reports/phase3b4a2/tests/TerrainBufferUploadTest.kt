@@ -2,6 +2,8 @@ package com.dungeonMaster.lwjgl3
 
 import com.dungeonMaster.rendering.terrain.RenderLod
 import com.dungeonMaster.rendering.terrain.TerrainMeshData
+import com.dungeonMaster.rendering.terrain.TerrainGpuFailureKind
+import com.dungeonMaster.rendering.terrain.TerrainGpuUploadException
 import com.dungeonMaster.spatial.ChunkKey
 import com.dungeonMaster.spatial.ChunkSpatialIdentity
 import com.dungeonMaster.spatial.SpatialBounds
@@ -74,5 +76,27 @@ class TerrainBufferUploadTest {
         val failure = assertThrows(AssertionError::class.java) { uploadTerrainBuffers(data, target) }
         assertSame(fatal, failure)
         assertEquals(1, target.closed)
+    }
+
+    @Test
+    fun `invalid mesh buffers are classified before requiring an OpenGL context`() {
+        val failure = assertThrows(TerrainGpuUploadException::class.java) {
+            LibGdxTerrainGpuDevice().upload(data)
+        }
+        assertEquals(TerrainGpuFailureKind.INVALID_MESH_DATA, failure.kind)
+    }
+
+    @Test
+    fun `missing OpenGL context is classified before native allocation`() {
+        val validTriangle = data.copy(
+            positions = floatArrayOf(0f, 0f, 0f, 1f, 0f, 0f, 0f, 0f, 1f),
+            normals = floatArrayOf(0f, 1f, 0f, 0f, 1f, 0f, 0f, 1f, 0f),
+            colors = floatArrayOf(.2f, .3f, .4f, .2f, .3f, .4f, .2f, .3f, .4f),
+            indices = shortArrayOf(0, 1, 2)
+        )
+        val failure = assertThrows(TerrainGpuUploadException::class.java) {
+            LibGdxTerrainGpuDevice().upload(validTriangle)
+        }
+        assertEquals(TerrainGpuFailureKind.INVALID_GRAPHICS_CONTEXT, failure.kind)
     }
 }

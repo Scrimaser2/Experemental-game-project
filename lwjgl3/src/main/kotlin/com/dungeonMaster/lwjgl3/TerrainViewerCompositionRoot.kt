@@ -27,10 +27,10 @@ internal object TerrainViewerCompositionRoot {
         val cameraController = TerrainViewerCameraController()
         val gpu = TerrainGpuResourceManager(
             LibGdxTerrainGpuDevice(),
-            TerrainGpuBudget(config.gpuBudget, config.gpuEstimatedBytes)
-        ) {
+            TerrainGpuBudget(config.gpuBudget, config.gpuEstimatedBytes),
+            assertGraphicsThread = {
             check(Thread.currentThread() === graphicsThread) { "Terrain GPU lifecycle must run on the graphics thread" }
-        }
+        })
         return TerrainViewerSession(
             config = config,
             camera = PerspectiveCamera(55f, Gdx.graphics.width.toFloat(), Gdx.graphics.height.toFloat()),

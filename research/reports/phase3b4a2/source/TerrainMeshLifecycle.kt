@@ -162,6 +162,16 @@ internal class TerrainMeshLifecycle<R : AutoCloseable>(
                 markPermanentlyInadmissible(key)
                 scheduler?.release(key)
             }
+            TerrainGpuAdmission.INVALID_MESH_DATA, TerrainGpuAdmission.PERMANENT_RESOURCE_FAILURE -> {
+                deferredAdmission.remove(key)
+                markPermanentlyInadmissible(key)
+                scheduler?.release(key)
+            }
+            TerrainGpuAdmission.INVALID_GRAPHICS_CONTEXT -> {
+                deferredAdmission.remove(key)
+                recordFailure(key)
+                scheduler?.release(key)
+            }
             TerrainGpuAdmission.DEFERRED -> {
                 deferredAdmission += key
                 uploadQueue.defer(result)

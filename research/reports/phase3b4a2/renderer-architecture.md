@@ -12,4 +12,4 @@ The scoped JVM dependency gate, cycle analysis and negative fixtures pass. Terra
 
 ## Remaining limits
 
-The phase verdict remains partial. Direct reverse-direction input and close during the exact in-flight graphical state were not independently observed. Some graphics-context/publication fault combinations remain untested. The screen is still above the advisory 50–100 line target, modest historical mesh allocation increases remain unexplained, and full `check` stops at 290 existing `core` Detekt findings.
+The phase verdict remains partial. Direct reverse-direction input and close during the exact in-flight graphical state were not independently observed. Actual driver teardown after context loss remains untested. The screen is still above the advisory 50–100 line target; scheduler timing remains worker/load sensitive, and full `check` stops at 290 existing `core` Detekt findings.
