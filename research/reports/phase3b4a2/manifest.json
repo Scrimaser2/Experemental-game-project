@@ -9,9 +9,10 @@
     "743b520",
     "b91cf92",
     "36aada1d9e4aeb7208ab5ba68d1c863cec220590",
-    "143956fc184c5db3e60fd24e60467db0623872ed"
+    "143956fc184c5db3e60fd24e60467db0623872ed",
+    "6f3bd4cf55f8024f865ba49b2dda66e493f030aa"
   ],
-  "review_commit": "143956fc184c5db3e60fd24e60467db0623872ed",
+  "review_commit": "6f3bd4cf55f8024f865ba49b2dda66e493f030aa",
   "checksums_scope": "All files in this report tree except manifest.json itself.",
   "files": [
     {
@@ -21,13 +22,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "dd6daf51adfc1f95181cce87189646e567fb220c70412a39fe9c2b6a545f43a2",
-      "bytes": 1041
+      "sha256": "3589feeb1b224743a7439765571fe1f011f27e3e355db055acec00f70e6a7380",
+      "bytes": 1120
     },
     {
       "path": "acceptance-matrix.md",
-      "sha256": "a78ab7f6195376dd766f5928a83c20c796c17df8db8f43a5727ac095f789fb7e",
-      "bytes": 5512
+      "sha256": "bc0d5b9ed5fcfa093cda30fbaed667cb773dd3abcea8c7e416fd4326f19504f3",
+      "bytes": 5820
     },
     {
       "path": "architecture-tests/README.md",
@@ -86,18 +87,18 @@
     },
     {
       "path": "lifecycle-tests.md",
-      "sha256": "e598c55a2f8fe3ef6b875fa1c843434fbacd15d2460e0e5051a18e82ac0bcb7f",
-      "bytes": 3885
+      "sha256": "2cdde8e4a35c348e365b1cc58c8dbea6ba16e8cd9d0cb1b29e0e6a2b61b92295",
+      "bytes": 4314
     },
     {
       "path": "metrics/performance-comparison.md",
-      "sha256": "dcc77552778b4a235a27e4ccbcf6162fbe59494fd46c3cde012d6350e5592d76",
-      "bytes": 353
+      "sha256": "ba543ff448646a46821c489ff09d07a4aa1bb9e192b0dd137b58bbba9bf56a5e",
+      "bytes": 359
     },
     {
       "path": "metrics/phase3b4a2-gpu-admission-final.csv",
-      "sha256": "7ffad7707814eed7162d1f68fbbdd00cd9af5b4399b87d8dedc3c03e9c629261",
-      "bytes": 5524
+      "sha256": "46ee7ed38105d0e480d47108ff17a90341b4b74a90e670c5c8cf4aaf97da576c",
+      "bytes": 930
     },
     {
       "path": "metrics/phase3b4a2-gpu-admission-pre-fix.csv",
@@ -105,9 +106,29 @@
       "bytes": 5538
     },
     {
+      "path": "metrics/phase3b4a2-gpu-admission-pre-hardening.csv",
+      "sha256": "7ffad7707814eed7162d1f68fbbdd00cd9af5b4399b87d8dedc3c03e9c629261",
+      "bytes": 5524
+    },
+    {
+      "path": "metrics/phase3b4a2-renderer-after-normal-allocation-fix-repeat.csv",
+      "sha256": "76fd71565f0fa4e4387e0e1f5b9ace4175d19ec12a6b4038c7f10d8b29af2300",
+      "bytes": 5594
+    },
+    {
+      "path": "metrics/phase3b4a2-renderer-after-normal-allocation-fix.csv",
+      "sha256": "6f44504d54a0a35fa9b6e0269ef27235ca0fc17d9413078547a27dccb3fe2c3a",
+      "bytes": 5568
+    },
+    {
       "path": "metrics/phase3b4a2-renderer-baseline.csv",
       "sha256": "a9444251237666738bc54dfe4ce7852e9dad1c9b36ec9bcac61f89fde1d71ad5",
       "bytes": 9615
+    },
+    {
+      "path": "metrics/phase3b4a2-renderer-final-hardening.csv",
+      "sha256": "1979e6714141d283fd06fb52d63628b621ec3ebf79fe1c839251a03d5eec5fe9",
+      "bytes": 5577
     },
     {
       "path": "metrics/phase3b4a2-renderer-final.csv",
@@ -116,8 +137,8 @@
     },
     {
       "path": "metrics/verification.csv",
-      "sha256": "82b4690474db893003fd2f2f8fe56f406b4ed35769be51f9b593c9251423ba98",
-      "bytes": 1249
+      "sha256": "742bda8ba353218d019d3936528e9c6b7cbfb5a8b41003edecf252dbf7ca7cbf",
+      "bytes": 1401
     },
     {
       "path": "negative-fixtures/README.md",
@@ -141,8 +162,8 @@
     },
     {
       "path": "performance-comparison.md",
-      "sha256": "f3e1d58f05a5d5f3cf49d07bf33cc3be5ea3cdbf06d5c2448eeba12f6e7cd09c",
-      "bytes": 3453
+      "sha256": "1d6578d3018dbc1453ef2ce79caabc0aaab2fba04da3acc18f88789933ce103f",
+      "bytes": 4070
     },
     {
       "path": "phase3b4a2-acceptance-matrix.md",
@@ -151,18 +172,18 @@
     },
     {
       "path": "phase3b4a2-final-report.md",
-      "sha256": "3f8b2b107ab3d4052ff52cad6afcc11ee8419dcf9a7957e8992f077fb9214e48",
-      "bytes": 6344
+      "sha256": "22af4bdfb1c0a78de6bc7802215075a6343eb66b84fd73aa964531dbf9b24133",
+      "bytes": 6834
     },
     {
       "path": "phase3b4a2-performance-comparison.md",
-      "sha256": "f8a8e3da8d56be54c590107a5e80ff9275a24a4a8ed391f90c2603818ce62afb",
-      "bytes": 655
+      "sha256": "ca049aa58cc54384d28871a43cdabbb78c486273abfe83319b8429fee1ee1111",
+      "bytes": 556
     },
     {
       "path": "remaining-debt.md",
-      "sha256": "51eed83129bae0c8a337e7e81e00c23dcd6f4228ccfa8e3ff11c20817358b47e",
-      "bytes": 1910
+      "sha256": "13289182d2990bd354f1b17273ea52f6cc7ca72c4bbcc5615813e485d94ef396",
+      "bytes": 1959
     },
     {
       "path": "renderer-architecture-after.md",
@@ -176,18 +197,18 @@
     },
     {
       "path": "renderer-architecture.md",
-      "sha256": "b4fca0e0ee23a65afc942577330defc1472e3705bacf2d33b4537edff747b659",
-      "bytes": 1631
+      "sha256": "990ae1890955a4b153bf5bd546d7f8efe234dd2599af68bcdcc37261dfac0b33",
+      "bytes": 1605
     },
     {
       "path": "reproduction.md",
-      "sha256": "fafc6745fff099d4726dac30a9b5de67222b6d3a992ccb7f07b5a7b19426953f",
-      "bytes": 2499
+      "sha256": "a29a5053fb02d4b1aa3843dae09558150d2f6d819128e080246a5e01faaf879d",
+      "bytes": 2586
     },
     {
       "path": "resource-lifecycle.md",
-      "sha256": "0857e0cb6961c2c58bf487acc3940b54f3bd5bd44bc32662a43ea9256f59ef70",
-      "bytes": 1900
+      "sha256": "85d7d569b8ca57486e533d1e487f92f11b4c8e1c2f9091efd62841ae297b5b18",
+      "bytes": 2443
     },
     {
       "path": "screenshots/README.md",
@@ -216,8 +237,8 @@
     },
     {
       "path": "source/CpuTerrainMeshScheduler.kt",
-      "sha256": "62d242c8fd2b44e1d2c1f4dc1f9b7a6052df9104a6820c09c66832b2a5a955cc",
-      "bytes": 6009
+      "sha256": "c04e7e080af2be34df1e2e6d856f69a17530a52b5ca313986130c7f34d8e1aeb",
+      "bytes": 6626
     },
     {
       "path": "source/FairTerrainUploadQueue.kt",
@@ -231,8 +252,8 @@
     },
     {
       "path": "source/LibGdxTerrainGpuDevice.kt",
-      "sha256": "11e6af96c6ec7fadbeb2678d2333143e38800a6b1e726e3277f0cf68d4b471a6",
-      "bytes": 2323
+      "sha256": "e00b7f67e9438fda2d9ef91c1beb78c2e968ed4c0b47e53d0a63bf52c3fd1447",
+      "bytes": 3847
     },
     {
       "path": "source/SpatialInterestController.kt",
@@ -246,8 +267,8 @@
     },
     {
       "path": "source/TerrainGpuResourceManager.kt",
-      "sha256": "45f70100c1d21ad801b79e4fd017752d1aa938150552cc08958b11b760881662",
-      "bytes": 6840
+      "sha256": "0e7d770cdb63f6e1c52f6c12644ad624b6c2390d5b866fb44a2b614023a438b6",
+      "bytes": 10310
     },
     {
       "path": "source/TerrainHudFormatter.kt",
@@ -256,13 +277,13 @@
     },
     {
       "path": "source/TerrainMeshBuilder.kt",
-      "sha256": "33e7f7b1df464a4c3b9d6200d46a9d45208b0f502bda101bc1ab7a1cbb2b05d1",
-      "bytes": 11263
+      "sha256": "6d7a3098571ce618bbc89310cb9db4b2e6e18587553e5969fdfb0f58fb6db200",
+      "bytes": 11360
     },
     {
       "path": "source/TerrainMeshLifecycle.kt",
-      "sha256": "11d618f1fc3ba01ec309ddc0d0614a3b50e624b3241fe6601888aeafc99f5ec8",
-      "bytes": 8902
+      "sha256": "aa4ffbb19d78825f3600c7a56448d8094570730dddc2d759f796e00999281ef6",
+      "bytes": 9351
     },
     {
       "path": "source/TerrainOverlayRenderer.kt",
@@ -291,8 +312,8 @@
     },
     {
       "path": "source/TerrainViewerCompositionRoot.kt",
-      "sha256": "5d3b6aba42cf512ec86244c518483b1cb7a0714e1920177b892b8ccc23815241",
-      "bytes": 2212
+      "sha256": "d91589a0691660911786464a681a841564114290d59e1b69ce7c402dd61ef7b0",
+      "bytes": 2239
     },
     {
       "path": "source/TerrainViewerConfig.kt",
@@ -321,8 +342,8 @@
     },
     {
       "path": "tests/CpuTerrainMeshSchedulerTest.kt",
-      "sha256": "43ce8c004c60c78cfd427e08b04f5ae869669862e420d44c7f5df3f53cd2937d",
-      "bytes": 6354
+      "sha256": "bf5d506c6394e189318fce681bbb0b132f9445446f9ee412afc80e8622e3ef54",
+      "bytes": 8458
     },
     {
       "path": "tests/FairTerrainUploadQueueTest.kt",
@@ -341,13 +362,13 @@
     },
     {
       "path": "tests/TerrainBufferUploadTest.kt",
-      "sha256": "11eae82c1b994014d3a364b3acc17d4eb32d1ea63ee40a3fe01882d79de10ca1",
-      "bytes": 3306
+      "sha256": "4ee220857c919e669f7683904f997dff698654e33b4e9ebf12ba6b62bbef9072",
+      "bytes": 4394
     },
     {
       "path": "tests/TerrainGpuResourceManagerTest.kt",
-      "sha256": "b2771cf71033fa61885ea239ec247270f2455484b4f76ea46689d397dd8aada3",
-      "bytes": 12135
+      "sha256": "793eb38fc0961e953049ddf12a40cc55ed3ee0b94f21a9d5f103dec5ccb83425",
+      "bytes": 16488
     },
     {
       "path": "tests/TerrainMeshBuilderTest.kt",
@@ -356,8 +377,8 @@
     },
     {
       "path": "tests/TerrainMeshLifecycleTest.kt",
-      "sha256": "499264e3be9feb0c05b99a90cb1d3f7e48df7dd174c32c172029629227dec396",
-      "bytes": 11970
+      "sha256": "01eacc3d18af479959f3b189b816b519011817d7cdf13e74852a28a920068598",
+      "bytes": 13670
     },
     {
       "path": "tests/TerrainViewerBootstrapTest.kt",
@@ -371,8 +392,8 @@
     },
     {
       "path": "thread-ownership.md",
-      "sha256": "ad459e21c479245f69b41f40287c47978f8e00687ba373390fd90e97c6e49d0f",
-      "bytes": 1017
+      "sha256": "0c3059446134b896f5c6a3ae5f6e3eb7351657a57a73dd7ac35f8123da0ca82d",
+      "bytes": 1127
     }
   ]
 }
