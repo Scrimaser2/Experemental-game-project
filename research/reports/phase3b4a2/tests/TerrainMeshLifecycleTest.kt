@@ -196,15 +196,50 @@ class TerrainMeshLifecycleTest {
             assertEquals(listOf(ChunkKey(0, 0), ChunkKey(1, 0)), gpu.attempts)
             assertEquals(1, gpu.residentCount, "the deferred first candidate must not block its peer")
             assertEquals(1, lifecycle.uploadQueueSize)
+            assertEquals(1, lifecycle.deferredAdmissionCount)
 
             lifecycle.uploadFrame()
             assertEquals(2, gpu.residentCount)
             assertEquals(0, lifecycle.uploadQueueSize)
+            assertEquals(0, lifecycle.deferredAdmissionCount)
             assertEquals(2, gpu.attempts.count { it == ChunkKey(0, 0) })
             assertEquals(0L, scheduler.outstandingByteReservation())
         } finally {
             scheduler.close()
             gpu.close()
+        }
+    }
+
+    @Test
+    fun persistentMeshFailureIsNotRebuiltAfterChunkDeactivationAndReactivation() {
+        val source = snapshot()
+        val cfg = config()
+        val surfaceConfig = TerrainSurfaceConfig.forWorldSeed(cfg.seed)
+        val surfaces = TerrainSurfaceRegistry().also { it.resolve(source, surfaceConfig) }
+        val attempts = AtomicInteger()
+        val scheduler = CpuTerrainMeshScheduler(queueCapacity = 4, completionCapacity = 4, build = { _, _, _ ->
+            attempts.incrementAndGet()
+            throw IllegalArgumentException("invalid mesh fixture")
+        })
+        val manager = TerrainGpuResourceManager(TerrainGpuDevice { Handle() }, TerrainGpuBudget(4, 4L * 1024 * 1024))
+        val lifecycle = TerrainMeshLifecycle(cfg, manager, surfaces) { WorldPosition(25.0, 25.0) }
+        lifecycle.attachScheduler(scheduler)
+
+        try {
+            repeat(3) { attempt ->
+                lifecycle.update(listOf(source), setOf(source.identity.key), surfaceConfig) { true }
+                awaitCondition("mesh build attempt ${attempt + 1}") { attempts.get() >= attempt + 1 }
+                awaitCondition("invalid mesh completion") { scheduler.completionQueueSize() > 0 }
+                lifecycle.update(listOf(source), setOf(source.identity.key), surfaceConfig) { true }
+            }
+            assertEquals(3, attempts.get())
+            lifecycle.update(emptyList(), emptySet(), surfaceConfig) { true }
+            lifecycle.update(listOf(source), setOf(source.identity.key), surfaceConfig) { true }
+            assertEquals(3, attempts.get(), "terminal failure history must survive temporary deactivation")
+            assertFalse(scheduler.isPending(lifecycle.requestedResources.getValue(source.identity.key)))
+        } finally {
+            scheduler.close()
+            manager.close()
         }
     }
 }

@@ -3,6 +3,8 @@ package com.dungeonMaster.lwjgl3
 import com.dungeonMaster.rendering.terrain.*
 import com.dungeonMaster.spatial.*
 import com.dungeonMaster.terrain.TerrainSurfaceConfig
+import java.util.LinkedHashMap
+import java.util.LinkedHashSet
 import kotlin.math.hypot
 
 /** Owns desired CPU mesh requests, request generations, upload fairness and bounded retries for one viewer runtime. */
@@ -15,8 +17,9 @@ internal class TerrainMeshLifecycle<R : AutoCloseable>(
     private val lodSelector = RenderLodSelector(config.mediumLodDistanceM, config.farLodDistanceM)
     private val previousLods = HashMap<ChunkKey, RenderLod>()
     private val requested = HashMap<ChunkKey, TerrainMeshRequestKey>()
-    private val failures = HashMap<TerrainMeshRequestKey, Int>()
-    private val permanentlyInadmissible = HashSet<TerrainMeshRequestKey>()
+    private val failures = LinkedHashMap<TerrainMeshRequestKey, Int>(16, .75f, true)
+    private val permanentlyInadmissible = LinkedHashSet<TerrainMeshRequestKey>()
+    private val deferredAdmission = HashSet<TerrainMeshRequestKey>()
     private val epochs = HashMap<ChunkKey, Long>()
     private var nextEpoch = 1L
     private val uploadQueue = FairTerrainUploadQueue<TerrainMeshBuildResult>(config.uploadQueueCapacity)
@@ -42,6 +45,8 @@ internal class TerrainMeshLifecycle<R : AutoCloseable>(
     val lodCountsView: Map<RenderLod, Int> get() = lodCounts
     val uploadQueueSize: Int get() = uploadQueue.size
     val uploadFailureCount: Int get() = failures.values.sum()
+    val deferredAdmissionCount: Int get() = deferredAdmission.size
+    val permanentlyInadmissibleCount: Int get() = permanentlyInadmissible.size
 
     fun attachScheduler(value: CpuTerrainMeshScheduler) { scheduler = value }
 
@@ -56,8 +61,7 @@ internal class TerrainMeshLifecycle<R : AutoCloseable>(
         previousLods.keys.retainAll(activeChunks)
         val nextDesired = buildDesired(snapshots, surfaceConfig)
         desired = nextDesired
-        failures.keys.retainAll(nextDesired)
-        permanentlyInadmissible.retainAll(nextDesired)
+        deferredAdmission.retainAll(nextDesired)
         scheduler?.cancelQueued { key -> key.chunk !in activeChunks || requested[key.chunk] != key }
         collectCompletions()
         gpu.snapshot().forEach { view ->
@@ -86,6 +90,7 @@ internal class TerrainMeshLifecycle<R : AutoCloseable>(
             desiredKeys += request
             if (requested[key] != request) epochs[key] = nextEpoch++
             requested[key] = request
+            if (gpu.get(request) != null) deferredAdmission.remove(request)
             if (gpu.get(request) == null && request !in permanentlyInadmissible &&
                 (failures[request] ?: 0) < MAX_UPLOAD_ATTEMPTS && uploadQueue.size < config.uploadQueueCapacity && scheduler?.isPending(request) != true) {
                 scheduler?.submit(request, epochs.getValue(key), snapshot, surface)
@@ -105,8 +110,9 @@ internal class TerrainMeshLifecycle<R : AutoCloseable>(
             val data = result.data
             val stale = data == null || epochs[data.identity.key] != result.epoch || requested[data.identity.key] != result.key
             if (stale) {
+                deferredAdmission.remove(result.key)
                 if (data == null && result.failure != null && epochs[result.key.chunk] == result.epoch)
-                    failures[result.key] = (failures[result.key] ?: 0) + 1
+                    recordFailure(result.key)
                 scheduler?.release(result.key)
             }
             stale
@@ -140,26 +146,45 @@ internal class TerrainMeshLifecycle<R : AutoCloseable>(
         val old = gpu.snapshot().firstOrNull { it.key.chunk == key.chunk && it.key != key }
         when (gpu.upload(key, data, old?.key) { candidate -> candidate !in desired }) {
             TerrainGpuAdmission.ADMITTED -> {
+                deferredAdmission.remove(key)
                 gpuCreates++
                 scheduler?.release(key)
                 return true
             }
             TerrainGpuAdmission.FAILED -> {
-                failures[key] = (failures[key] ?: 0) + 1
+                deferredAdmission.remove(key)
+                recordFailure(key)
                 scheduler?.release(key)
                 return true
             }
             TerrainGpuAdmission.PERMANENTLY_INADMISSIBLE -> {
-                permanentlyInadmissible += key
+                deferredAdmission.remove(key)
+                markPermanentlyInadmissible(key)
                 scheduler?.release(key)
             }
-            TerrainGpuAdmission.DEFERRED -> uploadQueue.defer(result)
+            TerrainGpuAdmission.DEFERRED -> {
+                deferredAdmission += key
+                uploadQueue.defer(result)
+            }
         }
         return false
     }
 
     private fun meshFingerprint(snapshot: ExperimentalChunkSnapshot, surfaceRevision: String, config: TerrainSurfaceConfig): String =
         listOf(snapshot.identity.stableId, snapshot.contentRevision.fingerprint, surfaceRevision, config.toString(), "terrain-mesh-v1").joinToString("|")
+
+    private fun recordFailure(key: TerrainMeshRequestKey) {
+        failures[key] = (failures[key] ?: 0) + 1
+        while (failures.size > config.failureHistoryCapacity) failures.remove(failures.keys.first())
+    }
+
+    private fun markPermanentlyInadmissible(key: TerrainMeshRequestKey) {
+        permanentlyInadmissible.remove(key)
+        permanentlyInadmissible.add(key)
+        while (permanentlyInadmissible.size > config.failureHistoryCapacity) {
+            permanentlyInadmissible.remove(permanentlyInadmissible.first())
+        }
+    }
 
     companion object { private const val MAX_UPLOAD_ATTEMPTS = 3 }
 }

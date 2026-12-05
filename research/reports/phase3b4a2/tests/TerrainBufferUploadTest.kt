@@ -13,8 +13,10 @@ class TerrainBufferUploadTest {
         var closed = 0
         var verticesCalled = false
         var indicesCalled = false
+        var fatalVertexFailure: Throwable? = null
         override fun setVertices(values: FloatArray) {
             verticesCalled = true
+            fatalVertexFailure?.let { throw it }
             if (failOn == "vertices") error("vertex upload failed")
         }
         override fun setIndices(values: ShortArray) {
@@ -61,6 +63,16 @@ class TerrainBufferUploadTest {
         val failure = assertThrows(IllegalStateException::class.java) { uploadTerrainBuffers(data, target) }
         assertEquals("vertex upload failed", failure.message)
         assertEquals("dispose failed", failure.suppressed.single().message)
+        assertEquals(1, target.closed)
+    }
+
+    @Test
+    fun `fatal graphics error also disposes the partially allocated target`() {
+        val target = Target("none")
+        val fatal = AssertionError("fatal graphics error")
+        target.fatalVertexFailure = fatal
+        val failure = assertThrows(AssertionError::class.java) { uploadTerrainBuffers(data, target) }
+        assertSame(fatal, failure)
         assertEquals(1, target.closed)
     }
 }

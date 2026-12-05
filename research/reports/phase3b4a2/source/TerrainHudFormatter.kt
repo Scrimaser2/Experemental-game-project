@@ -20,9 +20,10 @@ internal object TerrainHudFormatter {
                resident: Int, gpuBudget: Int, reserved: Int, visible: Int, culled: Int, culling: Boolean): String =
         "CPU worker queue $cpuQueue/$cpuCapacity · completed $completed/$completionCapacity · GPU uploads $uploads/$uploadCapacity · resident $resident/$gpuBudget + reserved $reserved · visible $visible · culled $culled · culling ${if (culling) "on" else "off"}"
 
-    fun gpu(lod: Map<com.dungeonMaster.rendering.terrain.RenderLod, Int>, residentBytes: Long, reservedBytes: Long,
-            byteBudget: Long, failures: Int, creates: Long, disposals: Long): String =
-        "LOD near ${lod[com.dungeonMaster.rendering.terrain.RenderLod.NEAR]} · medium ${lod[com.dungeonMaster.rendering.terrain.RenderLod.MEDIUM]} · far ${lod[com.dungeonMaster.rendering.terrain.RenderLod.FAR]} · estimated GPU bytes resident ${residentBytes / 1024} KiB + reserved ${reservedBytes / 1024} KiB / ${byteBudget / 1024 / 1024} MiB · upload failures $failures · GPU create/dispose $creates/$disposals"
+    fun gpu(near: Int, medium: Int, far: Int, residentBytes: Long, reservedBytes: Long,
+            byteBudget: Long, failures: Int, deferred: Int, inadmissible: Int,
+            creates: Long, disposals: Long, disposalFailure: String?): String =
+        "LOD near $near · medium $medium · far $far · estimated GPU bytes resident ${residentBytes / 1024} KiB + reserved ${reservedBytes / 1024} KiB / ${byteBudget / 1024 / 1024} MiB · upload failures $failures · deferred $deferred · inadmissible $inadmissible · GPU create/dispose attempts $creates/$disposals${disposalFailure?.let { " · dispose failure $it" } ?: ""}"
 
     fun timing(view: ChunkStreamingStatistics?, meshWait: Double, meshBuild: Double, gpuWait: Double, gpuUpload: Double, firstVisibleMs: Double?): String =
         "Geo wait/gen ${"%.1f".format((view?.lastQueueWaitNanos ?: 0L) / 1e6)}/${"%.1f".format((view?.lastMaterializationNanos ?: 0L) / 1e6)} ms · mesh wait/build ${"%.2f".format(meshWait)}/${"%.2f".format(meshBuild)} ms · GPU wait/upload ${"%.2f".format(gpuWait)}/${"%.2f".format(gpuUpload)} ms · first visible ${firstVisible(firstVisibleMs)} ms"

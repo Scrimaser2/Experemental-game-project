@@ -87,7 +87,7 @@ class TerrainGpuResourceManagerTest {
     }
 
     @Test
-    fun `replacement fallback stays within a full count and byte budget`() {
+    fun `replacement is deferred rather than evicting old lod when overlap cannot fit`() {
         val mesh = data()
         var peakCount = 0
         var peakBytes = 0L
@@ -101,10 +101,118 @@ class TerrainGpuResourceManagerTest {
         val old = TerrainMeshRequestKey(ChunkKey(8, 8), RenderLod.FAR, "same")
         val new = TerrainMeshRequestKey(ChunkKey(8, 8), RenderLod.NEAR, "same")
         assertEquals(TerrainGpuAdmission.ADMITTED, manager.upload(old, mesh))
-        assertEquals(TerrainGpuAdmission.ADMITTED, manager.upload(new, mesh, old) { it == old })
+        assertEquals(TerrainGpuAdmission.DEFERRED, manager.upload(new, mesh, old) { it == old })
         assertEquals(1, peakCount)
         assertTrue(peakBytes <= mesh.estimatedBytes)
         assertEquals(1, manager.residentCount)
+        assertNotNull(manager.get(old))
+        assertNull(manager.get(new))
+        manager.close()
+    }
+
+    @Test
+    fun `old lod remains owned during candidate allocation and until successful publication`() {
+        val mesh = data()
+        lateinit var manager: TerrainGpuResourceManager<Handle>
+        var old: TerrainMeshRequestKey? = null
+        var allocationSawOld = false
+        var calls = 0
+        val device = TerrainGpuDevice {
+            calls++
+            allocationSawOld = old?.let(manager::get) != null
+            Handle()
+        }
+        manager = TerrainGpuResourceManager(device, TerrainGpuBudget(2, mesh.estimatedBytes * 2))
+        old = TerrainMeshRequestKey(ChunkKey(3, 5), RenderLod.FAR, "same")
+        val next = TerrainMeshRequestKey(ChunkKey(3, 5), RenderLod.NEAR, "same")
+        assertEquals(TerrainGpuAdmission.ADMITTED, manager.upload(old!!, mesh))
+        assertEquals(TerrainGpuAdmission.ADMITTED, manager.upload(next, mesh, old))
+        assertTrue(allocationSawOld)
+        assertNull(manager.get(old!!))
+        assertNotNull(manager.get(next))
+        manager.close()
+    }
+
+    @Test
+    fun `fatal allocation releases reservation and propagates`() {
+        val mesh = data()
+        val manager = TerrainGpuResourceManager<Handle>(
+            TerrainGpuDevice { throw AssertionError("fatal allocation failure") },
+            TerrainGpuBudget(2, mesh.estimatedBytes * 2)
+        )
+        val key = TerrainMeshRequestKey(ChunkKey(0, 0), RenderLod.NEAR, "fatal")
+        assertThrows(AssertionError::class.java) { manager.upload(key, mesh) }
+        assertEquals(0, manager.reservedCount)
+        assertEquals(0L, manager.estimatedReservedBytes)
+        manager.close()
+    }
+
+    @Test
+    fun `failed retirement removes the handle before surfacing and never retries disposal`() {
+        val mesh = data()
+        val closes = AtomicInteger()
+        val manager = TerrainGpuResourceManager(
+            TerrainGpuDevice { object : AutoCloseable { override fun close() { closes.incrementAndGet(); error("dispose") } } },
+            TerrainGpuBudget(2, mesh.estimatedBytes * 2)
+        )
+        val key = TerrainMeshRequestKey(ChunkKey(9, 9), RenderLod.NEAR, "dispose-fail")
+        assertEquals(TerrainGpuAdmission.ADMITTED, manager.upload(key, mesh))
+        assertTrue(manager.retire(key))
+        assertFalse(manager.retire(key))
+        assertEquals(1, closes.get())
+        assertEquals(0, manager.residentCount)
+        assertEquals("dispose", manager.lastDisposalFailure?.message)
+        manager.close()
+    }
+
+    @Test
+    fun `failed eviction is surfaced without allocating an additional resource`() {
+        val mesh = data()
+        val allocations = AtomicInteger()
+        val manager = TerrainGpuResourceManager(
+            TerrainGpuDevice {
+                allocations.incrementAndGet()
+                if (allocations.get() == 1) object : AutoCloseable { override fun close() { error("dispose") } }
+                else Handle()
+            },
+            TerrainGpuBudget(1, mesh.estimatedBytes)
+        )
+        val first = TerrainMeshRequestKey(ChunkKey(0, 0), RenderLod.NEAR, "first")
+        val next = TerrainMeshRequestKey(ChunkKey(1, 0), RenderLod.NEAR, "next")
+        assertEquals(TerrainGpuAdmission.ADMITTED, manager.upload(first, mesh))
+        assertEquals(TerrainGpuAdmission.FAILED, manager.upload(next, mesh, evictable = { true }))
+        assertEquals(1, allocations.get())
+        assertEquals(0, manager.residentCount)
+        assertEquals("dispose", manager.lastDisposalFailure?.message)
+        assertEquals(TerrainGpuAdmission.FAILED, manager.upload(next, mesh))
+        assertEquals(1, allocations.get(), "unknown native disposal state must stop later allocations")
+        manager.close()
+    }
+
+    @Test
+    fun `replacement stays published when previous handle disposal fails and disables later allocation`() {
+        val mesh = data()
+        var allocations = 0
+        val manager = TerrainGpuResourceManager(
+            TerrainGpuDevice {
+                allocations++
+                val isOld = allocations == 1
+                object : AutoCloseable {
+                    override fun close() { if (isOld) error("old handle disposal failed") }
+                }
+            },
+            TerrainGpuBudget(3, mesh.estimatedBytes * 3)
+        )
+        val old = TerrainMeshRequestKey(ChunkKey(5, 5), RenderLod.FAR, "old")
+        val next = TerrainMeshRequestKey(ChunkKey(5, 5), RenderLod.NEAR, "next")
+        val other = TerrainMeshRequestKey(ChunkKey(6, 5), RenderLod.NEAR, "other")
+        assertEquals(TerrainGpuAdmission.ADMITTED, manager.upload(old, mesh))
+        assertEquals(TerrainGpuAdmission.ADMITTED, manager.upload(next, mesh, old))
+        assertNotNull(manager.get(next))
+        assertNull(manager.get(old))
+        assertEquals("old handle disposal failed", manager.lastDisposalFailure?.message)
+        assertEquals(TerrainGpuAdmission.FAILED, manager.upload(other, mesh))
+        assertEquals(2, allocations)
         manager.close()
     }
 

@@ -125,6 +125,9 @@ object TerrainRendererMicrobenchmark {
         var reservedHighWater = 0
         var estimatedByteHighWater = 0L
         val operations = 256
+        val keys = List(operations) { index ->
+            TerrainMeshRequestKey(ChunkKey(index.toLong(), 0), RenderLod.NEAR, "admission-$index")
+        }
         val createManager = {
             lateinit var manager: TerrainGpuResourceManager<BenchmarkGpuHandle>
             manager = TerrainGpuResourceManager(
@@ -140,8 +143,7 @@ object TerrainRendererMicrobenchmark {
             manager
         }
         fun uploadBatch(manager: TerrainGpuResourceManager<BenchmarkGpuHandle>) {
-            repeat(operations) { index ->
-                val key = TerrainMeshRequestKey(ChunkKey(index.toLong(), 0), RenderLod.NEAR, "admission-$index")
+            keys.forEach { key ->
                 check(manager.upload(key, data, evictable = { true }) == TerrainGpuAdmission.ADMITTED)
                 sink += manager.residentCount
             }

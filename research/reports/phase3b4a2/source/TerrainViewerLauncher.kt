@@ -12,15 +12,11 @@ import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.ScreenAdapter
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration
-import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.graphics.GL20
 import com.badlogic.gdx.graphics.PerspectiveCamera
-import com.badlogic.gdx.graphics.g2d.BitmapFont
-import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.badlogic.gdx.graphics.glutils.ShaderProgram
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer
 import com.badlogic.gdx.math.Vector3
-import java.util.ArrayDeque
 import kotlin.math.*
 
 /** Experimental 3D terrain consumer. It is intentionally separate from production launchers. */
@@ -55,8 +51,7 @@ private class TerrainViewerScreen(private val session: TerrainViewerSession) : S
     private val groundLoadedForPosition get() = cameraController.groundLoadedForPosition
     private val spatialConfig get() = runtime?.config?.spatial ?: viewerConfig.spatial
     private lateinit var shader: ShaderProgram
-    private lateinit var batch: SpriteBatch
-    private lateinit var font: BitmapFont
+    private lateinit var debugHud: TerrainDebugHud
     private lateinit var lines: ShapeRenderer
     private lateinit var overlayRenderer: TerrainOverlayRenderer
     private val terrainRenderer = session.terrainRenderer
@@ -82,9 +77,7 @@ private class TerrainViewerScreen(private val session: TerrainViewerSession) : S
             startup = "Ready · seed 24301 · visual conditioned-elevation reconstruction"
         }
     )
-    private val frameTimes = ArrayDeque<Float>()
-    private var lastFrameTime = 0f
-    private var firstTerrainVisibleMs: Double? = null
+    private val performanceMonitor = TerrainViewerPerformanceMonitor()
     private val viewerStartedNanos = System.nanoTime()
     private var visible = 0
     private var culled = 0
@@ -94,7 +87,7 @@ private class TerrainViewerScreen(private val session: TerrainViewerSession) : S
         ShaderProgram.pedantic = false
         shader = ShaderProgram(TerrainShaderSources.vertex, TerrainShaderSources.fragment)
         check(shader.isCompiled) { "Terrain shader compilation failed: ${shader.log}" }
-        batch = SpriteBatch(); font = BitmapFont(); lines = ShapeRenderer()
+        debugHud = TerrainDebugHud(); lines = ShapeRenderer()
         overlayRenderer = TerrainOverlayRenderer(lines) { x, z -> surfaceAt(x, z) }
         camera.near = 1f; camera.far = 8_000f
         TerrainViewerCameraProjection.update(camera, cameraController, Gdx.graphics.width.toFloat(), Gdx.graphics.height.toFloat())
@@ -124,9 +117,8 @@ private class TerrainViewerScreen(private val session: TerrainViewerSession) : S
         Gdx.gl.glEnable(GL20.GL_DEPTH_TEST)
         drawTerrain()
         overlayRenderer.render(camera, worldX, worldZ, spatialConfig, gpuResources.snapshot(), activeSnapshots, groundElevationM)
-        drawHud()
-        lastFrameTime = ((System.nanoTime() - frameStart) / 1_000_000.0).toFloat()
-        frameTimes.addLast(lastFrameTime); if (frameTimes.size > 240) frameTimes.removeFirst()
+        debugHud.render(hudSnapshot())
+        performanceMonitor.recordFrameProcessing(System.nanoTime() - frameStart)
     }
 
     private fun moveCamera(delta: Float) {
@@ -177,40 +169,65 @@ private class TerrainViewerScreen(private val session: TerrainViewerSession) : S
     private fun drawTerrain() {
         val stats = terrainRenderer.render(camera, shader, gpuResources, gpuResources.snapshot(), meshLifecycle.requestedResources, worldX, worldZ, cullingEnabled)
         visible = stats.visible; culled = stats.culled
-        if (visible > 0 && firstTerrainVisibleMs == null) {
-            firstTerrainVisibleMs = (System.nanoTime() - viewerStartedNanos) / 1_000_000.0
+        if (visible > 0) {
+            performanceMonitor.recordFirstTerrainVisible(viewerStartedNanos, System.nanoTime())
         }
     }
 
-    private fun drawHud() {
-        val view = manager?.statistics(); val ms = frameTimes.sorted()
-        val median = ms.getOrNull(ms.size / 2) ?: 0f; val p95 = ms.getOrNull((ms.size * .95).toInt().coerceAtMost(ms.lastIndex)) ?: 0f
-        batch.projectionMatrix = com.badlogic.gdx.math.Matrix4().setToOrtho2D(0f, 0f, Gdx.graphics.width.toFloat(), Gdx.graphics.height.toFloat())
-        batch.begin(); font.color = Color.WHITE
-        val lines = listOf(
-            "Phase 3B.4a.2 terrain surface viewer · experimental reconstructed gameplay surface", startup,
-            "WASD move · +/- altitude · Q/E yaw · R/F pitch · O absolute/relative · C culling · HOME reset · 1-4 locations",
-            TerrainHudFormatter.frameLine(worldX, worldZ, Gdx.graphics.framesPerSecond, median, p95),
-            TerrainHudFormatter.worldLine(worldX, worldZ, spatialConfig.regionSizeM, chunkIndex(worldX), chunkIndex(worldZ),
-                groundElevationM, groundLoadedForPosition, camera.position.y, absoluteElevationMode, cameraHeight),
-            TerrainHudFormatter.streamingLine(view),
-            TerrainHudFormatter.queues(meshScheduler?.workerQueueSize() ?: 0, viewerConfig.cpuQueueCapacity,
-                meshScheduler?.completionQueueSize() ?: 0, viewerConfig.completionQueueCapacity, meshLifecycle.uploadQueueSize, viewerConfig.uploadQueueCapacity,
-                gpuResources.residentCount, viewerConfig.gpuBudget, gpuResources.reservedCount, visible, culled, cullingEnabled),
-            TerrainHudFormatter.gpu(meshLifecycle.lodCountsView, gpuResources.estimatedResidentBytes, gpuResources.estimatedReservedBytes,
-                viewerConfig.gpuEstimatedBytes, meshLifecycle.uploadFailureCount, meshLifecycle.gpuCreates, gpuResources.disposalCount),
-            TerrainHudFormatter.timing(view, meshLifecycle.lastMeshQueueWaitMs, meshLifecycle.lastMeshBuildMs, meshLifecycle.lastGpuQueueWaitMs, meshLifecycle.lastUploadMs, firstTerrainVisibleMs),
-            TerrainHudFormatter.provider(view),
-            "Shared bilinear + bounded deterministic detail surface; 5 m gameplay samples. Purple means restricted source. Magenta outlines are source diagnostics, not terrain projection."
+    private fun hudSnapshot(): TerrainViewerHudSnapshot {
+        val view = manager?.statistics()
+        val lod = meshLifecycle.lodCountsView
+        return TerrainViewerHudSnapshot(
+            status = startup,
+            worldX = worldX,
+            worldZ = worldZ,
+            fps = Gdx.graphics.framesPerSecond,
+            performance = performanceMonitor.snapshot(),
+            regionSizeM = spatialConfig.regionSizeM,
+            chunkX = chunkIndex(worldX),
+            chunkZ = chunkIndex(worldZ),
+            groundElevationM = groundElevationM,
+            groundLoaded = groundLoadedForPosition,
+            cameraY = camera.position.y,
+            absoluteElevationMode = absoluteElevationMode,
+            cameraHeightM = cameraHeight,
+            streaming = view,
+            cpuQueue = meshScheduler?.workerQueueSize() ?: 0,
+            cpuCapacity = viewerConfig.cpuQueueCapacity,
+            completed = meshScheduler?.completionQueueSize() ?: 0,
+            completionCapacity = viewerConfig.completionQueueCapacity,
+            uploadQueue = meshLifecycle.uploadQueueSize,
+            uploadCapacity = viewerConfig.uploadQueueCapacity,
+            resident = gpuResources.residentCount,
+            gpuBudget = viewerConfig.gpuBudget,
+            reserved = gpuResources.reservedCount,
+            visible = visible,
+            culled = culled,
+            cullingEnabled = cullingEnabled,
+            lodNear = lod.getValue(RenderLod.NEAR),
+            lodMedium = lod.getValue(RenderLod.MEDIUM),
+            lodFar = lod.getValue(RenderLod.FAR),
+            residentBytes = gpuResources.estimatedResidentBytes,
+            reservedBytes = gpuResources.estimatedReservedBytes,
+            gpuEstimatedBytes = viewerConfig.gpuEstimatedBytes,
+            uploadFailures = meshLifecycle.uploadFailureCount,
+            deferred = meshLifecycle.deferredAdmissionCount,
+            permanentlyInadmissible = meshLifecycle.permanentlyInadmissibleCount,
+            gpuCreates = meshLifecycle.gpuCreates,
+            disposalAttempts = gpuResources.disposalCount,
+            disposalFailure = gpuResources.lastDisposalFailure?.message,
+            meshQueueWaitMs = meshLifecycle.lastMeshQueueWaitMs,
+            meshBuildMs = meshLifecycle.lastMeshBuildMs,
+            gpuQueueWaitMs = meshLifecycle.lastGpuQueueWaitMs,
+            gpuUploadMs = meshLifecycle.lastUploadMs
         )
-        var y = Gdx.graphics.height - 18f; lines.forEach { font.draw(batch, it, 12f, y); y -= 20f }; batch.end()
     }
 
     override fun resize(width: Int, height: Int) { TerrainViewerCameraProjection.update(camera, cameraController, width.toFloat(), height.toFloat()) }
     override fun dispose() {
         disposed = true; bootstrap?.close(); runtimeActivation.close()
         gpuResources.close()
-        shader.dispose(); batch.dispose(); font.dispose(); lines.dispose()
+        debugHud.close(); shader.dispose(); lines.dispose()
     }
 
     companion object {

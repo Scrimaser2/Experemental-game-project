@@ -20,12 +20,14 @@ internal data class TerrainViewerConfig(
     val uploadBudgetNanos: Long = 2_000_000L,
     val cpuQueueCapacity: Int = 63,
     val completionQueueCapacity: Int = 32,
-    val cpuOutstandingBytes: Long = 64L * 1024 * 1024
+    val cpuOutstandingBytes: Long = 64L * 1024 * 1024,
+    val failureHistoryCapacity: Int = 256
 ) {
     init {
         require(providerMapSize > 0 && sampleSpacingM > 0 && maximumActiveChunks > 0 && maximumQueuedRequests > 0)
         require(interestRadiusChunks >= 0 && mediumLodDistanceM > 0.0 && farLodDistanceM > mediumLodDistanceM)
         require(uploadQueueCapacity > 0 && gpuBudget > 0 && gpuEstimatedBytes > 0L)
         require(uploadsPerFrame > 0 && uploadBudgetNanos > 0L && cpuQueueCapacity > 0 && completionQueueCapacity > 0 && cpuOutstandingBytes > 0L)
+        require(failureHistoryCapacity > 0)
     }
 }

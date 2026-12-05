@@ -17,6 +17,7 @@ interface TerrainGpuResourceAccess<R : AutoCloseable> : AutoCloseable {
     val estimatedResidentBytes: Long
     val estimatedReservedBytes: Long
     val disposalCount: Long
+    val lastDisposalFailure: Exception? get() = null
     fun get(key: TerrainMeshRequestKey): TerrainGpuResourceView<R>?
     fun snapshot(): List<TerrainGpuResourceView<R>>
     fun upload(key: TerrainMeshRequestKey, data: TerrainMeshData, replacing: TerrainMeshRequestKey? = null,
@@ -43,10 +44,14 @@ class TerrainGpuResourceManager<R : AutoCloseable>(
     private var nextReservation = 1L
     private var reservedBytes = 0L
     private var closed = false
+    private var resourceCreationDisabled = false
     override var disposalCount: Long = 0L
         private set
     var lastUploadFailure: Exception? = null
         private set
+    override var lastDisposalFailure: Exception? = null
+        private set
+    private var admissionDisposalFailed = false
 
     override val residentCount: Int get() = residents.size
     override val reservedCount: Int get() = reservations.size
@@ -63,39 +68,55 @@ class TerrainGpuResourceManager<R : AutoCloseable>(
     ): TerrainGpuAdmission {
         assertGraphicsThread()
         check(!closed) { "GPU resource manager is closed" }
+        if (resourceCreationDisabled) return TerrainGpuAdmission.FAILED
         if (data.estimatedBytes > budget.maxEstimatedBytes) return TerrainGpuAdmission.PERMANENTLY_INADMISSIBLE
         if (key in residents) return TerrainGpuAdmission.ADMITTED
+        admissionDisposalFailed = false
         val reservation = reserve(key, data.estimatedBytes, replacing, evictable)
-            ?: return TerrainGpuAdmission.DEFERRED
+            ?: return if (admissionDisposalFailed) TerrainGpuAdmission.FAILED else TerrainGpuAdmission.DEFERRED
         val candidate = try {
             device.upload(data)
-        } catch (failure: Exception) {
-            lastUploadFailure = failure
+        } catch (failure: Throwable) {
             release(reservation)
-            return TerrainGpuAdmission.FAILED
+            if (failure is Exception) {
+                lastUploadFailure = failure
+                return TerrainGpuAdmission.FAILED
+            }
+            throw failure
         }
-        val previous = replacing?.let(residents::get)
-        try {
-            previous?.resource?.close()
-            if (previous != null) disposalCount++
-        } catch (failure: Exception) {
-            try { candidate.close() } catch (cleanupFailure: Exception) { failure.addSuppressed(cleanupFailure) }
-            finally { release(reservation) }
-            throw IllegalStateException("Failed to retire replaced terrain resource", failure)
-        }
-        if (replacing != null && previous != null) residents.remove(replacing)
         release(reservation)
-        residents[key] = TerrainGpuResourceView(key, data, candidate, System.nanoTime())
+        try {
+            residents[key] = TerrainGpuResourceView(key, data, candidate, System.nanoTime())
+        } catch (failure: Throwable) {
+            try { candidate.close() } catch (cleanupFailure: Throwable) { failure.addSuppressed(cleanupFailure) }
+            if (failure is Exception) {
+                lastUploadFailure = failure
+                return TerrainGpuAdmission.FAILED
+            }
+            throw failure
+        }
+        val previous = replacing?.let(residents::remove)
+        if (previous != null) dispose(previous.resource)
         return TerrainGpuAdmission.ADMITTED
     }
 
     override fun retire(key: TerrainMeshRequestKey): Boolean {
         assertGraphicsThread()
-        val resident = residents[key] ?: return false
-        resident.resource.close()
-        disposalCount++
-        residents.remove(key)
+        val resident = residents.remove(key) ?: return false
+        dispose(resident.resource)
         return true
+    }
+
+    private fun dispose(resource: R): Boolean {
+        disposalCount++
+        return try {
+            resource.close()
+            true
+        } catch (failure: Exception) {
+            lastDisposalFailure = failure
+            resourceCreationDisabled = true
+            false
+        }
     }
 
     private fun reserve(
@@ -109,11 +130,12 @@ class TerrainGpuResourceManager<R : AutoCloseable>(
             estimatedResidentBytes + reservedBytes + bytes > budget.maxEstimatedBytes) {
             val victim = residents.entries.firstOrNull { (residentKey, _) ->
                 residentKey != replacing && evictable(residentKey)
-            } ?: residents.entries.firstOrNull { (residentKey, _) -> residentKey == replacing && evictable(residentKey) }
-                ?: return null
-            victim.value.resource.close()
-            disposalCount++
+            } ?: return null
             residents.remove(victim.key)
+            if (!dispose(victim.value.resource)) {
+                admissionDisposalFailed = true
+                return null
+            }
         }
         reservations[id] = Reservation(id, key, bytes)
         reservedBytes += bytes
@@ -129,14 +151,19 @@ class TerrainGpuResourceManager<R : AutoCloseable>(
         assertGraphicsThread()
         if (closed) return
         closed = true
-        var firstFailure: Exception? = null
+        var firstFailure: Throwable? = null
         residents.values.forEach { view ->
-            try { view.resource.close() } catch (failure: Exception) { if (firstFailure == null) firstFailure = failure }
-            finally { disposalCount++ }
+            disposalCount++
+            try { view.resource.close() } catch (failure: Throwable) {
+                if (firstFailure == null) firstFailure = failure else firstFailure?.addSuppressed(failure)
+            }
         }
         residents.clear()
         reservations.clear()
         reservedBytes = 0L
-        firstFailure?.let { throw IllegalStateException("Failed to dispose terrain GPU resources", it) }
+        firstFailure?.let { failure ->
+            if (failure is Error) throw failure
+            throw IllegalStateException("Failed to dispose terrain GPU resources", failure)
+        }
     }
 }

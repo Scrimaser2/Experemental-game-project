@@ -30,8 +30,8 @@ internal fun uploadTerrainBuffers(data: TerrainMeshData, target: TerrainBufferUp
         }
         target.setVertices(vertices)
         target.setIndices(data.indices)
-    } catch (failure: Exception) {
-        try { target.close() } catch (cleanupFailure: Exception) { failure.addSuppressed(cleanupFailure) }
+    } catch (failure: Throwable) {
+        try { target.close() } catch (cleanupFailure: Throwable) { failure.addSuppressed(cleanupFailure) }
         throw failure
     }
 }
