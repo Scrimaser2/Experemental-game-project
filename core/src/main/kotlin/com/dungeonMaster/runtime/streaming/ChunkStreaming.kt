@@ -157,7 +157,10 @@ class ChunkStreamingManager(
         require(id in interests || interests.size < config.maximumInterestSources) { "Spatial interest source budget reached" }
         interests[id] = interest; interestReconciler.reconcile()
     }
-    fun removeInterest(id: InterestSourceId) = synchronized(lock) { interests.remove(id); interestReconciler.reconcile() }
+    fun removeInterest(id: InterestSourceId) = synchronized(lock) {
+        interests.remove(id); interestReconciler.reconcile()
+        requestScheduler.refillQueue(); requestScheduler.dispatchNext()
+    }
     fun setSchedulingPaused(value: Boolean) = synchronized(lock) { paused = value; if (!value) requestScheduler.dispatchNext() }
     fun clearEligibleInactiveCache() = synchronized(lock) { snapshotCachePolicy.clearEligibleInactiveCache() }
 
@@ -170,7 +173,6 @@ class ChunkStreamingManager(
         while (count < config.maxCompletionsPerUpdate && System.nanoTime() - start < config.completionBudgetNanos) {
             val result = completions.poll() ?: break
             count++
-            materializationReservations.remove(result.requestId)?.let { reservedBytes -= it }
             completionPublisher.processCompletion(result)
         }
         if (completions.isNotEmpty() && System.nanoTime() - start >= config.completionBudgetNanos) budgetOverruns++
@@ -230,7 +232,14 @@ class ChunkStreamingManager(
         val otherSnapshotBytes = entries.filterKeys { it != key }.values.sumOf { it.snapshot?.let(estimatedBytes) ?: 0L }
         if (activating && (activeCount >= config.maximumActiveChunks ||
                 otherSnapshotBytes + estimatedBytes(snapshot) > config.estimatedSnapshotBudgetBytes)) {
-            fail(entry, "Active snapshot resource budget reached; request requires a new interest revision to retry")
+            if (estimatedBytes(snapshot) > config.estimatedSnapshotBudgetBytes) {
+                fail(entry, "Snapshot exceeds the configured estimated memory budget")
+                return
+            }
+            entry.state = ChunkMaterializationState.UNLOADED
+            deferred[key] = ChunkRequestCandidate(key, true, 0.0, InterestPriority.URGENT.rank,
+                "${key.chunk.x}:${key.chunk.y}:${key.profile}", entry.queuedAtNanos)
+            interestCounters.budgetDeferredCandidates++
             return
         }
         entry.snapshot = snapshot
@@ -261,7 +270,7 @@ class ChunkStreamingManager(
             cache.size, entries.values.count { it.state == ChunkMaterializationState.RESTRICTED }, failed, completed, interestCounters.deduplicatedRequests,
             interestCounters.cancelledQueuedRequests, interestCounters.obsoleteRunningRequests, discardedStale,
             interestCounters.cacheHits, interestCounters.cacheMisses, evictions,
-            entries.values.sumOf { it.snapshot?.let(estimatedBytes) ?: 0L }, interestCounters.queueHighWaterMark,
+        accountedSnapshotBytes(), interestCounters.queueHighWaterMark,
             interestCounters.deferredCandidates,
             budgetOverruns, reservedBytes, lastQueueWait, lastEndToEnd, lastMaterialize, totalMaterialize,
             (totalMaterialize.toDouble() / (System.nanoTime() - managerStartedNanos).coerceAtLeast(1L) * 100.0).coerceAtMost(100.0),
@@ -300,7 +309,7 @@ class ChunkStreamingManager(
     }
 
     fun dispatchNext() {
-        if (paused || closed || running != null || queue.isEmpty()) return
+        if (paused || closed || running != null || completions.isNotEmpty() || queue.isEmpty()) return
         val candidate = queue.poll() ?: return
         val entry = entries[candidate.key] ?: return
         if (!entry.interested) { entry.state = ChunkMaterializationState.CANCELLED; interestCounters.cancelledQueuedRequests++; dispatchNext(); return }
@@ -309,11 +318,17 @@ class ChunkStreamingManager(
         val requestId = ChunkRequestId(candidate.key.snapshotIdentity(), runtimeSessionId, epoch)
         val reservation = estimatedRequestBytes(candidate.key.chunk).coerceAtLeast(0L)
         snapshotCachePolicy.makeRoomForReservation(reservation)
-        if (retainedBytes + reservedBytes + reservation > config.estimatedSnapshotBudgetBytes) {
+        if (reservation > config.estimatedSnapshotBudgetBytes) {
             entry.state = ChunkMaterializationState.FAILED
-            entry.failure = "Materialization reservation budget reached"
+            entry.failure = "Materialization reservation exceeds the configured estimated memory budget"
             failed++
-            dispatchNext()
+            return
+        }
+        if (accountedSnapshotBytes() + reservedBytes + reservation > config.estimatedSnapshotBudgetBytes) {
+            entry.state = ChunkMaterializationState.UNLOADED
+            deferred[candidate.key] = candidate
+            interestCounters.budgetDeferredCandidates++
+            interestCounters.deferredCandidates = interestCounters.budgetDeferredCandidates + deferred.size
             return
         }
         materializationReservations[requestId] = reservation
@@ -327,8 +342,23 @@ class ChunkStreamingManager(
                 try { snapshot = generator.generate(candidate.key.chunk) } catch (t: Throwable) { error = t }
                 val elapsed = System.nanoTime() - start
                 val providerStatistics = try { generator.providerCacheStatistics() } catch (_: Throwable) { null }
-                try { completions.put(Completion(candidate.key, requestId, snapshot, error, elapsed, providerStatistics)) }
-                catch (_: InterruptedException) { Thread.currentThread().interrupt() }
+                val completion = Completion(candidate.key, requestId, snapshot, error, elapsed, providerStatistics)
+                var finished = false
+                while (!finished) {
+                    val published = synchronized(lock) {
+                        if (closed) {
+                            materializationReservations.remove(requestId)?.let { reservedBytes -= it }
+                            running = null
+                            finished = true
+                            true
+                        } else if (completions.offer(completion)) {
+                            materializationReservations.remove(requestId)?.let { reservedBytes -= it }
+                            finished = true
+                            true
+                        } else false
+                    }
+                    if (!published) try { Thread.sleep(10) } catch (_: InterruptedException) { /* finish ownership cleanup even after shutdownNow */ }
+                }
                 synchronized(lock) { if (!closed) { reprioritizeQueue(); refillQueue(); dispatchNext() } }
             }
         } catch (e: RuntimeException) {
@@ -354,6 +384,15 @@ class ChunkStreamingManager(
     }
     }
 
+    /** Estimated resident ownership, deduplicated by snapshot object identity across cache and entries. */
+    private fun accountedSnapshotBytes(): Long {
+        val owned = java.util.IdentityHashMap<ExperimentalChunkSnapshot, Boolean>()
+        entries.values.forEach { it.snapshot?.let { snapshot -> owned[snapshot] = true } }
+        cache.values().forEach { owned[it] = true }
+        completions.forEach { it.snapshot?.let { snapshot -> owned[snapshot] = true } }
+        return owned.keys.sumOf(estimatedBytes)
+    }
+
     private inner class SnapshotCachePolicy {
     fun putCache(key: MaterializationRequestKey, snapshot: ExperimentalChunkSnapshot) {
         if (config.maximumCachedChunks == 0) { entries.remove(key); return }
@@ -368,6 +407,7 @@ class ChunkStreamingManager(
             retainedBytes -= estimatedBytes(removed); entries.remove(victim); evictions++
         }
     }
+
     fun makeRoomForActive(protectedKey: MaterializationRequestKey, requiredBytes: Long) {
         while (entries.filterKeys { it != protectedKey }.values.sumOf { it.snapshot?.let(estimatedBytes) ?: 0L } + requiredBytes > config.estimatedSnapshotBudgetBytes) {
             val victim = cache.firstKey() ?: return
@@ -377,8 +417,9 @@ class ChunkStreamingManager(
             evictions++
         }
     }
+
     fun makeRoomForReservation(requiredBytes: Long) {
-        while (retainedBytes + reservedBytes + requiredBytes > config.estimatedSnapshotBudgetBytes) {
+        while (accountedSnapshotBytes() + reservedBytes + requiredBytes > config.estimatedSnapshotBudgetBytes) {
             val victim = cache.firstKey() ?: return
             val removed = cache.remove(victim) ?: return
             retainedBytes -= estimatedBytes(removed)
@@ -401,13 +442,17 @@ class ChunkStreamingManager(
             if (closed) return
             closed = true; queue.clear(); interests.clear()
             deferred.clear()
-            entries.values.forEach { entry ->
-                if (entry.state == ChunkMaterializationState.QUEUED) entry.state = ChunkMaterializationState.CANCELLED
-                if (entry.state == ChunkMaterializationState.ACTIVE || entry.state == ChunkMaterializationState.RESTRICTED) {
-                    entry.state = ChunkMaterializationState.CACHED
-                }
+            entries.values.forEach { it.snapshot = null }
+            entries.clear()
+            cache.keys().forEach { cache.remove(it) }
+            retainedBytes = 0L
+            val hadCompletedWorker = completions.isNotEmpty()
+            completions.clear()
+            if (hadCompletedWorker) running = null
+            if (running == null) {
+                materializationReservations.clear()
+                reservedBytes = 0L
             }
-            running?.let { key -> entries[key]?.let { it.interested = false; it.epoch++ } }
         }
         worker.shutdown()
         worker.shutdownNow()

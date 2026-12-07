@@ -124,7 +124,7 @@ class ChunkBoundaryDescriptor internal constructor(
 }
 
 /** Experimental immutable chunk. All array getters return detached copies. */
-class ExperimentalChunkSnapshot internal constructor(private val data: ExperimentalChunkSnapshotData) {
+class ExperimentalChunkSnapshot internal constructor(data: ExperimentalChunkSnapshotData) {
     val identity = data.identity
     val bounds = data.bounds
     val sampleSpacingM = data.grid.geometry.sampleSpacingM

@@ -160,6 +160,11 @@ class ChunkStreamingTest {
         assertTrue(manager.activeChunks().isEmpty())
         release.countDown()
         assertTrue(manager.awaitTermination(2, TimeUnit.SECONDS))
+        assertEquals(0, manager.statistics().pendingCompletions)
+        assertEquals(0, manager.statistics().activeChunks)
+        assertEquals(0, manager.statistics().cachedInactiveChunks)
+        assertEquals(0L, manager.statistics().estimatedRetainedSnapshotBytes)
+        assertEquals(0L, manager.statistics().reservedMaterializationBytes)
     }
 
     @Test fun `world edges clip requests and overlapping consumers share work`() {
@@ -342,6 +347,28 @@ class ChunkStreamingTest {
             assertEquals(0, generated.get())
             assertEquals(1L, manager.statistics().failedRequests)
             assertEquals(0L, manager.statistics().reservedMaterializationBytes)
+        } finally { manager.close() }
+    }
+
+    @Test fun `active snapshot ownership defers new work until consumer releases capacity`() {
+        val generated = java.util.concurrent.CopyOnWriteArrayList<ChunkKey>()
+        val manager = ChunkStreamingManager(FakeMaterializer(action = { key -> generated += key; snapshot(key) }),
+            ChunkStreamingConfig(worldExtentM = 10_000.0, chunkSizeM = 250, sampleSpacingM = 25,
+                maximumActiveChunks = 2, maximumPrefetchChunks = 0, maximumQueuedRequests = 2,
+                maximumCachedChunks = 0, estimatedSnapshotBudgetBytes = 2_500L),
+            estimatedBytes = { 2_048L }, estimatedRequestBytes = { 1_000L })
+        val camera = InterestSourceId("camera")
+        val secondCamera = InterestSourceId("second-camera")
+        try {
+            manager.updateInterest(camera, SpatialInterest(WorldPosition(1_000.0, 1_000.0), 0, 0, prefetchEnabled = false))
+            awaitCondition { manager.update(); manager.activeChunks().size == 1 }
+            manager.updateInterest(secondCamera, SpatialInterest(WorldPosition(2_000.0, 2_000.0), 0, 0, prefetchEnabled = false))
+            awaitCondition { manager.statistics().deferredCandidates > 0 }
+            assertEquals(listOf(ChunkKey(4, 4)), generated.toList())
+            manager.removeInterest(camera)
+            awaitCondition { manager.update(); manager.activeChunks().size == 1 && generated.contains(ChunkKey(8, 8)) }
+            assertEquals(listOf(ChunkKey(4, 4), ChunkKey(8, 8)), generated.toList())
+            assertEquals(0L, manager.statistics().failedRequests)
         } finally { manager.close() }
     }
 
