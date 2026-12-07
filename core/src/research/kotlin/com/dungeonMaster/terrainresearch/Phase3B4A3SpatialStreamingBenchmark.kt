@@ -46,12 +46,15 @@ object Phase3B4A3SpatialStreamingBenchmark {
         measure("provider.warmRegionLookup", REPETITIONS) { provider.getRegion(region) }
         measure("coordinate.elevationSample", 50_000) { spatial.sampleElevation(position) }
         measure("materialization.chunkGenerate", 1) { generator.generate(key) }
+        check(surface.sampleHeight(WorldPosition(snapshot.bounds.minX + 125.0, snapshot.bounds.minY + 125.0)).status ==
+            com.dungeonMaster.terrain.TerrainQueryStatus.AVAILABLE) { "Surface benchmark point must use supported in-bounds terrain" }
         measure("surface.heightAndNormal", 25_000) {
-            val p = WorldPosition((it % 250).toDouble(), ((it * 17) % 250).toDouble())
+            val p = WorldPosition(snapshot.bounds.minX + (it % 250), snapshot.bounds.minY + ((it * 17) % 250))
             surface.sampleHeight(p) to surface.sampleNormal(p)
         }
         benchmarkInterestReconciliation(generator, position)
         benchmarkCacheLookup(snapshot, position, generator.config)
+        benchmarkCompletionProcessing(snapshot, position, generator.config)
         benchmarkCompletionPublication(snapshot, position, generator.config)
         println("BENCHMARK_META_END provider=${provider.cacheStatistics()}")
     }
@@ -167,7 +170,7 @@ object Phase3B4A3SpatialStreamingBenchmark {
                 val until = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
                 while (manager.statistics().completedRequests == 0L && System.nanoTime() < until) {
                     manager.update()
-                    Thread.yield()
+                    java.util.concurrent.locks.LockSupport.parkNanos(TimeUnit.MICROSECONDS.toNanos(100))
                 }
                 manager.update()
                 check(manager.statistics().completedRequests == 1L) { "Fake materialization did not publish" }
@@ -184,6 +187,51 @@ object Phase3B4A3SpatialStreamingBenchmark {
             }
         }
         printStats("streaming.completionPublish.e2e", elapsed, allocation)
+    }
+
+    /** Times only coordinator update while a completed result is already waiting in the bounded queue. */
+    private fun benchmarkCompletionProcessing(
+        snapshot: ExperimentalChunkSnapshot,
+        position: WorldPosition,
+        config: ChunkConfig
+    ) {
+        val materializer = object : ChunkMaterializer {
+            override val config = config
+            override fun identityContext() = snapshot.identity.worldId to snapshot.identity.configurationId
+            override fun generate(key: ChunkKey) = snapshot
+        }
+        val manager = ChunkStreamingManager(materializer, ChunkStreamingConfig(maximumActiveChunks = 1,
+            maximumPrefetchChunks = 0, maximumQueuedRequests = 1, maximumCachedChunks = 1))
+        val id = InterestSourceId("benchmark-completion-processing")
+        val interest = SpatialInterest(position, activeRadiusChunks = 0, prefetchRadiusChunks = 0, prefetchEnabled = false)
+        val threadId = Thread.currentThread().id
+        val bean = ManagementFactory.getThreadMXBean() as? com.sun.management.ThreadMXBean
+        val elapsed = ArrayList<Double>(SAMPLES)
+        val allocations = ArrayList<Long>(SAMPLES)
+        try {
+            repeat(WARMUPS + SAMPLES) { sampleIndex ->
+                manager.updateInterest(id, interest)
+                val until = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
+                while (manager.statistics().pendingCompletions == 0 && System.nanoTime() < until) Thread.yield()
+                check(manager.statistics().pendingCompletions == 1) { "Expected one bounded completion awaiting publication" }
+                val beforeBytes = bean?.takeIf { it.isThreadAllocatedMemorySupported }?.getThreadAllocatedBytes(threadId) ?: -1L
+                val started = System.nanoTime()
+                manager.update()
+                val elapsedNanos = System.nanoTime() - started
+                val afterBytes = bean?.takeIf { it.isThreadAllocatedMemorySupported }?.getThreadAllocatedBytes(threadId) ?: -1L
+                if (sampleIndex >= WARMUPS) {
+                    elapsed += elapsedNanos.toDouble()
+                    allocations += if (beforeBytes >= 0L && afterBytes >= beforeBytes) afterBytes - beforeBytes else -1L
+                }
+                check(manager.statistics().completedRequests == (sampleIndex + 1).toLong())
+                manager.removeInterest(id)
+                manager.clearEligibleInactiveCache()
+            }
+        } finally {
+            manager.close()
+            check(manager.awaitTermination(2, TimeUnit.SECONDS))
+        }
+        printStats("streaming.completionPublish.processing", elapsed, allocations)
     }
 
     private fun printStats(name: String, values: List<Double>, allocationBytes: List<Long>) {

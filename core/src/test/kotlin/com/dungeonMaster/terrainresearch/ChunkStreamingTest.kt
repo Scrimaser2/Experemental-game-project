@@ -218,6 +218,18 @@ class ChunkStreamingTest {
         } finally { manager.close() }
     }
 
+    @Test fun `snapshot from a different spatial chunk identity is rejected`() {
+        val manager = manager(FakeMaterializer(action = { key -> snapshot(ChunkKey(key.x + 1, key.y)) }), config(radius = 0))
+        try {
+            manager.updateInterest(InterestSourceId("camera"), SpatialInterest(WorldPosition(1_000.0, 1_000.0),
+                0, 0, prefetchEnabled = false))
+            awaitCondition { manager.update(); manager.statistics().failedRequests == 1L }
+            assertEquals(ChunkMaterializationState.FAILED, manager.lifecycle().single().state)
+            assertEquals("Materialized identity mismatch", manager.lifecycle().single().failure)
+            assertTrue(manager.activeChunks().isEmpty())
+        } finally { manager.close() }
+    }
+
     @Test fun `queued requests cancel when final interest is removed while paused`() {
         val manager = manager(FakeMaterializer(), config(radius = 0))
         try {
@@ -302,7 +314,7 @@ class ChunkStreamingTest {
         val manager = ChunkStreamingManager(materializer, ChunkStreamingConfig(worldExtentM = 10_000.0,
             chunkSizeM = 250, sampleSpacingM = 25, maximumActiveChunks = 2, maximumPrefetchChunks = 0,
             maximumQueuedRequests = 4, maximumCachedChunks = 2, estimatedSnapshotBudgetBytes = 2_048L),
-            estimatedBytes = { 2_048L })
+            estimatedBytes = { 2_048L }, estimatedRequestBytes = { 0L })
         try {
             val id = InterestSourceId("camera")
             manager.updateInterest(id, SpatialInterest(WorldPosition(1_000.0, 1_000.0), 0, 0, prefetchEnabled = false))
@@ -317,33 +329,137 @@ class ChunkStreamingTest {
         } finally { manager.close() }
     }
 
-    @Test fun `real seed 24301 chunk materializes asynchronously in supported region`() {
+    @Test fun `materialization reservation rejects work before generator execution`() {
+        val generated = AtomicInteger()
+        val manager = ChunkStreamingManager(FakeMaterializer(action = { key -> generated.incrementAndGet(); snapshot(key) }),
+            ChunkStreamingConfig(worldExtentM = 10_000.0, chunkSizeM = 250, sampleSpacingM = 25,
+                maximumActiveChunks = 1, maximumPrefetchChunks = 0, maximumQueuedRequests = 1,
+                maximumCachedChunks = 0, estimatedSnapshotBudgetBytes = 2_048L),
+            estimatedBytes = { 2_048L }, estimatedRequestBytes = { 2_049L })
+        try {
+            manager.updateInterest(InterestSourceId("camera"), SpatialInterest(WorldPosition(1_000.0, 1_000.0), 0, 0,
+                prefetchEnabled = false))
+            assertEquals(0, generated.get())
+            assertEquals(1L, manager.statistics().failedRequests)
+            assertEquals(0L, manager.statistics().reservedMaterializationBytes)
+        } finally { manager.close() }
+    }
+
+    @Test fun `real seed 24301 streams stationary movement teleport boundary eviction and replacement headlessly`() {
         val provider = CachedRegionalTerrainProvider(seed = 24301L, mapSize = 5_600, cacheCapacity = 2)
         val l1 = L1SpatialContract(provider, "seed:24301", "regional-terrain-v1|250m")
         val materializer = ExperimentalChunkGenerator(l1, ChunkConfig(chunkSizeM = 250, sampleSpacingM = 25))
         val manager = ChunkStreamingManager(materializer, ChunkStreamingConfig(worldExtentM = 350_000.0, chunkSizeM = 250,
-            sampleSpacingM = 25, maximumActiveChunks = 4, maximumPrefetchChunks = 0,
-            maximumQueuedRequests = 4, maximumCachedChunks = 4, estimatedSnapshotBudgetBytes = 1_000_000L))
+            sampleSpacingM = 25, maximumActiveChunks = 9, maximumPrefetchChunks = 0,
+            maximumQueuedRequests = 1, maximumCachedChunks = 2, estimatedSnapshotBudgetBytes = 1_000_000L))
+        val camera = InterestSourceId("integration-camera")
+        val initial = SpatialInterest(WorldPosition(168_125.0, 312_125.0), 1, 1, prefetchEnabled = false)
+        var initialFingerprint: String? = null
+        var peakActive = 0
+        var peakCached = 0
+        var peakRetainedBytes = 0L
+        fun observeMainRuntime() {
+            val stats = manager.statistics()
+            peakActive = maxOf(peakActive, stats.activeChunks)
+            peakCached = maxOf(peakCached, stats.cachedInactiveChunks)
+            peakRetainedBytes = maxOf(peakRetainedBytes, stats.estimatedRetainedSnapshotBytes)
+        }
+        fun awaitRealState(target: ChunkStreamingManager, message: String, condition: () -> Boolean) {
+            val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(60)
+            while (!condition()) {
+                assertTrue(System.nanoTime() < deadline, "$message; ${target.statistics()} ${target.lifecycle()}")
+                target.update()
+                if (target === manager) observeMainRuntime()
+                Thread.yield()
+            }
+        }
         try {
             val begin = System.nanoTime()
-            manager.updateInterest(InterestSourceId("integration-camera"),
-                SpatialInterest(WorldPosition(168_125.0, 312_125.0), 0, 0, prefetchEnabled = false))
+            manager.updateInterest(camera, initial)
             val schedulingNanos = System.nanoTime() - begin
             assertTrue(schedulingNanos < TimeUnit.SECONDS.toNanos(1), "interest update blocked on materialization")
-            val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(30)
-            val updateNanos = ArrayList<Long>()
-            while (manager.statistics().completedRequests == 0L && manager.statistics().failedRequests == 0L && System.nanoTime() < deadline) {
-                val updateStart = System.nanoTime(); manager.update(); updateNanos += System.nanoTime() - updateStart; Thread.yield()
+            observeMainRuntime()
+            var maximumDeferred = manager.statistics().deferredCandidates
+            awaitRealState(manager, "stationary required footprint did not progress") {
+                maximumDeferred = maxOf(maximumDeferred, manager.statistics().deferredCandidates)
+                manager.statistics().completedRequests == 9L || manager.statistics().failedRequests > 0L
             }
-            manager.update()
-            val view = manager.lifecycle().single()
-            assertEquals(ChunkMaterializationState.ACTIVE, view.state, "${view.failure} ${manager.statistics()}")
-            assertEquals("PASS", view.snapshot?.qualificationStatuses?.get(RegionId(10, 19)))
-            val sortedUpdates = updateNanos.sorted()
-            val updateP95 = sortedUpdates.getOrNull((sortedUpdates.size * .95).toInt().coerceAtMost(sortedUpdates.lastIndex)) ?: 0L
-            val updateMax = sortedUpdates.maxOrNull() ?: 0L
-            println("STREAMING_REAL seed=24301 region=(10,19) scheduling_ms=${schedulingNanos / 1e6} materialization_ms=${manager.statistics().lastMaterializationNanos / 1e6} update_samples=${updateNanos.size} update_p95_ms=${updateP95 / 1e6} update_max_ms=${updateMax / 1e6} source=${view.snapshot?.qualificationStatuses} streaming=${manager.statistics()} provider_cache=${provider.cacheStatistics()}")
+            assertEquals(9, manager.activeChunks().size, "required work must finish without moving the interest")
+            observeMainRuntime()
+            assertEquals(9, manager.statistics().requiredChunks)
+            assertTrue(maximumDeferred > 0)
+            assertEquals(1, manager.statistics().queueHighWaterMark)
+            assertTrue(manager.activeChunks().all { it.qualificationStatuses[RegionId(10, 19)] == "PASS" })
+
+            val initialSnapshot = manager.activeChunks().single { it.identity.key == ChunkKey(672, 1_248) }
+            val realSurface = ReconstructedGameplayTerrainSurface(initialSnapshot, TerrainSurfaceConfig(seed = 24301L))
+            val realHeight = realSurface.sampleHeight(initial.position)
+            assertEquals(TerrainQueryStatus.AVAILABLE, realHeight.status)
+            val realNormal = realSurface.sampleNormal(initial.position)
+            assertEquals(TerrainQueryStatus.AVAILABLE, realNormal.status)
+            assertEquals(TerrainQueryStatus.AVAILABLE,
+                realSurface.intersectVertical(initial.position, realHeight.elevationM!! + 5.0).status)
+
+            val shared = InterestSourceId("collision-interest")
+            manager.updateInterest(shared, SpatialInterest(initial.position, 0, 0, prefetchEnabled = false))
+            assertEquals(9, manager.activeChunks().size)
+            manager.removeInterest(shared)
+            assertEquals(9, manager.statistics().requiredChunks)
+            initialFingerprint = initialSnapshot.contentRevision.fingerprint
+
+            // Normal one-chunk movement, followed by a rapid one-chunk direction reversal.
+            val east = initial.copy(position = WorldPosition(168_375.0, 312_125.0))
+            manager.updateInterest(camera, east)
+            awaitRealState(manager, "normal eastward movement did not publish its required center") {
+                manager.activeChunks().any { it.identity.key == ChunkKey(673, 1_248) }
+            }
+            val cancellationsBeforeReversal = manager.statistics().cancelledQueuedRequests
+            manager.updateInterest(camera, east.copy(position = WorldPosition(168_625.0, 312_125.0)))
+            manager.updateInterest(camera, east)
+            awaitRealState(manager, "direction reversal left the supported footprint incomplete") {
+                manager.statistics().cancelledQueuedRequests > cancellationsBeforeReversal && manager.activeChunks().size == 9
+            }
+
+            // Cross the known 24301 boundary: region 10 is PASS and region 11 remains unsatisfied.
+            manager.updateInterest(camera, SpatialInterest(WorldPosition(176_125.0, 312_125.0), 0, 0, prefetchEnabled = false))
+            awaitRealState(manager, "restricted east-region chunk did not publish") {
+                manager.lifecycle().any { it.key.chunk == ChunkKey(704, 1_248) && it.state == ChunkMaterializationState.RESTRICTED }
+            }
+            val restricted = manager.lifecycle().single { it.key.chunk == ChunkKey(704, 1_248) }
+            assertEquals("UNSATISFIED_CONSTRAINTS", restricted.snapshot?.qualificationStatuses?.get(RegionId(11, 19)))
+
+            manager.updateInterest(camera, SpatialInterest(initial.position, 0, 0, prefetchEnabled = false))
+            awaitRealState(manager, "return to the supported region did not become active") {
+                manager.activeChunks().any { it.identity.key == ChunkKey(672, 1_248) }
+            }
+            assertEquals(initialFingerprint, manager.activeChunks().single { it.identity.key == ChunkKey(672, 1_248) }
+                .contentRevision.fingerprint)
+            assertTrue(manager.statistics().cacheEvictions > 0L)
+
+            val finalStats = manager.statistics()
+            assertTrue(finalStats.queueHighWaterMark <= 1)
+            assertTrue(finalStats.estimatedRetainedSnapshotBytes <= 1_000_000L)
+            val providerStats = provider.cacheStatistics()
+            assertTrue(providerStats.currentEntries <= providerStats.capacity)
+            assertEquals(9, peakActive)
+            println("STREAMING_REAL seed=24301 supported=(10,19) restricted=(11,19) scheduling_ms=${schedulingNanos / 1e6} completed=${finalStats.completedRequests} stale=${finalStats.discardedStaleResults} queue_high=${finalStats.queueHighWaterMark} peak_active=$peakActive peak_cached=$peakCached peak_retained_bytes=$peakRetainedBytes cache_evictions=${finalStats.cacheEvictions} provider_cache=$providerStats")
         } finally { manager.close() }
+
+        assertTrue(manager.awaitTermination(5, TimeUnit.SECONDS))
+        val expectedFingerprint = checkNotNull(initialFingerprint)
+        val replacement = ChunkStreamingManager(materializer, ChunkStreamingConfig(worldExtentM = 350_000.0, chunkSizeM = 250,
+            sampleSpacingM = 25, maximumActiveChunks = 1, maximumPrefetchChunks = 0,
+            maximumQueuedRequests = 1, maximumCachedChunks = 1, estimatedSnapshotBudgetBytes = 1_000_000L))
+        try {
+            replacement.updateInterest(InterestSourceId("replacement-runtime"),
+                SpatialInterest(initial.position, 0, 0, prefetchEnabled = false))
+            awaitRealState(replacement, "replacement runtime did not materialize the canonical snapshot") {
+                replacement.statistics().completedRequests == 1L || replacement.statistics().failedRequests > 0L
+            }
+            assertEquals(ChunkMaterializationState.ACTIVE, replacement.lifecycle().single().state)
+            assertEquals(expectedFingerprint, replacement.activeChunks().single().contentRevision.fingerprint)
+        } finally { replacement.close() }
+        assertTrue(replacement.awaitTermination(5, TimeUnit.SECONDS))
     }
 
     @Test fun `request key separates materialization configurations`() {

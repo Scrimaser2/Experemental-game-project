@@ -4,7 +4,7 @@
 
 `PHASE_3B4A3_SPATIAL_STREAMING_PARTIALLY_ACCEPTED`
 
-The spatial and streaming code now has explicit coordinate, identity, dependency, materialization, reconciliation, snapshot and cache boundaries. Focused architecture and functional checks pass, and the S01–S28 deterministic scenario matrix has targeted evidence for every row. The phase remains partial because the full real-provider integration route (movement, region crossing, eviction return, restricted territory and runtime replacement together) was not executed, the normal repository `check` is blocked by 277 core Detekt findings, and the composite async streaming benchmark shows a material allocation/time increase that needs an isolated profile.
+The spatial and streaming code now has explicit coordinate, identity, dependency, materialization, reconciliation, snapshot and cache boundaries. Focused architecture and functional checks pass, and the S01–S28 deterministic scenario matrix has targeted evidence for every row. The phase remains partial because repository `check` is blocked by existing core Detekt debt, the default pre-materialization reservation estimate is not a measured upper bound, the representative real-provider route is headless only, and a broad before/after terrain corpus comparison was not run.
 
 Preserved historical verdict: `PHASE_3B4A2_RENDERER_PARTIALLY_ACCEPTED`.
 
@@ -12,7 +12,7 @@ Preserved historical verdict: `PHASE_3B4A2_RENDERER_PARTIALLY_ACCEPTED`.
 
 - Phase 3B.4a.2 reference implementation: `6f3bd4cf55f8024f865ba49b2dda66e493f030aa`.
 - Source baseline used for this phase's before/after comparison: `4d9fd8e2131bf94c48ad0523258e91df1818ac82`.
-- Phase implementation history: `3ce16aa`, `4e6bff0`, `e268c97`, `b76864d` (decomposition), `ad69ed2` (reports), `3056695` (completion telemetry and S10/S13/S14 regression coverage).
+- Phase implementation history: `3ce16aa`, `4e6bff0`, `e268c97`, `b76864d` (decomposition), `ad69ed2` (reports), `3056695` (completion telemetry and S10/S13/S14 regression coverage), `f03b316` (real-provider scenario and benchmark evidence).
 
 ## Implemented
 
@@ -28,8 +28,8 @@ Preserved historical verdict: `PHASE_3B4A2_RENDERER_PARTIALLY_ACCEPTED`.
 
 ## Verification
 
-- Core tests: **186/186 passed**.
-- Final targeted `ChunkStreamingTest`: **20/20 passed** after adding runtime priority-change assertion; the full module run preceded this last test-only assertion.
+- Core tests: **188/188 passed**.
+- Final targeted `ChunkStreamingTest`: **22/22 passed**; final full module run includes the real-provider integration route and reservation regression.
 - Rendering tests: **29/29 passed**.
 - Desktop tests: **30/30 passed**.
 - Android `compileDebugKotlin`: passed (SDK XML v4 compatibility warning only).
@@ -44,8 +44,8 @@ Preserved historical verdict: `PHASE_3B4A2_RENDERER_PARTIALLY_ACCEPTED`.
 - The targeted S01–S28 scenario matrix is covered. Its cases combine focused unit/state-machine tests and renderer fakes; it is not equivalent to a full real-provider integration route.
 - No end-to-end real-provider campaign covered stationary readiness, movement reversal, teleport, region crossing, eviction return, restricted territory, deferred progress and runtime replacement together.
 - Regional provider mathematical internals were left unchanged; orchestration remains in the existing provider boundary because no safe independent ownership split was demonstrated in this phase.
-- Completion benchmark includes manager creation, async request, polling, publication and close; it is not an isolated `CompletionPublisher` cost. Its allocation and median-time increase is a material follow-up risk.
-- No graphical smoke test or full pre/post corpus comparison for source anchors, feature IDs, normals and collision queries was run.
+- Completion benchmark includes manager creation, async request, paced polling, publication and close; isolated completion processing is reported separately. Timing dispersion remains high.
+- No graphical smoke test or full pre/post corpus comparison for source anchors, feature IDs, normals and collision queries was run. Pre-materialization reservation now bounds queued/running estimated bytes together with resident snapshots; its default estimator remains an estimate.
 - No geography qualification was expanded and hydrology mathematics were not changed.
 
 ## Next phase

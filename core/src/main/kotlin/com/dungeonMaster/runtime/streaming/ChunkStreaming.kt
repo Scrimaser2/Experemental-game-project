@@ -39,6 +39,21 @@ data class MaterializationRequestKey(
         ),
         "$profile|spacing=${sampleSpacingM}m"
     )
+
+    fun matchesSnapshotIdentity(identity: MaterializedSnapshotId): Boolean {
+        val surface = identity.canonicalSurface
+        val location = surface.location
+        return identity.materializationProfile == "$profile|spacing=${sampleSpacingM}m" &&
+            location.world.value == worldId && location.configuration.value == configurationId &&
+            location.partitionId == partitionId && location.coordinates == chunk &&
+            surface.sourceContentRevision.value == authoritativeContextRevision &&
+            surface.surfaceConfigurationRevision == "$spatialContractVersion|spacing=${sampleSpacingM}m|constraint=${constraintInfluenceRadiusM}m" &&
+            surface.algorithmVersion == generationRevision
+    }
+
+    fun matchesSpatialIdentity(identity: ChunkSpatialIdentity): Boolean =
+        identity.worldId == worldId && identity.configurationId == configurationId && identity.key == chunk &&
+            identity.partitionId == partitionId && identity.schemaVersion == 2
 }
 enum class ChunkMaterializationState { UNLOADED, QUEUED, GENERATING, READY, ACTIVE, CACHED, CANCELLED, FAILED, RESTRICTED }
 data class ChunkLifecycleView(val key: MaterializationRequestKey, val state: ChunkMaterializationState,
@@ -67,6 +82,7 @@ data class ChunkStreamingStatistics(
     val cancelledQueuedRequests: Long, val obsoleteRunningRequests: Long, val discardedStaleResults: Long,
     val cacheHits: Long, val cacheMisses: Long, val cacheEvictions: Long, val estimatedRetainedSnapshotBytes: Long,
     val queueHighWaterMark: Int, val deferredCandidates: Int, val completionBudgetOverruns: Long,
+    val reservedMaterializationBytes: Long,
     val lastQueueWaitNanos: Long, val lastEndToEndNanos: Long, val lastMaterializationNanos: Long,
     val totalMaterializationNanos: Long, val workerUtilizationPercent: Double,
     val l1ProviderCache: RegionCacheStatistics?
@@ -77,7 +93,11 @@ class ChunkStreamingManager(
     private val generator: ChunkMaterializer,
     private val config: ChunkStreamingConfig = ChunkStreamingConfig(),
     private val workerCount: Int = 1,
-    private val estimatedBytes: (ExperimentalChunkSnapshot) -> Long = ::estimateSnapshotBytes
+    private val estimatedBytes: (ExperimentalChunkSnapshot) -> Long = ::estimateSnapshotBytes,
+    private val estimatedRequestBytes: (ChunkKey) -> Long = {
+        val samples = (config.chunkSizeM / config.sampleSpacingM + 1L)
+        samples * samples * 8L + 512L
+    }
 ) : AutoCloseable {
     private data class Completion(val key: MaterializationRequestKey, val requestId: ChunkRequestId,
         val snapshot: ExperimentalChunkSnapshot?, val error: Throwable?, val elapsedNanos: Long,
@@ -90,6 +110,7 @@ class ChunkStreamingManager(
     private val entries = linkedMapOf<MaterializationRequestKey, ChunkStreamingEntry>()
     private val cache = LinkedHashMapLru<MaterializationRequestKey, ExperimentalChunkSnapshot>()
     private val completions = java.util.concurrent.ArrayBlockingQueue<Completion>(1)
+    private val materializationReservations = mutableMapOf<ChunkRequestId, Long>()
     private val worker = ThreadPoolExecutor(workerCount, workerCount, 0L, TimeUnit.MILLISECONDS,
         java.util.concurrent.ArrayBlockingQueue(1), { task -> Thread(task, "chunk-materializer").apply { isDaemon = true } },
         ThreadPoolExecutor.AbortPolicy())
@@ -104,6 +125,7 @@ class ChunkStreamingManager(
     private var lastQueueWait = 0L; private var lastEndToEnd = 0L; private var lastMaterialize = 0L; private var totalMaterialize = 0L
     private val managerStartedNanos = System.nanoTime()
     private var retainedBytes = 0L
+    private var reservedBytes = 0L
     @Volatile private var lastProviderCacheStatistics: RegionCacheStatistics? = null
     private val interestCounters = ChunkInterestCounters()
     private val snapshotCachePolicy by lazy { SnapshotCachePolicy() }
@@ -148,6 +170,7 @@ class ChunkStreamingManager(
         while (count < config.maxCompletionsPerUpdate && System.nanoTime() - start < config.completionBudgetNanos) {
             val result = completions.poll() ?: break
             count++
+            materializationReservations.remove(result.requestId)?.let { reservedBytes -= it }
             completionPublisher.processCompletion(result)
         }
         if (completions.isNotEmpty() && System.nanoTime() - start >= config.completionBudgetNanos) budgetOverruns++
@@ -171,7 +194,7 @@ class ChunkStreamingManager(
             fail(currentEntry, result.error?.let { "${it::class.simpleName}: ${it.message}" } ?: "No snapshot")
             return
         }
-        if (snapshot.identity.stableId != result.resultKey()) {
+        if (!result.key.matchesSpatialIdentity(snapshot.identity)) {
             fail(currentEntry, "Materialized identity mismatch")
             return
         }
@@ -182,7 +205,7 @@ class ChunkStreamingManager(
 
     private fun isCurrentCompletion(result: Completion, entry: ChunkStreamingEntry?): Boolean =
         entry != null && entry.epoch == result.requestId.requestEpoch && result.requestId.runtimeSession == runtimeSessionId &&
-            result.requestId.snapshot == result.key.snapshotIdentity() && entry.interested && result.key.worldId == requestIdentityFactory.generatorWorldId() &&
+            result.key.matchesSnapshotIdentity(result.requestId.snapshot) && entry.interested && result.key.worldId == requestIdentityFactory.generatorWorldId() &&
             result.key.configurationId == requestIdentityFactory.generatorConfigurationId() &&
             result.key.authoritativeContextRevision == generator.authoritativeContextRevision()
 
@@ -227,9 +250,6 @@ class ChunkStreamingManager(
         failed++
     }
 
-    private fun MaterializationRequestKey.resultKeyStableId(): String =
-        ChunkSpatialIdentity(worldId, configurationId, chunk, partitionId = partitionId).stableId
-    private fun Completion.resultKey() = key.resultKeyStableId()
     }
 
     /** Baseline-suitable snapshots only; restricted diagnostic data is available through lifecycle(). */
@@ -243,7 +263,7 @@ class ChunkStreamingManager(
             interestCounters.cacheHits, interestCounters.cacheMisses, evictions,
             entries.values.sumOf { it.snapshot?.let(estimatedBytes) ?: 0L }, interestCounters.queueHighWaterMark,
             interestCounters.deferredCandidates,
-            budgetOverruns, lastQueueWait, lastEndToEnd, lastMaterialize, totalMaterialize,
+            budgetOverruns, reservedBytes, lastQueueWait, lastEndToEnd, lastMaterialize, totalMaterialize,
             (totalMaterialize.toDouble() / (System.nanoTime() - managerStartedNanos).coerceAtLeast(1L) * 100.0).coerceAtMost(100.0),
             lastProviderCacheStatistics)
     }
@@ -287,6 +307,17 @@ class ChunkStreamingManager(
         entry.state = ChunkMaterializationState.GENERATING
         val epoch = entry.epoch
         val requestId = ChunkRequestId(candidate.key.snapshotIdentity(), runtimeSessionId, epoch)
+        val reservation = estimatedRequestBytes(candidate.key.chunk).coerceAtLeast(0L)
+        snapshotCachePolicy.makeRoomForReservation(reservation)
+        if (retainedBytes + reservedBytes + reservation > config.estimatedSnapshotBudgetBytes) {
+            entry.state = ChunkMaterializationState.FAILED
+            entry.failure = "Materialization reservation budget reached"
+            failed++
+            dispatchNext()
+            return
+        }
+        materializationReservations[requestId] = reservation
+        reservedBytes += reservation
         running = candidate.key
         try {
             worker.execute {
@@ -300,7 +331,10 @@ class ChunkStreamingManager(
                 catch (_: InterruptedException) { Thread.currentThread().interrupt() }
                 synchronized(lock) { if (!closed) { reprioritizeQueue(); refillQueue(); dispatchNext() } }
             }
-        } catch (e: RuntimeException) { running = null; entry.state = ChunkMaterializationState.FAILED; entry.failure = e.message; failed++ }
+        } catch (e: RuntimeException) {
+            materializationReservations.remove(requestId)?.let { reservedBytes -= it }
+            running = null; entry.state = ChunkMaterializationState.FAILED; entry.failure = e.message; failed++
+        }
     }
 
     }
@@ -336,6 +370,15 @@ class ChunkStreamingManager(
     }
     fun makeRoomForActive(protectedKey: MaterializationRequestKey, requiredBytes: Long) {
         while (entries.filterKeys { it != protectedKey }.values.sumOf { it.snapshot?.let(estimatedBytes) ?: 0L } + requiredBytes > config.estimatedSnapshotBudgetBytes) {
+            val victim = cache.firstKey() ?: return
+            val removed = cache.remove(victim) ?: return
+            retainedBytes -= estimatedBytes(removed)
+            entries.remove(victim)
+            evictions++
+        }
+    }
+    fun makeRoomForReservation(requiredBytes: Long) {
+        while (retainedBytes + reservedBytes + requiredBytes > config.estimatedSnapshotBudgetBytes) {
             val victim = cache.firstKey() ?: return
             val removed = cache.remove(victim) ?: return
             retainedBytes -= estimatedBytes(removed)
