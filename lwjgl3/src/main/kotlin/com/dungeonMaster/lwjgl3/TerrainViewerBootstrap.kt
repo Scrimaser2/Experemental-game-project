@@ -26,8 +26,8 @@ internal class TerrainViewerRuntime(
 
 /** Desktop composition root for the opt-in terrain viewer's immutable world context and streaming runtime. */
 internal class TerrainViewerBootstrap(
-    private val terrainSurfaceConfig: TerrainSurfaceConfig = TerrainSurfaceConfig.forWorldSeed(24301L),
     private val config: TerrainViewerConfig = TerrainViewerConfig(),
+    private val terrainSurfaceConfig: TerrainSurfaceConfig = TerrainSurfaceConfig.forWorldSeed(config.seed),
     private val createRuntime: (TerrainSurfaceConfig, TerrainViewerConfig) -> TerrainViewerRuntime = ::createTerrainViewerRuntime
 ) : AutoCloseable {
     @Volatile private var closed = false

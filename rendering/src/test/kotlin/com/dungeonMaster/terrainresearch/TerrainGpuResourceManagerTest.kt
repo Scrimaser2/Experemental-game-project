@@ -22,8 +22,11 @@ class TerrainGpuResourceManagerTest {
         return TerrainMeshBuilder.build(snapshot, RenderLod.NEAR, ReconstructedGameplayTerrainSurface(snapshot))
     }
 
-    private class Handle(val disposed: AtomicInteger = AtomicInteger()) : AutoCloseable {
-        override fun close() { disposed.incrementAndGet() }
+    private class Handle(
+        val disposed: AtomicInteger = AtomicInteger(),
+        private val onClose: () -> Unit = {}
+    ) : AutoCloseable {
+        override fun close() { disposed.incrementAndGet(); onClose() }
     }
 
     @Test
@@ -320,6 +323,51 @@ class TerrainGpuResourceManagerTest {
         manager.close()
         assertEquals(1, oldDisposals.get())
         assertEquals(1, candidateDisposals.get())
+    }
+
+    @Test
+    fun `failed unpublished candidate cleanup locks out further gpu allocations`() {
+        val mesh = data()
+        val cleanupFailure = IllegalStateException("native candidate cleanup failed")
+        val oldDisposals = AtomicInteger()
+        var creations = 0
+        val old = TerrainMeshRequestKey(ChunkKey(8, 4), RenderLod.FAR, "old-revision")
+        val candidate = TerrainMeshRequestKey(ChunkKey(8, 4), RenderLod.NEAR, "new-revision")
+        val residents = object : TerrainGpuResidentStore<Handle> {
+            private val entries = LinkedHashMap<TerrainMeshRequestKey, TerrainGpuResourceView<Handle>>()
+            override val size: Int get() = entries.size
+            override val estimatedBytes: Long get() = entries.values.sumOf { it.data.estimatedBytes }
+            override fun get(key: TerrainMeshRequestKey) = entries[key]
+            override fun put(view: TerrainGpuResourceView<Handle>) {
+                if (view.key == candidate) error("candidate publication failed")
+                entries[view.key] = view
+            }
+            override fun remove(key: TerrainMeshRequestKey) = entries.remove(key)
+            override fun firstEvictable(excludedKey: TerrainMeshRequestKey?, evictable: (TerrainMeshRequestKey) -> Boolean) =
+                entries.values.firstOrNull { it.key != excludedKey && evictable(it.key) }
+            override fun snapshot() = entries.values.toList()
+            override fun clear() = entries.clear()
+        }
+        val manager = TerrainGpuResourceManager(
+            TerrainGpuDevice {
+                creations++
+                if (creations == 1) Handle(oldDisposals) else Handle(onClose = { throw cleanupFailure })
+            },
+            TerrainGpuBudget(2, mesh.estimatedBytes * 2),
+            residents = residents
+        )
+
+        assertEquals(TerrainGpuAdmission.ADMITTED, manager.upload(old, mesh))
+        assertEquals(TerrainGpuAdmission.FAILED, manager.upload(candidate, mesh, old))
+        assertEquals(cleanupFailure, manager.lastDisposalFailure)
+        assertEquals("candidate publication failed", manager.lastUploadFailure?.message)
+        assertEquals(1, manager.residentCount, "the valid old resource remains owned")
+        assertEquals(0, manager.reservedCount)
+        assertEquals(1L, manager.disposalCount, "the candidate cleanup attempt is counted")
+        assertEquals(TerrainGpuAdmission.FAILED, manager.upload(candidate, mesh, old))
+        assertEquals(2, creations, "uncertain native ownership prevents more allocation")
+        manager.close()
+        assertEquals(1, oldDisposals.get())
     }
 
     @Test

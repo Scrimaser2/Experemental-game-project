@@ -40,15 +40,37 @@ internal class TerrainMeshLifecycle<R : AutoCloseable>(
     var gpuCreates = 0L
         private set
 
-    val requestedResources: Map<ChunkKey, TerrainMeshRequestKey> get() = requested
-    val desiredResources: Set<TerrainMeshRequestKey> get() = desired
-    val lodCountsView: Map<RenderLod, Int> get() = lodCounts
+    val requestedResources: Map<ChunkKey, TerrainMeshRequestKey> get() = requested.toMap()
+    val desiredResources: Set<TerrainMeshRequestKey> get() = desired.toSet()
+    val lodCountsView: Map<RenderLod, Int> get() = lodCounts.toMap()
     val uploadQueueSize: Int get() = uploadQueue.size
     val uploadFailureCount: Int get() = failures.values.sum()
     val deferredAdmissionCount: Int get() = deferredAdmission.size
     val permanentlyInadmissibleCount: Int get() = permanentlyInadmissible.size
 
-    fun attachScheduler(value: CpuTerrainMeshScheduler) { scheduler = value }
+    fun attachScheduler(value: CpuTerrainMeshScheduler) {
+        if (scheduler === value) return
+        val previous = scheduler
+        if (previous == null) {
+            scheduler = value
+            return
+        }
+        previous?.cancelQueued { true }
+        uploadQueue.removeIf { result ->
+            previous?.release(result.key)
+            true
+        }
+        requested.clear()
+        desired = emptySet()
+        epochs.clear()
+        previousLods.clear()
+        failures.clear()
+        permanentlyInadmissible.clear()
+        deferredAdmission.clear()
+        surfaces.clear()
+        gpu.snapshot().forEach { gpu.retire(it.key) }
+        scheduler = value
+    }
 
     fun update(
         snapshots: List<ExperimentalChunkSnapshot>,
@@ -132,7 +154,7 @@ internal class TerrainMeshLifecycle<R : AutoCloseable>(
             if (upload(result)) uploaded++
         }
         lastUploadMs = (System.nanoTime() - start) / 1_000_000.0
-        if (lastUploadMs > 2.0) uploadOverruns++
+        if (System.nanoTime() - start > config.uploadBudgetNanos) uploadOverruns++
     }
 
     private fun upload(result: TerrainMeshBuildResult): Boolean {

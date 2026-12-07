@@ -42,6 +42,22 @@ class TerrainViewerBootstrapTest {
     }
 
     @Test
+    fun `default terrain surface seed follows configured world seed`() {
+        val config = TerrainViewerConfig(seed = 17_321L)
+        val ready = CountDownLatch(1)
+        val receivedConfig = AtomicReference<TerrainSurfaceConfig?>()
+        val bootstrap = TerrainViewerBootstrap(config = config, createRuntime = { surfaceConfig, cfg ->
+            receivedConfig.set(surfaceConfig)
+            runtime(cfg)
+        })
+        bootstrap.start({ it.close(); ready.countDown() }, { throw AssertionError("Bootstrap failed", it) })
+        try {
+            assertTrue(ready.await(3, TimeUnit.SECONDS))
+            assertEquals(TerrainSurfaceConfig.forWorldSeed(config.seed), receivedConfig.get())
+        } finally { bootstrap.close() }
+    }
+
+    @Test
     fun `delayed startup activates once and stationary ready callback is delivered`() {
         val entered = CountDownLatch(1)
         val release = CountDownLatch(1)

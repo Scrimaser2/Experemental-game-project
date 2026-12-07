@@ -11,23 +11,50 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 
 class TerrainMeshLifecycleTest {
+    private class RuntimeWithScheduler(val scheduler: CpuTerrainMeshScheduler) : AutoCloseable {
+        override fun close() = scheduler.close()
+    }
+
     private class Handle : AutoCloseable {
         var closed = false
         override fun close() { check(!closed); closed = true }
     }
 
-    private fun snapshot(key: ChunkKey = ChunkKey(0, 0)): ExperimentalChunkSnapshot {
+    private fun snapshot(
+        key: ChunkKey = ChunkKey(0, 0),
+        worldId: String = "lifecycle-world",
+        contentFingerprint: String = "stable"
+    ): ExperimentalChunkSnapshot {
         val offsetX = key.x * 50.0
         val coords = doubleArrayOf(offsetX, offsetX + 25.0, offsetX + 50.0)
         val zCoords = doubleArrayOf(0.0, 25.0, 50.0)
         val elevations = DoubleArray(9) { index -> coords[index % 3] * .1 + zCoords[index / 3] * .2 }
         return ExperimentalChunkSnapshot(
-            ChunkSpatialIdentity("lifecycle-world", "lifecycle-config", key),
+            ChunkSpatialIdentity(worldId, "lifecycle-config", key),
             SpatialBounds(offsetX, 0.0, offsetX + 50.0, 50.0), listOf(RegionId(0, 0)), emptyList(),
             mapOf(RegionId(0, 0) to "PASS"), 25, elevations, elevations, 3, 3, coords, zCoords,
             List(9) { RegionId(0, 0) }, List(9) { "PASS" }, emptyList(), emptyList(), emptyList(),
-            ChunkContentRevision("lifecycle", emptyList(), "stable")
+            ChunkContentRevision("lifecycle", emptyList(), contentFingerprint)
         )
+    }
+
+    @Test
+    fun surfaceRegistryInvalidatesSameCoordinateWhenWorldContentOrConfigurationChanges() {
+        val registry = TerrainSurfaceRegistry()
+        val firstSnapshot = snapshot()
+        val firstConfig = TerrainSurfaceConfig(seed = 41L)
+        val first = registry.resolve(firstSnapshot, firstConfig)
+        assertSame(first, registry.resolve(firstSnapshot, firstConfig))
+
+        val otherWorld = registry.resolve(snapshot(worldId = "replacement-world"), firstConfig)
+        assertNotSame(first, otherWorld)
+        assertSame(otherWorld, registry[ChunkKey(0, 0)])
+
+        val changedContent = registry.resolve(snapshot(worldId = "replacement-world", contentFingerprint = "revision-2"), firstConfig)
+        assertNotSame(otherWorld, changedContent)
+        val changedConfig = registry.resolve(snapshot(worldId = "replacement-world", contentFingerprint = "revision-2"), TerrainSurfaceConfig(seed = 42L))
+        assertNotSame(changedContent, changedConfig)
+        assertEquals(1, registry.size)
     }
 
     private fun config() = TerrainViewerConfig(
@@ -85,6 +112,48 @@ class TerrainMeshLifecycleTest {
         } finally {
             scheduler.close()
             manager.close()
+        }
+    }
+
+    @Test
+    fun replacingSchedulerDiscardsOldUploadWorkAndRetiresOldRuntimeResources() {
+        val source = snapshot()
+        val cfg = config()
+        val surfaceConfig = TerrainSurfaceConfig.forWorldSeed(cfg.seed)
+        val surfaces = TerrainSurfaceRegistry().also { it.resolve(source, surfaceConfig) }
+        val gpu = TerrainGpuResourceManager(TerrainGpuDevice { Handle() }, TerrainGpuBudget(4, 4L * 1024 * 1024))
+        val oldScheduler = CpuTerrainMeshScheduler(queueCapacity = 4, completionCapacity = 4)
+        val newScheduler = CpuTerrainMeshScheduler(queueCapacity = 4, completionCapacity = 4)
+        var position = WorldPosition(25.0, 25.0)
+        val lifecycle = TerrainMeshLifecycle(cfg, gpu, surfaces) { position }
+        val activation = TerrainViewerRuntimeActivation<RuntimeWithScheduler>(
+            invalidatePublication = {},
+            install = { lifecycle.attachScheduler(it.scheduler) }
+        )
+        activation.activate(RuntimeWithScheduler(oldScheduler))
+
+        try {
+            lifecycle.update(listOf(source), setOf(source.identity.key), surfaceConfig) { true }
+            awaitCondition("initial mesh completion") { oldScheduler.completionQueueSize() == 1 }
+            lifecycle.update(listOf(source), setOf(source.identity.key), surfaceConfig) { true }
+            lifecycle.uploadFrame()
+            assertEquals(1, gpu.residentCount)
+
+            position = WorldPosition(200.0, 25.0)
+            lifecycle.update(listOf(source), setOf(source.identity.key), surfaceConfig) { true }
+            awaitCondition("old runtime upload completion") { oldScheduler.completionQueueSize() == 1 }
+            lifecycle.update(listOf(source), setOf(source.identity.key), surfaceConfig) { true }
+            assertEquals(1, lifecycle.uploadQueueSize)
+
+            activation.activate(RuntimeWithScheduler(newScheduler))
+            assertEquals(0, lifecycle.uploadQueueSize)
+            assertTrue(oldScheduler.awaitWorkerTermination(2, TimeUnit.SECONDS))
+            assertEquals(0L, oldScheduler.outstandingByteReservation())
+            assertEquals(0, gpu.residentCount)
+            assertEquals(0, surfaces.size)
+        } finally {
+            activation.close()
+            gpu.close()
         }
     }
 
@@ -229,8 +298,10 @@ class TerrainMeshLifecycleTest {
             repeat(3) { attempt ->
                 lifecycle.update(listOf(source), setOf(source.identity.key), surfaceConfig) { true }
                 awaitCondition("mesh build attempt ${attempt + 1}") { attempts.get() >= attempt + 1 }
-                awaitCondition("invalid mesh completion") { scheduler.completionQueueSize() > 0 }
-                lifecycle.update(listOf(source), setOf(source.identity.key), surfaceConfig) { true }
+                awaitCondition("invalid mesh failure publication") {
+                    lifecycle.update(listOf(source), setOf(source.identity.key), surfaceConfig) { true }
+                    lifecycle.uploadFailureCount >= attempt + 1
+                }
             }
             assertEquals(3, attempts.get())
             lifecycle.update(emptyList(), emptySet(), surfaceConfig) { true }

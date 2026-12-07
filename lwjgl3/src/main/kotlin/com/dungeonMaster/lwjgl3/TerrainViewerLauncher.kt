@@ -50,6 +50,7 @@ private class TerrainViewerScreen(private val session: TerrainViewerSession) : S
     private val groundElevationM get() = cameraController.groundElevationM
     private val groundLoadedForPosition get() = cameraController.groundLoadedForPosition
     private val spatialConfig get() = runtime?.config?.spatial ?: viewerConfig.spatial
+    private var coordinates = WorldCoordinateSystem(viewerConfig.spatial)
     private lateinit var shader: ShaderProgram
     private lateinit var debugHud: TerrainDebugHud
     private lateinit var lines: ShapeRenderer
@@ -67,15 +68,11 @@ private class TerrainViewerScreen(private val session: TerrainViewerSession) : S
     private val spatialInterest = session.spatialInterest
     private val terrainSurfaces = session.terrainSurfaces
     private val runtimeActivation = TerrainViewerRuntimeActivation<TerrainViewerRuntime>(
-        invalidatePublication = spatialInterest::invalidate,
-        install = { createdRuntime ->
-            runtime = createdRuntime
-            manager = createdRuntime.streaming
-            meshScheduler = createdRuntime.meshScheduler
-            meshLifecycle.attachScheduler(createdRuntime.meshScheduler)
-            updateInterest()
-            startup = "Ready · seed 24301 · visual conditioned-elevation reconstruction"
-        }
+        invalidatePublication = {
+            spatialInterest.invalidate()
+            cameraController.invalidateGroundAtPosition()
+        },
+        install = ::installRuntime
     )
     private val performanceMonitor = TerrainViewerPerformanceMonitor()
     private val viewerStartedNanos = System.nanoTime()
@@ -135,6 +132,33 @@ private class TerrainViewerScreen(private val session: TerrainViewerSession) : S
         if (published) cameraController.invalidateGroundAtPosition()
     }
 
+    private fun installRuntime(createdRuntime: TerrainViewerRuntime) {
+        val previousRuntime = runtime
+        val previousManager = manager
+        val previousScheduler = meshScheduler
+        val previousCoordinates = coordinates
+        try {
+            meshLifecycle.attachScheduler(createdRuntime.meshScheduler)
+            coordinates = WorldCoordinateSystem(createdRuntime.config.spatial)
+            runtime = createdRuntime
+            manager = createdRuntime.streaming
+            meshScheduler = createdRuntime.meshScheduler
+            updateInterest()
+            startup = "Ready · seed ${createdRuntime.config.seed} · visual conditioned-elevation reconstruction"
+        } catch (failure: Throwable) {
+            runtime = previousRuntime
+            manager = previousManager
+            meshScheduler = previousScheduler
+            coordinates = previousCoordinates
+            if (previousScheduler != null) {
+                try { meshLifecycle.attachScheduler(previousScheduler) }
+                catch (rollbackFailure: Throwable) { failure.addSuppressed(rollbackFailure) }
+            }
+            try { updateInterest() } catch (rollbackFailure: Throwable) { failure.addSuppressed(rollbackFailure) }
+            throw failure
+        }
+    }
+
     private fun collectMeshes(streaming: ChunkStreamingManager) {
         val snapshots = streaming.lifecycle().filter { it.state == ChunkMaterializationState.ACTIVE || it.state == ChunkMaterializationState.RESTRICTED }
             .mapNotNull { it.snapshot }
@@ -164,7 +188,7 @@ private class TerrainViewerScreen(private val session: TerrainViewerSession) : S
         return terrainSurfaces[key]?.sampleHeight(WorldPosition(x, z))
     }
 
-    private fun chunkIndex(coordinateM: Double): Long = floor(coordinateM.coerceAtMost(Math.nextDown(spatialConfig.worldExtentM)) / spatialConfig.chunkSizeM).toLong()
+    private fun chunkIndex(coordinateM: Double): Long = coordinates.chunkIndex(coordinateM)
 
     private fun drawTerrain() {
         val stats = terrainRenderer.render(camera, shader, gpuResources, gpuResources.snapshot(), meshLifecycle.requestedResources, worldX, worldZ, cullingEnabled)

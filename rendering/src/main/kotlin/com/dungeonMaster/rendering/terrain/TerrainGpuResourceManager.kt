@@ -172,12 +172,25 @@ class TerrainGpuResourceManager<R : AutoCloseable>(
             residents.put(TerrainGpuResourceView(key, data, candidate, System.nanoTime()))
             return true
         } catch (failure: Throwable) {
-            try { candidate.close() } catch (cleanupFailure: Throwable) { failure.addSuppressed(cleanupFailure) }
+            disposeUnpublishedCandidate(candidate, failure)
             if (failure is Exception) {
                 lastUploadFailure = failure
                 return false
             }
             throw failure
+        }
+    }
+
+    private fun disposeUnpublishedCandidate(candidate: R, publicationFailure: Throwable) {
+        disposalCount++
+        try {
+            candidate.close()
+        } catch (cleanupFailure: Throwable) {
+            lastDisposalFailure = cleanupFailure as? Exception
+                ?: IllegalStateException("Unpublished GPU candidate cleanup failed with a non-Exception throwable", cleanupFailure)
+            resourceCreationDisabled = true
+            admissionDisposalFailed = true
+            publicationFailure.addSuppressed(cleanupFailure)
         }
     }
 
