@@ -18,8 +18,8 @@ Automatic jdeps discovery reported:
 
 | Scope | Production JVM classes |
 |---|---:|
-| Spatial | 59 |
-| Streaming | 32 |
+| Spatial | 74 |
+| Streaming | 36 |
 | Regional provider | 2 |
 | Canonical terrain | 21 |
 

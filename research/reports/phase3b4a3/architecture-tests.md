@@ -1,0 +1,3 @@
+# Architecture test evidence
+
+`architectureCheck` auto-discovers compiled production classes in the spatial (74), streaming (36), regional provider (2) and canonical terrain (21) scopes. It reports fully qualified identities and rejects forbidden renderer/framework/research edges. A newly introduced unlisted GPU dependency fixture was detected. Existing terrain renderer Mesh and cycle fixtures also failed as expected. Full resolved JVM/Android dependencies and repository layout checks passed. These bytecode checks prove dependency boundaries, not lifecycle behavior; see the acceptance matrix for behavioral test evidence.

@@ -1,25 +1,17 @@
-# Static analysis
+# Static analysis and architecture verification
 
-Detekt configuration and thresholds were left unchanged; no baselines or suppressions were added.
+## Detekt
 
-## Current findings
+Detekt configuration, thresholds and suppressions were not changed. The final `:core:detektMain` invocation failed with **132 findings** across core main and research. Parsing its generated Checkstyle report found **zero findings** in the scoped spatial, materialization, streaming, and regional provider components, including newly extracted components. This meets the scoped zero-finding target while repository checks remain blocked by existing geography and research debt.
 
-| Scope | Findings | Result |
-|---|---:|---|
-| Core main + research (`:core:detektMain`) | 137 | Fails on existing geographic/research debt. |
-| Scoped spatial/streaming orchestration | 5 | Does not meet the zero-finding target. |
-| Rendering main (`:rendering:detektMain`) | 7 | Existing unrelated menu/tile-rendering findings. |
-| Desktop main (`:lwjgl3:detektMain`) | 7 | Existing unrelated diagnostic launcher/HUD findings. |
-| Repository `check` | 284 on preceding full-check run | Fails in `:core:detekt`; latest source changes only extract hashing/qualification. |
+The final aggregate `./gradlew check --no-parallel --max-workers=1` failed at `:core:detekt` with **277 issues**. It is not reported as passing. The SDK emitted a compatibility warning because installed command-line tooling understands SDK XML only through v3 while the local SDK contains v4 metadata; Android compilation nevertheless passed in the full module verification run.
 
-The scoped findings are:
+## Architecture gates
 
-- `ChunkStreamingManager`: `TooManyFunctions` (30 functions).
-- `ExperimentalChunkSnapshot` constructor: `LongParameterList`.
-- `ExperimentalChunkGenerator.generate`: cyclomatic 43, cognitive 56, 150 lines (`LongMethod`).
+- `architectureCheck`: PASS. Auto-discovered 74 spatial, 36 streaming, 2 regional provider and 21 canonical terrain production JVM classes. It scanned 73 core source files and 588 compiled classes, enforced dependency direction and framework isolation, and detected an unlisted forbidden GPU dependency fixture.
+- `:lwjgl3:terrainRendererArchitectureCheck`: PASS. Screen/resource ownership, graphics-free lifecycle, scheduler/research isolation, JVM cycles and Mesh/cycle negative fixtures passed.
+- Full functional command (`:core:test :rendering:test :lwjgl3:test :android:compileDebugKotlin :lwjgl3:terrainRendererArchitectureCheck architectureCheck --no-parallel --max-workers=1`): PASS. Result XML reports core 184/184, rendering 29/29 and desktop 30/30.
 
-The previous core source Detekt run reported 140 total findings; current core reports 137. The generator and snapshot signature remain the main unresolved spatial issues. Newly extracted `ChunkCandidateSelector`, `ChunkInterestReconciler`, `ChunkDependencyResolver`, `SpatialSnapshotFingerprintBuilder` and `SourceQualificationPolicy` have no current Detekt findings.
+## Scope interpretation
 
-## Interpretation
-
-The previous implementation's reported generator/reconcile complexity (cognitive 79/73, cyclomatic 58/50) is materially reduced through responsibility extraction; the current manager no longer has the old monolithic `reconcile` method. The remaining scoped findings mean static-analysis acceptance is partial. Repository-wide `check` is not reported as passing.
+Scoped Detekt and architecture gates pass independently of the repository-wide static analysis failure. The overall phase remains partially accepted because other behavioral/performance evidence gaps remain; this report does not waive them.

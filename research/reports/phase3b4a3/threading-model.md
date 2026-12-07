@@ -1,0 +1,3 @@
+# Threading and shutdown model
+
+The manager serializes mutable lifecycle operations under its lock. A bounded single worker captures request key, runtime session and epoch, materializes immutable snapshots, and publishes to a bounded completion queue. The coordinator validates the completion before mutation. The queue is blocking on worker publication, so it applies backpressure instead of dropping a result. Shutdown cancels queued executor work and invalidates the session; a running noninterruptible operation may continue until completion, and `awaitTermination` exposes that state. Full completion saturation and shutdown-race stress tests remain partial.
