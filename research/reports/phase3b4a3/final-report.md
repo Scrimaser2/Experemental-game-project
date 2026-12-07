@@ -4,7 +4,7 @@
 
 `PHASE_3B4A3_SPATIAL_STREAMING_PARTIALLY_ACCEPTED`
 
-The spatial and streaming code now has explicit coordinate, identity, dependency, materialization, reconciliation, snapshot and cache boundaries. Focused architecture and functional checks pass. The phase remains partial because the complete S01–S28 and real-provider integration campaign was not executed, the normal repository `check` is blocked by 132 unrelated core Detekt findings, and the composite async streaming benchmark shows a material allocation/time increase that needs an isolated profile.
+The spatial and streaming code now has explicit coordinate, identity, dependency, materialization, reconciliation, snapshot and cache boundaries. Focused architecture and functional checks pass, and the S01–S28 deterministic scenario matrix has targeted evidence for every row. The phase remains partial because the full real-provider integration route (movement, region crossing, eviction return, restricted territory and runtime replacement together) was not executed, the normal repository `check` is blocked by 277 core Detekt findings, and the composite async streaming benchmark shows a material allocation/time increase that needs an isolated profile.
 
 Preserved historical verdict: `PHASE_3B4A2_RENDERER_PARTIALLY_ACCEPTED`.
 
@@ -12,7 +12,7 @@ Preserved historical verdict: `PHASE_3B4A2_RENDERER_PARTIALLY_ACCEPTED`.
 
 - Phase 3B.4a.2 reference implementation: `6f3bd4cf55f8024f865ba49b2dda66e493f030aa`.
 - Source baseline used for this phase's before/after comparison: `4d9fd8e2131bf94c48ad0523258e91df1818ac82`.
-- Phase implementation history: `3ce16aa`, `4e6bff0`, `e268c97`, `b76864d` (spatial/streaming decomposition and regression coverage). Phase reports and evidence are committed separately.
+- Phase implementation history: `3ce16aa`, `4e6bff0`, `e268c97`, `b76864d` (decomposition), `ad69ed2` (reports), `3056695` (completion telemetry and S10/S13/S14 regression coverage).
 
 ## Implemented
 
@@ -28,7 +28,8 @@ Preserved historical verdict: `PHASE_3B4A2_RENDERER_PARTIALLY_ACCEPTED`.
 
 ## Verification
 
-- Core tests: **184/184 passed**.
+- Core tests: **186/186 passed**.
+- Final targeted `ChunkStreamingTest`: **20/20 passed** after adding runtime priority-change assertion; the full module run preceded this last test-only assertion.
 - Rendering tests: **29/29 passed**.
 - Desktop tests: **30/30 passed**.
 - Android `compileDebugKotlin`: passed (SDK XML v4 compatibility warning only).
@@ -40,7 +41,7 @@ Preserved historical verdict: `PHASE_3B4A2_RENDERER_PARTIALLY_ACCEPTED`.
 
 ## Acceptance limits
 
-- Acceptance matrix records partial evidence for queue/completion saturation, multi-consumer removal, priority ageing, shutdown races, nonblocking telemetry and several restricted/seam combinations. Existing tests cover many behaviors, but not the complete requested scenario matrix.
+- The targeted S01–S28 scenario matrix is covered. Its cases combine focused unit/state-machine tests and renderer fakes; it is not equivalent to a full real-provider integration route.
 - No end-to-end real-provider campaign covered stationary readiness, movement reversal, teleport, region crossing, eviction return, restricted territory, deferred progress and runtime replacement together.
 - Regional provider mathematical internals were left unchanged; orchestration remains in the existing provider boundary because no safe independent ownership split was demonstrated in this phase.
 - Completion benchmark includes manager creation, async request, polling, publication and close; it is not an isolated `CompletionPublisher` cost. Its allocation and median-time increase is a material follow-up risk.
