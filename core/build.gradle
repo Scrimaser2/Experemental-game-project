@@ -54,6 +54,53 @@ tasks.register('researchTest', Test) {
 }
 check.dependsOn researchTest
 
+tasks.register('spatialStreamingArchitectureCheck') {
+  group = 'verification'
+  description = 'Automatically analyzes compiled spatial and streaming production scopes with jdeps.'
+  dependsOn tasks.named('classes')
+  doLast {
+    def jdeps = new File(System.getProperty('java.home'), 'bin/jdeps').absolutePath
+    def classpath = sourceSets.main.runtimeClasspath.asPath
+    def scopes = [
+      spatial: 'com/dungeonMaster/spatial',
+      streaming: 'com/dungeonMaster/runtime/streaming',
+      regionalProvider: 'com/dungeonMaster/runtime/terrain',
+      canonicalTerrain: 'com/dungeonMaster/terrain'
+    ]
+    def analyzed = [:]
+    scopes.each { label, packagePath ->
+      def files = sourceSets.main.output.classesDirs.files.collectMany { outputDir ->
+        fileTree(outputDir) { include "${packagePath}/**/*.class" }.files
+      }.unique().sort { it.absolutePath }
+      if (files.isEmpty()) throw new GradleException("ARCH-SPATIAL ${label}: compiled analysis scope is empty (${packagePath})")
+      analyzed[label] = files
+    }
+    def forbiddenByScope = [
+      spatial: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
+      streaming: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
+      regionalProvider: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
+      canonicalTerrain: ~/^(com\.dungeonMaster\.(rendering|lwjgl3)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/
+    ]
+    def violations = []
+    analyzed.each { label, files ->
+      def command = [jdeps, '--multi-release', 'base', '-verbose:class', '-filter:none', '--class-path', classpath] +
+          files.collect { it.absolutePath }
+      def process = new ProcessBuilder(command).redirectErrorStream(true).start()
+      def output = process.inputStream.getText('UTF-8')
+      if (process.waitFor() != 0) throw new GradleException("ARCH-SPATIAL jdeps failed for ${label}: ${output}")
+      output.readLines().each { line ->
+        def matcher = line =~ /^\s*([^\s]+)\s+->\s+([^\s]+)\s+.*$/
+        if (matcher.matches() && matcher[0][2] ==~ forbiddenByScope[label])
+          violations << "${label}: ${matcher[0][1]} -> ${matcher[0][2]}"
+      }
+    }
+    if (violations) throw new GradleException('ARCH-SPATIAL forbidden bytecode dependency paths:\n' + violations.unique().join('\n'))
+    analyzed.each { label, files -> println "ARCH-SPATIAL ${label}: analyzed ${files.size()} fully qualified production JVM classes." }
+    println 'ARCH-SPATIAL: framework, renderer, and research dependency rules passed for discovered production scopes.'
+  }
+}
+check.dependsOn tasks.named('spatialStreamingArchitectureCheck')
+
 def researchRunners = [
   terrainResearch: 'com.dungeonMaster.terrainresearch.TerrainResearch',
   terrainNoiseResearch: 'com.dungeonMaster.terrainresearch.TerrainNoiseResearch',

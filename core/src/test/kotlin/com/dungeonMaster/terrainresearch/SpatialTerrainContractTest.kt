@@ -43,6 +43,29 @@ class SpatialTerrainContractTest {
         assertEquals(RegionId(1, 0), c.regionAt(WorldPosition(16_000.0, 15_999.999)))
     }
 
+    @Test fun `canonical coordinates retain positive-side boundaries and partial final chunks`() {
+        val coordinates = WorldCoordinateSystem(WorldSpatialConfig(worldExtentM = 1_025.0, regionSizeM = 400.0, chunkSizeM = 250))
+        assertEquals(RegionId(0, 0), coordinates.regionAt(WorldPosition(0.0, 0.0)))
+        assertEquals(RegionId(1, 0), coordinates.regionAt(WorldPosition(400.0, 399.999)))
+        assertEquals(ChunkKey(1, 1), coordinates.chunkAt(WorldPosition(250.0, 250.0)))
+        assertEquals(ChunkKey(4, 4), coordinates.chunkAt(WorldPosition(1_025.0, 1_025.0)))
+        assertEquals(SpatialBounds(1_000.0, 1_000.0, 1_025.0, 1_025.0), coordinates.chunkBounds(ChunkKey(4, 4)))
+        assertEquals(null, coordinates.chunkBounds(ChunkKey(5, 4)))
+        assertThrows(IllegalArgumentException::class.java) { coordinates.chunkAt(WorldPosition(-0.001, 0.0)) }
+    }
+
+    @Test fun `dependency plan includes edge-only region without sample or anchor center`() {
+        val spatial = L1SpatialContract(emptyProvider(), "world", "config", worldExtentM = 1_000.0,
+            regionSizeM = 40.0, cellSizeM = 250)
+        val plan = ChunkDependencyResolver(spatial, ChunkConfig(chunkSizeM = 250, sampleSpacingM = 250,
+            constraintInfluenceRadiusM = 0.0)).resolve(ChunkKey(1, 1))
+        val edgeOnly = RegionId(7, 7)
+        assertTrue(edgeOnly in plan.footprintRegions)
+        assertTrue(edgeOnly !in plan.sampleRegions)
+        assertTrue(edgeOnly !in plan.anchorRegions)
+        assertTrue(edgeOnly in plan.regionsToLoad)
+    }
+
     @Test fun `chunk identity is stable across content revisions and changes by location`() {
         val a = ChunkSpatialIdentity("w", "c", ChunkKey(2, 3))
         val regenerated = ChunkSpatialIdentity("w", "c", ChunkKey(2, 3))
@@ -53,6 +76,9 @@ class SpatialTerrainContractTest {
         val coarseSampling = ChunkSpatialIdentity("w", "c", ChunkKey(2, 3), partitionId = "square:250m@0,0")
         val fineSampling = ChunkSpatialIdentity("w", "c", ChunkKey(2, 3), partitionId = "square:250m@0,0")
         assertEquals(coarseSampling.stableId, fineSampling.stableId)
+        assertEquals(coarseSampling.spatialChunkId, fineSampling.spatialChunkId)
+        assertNotEquals(ChunkContentRevision("terrain-v1", emptyList(), "source-a").sourceContentRevision,
+            ChunkContentRevision("terrain-v1", emptyList(), "source-b").sourceContentRevision)
     }
 
     @Test fun `experimental chunks reproduce content and share absolute-coordinate edges`() {
@@ -181,34 +207,28 @@ class SpatialTerrainContractTest {
         val westFeature = CanonicalWaterFeature("river:r1", "river-crossing", null, false,
             WorldPosition(10.0, 5.0), direction = "east", annualVolumeM3PerYear = 0.0,
             geometry = listOf(WorldPosition(9.0, 5.0), WorldPosition(10.0, 5.0)), qualificationScope = "regional")
-        fun hash(feature: CanonicalWaterFeature = westFeature, capability: ComponentCapability = cap,
-            sampleXs: DoubleArray = xs, sources: List<String> = listOf("0,0:PASS:graph-a"),
-            sampleSpacing: Int = 10, adaptive: List<SpatialAdaptiveNode> = emptyList()) = spatialContentFingerprint("test-v3", sampleSpacing, identity, bounds,
-            sampleXs, ys, sampleXs.size, ys.size, originals, conditioned, sources, listOf(capability), status, listOf(feature), adaptive)
+        val base = SpatialFingerprintInput("test-v3", 10, identity, bounds, xs, ys, 2, 2,
+            originals, conditioned, listOf("0,0:PASS:graph-a"), listOf(cap), status, listOf(westFeature), emptyList(), emptyList(), emptyList())
+        fun hash(input: SpatialFingerprintInput = base) = SpatialSnapshotFingerprintBuilder.build(input)
         val baseline = hash()
-        assertEquals(baseline, hash(sources = listOf("0,0:PASS:graph-a")))
-        assertEquals(baseline, spatialContentFingerprint("test-v3", 10, identity, bounds, xs, ys, 2, 2,
-            originals, conditioned, listOf("0,0:PASS:graph-a"), listOf(cap), status, listOf(westFeature)))
+        assertEquals(baseline, hash())
         val capB = ComponentCapability("drainage", SpatialCapability.PARTIALLY_QUALIFIED, "scoped")
         val featureB = westFeature.copy(id = "river:r2", position = WorldPosition(5.0, 10.0))
-        val ordered = spatialContentFingerprint("test-v3", 10, identity, bounds, xs, ys, 2, 2, originals,
-            conditioned, listOf("1,0:PASS:graph-b", "0,0:PASS:graph-a"), listOf(cap, capB), status, listOf(westFeature, featureB))
-        val reversed = spatialContentFingerprint("test-v3", 10, identity, bounds, xs, ys, 2, 2, originals,
-            conditioned, listOf("0,0:PASS:graph-a", "1,0:PASS:graph-b"), listOf(capB, cap), status, listOf(featureB, westFeature))
+        val ordered = hash(base.copy(sourceRevisions = listOf("1,0:PASS:graph-b", "0,0:PASS:graph-a"),
+            capabilities = listOf(cap, capB), features = listOf(westFeature, featureB)))
+        val reversed = hash(base.copy(sourceRevisions = listOf("0,0:PASS:graph-a", "1,0:PASS:graph-b"),
+            capabilities = listOf(capB, cap), features = listOf(featureB, westFeature)))
         assertEquals(ordered, reversed)
-        assertNotEquals(baseline, hash(capability = cap.copy(state = SpatialCapability.PARTIALLY_QUALIFIED)))
-        assertNotEquals(baseline, hash(feature = westFeature.copy(geometry = listOf(WorldPosition(9.5, 5.0), WorldPosition(10.0, 5.0)))))
-        assertNotEquals(baseline, hash(sampleXs = doubleArrayOf(0.0, 9.0)))
-        assertNotEquals(baseline, hash(sampleSpacing = 11))
+        assertNotEquals(baseline, hash(base.copy(capabilities = listOf(cap.copy(state = SpatialCapability.PARTIALLY_QUALIFIED)))))
+        assertNotEquals(baseline, hash(base.copy(features = listOf(westFeature.copy(
+            geometry = listOf(WorldPosition(9.5, 5.0), WorldPosition(10.0, 5.0)))))))
+        assertNotEquals(baseline, hash(base.copy(sampleXs = doubleArrayOf(0.0, 9.0))))
+        assertNotEquals(baseline, hash(base.copy(sampleSpacingM = 11)))
         val adaptive = SpatialAdaptiveNode(RefinedCellId(1, 2, 3), WorldPosition(4.0, 5.0), 62.5, 6.0, 7.0, "PASS")
-        assertNotEquals(baseline, hash(adaptive = listOf(adaptive)))
+        assertNotEquals(baseline, hash(base.copy(adaptiveNodes = listOf(adaptive))))
         val adaptiveVertex = SpatialAdaptiveVertex(RefinedCellId(2, 1, 4), WorldPosition(5.0, 6.0), 7.0, 8.0, "PASS")
-        assertNotEquals(baseline, spatialContentFingerprint("test-v3", 10, identity, bounds, xs, ys, 2, 2,
-            originals, conditioned, listOf("0,0:PASS:graph-a"), listOf(cap), status, listOf(westFeature),
-            adaptiveVertices = listOf(adaptiveVertex)))
-        assertNotEquals(baseline, spatialContentFingerprint("test-v3", 10,
-            identity.copy(key = ChunkKey(1, 0)), bounds, xs, ys, 2, 2, originals, conditioned,
-            listOf("0,0:PASS:graph-a"), listOf(cap), status, listOf(westFeature)))
+        assertNotEquals(baseline, hash(base.copy(adaptiveVertices = listOf(adaptiveVertex))))
+        assertNotEquals(baseline, hash(base.copy(identity = identity.copy(key = ChunkKey(1, 0)))))
     }
 
     @Test fun `cache eviction and regeneration preserve deterministic chunk content`() {

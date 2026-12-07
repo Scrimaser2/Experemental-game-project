@@ -293,6 +293,39 @@ class ChunkStreamingTest {
                 materializationProfile = "fine", prefetchEnabled = false))
             assertEquals(2, manager.lifecycle().size)
             assertEquals(setOf("coarse", "fine"), manager.lifecycle().map { it.key.profile }.toSet())
+            val coarse = manager.lifecycle().first { it.key.profile == "coarse" }.key
+            val fine = manager.lifecycle().first { it.key.profile == "fine" }.key
+            assertEquals(coarse.snapshotIdentity.canonicalSurface, fine.snapshotIdentity.canonicalSurface)
+            assertNotEquals(coarse.snapshotIdentity, fine.snapshotIdentity)
+        } finally { manager.close() }
+    }
+
+    @Test fun `changed source revision changes canonical materialized identity`() {
+        val base = MaterializationRequestKey("world", "config", "source-r1", "square:250m@0,0",
+            ChunkKey(4, 7), 25, "spatial-v1", "surface-v1", 25.0, "baseline")
+        val changedSource = base.copy(authoritativeContextRevision = "source-r2")
+        val changedWorld = base.copy(worldId = "other-world")
+        assertNotEquals(base.snapshotIdentity, changedSource.snapshotIdentity)
+        assertNotEquals(base.snapshotIdentity.canonicalSurface, changedWorld.snapshotIdentity.canonicalSurface)
+        assertEquals(base.snapshotIdentity, base.copy().snapshotIdentity)
+    }
+
+    @Test fun `prefetch profile does not become required through another profiles interest`() {
+        val manager = manager(FakeMaterializer(), ChunkStreamingConfig(worldExtentM = 10_000.0,
+            chunkSizeM = 250, sampleSpacingM = 25, maximumActiveChunks = 4, maximumPrefetchChunks = 16,
+            maximumQueuedRequests = 32, maximumCachedChunks = 16, estimatedSnapshotBudgetBytes = 1_000_000L))
+        try {
+            manager.updateInterest(InterestSourceId("prefetch-consumer"), SpatialInterest(WorldPosition(1_000.0, 1_000.0),
+                activeRadiusChunks = 0, prefetchRadiusChunks = 1, materializationProfile = "prefetch-profile"))
+            manager.updateInterest(InterestSourceId("required-consumer"), SpatialInterest(WorldPosition(1_250.0, 1_000.0),
+                activeRadiusChunks = 0, prefetchRadiusChunks = 0, materializationProfile = "required-profile", prefetchEnabled = false))
+
+            awaitCondition {
+                manager.update()
+                manager.lifecycle().any { it.key.chunk == ChunkKey(5, 4) && it.key.profile == "prefetch-profile" && it.state == ChunkMaterializationState.CACHED }
+            }
+            assertTrue(manager.lifecycle().any { it.key.chunk == ChunkKey(5, 4) && it.key.profile == "required-profile" && it.state == ChunkMaterializationState.ACTIVE })
+            assertTrue(manager.lifecycle().none { it.key.chunk == ChunkKey(5, 4) && it.key.profile == "prefetch-profile" && it.state == ChunkMaterializationState.ACTIVE })
         } finally { manager.close() }
     }
 

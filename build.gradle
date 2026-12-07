@@ -90,7 +90,7 @@ eclipse.project.name = 'Dungeon master' + '-parent'
 tasks.register('architectureCheck') {
   group = 'verification'
   description = 'Checks module direction, framework isolation, and repository layout.'
-  dependsOn ':core:classes'
+  dependsOn ':core:classes', ':core:spatialStreamingArchitectureCheck'
   doLast {
     def allowed = [core: [], rendering: ['core'], research: ['core', 'rendering'], lwjgl3: ['core', 'rendering'], android: ['core', 'rendering']]
     allowed.each { name, targets ->

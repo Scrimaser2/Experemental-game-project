@@ -268,6 +268,7 @@ tasks.register('terrainRendererArchitectureCheck') {
   group = 'verification'
   description = 'Checks renderer ownership boundaries with JVM bytecode dependency analysis and a negative fixture.'
   dependsOn tasks.named('testClasses'), project(':rendering').tasks.named('classes')
+  dependsOn project(':core').tasks.named('spatialStreamingArchitectureCheck')
   doLast {
     def jdeps = new File(System.getProperty('java.home'), 'bin/jdeps').absolutePath
     def classpath = sourceSets.main.runtimeClasspath.asPath + File.pathSeparator + sourceSets.test.runtimeClasspath.asPath
@@ -306,6 +307,19 @@ tasks.register('terrainRendererArchitectureCheck') {
     if (!negativeDependencies.contains('com.badlogic.gdx.graphics.Mesh'))
       throw new GradleException('ARCH fixture failed: jdeps did not detect the prohibited Mesh dependency.')
 
+    def discoveredSpatialFixtures = fileTree('build/classes/kotlin/test') {
+      include 'com/dungeonMaster/spatial/architecturefixtures/**/*.class'
+    }.files.sort { it.absolutePath }
+    if (discoveredSpatialFixtures.isEmpty())
+      throw new GradleException('ARCH-SPATIAL fixture scope is empty; automatic discovery must include a forbidden fixture.')
+    def discoveredSpatialFixtureViolations = discoveredSpatialFixtures.collectMany { fixture ->
+      def output = analyzeClass(fixture)
+      output.readLines().findAll { it.contains('com.badlogic.gdx.graphics.Mesh') }
+          .collect { "${fixture.name}: ${it.trim()}" }
+    }
+    if (discoveredSpatialFixtureViolations.isEmpty())
+      throw new GradleException('ARCH-SPATIAL automatic discovery did not detect the unlisted GPU dependency fixture.')
+
     def classFiles = [
       screen,
       file('build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerCompositionRoot.class'),
@@ -331,19 +345,25 @@ tasks.register('terrainRendererArchitectureCheck') {
       project(':rendering').file('build/classes/kotlin/main/com/dungeonMaster/rendering/terrain/TerrainMeshBuilder.class'),
       project(':rendering').file('build/classes/kotlin/main/com/dungeonMaster/rendering/terrain/TerrainMeshAssembly.class')
     ]
+    def classRoots = sourceSets.main.output.classesDirs.files + project(':rendering').sourceSets.main.output.classesDirs.files + sourceSets.test.output.classesDirs.files
+    def binaryClassName = { File classFile ->
+      def root = classRoots.find { classFile.toPath().startsWith(it.toPath()) }
+      if (root == null) throw new GradleException("ARCH cycle input is outside production class roots: ${classFile}")
+      root.toPath().relativize(classFile.toPath()).toString().replace(File.separatorChar, '.' as char).replaceFirst(/\.class$/, '')
+    }
+    // Kotlin nested/generated classes are individually analyzed above; cycle edges collapse to their FQ enclosing owner.
+    def cycleNode = { String binaryName -> binaryName.contains('$') ? binaryName.substring(0, binaryName.indexOf('$')) : binaryName }
     def dependencyGraph = { List<File> files ->
-      def scopedNames = files.collect { it.name.replace('.class', '') }.toSet()
+      def scopedNames = files.collect { cycleNode(binaryClassName(it)) }.toSet()
       def graph = [:].withDefault { new LinkedHashSet<String>() }
-      files.each { graph[it.name.replace('.class', '')] }
+      files.each { graph[cycleNode(binaryClassName(it))] }
       files.each { classFile ->
         def output = analyzeClass(classFile)
         output.readLines().each { line ->
           def matcher = line =~ /^\s*([^\s]+)\s+->\s+([^\s]+)\s+.*$/
           if (matcher.matches()) {
-            def from = matcher[0][1].tokenize('.').last().replace('.class', '')
-            def to = matcher[0][2].tokenize('.').last().replace('.class', '')
-            if (from.contains('$')) from = from.substring(0, from.indexOf('$'))
-            if (to.contains('$')) to = to.substring(0, to.indexOf('$'))
+            def from = cycleNode(matcher[0][1])
+            def to = cycleNode(matcher[0][2])
             if (from != to && scopedNames.contains(from) && scopedNames.contains(to)) graph[from] << to
           }
         }
@@ -381,6 +401,7 @@ tasks.register('terrainRendererArchitectureCheck') {
     def cycleRight = file('build/classes/kotlin/test/com/dungeonMaster/lwjgl3/architecturefixtures/TerrainCycleRightFixture.class')
     def cycleGraph = dependencyGraph([cycleLeft, cycleRight])
     if (cyclePath(cycleGraph) == null) throw new GradleException('ARCH cycle fixture failed: jdeps graph analyzer did not detect the intentional cycle.')
+    println "ARCH-SPATIAL fixture discovery: analyzed ${discoveredSpatialFixtures.size()} classes and detected an unlisted GPU dependency."
     println 'ARCH-TERRAIN: screen/resource ownership, graphics-free lifecycle, scheduler and research isolation passed; JVM cycle analysis passed; Mesh and cycle negative fixtures were detected.'
   }
 }

@@ -1,7 +1,6 @@
 package com.dungeonMaster.spatial
 
 import com.dungeonMaster.geography.*
-import com.dungeonMaster.terrainresearch.*
 
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
@@ -50,10 +49,12 @@ data class L1RegionView(
 )
 
 data class ChunkSpatialIdentity(val worldId: String, val configurationId: String, val key: ChunkKey, val schemaVersion: Int = 2, val partitionId: String = "legacy") {
+    val spatialChunkId = SpatialChunkId(WorldIdentity(worldId), WorldConfigurationIdentity(configurationId), partitionId, key)
     val stableId: String = digest("$schemaVersion|$worldId|$configurationId|$partitionId|${key.x}|${key.y}")
 }
 
 data class ChunkContentRevision(val algorithmVersion: String, private val revisions: List<String>, val fingerprint: String) {
+    val sourceContentRevision = SourceContentRevision(fingerprint)
     val sourceRevisions: List<String> = java.util.Collections.unmodifiableList(revisions.toList())
 }
 
@@ -201,23 +202,20 @@ class L1SpatialContract(
     val regionSizeM: Double = 16_000.0,
     val cellSizeM: Int = 250
 ) {
+    val coordinates = WorldCoordinateSystem(WorldSpatialConfig(worldExtentM, regionSizeM, 250, cellSizeM))
     init {
         require(worldId.isNotBlank() && configurationId.isNotBlank())
         require(worldExtentM.isFinite() && regionSizeM.isFinite() && worldExtentM > 0 && regionSizeM > 0 && cellSizeM > 0)
         require(kotlin.math.ceil(worldExtentM / regionSizeM) <= Int.MAX_VALUE) { "Region grid exceeds supported integer coordinates" }
     }
-    val worldBounds = SpatialBounds(0.0, 0.0, worldExtentM, worldExtentM)
+    val worldBounds get() = coordinates.worldBounds
     fun authoritativeContextRevision(): String = java.security.MessageDigest.getInstance("SHA-256").digest(
         "${provider.authoritativeContextRevision()}|$worldExtentM|$regionSizeM|$cellSizeM".toByteArray(StandardCharsets.UTF_8)
     ).joinToString("") { "%02x".format(it) }
     fun providerCacheStatistics(): RegionCacheStatistics = provider.cacheStatistics()
 
     fun regionAt(position: WorldPosition): RegionId {
-        require(position.xMeters in 0.0..worldExtentM && position.yMeters in 0.0..worldExtentM) { "Position outside world" }
-        val last = kotlin.math.ceil(worldExtentM / regionSizeM).toInt() - 1
-        val x = if (position.xMeters == worldExtentM) last else floor(position.xMeters / regionSizeM).toInt()
-        val y = if (position.yMeters == worldExtentM) last else floor(position.yMeters / regionSizeM).toInt()
-        return RegionId(x, y)
+        return coordinates.regionAt(position)
     }
 
     /** Reads the floor-owned L1 cell; exact internal boundaries belong to the positive-side cell. No interpolation. */
@@ -270,35 +268,16 @@ class L1SpatialContract(
             java.util.Collections.unmodifiableList(snapshot.lakeIds.sorted().map { "lake:$it" }))
     }
 
-    internal fun capability(snapshot: RegionalTerrainSnapshot): List<ComponentCapability> {
-        val terrain = when {
-            snapshot.status == "PASS" -> SpatialCapability.AVAILABLE
-            snapshot.status.contains("UNSATISFIED") -> SpatialCapability.UNSATISFIED
-            snapshot.status.contains("NOT_EVALUATED") -> SpatialCapability.NOT_EVALUATED
-            else -> SpatialCapability.PARTIALLY_QUALIFIED
-        }
-        val lakes = when {
-            snapshot.lakeIds.isEmpty() -> SpatialCapability.NOT_APPLICABLE
-            snapshot.status == "PASS" -> SpatialCapability.PARTIALLY_QUALIFIED
-            snapshot.status.contains("UNSATISFIED") -> SpatialCapability.UNSATISFIED
-            else -> SpatialCapability.UNSUPPORTED
-        }
-        return listOf(
-            ComponentCapability("original-elevation", terrain, snapshot.message),
-            ComponentCapability("conditioned-elevation", terrain, snapshot.message),
-            ComponentCapability("effective-drainage", terrain, snapshot.message),
-            ComponentCapability("physical-river-crossings", when {
-                snapshot.status == "PASS" -> SpatialCapability.AVAILABLE
-                snapshot.status.contains("UNSATISFIED") -> SpatialCapability.UNSATISFIED
-                snapshot.status.contains("NOT_EVALUATED") -> SpatialCapability.NOT_EVALUATED
-                else -> SpatialCapability.PARTIALLY_QUALIFIED
-            }, snapshot.message ?: "Canonical crossings are available; independent physical route continuity is not qualified"),
-            ComponentCapability("lake-footprint", lakes, if (snapshot.lakeIds.isEmpty()) null else snapshot.message ?: "Scoped regional result; independent closure not implied"),
-            ComponentCapability("lake-shoreline-and-bathymetry", if (snapshot.lakeIds.isEmpty()) SpatialCapability.NOT_APPLICABLE else SpatialCapability.UNSUPPORTED, "Historical shoreline and bathymetry qualification remains incomplete")
-        )
-    }
+    internal fun capability(snapshot: RegionalTerrainSnapshot): List<ComponentCapability> =
+        SourceQualificationPolicy.capabilities(snapshot)
 
     internal fun regionBounds(region: RegionId) = provider.getRegion(region).bounds.let { SpatialBounds(it.minX, it.minY, it.maxX, it.maxY) }
+    internal fun regionGridBounds(region: RegionId): SpatialBounds {
+        require(region.x in 0 until coordinates.regionCount && region.y in 0 until coordinates.regionCount)
+        return SpatialBounds(region.x * regionSizeM, region.y * regionSizeM,
+            ((region.x + 1) * regionSizeM).coerceAtMost(worldExtentM),
+            ((region.y + 1) * regionSizeM).coerceAtMost(worldExtentM))
+    }
     internal fun providerSnapshotView(region: RegionId) = provider.getRegion(region)
 }
 
@@ -325,16 +304,14 @@ interface ChunkMaterializer {
 }
 
 class ExperimentalChunkGenerator(private val l1: L1SpatialContract, override val config: ChunkConfig = ChunkConfig()) : ChunkMaterializer {
+    private val dependencyResolver = ChunkDependencyResolver(l1, config)
     override fun identityContext(): Pair<String, String> = l1.worldId to l1.configurationId
     override fun authoritativeContextRevision(): String = l1.authoritativeContextRevision()
     override fun providerCacheStatistics(): RegionCacheStatistics = l1.providerCacheStatistics()
 
     override fun generate(key: ChunkKey): ExperimentalChunkSnapshot {
-        val minX = key.x.toDouble() * config.chunkSizeM
-        val minY = key.y.toDouble() * config.chunkSizeM
-        require(minX < l1.worldExtentM && minY < l1.worldExtentM && minX + config.chunkSizeM > 0 && minY + config.chunkSizeM > 0) { "Chunk outside world" }
-        val bounds = SpatialBounds(minX.coerceAtLeast(0.0), minY.coerceAtLeast(0.0),
-            (minX + config.chunkSizeM).coerceAtMost(l1.worldExtentM), (minY + config.chunkSizeM).coerceAtMost(l1.worldExtentM))
+        val dependencies = dependencyResolver.resolve(key)
+        val bounds = dependencies.bounds
         fun coordinateCount(min: Double, max: Double) = kotlin.math.ceil((max - min) / config.sampleSpacingM).toLong() + 1L
         val nxCount = coordinateCount(bounds.minX, bounds.maxX)
         val nyCount = coordinateCount(bounds.minY, bounds.maxY)
@@ -353,13 +330,14 @@ class ExperimentalChunkGenerator(private val l1: L1SpatialContract, override val
         val sampleOwners = MutableList(nx * ny) { RegionId(0, 0) }
         val sampleStatuses = MutableList(nx * ny) { "NOT_EVALUATED" }
         val snapshots = linkedMapOf<RegionId, RegionalTerrainSnapshot>()
+        dependencies.regionsToLoad.forEach { snapshots[it] = l1.providerSnapshotView(it) }
         val capabilitiesByRegion = linkedMapOf<RegionId, List<ComponentCapability>>()
         for (y in 0 until ny) for (x in 0 until nx) {
             val px = xs[x]
             val py = ys[y]
             val position = WorldPosition(px, py)
             val region = l1.regionAt(position)
-            val snapshot = snapshots.getOrPut(region) { l1.providerSnapshotView(region) }
+            val snapshot = snapshots.getValue(region)
             val sample = l1.sampleElevation(position, snapshot)
             regions += sample.sourceRegion
             sampleOwners[y * nx + x] = sample.sourceRegion
@@ -370,24 +348,17 @@ class ExperimentalChunkGenerator(private val l1: L1SpatialContract, override val
         }
         // Fetch a one-cell L1 halo once per chunk so cell-centered interpolation has a
         // complete stencil and both neighboring chunks evaluate the same boundary field.
-        val cell = l1.cellSizeM.toDouble()
-        val firstCellX = floor(bounds.minX / cell).toInt() - 1
-        val firstCellY = floor(bounds.minY / cell).toInt() - 1
-        val lastCellX = floor(bounds.maxX / cell).toInt() + 1
-        val lastCellY = floor(bounds.maxY / cell).toInt() + 1
+        val anchorXs = dependencies.sourceAnchorXCoordinatesM
+        val anchorYs = dependencies.sourceAnchorYCoordinatesM
         val anchors = ArrayList<Triple<WorldPosition, ElevationSample, String>>()
         val anchorSourceRevisions = linkedSetOf<String>()
-        for (cy in firstCellY..lastCellY) for (cx in firstCellX..lastCellX) {
-            val px = (cx * cell + cell / 2.0).coerceIn(0.0, l1.worldExtentM)
-            val py = (cy * cell + cell / 2.0).coerceIn(0.0, l1.worldExtentM)
+        for (py in anchorYs) for (px in anchorXs) {
             val p = WorldPosition(px, py)
             val region = l1.regionAt(p)
-            val regional = snapshots.getOrPut(region) { l1.providerSnapshotView(region) }
+            val regional = snapshots.getValue(region)
             anchors += Triple(p, l1.sampleElevation(p, regional), regional.status)
             anchorSourceRevisions += "${region.x},${region.y}:${regional.status}:${regional.graphIdentity}:${regional.qualificationScope}:${regional.regionalMeasurementsComplete}"
         }
-        val anchorXs = anchors.map { it.first.xMeters }.distinct().sorted().toDoubleArray()
-        val anchorYs = anchors.map { it.first.yMeters }.distinct().sorted().toDoubleArray()
         val anchorLookup = anchors.associateBy { it.first }
         val anchorOriginal = DoubleArray(anchorXs.size * anchorYs.size)
         val anchorConditioned = DoubleArray(anchorOriginal.size)
@@ -404,23 +375,11 @@ class ExperimentalChunkGenerator(private val l1: L1SpatialContract, override val
         }
         val sourceAnchorGrid = L1SourceAnchorGrid(anchorXs, anchorYs, anchorOriginal, anchorConditioned, anchorStatuses,
             anchorSourceRevisions.toList(), anchorRegions)
-        // Include every L1 region intersecting the physical chunk footprint, even when
-        // sparse samples do not land inside a narrow edge region.
-        val lastX = Math.nextDown(bounds.maxX)
-        val lastY = Math.nextDown(bounds.maxY)
-        if (lastX >= bounds.minX && lastY >= bounds.minY) {
-            val first = l1.regionAt(WorldPosition(bounds.minX, bounds.minY))
-            val last = l1.regionAt(WorldPosition(lastX, lastY))
-            for (ry in first.y..last.y) for (rx in first.x..last.x) {
-                val region = RegionId(rx, ry)
-                val regionBounds = l1.regionBounds(region)
-                if (regionBounds.minX < bounds.maxX && bounds.minX < regionBounds.maxX &&
-                    regionBounds.minY < bounds.maxY && bounds.minY < regionBounds.maxY) {
-                    val snapshot = snapshots.getOrPut(region) { l1.providerSnapshotView(region) }
-                    regions += region
-                    capabilitiesByRegion.getOrPut(region) { l1.capability(snapshot) }
-                }
-            }
+        // Include every L1 region intersecting the footprint, including narrow edge-only dependencies.
+        dependencies.footprintRegions.forEach { region ->
+            val snapshot = snapshots.getValue(region)
+            regions += region
+            capabilitiesByRegion.getOrPut(region) { l1.capability(snapshot) }
         }
         val statuses = regions.associateWith { snapshots.getValue(it).status }
         val caps = regions.flatMap { capabilitiesByRegion.getValue(it) }.distinctBy { it.component }.map { cap ->
@@ -478,21 +437,13 @@ class ExperimentalChunkGenerator(private val l1: L1SpatialContract, override val
         val constraintAnchors = linkedSetOf<WorldPosition>()
         val constraintSources = linkedSetOf<String>()
         val radius = config.constraintInfluenceRadiusM
-        val constraintBounds = SpatialBounds((bounds.minX - radius).coerceAtLeast(0.0), (bounds.minY - radius).coerceAtLeast(0.0),
-            (bounds.maxX + radius).coerceAtMost(l1.worldExtentM), (bounds.maxY + radius).coerceAtMost(l1.worldExtentM))
-        val firstConstraintRegion = l1.regionAt(WorldPosition(constraintBounds.minX, constraintBounds.minY))
-        val lastConstraintRegion = l1.regionAt(WorldPosition(Math.nextDown(constraintBounds.maxX), Math.nextDown(constraintBounds.maxY)))
         fun withinConstraintHalo(point: WorldPosition): Boolean {
             val dx = maxOf(bounds.minX - point.xMeters, 0.0, point.xMeters - bounds.maxX)
             val dy = maxOf(bounds.minY - point.yMeters, 0.0, point.yMeters - bounds.maxY)
             return dx * dx + dy * dy <= radius * radius
         }
-        for (ry in firstConstraintRegion.y..lastConstraintRegion.y) for (rx in firstConstraintRegion.x..lastConstraintRegion.x) {
-            val region = RegionId(rx, ry)
-            val regionBounds = l1.regionBounds(region)
-            if (regionBounds.minX >= constraintBounds.maxX || constraintBounds.minX >= regionBounds.maxX ||
-                regionBounds.minY >= constraintBounds.maxY || constraintBounds.minY >= regionBounds.maxY) continue
-            val regional = snapshots.getOrPut(region) { l1.providerSnapshotView(region) }
+        for (region in dependencies.constraintRegions) {
+            val regional = snapshots.getValue(region)
             constraintSources += "${region.x},${region.y}:${regional.status}:${regional.graphIdentity}:${regional.qualificationScope}:${regional.regionalMeasurementsComplete}"
             val patches = regional.adaptiveRefinementPatches()
             patches.flatMap { it.nodes }.forEach { node ->
@@ -514,75 +465,16 @@ class ExperimentalChunkGenerator(private val l1: L1SpatialContract, override val
                 }
             }
         }
-        val sampledContent = spatialContentFingerprint(config.algorithmVersion, config.sampleSpacingM, identity, bounds, xs, ys, nx, ny,
-            original, conditioned, sources + constraintSources, caps, statuses, features, adaptiveNodes, adaptiveVertices, constraintAnchors.toList())
+        val sampledContent = SpatialSnapshotFingerprintBuilder.build(SpatialFingerprintInput(
+            config.algorithmVersion, config.sampleSpacingM, identity, bounds, xs, ys, nx, ny,
+            original, conditioned, sources + constraintSources, caps, statuses, features,
+            adaptiveNodes, adaptiveVertices, constraintAnchors.toList()))
         val content = digest("$sampledContent|${sourceAnchorGrid.fingerprint}|constraint-radius=${config.constraintInfluenceRadiusM}")
         return ExperimentalChunkSnapshot(identity, bounds, regions.sorted(), caps, statuses, config.sampleSpacingM, original, conditioned,
             nx, ny, xs.copyOf(), ys.copyOf(), sampleOwners, sampleStatuses, adaptiveNodes, adaptiveVertices, features,
             ChunkContentRevision(config.algorithmVersion, (sources + constraintSources).distinct().sorted(), content), sourceAnchorGrid,
             constraintAnchors.toList(), config.constraintInfluenceRadiusM)
     }
-}
-
-internal fun spatialContentFingerprint(
-    algorithmVersion: String, sampleSpacingM: Int, identity: ChunkSpatialIdentity, bounds: SpatialBounds,
-    sampleXs: DoubleArray, sampleYs: DoubleArray, width: Int, height: Int,
-    original: DoubleArray, conditioned: DoubleArray, sourceRevisions: List<String>,
-    capabilities: List<ComponentCapability>, statuses: Map<RegionId, String>, features: List<CanonicalWaterFeature>,
-    adaptiveNodes: List<SpatialAdaptiveNode> = emptyList(), adaptiveVertices: List<SpatialAdaptiveVertex> = emptyList(),
-    protectedFeatureAnchors: List<WorldPosition> = emptyList()
-): String {
-    require(width == sampleXs.size && height == sampleYs.size && original.size == width * height && conditioned.size == original.size)
-    val md = MessageDigest.getInstance("SHA-256")
-    fun int(value: Int) {
-        md.update((value ushr 24).toByte()); md.update((value ushr 16).toByte())
-        md.update((value ushr 8).toByte()); md.update(value.toByte())
-    }
-    fun long(value: Long) { for (shift in 56 downTo 0 step 8) md.update((value ushr shift).toByte()) }
-    fun text(value: String?) {
-        if (value == null) { int(-1); return }
-        val bytes = value.toByteArray(StandardCharsets.UTF_8)
-        int(bytes.size); md.update(bytes)
-    }
-    fun number(value: Double) = long(java.lang.Double.doubleToRawLongBits(value))
-    fun refinedId(id: RefinedCellId) { int(id.coarseCell); int(id.level); int(id.subcell) }
-    text("spatial-content-v3"); text(algorithmVersion); int(sampleSpacingM); text(identity.stableId)
-    number(bounds.minX); number(bounds.minY); number(bounds.maxX); number(bounds.maxY)
-    int(width); int(height)
-    sampleXs.forEach(::number); sampleYs.forEach(::number)
-    original.forEach(::number); conditioned.forEach(::number)
-    val orderedSources = sourceRevisions.sorted(); int(orderedSources.size); orderedSources.forEach(::text)
-    val orderedStatuses = statuses.entries.sortedWith(compareBy({ it.key.x }, { it.key.y })); int(orderedStatuses.size)
-    orderedStatuses.forEach { (region, status) -> int(region.x); int(region.y); text(status) }
-    val orderedCapabilities = capabilities.sortedBy { it.component }; int(orderedCapabilities.size)
-    orderedCapabilities.forEach { text(it.component); text(it.state.name); text(it.reason) }
-    val orderedFeatures = features.sortedBy { it.id }; int(orderedFeatures.size)
-    orderedFeatures.forEach { feature ->
-        text(feature.id); text(feature.kind); int(if (feature.qualified) 1 else 0)
-        feature.bounds?.let { int(1); number(it.minX); number(it.minY); number(it.maxX); number(it.maxY) } ?: int(0)
-        feature.position?.let { int(1); number(it.xMeters); number(it.yMeters) } ?: int(0)
-        feature.sourceRegion?.let { int(1); int(it.x); int(it.y) } ?: int(0)
-        feature.destinationRegion?.let { int(1); int(it.x); int(it.y) } ?: int(0)
-        text(feature.direction); feature.annualVolumeM3PerYear?.let { int(1); number(it) } ?: int(0); text(feature.qualificationScope)
-        feature.featureOwnerRegion?.let { int(1); int(it.x); int(it.y) } ?: int(0)
-        text(feature.visibility.name)
-        feature.clippedBounds?.let { int(1); number(it.minX); number(it.minY); number(it.maxX); number(it.maxY) } ?: int(0)
-        text(feature.qualificationReason)
-        int(feature.geometry.size); feature.geometry.forEach { number(it.xMeters); number(it.yMeters) }
-    }
-    val orderedNodes = adaptiveNodes.sortedWith(compareBy({ it.id }, { it.position.xMeters }, { it.position.yMeters })); int(orderedNodes.size)
-    orderedNodes.forEach { node ->
-        refinedId(node.id); number(node.position.xMeters); number(node.position.yMeters); number(node.cellSizeM)
-        number(node.originalElevationM); number(node.conditionedElevationM); text(node.qualificationStatus)
-    }
-    val orderedVertices = adaptiveVertices.sortedWith(compareBy({ it.id }, { it.position.xMeters }, { it.position.yMeters })); int(orderedVertices.size)
-    orderedVertices.forEach { vertex ->
-        refinedId(vertex.id); number(vertex.position.xMeters); number(vertex.position.yMeters)
-        number(vertex.originalElevationM); number(vertex.conditionedElevationM); text(vertex.qualificationStatus)
-    }
-    val anchors = protectedFeatureAnchors.distinct().sortedWith(compareBy({ it.xMeters }, { it.yMeters })); int(anchors.size)
-    anchors.forEach { number(it.xMeters); number(it.yMeters) }
-    return md.digest().joinToString("") { "%02x".format(it) }
 }
 
 private fun digest(value: String): String = MessageDigest.getInstance("SHA-256").digest(value.toByteArray(StandardCharsets.UTF_8)).joinToString("") { "%02x".format(it) }
