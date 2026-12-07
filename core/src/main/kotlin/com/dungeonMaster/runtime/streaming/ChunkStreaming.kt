@@ -61,7 +61,7 @@ data class ChunkStreamingConfig(
     }
 }
 data class ChunkStreamingStatistics(
-    val requiredChunks: Int, val prefetchCandidates: Int, val queuedRequests: Int, val inFlightTasks: Int,
+    val requiredChunks: Int, val prefetchCandidates: Int, val queuedRequests: Int, val inFlightTasks: Int, val pendingCompletions: Int,
     val readyChunks: Int, val activeChunks: Int, val cachedInactiveChunks: Int, val restrictedChunks: Int,
     val failedRequests: Long, val completedRequests: Long, val deduplicatedRequests: Long,
     val cancelledQueuedRequests: Long, val obsoleteRunningRequests: Long, val discardedStaleResults: Long,
@@ -236,7 +236,7 @@ class ChunkStreamingManager(
     fun activeChunks(): List<ExperimentalChunkSnapshot> = synchronized(lock) { entries.values.filter { it.state == ChunkMaterializationState.ACTIVE }.mapNotNull { it.snapshot } }
     fun lifecycle(): List<ChunkLifecycleView> = synchronized(lock) { entries.map { (key, value) -> ChunkLifecycleView(key, value.state, value.snapshot, value.failure) } }
     fun statistics(): ChunkStreamingStatistics = synchronized(lock) {
-        ChunkStreamingStatistics(interestCounters.requiredCount, interestCounters.prefetchCount, queue.size, if (running == null) 0 else 1,
+        ChunkStreamingStatistics(interestCounters.requiredCount, interestCounters.prefetchCount, queue.size, if (running == null) 0 else 1, completions.size,
             entries.values.count { it.state == ChunkMaterializationState.READY }, entries.values.count { it.state == ChunkMaterializationState.ACTIVE },
             cache.size, entries.values.count { it.state == ChunkMaterializationState.RESTRICTED }, failed, completed, interestCounters.deduplicatedRequests,
             interestCounters.cancelledQueuedRequests, interestCounters.obsoleteRunningRequests, discardedStale,

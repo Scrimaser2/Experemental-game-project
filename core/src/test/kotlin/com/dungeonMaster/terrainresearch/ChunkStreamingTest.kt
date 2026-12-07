@@ -4,6 +4,8 @@ import com.dungeonMaster.geography.*
 import com.dungeonMaster.spatial.*
 import com.dungeonMaster.runtime.terrain.*
 import com.dungeonMaster.runtime.streaming.*
+import com.dungeonMaster.runtime.streaming.ChunkCandidateSelector
+import com.dungeonMaster.runtime.streaming.ChunkRequestCandidate
 import com.dungeonMaster.terrain.*
 
 import org.junit.jupiter.api.Assertions.*
@@ -88,6 +90,59 @@ class ChunkStreamingTest {
         } finally { releaseTelemetry.countDown(); manager.close() }
     }
 
+    @Test fun `bounded completion publication backpressures the next worker request`() {
+        val generated = AtomicInteger()
+        val manager = manager(FakeMaterializer(action = { key -> generated.incrementAndGet(); snapshot(key) }),
+            ChunkStreamingConfig(worldExtentM = 10_000.0, chunkSizeM = 250, sampleSpacingM = 25,
+                maximumActiveChunks = 2, maximumPrefetchChunks = 0, maximumQueuedRequests = 2,
+                maximumCachedChunks = 2, estimatedSnapshotBudgetBytes = 10_000L))
+        try {
+            manager.updateInterest(InterestSourceId("camera"), SpatialInterest(WorldPosition(1_000.0, 1_000.0),
+                activeRadiusChunks = 1, prefetchRadiusChunks = 1, prefetchEnabled = false))
+            awaitCondition { manager.statistics().pendingCompletions == 1 }
+            assertEquals(1, manager.statistics().pendingCompletions)
+            assertEquals(1, manager.statistics().inFlightTasks)
+            assertEquals(1, generated.get(), "second materialization must wait until the coordinator publishes the first")
+            manager.update()
+            awaitCondition { generated.get() == 2 || manager.statistics().failedRequests > 0L }
+            assertEquals(2, generated.get())
+            assertTrue(manager.statistics().pendingCompletions <= 1)
+        } finally { manager.close() }
+    }
+
+    @Test fun `explicit request aging prevents a lower priority candidate from starving`() {
+        val key = MaterializationRequestKey("world", "config", "source", "partition", ChunkKey(0, 0),
+            25, "spatial-v1", "surface-v1", 25.0, "baseline")
+        fun candidate(priority: InterestPriority, age: Int, tie: String) = ChunkRequestCandidate(
+            key, required = false, distanceSquared = 1.0, consumerPriority = priority.rank,
+            tieBreakKey = tie, queuedAtNanos = 100L, agingRank = age)
+        val order = ChunkCandidateSelector.candidateOrder()
+        assertTrue(order.compare(candidate(InterestPriority.URGENT, 0, "urgent"),
+            candidate(InterestPriority.BACKGROUND, 0, "background")) < 0)
+        assertTrue(order.compare(candidate(InterestPriority.BACKGROUND, 6, "aged"),
+            candidate(InterestPriority.NORMAL, 0, "normal")) < 0)
+        assertTrue(order.compare(candidate(InterestPriority.NORMAL, 0, "a"),
+            candidate(InterestPriority.NORMAL, 0, "b")) < 0)
+
+        val started = java.util.concurrent.LinkedBlockingQueue<ChunkKey>()
+        val release = CountDownLatch(1)
+        val manager = manager(FakeMaterializer(action = { chunk -> started.put(chunk); release.await(2, TimeUnit.SECONDS); snapshot(chunk) }),
+            ChunkStreamingConfig(worldExtentM = 10_000.0, chunkSizeM = 250, sampleSpacingM = 25,
+                maximumActiveChunks = 4, maximumPrefetchChunks = 0, maximumQueuedRequests = 4,
+                maximumCachedChunks = 4, estimatedSnapshotBudgetBytes = 10_000L))
+        try {
+            manager.setSchedulingPaused(true)
+            manager.updateInterest(InterestSourceId("first"), SpatialInterest(WorldPosition(1_000.0, 1_000.0),
+                0, 0, priority = InterestPriority.NORMAL, prefetchEnabled = false))
+            manager.updateInterest(InterestSourceId("second"), SpatialInterest(WorldPosition(2_000.0, 2_000.0),
+                0, 0, priority = InterestPriority.IMPORTANT, prefetchEnabled = false))
+            manager.updateInterest(InterestSourceId("first"), SpatialInterest(WorldPosition(1_000.0, 1_000.0),
+                0, 0, priority = InterestPriority.URGENT, prefetchEnabled = false))
+            manager.setSchedulingPaused(false)
+            assertEquals(ChunkKey(4, 4), started.poll(1, TimeUnit.SECONDS), "updated urgent interest must reprioritize queued work")
+        } finally { release.countDown(); manager.close() }
+    }
+
     @Test fun `close initiates promptly and worker eventually terminates without late activation`() {
         val started = CountDownLatch(1)
         val release = CountDownLatch(1)
@@ -167,11 +222,18 @@ class ChunkStreamingTest {
         val manager = manager(FakeMaterializer(), config(radius = 0))
         try {
             manager.setSchedulingPaused(true)
-            manager.updateInterest(InterestSourceId("camera"), SpatialInterest(WorldPosition(1_000.0, 1_000.0), 0, 0, prefetchEnabled = false))
+            val id = InterestSourceId("camera")
+            val interest = SpatialInterest(WorldPosition(1_000.0, 1_000.0), 0, 0, prefetchEnabled = false)
+            manager.updateInterest(id, interest)
             assertEquals(1, manager.statistics().queuedRequests)
-            manager.removeInterest(InterestSourceId("camera"))
+            manager.removeInterest(id)
             assertEquals(0, manager.statistics().queuedRequests)
             assertEquals(1, manager.statistics().cancelledQueuedRequests)
+            manager.updateInterest(id, interest)
+            assertEquals(1, manager.statistics().queuedRequests)
+            manager.setSchedulingPaused(false)
+            awaitCondition { manager.update(); manager.statistics().completedRequests == 1L }
+            assertEquals(1, manager.activeChunks().size)
         } finally { manager.close() }
     }
 
