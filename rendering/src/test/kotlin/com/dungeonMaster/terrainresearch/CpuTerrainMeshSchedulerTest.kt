@@ -15,12 +15,14 @@ class CpuTerrainMeshSchedulerTest {
         val xs = doubleArrayOf(0.0, 25.0, 50.0)
         val ys = doubleArrayOf(0.0, 25.0, 50.0)
         val elevations = DoubleArray(9) { index -> xs[index % 3] * .1 + ys[index / 3] * .2 }
-        return ExperimentalChunkSnapshot(
-            ChunkSpatialIdentity("scheduler-world", "scheduler-config", chunk),
-            SpatialBounds(0.0, 0.0, 50.0, 50.0), listOf(RegionId(0, 0)), emptyList(), mapOf(RegionId(0, 0) to "PASS"),
-            25, elevations, elevations, 3, 3, xs, ys, List(9) { RegionId(0, 0) }, List(9) { "PASS" },
-            emptyList(), emptyList(), emptyList(), ChunkContentRevision("scheduler", emptyList(), "stable")
-        )
+        val region = RegionId(0, 0)
+        val data = ExperimentalChunkSnapshotData(ChunkSpatialIdentity("scheduler-world", "scheduler-config", chunk),
+            SpatialBounds(0.0, 0.0, 50.0, 50.0), SnapshotRegionQualifications(listOf(region), emptyList(), mapOf(region to "PASS")),
+            SnapshotGridData(SnapshotGridGeometry(25, 3, 3, xs, ys), SnapshotElevationValues(elevations, elevations),
+                List(9) { region }, List(9) { "PASS" }),
+            SnapshotFeatureData(emptyList(), emptyList(), emptyList(), emptyList(), TerrainConstraintDefaults.FEATURE_INFLUENCE_RADIUS_M),
+            SnapshotSourceProvenance(ChunkContentRevision("scheduler", emptyList(), "stable"), null))
+        return ExperimentalChunkSnapshot(data)
     }
 
     private fun awaitResult(scheduler: CpuTerrainMeshScheduler): TerrainMeshBuildResult {

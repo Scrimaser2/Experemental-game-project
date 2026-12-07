@@ -29,13 +29,14 @@ class TerrainMeshLifecycleTest {
         val coords = doubleArrayOf(offsetX, offsetX + 25.0, offsetX + 50.0)
         val zCoords = doubleArrayOf(0.0, 25.0, 50.0)
         val elevations = DoubleArray(9) { index -> coords[index % 3] * .1 + zCoords[index / 3] * .2 }
-        return ExperimentalChunkSnapshot(
-            ChunkSpatialIdentity(worldId, "lifecycle-config", key),
-            SpatialBounds(offsetX, 0.0, offsetX + 50.0, 50.0), listOf(RegionId(0, 0)), emptyList(),
-            mapOf(RegionId(0, 0) to "PASS"), 25, elevations, elevations, 3, 3, coords, zCoords,
-            List(9) { RegionId(0, 0) }, List(9) { "PASS" }, emptyList(), emptyList(), emptyList(),
-            ChunkContentRevision("lifecycle", emptyList(), contentFingerprint)
-        )
+        val region = RegionId(0, 0)
+        val data = ExperimentalChunkSnapshotData(ChunkSpatialIdentity(worldId, "lifecycle-config", key),
+            SpatialBounds(offsetX, 0.0, offsetX + 50.0, 50.0), SnapshotRegionQualifications(listOf(region), emptyList(), mapOf(region to "PASS")),
+            SnapshotGridData(SnapshotGridGeometry(25, 3, 3, coords, zCoords), SnapshotElevationValues(elevations, elevations),
+                List(9) { region }, List(9) { "PASS" }),
+            SnapshotFeatureData(emptyList(), emptyList(), emptyList(), emptyList(), TerrainConstraintDefaults.FEATURE_INFLUENCE_RADIUS_M),
+            SnapshotSourceProvenance(ChunkContentRevision("lifecycle", emptyList(), contentFingerprint), null))
+        return ExperimentalChunkSnapshot(data)
     }
 
     @Test
@@ -250,13 +251,17 @@ class TerrainMeshLifecycleTest {
         val surfaceConfig = TerrainSurfaceConfig.forWorldSeed(cfg.seed)
         val surfaces = TerrainSurfaceRegistry().also { registry -> sources.forEach { registry.resolve(it, surfaceConfig) } }
         val gpu = FairAccess()
-        val scheduler = CpuTerrainMeshScheduler(queueCapacity = 4, completionCapacity = 4)
+        val buildsFinished = CountDownLatch(sources.size)
+        val scheduler = CpuTerrainMeshScheduler(queueCapacity = 4, completionCapacity = 4, build = { source, lod, surface ->
+            TerrainMeshBuilder.build(source, lod, surface).also { buildsFinished.countDown() }
+        })
         val lifecycle = TerrainMeshLifecycle(cfg, gpu, surfaces) { WorldPosition(25.0, 25.0) }
         lifecycle.attachScheduler(scheduler)
 
         try {
             val keys = sources.map { it.identity.key }.toSet()
             lifecycle.update(sources, keys, surfaceConfig) { true }
+            assertTrue(buildsFinished.await(5, TimeUnit.SECONDS), "both CPU mesh builds should finish")
             awaitCondition("both CPU mesh completions") { scheduler.completionQueueSize() == 2 }
             lifecycle.update(sources, keys, surfaceConfig) { true }
             assertEquals(2, lifecycle.uploadQueueSize)

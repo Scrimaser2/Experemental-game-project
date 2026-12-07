@@ -118,7 +118,8 @@ def researchRunners = [
   terrainPhase3A4aOriginalStageCReplay: 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A4aOriginalStageCReplay',
   terrainPhase3A4bRuntimeBenchmark: 'com.dungeonMaster.terrainresearch.Phase3A4bRuntimeBenchmark',
   terrainHierarchyPhase3A1bImplementation: 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A1bImplementation',
-  terrainRegionalPartitionQualification: 'com.dungeonMaster.terrainresearch.TerrainRegionalPartitionQualification'
+  terrainRegionalPartitionQualification: 'com.dungeonMaster.terrainresearch.TerrainRegionalPartitionQualification',
+  spatialStreamingBenchmark: 'com.dungeonMaster.terrainresearch.Phase3B4A3SpatialStreamingBenchmark'
 ]
 researchRunners.each { taskName, runnerClass ->
   tasks.register(taskName, JavaExec) {
@@ -131,6 +132,10 @@ researchRunners.each { taskName, runnerClass ->
     if (taskName in ['terrainResolutionResearch', 'terrainHierarchyPhase3A2', 'terrainHierarchyPhase3A2bReplay',
                      'terrainPhase3A4aOriginalStageCReplay', 'terrainPhase3A4bRuntimeBenchmark',
                      'terrainRegionalPartitionQualification']) maxHeapSize = '2g'
+    if (taskName == 'spatialStreamingBenchmark') {
+      systemProperty 'benchmark.revision', project.findProperty('benchmarkRevision') ?: 'working-tree'
+      maxHeapSize = '2g'
+    }
     if (project.hasProperty('researchArgs')) args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
     if (taskName == 'terrainHierarchyPhase3A2bReplay' && project.hasProperty('compressedResearchArtifacts'))
       systemProperty 'terrain.research.csv.gz', project.property('compressedResearchArtifacts').toString()

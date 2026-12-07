@@ -295,8 +295,8 @@ class ChunkStreamingTest {
             assertEquals(setOf("coarse", "fine"), manager.lifecycle().map { it.key.profile }.toSet())
             val coarse = manager.lifecycle().first { it.key.profile == "coarse" }.key
             val fine = manager.lifecycle().first { it.key.profile == "fine" }.key
-            assertEquals(coarse.snapshotIdentity.canonicalSurface, fine.snapshotIdentity.canonicalSurface)
-            assertNotEquals(coarse.snapshotIdentity, fine.snapshotIdentity)
+            assertEquals(coarse.snapshotIdentity().canonicalSurface, fine.snapshotIdentity().canonicalSurface)
+            assertNotEquals(coarse.snapshotIdentity(), fine.snapshotIdentity())
         } finally { manager.close() }
     }
 
@@ -305,9 +305,9 @@ class ChunkStreamingTest {
             ChunkKey(4, 7), 25, "spatial-v1", "surface-v1", 25.0, "baseline")
         val changedSource = base.copy(authoritativeContextRevision = "source-r2")
         val changedWorld = base.copy(worldId = "other-world")
-        assertNotEquals(base.snapshotIdentity, changedSource.snapshotIdentity)
-        assertNotEquals(base.snapshotIdentity.canonicalSurface, changedWorld.snapshotIdentity.canonicalSurface)
-        assertEquals(base.snapshotIdentity, base.copy().snapshotIdentity)
+        assertNotEquals(base.snapshotIdentity(), changedSource.snapshotIdentity())
+        assertNotEquals(base.snapshotIdentity().canonicalSurface, changedWorld.snapshotIdentity().canonicalSurface)
+        assertEquals(base.snapshotIdentity(), base.copy().snapshotIdentity())
     }
 
     @Test fun `prefetch profile does not become required through another profiles interest`() {
@@ -347,11 +347,16 @@ class ChunkStreamingTest {
     companion object {
         private fun snapshot(key: ChunkKey, status: String = "PASS"): ExperimentalChunkSnapshot {
             val identity = ChunkSpatialIdentity("test-world", "test-config", key, partitionId = "square:250m@0,0")
-            return ExperimentalChunkSnapshot(identity, SpatialBounds(key.x * 250.0, key.y * 250.0,
-                key.x * 250.0 + 250, key.y * 250.0 + 250), emptyList(), emptyList(), mapOf(RegionId(0, 0) to status), 25,
-                doubleArrayOf(1.0), doubleArrayOf(1.0), 1, 1, doubleArrayOf(key.x * 250.0), doubleArrayOf(key.y * 250.0),
-                listOf(RegionId(0, 0)), listOf(status), emptyList(), emptyList(), emptyList(),
-                ChunkContentRevision("test", emptyList(), "fingerprint-${key.x}-${key.y}"))
+            val bounds = SpatialBounds(key.x * 250.0, key.y * 250.0, key.x * 250.0 + 250, key.y * 250.0 + 250)
+            val region = RegionId(0, 0)
+            val revision = ChunkContentRevision("test", emptyList(), "fingerprint-${key.x}-${key.y}")
+            val data = ExperimentalChunkSnapshotData(identity, bounds,
+                SnapshotRegionQualifications(emptyList(), emptyList(), mapOf(region to status)),
+                SnapshotGridData(SnapshotGridGeometry(25, 1, 1, doubleArrayOf(key.x * 250.0), doubleArrayOf(key.y * 250.0)),
+                    SnapshotElevationValues(doubleArrayOf(1.0), doubleArrayOf(1.0)), listOf(region), listOf(status)),
+                SnapshotFeatureData(emptyList(), emptyList(), emptyList(), emptyList(), TerrainConstraintDefaults.FEATURE_INFLUENCE_RADIUS_M),
+                SnapshotSourceProvenance(revision, null))
+            return ExperimentalChunkSnapshot(data)
         }
     }
 }

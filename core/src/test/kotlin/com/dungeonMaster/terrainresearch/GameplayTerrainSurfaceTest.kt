@@ -20,11 +20,15 @@ class GameplayTerrainSurfaceTest {
         val anchorValues = DoubleArray(9) { i -> anchorsX[i % 3] * .1 + anchorsY[i / 3] * .2 }
         val raster = rasterStatus?.let { qualification -> L1SourceAnchorGrid(anchorsX, anchorsY, anchorValues, anchorValues,
             List(9) { qualification }) }
-        return ExperimentalChunkSnapshot(ChunkSpatialIdentity("surface", "test", ChunkKey((xStart / 250).toLong(), 0), partitionId = "surface-test"),
-            SpatialBounds(xStart, 0.0, xStart + 250.0, 250.0), listOf(RegionId(0, 0)), emptyList(), mapOf(RegionId(0, 0) to status),
-            sampleSpacingM, values, values, width, height, xs, ys, List(width * height) { RegionId(0, 0) }, List(width * height) { status },
-            emptyList(), emptyList(), emptyList(), ChunkContentRevision("fixture", emptyList(), snapshotRevision), raster,
-            constraintInfluenceRadiusM = constraintInfluenceRadiusM)
+        val identity = ChunkSpatialIdentity("surface", "test", ChunkKey((xStart / 250).toLong(), 0), partitionId = "surface-test")
+        val region = RegionId(0, 0)
+        val data = ExperimentalChunkSnapshotData(identity, SpatialBounds(xStart, 0.0, xStart + 250.0, 250.0),
+            SnapshotRegionQualifications(listOf(region), emptyList(), mapOf(region to status)),
+            SnapshotGridData(SnapshotGridGeometry(sampleSpacingM, width, height, xs, ys),
+                SnapshotElevationValues(values, values), List(width * height) { region }, List(width * height) { status }),
+            SnapshotFeatureData(emptyList(), emptyList(), emptyList(), emptyList(), constraintInfluenceRadiusM),
+            SnapshotSourceProvenance(ChunkContentRevision("fixture", emptyList(), snapshotRevision), raster))
+        return ExperimentalChunkSnapshot(data)
     }
 
     @Test fun `bilinear base preserves source anchors and deterministic detail is bounded`() {
@@ -101,12 +105,14 @@ class GameplayTerrainSurfaceTest {
         val base = snapshot(rasterStatus = "PASS")
         val protectedFeature = CanonicalWaterFeature("feature-a", "river-crossing", null, false,
             WorldPosition(90.0, 100.0), geometry = listOf(WorldPosition(80.0, 100.0), WorldPosition(90.0, 100.0)))
-        val withFeature = ExperimentalChunkSnapshot(base.identity, base.bounds, base.sourceRegions, base.capabilities,
-            base.qualificationStatuses, base.sampleSpacingM, base.originalElevationM(), base.conditionedElevationM(),
-            base.width, base.height, base.sampleXCoordinatesM, base.sampleYCoordinatesM,
-            List(base.width * base.height) { RegionId(0, 0) }, List(base.width * base.height) { "PASS" },
-            base.adaptiveNodes, base.adaptiveRouteVertices, listOf(protectedFeature),
-            base.contentRevision, base.sourceAnchorGrid)
+        val regionData = SnapshotRegionQualifications(base.sourceRegions, base.capabilities, base.qualificationStatuses)
+        val gridData = SnapshotGridData(SnapshotGridGeometry(base.sampleSpacingM, base.width, base.height,
+            base.sampleXCoordinatesM, base.sampleYCoordinatesM), SnapshotElevationValues(base.originalElevationM(), base.conditionedElevationM()),
+            List(base.width * base.height) { RegionId(0, 0) }, List(base.width * base.height) { "PASS" })
+        val features = SnapshotFeatureData(base.adaptiveNodes, base.adaptiveRouteVertices, listOf(protectedFeature),
+            base.protectedFeatureAnchors, base.constraintInfluenceRadiusM)
+        val withFeature = ExperimentalChunkSnapshot(ExperimentalChunkSnapshotData(base.identity, base.bounds, regionData, gridData,
+            features, SnapshotSourceProvenance(base.contentRevision, base.sourceAnchorGrid)))
         assertNotEquals(ReconstructedGameplayTerrainSurface(base).contentRevision,
             ReconstructedGameplayTerrainSurface(withFeature).contentRevision)
         assertNotEquals(ReconstructedGameplayTerrainSurface(base).contentRevision,
@@ -138,12 +144,17 @@ class GameplayTerrainSurfaceTest {
     @Test fun `constraint halo gives neighboring chunks identical shared edge heights and normals`() {
         val anchors = listOf(WorldPosition(249.0, 100.0), WorldPosition(250.0, 125.0),
             WorldPosition(251.0, 150.0), WorldPosition(255.0, 255.0))
-        fun withHalo(source: ExperimentalChunkSnapshot): ExperimentalChunkSnapshot = ExperimentalChunkSnapshot(
-            source.identity, source.bounds, source.sourceRegions, source.capabilities, source.qualificationStatuses,
-            source.sampleSpacingM, source.originalElevationM(), source.conditionedElevationM(), source.width, source.height,
-            source.sampleXCoordinatesM, source.sampleYCoordinatesM, List(source.width * source.height) { RegionId(0, 0) },
-            List(source.width * source.height) { "PASS" }, source.adaptiveNodes, source.adaptiveRouteVertices,
-            source.waterFeatures, source.contentRevision, source.sourceAnchorGrid, anchors)
+        fun withHalo(source: ExperimentalChunkSnapshot): ExperimentalChunkSnapshot {
+            val regions = SnapshotRegionQualifications(source.sourceRegions, source.capabilities, source.qualificationStatuses)
+            val grid = SnapshotGridData(SnapshotGridGeometry(source.sampleSpacingM, source.width, source.height,
+                source.sampleXCoordinatesM, source.sampleYCoordinatesM),
+                SnapshotElevationValues(source.originalElevationM(), source.conditionedElevationM()),
+                List(source.width * source.height) { RegionId(0, 0) }, List(source.width * source.height) { "PASS" })
+            val features = SnapshotFeatureData(source.adaptiveNodes, source.adaptiveRouteVertices, source.waterFeatures,
+                anchors, source.constraintInfluenceRadiusM)
+            val provenance = SnapshotSourceProvenance(source.contentRevision, source.sourceAnchorGrid)
+            return ExperimentalChunkSnapshot(ExperimentalChunkSnapshotData(source.identity, source.bounds, regions, grid, features, provenance))
+        }
         val west = ReconstructedGameplayTerrainSurface(withHalo(snapshot(rasterStatus = "PASS")))
         val east = ReconstructedGameplayTerrainSurface(withHalo(snapshot(xStart = 250.0, rasterStatus = "PASS")))
         for (point in listOf(WorldPosition(250.0, 100.0), WorldPosition(250.0, 125.0), WorldPosition(250.0, 150.0))) {
@@ -165,12 +176,18 @@ class GameplayTerrainSurfaceTest {
         }
         val seamGrid = L1SourceAnchorGrid(base.xCentersM, base.yCentersM, base.originalElevationM,
             base.conditionedElevationM, List(regions.size) { "PASS" }, listOf("0,0:PASS", "1,0:PASS"), regions)
-        val seamSnapshot = ExperimentalChunkSnapshot(source.identity, source.bounds, listOf(RegionId(0, 0), RegionId(1, 0)),
-            source.capabilities, mapOf(RegionId(0, 0) to "PASS", RegionId(1, 0) to "PASS"), source.sampleSpacingM,
-            source.originalElevationM(), source.conditionedElevationM(), source.width, source.height, source.sampleXCoordinatesM,
-            source.sampleYCoordinatesM, List(source.width * source.height) { RegionId(0, 0) },
-            List(source.width * source.height) { "PASS" }, source.adaptiveNodes, source.adaptiveRouteVertices,
-            source.waterFeatures, source.contentRevision, seamGrid)
+        val seamRegions = SnapshotRegionQualifications(listOf(RegionId(0, 0), RegionId(1, 0)), source.capabilities,
+            mapOf(RegionId(0, 0) to "PASS", RegionId(1, 0) to "PASS"))
+        val seamGeometry = SnapshotGridGeometry(source.sampleSpacingM, source.width, source.height,
+            source.sampleXCoordinatesM, source.sampleYCoordinatesM)
+        val seamValues = SnapshotElevationValues(source.originalElevationM(), source.conditionedElevationM())
+        val seamGridData = SnapshotGridData(seamGeometry, seamValues, List(source.width * source.height) { RegionId(0, 0) },
+            List(source.width * source.height) { "PASS" })
+        val seamFeatures = SnapshotFeatureData(source.adaptiveNodes, source.adaptiveRouteVertices, source.waterFeatures,
+            source.protectedFeatureAnchors, source.constraintInfluenceRadiusM)
+        val seamProvenance = SnapshotSourceProvenance(source.contentRevision, seamGrid)
+        val seamSnapshot = ExperimentalChunkSnapshot(ExperimentalChunkSnapshotData(source.identity, source.bounds,
+            seamRegions, seamGridData, seamFeatures, seamProvenance))
         assertEquals(TerrainQueryStatus.RESTRICTED,
             ReconstructedGameplayTerrainSurface(seamSnapshot).sampleHeight(WorldPosition(250.0, 125.0)).status)
     }

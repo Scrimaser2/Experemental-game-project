@@ -162,6 +162,44 @@ class SpatialTerrainContractTest {
         println("SPATIAL_CHUNK_METRICS seed=24301 key=640,1216 source_region=10,19 samples=${west.width * west.height} generation_ns=$generationNanos heap_used_delta_bytes=${heapAfter - heapBefore} cache=${provider.cacheStatistics()}")
     }
 
+    @Test fun `snapshot publication detaches mutable materialization buffers`() {
+        val region = RegionId(0, 0)
+        val regions = mutableListOf(region)
+        val statuses = mutableMapOf(region to "PASS")
+        val xs = doubleArrayOf(0.0, 10.0)
+        val ys = doubleArrayOf(0.0, 10.0)
+        val original = doubleArrayOf(1.0, 2.0, 3.0, 4.0)
+        val conditioned = doubleArrayOf(1.0, 2.0, 3.0, 4.0)
+        val sampleOwners = MutableList(4) { region }
+        val sampleStatuses = MutableList(4) { "PASS" }
+        val feature = CanonicalWaterFeature("feature-a", "test", null, false)
+        val features = mutableListOf(feature)
+        val input = ExperimentalChunkSnapshotData(
+            ChunkSpatialIdentity("immutable-world", "fixture", ChunkKey(0, 0)), SpatialBounds(0.0, 0.0, 10.0, 10.0),
+            SnapshotRegionQualifications(regions, emptyList(), statuses),
+            SnapshotGridData(SnapshotGridGeometry(10, 2, 2, xs, ys), SnapshotElevationValues(original, conditioned),
+                sampleOwners, sampleStatuses),
+            SnapshotFeatureData(emptyList(), emptyList(), features, emptyList(), 25.0),
+            SnapshotSourceProvenance(ChunkContentRevision("fixture", emptyList(), "stable"), null))
+        val snapshot = ExperimentalChunkSnapshot(input)
+        original[0] = Double.NaN
+        conditioned[0] = Double.NaN
+        xs[0] = Double.NaN
+        ys[0] = Double.NaN
+        regions.clear()
+        statuses[region] = "MUTATED"
+        sampleStatuses[0] = "MUTATED"
+        features.clear()
+        assertEquals(1.0, snapshot.originalAt(0))
+        assertEquals(1.0, snapshot.conditionedAt(0))
+        assertEquals(0.0, snapshot.sampleXCoordinatesM.first())
+        assertEquals(0.0, snapshot.sampleYCoordinatesM.first())
+        assertEquals(listOf(region), snapshot.sourceRegions)
+        assertEquals("PASS", snapshot.qualificationStatuses[region])
+        assertEquals("PASS", snapshot.boundaries.first().qualificationStatuses.first())
+        assertEquals(listOf(feature), snapshot.waterFeatures)
+    }
+
     @Test fun `indexed point access does not invoke bulk elevation array copies`() {
         val provider = CachedRegionalTerrainProvider(seed = 24301L, mapSize = 5_600, cacheCapacity = 1)
         val l1 = L1SpatialContract(provider, "seed:24301", "regional-terrain-v1|250m")

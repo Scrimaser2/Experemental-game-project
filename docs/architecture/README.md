@@ -31,6 +31,18 @@ graph TD
 | GPU assets | Rendering/application layer | Graphics thread creation/disposal |
 | Research streams | Explicit research runner | Runner owns files and closes them; gameplay does not export artifacts |
 
+## Spatial and streaming contracts
+
+- Spatial chunk location and materialized content revision are separate identities. Cache keys include world/configuration and source content revision; surface identity also includes its refinement and algorithm configuration. Runtime session and request epoch are transient and never substitute for persistent content identity.
+- `WorldCoordinateSystem` is the canonical owner of world extent, region/chunk ownership, grid positions and partial edge geometry. Adapters consume that configuration instead of defining competing dimensions.
+- `ExperimentalChunkGenerator` coordinates dependency resolution, regional elevation sampling, feature extraction, qualification, snapshot assembly and fingerprinting. Published snapshots own detached immutable buffers.
+- `ChunkStreamingManager` is the authoritative owner of request lifecycle. Candidate selection and interest reconciliation are separate policies; worker tasks publish bounded completion records and cannot mutate lifecycle state directly.
+- Multiple consumers share compatible requests and residency budgets. Required interests can activate supported snapshots; prefetch interests cannot. Removing one consumer preserves other consumers' requirements.
+- Queues, resident caches and consumer metadata are bounded. Deferred required work is reconsidered on scheduler progress. Shutdown invalidates late results and exposes worker termination separately from shutdown initiation.
+- Physical qualification remains explicit. A successfully materialized snapshot can remain restricted and is not thereby approved for gameplay or collision.
+
+The compiled spatial and streaming package scopes are discovered automatically by `architectureCheck`; newly added production classes are included without editing a class allowlist. Behavioral lifecycle requirements remain covered by tests, not inferred from bytecode dependency analysis alone.
+
 ## Architecture rule coverage
 
 `architectureCheck` checks direct and resolved production project dependencies, core source and compiled framework isolation, and root layout. The rule-by-rule status and missing verification are in [rule-matrix.md](rule-matrix.md). The matrix intentionally distinguishes enforceable checks from tests, manual review, and checks not run.

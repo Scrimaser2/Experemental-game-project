@@ -16,10 +16,14 @@ class TerrainMeshBuilderTest {
         val xs = DoubleArray(width) { if (it == width - 1) 253.0 else it * 25.0 }
         val ys = DoubleArray(height) { if (it == height - 1) 251.0 else it * 25.0 }
         val elevation = DoubleArray(width * height) { index -> xs[index % width] * slopeX + ys[index / width] * slopeY }
-        return ExperimentalChunkSnapshot(ChunkSpatialIdentity("mesh-world", "mesh-config", ChunkKey(0, 0), partitionId = "test"),
-            SpatialBounds(0.0, 0.0, 253.0, 251.0), listOf(RegionId(0, 0)), emptyList(), mapOf(RegionId(0, 0) to status),
-            25, elevation, elevation, width, height, xs, ys, List(width * height) { RegionId(0, 0) }, List(width * height) { status },
-            emptyList(), emptyList(), emptyList(), ChunkContentRevision("test", emptyList(), "stable"))
+        val region = RegionId(0, 0)
+        val data = ExperimentalChunkSnapshotData(ChunkSpatialIdentity("mesh-world", "mesh-config", ChunkKey(0, 0), partitionId = "test"),
+            SpatialBounds(0.0, 0.0, 253.0, 251.0), SnapshotRegionQualifications(listOf(region), emptyList(), mapOf(region to status)),
+            SnapshotGridData(SnapshotGridGeometry(25, width, height, xs, ys), SnapshotElevationValues(elevation, elevation),
+                List(width * height) { region }, List(width * height) { status }),
+            SnapshotFeatureData(emptyList(), emptyList(), emptyList(), emptyList(), TerrainConstraintDefaults.FEATURE_INFLUENCE_RADIUS_M),
+            SnapshotSourceProvenance(ChunkContentRevision("test", emptyList(), "stable"), null))
+        return ExperimentalChunkSnapshot(data)
     }
 
     @Test fun `LOD creates deterministic indexed surfaces with upward normals and partial terminal intervals`() {

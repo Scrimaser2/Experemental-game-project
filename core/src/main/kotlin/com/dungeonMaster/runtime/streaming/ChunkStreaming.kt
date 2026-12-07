@@ -29,7 +29,8 @@ data class MaterializationRequestKey(
     val sampleSpacingM: Int, val spatialContractVersion: String, val generationRevision: String,
     val constraintInfluenceRadiusM: Double, val profile: String
 ) {
-    val snapshotIdentity = MaterializedSnapshotId(
+    /** Constructed only when a request is actually dispatched; candidate reconciliation creates many transient keys. */
+    fun snapshotIdentity() = MaterializedSnapshotId(
         CanonicalSurfaceId(
             ChunkSpatialIdentity(worldId, configurationId, chunk, partitionId = partitionId).spatialChunkId,
             SourceContentRevision(authoritativeContextRevision),
@@ -105,16 +106,20 @@ class ChunkStreamingManager(
     private var retainedBytes = 0L
     @Volatile private var lastProviderCacheStatistics: RegionCacheStatistics? = null
     private val interestCounters = ChunkInterestCounters()
+    private val snapshotCachePolicy by lazy { SnapshotCachePolicy() }
+    private val requestScheduler by lazy { BoundedRequestScheduler() }
+    private val completionPublisher by lazy { CompletionPublisher() }
+    private val requestIdentityFactory by lazy { RequestIdentityFactory() }
     private val interestReconciler by lazy {
         ChunkInterestReconciler(ChunkInterestReconciliationContext(
             config, candidateSelector, interests, entries, cache, queue, deferred, interestCounters,
-            requestKey = ::requestKey,
-            putCache = ::putCache,
-            removeCachedBytes = { retainedBytes = cache.values().sumOf(estimatedBytes) },
-            isSuitableForGameplay = ::isSuitableForGameplay,
+            requestKey = requestIdentityFactory::requestKey,
+            putCache = snapshotCachePolicy::putCache,
+            removeCachedBytes = snapshotCachePolicy::recountBytes,
+            isSuitableForGameplay = { it.gameplaySuitability == SpatialGameplaySuitability.EXPERIMENTAL_BASELINE_ONLY },
             runningKey = { running },
-            dispatchNext = ::dispatchNext,
-            reprioritizeQueue = ::reprioritizeQueue
+            dispatchNext = requestScheduler::dispatchNext,
+            reprioritizeQueue = requestScheduler::reprioritizeQueue
         ))
     }
 
@@ -125,36 +130,33 @@ class ChunkStreamingManager(
     }
 
     fun updateInterest(id: InterestSourceId, interest: SpatialInterest) = synchronized(lock) {
-        checkOpen()
+        check(!closed) { "Chunk streaming manager is closed" }
         require(coordinates.ownsWorldPosition(interest.position)) { "Interest position outside world bounds" }
         require(id in interests || interests.size < config.maximumInterestSources) { "Spatial interest source budget reached" }
-        interests[id] = interest; reconcile()
+        interests[id] = interest; interestReconciler.reconcile()
     }
-    fun removeInterest(id: InterestSourceId) = synchronized(lock) { interests.remove(id); reconcile() }
-    fun setSchedulingPaused(value: Boolean) = synchronized(lock) { paused = value; if (!value) dispatchNext() }
-    fun clearEligibleInactiveCache() = synchronized(lock) {
-        val victims = cache.keys().toList()
-        victims.forEach { key -> cache.remove(key); entries.remove(key); evictions++ }
-        retainedBytes = cache.values().sumOf(estimatedBytes)
-    }
+    fun removeInterest(id: InterestSourceId) = synchronized(lock) { interests.remove(id); interestReconciler.reconcile() }
+    fun setSchedulingPaused(value: Boolean) = synchronized(lock) { paused = value; if (!value) requestScheduler.dispatchNext() }
+    fun clearEligibleInactiveCache() = synchronized(lock) { snapshotCachePolicy.clearEligibleInactiveCache() }
 
     /** Publishes only already-finished work; generation never runs on this caller's thread. */
     fun update() = synchronized(lock) {
-        checkOpen()
-        reprioritizeQueue()
-        refillQueue()
+        check(!closed) { "Chunk streaming manager is closed" }
+        requestScheduler.reprioritizeQueue()
+        requestScheduler.refillQueue()
         val start = System.nanoTime(); var count = 0
         while (count < config.maxCompletionsPerUpdate && System.nanoTime() - start < config.completionBudgetNanos) {
             val result = completions.poll() ?: break
             count++
-            processCompletion(result)
+            completionPublisher.processCompletion(result)
         }
         if (completions.isNotEmpty() && System.nanoTime() - start >= config.completionBudgetNanos) budgetOverruns++
-        refillQueue()
-        dispatchNext()
+        requestScheduler.refillQueue()
+        requestScheduler.dispatchNext()
     }
 
-    private fun processCompletion(result: Completion) {
+    private inner class CompletionPublisher {
+    fun processCompletion(result: Completion) {
         lastProviderCacheStatistics = result.providerStatistics ?: lastProviderCacheStatistics
         val entry = entries[result.key]
         if (running == result.key) running = null
@@ -180,15 +182,15 @@ class ChunkStreamingManager(
 
     private fun isCurrentCompletion(result: Completion, entry: ChunkStreamingEntry?): Boolean =
         entry != null && entry.epoch == result.requestId.requestEpoch && result.requestId.runtimeSession == runtimeSessionId &&
-            result.requestId.snapshot == result.key.snapshotIdentity && entry.interested && result.key.worldId == generatorWorldId() &&
-            result.key.configurationId == generatorConfigurationId() &&
+            result.requestId.snapshot == result.key.snapshotIdentity() && entry.interested && result.key.worldId == requestIdentityFactory.generatorWorldId() &&
+            result.key.configurationId == requestIdentityFactory.generatorConfigurationId() &&
             result.key.authoritativeContextRevision == generator.authoritativeContextRevision()
 
     private fun discardStaleCompletion(entry: ChunkStreamingEntry?) {
         discardedStale++
         if (entry != null && entry.snapshot == null)
             entry.state = if (entry.interested) ChunkMaterializationState.UNLOADED else ChunkMaterializationState.CANCELLED
-        reconcile()
+        interestReconciler.reconcile()
     }
 
     private fun recordCompletionTiming(entry: ChunkStreamingEntry, result: Completion) {
@@ -199,9 +201,9 @@ class ChunkStreamingManager(
     }
 
     private fun admitCompletedSnapshot(key: MaterializationRequestKey, entry: ChunkStreamingEntry, snapshot: ExperimentalChunkSnapshot) {
-        val activating = isActive(key)
+        val activating = requestIdentityFactory.isActive(key)
         val activeCount = entries.values.count { it.state == ChunkMaterializationState.ACTIVE || it.state == ChunkMaterializationState.RESTRICTED }
-        if (activating && activeCount < config.maximumActiveChunks) makeRoomForActive(key, estimatedBytes(snapshot))
+        if (activating && activeCount < config.maximumActiveChunks) snapshotCachePolicy.makeRoomForActive(key, estimatedBytes(snapshot))
         val otherSnapshotBytes = entries.filterKeys { it != key }.values.sumOf { it.snapshot?.let(estimatedBytes) ?: 0L }
         if (activating && (activeCount >= config.maximumActiveChunks ||
                 otherSnapshotBytes + estimatedBytes(snapshot) > config.estimatedSnapshotBudgetBytes)) {
@@ -210,19 +212,24 @@ class ChunkStreamingManager(
         }
         entry.snapshot = snapshot
         when {
-            activating && !isSuitableForGameplay(snapshot) -> entry.state = ChunkMaterializationState.RESTRICTED
+            activating && snapshot.gameplaySuitability != SpatialGameplaySuitability.EXPERIMENTAL_BASELINE_ONLY -> entry.state = ChunkMaterializationState.RESTRICTED
             activating -> entry.state = ChunkMaterializationState.ACTIVE
             else -> {
                 entry.state = ChunkMaterializationState.CACHED
-                putCache(key, snapshot)
+                snapshotCachePolicy.putCache(key, snapshot)
             }
         }
     }
 
-    private fun fail(entry: ChunkStreamingEntry, reason: String) {
+    fun fail(entry: ChunkStreamingEntry, reason: String) {
         entry.state = ChunkMaterializationState.FAILED
         entry.failure = reason
         failed++
+    }
+
+    private fun MaterializationRequestKey.resultKeyStableId(): String =
+        ChunkSpatialIdentity(worldId, configurationId, chunk, partitionId = partitionId).stableId
+    private fun Completion.resultKey() = key.resultKeyStableId()
     }
 
     /** Baseline-suitable snapshots only; restricted diagnostic data is available through lifecycle(). */
@@ -241,10 +248,9 @@ class ChunkStreamingManager(
             lastProviderCacheStatistics)
     }
 
-    private fun reconcile() = interestReconciler.reconcile()
-
     /** Aging changes are applied only at explicit scheduler ticks, then the heap is rebuilt. */
-    private fun reprioritizeQueue() {
+    private inner class BoundedRequestScheduler {
+    fun reprioritizeQueue() {
         val now = System.nanoTime()
         val queued = queue.toList().map { candidate ->
             candidate.copy(agingRank = ((now - candidate.queuedAtNanos) / TimeUnit.SECONDS.toNanos(5)).toInt().coerceIn(0, 6))
@@ -256,7 +262,7 @@ class ChunkStreamingManager(
     }
 
     /** Promotes bounded deferred work whenever capacity opens, without requiring a new camera update. */
-    private fun refillQueue() {
+    fun refillQueue() {
         if (closed || deferred.isEmpty()) return
         val iterator = deferred.entries.iterator()
         while (queue.size < config.maximumQueuedRequests && iterator.hasNext()) {
@@ -273,14 +279,14 @@ class ChunkStreamingManager(
         interestCounters.queueHighWaterMark = max(interestCounters.queueHighWaterMark, queue.size)
     }
 
-    private fun dispatchNext() {
+    fun dispatchNext() {
         if (paused || closed || running != null || queue.isEmpty()) return
         val candidate = queue.poll() ?: return
         val entry = entries[candidate.key] ?: return
         if (!entry.interested) { entry.state = ChunkMaterializationState.CANCELLED; interestCounters.cancelledQueuedRequests++; dispatchNext(); return }
         entry.state = ChunkMaterializationState.GENERATING
         val epoch = entry.epoch
-        val requestId = ChunkRequestId(candidate.key.snapshotIdentity, runtimeSessionId, epoch)
+        val requestId = ChunkRequestId(candidate.key.snapshotIdentity(), runtimeSessionId, epoch)
         running = candidate.key
         try {
             worker.execute {
@@ -297,20 +303,25 @@ class ChunkStreamingManager(
         } catch (e: RuntimeException) { running = null; entry.state = ChunkMaterializationState.FAILED; entry.failure = e.message; failed++ }
     }
 
-    private fun requestKey(chunk: ChunkKey, profile: String) = MaterializationRequestKey(generatorWorldId(), generatorConfigurationId(),
+    }
+
+    private inner class RequestIdentityFactory {
+    fun requestKey(chunk: ChunkKey, profile: String) = MaterializationRequestKey(generatorWorldId(), generatorConfigurationId(),
         generator.authoritativeContextRevision(), "square:${config.chunkSizeM}m@0,0", chunk,
         config.sampleSpacingM, config.spatialContractVersion, config.generationRevision,
         generator.config.constraintInfluenceRadiusM, profile)
-    private fun generatorWorldId() = generator.identityContext().first
-    private fun generatorConfigurationId() = generator.identityContext().second
-    private fun isActive(key: MaterializationRequestKey): Boolean = interests.values.any { interest ->
+    fun generatorWorldId() = generator.identityContext().first
+    fun generatorConfigurationId() = generator.identityContext().second
+    fun isActive(key: MaterializationRequestKey): Boolean = interests.values.any { interest ->
         if (interest.materializationProfile != key.profile) return@any false
         val center = coordinates.chunkAt(interest.position)
         kotlin.math.abs(key.chunk.x - center.x) <= interest.activeRadiusChunks &&
             kotlin.math.abs(key.chunk.y - center.y) <= interest.activeRadiusChunks
     }
-    private fun isSuitableForGameplay(snapshot: ExperimentalChunkSnapshot) = snapshot.gameplaySuitability == SpatialGameplaySuitability.EXPERIMENTAL_BASELINE_ONLY
-    private fun putCache(key: MaterializationRequestKey, snapshot: ExperimentalChunkSnapshot) {
+    }
+
+    private inner class SnapshotCachePolicy {
+    fun putCache(key: MaterializationRequestKey, snapshot: ExperimentalChunkSnapshot) {
         if (config.maximumCachedChunks == 0) { entries.remove(key); return }
         val bytes = estimatedBytes(snapshot)
         cache.remove(key)?.let { retainedBytes -= estimatedBytes(it) }
@@ -323,7 +334,7 @@ class ChunkStreamingManager(
             retainedBytes -= estimatedBytes(removed); entries.remove(victim); evictions++
         }
     }
-    private fun makeRoomForActive(protectedKey: MaterializationRequestKey, requiredBytes: Long) {
+    fun makeRoomForActive(protectedKey: MaterializationRequestKey, requiredBytes: Long) {
         while (entries.filterKeys { it != protectedKey }.values.sumOf { it.snapshot?.let(estimatedBytes) ?: 0L } + requiredBytes > config.estimatedSnapshotBudgetBytes) {
             val victim = cache.firstKey() ?: return
             val removed = cache.remove(victim) ?: return
@@ -332,9 +343,15 @@ class ChunkStreamingManager(
             evictions++
         }
     }
-    private fun MaterializationRequestKey.resultKeyStableId(): String = ChunkSpatialIdentity(worldId, configurationId, chunk, partitionId = partitionId).stableId
-    private fun Completion.resultKey() = key.resultKeyStableId()
-    private fun checkOpen() = check(!closed) { "Chunk streaming manager is closed" }
+        fun recountBytes() { retainedBytes = cache.values().sumOf(estimatedBytes) }
+
+        fun clearEligibleInactiveCache() {
+            val victims = cache.keys().toList()
+            victims.forEach { key -> cache.remove(key); entries.remove(key); evictions++ }
+            recountBytes()
+        }
+    }
+
     /** Initiates cancellation without waiting for a possibly noninterruptible source generation. */
     override fun close() {
         synchronized(lock) {

@@ -23,3 +23,9 @@
 - Equivalent mesh requests remain deduplicated until terminal publication or disposal.
 - Bounded queues must surface, retain, or retry saturation; renderer policies must be testable without graphics initialization.
 - Render LOD changes presentation only and must not change authoritative terrain.
+- Spatial location is not content identity; world, source and surface revisions participate in cache invalidation.
+- Canonical terrain remains independent of rendering and simulation consumers.
+- Every mutable lifecycle has one authoritative owner; worker tasks capture immutable inputs and bounded completion publication has explicit backpressure.
+- Runtime generations isolate obsolete requests; required and prefetch interests have distinct semantics, and consumers cannot silently invalidate each other's interests.
+- Resource accounting covers pending and resident ownership; unsupported geography remains explicitly restricted.
+- Architecture checks automatically discover new production classes in their declared package scopes.

@@ -3,14 +3,7 @@ package com.dungeonMaster.lwjgl3
 import com.dungeonMaster.rendering.terrain.CpuTerrainMeshScheduler
 import com.dungeonMaster.runtime.streaming.ChunkStreamingConfig
 import com.dungeonMaster.runtime.streaming.ChunkStreamingManager
-import com.dungeonMaster.spatial.ChunkConfig
-import com.dungeonMaster.spatial.ChunkKey
-import com.dungeonMaster.spatial.ChunkMaterializer
-import com.dungeonMaster.spatial.ExperimentalChunkSnapshot
-import com.dungeonMaster.spatial.ChunkContentRevision
-import com.dungeonMaster.spatial.ChunkSpatialIdentity
-import com.dungeonMaster.spatial.SpatialBounds
-import com.dungeonMaster.spatial.WorldPosition
+import com.dungeonMaster.spatial.*
 import com.dungeonMaster.geography.RegionId
 import com.dungeonMaster.terrain.TerrainSurfaceConfig
 import org.junit.jupiter.api.Assertions.*
@@ -100,13 +93,15 @@ class TerrainViewerBootstrapTest {
                 val zs = doubleArrayOf(key.y * 50.0, key.y * 50.0 + 25.0, key.y * 50.0 + 50.0)
                 val heights = DoubleArray(9) { 0.0 }
                 val region = RegionId(0, 0)
-                return ExperimentalChunkSnapshot(
+                val data = ExperimentalChunkSnapshotData(
                     ChunkSpatialIdentity("stationary-world", "stationary-config", key, partitionId = "square:50m@0,0"),
-                    SpatialBounds(xs.first(), zs.first(), xs.last(), zs.last()), listOf(region), emptyList(),
-                    mapOf(region to "PASS"), 25, heights, heights, 3, 3, xs, zs, List(9) { region },
-                    List(9) { "PASS" }, emptyList(), emptyList(), emptyList(),
-                    ChunkContentRevision("stationary-fixture", emptyList(), "stable")
-                )
+                    SpatialBounds(xs.first(), zs.first(), xs.last(), zs.last()),
+                    SnapshotRegionQualifications(listOf(region), emptyList(), mapOf(region to "PASS")),
+                    SnapshotGridData(SnapshotGridGeometry(25, 3, 3, xs, zs), SnapshotElevationValues(heights, heights),
+                        List(9) { region }, List(9) { "PASS" }),
+                    SnapshotFeatureData(emptyList(), emptyList(), emptyList(), emptyList(), TerrainConstraintDefaults.FEATURE_INFLUENCE_RADIUS_M),
+                    SnapshotSourceProvenance(ChunkContentRevision("stationary-fixture", emptyList(), "stable"), null))
+                return ExperimentalChunkSnapshot(data)
             }
         }
         val bootstrap = TerrainViewerBootstrap(config = cfg, createRuntime = { _, config ->
