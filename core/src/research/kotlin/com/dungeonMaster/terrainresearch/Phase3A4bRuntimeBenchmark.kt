@@ -20,6 +20,7 @@ object Phase3A4bRuntimeBenchmark {
     private const val REGION_SIZE_M = 16_000.0
     private const val CELL_SIZE_M = 250
     private val WARMUPS = System.getProperty("terrain.benchmark.warmups")?.toIntOrNull() ?: 1
+    private val CAPTURE_STAGES = System.getProperty("terrain.benchmark.captureStages")?.toBooleanStrictOrNull() ?: true
     private const val DEFAULT_SAMPLES = 3
 
     private data class Prepared(
@@ -81,8 +82,12 @@ object Phase3A4bRuntimeBenchmark {
                     val precomputed = mode == "shared-contracts"
                     var phaseSnapshot: Map<String, RegionalStageTiming> = emptyMap()
                     val measured = measure {
-                        val stageMetrics = RegionalGenerationMetrics()
-                        generate(precomputed, stageMetrics).also { phaseSnapshot = stageMetrics.snapshot() }
+                        if (CAPTURE_STAGES) {
+                            val stageMetrics = RegionalGenerationMetrics()
+                            generate(precomputed, stageMetrics).also { phaseSnapshot = stageMetrics.snapshot() }
+                        } else {
+                            generate(precomputed)
+                        }
                     }
                     val value = measured.first
                     if (case.name == "qualified-lake-free") {
@@ -203,7 +208,7 @@ object Phase3A4bRuntimeBenchmark {
                 .entries.sortedByDescending { it.value }.take(3)
             appendLine("# Phase 3A.4b focused runtime baseline")
             appendLine()
-            appendLine("Generated from source revision ${gitHead()}; seed 175-cell canonical worlds; region 16 × 16 km; base 250 m; detail refinement parameters preserved; warm-up=$WARMUPS; measured samples=$sampleCount per case and mode.")
+            appendLine("Generated from source revision ${gitHead()}; seed 175-cell canonical worlds; region 16 × 16 km; base 250 m; detail refinement parameters preserved; warm-up=$WARMUPS; measured samples=$sampleCount per case and mode; stage metrics captured=$CAPTURE_STAGES.")
             appendLine("JVM: ${System.getProperty("java.vm.name")} ${System.getProperty("java.version")}; architecture=${System.getProperty("os.arch")}; max heap=${Runtime.getRuntime().maxMemory()} bytes; OS=${System.getProperty("os.name")} ${System.getProperty("os.version")}; processors=${Runtime.getRuntime().availableProcessors()}.")
             appendLine("P95 uses nearest-rank `ceil(p × n)`; with three samples P95 is the sample maximum. Allocation bytes use the per-thread JVM counter. Peak heap is the maximum before/after live-heap sample, not the JVM's peak-heap counter. RSS uses per-sample `ps` RSS when available.")
             appendLine()
