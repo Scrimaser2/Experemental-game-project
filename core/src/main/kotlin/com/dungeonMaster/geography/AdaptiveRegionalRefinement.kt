@@ -1,6 +1,7 @@
 package com.dungeonMaster.geography
 
 import com.dungeonMaster.generation.*
+import com.dungeonMaster.geography.regionalstage.ConflictAwareRegionalRouter
 import com.dungeonMaster.spatial.*
 import com.dungeonMaster.terrainresearch.*
 

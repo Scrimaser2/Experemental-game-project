@@ -515,22 +515,19 @@ object RegionalTerrainGenerator {
         var conflict: String? = null
         var searchBudgetExhausted = false
         var lastPathSearchDiagnostic = "NOT_RUN"
+        val regionalPathSearch = RegionalConflictAwarePathSearch()
         fun findConflictAwarePath(
             start: Int, end: Int, destination: Int, destinations: IntArray,
             fixedEdges: Map<Int, Int> = mandatory
         ): IntArray? {
-            if (start !in 0 until count || end !in 0 until count || destinations[start] != destination || destinations[end] != destination)
-                return null
-            val allowed =
-                BooleanArray(count) { cell -> destinations[cell] == destination && (cell !in terminals || cell == end) }
-            allowed[start] = true; allowed[end] = true
-            val result = ConflictAwareRegionalRouter.findPath(
-                start, end, width, height, allowed, originalElevation,
-                fixedEdges, conditioningReferenceElevationM
-            )
+            val search = regionalPathSearch.findPath(
+                start, end, destination, destinations, terminals, width, height,
+                originalElevation, fixedEdges, conditioningReferenceElevationM
+            ) ?: return null
+            val result = search.result
             if (result.status == "SEARCH_BUDGET_EXHAUSTED") searchBudgetExhausted = true
             lastPathSearchDiagnostic =
-                "${result.status}:expanded=${result.expandedNodes}:allowed=${allowed.count { it }}:" +
+                "${result.status}:expanded=${result.expandedNodes}:allowed=${search.eligibleCellCount}:" +
                     "fixed=${fixedEdges.size}:${result.message.orEmpty()}"
             return result.path
         }
