@@ -31,6 +31,6 @@
 
 `PHASE_3B4A4_COMPUTATIONAL_ARCHITECTURE_PARTIALLY_ACCEPTED`.
 
-The principal generator remains monolithic and the global/regional hydrology hotspots have not been decomposed. The characterization corpus is one region, not G01–G10/H01–H24. Materialization profiles remain identity labels at one configured resolution. No performance comparison, automatic geography/hydrology architecture scope, negative fixture, external review zip or desktop exports have been produced. Historical physical qualification restrictions and the Phase 3B.4a.3 verdict remain unchanged.
+The principal generator remains monolithic and the global/regional hydrology hotspots have not been decomposed. The characterization corpus is one region, not G01–G10/H01–H24. Materialization profiles remain identity labels at one configured resolution. No performance comparison, automatic geography/hydrology architecture scope, or new geography/hydrology negative fixture was produced. A compact partial evidence ZIP and the five requested report exports were created and checksum-validated. Historical physical qualification restrictions and the Phase 3B.4a.3 verdict remain unchanged.
 
 Next: extend the real-provider characterization corpus, extract one cohesive source-allocation or result-assembly boundary at a time, then address the generator's coupled routing/lake stages. Recommend **Phase 3B.4a.5 — Final Architecture Qualification and Repository Quality Gate Completion** only after this phase's remaining acceptance blockers are resolved; do not begin vegetation work.

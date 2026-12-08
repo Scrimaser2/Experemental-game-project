@@ -16,6 +16,6 @@
 | Performance and allocation comparison | NOT RUN | No before/after timing, allocation profiler, retained heap, or RSS claims. |
 | Core, rendering, desktop, Android checks | VERIFIED WITH REPOSITORY GATE FAILURE | Core 190/190, rendering 29/29, desktop 30/30 and Android compile pass; `check` fails in Detekt before downstream test tasks. |
 | Physical qualification semantics | PRESERVED BY SCOPE | No hydrology/qualification algorithm or limit changed. One seed 24301 region retains PASS and field digest. No broader qualification campaign. |
-| External compact archive | NOT CREATED | Portable archive and `~/Desktop/rpg_dev/` exports remain pending; external destination is outside this workspace's writable roots. |
+| External compact archive | CREATED AND VALIDATED; PARTIAL SCOPE | `/Users/redcollar/Desktop/rpg_dev/rpg-architecture-phase3b4a4-compact.zip`; 50 payload files, 172,409 bytes, checksum/ZIP/source-revision validation passed. Five requested Markdown exports were written. Bundle preserves the partial verdict and does not provide missing G01–G10/H01–H24 cases or a new geography/hydrology negative fixture. |
 
 Verdict: `PHASE_3B4A4_COMPUTATIONAL_ARCHITECTURE_PARTIALLY_ACCEPTED`.
