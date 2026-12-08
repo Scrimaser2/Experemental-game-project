@@ -1,0 +1,18 @@
+Command containing architectureCheck: ./gradlew architectureCheck :core:test --tests com.dungeonMaster.terrainresearch.RegionalConflictAwarePathSearchTest --tests com.dungeonMaster.terrainresearch.RegionalRoutingWorkspaceTest --tests com.dungeonMaster.terrainresearch.RegionalTransitPortRelocatorTest --tests com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest --no-daemon --console plain
+Outcome: architectureCheck PASS (combined Gradle command exit code 0)
+
+ARCH-SPATIAL regionalGeneration: forbidden research dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: orchestration dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: forbidden logical cycle negative fixture detected.
+ARCH-SPATIAL spatial: analyzed 74 fully qualified production JVM classes.
+ARCH-SPATIAL streaming: analyzed 36 fully qualified production JVM classes.
+ARCH-SPATIAL regionalProvider: analyzed 2 fully qualified production JVM classes.
+ARCH-SPATIAL canonicalTerrain: analyzed 21 fully qualified production JVM classes.
+ARCH-SPATIAL regionalGeneration: analyzed 70 fully qualified production JVM classes.
+ARCH-SPATIAL: framework, renderer, and research dependency rules passed for discovered production scopes.
+ARCH-002/016/017: 96 core main+research source files and 656 compiled class files scanned; full resolved compile/runtime classpaths and JAR entries have no graphics dependencies.
+ARCH-019: direct and resolved project components on JVM and Android production compile/runtime classpaths match the declared module direction.
+ARCH-022: repository root entries match the layout policy.
+ARCH-001..025: per-rule status, executable evidence, and known gaps are recorded in docs/architecture/rule-matrix.md.
+
+This is the relevant console evidence from the successful combined architecture/test run; the gate implementation and rule matrix are included alongside it.

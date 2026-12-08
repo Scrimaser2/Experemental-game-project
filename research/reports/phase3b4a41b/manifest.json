@@ -11,8 +11,8 @@
     "field_hash_differences": 0,
     "raw_diagnostic_rows_per_revision": 55
   },
-  "payload_file_count": 146,
-  "payload_bytes": 1292154,
+  "payload_file_count": 148,
+  "payload_bytes": 1294973,
   "payload": [
     {
       "path": "README.md",
@@ -23,6 +23,11 @@
       "path": "acceptance-matrix.md",
       "size_bytes": 3489,
       "sha256": "5001e7b2680d3638f3dddd6c1928fee7c6807eb42555e3afcab8fd408c038c91"
+    },
+    {
+      "path": "architecture-tests/architectureCheck-evidence.txt",
+      "size_bytes": 1893,
+      "sha256": "23698fa965cf93339d468a134a11a18c65ab486c95a8fdf76393362caa95f914"
     },
     {
       "path": "architecture-tests/core-build.gradle",
@@ -253,6 +258,11 @@
       "path": "metrics/detekt-main.xml",
       "size_bytes": 34692,
       "sha256": "f86cc5bc50f73c7f59977af4abbe83e1b20cdc2f063f096aebf5dec3ad160dee"
+    },
+    {
+      "path": "metrics/verification-summary.txt",
+      "size_bytes": 926,
+      "sha256": "574a4a310bf5f9ae694363e46a9c8fcc082731f7bf2e8d176479f73126f2fe95"
     },
     {
       "path": "performance-comparison.md",

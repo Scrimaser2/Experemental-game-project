@@ -1,0 +1,15 @@
+Verification summary for source commit 225387939ac40d6a95321e5d8b4088a786a26f89
+
+Focused routing and generator suites: 16 tests, 0 failures, 0 errors.
+Complete core test task: 202 tests, 0 failures, 0 errors.
+Rendering test task: 29 tests, 0 failures, 0 errors.
+Desktop/lwjgl3 test task: 30 tests, 0 failures, 0 errors.
+Research module test task: succeeded; no test suites are configured in that module.
+Android :compileDebugKotlin: succeeded; Android SDK XML version warning only.
+architectureCheck: succeeded; see ../architecture-tests/architectureCheck-evidence.txt.
+
+Static analysis:
+- :core:detektMain: failed with 126 findings.
+- :core:detekt: failed with 272 findings.
+- ./gradlew check: exit code 1 because :core:detekt failed; architectureCheck ran and passed.
+- New routing orchestration components: no Detekt findings. Existing path kernels and the remaining generator method are itemized in ../static-analysis.md.
