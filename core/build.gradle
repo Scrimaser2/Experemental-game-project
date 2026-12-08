@@ -222,7 +222,7 @@ researchRunners.each { taskName, runnerClass ->
       systemProperty 'terrain.research.csv.gz', project.property('compressedResearchArtifacts').toString()
     if (taskName == 'terrainPhase3A4bRuntimeBenchmark') {
       ['terrain.research.export', 'terrain.research.fullBudgetBytes', 'terrain.research.diagnosticBudgetBytes',
-       'terrain.research.selection'].each { propertyName ->
+       'terrain.research.selection', 'terrain.benchmark.warmups'].each { propertyName ->
         if (System.getProperty(propertyName) != null) systemProperty propertyName, System.getProperty(propertyName)
       }
     }

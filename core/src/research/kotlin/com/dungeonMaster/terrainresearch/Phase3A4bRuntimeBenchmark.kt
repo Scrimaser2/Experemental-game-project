@@ -19,7 +19,7 @@ import kotlin.math.ceil
 object Phase3A4bRuntimeBenchmark {
     private const val REGION_SIZE_M = 16_000.0
     private const val CELL_SIZE_M = 250
-    private const val WARMUPS = 1
+    private val WARMUPS = System.getProperty("terrain.benchmark.warmups")?.toIntOrNull() ?: 1
     private const val DEFAULT_SAMPLES = 3
 
     private data class Prepared(
@@ -41,6 +41,7 @@ object Phase3A4bRuntimeBenchmark {
         val output = File(args.firstOrNull() ?: "research/build/artifacts/phase3a4b-runtime")
         val sampleCount = args.getOrNull(1)?.toIntOrNull() ?: DEFAULT_SAMPLES
         require(sampleCount in 1..10)
+        require(WARMUPS in 1..10)
         require(!output.exists() || output.isDirectory)
         require(output.exists() || output.mkdirs()) { "Could not create benchmark output directory: $output" }
         require(output.usableSpace >= 15L * 1024 * 1024 * 1024) { "At least 15 GiB free disk space is required for research output" }

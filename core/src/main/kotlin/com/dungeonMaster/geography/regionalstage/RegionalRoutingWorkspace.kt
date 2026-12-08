@@ -124,8 +124,6 @@ internal class RegionalRoutingWorkspace(
             portState.portChildByTransferId,
             routeBuffers.mandatoryDownstream,
             routeBuffers.inheritedRiverCells,
-            routeBuffers.boundaryPathDestination,
-            routeBuffers.transitRouteRequests,
             routeBuffers.transitPathCells,
             routeBuffers.adaptivePatches,
             routeBuffers.adaptiveFlowPaths,

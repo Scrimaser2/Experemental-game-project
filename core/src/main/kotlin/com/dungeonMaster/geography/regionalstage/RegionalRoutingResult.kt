@@ -24,8 +24,6 @@ internal class RegionalRoutingResult internal constructor(
     val portChildByTransferId: MutableMap<String, Int>,
     val mandatoryDownstream: MutableMap<Int, Int>,
     val inheritedRiverCells: MutableSet<Int>,
-    val boundaryPathDestination: IntArray,
-    val transitRouteRequests: MutableList<ConflictAwareRegionalRouter.RouteRequest>,
     val transitPathCells: MutableSet<Int>,
     val adaptivePatches: MutableList<AdaptiveRefinementPatch>,
     val adaptiveFlowPaths: MutableList<AdaptiveFlowPath>,
