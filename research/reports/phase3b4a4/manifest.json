@@ -1,0 +1,257 @@
+{
+  "phase": "Phase 3B.4a.4 — partial acceptance evidence",
+  "implementation_revision": "b47918013c3dcfd1fcf7828262919be635c7f003",
+  "checksum_scope": "Every compact ZIP payload file except manifest.json and manifest.sha256; archive-root-relative UTF-8 POSIX paths. Manifest self-references are excluded.",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "f2e4f5904dd832237bc9e49f190681f409d6f08e54da7ca6e8686aa788a77ce1",
+      "size_bytes": 779
+    },
+    {
+      "path": "acceptance-matrix.md",
+      "sha256": "6ca56f8248275d78f58b0974516d354fcbe789f666c954c45e1b972f6a5ac138",
+      "size_bytes": 3136
+    },
+    {
+      "path": "allocation-analysis.md",
+      "sha256": "8f16de7ad402523888599c24eb8dea3997c2a3bd8ac084f8d2ee7afd73ddb92b",
+      "size_bytes": 446
+    },
+    {
+      "path": "architecture-tests.md",
+      "sha256": "93cb98dbcb0beebb6193395d994b9fb23255a094436b8f0bb2930aeeddce265b",
+      "size_bytes": 698
+    },
+    {
+      "path": "architecture-tests/UnexpectedSpatialGpuDependencyFixture.kt",
+      "sha256": "3801cc8711cccacc54e2cf8711923d64409e5620d99c426e0b2b3c9c6cc146f4",
+      "size_bytes": 292
+    },
+    {
+      "path": "architecture-tests/core-build.gradle",
+      "sha256": "a7dd2d56580f83374ae995979764bfd3f0fab393f39d15f94dc979359462722a",
+      "size_bytes": 8164
+    },
+    {
+      "path": "architecture-tests/lwjgl3-build.gradle",
+      "sha256": "d136039f384e680c80c2573fbf0c8507535a44f7a20018c87ea4ff86b36cdbff",
+      "size_bytes": 21748
+    },
+    {
+      "path": "architecture-tests/root-build.gradle",
+      "sha256": "7a2f160a6815209eb09ae3692ff3708548e0ff812f3aaa0e405788686308430a",
+      "size_bytes": 8581
+    },
+    {
+      "path": "architecture-tests/rule-matrix.md",
+      "sha256": "2d0dbd7b10fdce20ef3695e167df15b800d457a1de796025405e83868633fdba",
+      "size_bytes": 6488
+    },
+    {
+      "path": "buffer-ownership.md",
+      "sha256": "a1aa59ef16c3541a36a61c7352d03f2abd9713bab1146fe33d1c3d58f57e21b5",
+      "size_bytes": 1288
+    },
+    {
+      "path": "build-configuration/AGENTS.md",
+      "sha256": "a83440335ae47db35adea06a9cc6abfac70ba606c5d4b80baa2850cefc3a978b",
+      "size_bytes": 5256
+    },
+    {
+      "path": "build-configuration/detekt.yml",
+      "sha256": "2e554be18ba276c9e8c73bb1ef7b6f026dcbde90ebd0ee328b135d535952fa79",
+      "size_bytes": 1237
+    },
+    {
+      "path": "build-configuration/gradle.properties",
+      "sha256": "40483f2829855263074a32ceb71f3b6bb06256e29b7d35141c101cbadc6f0bf4",
+      "size_bytes": 2336
+    },
+    {
+      "path": "build-configuration/settings.gradle",
+      "sha256": "10d82c520c7e7ccf6a3588cc084fc24cf91eff60de320c7e5fac52434aaef760",
+      "size_bytes": 420
+    },
+    {
+      "path": "characterization-corpus.md",
+      "sha256": "28024f9e83850f308414c9008241b1218a48399757725ae8e513bd634fd4b2b7",
+      "size_bytes": 1488
+    },
+    {
+      "path": "computational-contracts.md",
+      "sha256": "d1995d21a81fc3fd0dd5c1cbe5e9ddfe9db9ea915da6e45f50a2d5b4ef6b0e75",
+      "size_bytes": 1150
+    },
+    {
+      "path": "determinism-verification.md",
+      "sha256": "f1e0d13cab09248391a7365a6d8dad113151d73a5aa326f867e60f6d3082ce6e",
+      "size_bytes": 735
+    },
+    {
+      "path": "final-report.md",
+      "sha256": "9725b3e8de403807d9b6dc070dbad194c45d1f0fb077131211ae1d985a6e19e8",
+      "size_bytes": 3017
+    },
+    {
+      "path": "geography-architecture-after.md",
+      "sha256": "5328f98710759bb766e8f1646a6c6c43b5ffe2e04a049f5158de76c9c90a9586",
+      "size_bytes": 728
+    },
+    {
+      "path": "geography-architecture-before.md",
+      "sha256": "6a8f0d43602eefe91ea9cebf9f8e824a416597c031e1f85799f691dc9ff28e5f",
+      "size_bytes": 1207
+    },
+    {
+      "path": "hydrology-architecture.md",
+      "sha256": "558941278f63bf2509596e3084e29bb07e0cc5a05a939024da60a9d6098ea535",
+      "size_bytes": 1547
+    },
+    {
+      "path": "metrics/detekt-all-scopes.xml",
+      "sha256": "c017b200f9fa6233a9d3c90fe79f158b5c8ff476c0aed7233ae593ca47903d87",
+      "size_bytes": 67849
+    },
+    {
+      "path": "metrics/detekt-main.xml",
+      "sha256": "96e0937cfd761ad261a8aafbed0089fdf7736bcb75be039bfb2ac5121aa1f137",
+      "size_bytes": 35869
+    },
+    {
+      "path": "performance-comparison.md",
+      "sha256": "be88e9a5ca05c39554971de4e60d349706b950d311fe265fdcd3abb4857c1847",
+      "size_bytes": 414
+    },
+    {
+      "path": "physical-invariant-preservation.md",
+      "sha256": "14243d0f16ed08adba583e0f70be213899993e7bb6e0abf8deba9eb0c5c15a47",
+      "size_bytes": 731
+    },
+    {
+      "path": "regional-generator-pipeline.md",
+      "sha256": "4e726b2ec05c054bb2860cbd24e49c65356fe9f81852b869b1b6e86a7c285d03",
+      "size_bytes": 2238
+    },
+    {
+      "path": "remaining-debt.md",
+      "sha256": "7a7069b464c6df046523a228c1137537c7a144017345dabbcf8d7437d9e12fe9",
+      "size_bytes": 2322
+    },
+    {
+      "path": "reproduction.md",
+      "sha256": "8035e89be45adb9d4da16ebfad32795e31c076c516d6947ac1230c5e2852730d",
+      "size_bytes": 830
+    },
+    {
+      "path": "responsibility-decomposition.md",
+      "sha256": "ae28374a968fff4696f49c5d41385fcc0197386de7fdc656014397b8638386d3",
+      "size_bytes": 1111
+    },
+    {
+      "path": "source/AdaptiveRegionalRefinement.kt",
+      "sha256": "46a36ee18412d5a1c9d47ccc3999145ec44ee7196ba52b510bd2a85aef0aa33c",
+      "size_bytes": 25681
+    },
+    {
+      "path": "source/ChunkStreaming.kt",
+      "sha256": "54e95cb9acd464fcb9fa446d06610418e292b4d13652d325f83acb36e34f0890",
+      "size_bytes": 28373
+    },
+    {
+      "path": "source/ConservativeHydrologyResolver.kt",
+      "sha256": "0577b970ea95a8e46bc5375f4b8721fd9680d84072523327a6087919ade9344c",
+      "size_bytes": 17902
+    },
+    {
+      "path": "source/ConservativeRegionPartitioner.kt",
+      "sha256": "31454c0ae75bdd9de539f7fc3949a0cfba19069cdf1dd7df9e84074ec74ec0d1",
+      "size_bytes": 49072
+    },
+    {
+      "path": "source/EffectiveHydrology.kt",
+      "sha256": "96585ccd062b236d563556bcab6dee7092aaeb9c9c9b6af5a78bd29173bb0098",
+      "size_bytes": 46224
+    },
+    {
+      "path": "source/ExperimentalChunkSnapshotData.kt",
+      "sha256": "3437ed57a0aa7ba5ce63a65d6e69d717ef23542da3ace35a89ed251ec5ff93e6",
+      "size_bytes": 1614
+    },
+    {
+      "path": "source/RegionalDrainageResolver.kt",
+      "sha256": "7ec5b3e46bd0f335c83d1cae94f720a27338d4f4ae6314feb4161948565d1569",
+      "size_bytes": 16683
+    },
+    {
+      "path": "source/RegionalElevationFieldBuilder.kt",
+      "sha256": "3032b465cfe9aa307e6e57f6961e4bc1c820a799fb6de1c63d1c2afc6526843b",
+      "size_bytes": 1640
+    },
+    {
+      "path": "source/RegionalLakeShoreline.kt",
+      "sha256": "dd9ee860ef690bc89eb80b6d3742c1d6ed9e235a05b442d3d5bb44289650953a",
+      "size_bytes": 32461
+    },
+    {
+      "path": "source/RegionalTerrainGenerator.kt",
+      "sha256": "26cf58b6d579e2d3574c7f1efbab9dda0eb775a0012f9b551eae7f18a6dc308d",
+      "size_bytes": 162592
+    },
+    {
+      "path": "source/SpatialTerrainContract.kt",
+      "sha256": "4b4b0624265c0a3269e6c9b748725174d07ec38e5f3c5fe65747ea6be774c2f1",
+      "size_bytes": 22137
+    },
+    {
+      "path": "static-analysis.md",
+      "sha256": "25208dcab929214e2afdfad7aad68bcb3c9c22dd044367ba0eab12a86d7f6dac",
+      "size_bytes": 2290
+    },
+    {
+      "path": "streaming-residual-fixes.md",
+      "sha256": "2e5c6393a39b4aad5c7f9d6babce784d9b1d63e4684f2358ad92f7aa77ab5f31",
+      "size_bytes": 2312
+    },
+    {
+      "path": "tests/AdaptiveRegionalRefinementTest.kt",
+      "sha256": "26bbfac4417695da1d769c197809dc522d27521e2c01e168fd2d2a1fd97b4a19",
+      "size_bytes": 13949
+    },
+    {
+      "path": "tests/ChunkStreamingTest.kt",
+      "sha256": "048630954715a6a785328d1bcee8f77ad4e6126031a18a39055b1026f052052b",
+      "size_bytes": 36564
+    },
+    {
+      "path": "tests/ConservativeHydrologyTest.kt",
+      "sha256": "88fbf91cb1a1646c6acea878f46084fa696bc29d5d5ff3ab71e4005bd36c5b65",
+      "size_bytes": 14368
+    },
+    {
+      "path": "tests/ConservativeRegionPartitionerTest.kt",
+      "sha256": "7af7123958e08c53b4d7d0079f463e46a64dfba058fbeb2d26c3d2a992df7367",
+      "size_bytes": 9167
+    },
+    {
+      "path": "tests/EffectiveHydrologyTest.kt",
+      "sha256": "7a425bd92cf80ff84a16038b7982497408471d2dd342e45a6f4877e64ca48c3a",
+      "size_bytes": 18195
+    },
+    {
+      "path": "tests/RegionalDrainageResolverTest.kt",
+      "sha256": "e7db40cdddbd3199cf9ef329831d4e65fb0e7834751f7a68ded743ac99333423",
+      "size_bytes": 11364
+    },
+    {
+      "path": "tests/RegionalTerrainGeneratorTest.kt",
+      "sha256": "33f7edb2d125a94df880b83880178371b42a5bb7207c9beb2d7589408e6a01b7",
+      "size_bytes": 33191
+    },
+    {
+      "path": "tests/SpatialTerrainContractTest.kt",
+      "sha256": "e93296973d275f72e90492fde99aa610564ea1aa682b48ae588e91d49f4d26cf",
+      "size_bytes": 20471
+    }
+  ]
+}
