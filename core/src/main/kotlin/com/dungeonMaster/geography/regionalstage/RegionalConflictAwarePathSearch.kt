@@ -5,30 +5,24 @@ package com.dungeonMaster.geography.regionalstage
  * The search borrows terrain arrays and fixed route edges for one call and mutates neither.
  */
 internal class RegionalConflictAwarePathSearch {
-    data class Outcome(
-        val result: ConflictAwareRegionalRouter.Result,
-        val eligibleCellCount: Int
-    )
-
     fun findPath(
         start: Int,
         end: Int,
         destination: Int,
         destinations: IntArray,
-        terminals: Set<Int>,
-        width: Int,
-        height: Int,
-        elevationM: DoubleArray,
-        fixedEdges: Map<Int, Int>,
-        conditioningReferenceM: DoubleArray
-    ): Outcome? {
+        input: RegionalRoutingInput,
+        workspace: RegionalRoutingWorkspace,
+        fixedEdges: Map<Int, Int> = workspace.mandatoryDownstream
+    ): IntArray? {
+        val width = input.width
+        val height = input.height
         val count = width * height
         if (start !in 0 until count || end !in 0 until count ||
             destinations[start] != destination || destinations[end] != destination
         ) return null
 
         val allowed = BooleanArray(count) { cell ->
-            destinations[cell] == destination && (cell !in terminals || cell == end)
+            destinations[cell] == destination && (cell !in workspace.terminals || cell == end)
         }
         allowed[start] = true
         allowed[end] = true
@@ -39,10 +33,14 @@ internal class RegionalConflictAwarePathSearch {
             width,
             height,
             allowed,
-            elevationM,
+            input.originalElevationM,
             fixedEdges,
-            conditioningReferenceM
+            input.conditioningReferenceElevationM
         )
-        return Outcome(result, eligibleCellCount)
+        if (result.status == "SEARCH_BUDGET_EXHAUSTED") workspace.searchBudgetExhausted = true
+        workspace.lastPathSearchDiagnostic =
+            "${result.status}:expanded=${result.expandedNodes}:allowed=$eligibleCellCount:" +
+                "fixed=${fixedEdges.size}:${result.message.orEmpty()}"
+        return result.path
     }
 }

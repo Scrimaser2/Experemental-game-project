@@ -81,7 +81,7 @@ tasks.register('spatialStreamingArchitectureCheck') {
       streaming: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
       regionalProvider: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
       canonicalTerrain: ~/^(com\.dungeonMaster\.(rendering|lwjgl3)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
-      regionalGeneration: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/
+      regionalGeneration: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.dungeonMaster\.geography\.RegionalTerrainGenerator$|com\.badlogic\.gdx\.|org\.lwjgl\.)/
     ]
     def violations = []
     analyzed.each { label, files ->
@@ -125,6 +125,57 @@ public final class ForbiddenStageFixture {
     }
     if (!fixtureDetected) throw new GradleException("ARCH-SPATIAL regionalGeneration negative fixture was not detected: ${fixtureOutput}")
     println 'ARCH-SPATIAL regionalGeneration: forbidden research dependency negative fixture detected.'
+
+    // A routing-stage component must also remain below RegionalTerrainGenerator orchestration.
+    def generatorFixtureSource = new File(fixtureRoot, 'src/com/dungeonMaster/geography/regionalstage/fixture/ForbiddenGeneratorFixture.java')
+    generatorFixtureSource.text = '''package com.dungeonMaster.geography.regionalstage.fixture;
+public final class ForbiddenGeneratorFixture {
+  public com.dungeonMaster.geography.RegionalTerrainGenerator generator;
+}
+'''
+    def generatorCompileResult = compiler.run(null, null, null, '-classpath', sourceSets.main.runtimeClasspath.asPath,
+        '-d', fixtureClasses.absolutePath, generatorFixtureSource.absolutePath)
+    if (generatorCompileResult != 0) throw new GradleException("ARCH-SPATIAL RegionalTerrainGenerator fixture did not compile: ${generatorCompileResult}")
+    def generatorFixtureClass = new File(fixtureClasses, 'com/dungeonMaster/geography/regionalstage/fixture/ForbiddenGeneratorFixture.class')
+    def generatorFixtureProcess = new ProcessBuilder([jdeps, '--multi-release', 'base', '-verbose:class', '-filter:none',
+        '--class-path', sourceSets.main.runtimeClasspath.asPath, generatorFixtureClass.absolutePath]).redirectErrorStream(true).start()
+    def generatorFixtureOutput = generatorFixtureProcess.inputStream.getText('UTF-8')
+    if (generatorFixtureProcess.waitFor() != 0) throw new GradleException("ARCH-SPATIAL RegionalTerrainGenerator fixture analysis failed: ${generatorFixtureOutput}")
+    if (!generatorFixtureOutput.readLines().any { it.contains(' -> com.dungeonMaster.geography.RegionalTerrainGenerator ') })
+      throw new GradleException("ARCH-SPATIAL RegionalTerrainGenerator negative fixture was not detected: ${generatorFixtureOutput}")
+    println 'ARCH-SPATIAL regionalGeneration: orchestration dependency negative fixture detected.'
+
+    // Prove the existing gate can observe both edges of a forbidden routing/orchestration cycle.
+    def cycleStageSource = new File(fixtureRoot, 'src/com/dungeonMaster/geography/regionalstage/fixture/CycleStageFixture.java')
+    def cycleOrchestratorSource = new File(fixtureRoot, 'src/com/dungeonMaster/geography/fixture/CycleOrchestratorFixture.java')
+    cycleStageSource.parentFile.mkdirs()
+    cycleOrchestratorSource.parentFile.mkdirs()
+    cycleStageSource.text = '''package com.dungeonMaster.geography.regionalstage.fixture;
+public final class CycleStageFixture {
+  public com.dungeonMaster.geography.fixture.CycleOrchestratorFixture orchestrator;
+}
+'''
+    cycleOrchestratorSource.text = '''package com.dungeonMaster.geography.fixture;
+public final class CycleOrchestratorFixture {
+  public com.dungeonMaster.geography.regionalstage.fixture.CycleStageFixture stage;
+}
+'''
+    def cycleCompileResult = compiler.run(null, null, null, '-classpath', sourceSets.main.runtimeClasspath.asPath,
+        '-d', fixtureClasses.absolutePath, cycleStageSource.absolutePath, cycleOrchestratorSource.absolutePath)
+    if (cycleCompileResult != 0) throw new GradleException("ARCH-SPATIAL dependency-cycle fixtures did not compile: ${cycleCompileResult}")
+    def cycleStageClass = new File(fixtureClasses, 'com/dungeonMaster/geography/regionalstage/fixture/CycleStageFixture.class')
+    def cycleOrchestratorClass = new File(fixtureClasses, 'com/dungeonMaster/geography/fixture/CycleOrchestratorFixture.class')
+    def cycleProcess = new ProcessBuilder([jdeps, '--multi-release', 'base', '-verbose:class', '-filter:none',
+        '--class-path', sourceSets.main.runtimeClasspath.asPath, cycleStageClass.absolutePath,
+        cycleOrchestratorClass.absolutePath]).redirectErrorStream(true).start()
+    def cycleOutput = cycleProcess.inputStream.getText('UTF-8')
+    if (cycleProcess.waitFor() != 0) throw new GradleException("ARCH-SPATIAL dependency-cycle fixture analysis failed: ${cycleOutput}")
+    def cycleEdges = cycleOutput.readLines().findAll { it.contains(' -> ') }
+    def stageToOrchestrator = cycleEdges.any { it.contains('CycleStageFixture -> com.dungeonMaster.geography.fixture.CycleOrchestratorFixture') }
+    def orchestratorToStage = cycleEdges.any { it.contains('CycleOrchestratorFixture -> com.dungeonMaster.geography.regionalstage.fixture.CycleStageFixture') }
+    if (!stageToOrchestrator || !orchestratorToStage)
+      throw new GradleException("ARCH-SPATIAL dependency-cycle negative fixture was not detected: ${cycleOutput}")
+    println 'ARCH-SPATIAL regionalGeneration: forbidden logical cycle negative fixture detected.'
     analyzed.each { label, files -> println "ARCH-SPATIAL ${label}: analyzed ${files.size()} fully qualified production JVM classes." }
     println 'ARCH-SPATIAL: framework, renderer, and research dependency rules passed for discovered production scopes.'
   }

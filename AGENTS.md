@@ -38,3 +38,14 @@
 - Evaluate allocation and throughput costs when adding abstractions to hot computational paths; retain primitive arrays and stable traversal where they are appropriate.
 - Estimate resource reservations across active, restricted, cached, completed-unpublished and in-flight ownership without counting shared snapshots twice.
 - Temporary capacity exhaustion must be represented as deferred work and reconsidered when capacity changes; only configuration-inadmissible work is a permanent admission failure.
+
+## Numerical routing and refactoring
+
+- Local computational functions must receive the state they use explicitly; they must not capture unrelated mutable generation state.
+- A computational workspace has one cohesive responsibility, one mutable owner, and an explicit lifetime and publication boundary.
+- Routing mutations that affect route anchors, ports, destinations, terminals, or mandatory edges must preserve their established relationships through an explicit owner operation.
+- Structural refactoring of numerical generation requires deterministic baseline-versus-candidate characterization; cache-mode equality and repeated-run equality are separate claims.
+- Preserve mathematical execution order, arithmetic order, traversal order, and repair termination semantics during extraction.
+- Do not hide complexity by mechanically moving a monolithic algorithm to another class or method; report the complexity of the full extracted subsystem.
+- New geographic and hydrologic production components must be automatically discovered by architecture checks, with representative forbidden-dependency fixtures.
+- Verified refactoring checkpoints must record their exact source revision and reproducible verification evidence.
