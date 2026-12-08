@@ -6,4 +6,6 @@ This is a bounded partial implementation record. Streaming residual corrections 
 
 **Streaming correction commit:** `0fd0af9`.
 
+**Phase implementation revision:** `b47918013c3dcfd1fcf7828262919be635c7f003`.
+
 The report does not qualify previously restricted geography or change historical verdicts.

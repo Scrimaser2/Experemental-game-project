@@ -2,9 +2,10 @@
 
 ## Revisions
 
-- Source baseline: `f5887cca3aa7c86e96630eb79cecc82b9da4e10`.
+- Source baseline: `f5887cca3aa7c86e96630eb79cecc82b9da4e10a`.
 - Streaming correction commit: `0fd0af9`.
-- Geography characterization and elevation extraction are in the pending implementation commit; the streaming correction is separate in `0fd0af9`.
+- Phase implementation revision: `b47918013c3dcfd1fcf7828262919be635c7f003`.
+- The Phase implementation commit includes the characterization test, extracted stage, scheduler helper cleanup, updated governance, and canonical reports.
 
 ## Implemented and verified
 
