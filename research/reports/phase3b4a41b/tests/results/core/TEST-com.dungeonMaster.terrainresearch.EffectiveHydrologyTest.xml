@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-08T10:49:12.313Z" hostname="MacBook-Pro.local" time="0.062">
+<testsuite name="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-08T11:23:15.692Z" hostname="MacBook-Pro.local" time="0.056">
   <properties/>
-  <testcase name="solved lake overflow reconnects to ordinary D8 drainage()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.017"/>
+  <testcase name="solved lake overflow reconnects to ordinary D8 drainage()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.011"/>
   <testcase name="independent world inventory catches omitted source even when its flow is removed()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.006"/>
-  <testcase name="effective graph rejects invalid downstream receiver()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.002"/>
-  <testcase name="solved lake overflow can discharge directly to ocean()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.005"/>
+  <testcase name="effective graph rejects invalid downstream receiver()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.001"/>
+  <testcase name="solved lake overflow can discharge directly to ocean()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.003"/>
   <testcase name="validator detects an omitted source or duplicated transfer()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.001"/>
-  <testcase name="spillway audit rejects adjacent path that is not authoritative transition()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.003"/>
-  <testcase name="dry depression with no water remains nonlake and conserves its empty inventory()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.013"/>
+  <testcase name="spillway audit rejects adjacent path that is not authoritative transition()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.002"/>
+  <testcase name="dry depression with no water remains nonlake and conserves its empty inventory()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.016"/>
   <testcase name="validator rejects unexplained sinks cycles and invalid volumes()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.001"/>
-  <testcase name="spatial audit rejects omitted ocean endpoints and positive flows without paths()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.002"/>
+  <testcase name="spatial audit rejects omitted ocean endpoints and positive flows without paths()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.003"/>
   <testcase name="conservative resolver routes analytical dry land source to ocean()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.001"/>
   <testcase name="validator detects duplicate physical source ownership by distinct records()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.001"/>
   <testcase name="legacy adapter routes a dry raster world to boundary outlets exactly once()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyTest" time="0.001"/>

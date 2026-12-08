@@ -1,15 +1,18 @@
-Verification summary for source commit 225387939ac40d6a95321e5d8b4088a786a26f89
+Verification summary
 
-Focused routing and generator suites: 16 tests, 0 failures, 0 errors.
-Complete core test task: 202 tests, 0 failures, 0 errors.
+Production source commit: 225387939ac40d6a95321e5d8b4088a786a26f89
+Characterization test commit: feef4032479ef2a1088151e2d1c064093618996f
+
+Focused RegionalTerrainGeneratorTest with the shared characterization harness: current baseline 11 tests, 0 failures, 0 errors; candidate 11 tests, 0 failures, 0 errors.
+Complete core test task: 203 tests, 0 failures, 0 errors.
 Rendering test task: 29 tests, 0 failures, 0 errors.
 Desktop/lwjgl3 test task: 30 tests, 0 failures, 0 errors.
 Research module test task: succeeded; no test suites are configured in that module.
 Android :compileDebugKotlin: succeeded; Android SDK XML version warning only.
-architectureCheck: succeeded; see ../architecture-tests/architectureCheck-evidence.txt.
+architectureCheck: passed during the final repository check; 70 regional-generation production classes analyzed, 658 compiled class files scanned, all three negative fixtures detected.
 
-Static analysis:
+Static analysis and repository check:
 - :core:detektMain: failed with 126 findings.
 - :core:detekt: failed with 272 findings.
-- ./gradlew check: exit code 1 because :core:detekt failed; architectureCheck ran and passed.
-- New routing orchestration components: no Detekt findings. Existing path kernels and the remaining generator method are itemized in ../static-analysis.md.
+- ./gradlew check --no-daemon --console plain: exit code 1 at :core:detekt; architecture verification and negative fixtures passed.
+- New routing orchestration components: no Detekt findings.

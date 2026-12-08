@@ -1,0 +1,12 @@
+Command: ./gradlew check --no-daemon --console plain
+Architecture gate outcome: PASS; repository check later failed at :core:detekt.
+
+ARCH-SPATIAL regionalGeneration: forbidden research dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: orchestration dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: forbidden logical cycle negative fixture detected.
+ARCH-SPATIAL regionalGeneration: analyzed 70 fully qualified production JVM classes.
+ARCH-002/016/017: 96 core main+research source files and 658 compiled class files scanned.
+ARCH-019: JVM and Android production classpaths match declared module direction.
+ARCH-022: repository root entries match layout policy.
+
+Final command result: exit 1 because :core:detekt reported 272 findings.

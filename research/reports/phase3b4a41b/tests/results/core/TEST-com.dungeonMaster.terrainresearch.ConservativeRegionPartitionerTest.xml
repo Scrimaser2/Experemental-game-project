@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-08T10:49:12.264Z" hostname="MacBook-Pro.local" time="0.048">
+<testsuite name="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-08T11:23:15.645Z" hostname="MacBook-Pro.local" time="0.046">
   <properties/>
-  <testcase name="keeps lake redistribution accounting-only and cancels across regions()" classname="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" time="0.022"/>
-  <testcase name="aggregates shared directed raster edges before emitting one physical transfer()" classname="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" time="0.006"/>
-  <testcase name="rejects non-adjacent spatial transfer paths()" classname="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" time="0.002"/>
-  <testcase name="independently rejects duplicate and wrongly owned physical transfers()" classname="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" time="0.002"/>
-  <testcase name="rejects duplicate inventory cells and invalid lake attribution()" classname="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" time="0.001"/>
+  <testcase name="keeps lake redistribution accounting-only and cancels across regions()" classname="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" time="0.02"/>
+  <testcase name="aggregates shared directed raster edges before emitting one physical transfer()" classname="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" time="0.004"/>
+  <testcase name="rejects non-adjacent spatial transfer paths()" classname="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" time="0.001"/>
+  <testcase name="independently rejects duplicate and wrongly owned physical transfers()" classname="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" time="0.004"/>
+  <testcase name="rejects duplicate inventory cells and invalid lake attribution()" classname="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" time="0.002"/>
   <testcase name="classifies sequential diagonal transit separately from exact corner crossing()" classname="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" time="0.001"/>
-  <testcase name="assigns every parent cell once and records both sides of physical transfer()" classname="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" time="0.009"/>
-  <testcase name="constructs the same canonical result for reversed and randomized region orders()" classname="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" time="0.002"/>
+  <testcase name="assigns every parent cell once and records both sides of physical transfer()" classname="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" time="0.006"/>
+  <testcase name="constructs the same canonical result for reversed and randomized region orders()" classname="com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest" time="0.004"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

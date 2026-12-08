@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.dungeonMaster.generation.ConservativeHydrologyTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T10:48:47.788Z" hostname="MacBook-Pro.local" time="15.013">
+<testsuite name="com.dungeonMaster.generation.ConservativeHydrologyTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T11:22:46.811Z" hostname="MacBook-Pro.local" time="19.17">
   <properties/>
-  <testcase name="minimal partially flooded depression fixture exercises both resolvers()" classname="com.dungeonMaster.generation.ConservativeHydrologyTest" time="0.162"/>
-  <testcase name="dry depression without an active lake remains conservative()" classname="com.dungeonMaster.generation.ConservativeHydrologyTest" time="0.12"/>
-  <testcase name="terrain lake geometry and effective flows come from conservative equilibrium()" classname="com.dungeonMaster.generation.ConservativeHydrologyTest" time="0.08"/>
-  <testcase name="14 by 14 depression routes internal dry catchment to lake sinks()" classname="com.dungeonMaster.generation.ConservativeHydrologyTest" time="0.33"/>
-  <testcase name="balanced graph with a wrong lake destination fails spatial validation()" classname="com.dungeonMaster.generation.ConservativeHydrologyTest" time="14.259"/>
+  <testcase name="minimal partially flooded depression fixture exercises both resolvers()" classname="com.dungeonMaster.generation.ConservativeHydrologyTest" time="0.167"/>
+  <testcase name="dry depression without an active lake remains conservative()" classname="com.dungeonMaster.generation.ConservativeHydrologyTest" time="0.124"/>
+  <testcase name="terrain lake geometry and effective flows come from conservative equilibrium()" classname="com.dungeonMaster.generation.ConservativeHydrologyTest" time="0.113"/>
+  <testcase name="14 by 14 depression routes internal dry catchment to lake sinks()" classname="com.dungeonMaster.generation.ConservativeHydrologyTest" time="0.331"/>
+  <testcase name="balanced graph with a wrong lake destination fails spatial validation()" classname="com.dungeonMaster.generation.ConservativeHydrologyTest" time="18.364"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

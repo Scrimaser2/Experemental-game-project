@@ -1,6 +1,6 @@
 # Reproduction
 
-Baseline worktree: `/Users/redcollar/.codex/worktrees/phase3b4a41b-baseline/rpg` at `1cda2f3`. Candidate: repository commit `225387939ac40d6a95321e5d8b4088a786a26f89`.
+Baseline worktree: `/Users/redcollar/.codex/worktrees/phase3b4a41b-baseline/rpg` at `1cda2f3`. Candidate production: `225387939ac40d6a95321e5d8b4088a786a26f89`. Apply the shared test harness from `feef4032479ef2a1088151e2d1c064093618996f` to the baseline worktree when reproducing focused RG06/RG07 tests; it changes no baseline production source.
 
 ```sh
 ./gradlew :core:terrainPhase3A4bRuntimeBenchmark \
@@ -36,3 +36,11 @@ Verification commands:
 ```
 
 `check` is expected to fail until existing Detekt debt is addressed; it was not weakened for this extraction.
+
+Focused RG06/RG07 differential test commands (same harness on each source revision):
+
+```sh
+./gradlew :core:test --tests com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest --no-daemon --console plain
+```
+
+The committed harness is preserved at `tests/harness/RegionalTerrainGeneratorTest.kt`; baseline and candidate XML results and printed routing fingerprints are under `tests/results/`.

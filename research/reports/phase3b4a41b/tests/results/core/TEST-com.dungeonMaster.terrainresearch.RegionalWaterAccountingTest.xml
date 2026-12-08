@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.dungeonMaster.terrainresearch.RegionalWaterAccountingTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-08T10:52:00.634Z" hostname="MacBook-Pro.local" time="0.006">
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalWaterAccountingTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-08T11:26:43.244Z" hostname="MacBook-Pro.local" time="0.011">
   <properties/>
-  <testcase name="ledger preserves land lake transit and boundary terms()" classname="com.dungeonMaster.terrainresearch.RegionalWaterAccountingTest" time="0.002"/>
+  <testcase name="ledger preserves land lake transit and boundary terms()" classname="com.dungeonMaster.terrainresearch.RegionalWaterAccountingTest" time="0.008"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

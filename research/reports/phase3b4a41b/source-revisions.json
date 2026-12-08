@@ -266,6 +266,13 @@
       "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
       "repository_path": "core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalTransitPortRelocatorTest.kt",
       "sha256": "2a13338fcc7041f44940b63878d293841f8b510ad1753a8392516613f90a2c81"
+    },
+    {
+      "snapshot": "tests/harness/RegionalTerrainGeneratorTest.kt",
+      "revision": "feef4032479ef2a1088151e2d1c064093618996f",
+      "repository_path": "core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalTerrainGeneratorTest.kt",
+      "sha256": "b97089974f82d0fdf3c9e1a98975bc9d8175bd53cc45b3960ac2fccd4dd5b1b9"
     }
-  ]
+  ],
+  "candidate_test_harness_commit": "feef4032479ef2a1088151e2d1c064093618996f"
 }

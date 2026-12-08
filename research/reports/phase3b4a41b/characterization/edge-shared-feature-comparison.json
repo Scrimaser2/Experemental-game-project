@@ -1,0 +1,65 @@
+{
+  "baseline_commit": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+  "candidate_production_commit": "225387939ac40d6a95321e5d8b4088a786a26f89",
+  "shared_characterization_test_commit": "feef4032479ef2a1088151e2d1c064093618996f",
+  "execution": {
+    "baseline": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0
+    },
+    "candidate": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "RG06",
+      "seed": 24301,
+      "region": [
+        21,
+        0
+      ],
+      "bounds_m": [
+        336000.0,
+        0.0,
+        350000.0,
+        16000.0
+      ],
+      "grid": "56x64",
+      "status": {
+        "baseline": "PASS",
+        "candidate": "PASS"
+      },
+      "routing_fingerprint_sha256": {
+        "baseline": "087bcf9baf2467b63d7f8d83fc901b36ddb2585b80e14eceb7a6f7eb23585b3b",
+        "candidate": "087bcf9baf2467b63d7f8d83fc901b36ddb2585b80e14eceb7a6f7eb23585b3b"
+      },
+      "ports": []
+    },
+    {
+      "id": "RG07",
+      "seed": 285101,
+      "region": [
+        12,
+        16
+      ],
+      "shared_crossing_ids": [
+        "raster:22495:22321#crossing:0",
+        "raster:22495:22321#crossing:1"
+      ],
+      "status": {
+        "baseline": "PASS",
+        "candidate": "PASS"
+      },
+      "routing_fingerprint_sha256": {
+        "baseline": "d86ef80144cd3b208fca4f6fedfcb745c11811fa687d5bb15ae89ac7b48ad84b",
+        "candidate": "d86ef80144cd3b208fca4f6fedfcb745c11811fa687d5bb15ae89ac7b48ad84b"
+      },
+      "note": "Adjacent source/destination regions were generated from the same projected canonical transfer; shared elevation constraints were applied to the transit region."
+    }
+  ],
+  "scope_note": "These focused routing fingerprints complement RG01-RG05 but do not add RG06/RG07 to the seven-component 350-key benchmark schema."
+}
