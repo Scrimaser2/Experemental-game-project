@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Test
+import java.security.MessageDigest
 
 class RegionalTerrainGeneratorTest {
     @Test
@@ -48,6 +49,30 @@ class RegionalTerrainGeneratorTest {
             .joinToString("") { "%02x".format(it) }
         println("REGIONAL_CHARACTERIZATION_SHA256=$digest REGION=${region.id} STATUS=${result.status}")
         assertEquals("8c543d98f23e6cbbde42653bdff88f1cc51800889165104c1ae7d1e093dc7bcd", digest)
+    }
+
+    @Test
+    fun `seed 24301 partial world edge region characterization fingerprint`() {
+        val seed = 24301L
+        val regionSizeM = 16_000.0
+        val config = HydrologyConfig()
+        val world = WorldModelGenerator(175).generate(WorldSeed(seed), config)
+        val resolved = ConservativeHydrologyResolver.resolveTerrain(world.fields, world.hydrology, config)
+        val graph = EffectiveHydrologyGraphBuilder.fromConservative(world, resolved)
+        val inventory = ConservativeRegionPartitioner.physicalInventory(world, resolved, config)
+        val partition = ConservativeRegionPartitioner.partition(graph, inventory, regionSizeM, seed = seed)
+        val bounds = partition.ownership.bounds
+            .filter { it.maxX - it.minX < regionSizeM || it.maxY - it.minY < regionSizeM }
+            .minWithOrNull(compareBy({ it.id.y }, { it.id.x }))
+            ?: error("World configuration has no partial edge region")
+
+        val result = RegionalTerrainGenerator.generate(world, bounds, regionSizeM, 250, graph, partition, inventory)
+
+        assertEquals(bounds.id, result.region)
+        assertTrue(bounds.maxX - bounds.minX < regionSizeM || bounds.maxY - bounds.minY < regionSizeM)
+        println("RG06_DIGEST=${routingFingerprint(result)} REGION=${result.region} STATUS=${result.status} " +
+            "BOUNDS=${bounds.minX},${bounds.minY},${bounds.maxX},${bounds.maxY} SIZE=${result.width}x${result.height} " +
+            "PORTS=${result.physicalBoundaryPorts.map { it.crossingId }.sorted()}")
     }
 
     @Test
@@ -468,6 +493,10 @@ class RegionalTerrainGeneratorTest {
         val result = RegionalTerrainGenerator.generate(world,
             partition.ownership.bounds.single { it.id == transitRegion }, 16_000.0, 250, graph,
             partition, inventory, sharedBoundaryElevationByCrossing = constraints[transitRegion].orEmpty())
+        val sharedCanonicalIds = projected.values.flatMap { it.ports }.map { it.crossingId }.distinct().sorted()
+        assertTrue(sharedCanonicalIds.isNotEmpty())
+        println("RG07_SHARED_CANONICAL_IDS=${sharedCanonicalIds.joinToString(",")}")
+        println("RG07_DIGEST=${routingFingerprint(result)} REGION=${result.region} STATUS=${result.status}")
         assertEquals("PASS", result.status, result.message)
         assertTrue(kotlin.math.abs(result.drainage.regionalResidualM3PerYear) <= 1.0)
         assertTrue(result.drainage.maximumConditioningM <= 100.0)
@@ -514,6 +543,55 @@ class RegionalTerrainGeneratorTest {
         assertNotNull(result.sharedBoundaryElevationByCrossing["${transfer.id}#crossing:0"])
 
         parentSources.forEach { parent -> assertEquals(4, terminal(result.parentCellToChild.getValue(parent))) }
+    }
+
+    private fun routingFingerprint(result: RegionalTerrainResult): String {
+        val fields = buildString {
+            append("region=${result.region}|status=${result.status}|bounds=${result.bounds}|graph=${result.graphIdentity}|")
+            fun ints(name: String, values: IntArray) {
+                append(name).append('='); values.forEach { append(it).append(',') }; append('|')
+            }
+            fun doubles(name: String, values: DoubleArray) {
+                append(name).append('='); values.forEach { append(it.toBits()).append(',') }; append('|')
+            }
+            ints("parentToChild", result.parentCellToChild.toSortedMap().flatMap { listOf(it.key, it.value) }.toIntArray())
+            ints("anchors", result.routingAnchorByChild ?: IntArray(0))
+            ints("expectedTerminals", result.expectedTerminalByChild ?: IntArray(0))
+            ints("downstream", result.drainage.downstream)
+            doubles("original", result.originalElevationM)
+            doubles("conditioned", result.conditionedElevationM)
+            doubles("runoff", result.localNetRunoffM3PerYear)
+            doubles("accumulation", result.drainage.accumulationM3PerYear)
+            result.mandatoryDownstream.toSortedMap().forEach { (from, to) -> append("edge|$from|$to\n") }
+            result.authoritativeDestinationByAnchor.toSortedMap().forEach { (anchor, terminal) ->
+                append("terminal|$anchor|$terminal\n")
+            }
+            result.physicalBoundaryPorts.sortedBy { it.crossingId }.forEach { port ->
+                append("port|${port.crossingId}|${port.transferId}|${port.direction}|")
+                    .append(port.crossingX_M.toBits()).append('|').append(port.crossingY_M.toBits()).append('|')
+                    .append(port.annualVolumeM3PerYear.toBits()).append('|').append(port.fromCell).append('|')
+                    .append(port.toCell).append('|').append(port.adjacentChildCell).append('|')
+                    .append(port.drainageDestinationChildCell).append('|').append(port.routingEntryChildCell).append('|')
+                    .append(port.crossingSequenceIndex).append('|').append(port.adaptiveConnectorPath).append('\n')
+            }
+            result.importedBoundaryFlowByTransfer.toSortedMap().forEach { (id, value) ->
+                append("import|$id|${value.toBits()}\n")
+            }
+            result.sharedBoundaryElevationByCrossing.toSortedMap().forEach { (id, value) ->
+                append("shared|$id|${value.toBits()}\n")
+            }
+            result.typedAdaptiveConnectorRoutes.sortedBy { it.crossingId }.forEach { route ->
+                append("typed|${route.crossingId}|${route.terminalChildCell}|${route.volumeM3PerYear.toBits()}\n")
+                route.vertices.forEach { vertex ->
+                    append("vertex|${vertex.id}|${vertex.xM.toBits()}|${vertex.yM.toBits()}|")
+                        .append(vertex.originalElevationM.toBits()).append('|')
+                        .append(vertex.conditionedElevationM.toBits()).append('\n')
+                }
+            }
+            result.resolvedWaterLedger?.let { append("ledger|$it\n") }
+        }
+        return MessageDigest.getInstance("SHA-256").digest(fields.toByteArray())
+            .joinToString("") { "%02x".format(it) }
     }
 
     private fun RegionalTerrainResult.downstreamCount(): Int = drainage.downstream.size
