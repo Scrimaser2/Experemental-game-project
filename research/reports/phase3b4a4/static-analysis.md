@@ -1,0 +1,11 @@
+# Static analysis
+
+- `./gradlew :core:detektMain`: FAIL with 132 findings (existing core main debt).
+- `./gradlew :core:detekt`: FAIL with 277 findings across its configured source scopes at the final measured run.
+- `./gradlew check`: FAIL at `:core:detekt`; a prior run before the last helper extraction reported 280 findings. The refreshed final `:core:detekt` run reports 277. Do not compare the two totals as equivalent snapshots of the same source revision.
+- Detekt produced zero findings for new `RegionalElevationFieldBuilder.kt`. The core `main` report includes 13 findings on `RegionalTerrainGenerator.kt`; full configured report includes 11 on that source because scopes differ. The exact current `generate` metrics are cyclomatic 830, cognitive 1,146 and length 1,550 lines. These are currently blocking residuals.
+- Current hotspot metrics from the final configured report: `RegionalTerrainGenerator.generate` cyclomatic 830, cognitive 1,146, length 1,550; `ConservativeHydrologyResolver.resolveTerrain` 96 / 203 / 227; `EffectiveHydrology.fromConservative` 129 / 176 / 241; `validateSpatialPaths` 75 / 111 / 122; `RegionalDrainageResolver.resolve` 89 / 107 / 135; `RegionalLakeShoreline.validate` 66 / 102 / 100; `ConservativeRegionPartitioner.partition` 67 / 58 / 180. Values are cyclomatic / cognitive / lines where applicable.
+- The full report includes 4 findings in `ConservativeHydrologyResolver`, 13 in `EffectiveHydrology`, 5 in `RegionalDrainageResolver`, 12 in `RegionalLakeShoreline`, 6 in `AdaptiveRegionalRefinement`, and 11 in `ConservativeRegionPartitioner`.
+- Additional reported regional hotspots: `AdaptiveRegionalRefinement.routeTypedConnector` 27 / 28 / 61; `conditionRoutes` 17 / 18; `RegionalLakeShoreline.selectDeepInterior` 36 / 58 / 84; `rasterize` 58 / 82 / 100; partitioner `contract` 26 / 20 / 100. Cohesive mathematical kernels remain complex.
+- The final full configured report includes no findings in changed `ChunkStreaming.kt` or new `RegionalElevationFieldBuilder.kt`; scheduler extraction removed the previous three reported `ChunkStreaming.kt` findings. A source-baseline Detekt comparison was not independently run.
+- No thresholds, suppressions or baselines were modified. Remaining findings are not accepted as architecture completion.

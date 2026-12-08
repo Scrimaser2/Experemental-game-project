@@ -312,58 +312,89 @@ class ChunkStreamingManager(
         if (paused || closed || running != null || completions.isNotEmpty() || queue.isEmpty()) return
         val candidate = queue.poll() ?: return
         val entry = entries[candidate.key] ?: return
-        if (!entry.interested) { entry.state = ChunkMaterializationState.CANCELLED; interestCounters.cancelledQueuedRequests++; dispatchNext(); return }
+        if (!entry.interested) {
+            cancelUninterested(entry)
+            dispatchNext()
+            return
+        }
         entry.state = ChunkMaterializationState.GENERATING
         val epoch = entry.epoch
         val requestId = ChunkRequestId(candidate.key.snapshotIdentity(), runtimeSessionId, epoch)
         val reservation = estimatedRequestBytes(candidate.key.chunk).coerceAtLeast(0L)
-        snapshotCachePolicy.makeRoomForReservation(reservation)
-        if (reservation > config.estimatedSnapshotBudgetBytes) {
-            entry.state = ChunkMaterializationState.FAILED
-            entry.failure = "Materialization reservation exceeds the configured estimated memory budget"
-            failed++
-            return
-        }
-        if (accountedSnapshotBytes() + reservedBytes + reservation > config.estimatedSnapshotBudgetBytes) {
-            entry.state = ChunkMaterializationState.UNLOADED
-            deferred[candidate.key] = candidate
-            interestCounters.budgetDeferredCandidates++
-            interestCounters.deferredCandidates = interestCounters.budgetDeferredCandidates + deferred.size
-            return
-        }
+        if (!reserve(candidate, entry, reservation)) return
         materializationReservations[requestId] = reservation
         reservedBytes += reservation
         running = candidate.key
         try {
-            worker.execute {
-                val start = System.nanoTime()
-                var snapshot: ExperimentalChunkSnapshot? = null
-                var error: Throwable? = null
-                try { snapshot = generator.generate(candidate.key.chunk) } catch (t: Throwable) { error = t }
-                val elapsed = System.nanoTime() - start
-                val providerStatistics = try { generator.providerCacheStatistics() } catch (_: Throwable) { null }
-                val completion = Completion(candidate.key, requestId, snapshot, error, elapsed, providerStatistics)
-                var finished = false
-                while (!finished) {
-                    val published = synchronized(lock) {
-                        if (closed) {
-                            materializationReservations.remove(requestId)?.let { reservedBytes -= it }
-                            running = null
-                            finished = true
-                            true
-                        } else if (completions.offer(completion)) {
-                            materializationReservations.remove(requestId)?.let { reservedBytes -= it }
-                            finished = true
-                            true
-                        } else false
-                    }
-                    if (!published) try { Thread.sleep(10) } catch (_: InterruptedException) { /* finish ownership cleanup even after shutdownNow */ }
-                }
-                synchronized(lock) { if (!closed) { reprioritizeQueue(); refillQueue(); dispatchNext() } }
-            }
+            worker.execute { materializeAndPublish(candidate, requestId) }
         } catch (e: RuntimeException) {
-            materializationReservations.remove(requestId)?.let { reservedBytes -= it }
-            running = null; entry.state = ChunkMaterializationState.FAILED; entry.failure = e.message; failed++
+            releaseReservation(requestId)
+            running = null
+            failEntry(entry, e.message ?: "Worker submission failed")
+        }
+    }
+
+    private fun cancelUninterested(entry: ChunkStreamingEntry) {
+        entry.state = ChunkMaterializationState.CANCELLED
+        interestCounters.cancelledQueuedRequests++
+    }
+
+    private fun reserve(
+        candidate: ChunkRequestCandidate,
+        entry: ChunkStreamingEntry,
+        reservation: Long
+    ): Boolean {
+        snapshotCachePolicy.makeRoomForReservation(reservation)
+        if (reservation > config.estimatedSnapshotBudgetBytes) {
+            failEntry(entry, "Materialization reservation exceeds the configured estimated memory budget")
+            return false
+        }
+        if (accountedSnapshotBytes() + reservedBytes + reservation <= config.estimatedSnapshotBudgetBytes) return true
+        entry.state = ChunkMaterializationState.UNLOADED
+        deferred[candidate.key] = candidate
+        interestCounters.budgetDeferredCandidates++
+        interestCounters.deferredCandidates = interestCounters.budgetDeferredCandidates + deferred.size
+        return false
+    }
+
+    private fun releaseReservation(requestId: ChunkRequestId) {
+        materializationReservations.remove(requestId)?.let { reservedBytes -= it }
+    }
+
+    private fun failEntry(entry: ChunkStreamingEntry, reason: String) {
+        entry.state = ChunkMaterializationState.FAILED
+        entry.failure = reason
+        failed++
+    }
+
+    private fun materializeAndPublish(candidate: ChunkRequestCandidate, requestId: ChunkRequestId) {
+        val start = System.nanoTime()
+        var snapshot: ExperimentalChunkSnapshot? = null
+        var error: Throwable? = null
+        try { snapshot = generator.generate(candidate.key.chunk) } catch (t: Throwable) { error = t }
+        val elapsed = System.nanoTime() - start
+        val providerStatistics = try { generator.providerCacheStatistics() } catch (_: Throwable) { null }
+        val completion = Completion(candidate.key, requestId, snapshot, error, elapsed, providerStatistics)
+        publishOrDiscardLateCompletion(completion)
+        synchronized(lock) { if (!closed) { reprioritizeQueue(); refillQueue(); dispatchNext() } }
+    }
+
+    private fun publishOrDiscardLateCompletion(completion: Completion) {
+        var finished = false
+        while (!finished) {
+            val published = synchronized(lock) {
+                if (closed) {
+                    releaseReservation(completion.requestId)
+                    running = null
+                    finished = true
+                    true
+                } else if (completions.offer(completion)) {
+                    releaseReservation(completion.requestId)
+                    finished = true
+                    true
+                } else false
+            }
+            if (!published) try { Thread.sleep(10) } catch (_: InterruptedException) { /* finish ownership cleanup even after shutdownNow */ }
         }
     }
 

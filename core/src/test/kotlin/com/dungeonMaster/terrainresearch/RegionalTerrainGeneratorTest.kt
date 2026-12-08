@@ -18,6 +18,38 @@ import org.junit.jupiter.api.Test
 
 class RegionalTerrainGeneratorTest {
     @Test
+    fun `seed 24301 lake free region characterization fingerprint`() {
+        val config = HydrologyConfig()
+        val world = WorldModelGenerator(175).generate(WorldSeed(24301L), config)
+        val resolved = ConservativeHydrologyResolver.resolveTerrain(world.fields, world.hydrology, config)
+        val graph = EffectiveHydrologyGraphBuilder.fromConservative(world, resolved)
+        val inventory = ConservativeRegionPartitioner.physicalInventory(world, resolved, config)
+        val partition = ConservativeRegionPartitioner.partition(graph, inventory, 16_000.0, seed = 24301L)
+        val lakeCells = graph.floodedLakeByCell.keys + graph.lakeOwnershipByCell.keys
+        val lakeRegions = lakeCells.map { partition.ownership.owner(it) }.toSet()
+        val routesIntoLake = graph.routingReceivers.indices.filter { graph.routingReceivers[it] in lakeCells }
+            .map { partition.ownership.owner(it) }.toSet()
+        val region = partition.ownership.bounds.first { it.id !in lakeRegions && it.id !in routesIntoLake }
+        val result = RegionalTerrainGenerator.generate(world, region, 16_000.0, 250, graph, partition, inventory)
+        val fields = buildString {
+            append("seed=24301|region=${region.id}|status=${result.status}|graph=${result.graphIdentity}|")
+            append("parent="); result.parentElevationM.forEach { append(java.lang.Double.doubleToRawLongBits(it)).append(',') }
+            append("|original="); result.originalElevationM.forEach { append(java.lang.Double.doubleToRawLongBits(it)).append(',') }
+            append("|conditioned="); result.conditionedElevationM.forEach { append(java.lang.Double.doubleToRawLongBits(it)).append(',') }
+            append("|precip="); result.precipitationM3PerYear.forEach { append(java.lang.Double.doubleToRawLongBits(it)).append(',') }
+            append("|loss="); result.lossesM3PerYear.forEach { append(java.lang.Double.doubleToRawLongBits(it)).append(',') }
+            append("|runoff="); result.localNetRunoffM3PerYear.forEach { append(java.lang.Double.doubleToRawLongBits(it)).append(',') }
+            append("|downstream="); result.drainage.downstream.forEach { append(it).append(',') }
+            append("|accumulation="); result.drainage.accumulationM3PerYear.forEach { append(java.lang.Double.doubleToRawLongBits(it)).append(',') }
+            append("|ledger=").append(result.resolvedWaterLedger)
+        }
+        val digest = java.security.MessageDigest.getInstance("SHA-256").digest(fields.toByteArray())
+            .joinToString("") { "%02x".format(it) }
+        println("REGIONAL_CHARACTERIZATION_SHA256=$digest REGION=${region.id} STATUS=${result.status}")
+        assertEquals("8c543d98f23e6cbbde42653bdff88f1cc51800889165104c1ae7d1e093dc7bcd", digest)
+    }
+
+    @Test
     fun `conflict aware pathfinding finds a valid corridor around an unrelated catchment`() {
         val width = 5; val height = 3
         val allowed = BooleanArray(width * height) { true }

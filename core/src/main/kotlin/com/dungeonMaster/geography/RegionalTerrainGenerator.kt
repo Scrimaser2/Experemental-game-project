@@ -169,19 +169,11 @@ object RegionalTerrainGenerator {
         require(width > 1 && height > 1)
         val count = width * height
         val terrainStarted = metrics?.let { System.nanoTime() }
-        val parentElevation = DoubleArray(count)
-        val originalElevation = DoubleArray(count)
-        var index = 0
-        for (y in 0 until height) for (x in 0 until width) {
-            val wx = bounds.minX + (x + .5) * cellSizeM
-            val wy = bounds.minY + (y + .5) * cellSizeM
-            parentElevation[index] = HierarchyPhase3A.sampleParentElevation(world, wx, wy)
-            originalElevation[index] = HierarchyPhase3A.sampleTerrain(
-                world, wx, wy,
-                config.detail2KmPeakAmplitudeM, config.detail1KmPeakAmplitudeM
-            )
-            index++
-        }
+        val elevationField = RegionalElevationFieldBuilder().build(
+            world, bounds, cellSizeM, config.detail2KmPeakAmplitudeM, config.detail1KmPeakAmplitudeM
+        )
+        val parentElevation = elevationField.parentElevationM
+        val originalElevation = elevationField.originalElevationM
         terrainStarted?.let { metrics?.record("regional_terrain_refinement", System.nanoTime() - it) }
 
         val precipitation = DoubleArray(count)

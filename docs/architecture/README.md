@@ -43,6 +43,14 @@ graph TD
 
 The compiled spatial and streaming package scopes are discovered automatically by `architectureCheck`; newly added production classes are included without editing a class allowlist. Behavioral lifecycle requirements remain covered by tests, not inferred from bytecode dependency analysis alone.
 
+## Geographic and hydrologic computation
+
+- Mathematical extraction starts from a reproducible characterization baseline covering canonical identities, numerical fields, and qualification results. Structural changes preserve arithmetic order and physical status.
+- Generation orchestration coordinates cohesive stages; mathematical kernels own their algorithms. Primitive arrays remain data-oriented and each large buffer has a named owner and transfer/publication boundary.
+- Research evidence collection may consume approved computation contracts but cannot alter authoritative generation. Physical validation stays in runtime and qualification is distinct from successful execution.
+- New geographic and hydrologic production stages must enter compiled architecture discovery automatically. Performance-sensitive stage boundaries are reviewed for allocation and throughput cost.
+- Snapshot memory admission estimates all resident ownership classes and pending reservations, deduplicating shared snapshot instances. Capacity deferral remains retryable and is reconsidered when capacity opens.
+
 ## Architecture rule coverage
 
 `architectureCheck` checks direct and resolved production project dependencies, core source and compiled framework isolation, and root layout. The rule-by-rule status and missing verification are in [rule-matrix.md](rule-matrix.md). The matrix intentionally distinguishes enforceable checks from tests, manual review, and checks not run.

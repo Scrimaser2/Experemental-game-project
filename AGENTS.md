@@ -29,3 +29,12 @@
 - Runtime generations isolate obsolete requests; required and prefetch interests have distinct semantics, and consumers cannot silently invalidate each other's interests.
 - Resource accounting covers pending and resident ownership; unsupported geography remains explicitly restricted.
 - Architecture checks automatically discover new production classes in their declared package scopes.
+- Characterize deterministic geographic and hydrologic outputs before mathematical extraction; record source revision, configuration, seed, region, canonical identities, and compared physical fields.
+- Preserve canonical identities, arithmetic and traversal order, random consumption, and qualification semantics during structural generation changes.
+- Keep computational orchestration separate from mathematical kernels; introduce stage boundaries only at cohesive ownership contracts.
+- Give large primitive buffers an explicit owner, mutation scope, and publication/transfer boundary. Shared workspaces must have a narrow, named computational purpose.
+- Research evidence collection must not modify authoritative generation; production physical validation must run without research exporters or campaign code.
+- Automatically include every new geographic and hydrologic production stage in architecture verification, and exercise representative forbidden-dependency fixtures.
+- Evaluate allocation and throughput costs when adding abstractions to hot computational paths; retain primitive arrays and stable traversal where they are appropriate.
+- Estimate resource reservations across active, restricted, cached, completed-unpublished and in-flight ownership without counting shared snapshots twice.
+- Temporary capacity exhaustion must be represented as deferred work and reconsidered when capacity changes; only configuration-inadmissible work is a permanent admission failure.
