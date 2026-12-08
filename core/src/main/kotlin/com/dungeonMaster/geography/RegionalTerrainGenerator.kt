@@ -651,6 +651,9 @@ object RegionalTerrainGenerator {
         val repairResult = RegionalDrainageRepairCoordinator(routingInput, routingWorkspace)
             .repair(resolvedDrainage, fixed)
         resolvedDrainage = repairResult.drainage
+        // Lake-dependent routing and bounded repair are complete. Transfer route-owned state
+        // before diagnostics and snapshot publication; the workspace drops its mutable aliases.
+        val routingResult = routingWorkspace.publish(fixed, repairResult.diagnostic)
         val sharedProfileElevation = resolvedDrainage.conditionedElevationM.copyOf()
         spatialPorts.filter { it.destinationRegion == bounds.id }.sortedBy { it.crossingId }.forEach { port ->
             val shared = sharedBoundaryElevationByCrossing[port.crossingId] ?: return@forEach
@@ -1159,31 +1162,36 @@ object RegionalTerrainGenerator {
         return RegionalSnapshotAssembler().assemble(
             core = RegionalSnapshotCore(
                 status, bounds, cellSizeM, width, height, parentElevation, originalElevation,
-                drainage.conditionedElevationM, precipitation, losses, localRunoff, drainage,
-                mandatory.size, discrepancy, precomputedGraphIdentity ?: graphIdentity(graph), message
+                drainage.conditionedElevationM, precipitation, losses, routingResult.localRunoff, drainage,
+                routingResult.mandatoryDownstream.size, discrepancy,
+                precomputedGraphIdentity ?: graphIdentity(graph), message
             ),
             flows = RegionalSnapshotFlows(
-                inheritedRiverCells,
-                expectedByTerminal.keys.associateWith { cell -> drainage.accumulationM3PerYear.getOrElse(cell) { 0.0 } },
-                expectedByTerminal.toMap(),
+                routingResult.inheritedRiverCells,
+                routingResult.expectedByTerminal.keys.associateWith { cell ->
+                    drainage.accumulationM3PerYear.getOrElse(cell) { 0.0 }
+                },
+                routingResult.expectedByTerminal.toMap(),
                 regionParentCells.associateWith { parentToChild[it] },
-                imported.toMap(),
+                routingResult.imported.toMap(),
                 incomingTransfers.associate { it.id to it.annualVolumeM3 } +
                     transitSegments.associate { it.fromPortId to it.annualVolumeM3PerYear } + importedByPort,
-                expectedTerminalByAnchor.toMap(),
-                fixed.toMap(),
-                physicalSourceParentsByChild.indices.filter { physicalSourceParentsByChild[it].isNotEmpty() }
-                    .associateWith { physicalSourceParentsByChild[it].toSet() },
+                routingResult.expectedTerminalByAnchor.toMap(),
+                routingResult.fixedDownstream.toMap(),
+                routingResult.physicalSourceParentsByChild.indices
+                    .filter { routingResult.physicalSourceParentsByChild[it].isNotEmpty() }
+                    .associateWith { routingResult.physicalSourceParentsByChild[it].toSet() },
                 regionalPhysicalPorts,
                 actualByPort,
                 expectedByPort,
                 spatialContract,
-                transitPathCells.toSet(),
+                routingResult.transitPathCells.toSet(),
                 sharedBoundaryElevationByCrossing.toMap()
             ),
             adaptive = RegionalSnapshotAdaptive(
-                zoneAnchorByChild.copyOf(), expectedTerminalByChild.copyOf(), adaptivePatches.toList(),
-                adaptiveFlowPaths.toList(), typedAdaptiveConnectorRoutes.toList()
+                routingResult.zoneAnchorByChild.copyOf(), routingResult.expectedTerminalByChild.copyOf(),
+                routingResult.adaptivePatches.toList(), routingResult.adaptiveFlowPaths.toList(),
+                routingResult.typedAdaptiveConnectorRoutes.toList()
             ),
             lakes = RegionalSnapshotLakes(
                 lakeInflowByTerminalCell, lakeInflowByLake, regionalLakeGraph, refinedLakeFootprints,

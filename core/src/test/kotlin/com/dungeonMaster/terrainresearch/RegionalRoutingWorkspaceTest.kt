@@ -6,9 +6,44 @@ import com.dungeonMaster.geography.regionalstage.RegionalRoutingPortState
 import com.dungeonMaster.geography.regionalstage.RegionalRoutingSourceState
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertSame
+import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 
 class RegionalRoutingWorkspaceTest {
+    @Test
+    fun `publication transfers adopted buffers and retires workspace aliases`() {
+        val anchors = intArrayOf(0, 0, 2, 2)
+        val expected = intArrayOf(2, 2, 2, 2)
+        val runoff = doubleArrayOf(3.0, 0.0, 0.0, 0.0)
+        val terminals = linkedSetOf(2)
+        val mandatory = linkedMapOf(0 to 1)
+        val workspace = RegionalRoutingWorkspace(
+            RegionalRouteOwnershipState(anchors, expected, linkedMapOf(0 to 2), terminals),
+            RegionalRoutingSourceState(runoff, Array(4) { linkedSetOf() }, linkedMapOf(2 to 3.0), linkedMapOf()),
+            RegionalRoutingPortState(linkedMapOf("crossing" to 2), linkedMapOf("transfer" to 2))
+        )
+        workspace.mandatoryDownstream.putAll(mandatory)
+        workspace.inheritedRiverCells += 1
+        workspace.transitPathCells += 1
+
+        val result = workspace.publish(fixedDownstream = mandatory, repairDiagnostic = "candidate unavailable")
+
+        assertSame(anchors, result.zoneAnchorByChild)
+        assertSame(expected, result.expectedTerminalByChild)
+        assertSame(runoff, result.localRunoff)
+        assertSame(terminals, result.terminals)
+        assertEquals(mapOf(0 to 1), result.mandatoryDownstream)
+        assertEquals(setOf(1), result.inheritedRiverCells)
+        assertEquals(setOf(1), result.transitPathCells)
+        assertEquals("candidate unavailable", result.drainageRepairDiagnostic)
+        assertThrows(IllegalStateException::class.java) { workspace.mandatoryDownstream }
+        assertThrows(IllegalStateException::class.java) { workspace.zoneAnchorByChild }
+        assertThrows(IllegalStateException::class.java) {
+            workspace.relocateTransitPort("crossing", 2, 3, 1.0, entry = false)
+        }
+        assertEquals(intArrayOf(0, 0, 2, 2).toList(), result.zoneAnchorByChild.toList())
+    }
+
     @Test
     fun `workspace adopts routing buffers and relocates transit state together`() {
         val anchors = intArrayOf(0, 0, 2, 2)
