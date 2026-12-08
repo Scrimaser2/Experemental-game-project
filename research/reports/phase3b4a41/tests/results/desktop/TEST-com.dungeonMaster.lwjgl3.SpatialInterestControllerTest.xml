@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.lwjgl3.SpatialInterestControllerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-08T08:16:43.284Z" hostname="MacBook-Pro.local" time="0.051">
+  <properties/>
+  <testcase name="rapid observer movement publishes every crossed chunk once()" classname="com.dungeonMaster.lwjgl3.SpatialInterestControllerTest" time="0.033"/>
+  <testcase name="only authoritative chunk-boundary movement republishes interest()" classname="com.dungeonMaster.lwjgl3.SpatialInterestControllerTest" time="0.003"/>
+  <testcase name="failed manager submission remains retryable and runtime replacement invalidates center()" classname="com.dungeonMaster.lwjgl3.SpatialInterestControllerTest" time="0.004"/>
+  <testcase name="stationary observer publishes once after runtime accepts interest()" classname="com.dungeonMaster.lwjgl3.SpatialInterestControllerTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

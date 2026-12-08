@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.Phase3A4d1AcceptanceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T08:12:52.287Z" hostname="MacBook-Pro.local" time="89.294">
+  <properties/>
+  <testcase name="case D reports actual adjacent regional boundary evidence without qualifying the seam()" classname="com.dungeonMaster.terrainresearch.Phase3A4d1AcceptanceTest" time="5.505"/>
+  <testcase name="case B preserves canonical river crossing position and provenance()" classname="com.dungeonMaster.terrainresearch.Phase3A4d1AcceptanceTest" time="1.172"/>
+  <testcase name="case C preserves adaptive node identity position and elevation()" classname="com.dungeonMaster.terrainresearch.Phase3A4d1AcceptanceTest" time="1.582"/>
+  <testcase name="case F propagates known unsatisfied source status()" classname="com.dungeonMaster.terrainresearch.Phase3A4d1AcceptanceTest" time="69.879"/>
+  <testcase name="case E filters lake features to actual regional footprint and leaves shoreline unsupported()" classname="com.dungeonMaster.terrainresearch.Phase3A4d1AcceptanceTest" time="11.133"/>
+  <system-out><![CDATA[PHASE3A4D1_CASE_D west_status=PASS east_status=UNSATISFIED_CONSTRAINTS coordinate_agreement=true sample_agreement=true common_crossings=0 source_seam_qualified=false
+PHASE3A4D1_CASE_C status=PASS adaptive_nodes=0 route_vertices=0 source_typed_routes=0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

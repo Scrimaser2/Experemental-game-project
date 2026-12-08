@@ -1,0 +1,2 @@
+requests,hits,misses,generations,evictions,current_entries,capacity,dependency_regions_generated
+3,1,2,2,0,2,8,2

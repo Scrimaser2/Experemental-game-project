@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RuntimeRegionalTerrainProviderTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-08T08:15:51.375Z" hostname="MacBook-Pro.local" time="1.174">
+  <properties/>
+  <testcase name="explicit invalidation removes only the requested cached region()" classname="com.dungeonMaster.terrainresearch.RuntimeRegionalTerrainProviderTest" time="0.713"/>
+  <testcase name="bounded provider reuses immutable region state and regenerates deterministically after eviction()" classname="com.dungeonMaster.terrainresearch.RuntimeRegionalTerrainProviderTest" time="0.4"/>
+  <testcase name="regional cache identity includes world configuration and authoritative graph inputs()" classname="com.dungeonMaster.terrainresearch.RuntimeRegionalTerrainProviderTest" time="0.021"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

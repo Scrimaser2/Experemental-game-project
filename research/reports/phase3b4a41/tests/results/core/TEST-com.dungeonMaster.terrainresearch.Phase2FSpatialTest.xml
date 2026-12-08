@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.Phase2FSpatialTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-08T08:12:52.267Z" hostname="MacBook-Pro.local" time="0.019">
+  <properties/>
+  <testcase name="identicalFieldsAndLegacyEndpoints()" classname="com.dungeonMaster.terrainresearch.Phase2FSpatialTest" time="0.005"/>
+  <testcase name="unreachableAndPhysicalRouteCost()" classname="com.dungeonMaster.terrainresearch.Phase2FSpatialTest" time="0.0"/>
+  <testcase name="crossingCandidatesAndIslandPreservation()" classname="com.dungeonMaster.terrainresearch.Phase2FSpatialTest" time="0.002"/>
+  <testcase name="areaResamplingAndTopologyEvents()" classname="com.dungeonMaster.terrainresearch.Phase2FSpatialTest" time="0.002"/>
+  <testcase name="samePhysicalLakeAtDifferentRasterResolutionsHasFullCoverageAgreement()" classname="com.dungeonMaster.terrainresearch.Phase2FSpatialTest" time="0.0"/>
+  <testcase name="lakeSplitMergeAndCatchmentOverlapRemainManyToMany()" classname="com.dungeonMaster.terrainresearch.Phase2FSpatialTest" time="0.0"/>
+  <testcase name="physicalTraversalReportsBarrierAndRiverCrossing()" classname="com.dungeonMaster.terrainresearch.Phase2FSpatialTest" time="0.002"/>
+  <testcase name="shiftedRiverDistanceIsPhysical()" classname="com.dungeonMaster.terrainresearch.Phase2FSpatialTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

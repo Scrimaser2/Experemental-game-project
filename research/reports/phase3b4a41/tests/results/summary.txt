@@ -1,0 +1,6 @@
+:core:test 196 tests, 0 failures, 0 errors, 0 skipped.
+:rendering:test 29 tests, 0 failures, 0 errors, 0 skipped.
+:lwjgl3:test 30 tests, 0 failures, 0 errors, 0 skipped.
+:core:researchTest 84 tests, 0 failures, 0 errors, 0 skipped.
+:android:compileDebugKotlin PASS (SDK XML v4 compatibility warning).
+architectureCheck PASS.

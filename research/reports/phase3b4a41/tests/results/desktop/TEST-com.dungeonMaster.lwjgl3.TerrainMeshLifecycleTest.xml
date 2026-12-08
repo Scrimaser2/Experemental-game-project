@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.lwjgl3.TerrainMeshLifecycleTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-08T08:16:43.442Z" hostname="MacBook-Pro.local" time="0.328">
+  <properties/>
+  <testcase name="teleportInvalidatesQueuedOldEpochAndOnlyFarCandidateBecomesResident()" classname="com.dungeonMaster.lwjgl3.TerrainMeshLifecycleTest" time="0.149"/>
+  <testcase name="replacingSchedulerDiscardsOldUploadWorkAndRetiresOldRuntimeResources()" classname="com.dungeonMaster.lwjgl3.TerrainMeshLifecycleTest" time="0.019"/>
+  <testcase name="deferredAdmissionDoesNotStarveAnAdmissiblePeerAndLaterMakesProgress()" classname="com.dungeonMaster.lwjgl3.TerrainMeshLifecycleTest" time="0.021"/>
+  <testcase name="surfaceRegistryInvalidatesSameCoordinateWhenWorldContentOrConfigurationChanges()" classname="com.dungeonMaster.lwjgl3.TerrainMeshLifecycleTest" time="0.024"/>
+  <testcase name="persistentMeshFailureIsNotRebuiltAfterChunkDeactivationAndReactivation()" classname="com.dungeonMaster.lwjgl3.TerrainMeshLifecycleTest" time="0.038"/>
+  <testcase name="invalidGpuMeshDataBecomesTerminalWithoutRetryingTheSameRequest()" classname="com.dungeonMaster.lwjgl3.TerrainMeshLifecycleTest" time="0.02"/>
+  <testcase name="rapidLodOscillationReusesSnapshotAndLeavesOneCurrentGpuResource()" classname="com.dungeonMaster.lwjgl3.TerrainMeshLifecycleTest" time="0.03"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

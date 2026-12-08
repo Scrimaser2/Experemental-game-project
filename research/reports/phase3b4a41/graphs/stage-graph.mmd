@@ -1,0 +1,13 @@
+flowchart TD
+  R[RegionalTerrainGenerator.generate] --> E[RegionalElevationFieldBuilder]
+  R --> B[RegionalBoundaryPreparation]
+  B --> M[Parent/child anchor mapping in generator]
+  M --> S[RegionalSourceAllocation]
+  S --> P[Adaptive/transit routing still in generator]
+  P --> D[RegionalDrainageResolver]
+  D --> H[Lake spillway/shoreline orchestration still in generator]
+  H --> G[RegionalLakeGraphAssembly]
+  D --> W[RegionalWaterAccounting]
+  G --> Q[RegionalQualification]
+  W --> Q
+  Q --> A[RegionalSnapshotAssembler]

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-08T08:14:21.834Z" hostname="MacBook-Pro.local" time="86.561">
+  <properties/>
+  <testcase name="lake 114 alternative deterministic wet selections are independently measured()" classname="com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest" time="68.014"/>
+  <testcase name="compatible existing corridor is reused without changing its destination()" classname="com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest" time="0.008"/>
+  <testcase name="real region generation binds terrain inventory to authoritative graph()" classname="com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest" time="5.804"/>
+  <testcase name="conflict aware pathfinding finds a valid corridor around an unrelated catchment()" classname="com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest" time="0.03"/>
+  <testcase name="real lake terrain threshold matches its footprint after bounded reconciliation()" classname="com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest" time="6.549"/>
+  <testcase name="seed 24301 lake free region characterization fingerprint()" classname="com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest" time="4.906"/>
+  <testcase name="conflict aware search distinguishes exhausted budget from impossible corridor()" classname="com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest" time="0.005"/>
+  <testcase name="bounded route planner reroutes an earlier corridor when a second route needs its choke cell()" classname="com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest" time="0.011"/>
+  <testcase name="seed 285101 routes local source and imported transit to separate authoritative outlets()" classname="com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest" time="1.153"/>
+  <testcase name="constrained path preserves separate outlets and permits compatible confluence()" classname="com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest" time="0.01"/>
+  <system-out><![CDATA[LAKE114_SELECTION strategy=LOWEST_TERRAIN wet=428 flood=51408 outside=50980 areaError=1.9915732758620685E8 bound=7265028.973769695 budgetFailures=0 boundary=556
+LAKE114_SELECTION strategy=DEEPEST_INTERIOR wet=428 flood=428 outside=0 areaError=16702.58620684035 bound=657999.9870578911 budgetFailures=0 boundary=31
+LAKE114_SELECTION strategy=AVOID_LOW_EXTERNAL_NEIGHBORS wet=428 flood=428 outside=0 areaError=16702.58620684035 bound=878970.8561786872 budgetFailures=0 boundary=30
+REGIONAL_CHARACTERIZATION_SHA256=8c543d98f23e6cbbde42653bdff88f1cc51800889165104c1ae7d1e093dc7bcd REGION=0,0 STATUS=PASS
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

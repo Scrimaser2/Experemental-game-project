@@ -1,0 +1,5 @@
+:core:detektMain: FAIL with 131 configured main-source issues.
+No issues in com.dungeonMaster.geography.regionalstage classes.
+RegionalTerrainGenerator.generate: CognitiveComplexity 1123; CyclomaticComplexity 787; LongMethod 1483.
+./gradlew check: FAIL at :core:detekt with 277 configured repository-wide issues.
+No thresholds, suppressions or baselines were weakened.

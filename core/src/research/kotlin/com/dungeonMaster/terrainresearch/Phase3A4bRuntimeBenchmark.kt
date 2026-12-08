@@ -60,6 +60,7 @@ object Phase3A4bRuntimeBenchmark {
         val profiles = linkedMapOf<Pair<String, String>, MutableList<Sample>>()
         val resultByKey = mutableMapOf<Pair<String, String>, RegionalTerrainResult>()
         val regionalStages = linkedMapOf<Triple<String, String, String>, MutableList<Long>>()
+        val fieldHashRows = mutableListOf("case,seed,region,mode,sample,component,sha256")
         cases.forEach { case ->
             val prepared = seeds.getValue(case.seed)
             val bounds = prepared.partition.ownership.bounds.firstOrNull { it.id == case.region }
@@ -94,7 +95,11 @@ object Phase3A4bRuntimeBenchmark {
                     }
                     val fingerprint = TerrainHierarchyPhase3A2bReplay.regionalStateFingerprint(
                         value, case.seed, config, regionalConfig
-                    ).sha256
+                    )
+                    fingerprint.components.toSortedMap().forEach { (component, hash) ->
+                        fieldHashRows += listOf(case.name, case.seed, csv(case.region.toString()), mode,
+                            sampleIndex.toString(), component, hash).joinToString(",")
+                    }
                     val resultKey = case.name to mode
                     val prior = resultByKey.putIfAbsent(resultKey, value)
                     if (prior != null) requireEquivalent(prior, value, case.name)
@@ -144,6 +149,7 @@ object Phase3A4bRuntimeBenchmark {
         } }
         val exportStats = exportWriter.statistics()
         File(output, "setup-stages.csv").writeText(stageRows.joinToString("\n", postfix = "\n"))
+        File(output, "field-hashes.csv").writeText(fieldHashRows.joinToString("\n", postfix = "\n"))
         val regionalStageRows = mutableListOf("case,mode,stage,samples,median_ms,p95_ms,max_ms")
         regionalStages.forEach { (key, values) ->
             val sorted = values.sorted()

@@ -1,0 +1,156 @@
+buildscript {
+  repositories {
+    mavenCentral()
+    gradlePluginPortal()
+    mavenLocal()
+    google()
+    maven { url = 'https://central.sonatype.com/repository/maven-snapshots/' }
+  }
+  dependencies {
+    classpath "com.android.tools.build:gradle:8.9.3"
+    classpath "io.freefair.gradle:lombok-plugin:9.5.0"
+    classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion"
+    classpath "dev.detekt:detekt-gradle-plugin:2.0.0-alpha.3"
+
+  }
+}
+
+allprojects {
+  apply plugin: 'eclipse'
+  apply plugin: 'idea'
+
+  // This allows you to "Build and run using IntelliJ IDEA", an option in IDEA's Settings.
+  idea {
+    module {
+      outputDir = file('build/classes/java/main')
+      testOutputDir = file('build/classes/java/test')
+    }
+  }
+}
+
+configure(subprojects - project(':android')) {
+  apply plugin: 'java-library'
+  apply plugin: 'kotlin'
+  apply plugin: 'io.freefair.lombok'
+  apply plugin: 'dev.detekt'
+  java.sourceCompatibility = 11
+
+  // From https://lyze.dev/2021/04/29/libGDX-Internal-Assets-List/
+  // The article can be helpful when using assets.txt in your project.
+  tasks.register('generateAssetList') {
+    inputs.dir("${project.rootDir}/assets/")
+    // projectFolder/assets
+    File assetsFolder = new File("${project.rootDir}/assets/")
+    // projectFolder/assets/assets.txt
+    File assetsFile = new File(assetsFolder, "assets.txt")
+    // delete that file in case we've already created it
+    assetsFile.delete()
+
+    // iterate through all files inside that folder
+    // convert it to a relative path
+    // and append it to the file assets.txt
+    fileTree(assetsFolder).collect { assetsFolder.relativePath(it) }.sort().each {
+      assetsFile.append(it + "\n")
+    }
+  }
+  processResources.dependsOn 'generateAssetList'
+
+  compileJava {
+    options.incremental = true
+  }
+  compileKotlin.compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+  compileTestKotlin.compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+
+  detekt {
+    toolVersion = '2.0.0-alpha.3'
+    source = files('src/main/kotlin', 'src/main/java', 'src/research/kotlin', 'src/research/java')
+    config.setFrom(rootProject.file('docs/architecture/detekt.yml'))
+    baseline = file('detekt-baseline.xml')
+    buildUponDefaultConfig = true
+    ignoreFailures = false
+  }
+  tasks.matching { it.name == 'check' }.configureEach { dependsOn tasks.named('detekt') }
+
+}
+
+subprojects {
+  version = "$projectVersion"
+  ext.appName = 'Dungeon master'
+  repositories {
+    mavenCentral()
+    // You may want to remove the following line if you have errors downloading dependencies.
+    mavenLocal()
+    maven { url = 'https://central.sonatype.com/repository/maven-snapshots/' }
+    maven { url = 'https://jitpack.io' }
+  }
+}
+
+eclipse.project.name = 'Dungeon master' + '-parent'
+
+tasks.register('architectureCheck') {
+  group = 'verification'
+  description = 'Checks module direction, framework isolation, and repository layout.'
+  dependsOn ':core:classes', ':core:spatialStreamingArchitectureCheck'
+  doLast {
+    def allowed = [core: [], rendering: ['core'], research: ['core', 'rendering'], lwjgl3: ['core', 'rendering'], android: ['core', 'rendering']]
+    allowed.each { name, targets ->
+      def project = project(":" + name)
+      def productionConfigurations = project.configurations.findAll { configuration ->
+        configuration.name in ['compileClasspath', 'runtimeClasspath', 'debugCompileClasspath', 'releaseCompileClasspath',
+                               'debugRuntimeClasspath', 'releaseRuntimeClasspath']
+      }
+      if (productionConfigurations.isEmpty()) throw new GradleException("ARCH-019 no production classpath found for :${name}")
+      def edges = productionConfigurations.collectMany { configuration ->
+        configuration.allDependencies.withType(ProjectDependency).collect { dependency -> dependency.path.replace(':', '') }
+      }.unique()
+      def invalid = edges.findAll { !targets.contains(it) }
+      if (invalid) throw new GradleException("ARCH-019 forbidden :${name} project dependencies: ${invalid}; allowed ${targets}")
+      def resolvedProjects = productionConfigurations.collectMany { configuration ->
+        configuration.incoming.resolutionResult.allComponents.collect { component ->
+          component.id instanceof org.gradle.api.artifacts.component.ProjectComponentIdentifier && component.id.projectPath != project.path ? component.id.projectPath.replace(':', '') : null
+        }
+      }.findAll { it }.unique()
+      def forbiddenResolved = resolvedProjects.findAll { !targets.contains(it) }
+      if (forbiddenResolved) throw new GradleException("ARCH-019 forbidden transitive :${name} project components: ${forbiddenResolved}; allowed ${targets}")
+    }
+    def coreSources = (fileTree('core/src/main') { include '**/*.kt', '**/*.java' }.files +
+        fileTree('core/src/research') { include '**/*.kt', '**/*.java' }.files).toSet()
+    if (coreSources.isEmpty()) throw new GradleException('ARCH-002 analysis scope is empty')
+    def coreProject = project(':core')
+    def coreConfigurations = ['compileClasspath', 'runtimeClasspath'].collect { coreProject.configurations.getByName(it) }
+    def coreArtifacts = coreConfigurations.collectMany { it.incoming.artifacts.artifacts }.unique { it.file }
+    def graphicsLibraries = coreArtifacts.findAll { artifact ->
+      def id = artifact.id.componentIdentifier
+      id instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier &&
+          (id.group == 'com.badlogicgames.gdx' || id.group.startsWith('org.lwjgl'))
+    }.collect { it.id.componentIdentifier.displayName }.unique()
+    def graphicsClasses = coreArtifacts.findAll { it.file.name.endsWith('.jar') }.findAll { artifact ->
+      def entries = zipTree(artifact.file).matching {
+        include 'com/badlogic/gdx/**', 'org/lwjgl/**', '**/com/badlogic/gdx/**', '**/org/lwjgl/**'
+      }.files
+      !entries.isEmpty()
+    }.collect { it.id.componentIdentifier.displayName }.unique()
+    if (graphicsLibraries || graphicsClasses) throw new GradleException("ARCH-016 forbidden graphics artifacts on core compile/runtime classpaths: modules=${graphicsLibraries}, class entries=${graphicsClasses}")
+    def forbidden = ~/com\.badlogic\.gdx|org\.lwjgl|com\.dungeonMaster\.(lwjgl3|rendering|Main|MenuScreen|WorldMapScreen)/
+    def violations = coreSources.findAll { it.text =~ forbidden }
+    if (violations) throw new GradleException('ARCH-002/016 forbidden framework or presentation references in core: ' + violations.collect { rootDir.toPath().relativize(it.toPath()) })
+    def coreClasses = fileTree('core/build/classes') { include '**/*.class' }.files
+    def bytecodeViolations = coreClasses.findAll { classFile ->
+      def constantPoolText = new String(classFile.bytes, java.nio.charset.StandardCharsets.ISO_8859_1)
+      constantPoolText.contains('com/badlogic/gdx/') || constantPoolText.contains('org/lwjgl/') ||
+          constantPoolText.contains('com/dungeonMaster/lwjgl3/') || constantPoolText.contains('com/dungeonMaster/rendering/')
+    }
+    if (bytecodeViolations) throw new GradleException('ARCH-017 forbidden framework/presentation symbols in core bytecode: ' + bytecodeViolations.collect { rootDir.toPath().relativize(it.toPath()) })
+    def topAllowed = ['.git', '.gradle', '.idea', '.kotlin', '.editorconfig', '.gitattributes', '.gitignore', 'AGENTS.md', 'README.md', 'android', 'assets', 'build', 'build.gradle', 'core', 'docs', 'gradle', 'gradle.properties', 'gradlew', 'gradlew.bat', 'local.properties', 'lwjgl3', 'rendering', 'research', 'settings.gradle', 'tools'] as Set
+    def misplaced = rootDir.listFiles().findAll { !topAllowed.contains(it.name) && it.name != '.DS_Store' }
+    if (misplaced) throw new GradleException('ARCH-022 unclassified repository root entries: ' + misplaced*.name)
+    println "ARCH-002/016/017: ${coreSources.size()} core main+research source files and ${coreClasses.size()} compiled class files scanned; full resolved compile/runtime classpaths and JAR entries have no graphics dependencies."
+    println 'ARCH-019: direct and resolved project components on JVM and Android production compile/runtime classpaths match the declared module direction.'
+    println 'ARCH-022: repository root entries match the layout policy.'
+    println 'ARCH-001..025: per-rule status, executable evidence, and known gaps are recorded in docs/architecture/rule-matrix.md.'
+  }
+}
+
+subprojects { p ->
+  p.tasks.matching { it.name == 'check' }.configureEach { dependsOn rootProject.tasks.named('architectureCheck') }
+}

@@ -1,0 +1,3 @@
+Compiled ForbiddenStageFixture.java in the regional-stage package. jdeps reported:
+com.dungeonMaster.geography.regionalstage.fixture.ForbiddenStageFixture -> com.dungeonMaster.terrainresearch.ResearchArtifactPolicy research
+The architecture task required and observed this forbidden dependency row.

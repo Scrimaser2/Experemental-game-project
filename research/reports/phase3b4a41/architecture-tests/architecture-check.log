@@ -1,0 +1,8 @@
+Command: ./gradlew architectureCheck --no-daemon --console plain
+Result: PASS
+regionalGeneration scope: discovered 19 fully qualified JVM classes
+negative fixture: forbidden research dependency detected
+other analyzed class counts: spatial 74; streaming 36; regionalProvider 2; canonicalTerrain 21
+ARCH-002/016/017: 80 core source files and 613 compiled classes scanned
+ARCH-019 project direction: PASS
+ARCH-022 repository layout: PASS

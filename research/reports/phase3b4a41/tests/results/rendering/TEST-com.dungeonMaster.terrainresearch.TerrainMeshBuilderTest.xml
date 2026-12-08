@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.TerrainMeshBuilderTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-08T08:12:17.215Z" hostname="MacBook-Pro.local" time="0.055">
+  <properties/>
+  <testcase name="flat surface has finite upward normals and invalid dimensions are rejected()" classname="com.dungeonMaster.terrainresearch.TerrainMeshBuilderTest" time="0.004"/>
+  <testcase name="rendering adapter preserves terrain restriction()" classname="com.dungeonMaster.terrainresearch.TerrainMeshBuilderTest" time="0.002"/>
+  <testcase name="LOD creates deterministic indexed surfaces with upward normals and partial terminal intervals()" classname="com.dungeonMaster.terrainresearch.TerrainMeshBuilderTest" time="0.02"/>
+  <testcase name="LOD selector has hysteresis around threshold()" classname="com.dungeonMaster.terrainresearch.TerrainMeshBuilderTest" time="0.001"/>
+  <testcase name="all LOD meshes retain identical full boundaries and exact footprint coverage()" classname="com.dungeonMaster.terrainresearch.TerrainMeshBuilderTest" time="0.013"/>
+  <testcase name="camera-relative conversion preserves precision near world edge()" classname="com.dungeonMaster.terrainresearch.TerrainMeshBuilderTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

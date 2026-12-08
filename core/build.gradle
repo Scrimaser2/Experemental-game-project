@@ -57,7 +57,7 @@ check.dependsOn researchTest
 tasks.register('spatialStreamingArchitectureCheck') {
   group = 'verification'
   description = 'Automatically analyzes compiled spatial and streaming production scopes with jdeps.'
-  dependsOn tasks.named('classes')
+  dependsOn tasks.named('classes'), tasks.named('researchClasses')
   doLast {
     def jdeps = new File(System.getProperty('java.home'), 'bin/jdeps').absolutePath
     def classpath = sourceSets.main.runtimeClasspath.asPath
@@ -65,7 +65,8 @@ tasks.register('spatialStreamingArchitectureCheck') {
       spatial: 'com/dungeonMaster/spatial',
       streaming: 'com/dungeonMaster/runtime/streaming',
       regionalProvider: 'com/dungeonMaster/runtime/terrain',
-      canonicalTerrain: 'com/dungeonMaster/terrain'
+      canonicalTerrain: 'com/dungeonMaster/terrain',
+      regionalGeneration: 'com/dungeonMaster/geography/regionalstage'
     ]
     def analyzed = [:]
     scopes.each { label, packagePath ->
@@ -79,7 +80,8 @@ tasks.register('spatialStreamingArchitectureCheck') {
       spatial: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
       streaming: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
       regionalProvider: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
-      canonicalTerrain: ~/^(com\.dungeonMaster\.(rendering|lwjgl3)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/
+      canonicalTerrain: ~/^(com\.dungeonMaster\.(rendering|lwjgl3)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
+      regionalGeneration: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/
     ]
     def violations = []
     analyzed.each { label, files ->
@@ -95,6 +97,34 @@ tasks.register('spatialStreamingArchitectureCheck') {
       }
     }
     if (violations) throw new GradleException('ARCH-SPATIAL forbidden bytecode dependency paths:\n' + violations.unique().join('\n'))
+
+    // Compile an isolated deliberately forbidden regional stage and run it through the same
+    // jdeps package rule. This proves the newly discovered regional scope detects research coupling.
+    def fixtureRoot = layout.buildDirectory.dir('tmp/regional-architecture-negative').get().asFile
+    def fixtureSource = new File(fixtureRoot, 'src/com/dungeonMaster/geography/regionalstage/fixture/ForbiddenStageFixture.java')
+    def fixtureClasses = new File(fixtureRoot, 'classes')
+    fixtureSource.parentFile.mkdirs()
+    fixtureClasses.mkdirs()
+    fixtureSource.text = '''package com.dungeonMaster.geography.regionalstage.fixture;
+public final class ForbiddenStageFixture {
+  public com.dungeonMaster.terrainresearch.ResearchArtifactPolicy policy;
+}
+'''
+    def compiler = javax.tools.ToolProvider.systemJavaCompiler
+    if (compiler == null) throw new GradleException('ARCH-SPATIAL regionalGeneration negative fixture requires a JDK compiler')
+    def compileResult = compiler.run(null, null, null, '-classpath', sourceSets.research.runtimeClasspath.asPath,
+        '-d', fixtureClasses.absolutePath, fixtureSource.absolutePath)
+    if (compileResult != 0) throw new GradleException("ARCH-SPATIAL regionalGeneration negative fixture did not compile: ${compileResult}")
+    def fixtureClass = new File(fixtureClasses, 'com/dungeonMaster/geography/regionalstage/fixture/ForbiddenStageFixture.class')
+    def fixtureProcess = new ProcessBuilder([jdeps, '--multi-release', 'base', '-verbose:class', '-filter:none',
+        '--class-path', sourceSets.research.runtimeClasspath.asPath, fixtureClass.absolutePath]).redirectErrorStream(true).start()
+    def fixtureOutput = fixtureProcess.inputStream.getText('UTF-8')
+    if (fixtureProcess.waitFor() != 0) throw new GradleException("ARCH-SPATIAL regionalGeneration fixture analysis failed: ${fixtureOutput}")
+    def fixtureDetected = fixtureOutput.readLines().any { line ->
+      line.contains(' -> com.dungeonMaster.terrainresearch.')
+    }
+    if (!fixtureDetected) throw new GradleException("ARCH-SPATIAL regionalGeneration negative fixture was not detected: ${fixtureOutput}")
+    println 'ARCH-SPATIAL regionalGeneration: forbidden research dependency negative fixture detected.'
     analyzed.each { label, files -> println "ARCH-SPATIAL ${label}: analyzed ${files.size()} fully qualified production JVM classes." }
     println 'ARCH-SPATIAL: framework, renderer, and research dependency rules passed for discovered production scopes.'
   }
