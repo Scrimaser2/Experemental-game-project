@@ -1,0 +1,15 @@
+# Routing function dependency map
+
+| Former responsibility | Explicit inputs / immutable reads | Mutable reads and writes | Owner after extraction | Failure behavior |
+|---|---|---|---|---|
+| `findConflictAwarePath` | `RegionalRoutingInput` geometry, terrain, conditioning reference | Reads workspace terminals and mandatory edges; records search diagnostics | `RegionalConflictAwarePathSearch` + existing `ConflictAwareRegionalRouter` kernel | Null path, with budget exhaustion distinguished in workspace diagnostics. |
+| `tryAdaptiveTransit` | Transit segment and canonical port IDs; source terms and spatial port | Reads/writes runoff, source-parent sets, imported volume, patches, adaptive paths and mandatory local route | `RegionalAdaptiveTransitResolver` | Returns null for eligibility/no-route; mutation occurs only when a valid route is applied. |
+| `tryTypedAdaptiveTransit` | Segment, port, input geometry/terrain, destination child | Reads source ownership and imports; writes typed routes, port entry/path and transit cells | `RegionalTypedTransitResolver` | Null on absent/ineligible route; existing bounded fallback order remains. |
+| `connectPath` | Start/end/destination/label | Reads expected destinations and anchors; writes mandatory edges and relaxed route assignments | `RegionalRouteEmbedder` | Exposes a conflict message; incoming typed fallback can be applied, failed, or deferred. |
+| `relocateTransitPort` | Canonical port, old cell, destination and volume | Changes imported/expected volume, terminal membership and crossing assignment together | `RegionalTransitPortRelocator` + workspace mutation | Null when no candidate; unsuccessful relocation leaves assignment and flow state unchanged. |
+| `embeddedDestination` | Start child | Reads mandatory downstream and terminals | `RegionalRoutingWorkspace.embeddedDestination` | Returns null when no terminal is reached or a cycle is observed. |
+| `resolvedTerminal` | Start child and resolved downstream array | Read-only traversal; repair changes source and route state separately | `RegionalResolvedTerminalResolver` | Returns `-1` on invalid path/cycle. |
+| Parent D8/collapsed-anchor embedding | Parent receiver graph, ownership, terminal expectations | Writes mandatory edges, assignments and parent terminal relocation | `RegionalParentRouteEmbedder`, `RegionalCollapsedAnchorEmbedder` | Preserves prior conflict reporting and deterministic fallback order. |
+| Local-source repair | Resolved drainage, fixed downstream edges | Up to 16 attempts; moves source volume/parents and appends typed connector, then resolves drainage | `RegionalDrainageRepairCoordinator` | Stops on no candidate, failed fine route, or non-PASS drainage; no new rollback semantics. |
+
+Mutable inputs are limited to routing-owned source and port state needed by legacy coordinated mutation. Terrain, ownership, receiver graph, precipitation/loss terms, and spatial ports are borrowed read-only by the workspace consumers. The full source snapshot is included for review.

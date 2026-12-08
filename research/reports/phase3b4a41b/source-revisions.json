@@ -1,0 +1,271 @@
+{
+  "historical_reference": "b0183f0247eba6f4d79bfb5b78b6c65695070eae",
+  "current_phase_baseline": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+  "candidate_source": "225387939ac40d6a95321e5d8b4088a786a26f89",
+  "verified_source_snapshots": [
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalDrainageRepairCoordinator.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalDrainageRepairCoordinator.kt",
+      "sha256": "0619cd697447454a88fbec5c97e17907f88dfcdeea0aa4a681b188e40758750b"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRouteEmbedder.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRouteEmbedder.kt",
+      "sha256": "bac85a43a73936a6c23ac31c0b5c0deb1c1a48a523081462802dead7f0f75034"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalBoundaryPreparation.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalBoundaryPreparation.kt",
+      "sha256": "960a63dd7ece7bd67104d43ed287dd9bdb9b1c6cab95dab51f450e903e18d362"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalLakeGraphAssembly.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalLakeGraphAssembly.kt",
+      "sha256": "fc7e3cffe240cb0fdd3553f50406442030fac68a209b9fe8145620bc180f407a"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalFineEdgeBarrierBuilder.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalFineEdgeBarrierBuilder.kt",
+      "sha256": "0ac11c7717e8eb88ac7f0d854ff64093b02e1ffb4817245d18f8e2673a2c0f4f"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalConflictAwarePathSearch.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalConflictAwarePathSearch.kt",
+      "sha256": "de89902bc188080c689df714886c48a7a1ff468a3030566dab1b9f3a87b6fa7d"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalSourceAllocation.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalSourceAllocation.kt",
+      "sha256": "ea406ae78ecc6488f58aa71a4b90553250cc7df5b4c4cbccadd110f843025b5c"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace.kt",
+      "sha256": "4a2780fd2cbaa19600306c648db9234dcac26b29e305a9f33c036475381a0e1f"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTransitPortRelocator.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTransitPortRelocator.kt",
+      "sha256": "727facb87e1e20fc5e56154ccb45b0a51dfb0a52b9825d275907f24c9810d314"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTransitRoutingCoordinator.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTransitRoutingCoordinator.kt",
+      "sha256": "c43484b57ea1d2935f6802321a90b1e831b4338639807cdf96ecc43a0a35507c"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalWaterAccounting.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalWaterAccounting.kt",
+      "sha256": "5658fd51bb010921503e6e92d9124de96988c7cb4a94ee9165d28336e78d0bee"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRoutingInput.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRoutingInput.kt",
+      "sha256": "330e0ace79bc4c87e0b987d70693231bc60d0f7fdcc192d89b71306c39b31160"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalResolvedTerminalResolver.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalResolvedTerminalResolver.kt",
+      "sha256": "daf555d9843b8f7d0c93ca5d11dd838f2c369913c6987dec303fb57e426cd9c5"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTypedTransitResolver.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTypedTransitResolver.kt",
+      "sha256": "99987632be2059016485a38044bba786d987fe083f0cdad147d1e098e39f358e"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalSnapshotAssembler.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalSnapshotAssembler.kt",
+      "sha256": "e7b2ba4c89ca30a47bb25758ba594881e60668be377c1095fb9dd9056e6db6bb"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalCollapsedAnchorEmbedder.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalCollapsedAnchorEmbedder.kt",
+      "sha256": "575dc521f336cfe69ba9038cf7e5e043e383bc37da384ad51c6b31f2acc36642"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/ConflictAwareRegionalRouter.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/ConflictAwareRegionalRouter.kt",
+      "sha256": "12591ebc2d8f80efad3f9e21b690651dcb10508943bd5e1dad63cd9accf73c08"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalParentRouteEmbedder.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalParentRouteEmbedder.kt",
+      "sha256": "3b00c300b8b116c2b0903b01bb717338de8efa504511b454d64c87e422f2e840"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalIncomingPortConnector.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalIncomingPortConnector.kt",
+      "sha256": "629f8e6446d1ff2c973be67c2f2a8ed2a973ac2e7924371bce5ee0f180193e7a"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTransitSegmentRouter.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTransitSegmentRouter.kt",
+      "sha256": "40164de40679bb67c9da4ef59f1138e679719775d30f223f9bc4d493bd8b8024"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalAdaptiveTransitResolver.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalAdaptiveTransitResolver.kt",
+      "sha256": "121482e998d56bbccf6364213d6918bfa5dd0daca481d3819f7e203ea5253f18"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRouteLineBuilder.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRouteLineBuilder.kt",
+      "sha256": "c10c0c4c8b262d7ec9e5b7e4d01f3bbd8109f60a979ac2075b0ee46ca68427ba"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalQualification.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalQualification.kt",
+      "sha256": "badfabbd7ec478a65873591d88b25311838d82f7854a0a1278f02a30274e5983"
+    },
+    {
+      "snapshot": "source/baseline/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalBoundaryPreparation.kt",
+      "revision": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalBoundaryPreparation.kt",
+      "sha256": "960a63dd7ece7bd67104d43ed287dd9bdb9b1c6cab95dab51f450e903e18d362"
+    },
+    {
+      "snapshot": "source/baseline/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalLakeGraphAssembly.kt",
+      "revision": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalLakeGraphAssembly.kt",
+      "sha256": "fc7e3cffe240cb0fdd3553f50406442030fac68a209b9fe8145620bc180f407a"
+    },
+    {
+      "snapshot": "source/baseline/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalConflictAwarePathSearch.kt",
+      "revision": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalConflictAwarePathSearch.kt",
+      "sha256": "73d9ffc4e83f10f449095499fbee5ae28ae34622c041e897bacbb11492f29730"
+    },
+    {
+      "snapshot": "source/baseline/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalSourceAllocation.kt",
+      "revision": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalSourceAllocation.kt",
+      "sha256": "ea406ae78ecc6488f58aa71a4b90553250cc7df5b4c4cbccadd110f843025b5c"
+    },
+    {
+      "snapshot": "source/baseline/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalWaterAccounting.kt",
+      "revision": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalWaterAccounting.kt",
+      "sha256": "5658fd51bb010921503e6e92d9124de96988c7cb4a94ee9165d28336e78d0bee"
+    },
+    {
+      "snapshot": "source/baseline/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalSnapshotAssembler.kt",
+      "revision": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalSnapshotAssembler.kt",
+      "sha256": "e7b2ba4c89ca30a47bb25758ba594881e60668be377c1095fb9dd9056e6db6bb"
+    },
+    {
+      "snapshot": "source/baseline/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/ConflictAwareRegionalRouter.kt",
+      "revision": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/ConflictAwareRegionalRouter.kt",
+      "sha256": "12591ebc2d8f80efad3f9e21b690651dcb10508943bd5e1dad63cd9accf73c08"
+    },
+    {
+      "snapshot": "source/baseline/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalQualification.kt",
+      "revision": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalQualification.kt",
+      "sha256": "badfabbd7ec478a65873591d88b25311838d82f7854a0a1278f02a30274e5983"
+    },
+    {
+      "snapshot": "source/candidate/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt",
+      "sha256": "41154b7ad79cde31ba33bfaab2e3562792400ddfdeedc208f08f434bdce7257b"
+    },
+    {
+      "snapshot": "source/baseline/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt",
+      "revision": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+      "repository_path": "core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt",
+      "sha256": "460d67b2c6c6d5f7433d9f9602fd0cc0b0be05d9fa18dac1234d87fb6826f030"
+    },
+    {
+      "snapshot": "source/candidate/AGENTS.md",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "AGENTS.md",
+      "sha256": "f65113ffbc8f5929fee1466d355df842132642c4cd09e21b7a10c5d71b5fa9fb"
+    },
+    {
+      "snapshot": "architecture-tests/core-build.gradle",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/build.gradle",
+      "sha256": "e6e2c700bf30fa4cf50f05523a937e0e69a63fab14a5ab42bb0262c18bf6ed92"
+    },
+    {
+      "snapshot": "source/baseline/core/build.gradle",
+      "revision": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+      "repository_path": "core/build.gradle",
+      "sha256": "5fbe0c162e10c7619a24f15bcad3a6d78961eed879dc51d9adfbd8b1ca1dfced"
+    },
+    {
+      "snapshot": "source/baseline/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalTerrainGeneratorTest.kt",
+      "revision": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+      "repository_path": "core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalTerrainGeneratorTest.kt",
+      "sha256": "ea417c95c621ed1008cba09997d4463323b44edf52024dfe4f92813cea6be201"
+    },
+    {
+      "snapshot": "tests/baseline/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalTerrainGeneratorTest.kt",
+      "revision": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+      "repository_path": "core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalTerrainGeneratorTest.kt",
+      "sha256": "ea417c95c621ed1008cba09997d4463323b44edf52024dfe4f92813cea6be201"
+    },
+    {
+      "snapshot": "source/baseline/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalConflictAwarePathSearchTest.kt",
+      "revision": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+      "repository_path": "core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalConflictAwarePathSearchTest.kt",
+      "sha256": "9f33d1cf1c228bfacd1684e135ebc9c1cf29025f3114a9ce3b4cb78744941703"
+    },
+    {
+      "snapshot": "tests/baseline/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalConflictAwarePathSearchTest.kt",
+      "revision": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+      "repository_path": "core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalConflictAwarePathSearchTest.kt",
+      "sha256": "9f33d1cf1c228bfacd1684e135ebc9c1cf29025f3114a9ce3b4cb78744941703"
+    },
+    {
+      "snapshot": "tests/candidate/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalTerrainGeneratorTest.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalTerrainGeneratorTest.kt",
+      "sha256": "ea417c95c621ed1008cba09997d4463323b44edf52024dfe4f92813cea6be201"
+    },
+    {
+      "snapshot": "tests/candidate/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalConflictAwarePathSearchTest.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalConflictAwarePathSearchTest.kt",
+      "sha256": "77d202c2e7714d2876a72776e9cab19ba44a4a22e226ad0372cca271a1263663"
+    },
+    {
+      "snapshot": "tests/candidate/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalRoutingWorkspaceTest.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalRoutingWorkspaceTest.kt",
+      "sha256": "21e1a46525664752078ee812973965cadaae3bebdece9434a76656d2bc000822"
+    },
+    {
+      "snapshot": "tests/candidate/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalTransitPortRelocatorTest.kt",
+      "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+      "repository_path": "core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalTransitPortRelocatorTest.kt",
+      "sha256": "2a13338fcc7041f44940b63878d293841f8b510ad1753a8392516613f90a2c81"
+    }
+  ]
+}

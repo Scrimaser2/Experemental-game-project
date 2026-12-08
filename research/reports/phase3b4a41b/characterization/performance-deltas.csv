@@ -1,0 +1,12 @@
+case,mode,summary_baseline_median_ms,summary_candidate_median_ms,summary_time_delta_percent,summary_baseline_median_alloc_bytes,summary_candidate_median_alloc_bytes,summary_alloc_delta_percent,diagnostic_baseline_median_ms,diagnostic_candidate_median_ms,diagnostic_time_delta_percent,diagnostic_baseline_min_ms,diagnostic_baseline_max_ms,diagnostic_candidate_min_ms,diagnostic_candidate_max_ms,diagnostic_baseline_median_alloc_bytes,diagnostic_candidate_median_alloc_bytes,diagnostic_alloc_delta_percent
+adaptive-routing,cached-provider,0.021,0.021,0.0,5672,5672,0.0,0.023,0.023,1.5,0.019,0.216,0.021,0.225,5672,5672,0.0
+adaptive-routing,shared-contracts,166.654,162.714,-2.4,545421720,545318448,-0.0,172.707,166.907,-3.4,166.848,234.558,156.433,198.011,588567216,588703000,0.0
+adaptive-routing,uncached,182.783,188.326,3.0,559070096,559049184,-0.0,195.947,182.833,-6.7,186.232,212.947,182.530,203.928,602245240,602046960,-0.0
+known-unsatisfied,shared-contracts,552.754,670.733,21.3,584922336,538806448,-7.9,510.089,752.291,47.5,509.438,527.106,735.096,823.812,522327768,555916528,6.4
+known-unsatisfied,uncached,767.545,808.887,5.4,657754928,611811080,-7.0,676.713,911.820,34.7,672.758,778.506,903.348,920.585,595332488,664045984,11.5
+lake-bearing-scoped-balance,shared-contracts,237.167,237.172,0.0,541190432,540057992,-0.2,231.908,233.174,0.5,227.149,249.761,220.414,279.713,580582008,580173568,-0.1
+lake-bearing-scoped-balance,uncached,341.290,294.344,-13.8,572489216,571423472,-0.2,287.116,287.775,0.2,278.649,356.126,274.867,380.299,611945712,611467144,-0.1
+qualified-lake-free,shared-contracts,234.783,202.569,-13.7,527097688,526842432,-0.0,230.182,224.988,-2.3,205.350,254.444,178.405,234.161,593779152,567321920,-4.5
+qualified-lake-free,uncached,280.794,287.456,2.4,558501808,558393304,-0.0,278.519,278.870,0.1,243.910,457.078,249.989,345.440,625144888,598732872,-4.2
+spatial-transit,shared-contracts,322.789,241.888,-25.1,675788800,545707888,-19.2,183.576,197.251,7.4,168.590,327.474,159.332,319.229,588966520,589108080,0.0
+spatial-transit,uncached,340.336,260.268,-23.5,689437176,600833920,-12.9,197.323,225.814,14.4,186.886,346.651,183.766,331.350,602781064,634581144,5.3

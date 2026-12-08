@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalQualificationTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-08T10:50:35.605Z" hostname="MacBook-Pro.local" time="0.009">
+  <properties/>
+  <testcase name="preserves restricted status precedence and does not qualify unsatisfied drainage()" classname="com.dungeonMaster.terrainresearch.RegionalQualificationTest" time="0.001"/>
+  <testcase name="preserves inclusive physical thresholds and pass qualification()" classname="com.dungeonMaster.terrainresearch.RegionalQualificationTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

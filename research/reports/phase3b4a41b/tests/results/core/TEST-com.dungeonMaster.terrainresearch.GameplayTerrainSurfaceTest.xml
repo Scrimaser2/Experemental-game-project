@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-08T10:49:12.376Z" hostname="MacBook-Pro.local" time="0.042">
+  <properties/>
+  <testcase name="cell centered halo gives neighboring chunks the same boundary height()" classname="com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest" time="0.003"/>
+  <testcase name="materialization profiles are bounded and independent of render lod()" classname="com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest" time="0.002"/>
+  <testcase name="source anchor indexed access preserves snapshot encapsulation()" classname="com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest" time="0.0"/>
+  <testcase name="crossing observations never fabricate a connected river route()" classname="com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest" time="0.005"/>
+  <testcase name="surface cannot request more protected feature influence than chunk halo captures()" classname="com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest" time="0.003"/>
+  <testcase name="constraint halo gives neighboring chunks identical shared edge heights and normals()" classname="com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest" time="0.004"/>
+  <testcase name="surface identity includes canonical protected feature geometry and config()" classname="com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest" time="0.005"/>
+  <testcase name="surface identity is independent of render materialization spacing()" classname="com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest" time="0.004"/>
+  <testcase name="PASS source regions do not imply an unqualified seam()" classname="com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest" time="0.002"/>
+  <testcase name="bilinear base preserves source anchors and deterministic detail is bounded()" classname="com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest" time="0.007"/>
+  <testcase name="canonical normal query is independent of materialization spacing()" classname="com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest" time="0.001"/>
+  <testcase name="surface config derives world seed and preserves the reference terrain stream()" classname="com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest" time="0.0"/>
+  <testcase name="unsupported source is rejected by gameplay queries()" classname="com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

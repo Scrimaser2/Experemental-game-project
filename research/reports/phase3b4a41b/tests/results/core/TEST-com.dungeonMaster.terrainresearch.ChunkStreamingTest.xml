@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.ChunkStreamingTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-08T10:49:05.366Z" hostname="MacBook-Pro.local" time="6.891">
+  <properties/>
+  <testcase name="completed supported snapshot activates and deactivates into bounded cache()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.119"/>
+  <testcase name="required chunks deferred by queue cap finish without another interest update()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.028"/>
+  <testcase name="active snapshot ownership defers new work until consumer releases capacity()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.017"/>
+  <testcase name="inactive LRU evicts and deterministic return regenerates matching fingerprint()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.04"/>
+  <testcase name="failure is explicit and not retried on each update()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.009"/>
+  <testcase name="queued requests cancel when final interest is removed while paused()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.004"/>
+  <testcase name="world edges clip requests and overlapping consumers share work()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.009"/>
+  <testcase name="application statistics do not call a blocking provider telemetry accessor()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.003"/>
+  <testcase name="interior interest selects square active and prefetch footprints()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.005"/>
+  <testcase name="bounded completion publication backpressures the next worker request()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.006"/>
+  <testcase name="closed maximum world coordinate maps to final valid chunk()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.002"/>
+  <testcase name="active request precedes prefetch and unsupported source remains restricted()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.006"/>
+  <testcase name="prefetch profile does not become required through another profiles interest()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.024"/>
+  <testcase name="materialization reservation rejects work before generator execution()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.007"/>
+  <testcase name="obsolete running result is discarded and never activated()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.003"/>
+  <testcase name="snapshot from a different spatial chunk identity is rejected()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.016"/>
+  <testcase name="request key separates materialization configurations()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.009"/>
+  <testcase name="required chunks that remain in prefetch lose active residency()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.016"/>
+  <testcase name="required activation evicts inactive cache before rejecting memory budget()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.007"/>
+  <testcase name="changed source revision changes canonical materialized identity()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.001"/>
+  <testcase name="real seed 24301 streams stationary movement teleport boundary eviction and replacement headlessly()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="6.497"/>
+  <testcase name="explicit request aging prevents a lower priority candidate from starving()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.013"/>
+  <testcase name="close initiates promptly and worker eventually terminates without late activation()" classname="com.dungeonMaster.terrainresearch.ChunkStreamingTest" time="0.003"/>
+  <system-out><![CDATA[STREAMING_REAL seed=24301 supported=(10,19) restricted=(11,19) scheduling_ms=10.139375 completed=15 stale=0 queue_high=1 peak_active=9 peak_cached=2 peak_retained_bytes=69408 cache_evictions=12 provider_cache=RegionCacheStatistics(requests=16, hits=14, misses=2, generations=2, evictions=0, currentEntries=2, capacity=2, dependencyRegionsGenerated=2, worldInitializationNanos=37889625, conservativeHydrologyNanos=4178627000, graphConstructionNanos=162730500, partitionConstructionNanos=432856625, spatialContractConstructionNanos=55822750, graphIdentityNanos=143699334)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,51 @@
+# Repository engineering rules
+
+- Keep gameplay, geography, hydrology, terrain queries, and streaming framework independent. LibGDX/LWJGL are adapters in `rendering`, `lwjgl3`, and `android`.
+- Keep authoritative world and terrain state out of renderers. Rendering consumes immutable domain snapshots and may not alter world truth.
+- Maintain Gradle dependency direction: `core` has no project dependencies; `rendering -> core`; `research -> core, rendering`; `lwjgl3 -> core, rendering`; `android -> core, rendering`.
+- Put research runners in `core/src/research` or the `research` module, reports in `research/reports/<phase>`, and generated output in ignored `research/build/artifacts/`.
+- Keep new root entries within the documented repository layout. Do not regenerate large historical datasets without a concrete reason.
+- Preserve qualification status and restricted physical-source semantics. A refactor does not qualify previously restricted geography.
+- Keep mutable state ownership explicit; worker inputs must be immutable snapshots captured before submission.
+- Keep queues and caches bounded. A failed bounded publication must be retried, retained, or surfaced; never ignore its result.
+- Keep CPU mesh scheduling independently testable and GPU allocation, upload, replacement, and disposal on the graphics thread.
+- Keep canonical terrain and collision independent of camera state, frame timing, and render LOD.
+- Reuse authoritative immutable spatial and surface configuration instead of duplicating semantic values in adapters.
+- Keep research runners in research source sets/modules and their generated output under ignored `research/build/artifacts/`.
+- Do not add unrelated responsibilities to an existing component or grow a known God Object. Extract cohesive policy at real ownership boundaries.
+- Preserve deterministic generation, arithmetic order, and traversal order unless a documented correctness fix requires a behavior change.
+- Do not weaken architecture rules, thresholds, or suppressions to pass verification. Document narrow legacy exceptions with measured evidence and a remediation condition.
+- Run `./gradlew architectureCheck` and `./gradlew check` before reporting architectural completion. Both include mandatory static analysis and architecture verification.
+- Keep modules acyclic and use constructor injection/composition at actual replacement boundaries.
+- Application screens coordinate rendering but do not own resource admission, caching, or GPU lifecycle policy.
+- GPU resources have one authoritative owner; admission reservations include candidate allocations and temporary replacement overlap.
+- Worker tasks capture immutable inputs, and late results cannot reactivate disposed sessions.
+- Equivalent mesh requests remain deduplicated until terminal publication or disposal.
+- Bounded queues must surface, retain, or retry saturation; renderer policies must be testable without graphics initialization.
+- Render LOD changes presentation only and must not change authoritative terrain.
+- Spatial location is not content identity; world, source and surface revisions participate in cache invalidation.
+- Canonical terrain remains independent of rendering and simulation consumers.
+- Every mutable lifecycle has one authoritative owner; worker tasks capture immutable inputs and bounded completion publication has explicit backpressure.
+- Runtime generations isolate obsolete requests; required and prefetch interests have distinct semantics, and consumers cannot silently invalidate each other's interests.
+- Resource accounting covers pending and resident ownership; unsupported geography remains explicitly restricted.
+- Architecture checks automatically discover new production classes in their declared package scopes.
+- Characterize deterministic geographic and hydrologic outputs before mathematical extraction; record source revision, configuration, seed, region, canonical identities, and compared physical fields.
+- Preserve canonical identities, arithmetic and traversal order, random consumption, and qualification semantics during structural generation changes.
+- Keep computational orchestration separate from mathematical kernels; introduce stage boundaries only at cohesive ownership contracts.
+- Give large primitive buffers an explicit owner, mutation scope, and publication/transfer boundary. Shared workspaces must have a narrow, named computational purpose.
+- Research evidence collection must not modify authoritative generation; production physical validation must run without research exporters or campaign code.
+- Automatically include every new geographic and hydrologic production stage in architecture verification, and exercise representative forbidden-dependency fixtures.
+- Evaluate allocation and throughput costs when adding abstractions to hot computational paths; retain primitive arrays and stable traversal where they are appropriate.
+- Estimate resource reservations across active, restricted, cached, completed-unpublished and in-flight ownership without counting shared snapshots twice.
+- Temporary capacity exhaustion must be represented as deferred work and reconsidered when capacity changes; only configuration-inadmissible work is a permanent admission failure.
+
+## Numerical routing and refactoring
+
+- Local computational functions must receive the state they use explicitly; they must not capture unrelated mutable generation state.
+- A computational workspace has one cohesive responsibility, one mutable owner, and an explicit lifetime and publication boundary.
+- Routing mutations that affect route anchors, ports, destinations, terminals, or mandatory edges must preserve their established relationships through an explicit owner operation.
+- Structural refactoring of numerical generation requires deterministic baseline-versus-candidate characterization; cache-mode equality and repeated-run equality are separate claims.
+- Preserve mathematical execution order, arithmetic order, traversal order, and repair termination semantics during extraction.
+- Do not hide complexity by mechanically moving a monolithic algorithm to another class or method; report the complexity of the full extracted subsystem.
+- New geographic and hydrologic production components must be automatically discovered by architecture checks, with representative forbidden-dependency fixtures.
+- Verified refactoring checkpoints must record their exact source revision and reproducible verification evidence.

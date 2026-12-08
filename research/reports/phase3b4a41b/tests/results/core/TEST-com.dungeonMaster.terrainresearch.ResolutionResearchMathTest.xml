@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.ResolutionResearchMathTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-08T10:52:02.405Z" hostname="MacBook-Pro.local" time="0.312">
+  <properties/>
+  <testcase name="R1 fixed spectrum default preserves production sampler output()" classname="com.dungeonMaster.terrainresearch.ResolutionResearchMathTest" time="0.062"/>
+  <testcase name="all grids cover the same physical world and cell areas scale by four()" classname="com.dungeonMaster.terrainresearch.ResolutionResearchMathTest" time="0.003"/>
+  <testcase name="runoff volume is invariant when one physical cell is subdivided()" classname="com.dungeonMaster.terrainresearch.ResolutionResearchMathTest" time="0.001"/>
+  <testcase name="fixed terrain spectrum is deterministic and scale aware adds bands only at supported grids()" classname="com.dungeonMaster.terrainresearch.ResolutionResearchMathTest" time="0.222"/>
+  <testcase name="legacy terrain sampler covers the same extent and physical cell centers align()" classname="com.dungeonMaster.terrainresearch.ResolutionResearchMathTest" time="0.004"/>
+  <testcase name="d8 diagonal edge uses physical diagonal distance()" classname="com.dungeonMaster.terrainresearch.ResolutionResearchMathTest" time="0.002"/>
+  <testcase name="minimum lake area preserves the R1 physical threshold()" classname="com.dungeonMaster.terrainresearch.ResolutionResearchMathTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

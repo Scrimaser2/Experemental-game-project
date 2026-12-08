@@ -1,0 +1,18 @@
+{
+  "baseline_commit": "1cda2f3",
+  "candidate_commit": "225387939ac40d6a95321e5d8b4088a786a26f89",
+  "field_hash_keys_per_revision": 350,
+  "field_hash_differences": 0,
+  "diagnostic_rows_per_revision": 55,
+  "diagnostic_rows_combined": 110,
+  "statuses": {
+    "baseline": [
+      "PASS",
+      "UNSATISFIED_CONSTRAINTS"
+    ],
+    "candidate": [
+      "PASS",
+      "UNSATISFIED_CONSTRAINTS"
+    ]
+  }
+}

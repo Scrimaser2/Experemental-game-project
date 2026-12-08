@@ -1,0 +1,230 @@
+[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
+eclipse.project.name = appName + '-core'
+
+dependencies {
+  implementation "com.squidpony:squidgrid:$squidSquadVersion"
+  testImplementation "org.junit.jupiter:junit-jupiter-api:5.10.1"
+  testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:5.10.1"
+  testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.10.1"
+}
+jar {
+  duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.withType(Test).configureEach {
+  useJUnitPlatform()
+  testLogging { events "passed", "failed", "skipped", "standardOut" }
+}
+
+sourceSets {
+  research {
+    kotlin.srcDir 'src/research/kotlin'
+    compileClasspath += sourceSets.main.output
+    runtimeClasspath += output + compileClasspath
+  }
+  researchTest {
+    kotlin.srcDir 'src/researchTest/kotlin'
+    compileClasspath += sourceSets.main.output + sourceSets.research.output + sourceSets.test.output
+    runtimeClasspath += output + compileClasspath
+  }
+}
+
+configurations {
+  researchImplementation.extendsFrom implementation
+  researchRuntimeOnly.extendsFrom runtimeOnly
+  researchTestImplementation.extendsFrom testImplementation, researchImplementation
+  researchTestRuntimeOnly.extendsFrom testRuntimeOnly, researchRuntimeOnly
+}
+
+tasks.named('compileResearchKotlin') {
+  compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+  compilerOptions.freeCompilerArgs.add("-Xfriend-paths=${layout.buildDirectory.dir('classes/kotlin/main').get().asFile.absolutePath}")
+}
+tasks.named('compileResearchTestKotlin') {
+  compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+  compilerOptions.freeCompilerArgs.add("-Xfriend-paths=${layout.buildDirectory.dir('classes/kotlin/main').get().asFile.absolutePath},${layout.buildDirectory.dir('classes/kotlin/research').get().asFile.absolutePath}")
+}
+
+tasks.register('researchTest', Test) {
+  group = 'verification'
+  description = 'Runs tests for the isolated CPU research source set.'
+  testClassesDirs = sourceSets.researchTest.output.classesDirs
+  classpath = sourceSets.researchTest.runtimeClasspath
+  useJUnitPlatform()
+}
+check.dependsOn researchTest
+
+tasks.register('spatialStreamingArchitectureCheck') {
+  group = 'verification'
+  description = 'Automatically analyzes compiled spatial and streaming production scopes with jdeps.'
+  dependsOn tasks.named('classes'), tasks.named('researchClasses')
+  doLast {
+    def jdeps = new File(System.getProperty('java.home'), 'bin/jdeps').absolutePath
+    def classpath = sourceSets.main.runtimeClasspath.asPath
+    def scopes = [
+      spatial: 'com/dungeonMaster/spatial',
+      streaming: 'com/dungeonMaster/runtime/streaming',
+      regionalProvider: 'com/dungeonMaster/runtime/terrain',
+      canonicalTerrain: 'com/dungeonMaster/terrain',
+      regionalGeneration: 'com/dungeonMaster/geography/regionalstage'
+    ]
+    def analyzed = [:]
+    scopes.each { label, packagePath ->
+      def files = sourceSets.main.output.classesDirs.files.collectMany { outputDir ->
+        fileTree(outputDir) { include "${packagePath}/**/*.class" }.files
+      }.unique().sort { it.absolutePath }
+      if (files.isEmpty()) throw new GradleException("ARCH-SPATIAL ${label}: compiled analysis scope is empty (${packagePath})")
+      analyzed[label] = files
+    }
+    def forbiddenByScope = [
+      spatial: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
+      streaming: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
+      regionalProvider: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
+      canonicalTerrain: ~/^(com\.dungeonMaster\.(rendering|lwjgl3)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
+      regionalGeneration: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.dungeonMaster\.geography\.RegionalTerrainGenerator$|com\.badlogic\.gdx\.|org\.lwjgl\.)/
+    ]
+    def violations = []
+    analyzed.each { label, files ->
+      def command = [jdeps, '--multi-release', 'base', '-verbose:class', '-filter:none', '--class-path', classpath] +
+          files.collect { it.absolutePath }
+      def process = new ProcessBuilder(command).redirectErrorStream(true).start()
+      def output = process.inputStream.getText('UTF-8')
+      if (process.waitFor() != 0) throw new GradleException("ARCH-SPATIAL jdeps failed for ${label}: ${output}")
+      output.readLines().each { line ->
+        def matcher = line =~ /^\s*([^\s]+)\s+->\s+([^\s]+)\s+.*$/
+        if (matcher.matches() && matcher[0][2] ==~ forbiddenByScope[label])
+          violations << "${label}: ${matcher[0][1]} -> ${matcher[0][2]}"
+      }
+    }
+    if (violations) throw new GradleException('ARCH-SPATIAL forbidden bytecode dependency paths:\n' + violations.unique().join('\n'))
+
+    // Compile an isolated deliberately forbidden regional stage and run it through the same
+    // jdeps package rule. This proves the newly discovered regional scope detects research coupling.
+    def fixtureRoot = layout.buildDirectory.dir('tmp/regional-architecture-negative').get().asFile
+    def fixtureSource = new File(fixtureRoot, 'src/com/dungeonMaster/geography/regionalstage/fixture/ForbiddenStageFixture.java')
+    def fixtureClasses = new File(fixtureRoot, 'classes')
+    fixtureSource.parentFile.mkdirs()
+    fixtureClasses.mkdirs()
+    fixtureSource.text = '''package com.dungeonMaster.geography.regionalstage.fixture;
+public final class ForbiddenStageFixture {
+  public com.dungeonMaster.terrainresearch.ResearchArtifactPolicy policy;
+}
+'''
+    def compiler = javax.tools.ToolProvider.systemJavaCompiler
+    if (compiler == null) throw new GradleException('ARCH-SPATIAL regionalGeneration negative fixture requires a JDK compiler')
+    def compileResult = compiler.run(null, null, null, '-classpath', sourceSets.research.runtimeClasspath.asPath,
+        '-d', fixtureClasses.absolutePath, fixtureSource.absolutePath)
+    if (compileResult != 0) throw new GradleException("ARCH-SPATIAL regionalGeneration negative fixture did not compile: ${compileResult}")
+    def fixtureClass = new File(fixtureClasses, 'com/dungeonMaster/geography/regionalstage/fixture/ForbiddenStageFixture.class')
+    def fixtureProcess = new ProcessBuilder([jdeps, '--multi-release', 'base', '-verbose:class', '-filter:none',
+        '--class-path', sourceSets.research.runtimeClasspath.asPath, fixtureClass.absolutePath]).redirectErrorStream(true).start()
+    def fixtureOutput = fixtureProcess.inputStream.getText('UTF-8')
+    if (fixtureProcess.waitFor() != 0) throw new GradleException("ARCH-SPATIAL regionalGeneration fixture analysis failed: ${fixtureOutput}")
+    def fixtureDetected = fixtureOutput.readLines().any { line ->
+      line.contains(' -> com.dungeonMaster.terrainresearch.')
+    }
+    if (!fixtureDetected) throw new GradleException("ARCH-SPATIAL regionalGeneration negative fixture was not detected: ${fixtureOutput}")
+    println 'ARCH-SPATIAL regionalGeneration: forbidden research dependency negative fixture detected.'
+
+    // A routing-stage component must also remain below RegionalTerrainGenerator orchestration.
+    def generatorFixtureSource = new File(fixtureRoot, 'src/com/dungeonMaster/geography/regionalstage/fixture/ForbiddenGeneratorFixture.java')
+    generatorFixtureSource.text = '''package com.dungeonMaster.geography.regionalstage.fixture;
+public final class ForbiddenGeneratorFixture {
+  public com.dungeonMaster.geography.RegionalTerrainGenerator generator;
+}
+'''
+    def generatorCompileResult = compiler.run(null, null, null, '-classpath', sourceSets.main.runtimeClasspath.asPath,
+        '-d', fixtureClasses.absolutePath, generatorFixtureSource.absolutePath)
+    if (generatorCompileResult != 0) throw new GradleException("ARCH-SPATIAL RegionalTerrainGenerator fixture did not compile: ${generatorCompileResult}")
+    def generatorFixtureClass = new File(fixtureClasses, 'com/dungeonMaster/geography/regionalstage/fixture/ForbiddenGeneratorFixture.class')
+    def generatorFixtureProcess = new ProcessBuilder([jdeps, '--multi-release', 'base', '-verbose:class', '-filter:none',
+        '--class-path', sourceSets.main.runtimeClasspath.asPath, generatorFixtureClass.absolutePath]).redirectErrorStream(true).start()
+    def generatorFixtureOutput = generatorFixtureProcess.inputStream.getText('UTF-8')
+    if (generatorFixtureProcess.waitFor() != 0) throw new GradleException("ARCH-SPATIAL RegionalTerrainGenerator fixture analysis failed: ${generatorFixtureOutput}")
+    if (!generatorFixtureOutput.readLines().any { it.contains(' -> com.dungeonMaster.geography.RegionalTerrainGenerator ') })
+      throw new GradleException("ARCH-SPATIAL RegionalTerrainGenerator negative fixture was not detected: ${generatorFixtureOutput}")
+    println 'ARCH-SPATIAL regionalGeneration: orchestration dependency negative fixture detected.'
+
+    // Prove the existing gate can observe both edges of a forbidden routing/orchestration cycle.
+    def cycleStageSource = new File(fixtureRoot, 'src/com/dungeonMaster/geography/regionalstage/fixture/CycleStageFixture.java')
+    def cycleOrchestratorSource = new File(fixtureRoot, 'src/com/dungeonMaster/geography/fixture/CycleOrchestratorFixture.java')
+    cycleStageSource.parentFile.mkdirs()
+    cycleOrchestratorSource.parentFile.mkdirs()
+    cycleStageSource.text = '''package com.dungeonMaster.geography.regionalstage.fixture;
+public final class CycleStageFixture {
+  public com.dungeonMaster.geography.fixture.CycleOrchestratorFixture orchestrator;
+}
+'''
+    cycleOrchestratorSource.text = '''package com.dungeonMaster.geography.fixture;
+public final class CycleOrchestratorFixture {
+  public com.dungeonMaster.geography.regionalstage.fixture.CycleStageFixture stage;
+}
+'''
+    def cycleCompileResult = compiler.run(null, null, null, '-classpath', sourceSets.main.runtimeClasspath.asPath,
+        '-d', fixtureClasses.absolutePath, cycleStageSource.absolutePath, cycleOrchestratorSource.absolutePath)
+    if (cycleCompileResult != 0) throw new GradleException("ARCH-SPATIAL dependency-cycle fixtures did not compile: ${cycleCompileResult}")
+    def cycleStageClass = new File(fixtureClasses, 'com/dungeonMaster/geography/regionalstage/fixture/CycleStageFixture.class')
+    def cycleOrchestratorClass = new File(fixtureClasses, 'com/dungeonMaster/geography/fixture/CycleOrchestratorFixture.class')
+    def cycleProcess = new ProcessBuilder([jdeps, '--multi-release', 'base', '-verbose:class', '-filter:none',
+        '--class-path', sourceSets.main.runtimeClasspath.asPath, cycleStageClass.absolutePath,
+        cycleOrchestratorClass.absolutePath]).redirectErrorStream(true).start()
+    def cycleOutput = cycleProcess.inputStream.getText('UTF-8')
+    if (cycleProcess.waitFor() != 0) throw new GradleException("ARCH-SPATIAL dependency-cycle fixture analysis failed: ${cycleOutput}")
+    def cycleEdges = cycleOutput.readLines().findAll { it.contains(' -> ') }
+    def stageToOrchestrator = cycleEdges.any { it.contains('CycleStageFixture -> com.dungeonMaster.geography.fixture.CycleOrchestratorFixture') }
+    def orchestratorToStage = cycleEdges.any { it.contains('CycleOrchestratorFixture -> com.dungeonMaster.geography.regionalstage.fixture.CycleStageFixture') }
+    if (!stageToOrchestrator || !orchestratorToStage)
+      throw new GradleException("ARCH-SPATIAL dependency-cycle negative fixture was not detected: ${cycleOutput}")
+    println 'ARCH-SPATIAL regionalGeneration: forbidden logical cycle negative fixture detected.'
+    analyzed.each { label, files -> println "ARCH-SPATIAL ${label}: analyzed ${files.size()} fully qualified production JVM classes." }
+    println 'ARCH-SPATIAL: framework, renderer, and research dependency rules passed for discovered production scopes.'
+  }
+}
+check.dependsOn tasks.named('spatialStreamingArchitectureCheck')
+
+def researchRunners = [
+  terrainResearch: 'com.dungeonMaster.terrainresearch.TerrainResearch',
+  terrainNoiseResearch: 'com.dungeonMaster.terrainresearch.TerrainNoiseResearch',
+  terrainFlowResearch: 'com.dungeonMaster.terrainresearch.TerrainFlowResearch',
+  terrainFlowPerformanceResearch: 'com.dungeonMaster.terrainresearch.TerrainFlowPerformanceResearch',
+  terrainFlowScalingResearch: 'com.dungeonMaster.terrainresearch.TerrainFlowScalingResearch',
+  terrainPhase2BCompatibility: 'com.dungeonMaster.terrainresearch.TerrainPhase2BCompatibilityResearch',
+  terrainResolutionResearch: 'com.dungeonMaster.terrainresearch.TerrainResolutionResearch',
+  terrainTopologyAudit: 'com.dungeonMaster.terrainresearch.TerrainTopologyAudit',
+  terrainPhase2FResearch: 'com.dungeonMaster.terrainresearch.TerrainPhase2FResearch',
+  terrainHierarchyPhase3A: 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A',
+  terrainHierarchyPhase3A1: 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A1',
+  terrainHierarchyPhase3A2: 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A2',
+  terrainHierarchyPhase3A2bReplay: 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A2bReplay',
+  terrainPhase3A4aOriginalStageCReplay: 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A4aOriginalStageCReplay',
+  terrainPhase3A4bRuntimeBenchmark: 'com.dungeonMaster.terrainresearch.Phase3A4bRuntimeBenchmark',
+  terrainHierarchyPhase3A1bImplementation: 'com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A1bImplementation',
+  terrainRegionalPartitionQualification: 'com.dungeonMaster.terrainresearch.TerrainRegionalPartitionQualification',
+  spatialStreamingBenchmark: 'com.dungeonMaster.terrainresearch.Phase3B4A3SpatialStreamingBenchmark'
+]
+researchRunners.each { taskName, runnerClass ->
+  tasks.register(taskName, JavaExec) {
+    group = 'research'
+    description = "Run isolated CPU research workflow ${taskName}."
+    dependsOn tasks.named('researchClasses')
+    classpath = sourceSets.research.runtimeClasspath
+    mainClass = runnerClass
+    workingDir = rootProject.projectDir
+    if (taskName in ['terrainResolutionResearch', 'terrainHierarchyPhase3A2', 'terrainHierarchyPhase3A2bReplay',
+                     'terrainPhase3A4aOriginalStageCReplay', 'terrainPhase3A4bRuntimeBenchmark',
+                     'terrainRegionalPartitionQualification']) maxHeapSize = '2g'
+    if (taskName == 'spatialStreamingBenchmark') {
+      systemProperty 'benchmark.revision', project.findProperty('benchmarkRevision') ?: 'working-tree'
+      maxHeapSize = '2g'
+    }
+    if (project.hasProperty('researchArgs')) args project.property('researchArgs').toString().split(' ').findAll { !it.isBlank() }
+    if (taskName == 'terrainHierarchyPhase3A2bReplay' && project.hasProperty('compressedResearchArtifacts'))
+      systemProperty 'terrain.research.csv.gz', project.property('compressedResearchArtifacts').toString()
+    if (taskName == 'terrainPhase3A4bRuntimeBenchmark') {
+      ['terrain.research.export', 'terrain.research.fullBudgetBytes', 'terrain.research.diagnosticBudgetBytes',
+       'terrain.research.selection'].each { propertyName ->
+        if (System.getProperty(propertyName) != null) systemProperty propertyName, System.getProperty(propertyName)
+      }
+    }
+  }
+}
