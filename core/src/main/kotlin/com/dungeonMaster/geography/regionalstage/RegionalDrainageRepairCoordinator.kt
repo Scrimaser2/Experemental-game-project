@@ -12,10 +12,18 @@ internal data class RegionalDrainageRepairResult(
     val diagnostic: String?
 )
 
+/** Narrow orchestration seam for proving loop bounds and historical partial-mutation behavior. */
+internal class RegionalDrainageRepairTestHooks(
+    val routeBuilder: ((Int, Int, Int, List<Int>, Double, Int) -> TypedAdaptiveConnectorRoute?)? = null,
+    val routeFailureDiagnostic: String = "Controlled repair route construction failed",
+    val drainageResolver: ((Int, Map<Int, Int>) -> RegionalDrainageResult)? = null
+)
+
 /** Coordinates the existing maximum-16 local-source reroutes around typed transit branches. */
 internal class RegionalDrainageRepairCoordinator(
     private val input: RegionalRoutingInput,
-    private val workspace: RegionalRoutingWorkspace
+    private val workspace: RegionalRoutingWorkspace,
+    private val testHooks: RegionalDrainageRepairTestHooks? = null
 ) {
     private data class LocalSourceRepair(
         val sourceCell: Int,
@@ -40,14 +48,14 @@ internal class RegionalDrainageRepairCoordinator(
             var attempt = 0
             while (attempt++ < 16) {
                 val repair = selectNextRepair(drainage) ?: break
-                val routeAttempt = buildRoute(repair)
+                val routeAttempt = buildRoute(repair, attempt)
                 val route = routeAttempt.route
                 if (route == null) {
                     diagnostic = routeAttempt.diagnostic
                     break
                 }
                 applyRepair(repair, route)
-                drainage = resolveDrainage(fixedDownstream)
+                drainage = resolveDrainage(fixedDownstream, attempt)
                 if (drainage.status != "PASS") break
             }
         }
@@ -80,7 +88,15 @@ internal class RegionalDrainageRepairCoordinator(
         return LocalSourceRepair(sourceCell, observedTerminal, target, parents, volume)
     }
 
-    private fun buildRoute(repair: LocalSourceRepair): RouteAttempt {
+    private fun buildRoute(repair: LocalSourceRepair, attempt: Int): RouteAttempt {
+        val routeBuilder = testHooks?.routeBuilder
+        if (routeBuilder != null) {
+            val route = routeBuilder(
+                repair.sourceCell, repair.observedTerminal, repair.target, repair.parents,
+                repair.volumeM3PerYear, attempt
+            )
+            return RouteAttempt(route, if (route == null) testHooks.routeFailureDiagnostic else null)
+        }
         val bounds = input.bounds
         val width = input.width
         val height = input.height
@@ -197,8 +213,8 @@ internal class RegionalDrainageRepairCoordinator(
         workspace.typedAdaptiveConnectorRoutes += route
     }
 
-    private fun resolveDrainage(fixedDownstream: Map<Int, Int>): RegionalDrainageResult =
-        RegionalDrainageResolver.resolve(
+    private fun resolveDrainage(fixedDownstream: Map<Int, Int>, attempt: Int): RegionalDrainageResult =
+        testHooks?.drainageResolver?.invoke(attempt, fixedDownstream) ?: RegionalDrainageResolver.resolve(
             input.width,
             input.height,
             input.originalElevationM,
