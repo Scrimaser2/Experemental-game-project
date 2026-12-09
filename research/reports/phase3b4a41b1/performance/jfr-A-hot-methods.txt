@@ -1,0 +1,30 @@
+
+                                                                        Java Methods that Executes the Most
+
+Method                                                                                                                                                              Samples Percent
+------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------- -------
+java.util.PriorityQueue.siftDownComparable(int, Object, Object[], int)                                                                                                1 071  15,65%
+com.dungeonMaster.geography.RegionalTerrainGenerator.generate$core(...)                                                                                                 697  10,19%
+java.lang.invoke.VarHandleByteArrayAsInts$ArrayHandle.index(byte[], int)                                                                                                598   8,74%
+com.dungeonMaster.generation.ConservativeHydrologyResolver.resolveTerrain$drainageOrderFor(int, List, NoiseFields, int, int[])                                          542   7,92%
+java.lang.Integer.compareTo(Object)                                                                                                                                     469   6,85%
+com.dungeonMaster.geography.ParentRouteLakeDestinationResolver.resolveAll(int[], Map)                                                                                   454   6,63%
+kotlin.jvm.internal.Intrinsics.areEqual(Object, Object)                                                                                                                 358   5,23%
+java.util.PriorityQueue.siftUpComparable(int, Object, Object[])                                                                                                         320   4,68%
+java.util.HashMap.getNode(Object)                                                                                                                                       255   3,73%
+java.util.HashMap.resize()                                                                                                                                              234   3,42%
+java.util.HashMap.put(Object, Object)                                                                                                                                   210   3,07%
+java.util.HashMap.putVal(int, Object, Object, boolean, boolean)                                                                                                         165   2,41%
+com.dungeonMaster.generation.ConservativeHydrologyResolver.resolveTerrain(NoiseFields, Hydrology, HydrologyConfig)                                                      108   1,58%
+java.util.ArrayList.add(Object, Object[], int)                                                                                                                           70   1,02%
+java.util.Arrays.copyOf(Object[], int)                                                                                                                                   67   0,98%
+com.dungeonMaster.geography.RegionalTerrainGenerator.generate$terminal(RegionalDrainageResult, int, int)                                                                 65   0,95%
+java.lang.Long.toString(long, int)                                                                                                                                       49   0,72%
+com.dungeonMaster.geography.RegionalLakeShorelineRasterizer.rasterize(String, double, Set, OwnedRegionBounds, int, int, double, Map)                                     43   0,63%
+java.lang.Double.compare(double, double)                                                                                                                                 39   0,57%
+java.lang.Integer.getChars(int, int, byte[])                                                                                                                             37   0,54%
+java.lang.Long.getChars(long, int, byte[])                                                                                                                               36   0,53%
+sun.security.provider.SHA2.implCompress(byte[], int)                                                                                                                     35   0,51%
+com.dungeonMaster.terrainresearch.TerrainHierarchyPhase3A2bReplay.hashResult$core_research(RegionalTerrainResult)                                                        34   0,50%
+java.util.TreeMap.put(Object, Object, boolean)                                                                                                                           27   0,39%
+java.lang.StringConcatHelper.prepend(long, byte[], String, String)                                                                                                       26   0,38%

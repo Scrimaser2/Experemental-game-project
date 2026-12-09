@@ -49,3 +49,7 @@
 - Do not hide complexity by mechanically moving a monolithic algorithm to another class or method; report the complexity of the full extracted subsystem.
 - New geographic and hydrologic production components must be automatically discovered by architecture checks, with representative forbidden-dependency fixtures.
 - Verified refactoring checkpoints must record their exact source revision and reproducible verification evidence.
+- A published routing result must not retain its mutable workspace. Large arrays and collections may transfer by reference only when the workspace drops every alias and later consumers treat the transferred data as read-only.
+- Verify routing request-order independence separately from cache-mode equivalence; each independent order uses a fresh provider/world context, and retained publication stability is asserted after later requests.
+- Directly characterize routing mutation and repair failure behavior, including bounded attempts and intentionally preserved partial mutations; do not assume failures roll back state.
+- Compare performance on matched revisions, harnesses, environments, and per-case execution modes. Keep raw samples and report inconclusive results as inconclusive.

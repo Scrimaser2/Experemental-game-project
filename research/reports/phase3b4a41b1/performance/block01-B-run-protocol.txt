@@ -1,0 +1,27 @@
+block=01
+revision_role=B-extracted-implementation
+revision=225387939ac40d6a95321e5d8b4088a786a26f89
+harness_sha256=a298842db2108620d134d5276600c43ad32ee3d2f2c0c1daa68ac0ca23f42bc1  core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bRuntimeBenchmark.kt
+host=Darwin MacBook-Pro.local 25.3.0 Darwin Kernel Version 25.3.0: Wed Jan 28 20:54:46 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T6000 arm64
+cpu=Apple M1 Pro
+physical_memory_bytes=17179869184
+cpu_count=8
+java=openjdk version "24" 2025-03-18
+OpenJDK Runtime Environment (build 24+36-3646)
+OpenJDK 64-Bit Server VM (build 24+36-3646, mixed mode, sharing)
+gradle_runtime:
+Kotlin:        2.3.20
+Groovy:        4.0.29
+Ant:           Apache Ant(TM) version 1.10.15 compiled on August 25 2024
+Launcher JVM:  24 (Oracle Corporation 24+36-3646)
+Daemon JVM:    Compatible with Java 21, any vendor, nativeImageCapable=false (from gradle/gradle-daemon-jvm.properties)
+OS:            Mac OS X 26.3.1 x86_64
+
+free_disk=/dev/disk3s5   460Gi   352Gi    61Gi    86%    3.9M  642M    1%   /System/Volumes/Data
+warmups=5
+samples=10
+captureStages=false
+export=DIAGNOSTIC
+diagnosticBudgetBytes=1048576
+selection=qualified-lake-free,spatial-transit,adaptive-routing,lake-bearing-scoped-balance,known-unsatisfied
+mode=uncached,shared-contracts

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.GlobalHydrologyGraphTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-09T08:55:29.050Z" hostname="MacBook-Pro.local" time="0.035">
+  <properties/>
+  <testcase name="aRiverCanLeaveAndReenterTheSameRegionByParentTraversal()" classname="com.dungeonMaster.terrainresearch.GlobalHydrologyGraphTest" time="0.01"/>
+  <testcase name="syntheticConnectivityLakeSinkCornerAndOrderScenariosExecute()" classname="com.dungeonMaster.terrainresearch.GlobalHydrologyGraphTest" time="0.013"/>
+  <testcase name="sharedTerminalDoesNotCollapseDistinctBranchesOrDependOnIndexOrder()" classname="com.dungeonMaster.terrainresearch.GlobalHydrologyGraphTest" time="0.003"/>
+  <testcase name="canonicalOwnershipCoversRemainderAndExactEdges()" classname="com.dungeonMaster.terrainresearch.GlobalHydrologyGraphTest" time="0.0"/>
+  <testcase name="graphValidationRejectsInvalidReferencesAndCycles()" classname="com.dungeonMaster.terrainresearch.GlobalHydrologyGraphTest" time="0.001"/>
+  <testcase name="partitionCarriesAllCrossingEdgesRegardlessOfRiverVisibility()" classname="com.dungeonMaster.terrainresearch.GlobalHydrologyGraphTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

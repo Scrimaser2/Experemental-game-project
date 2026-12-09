@@ -1,0 +1,30 @@
+
+                                                                                Allocation by Class
+
+Object Type                                                                                                                                                     Allocation Pressure
+--------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------------
+java.lang.Integer                                                                                                                                                            22,54%
+byte[]                                                                                                                                                                       12,68%
+java.util.HashMap$Node[]                                                                                                                                                     12,58%
+java.lang.Object[]                                                                                                                                                           12,28%
+java.util.HashMap$Node                                                                                                                                                        6,97%
+java.util.HashMap                                                                                                                                                             6,93%
+java.util.ArrayList                                                                                                                                                           4,12%
+java.lang.String                                                                                                                                                              4,08%
+int[]                                                                                                                                                                         3,29%
+java.lang.Double                                                                                                                                                              3,13%
+java.lang.String[]                                                                                                                                                            2,39%
+double[]                                                                                                                                                                      1,74%
+java.util.LinkedHashMap$Entry                                                                                                                                                 1,65%
+java.util.TreeMap$Entry                                                                                                                                                       1,14%
+java.nio.HeapByteBuffer                                                                                                                                                       0,62%
+com.dungeonMaster.generation.LakeCellTerms                                                                                                                                    0,50%
+java.util.ArrayList$Itr                                                                                                                                                       0,45%
+java.util.LinkedHashMap                                                                                                                                                       0,35%
+com.dungeonMaster.geography.RegionalLakeShorelineRasterizer$rasterize$Edge                                                                                                    0,34%
+com.dungeonMaster.geography.RegionalDrainageResolver$FloodCell                                                                                                                0,32%
+boolean[]                                                                                                                                                                     0,29%
+com.dungeonMaster.generation.ConservativeLakeSolver$SweepEvent                                                                                                                0,28%
+java.lang.Double[]                                                                                                                                                            0,27%
+java.util.regex.Matcher                                                                                                                                                       0,20%
+java.util.HashSet                                                                                                                                                             0,12%

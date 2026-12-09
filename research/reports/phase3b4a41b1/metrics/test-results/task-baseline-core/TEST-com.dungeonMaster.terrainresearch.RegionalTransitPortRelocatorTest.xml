@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalTransitPortRelocatorTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-09T08:52:45.888Z" hostname="MacBook-Pro.local" time="0.028">
+  <properties/>
+  <testcase name="successful entry relocation preserves the imported volume and canonical port owner()" classname="com.dungeonMaster.terrainresearch.RegionalTransitPortRelocatorTest" time="0.004"/>
+  <testcase name="failed relocation leaves routing assignment and imported volume unchanged()" classname="com.dungeonMaster.terrainresearch.RegionalTransitPortRelocatorTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

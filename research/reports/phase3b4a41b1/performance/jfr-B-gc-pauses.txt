@@ -1,0 +1,23 @@
+
+GC Pauses
+---------
+
+Total Pause Time: 467 ms
+
+Number of Pauses: 422
+
+Minimum Pause Time: 0,0744 ms
+
+Median Pause Time: 0,846 ms
+
+Average Pause Time: 1,11 ms
+
+P90 Pause Time: 1,88 ms
+
+P95 Pause Time: 2,52 ms
+
+P99 Pause Time: 3,87 ms
+
+P99.9% Pause Time: 12,6 ms
+
+Maximum Pause Time: 12,6 ms

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.generation.ConservativeHydrologyTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-09T08:54:58.927Z" hostname="MacBook-Pro.local" time="19.321">
+  <properties/>
+  <testcase name="minimal partially flooded depression fixture exercises both resolvers()" classname="com.dungeonMaster.generation.ConservativeHydrologyTest" time="0.582"/>
+  <testcase name="dry depression without an active lake remains conservative()" classname="com.dungeonMaster.generation.ConservativeHydrologyTest" time="0.055"/>
+  <testcase name="terrain lake geometry and effective flows come from conservative equilibrium()" classname="com.dungeonMaster.generation.ConservativeHydrologyTest" time="0.022"/>
+  <testcase name="14 by 14 depression routes internal dry catchment to lake sinks()" classname="com.dungeonMaster.generation.ConservativeHydrologyTest" time="0.36"/>
+  <testcase name="balanced graph with a wrong lake destination fails spatial validation()" classname="com.dungeonMaster.generation.ConservativeHydrologyTest" time="18.206"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,30 @@
+
+                                                                                Allocation by Class
+
+Object Type                                                                                                                                                     Allocation Pressure
+--------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------------
+java.lang.Integer                                                                                                                                                            23,17%
+java.lang.Object[]                                                                                                                                                           12,59%
+java.util.HashMap$Node[]                                                                                                                                                     12,02%
+byte[]                                                                                                                                                                       10,72%
+java.util.HashMap                                                                                                                                                             9,32%
+java.util.HashMap$Node                                                                                                                                                        9,03%
+java.lang.String                                                                                                                                                              3,61%
+java.lang.String[]                                                                                                                                                            3,30%
+java.util.LinkedHashMap$Entry                                                                                                                                                 2,80%
+java.util.ArrayList                                                                                                                                                           2,66%
+int[]                                                                                                                                                                         2,06%
+double[]                                                                                                                                                                      1,82%
+java.lang.Double                                                                                                                                                              1,61%
+java.nio.HeapByteBuffer                                                                                                                                                       0,85%
+java.util.TreeMap$Entry                                                                                                                                                       0,73%
+java.lang.Double[]                                                                                                                                                            0,66%
+com.dungeonMaster.generation.LakeCellTerms                                                                                                                                    0,47%
+java.util.ArrayList$Itr                                                                                                                                                       0,44%
+com.dungeonMaster.generation.ConservativeLakeSolver$SweepEvent                                                                                                                0,32%
+boolean[]                                                                                                                                                                     0,25%
+java.util.LinkedHashMap                                                                                                                                                       0,21%
+java.util.HashSet                                                                                                                                                             0,20%
+kotlin.jvm.functions.Function1[]                                                                                                                                              0,16%
+java.util.regex.Matcher                                                                                                                                                       0,12%
+java.util.HashMap$TreeNode                                                                                                                                                    0,09%

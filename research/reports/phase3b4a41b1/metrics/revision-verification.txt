@@ -1,0 +1,49 @@
+PASS production core/build.gradle @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/AdaptiveRegionalRefinement.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/ConservativeRegionPartitioner.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/RegionalDrainageResolver.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeFootprint.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeGraph.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeShoreline.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainSnapshot.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/SpatialTransferProjector.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/ConflictAwareRegionalRouter.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalAdaptiveTransitResolver.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalBoundaryPreparation.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalCollapsedAnchorEmbedder.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalConflictAwarePathSearch.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalDrainageRepairCoordinator.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalFineEdgeBarrierBuilder.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalIncomingPortConnector.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalLakeGraphAssembly.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalParentRouteEmbedder.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalQualification.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalResolvedTerminalResolver.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRouteEmbedder.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRouteLineBuilder.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRoutingInput.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRoutingResult.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalSnapshotAssembler.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalSourceAllocation.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTransitPortRelocator.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTransitRoutingCoordinator.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTransitSegmentRouter.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTypedTransitResolver.kt @ 08661c4
+PASS production core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalWaterAccounting.kt @ 08661c4
+PASS production gradle.properties @ 08661c4
+PASS production research/build.gradle @ 08661c4
+PASS test/harness AdaptiveRegionalRefinementTest.kt @ a6782c2 (core/src/test/kotlin/com/dungeonMaster/terrainresearch/AdaptiveRegionalRefinementTest.kt)
+PASS test/harness Phase3A4bRuntimeBenchmark.kt @ a6782c2 (core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bRuntimeBenchmark.kt)
+PASS test/harness RegionalConflictAwarePathSearchTest.kt @ a6782c2 (core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalConflictAwarePathSearchTest.kt)
+PASS test/harness RegionalDrainageRepairCoordinatorTest.kt @ a6782c2 (core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalDrainageRepairCoordinatorTest.kt)
+PASS test/harness RegionalRequestOrderVerificationTest.kt @ a6782c2 (core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalRequestOrderVerificationTest.kt)
+PASS test/harness RegionalRouteEmbeddingTest.kt @ a6782c2 (core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalRouteEmbeddingTest.kt)
+PASS test/harness RegionalRoutingWorkspaceTest.kt @ a6782c2 (core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalRoutingWorkspaceTest.kt)
+PASS test/harness RegionalSnapshotAssemblerTest.kt @ a6782c2 (core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalSnapshotAssemblerTest.kt)
+PASS test/harness RegionalTerrainGeneratorTest.kt @ a6782c2 (core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalTerrainGeneratorTest.kt)
+PASS test/harness RegionalTransitPortRelocatorTest.kt @ a6782c2 (core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalTransitPortRelocatorTest.kt)
+PASS test/harness ResearchArtifactExport.kt @ a6782c2 (core/src/research/kotlin/com/dungeonMaster/terrainresearch/ResearchArtifactExport.kt)
+PASS test/harness TerrainHierarchyPhase3A2bReplay.kt @ a6782c2 (core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt)
+TOTAL 48 checked; failures 0

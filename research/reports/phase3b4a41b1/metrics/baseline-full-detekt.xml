@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="4.3">
+<file name="core/src/main/kotlin/com/dungeonMaster/generation/BiomeResolver.kt">
+	<error line="20" column="9" severity="error" message="The function resolve appears to be too complex based on Cyclomatic Complexity (complexity: 28). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="20" column="9" severity="error" message="The function resolve appears to be too complex based on Cognitive Complexity (complexity: 49). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="20" column="9" severity="error" message="Function resolve is nested too deeply." source="detekt.NestedBlockDepth" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/generation/ConservativeHydrologyResolver.kt">
+	<error line="35" column="9" severity="error" message="The function resolveTerrain appears to be too complex based on Cyclomatic Complexity (complexity: 96). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="35" column="9" severity="error" message="The function resolveTerrain appears to be too complex based on Cognitive Complexity (complexity: 203). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="35" column="9" severity="error" message="The function resolveTerrain is too long (227). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="35" column="9" severity="error" message="Function resolveTerrain is nested too deeply." source="detekt.NestedBlockDepth" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/generation/ConservativeLakeSolver.kt">
+	<error line="54" column="9" severity="error" message="The function solve appears to be too complex based on Cyclomatic Complexity (complexity: 20). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="54" column="9" severity="error" message="The function solve appears to be too complex based on Cognitive Complexity (complexity: 20). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="54" column="9" severity="error" message="The function solve is too long (67). The maximum length is 50." source="detekt.LongMethod" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt">
+	<error line="118" column="9" severity="error" message="The function resolve appears to be too complex based on Cyclomatic Complexity (complexity: 41). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="230" column="17" severity="error" message="The function labelDepressions appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="311" column="17" severity="error" message="The function buildLakes appears to be too complex based on Cyclomatic Complexity (complexity: 35). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="436" column="17" severity="error" message="The function traceRiverNetwork appears to be too complex based on Cyclomatic Complexity (complexity: 33). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="118" column="9" severity="error" message="The function resolve appears to be too complex based on Cognitive Complexity (complexity: 59). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="230" column="17" severity="error" message="The function labelDepressions appears to be too complex based on Cognitive Complexity (complexity: 29). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="265" column="17" severity="error" message="The function buildBasins appears to be too complex based on Cognitive Complexity (complexity: 21). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="311" column="17" severity="error" message="The function buildLakes appears to be too complex based on Cognitive Complexity (complexity: 47). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="436" column="17" severity="error" message="The function traceRiverNetwork appears to be too complex based on Cognitive Complexity (complexity: 45). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="118" column="9" severity="error" message="The function resolve is too long (97). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="311" column="17" severity="error" message="The function buildLakes is too long (83). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="100" column="17" severity="error" message="Class HydrologyResolver is too large. Consider splitting it into smaller pieces." source="detekt.LargeClass" />
+	<error line="230" column="17" severity="error" message="Function labelDepressions is nested too deeply." source="detekt.NestedBlockDepth" />
+	<error line="436" column="17" severity="error" message="Function traceRiverNetwork is nested too deeply." source="detekt.NestedBlockDepth" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/generation/NoiseFields.kt">
+	<error line="51" column="13" severity="error" message="The function generate appears to be too complex based on Cyclomatic Complexity (complexity: 27). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="51" column="13" severity="error" message="The function generate appears to be too complex based on Cognitive Complexity (complexity: 36). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="51" column="13" severity="error" message="The function generate is too long (80). The maximum length is 50." source="detekt.LongMethod" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/geography/AdaptiveRegionalRefinement.kt">
+	<error line="229" column="9" severity="error" message="The function refine appears to be too complex based on Cyclomatic Complexity (complexity: 21). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="299" column="9" severity="error" message="The function routeTypedConnector appears to be too complex based on Cyclomatic Complexity (complexity: 27). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="378" column="9" severity="error" message="The function conditionRoutes appears to be too complex based on Cyclomatic Complexity (complexity: 17). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="299" column="9" severity="error" message="The function routeTypedConnector appears to be too complex based on Cognitive Complexity (complexity: 28). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="378" column="9" severity="error" message="The function conditionRoutes appears to be too complex based on Cognitive Complexity (complexity: 18). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="299" column="9" severity="error" message="The function routeTypedConnector is too long (61). The maximum length is 50." source="detekt.LongMethod" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/geography/ConservativeRegionPartitioner.kt">
+	<error line="297" column="9" severity="error" message="The function contract appears to be too complex based on Cyclomatic Complexity (complexity: 26). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="445" column="9" severity="error" message="The function validatePhysicalTransfers appears to be too complex based on Cyclomatic Complexity (complexity: 17). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="506" column="9" severity="error" message="The function partition appears to be too complex based on Cyclomatic Complexity (complexity: 67). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="708" column="18" severity="error" message="The function canonicalCrossing appears to be too complex based on Cyclomatic Complexity (complexity: 19). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="297" column="9" severity="error" message="The function contract appears to be too complex based on Cognitive Complexity (complexity: 20). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="445" column="9" severity="error" message="The function validatePhysicalTransfers appears to be too complex based on Cognitive Complexity (complexity: 21). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="506" column="9" severity="error" message="The function partition appears to be too complex based on Cognitive Complexity (complexity: 58). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="708" column="18" severity="error" message="The function canonicalCrossing appears to be too complex based on Cognitive Complexity (complexity: 33). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="506" column="9" severity="error" message="The function partition is too long (180). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="297" column="9" severity="error" message="The function contract is too long (100). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="409" column="8" severity="error" message="Class ConservativeRegionPartitioner is too large. Consider splitting it into smaller pieces." source="detekt.LargeClass" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/geography/ConstrainedRegionalRouter.kt">
+	<error line="44" column="17" severity="error" message="The function findPath appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="22" column="9" severity="error" message="The function route appears to be too complex based on Cognitive Complexity (complexity: 17). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="44" column="17" severity="error" message="The function findPath appears to be too complex based on Cognitive Complexity (complexity: 26). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt">
+	<error line="74" column="9" severity="error" message="The function fromConservative appears to be too complex based on Cyclomatic Complexity (complexity: 129). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="317" column="9" severity="error" message="The function fromLegacy appears to be too complex based on Cyclomatic Complexity (complexity: 57). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="459" column="18" severity="error" message="The function validateSpatialPaths appears to be too complex based on Cyclomatic Complexity (complexity: 75). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="582" column="9" severity="error" message="The function validate appears to be too complex based on Cyclomatic Complexity (complexity: 68). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="74" column="9" severity="error" message="The function fromConservative appears to be too complex based on Cognitive Complexity (complexity: 176). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="317" column="9" severity="error" message="The function fromLegacy appears to be too complex based on Cognitive Complexity (complexity: 63). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="459" column="18" severity="error" message="The function validateSpatialPaths appears to be too complex based on Cognitive Complexity (complexity: 111). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="582" column="9" severity="error" message="The function validate appears to be too complex based on Cognitive Complexity (complexity: 61). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="582" column="9" severity="error" message="The function validate is too long (85). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="459" column="18" severity="error" message="The function validateSpatialPaths is too long (122). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="74" column="9" severity="error" message="The function fromConservative is too long (241). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="317" column="9" severity="error" message="The function fromLegacy is too long (134). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="72" column="17" severity="error" message="Class EffectiveHydrologyGraphBuilder is too large. Consider splitting it into smaller pieces." source="detekt.LargeClass" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/geography/GlobalHydrologyGraph.kt">
+	<error line="133" column="9" severity="error" message="The function from appears to be too complex based on Cyclomatic Complexity (complexity: 63). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="133" column="9" severity="error" message="The function from appears to be too complex based on Cognitive Complexity (complexity: 62). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="133" column="9" severity="error" message="The function from is too long (62). The maximum length is 50." source="detekt.LongMethod" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/geography/HierarchyPhase3A.kt">
+	<error line="73" column="18" severity="error" message="The function contract appears to be too complex based on Cyclomatic Complexity (complexity: 41). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="173" column="18" severity="error" message="The function refine appears to be too complex based on Cyclomatic Complexity (complexity: 33). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="73" column="18" severity="error" message="The function contract appears to be too complex based on Cognitive Complexity (complexity: 50). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="173" column="18" severity="error" message="The function refine appears to be too complex based on Cognitive Complexity (complexity: 21). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="73" column="18" severity="error" message="The function contract is too long (51). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="173" column="18" severity="error" message="The function refine is too long (53). The maximum length is 50." source="detekt.LongMethod" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/geography/RegionalDrainageResolver.kt">
+	<error line="37" column="9" severity="error" message="The function resolve appears to be too complex based on Cyclomatic Complexity (complexity: 89). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="256" column="18" severity="error" message="The function boundedBreachConditioning appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="37" column="9" severity="error" message="The function resolve appears to be too complex based on Cognitive Complexity (complexity: 107). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="256" column="18" severity="error" message="The function boundedBreachConditioning appears to be too complex based on Cognitive Complexity (complexity: 25). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="37" column="9" severity="error" message="The function resolve is too long (135). The maximum length is 50." source="detekt.LongMethod" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeFootprint.kt">
+	<error line="38" column="9" severity="error" message="The function refine appears to be too complex based on Cyclomatic Complexity (complexity: 28). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="38" column="9" severity="error" message="The function refine appears to be too complex based on Cognitive Complexity (complexity: 34). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="38" column="9" severity="error" message="The function refine is too long (65). The maximum length is 50." source="detekt.LongMethod" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeGraph.kt">
+	<error line="87" column="9" severity="error" message="The function validate appears to be too complex based on Cyclomatic Complexity (complexity: 33). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="87" column="9" severity="error" message="The function validate appears to be too complex based on Cognitive Complexity (complexity: 41). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="87" column="9" severity="error" message="The function validate is too long (54). The maximum length is 50." source="detekt.LongMethod" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeShoreline.kt">
+	<error line="103" column="9" severity="error" message="The function measureConnectedFlood appears to be too complex based on Cyclomatic Complexity (complexity: 23). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="172" column="9" severity="error" message="The function selectDeepInterior appears to be too complex based on Cyclomatic Complexity (complexity: 36). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="308" column="9" severity="error" message="The function validate appears to be too complex based on Cyclomatic Complexity (complexity: 66). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="463" column="9" severity="error" message="The function rasterize appears to be too complex based on Cyclomatic Complexity (complexity: 58). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="103" column="9" severity="error" message="The function measureConnectedFlood appears to be too complex based on Cognitive Complexity (complexity: 25). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="172" column="9" severity="error" message="The function selectDeepInterior appears to be too complex based on Cognitive Complexity (complexity: 58). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="308" column="9" severity="error" message="The function validate appears to be too complex based on Cognitive Complexity (complexity: 102). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="463" column="9" severity="error" message="The function rasterize appears to be too complex based on Cognitive Complexity (complexity: 82). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="103" column="9" severity="error" message="The function measureConnectedFlood is too long (57). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="308" column="9" severity="error" message="The function validate is too long (100). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="463" column="9" severity="error" message="The function rasterize is too long (100). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="172" column="9" severity="error" message="The function selectDeepInterior is too long (84). The maximum length is 50." source="detekt.LongMethod" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt">
+	<error line="150" column="18" severity="error" message="The function generate appears to be too complex based on Cyclomatic Complexity (complexity: 303). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="1202" column="18" severity="error" message="The function constrainedPath appears to be too complex based on Cyclomatic Complexity (complexity: 29). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="150" column="18" severity="error" message="The function generate appears to be too complex based on Cognitive Complexity (complexity: 296). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="1202" column="18" severity="error" message="The function constrainedPath appears to be too complex based on Cognitive Complexity (complexity: 43). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="150" column="18" severity="error" message="The function generate is too long (957). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="146" column="8" severity="error" message="Class RegionalTerrainGenerator is too large. Consider splitting it into smaller pieces." source="detekt.LargeClass" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainSnapshot.kt">
+	<error line="58" column="9" severity="error" message="The function copyResult is too long (76). The maximum length is 50." source="detekt.LongMethod" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/ConflictAwareRegionalRouter.kt">
+	<error line="17" column="9" severity="error" message="The function findPath appears to be too complex based on Cyclomatic Complexity (complexity: 44). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="77" column="9" severity="error" message="The function findRoutes appears to be too complex based on Cyclomatic Complexity (complexity: 24). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="17" column="9" severity="error" message="The function findPath appears to be too complex based on Cognitive Complexity (complexity: 55). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="77" column="9" severity="error" message="The function findRoutes appears to be too complex based on Cognitive Complexity (complexity: 38). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/terrain/GameplayTerrainSurface.kt">
+	<error line="158" column="18" severity="error" message="The function sampleHeightGrid appears to be too complex based on Cognitive Complexity (complexity: 18). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/terrainresearch/IndependentLakeWaterBalance.kt">
+	<error line="44" column="9" severity="error" message="The function reconstruct appears to be too complex based on Cyclomatic Complexity (complexity: 28). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="44" column="9" severity="error" message="The function reconstruct appears to be too complex based on Cognitive Complexity (complexity: 27). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="44" column="9" severity="error" message="The function reconstruct is too long (73). The maximum length is 50." source="detekt.LongMethod" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/terrainresearch/Phase2FSpatial.kt">
+	<error line="130" column="9" severity="error" message="The function shortestPath appears to be too complex based on Cyclomatic Complexity (complexity: 16). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="145" column="9" severity="error" message="The function traverse appears to be too complex based on Cyclomatic Complexity (complexity: 33). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="69" column="9" severity="error" message="The function components appears to be too complex based on Cognitive Complexity (complexity: 24). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="130" column="9" severity="error" message="The function shortestPath appears to be too complex based on Cognitive Complexity (complexity: 19). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="145" column="9" severity="error" message="The function traverse appears to be too complex based on Cognitive Complexity (complexity: 39). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="69" column="9" severity="error" message="Function components is nested too deeply." source="detekt.NestedBlockDepth" />
+</file>
+<file name="core/src/main/kotlin/com/dungeonMaster/terrainresearch/RegionalRiverMetrics.kt">
+	<error line="26" column="9" severity="error" message="The function resolve appears to be too complex based on Cyclomatic Complexity (complexity: 33). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="26" column="9" severity="error" message="The function resolve appears to be too complex based on Cognitive Complexity (complexity: 38). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="26" column="9" severity="error" message="The function resolve is too long (65). The maximum length is 50." source="detekt.LongMethod" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/HierarchyPhase3A.kt">
+	<error line="26" column="20" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 19). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="26" column="20" severity="error" message="The function main appears to be too complex based on Cognitive Complexity (complexity: 24). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="26" column="20" severity="error" message="The function main is too long (103). The maximum length is 50." source="detekt.LongMethod" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bRuntimeBenchmark.kt">
+	<error line="40" column="9" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 31). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="40" column="9" severity="error" message="The function main appears to be too complex based on Cognitive Complexity (complexity: 27). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="40" column="9" severity="error" message="The function main is too long (208). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="19" column="8" severity="error" message="Class Phase3A4bRuntimeBenchmark is too large. Consider splitting it into smaller pieces." source="detekt.LargeClass" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowPerformanceResearch.kt">
+	<error line="31" column="20" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 28). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="109" column="17" severity="error" message="The function flatRank appears to be too complex based on Cyclomatic Complexity (complexity: 30). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="31" column="20" severity="error" message="The function main appears to be too complex based on Cognitive Complexity (complexity: 47). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="109" column="17" severity="error" message="The function flatRank appears to be too complex based on Cognitive Complexity (complexity: 45). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt">
+	<error line="40" column="20" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 30). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="239" column="17" severity="error" message="The function emitConfig appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="288" column="17" severity="error" message="The function rankFromPhysicalSurface appears to be too complex based on Cyclomatic Complexity (complexity: 30). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="374" column="17" severity="error" message="The function renderDiagnostics appears to be too complex based on Cyclomatic Complexity (complexity: 47). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="40" column="20" severity="error" message="The function main appears to be too complex based on Cognitive Complexity (complexity: 37). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="239" column="17" severity="error" message="The function emitConfig appears to be too complex based on Cognitive Complexity (complexity: 18). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="288" column="17" severity="error" message="The function rankFromPhysicalSurface appears to be too complex based on Cognitive Complexity (complexity: 45). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="374" column="17" severity="error" message="The function renderDiagnostics appears to be too complex based on Cognitive Complexity (complexity: 57). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="469" column="17" severity="error" message="The function loadReferenceDinfAccumulations appears to be too complex based on Cognitive Complexity (complexity: 18). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="374" column="17" severity="error" message="The function renderDiagnostics is too long (65). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="40" column="20" severity="error" message="The function main is too long (103). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="29" column="8" severity="error" message="Class TerrainFlowResearch is too large. Consider splitting it into smaller pieces." source="detekt.LargeClass" />
+	<error line="40" column="20" severity="error" message="Function main is nested too deeply." source="detekt.NestedBlockDepth" />
+	<error line="29" column="8" severity="error" message="Object &apos;TerrainFlowResearch&apos; with &apos;29&apos; functions detected. The maximum allowed functions per object is set to &apos;20&apos;" source="detekt.TooManyFunctions" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowScalingResearch.kt">
+	<error line="70" column="17" severity="error" message="The function flatRank appears to be too complex based on Cyclomatic Complexity (complexity: 28). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="70" column="17" severity="error" message="The function flatRank appears to be too complex based on Cognitive Complexity (complexity: 45). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A1.kt">
+	<error line="15" column="20" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 76). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="15" column="20" severity="error" message="The function main appears to be too complex based on Cognitive Complexity (complexity: 137). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="15" column="20" severity="error" message="The function main is too long (169). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="15" column="20" severity="error" message="Function main is nested too deeply." source="detekt.NestedBlockDepth" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A1bImplementation.kt">
+	<error line="21" column="20" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 91). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="21" column="20" severity="error" message="The function main appears to be too complex based on Cognitive Complexity (complexity: 64). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="21" column="20" severity="error" message="The function main is too long (207). The maximum length is 50." source="detekt.LongMethod" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2.kt">
+	<error line="21" column="20" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 189). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="461" column="17" severity="error" message="The function render appears to be too complex based on Cyclomatic Complexity (complexity: 37). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="605" column="17" severity="error" message="The function renderStitched appears to be too complex based on Cyclomatic Complexity (complexity: 27). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="21" column="20" severity="error" message="The function main appears to be too complex based on Cognitive Complexity (complexity: 252). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="461" column="17" severity="error" message="The function render appears to be too complex based on Cognitive Complexity (complexity: 46). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="605" column="17" severity="error" message="The function renderStitched appears to be too complex based on Cognitive Complexity (complexity: 46). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="21" column="20" severity="error" message="The function main is too long (369). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="461" column="17" severity="error" message="The function render is too long (109). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="20" column="8" severity="error" message="Class TerrainHierarchyPhase3A2 is too large. Consider splitting it into smaller pieces." source="detekt.LargeClass" />
+	<error line="21" column="20" severity="error" message="Function main is nested too deeply." source="detekt.NestedBlockDepth" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt">
+	<error line="105" column="20" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 533). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="1680" column="17" severity="error" message="The function stitchLakeShoreline appears to be too complex based on Cyclomatic Complexity (complexity: 19). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="1733" column="18" severity="error" message="The function hashResult appears to be too complex based on Cyclomatic Complexity (complexity: 46). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="1847" column="18" severity="error" message="The function hashResultComponents appears to be too complex based on Cyclomatic Complexity (complexity: 56). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="2031" column="17" severity="error" message="The function hashContract appears to be too complex based on Cyclomatic Complexity (complexity: 24). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="2137" column="17" severity="error" message="The function writeL1LayerArtifacts appears to be too complex based on Cyclomatic Complexity (complexity: 44). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="105" column="20" severity="error" message="The function main appears to be too complex based on Cognitive Complexity (complexity: 526). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="1680" column="17" severity="error" message="The function stitchLakeShoreline appears to be too complex based on Cognitive Complexity (complexity: 17). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="2137" column="17" severity="error" message="The function writeL1LayerArtifacts appears to be too complex based on Cognitive Complexity (complexity: 54). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="2137" column="17" severity="error" message="The function writeL1LayerArtifacts is too long (170). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="483" column="21" severity="error" message="The function lakeScope is too long (53). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="2031" column="17" severity="error" message="The function hashContract is too long (51). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="105" column="20" severity="error" message="The function main is too long (1220). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="1733" column="18" severity="error" message="The function hashResult is too long (111). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="1847" column="18" severity="error" message="The function hashResultComponents is too long (139). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="541" column="21" severity="error" message="The function independentlyMeasureLake is too long (73). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="32" column="8" severity="error" message="Class TerrainHierarchyPhase3A2bReplay is too large. Consider splitting it into smaller pieces." source="detekt.LargeClass" />
+	<error line="105" column="20" severity="error" message="Function main is nested too deeply." source="detekt.NestedBlockDepth" />
+	<error line="2137" column="17" severity="error" message="Function writeL1LayerArtifacts is nested too deeply." source="detekt.NestedBlockDepth" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A4aOriginalStageCReplay.kt">
+	<error line="28" column="20" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 46). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="28" column="20" severity="error" message="The function main appears to be too complex based on Cognitive Complexity (complexity: 33). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="28" column="20" severity="error" message="The function main is too long (109). The maximum length is 50." source="detekt.LongMethod" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainNoiseResearch.kt">
+	<error line="32" column="20" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 88). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="32" column="20" severity="error" message="The function main appears to be too complex based on Cognitive Complexity (complexity: 120). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="214" column="17" severity="error" message="The function writeDiagnostics appears to be too complex based on Cognitive Complexity (complexity: 28). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="235" column="17" severity="error" message="The function writeBaselineCompatibility appears to be too complex based on Cognitive Complexity (complexity: 16). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="32" column="20" severity="error" message="The function main is too long (168). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="32" column="20" severity="error" message="Function main is nested too deeply." source="detekt.NestedBlockDepth" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2BCompatibilityResearch.kt">
+	<error line="75" column="17" severity="error" message="The function compareRows appears to be too complex based on Cognitive Complexity (complexity: 24). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt">
+	<error line="28" column="20" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 77). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="248" column="17" severity="error" message="The function writeDiagnostics appears to be too complex based on Cyclomatic Complexity (complexity: 43). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="270" column="17" severity="error" message="The function writeRouteMap appears to be too complex based on Cyclomatic Complexity (complexity: 16). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="331" column="17" severity="error" message="The function distanceTransform appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="356" column="17" severity="error" message="The function reportFrom appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="379" column="17" severity="error" message="The function qualifyDecision appears to be too complex based on Cyclomatic Complexity (complexity: 36). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="28" column="20" severity="error" message="The function main appears to be too complex based on Cognitive Complexity (complexity: 145). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="221" column="17" severity="error" message="The function largestLandComponent appears to be too complex based on Cognitive Complexity (complexity: 27). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="223" column="17" severity="error" message="The function routeGrid appears to be too complex based on Cognitive Complexity (complexity: 21). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="239" column="17" severity="error" message="The function settlementMask appears to be too complex based on Cognitive Complexity (complexity: 20). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="248" column="17" severity="error" message="The function writeDiagnostics appears to be too complex based on Cognitive Complexity (complexity: 31). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="270" column="17" severity="error" message="The function writeRouteMap appears to be too complex based on Cognitive Complexity (complexity: 35). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="319" column="17" severity="error" message="The function toleranceStats appears to be too complex based on Cognitive Complexity (complexity: 23). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="331" column="17" severity="error" message="The function distanceTransform appears to be too complex based on Cognitive Complexity (complexity: 38). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="356" column="17" severity="error" message="The function reportFrom appears to be too complex based on Cognitive Complexity (complexity: 28). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="379" column="17" severity="error" message="The function qualifyDecision appears to be too complex based on Cognitive Complexity (complexity: 24). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="28" column="20" severity="error" message="The function main is too long (175). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="20" column="8" severity="error" message="Class TerrainPhase2FResearch is too large. Consider splitting it into smaller pieces." source="detekt.LargeClass" />
+	<error line="28" column="20" severity="error" message="Function main is nested too deeply." source="detekt.NestedBlockDepth" />
+	<error line="221" column="17" severity="error" message="Function largestLandComponent is nested too deeply." source="detekt.NestedBlockDepth" />
+	<error line="223" column="17" severity="error" message="Function routeGrid is nested too deeply." source="detekt.NestedBlockDepth" />
+	<error line="239" column="17" severity="error" message="Function settlementMask is nested too deeply." source="detekt.NestedBlockDepth" />
+	<error line="20" column="8" severity="error" message="Object &apos;TerrainPhase2FResearch&apos; with &apos;41&apos; functions detected. The maximum allowed functions per object is set to &apos;20&apos;" source="detekt.TooManyFunctions" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainRegionalPartitionQualification.kt">
+	<error line="24" column="20" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 32). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="24" column="20" severity="error" message="The function main appears to be too complex based on Cognitive Complexity (complexity: 41). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="24" column="20" severity="error" message="The function main is too long (132). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="24" column="20" severity="error" message="Function main is nested too deeply." source="detekt.NestedBlockDepth" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt">
+	<error line="27" column="9" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 39). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="406" column="17" severity="error" message="The function measure appears to be too complex based on Cyclomatic Complexity (complexity: 24). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="502" column="17" severity="error" message="The function addSinuosityWindows appears to be too complex based on Cyclomatic Complexity (complexity: 19). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="601" column="17" severity="error" message="The function directionRows appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="1267" column="17" severity="error" message="The function renderDiagnostics appears to be too complex based on Cyclomatic Complexity (complexity: 22). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="27" column="9" severity="error" message="The function main appears to be too complex based on Cognitive Complexity (complexity: 35). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="406" column="17" severity="error" message="The function measure appears to be too complex based on Cognitive Complexity (complexity: 26). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="472" column="18" severity="error" message="The function strahlerOrders appears to be too complex based on Cognitive Complexity (complexity: 22). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="502" column="17" severity="error" message="The function addSinuosityWindows appears to be too complex based on Cognitive Complexity (complexity: 19). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="601" column="17" severity="error" message="The function directionRows appears to be too complex based on Cognitive Complexity (complexity: 30). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="802" column="17" severity="error" message="The function pairedRiverMetrics appears to be too complex based on Cognitive Complexity (complexity: 21). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="861" column="18" severity="error" message="The function countSelfIntersections appears to be too complex based on Cognitive Complexity (complexity: 22). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="908" column="17" severity="error" message="The function writePairedSummary appears to be too complex based on Cognitive Complexity (complexity: 16). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="1267" column="17" severity="error" message="The function renderDiagnostics appears to be too complex based on Cognitive Complexity (complexity: 41). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="1267" column="17" severity="error" message="The function renderDiagnostics is too long (107). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="739" column="17" severity="error" message="The function benchmark is too long (62). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="1042" column="17" severity="error" message="The function report is too long (198). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="802" column="17" severity="error" message="The function pairedRiverMetrics is too long (54). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="601" column="17" severity="error" message="The function directionRows is too long (52). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="27" column="9" severity="error" message="The function main is too long (333). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="406" column="17" severity="error" message="The function measure is too long (64). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="19" column="8" severity="error" message="Class TerrainResearch is too large. Consider splitting it into smaller pieces." source="detekt.LargeClass" />
+	<error line="601" column="17" severity="error" message="Function directionRows is nested too deeply." source="detekt.NestedBlockDepth" />
+	<error line="19" column="8" severity="error" message="Object &apos;TerrainResearch&apos; with &apos;33&apos; functions detected. The maximum allowed functions per object is set to &apos;20&apos;" source="detekt.TooManyFunctions" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt">
+	<error line="30" column="20" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 24). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="111" column="17" severity="error" message="The function measure appears to be too complex based on Cyclomatic Complexity (complexity: 84). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="370" column="17" severity="error" message="The function writeReport appears to be too complex based on Cyclomatic Complexity (complexity: 42). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="444" column="17" severity="error" message="The function renderComparisonPanels appears to be too complex based on Cyclomatic Complexity (complexity: 22). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="30" column="20" severity="error" message="The function main appears to be too complex based on Cognitive Complexity (complexity: 29). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="111" column="17" severity="error" message="The function measure appears to be too complex based on Cognitive Complexity (complexity: 119). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="332" column="17" severity="error" message="The function paired appears to be too complex based on Cognitive Complexity (complexity: 21). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="370" column="17" severity="error" message="The function writeReport appears to be too complex based on Cognitive Complexity (complexity: 28). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="423" column="17" severity="error" message="The function renderDiagnostics appears to be too complex based on Cognitive Complexity (complexity: 25). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="444" column="17" severity="error" message="The function renderComparisonPanels appears to be too complex based on Cognitive Complexity (complexity: 37). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="30" column="20" severity="error" message="The function main is too long (72). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="111" column="17" severity="error" message="The function measure is too long (191). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="21" column="8" severity="error" message="Class TerrainResolutionResearch is too large. Consider splitting it into smaller pieces." source="detekt.LargeClass" />
+	<error line="30" column="20" severity="error" message="Function main is nested too deeply." source="detekt.NestedBlockDepth" />
+	<error line="111" column="17" severity="error" message="Function measure is nested too deeply." source="detekt.NestedBlockDepth" />
+	<error line="21" column="8" severity="error" message="Object &apos;TerrainResolutionResearch&apos; with &apos;24&apos; functions detected. The maximum allowed functions per object is set to &apos;20&apos;" source="detekt.TooManyFunctions" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainTopologyAudit.kt">
+	<error line="23" column="20" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 121). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="255" column="17" severity="error" message="The function drawDiagnosticPanel appears to be too complex based on Cyclomatic Complexity (complexity: 53). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="23" column="20" severity="error" message="The function main appears to be too complex based on Cognitive Complexity (complexity: 164). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="255" column="17" severity="error" message="The function drawDiagnosticPanel appears to be too complex based on Cognitive Complexity (complexity: 59). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="23" column="20" severity="error" message="The function main is too long (189). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="255" column="17" severity="error" message="The function drawDiagnosticPanel is too long (59). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="22" column="8" severity="error" message="Class TerrainTopologyAudit is too large. Consider splitting it into smaller pieces." source="detekt.LargeClass" />
+	<error line="23" column="20" severity="error" message="Function main is nested too deeply." source="detekt.NestedBlockDepth" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/flow/DInfinityFlowRouter.kt">
+	<error line="92" column="9" severity="error" message="The function route appears to be too complex based on Cyclomatic Complexity (complexity: 37). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="184" column="9" severity="error" message="The function accumulate appears to be too complex based on Cyclomatic Complexity (complexity: 22). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="92" column="9" severity="error" message="The function route appears to be too complex based on Cognitive Complexity (complexity: 69). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="184" column="9" severity="error" message="The function accumulate appears to be too complex based on Cognitive Complexity (complexity: 30). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="92" column="9" severity="error" message="The function route is too long (81). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="92" column="9" severity="error" message="Function route is nested too deeply." source="detekt.NestedBlockDepth" />
+</file>
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/flow/DInfinityReferenceRouter.kt">
+	<error line="18" column="9" severity="error" message="The function route appears to be too complex based on Cyclomatic Complexity (complexity: 29). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="18" column="9" severity="error" message="The function route appears to be too complex based on Cognitive Complexity (complexity: 47). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+</file>
+</checkstyle>
