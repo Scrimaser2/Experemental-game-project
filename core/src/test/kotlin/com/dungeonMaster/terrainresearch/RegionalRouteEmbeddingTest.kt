@@ -80,18 +80,92 @@ class RegionalRouteEmbeddingTest {
         assertEquals(intArrayOf(1, 1).toList(), workspace.expectedTerminalByChild.toList())
     }
 
+    @Test
+    fun `collapsed parent anchors connect through the first distinct child receiver`() {
+        val routingInput = input(
+            width = 2, height = 1, parentSize = 3, parentSpacingM = 250.0, cellSizeM = 500
+        ).copy(
+            parentToChild = intArrayOf(0, 0, 1),
+            parentCellByAnchor = intArrayOf(0, 1),
+            parentReceiver = intArrayOf(1, 2, -1)
+        )
+        val workspace = RegionalRoutingWorkspace(
+            RegionalRouteOwnershipState(
+                intArrayOf(0, 1), intArrayOf(1, 1), linkedMapOf(0 to 1, 1 to 1), linkedSetOf(1)
+            ),
+            RegionalRoutingSourceState(DoubleArray(2), Array(2) { linkedSetOf() }, linkedMapOf(), linkedMapOf()),
+            RegionalRoutingPortState(linkedMapOf(), linkedMapOf())
+        )
+        val graph = EffectiveHydrologyGraphV1(
+            nodes = emptyList(), edges = emptyList(), sources = emptyList(), losses = emptyList(),
+            terminals = emptySet(), routingReceivers = listOf(1, 2, -1)
+        )
+        val pathSearch = RegionalConflictAwarePathSearch()
+        val routeEmbedder = RegionalRouteEmbedder(routingInput, workspace, pathSearch, emptyList())
+        val parentEmbedder = RegionalParentRouteEmbedder(
+            RegionalParentRoutingContext(
+                routingInput, workspace, pathSearch, routeEmbedder, graph,
+                outgoingTransfers = emptyList(), regionParentCells = emptyList(), lakeIdByTerminalChild = emptyMap()
+            )
+        )
+
+        assertNull(parentEmbedder.embed(null))
+        assertEquals(mapOf(0 to 1), workspace.mandatoryDownstream)
+        assertEquals(setOf(1), workspace.terminals)
+        assertEquals(intArrayOf(1, 1).toList(), workspace.expectedTerminalByChild.toList())
+    }
+
+    @Test
+    fun `incompatible parent receiver preserves its preexisting mandatory edge`() {
+        val routingInput = input(width = 2, height = 1).copy(
+            parentToChild = intArrayOf(0, 1),
+            parentCellByAnchor = intArrayOf(0, 1),
+            parentReceiver = intArrayOf(1, -1)
+        )
+        val workspace = RegionalRoutingWorkspace(
+            RegionalRouteOwnershipState(
+                intArrayOf(0, 1), intArrayOf(1, 1), linkedMapOf(0 to 1, 1 to 1), linkedSetOf(1)
+            ),
+            RegionalRoutingSourceState(DoubleArray(2), Array(2) { linkedSetOf() }, linkedMapOf(), linkedMapOf()),
+            RegionalRoutingPortState(linkedMapOf(), linkedMapOf())
+        )
+        workspace.mandatoryDownstream[0] = 0
+        val before = workspace.mandatoryDownstream.toMap()
+        val graph = EffectiveHydrologyGraphV1(
+            nodes = emptyList(), edges = emptyList(), sources = emptyList(), losses = emptyList(),
+            terminals = emptySet(), routingReceivers = listOf(1, -1)
+        )
+        val pathSearch = RegionalConflictAwarePathSearch()
+        val routeEmbedder = RegionalRouteEmbedder(routingInput, workspace, pathSearch, emptyList())
+        val parentEmbedder = RegionalParentRouteEmbedder(
+            RegionalParentRoutingContext(
+                routingInput, workspace, pathSearch, routeEmbedder, graph,
+                outgoingTransfers = emptyList(), regionParentCells = listOf(0, 1), lakeIdByTerminalChild = emptyMap()
+            )
+        )
+
+        val conflict = parentEmbedder.embed(null)
+
+        assertTrue(conflict.orEmpty().contains("No destination-preserving child path"))
+        assertEquals(before, workspace.mandatoryDownstream)
+        assertEquals(setOf(1), workspace.terminals)
+    }
+
     private fun input(
         width: Int,
         height: Int,
         parentSize: Int = width * height,
-        parentSpacingM: Double = 250.0
+        parentSpacingM: Double = 250.0,
+        cellSizeM: Int = 250
     ): RegionalRoutingInput {
-        val bounds = OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, width * 250.0, height * 250.0)
+        val bounds = OwnedRegionBounds(
+            RegionId(0, 0), 0.0, 0.0, width * cellSizeM.toDouble(), height * cellSizeM.toDouble()
+        )
         return RegionalRoutingInput(
             bounds = bounds,
             width = width,
             height = height,
-            cellSizeM = 250,
+            cellSizeM = cellSizeM,
             parentSize = parentSize,
             parentSpacingM = parentSpacingM,
             parentToChild = IntArray(parentSize) { it.coerceAtMost(width * height - 1) },
