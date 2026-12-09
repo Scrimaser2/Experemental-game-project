@@ -12,7 +12,7 @@ import java.security.MessageDigest
 import java.util.Collections
 import java.util.Random
 
-/** Real cached-provider sequences; each sequence clears regional snapshots but retains its shared world contracts. */
+/** Real cached-provider sequences; each independent ordering rebuilds its provider and world context. */
 class RegionalRequestOrderVerificationTest {
     @Test
     fun `forward reversed and fixed shuffled requests preserve same world regions`() {
