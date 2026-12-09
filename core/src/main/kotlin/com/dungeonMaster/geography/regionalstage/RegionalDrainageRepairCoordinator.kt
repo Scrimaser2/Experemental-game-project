@@ -90,17 +90,27 @@ internal class RegionalDrainageRepairCoordinator(
 
     private fun buildRoute(repair: LocalSourceRepair, attempt: Int): RouteAttempt {
         val routeBuilder = testHooks?.routeBuilder
-        if (routeBuilder != null) {
-            val route = routeBuilder(
-                repair.sourceCell, repair.observedTerminal, repair.target, repair.parents,
-                repair.volumeM3PerYear, attempt
-            )
-            if (route != null && !endsInsideTarget(route, repair.target)) return RouteAttempt(
-                null,
-                "Fine route for local source child=${repair.sourceCell} does not transition into outlet child=${repair.target}"
-            )
-            return RouteAttempt(route, if (route == null) testHooks.routeFailureDiagnostic else null)
-        }
+        return if (routeBuilder == null) buildProductionRoute(repair) else
+            buildTestRoute(repair, attempt, routeBuilder)
+    }
+
+    private fun buildTestRoute(
+        repair: LocalSourceRepair,
+        attempt: Int,
+        routeBuilder: (Int, Int, Int, List<Int>, Double, Int) -> TypedAdaptiveConnectorRoute?
+    ): RouteAttempt {
+        val route = routeBuilder(
+            repair.sourceCell, repair.observedTerminal, repair.target, repair.parents,
+            repair.volumeM3PerYear, attempt
+        )
+        if (route != null && !endsInsideTarget(route, repair.target)) return RouteAttempt(
+            null,
+            "Fine route for local source child=${repair.sourceCell} does not transition into outlet child=${repair.target}"
+        )
+        return RouteAttempt(route, if (route == null) testHooks?.routeFailureDiagnostic else null)
+    }
+
+    private fun buildProductionRoute(repair: LocalSourceRepair): RouteAttempt {
         val bounds = input.bounds
         val width = input.width
         val height = input.height

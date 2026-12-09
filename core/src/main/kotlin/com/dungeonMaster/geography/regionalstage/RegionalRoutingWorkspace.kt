@@ -112,28 +112,25 @@ internal class RegionalRoutingWorkspace(
         val portState = ports()
         val routeBuffers = buffers()
         val result = RegionalRoutingResult(
-            routeState.zoneAnchorByChild,
-            routeState.expectedTerminalByChild,
-            routeState.expectedTerminalByAnchor,
-            routeState.terminals,
-            sourceState.localRunoff,
-            sourceState.physicalSourceParentsByChild,
-            sourceState.expectedByTerminal,
-            sourceState.imported,
-            portState.crossingChild,
-            portState.portChildByTransferId,
-            routeBuffers.mandatoryDownstream,
-            routeBuffers.inheritedRiverCells,
-            routeBuffers.transitPathCells,
-            routeBuffers.adaptivePatches,
-            routeBuffers.adaptiveFlowPaths,
-            routeBuffers.typedAdaptiveConnectorRoutes,
-            routeBuffers.adaptiveRoutingEntryByPort,
-            routeBuffers.adaptiveConnectorPathByPort,
-            routeBuffers.searchBudgetExhausted,
-            routeBuffers.lastPathSearchDiagnostic,
-            fixedDownstream,
-            repairDiagnostic
+            routeState,
+            sourceState,
+            portState,
+            RegionalResolvedRoutes(
+                routeBuffers.mandatoryDownstream,
+                routeBuffers.inheritedRiverCells,
+                routeBuffers.transitPathCells,
+                routeBuffers.adaptivePatches,
+                routeBuffers.adaptiveFlowPaths,
+                routeBuffers.typedAdaptiveConnectorRoutes,
+                routeBuffers.adaptiveRoutingEntryByPort,
+                routeBuffers.adaptiveConnectorPathByPort
+            ),
+            RegionalRoutingEvidence(
+                routeBuffers.searchBudgetExhausted,
+                routeBuffers.lastPathSearchDiagnostic,
+                fixedDownstream,
+                repairDiagnostic
+            )
         )
         ownedRouteState = null
         ownedSourceState = null
