@@ -98,6 +98,25 @@ tasks.register('spatialStreamingArchitectureCheck') {
     }
     if (violations) throw new GradleException('ARCH-SPATIAL forbidden bytecode dependency paths:\n' + violations.unique().join('\n'))
 
+    // Final route results and snapshot assembly consume published outputs and must not reach
+    // back into the single-use mutable workspace.
+    def publicationClassNames = ['RegionalRoutingResult.class', 'RegionalSnapshotAssembler.class'] as Set
+    def publicationFiles = analyzed.regionalGeneration.findAll { it.name in publicationClassNames }
+    if (publicationFiles.size() != publicationClassNames.size())
+      throw new GradleException("ARCH-SPATIAL routing publication scope is incomplete: ${publicationFiles*.name}")
+    def publicationCommand = [jdeps, '--multi-release', 'base', '-verbose:class', '-filter:none', '--class-path', classpath] +
+        publicationFiles.collect { it.absolutePath }
+    def publicationProcess = new ProcessBuilder(publicationCommand).redirectErrorStream(true).start()
+    def publicationOutput = publicationProcess.inputStream.getText('UTF-8')
+    if (publicationProcess.waitFor() != 0)
+      throw new GradleException("ARCH-SPATIAL routing publication analysis failed: ${publicationOutput}")
+    def workspaceDependency = publicationOutput.readLines().find { line ->
+      line.contains(' -> com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace ')
+    }
+    if (workspaceDependency)
+      throw new GradleException("ARCH-SPATIAL published routing consumers depend on mutable workspace: ${workspaceDependency}")
+    println 'ARCH-SPATIAL regionalGeneration: routing result and snapshot assembly avoid workspace dependencies.'
+
     // Compile an isolated deliberately forbidden regional stage and run it through the same
     // jdeps package rule. This proves the newly discovered regional scope detects research coupling.
     def fixtureRoot = layout.buildDirectory.dir('tmp/regional-architecture-negative').get().asFile
@@ -125,6 +144,29 @@ public final class ForbiddenStageFixture {
     }
     if (!fixtureDetected) throw new GradleException("ARCH-SPATIAL regionalGeneration negative fixture was not detected: ${fixtureOutput}")
     println 'ARCH-SPATIAL regionalGeneration: forbidden research dependency negative fixture detected.'
+
+    // Prove jdeps detects the forbidden mutable-workspace dependency at the publication boundary.
+    def workspaceFixtureSource = new File(fixtureRoot, 'src/com/dungeonMaster/geography/regionalstage/fixture/ForbiddenSnapshotWorkspaceFixture.java')
+    workspaceFixtureSource.text = '''package com.dungeonMaster.geography.regionalstage.fixture;
+public final class ForbiddenSnapshotWorkspaceFixture {
+  public com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace workspace;
+}
+'''
+    def workspaceCompileResult = compiler.run(null, null, null, '-classpath', sourceSets.main.runtimeClasspath.asPath,
+        '-d', fixtureClasses.absolutePath, workspaceFixtureSource.absolutePath)
+    if (workspaceCompileResult != 0)
+      throw new GradleException("ARCH-SPATIAL routing workspace fixture did not compile: ${workspaceCompileResult}")
+    def workspaceFixtureClass = new File(fixtureClasses,
+        'com/dungeonMaster/geography/regionalstage/fixture/ForbiddenSnapshotWorkspaceFixture.class')
+    def workspaceFixtureProcess = new ProcessBuilder([jdeps, '--multi-release', 'base', '-verbose:class', '-filter:none',
+        '--class-path', sourceSets.main.runtimeClasspath.asPath, workspaceFixtureClass.absolutePath]).redirectErrorStream(true).start()
+    def workspaceFixtureOutput = workspaceFixtureProcess.inputStream.getText('UTF-8')
+    if (workspaceFixtureProcess.waitFor() != 0)
+      throw new GradleException("ARCH-SPATIAL routing workspace fixture analysis failed: ${workspaceFixtureOutput}")
+    if (!workspaceFixtureOutput.readLines().any { line ->
+      line.contains(' -> com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace ')
+    }) throw new GradleException("ARCH-SPATIAL mutable workspace negative fixture was not detected: ${workspaceFixtureOutput}")
+    println 'ARCH-SPATIAL regionalGeneration: forbidden workspace publication dependency negative fixture detected.'
 
     // A routing-stage component must also remain below RegionalTerrainGenerator orchestration.
     def generatorFixtureSource = new File(fixtureRoot, 'src/com/dungeonMaster/geography/regionalstage/fixture/ForbiddenGeneratorFixture.java')

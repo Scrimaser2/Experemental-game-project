@@ -95,6 +95,10 @@ internal class RegionalDrainageRepairCoordinator(
                 repair.sourceCell, repair.observedTerminal, repair.target, repair.parents,
                 repair.volumeM3PerYear, attempt
             )
+            if (route != null && !endsInsideTarget(route, repair.target)) return RouteAttempt(
+                null,
+                "Fine route for local source child=${repair.sourceCell} does not transition into outlet child=${repair.target}"
+            )
             return RouteAttempt(route, if (route == null) testHooks.routeFailureDiagnostic else null)
         }
         val bounds = input.bounds

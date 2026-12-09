@@ -52,6 +52,77 @@ class RegionalDrainageRepairCoordinatorTest {
     }
 
     @Test
+    fun `repair skips a source with no compatible physical source parents`() {
+        val fixture = fixture(sourceCount = 1)
+        fixture.workspace.expectedTerminalByAnchor[1] = 1
+        val attempts = mutableListOf<Int>()
+        val runoffBefore = fixture.workspace.localRunoff.copyOf()
+        val parentsBefore = fixture.workspace.physicalSourceParentsByChild.map { it.toSet() }
+
+        val result = RegionalDrainageRepairCoordinator(fixture.input, fixture.workspace, hooks(attempts))
+            .repair(fixture.drainage, emptyMap())
+
+        assertTrue(attempts.isEmpty())
+        assertEquals(runoffBefore.toList(), fixture.workspace.localRunoff.toList())
+        assertEquals(parentsBefore, fixture.workspace.physicalSourceParentsByChild.map { it.toSet() })
+        assertEquals(2, fixture.workspace.expectedTerminalByChild[2])
+        assertEquals("PASS", result.drainage.status)
+    }
+
+    @Test
+    fun `repair skips an expected destination that is not an active terminal`() {
+        val fixture = fixture(sourceCount = 1)
+        fixture.workspace.expectedTerminalByAnchor[1] = 2
+        val attempts = mutableListOf<Int>()
+        val runoffBefore = fixture.workspace.localRunoff.copyOf()
+
+        val result = RegionalDrainageRepairCoordinator(fixture.input, fixture.workspace, hooks(attempts))
+            .repair(fixture.drainage, emptyMap())
+
+        assertTrue(attempts.isEmpty())
+        assertEquals(runoffBefore.toList(), fixture.workspace.localRunoff.toList())
+        assertEquals(setOf(0), fixture.workspace.terminals)
+        assertEquals(2, fixture.workspace.expectedTerminalByChild[2])
+        assertEquals("PASS", result.drainage.status)
+    }
+
+    @Test
+    fun `repair skips transferable physical volume at the existing minimum`() {
+        val fixture = fixture(sourceCount = 1)
+        fixture.input.physicalTermsByChildParent[1][1] = doubleArrayOf(1.0, 0.0)
+        val attempts = mutableListOf<Int>()
+        val runoffBefore = fixture.workspace.localRunoff.copyOf()
+        val parentsBefore = fixture.workspace.physicalSourceParentsByChild.map { it.toSet() }
+
+        val result = RegionalDrainageRepairCoordinator(fixture.input, fixture.workspace, hooks(attempts))
+            .repair(fixture.drainage, emptyMap())
+
+        assertTrue(attempts.isEmpty())
+        assertEquals(runoffBefore.toList(), fixture.workspace.localRunoff.toList())
+        assertEquals(parentsBefore, fixture.workspace.physicalSourceParentsByChild.map { it.toSet() })
+        assertEquals(2, fixture.workspace.expectedTerminalByChild[2])
+        assertEquals("PASS", result.drainage.status)
+    }
+
+    @Test
+    fun `repair skips transfer volume above available source runoff tolerance`() {
+        val fixture = fixture(sourceCount = 1)
+        fixture.input.physicalTermsByChildParent[1][1] = doubleArrayOf(12.0, 0.0)
+        val attempts = mutableListOf<Int>()
+        val runoffBefore = fixture.workspace.localRunoff.copyOf()
+        val parentsBefore = fixture.workspace.physicalSourceParentsByChild.map { it.toSet() }
+
+        val result = RegionalDrainageRepairCoordinator(fixture.input, fixture.workspace, hooks(attempts))
+            .repair(fixture.drainage, emptyMap())
+
+        assertTrue(attempts.isEmpty())
+        assertEquals(runoffBefore.toList(), fixture.workspace.localRunoff.toList())
+        assertEquals(parentsBefore, fixture.workspace.physicalSourceParentsByChild.map { it.toSet() })
+        assertEquals(2, fixture.workspace.expectedTerminalByChild[2])
+        assertEquals("PASS", result.drainage.status)
+    }
+
+    @Test
     fun `failed route construction publishes diagnostic without applying its transfer`() {
         val fixture = fixture(sourceCount = 1)
         val attempts = mutableListOf<Int>()
@@ -75,6 +146,31 @@ class RegionalDrainageRepairCoordinatorTest {
         assertEquals(setOf(1), fixture.workspace.physicalSourceParentsByChild[1])
         assertTrue(fixture.workspace.physicalSourceParentsByChild[0].isEmpty())
         assertEquals("No bounded fine route in controlled fixture", result.diagnostic)
+        assertEquals("PASS", result.drainage.status)
+    }
+
+    @Test
+    fun `fine route that does not reach its target stops before transferring its source`() {
+        val fixture = fixture(sourceCount = 1)
+        val attempts = mutableListOf<Int>()
+        var drainageCalls = 0
+        val invalidRoute = connectorRoute("repair:1:0", target = 0, finalX = 375.0)
+        val testHooks = RegionalDrainageRepairTestHooks(
+            routeBuilder = { _, _, _, _, _, attempt -> attempts += attempt; invalidRoute },
+            drainageResolver = { _, _ -> drainageCalls++; fixture.drainage }
+        )
+
+        val result = RegionalDrainageRepairCoordinator(fixture.input, fixture.workspace, testHooks)
+            .repair(fixture.drainage, emptyMap())
+
+        assertEquals(listOf(1), attempts)
+        assertEquals(0, drainageCalls)
+        assertEquals(10.0, fixture.workspace.localRunoff[1])
+        assertEquals(0.0, fixture.workspace.localRunoff[0])
+        assertEquals(setOf(1), fixture.workspace.physicalSourceParentsByChild[1])
+        assertTrue(fixture.workspace.physicalSourceParentsByChild[0].isEmpty())
+        assertEquals(1, fixture.workspace.typedAdaptiveConnectorRoutes.size)
+        assertTrue(result.diagnostic.orEmpty().contains("does not transition into outlet child=0"))
         assertEquals("PASS", result.drainage.status)
     }
 
@@ -194,12 +290,20 @@ class RegionalDrainageRepairCoordinatorTest {
         routeBuilder = { source, _, target, _, volume, attempt ->
             routeAttempts += attempt
             selectedSources += source
-            seedConnector().copy(crossingId = "repair:$source:$target", terminalChildCell = target, volumeM3PerYear = volume)
+            connectorRoute("repair:$source:$target", target, volume)
         },
         drainageResolver = drainageResult
     )
 
-    private fun seedConnector() = TypedAdaptiveConnectorRoute(
-        "transit-seed", 0.0, 0.0, 0, 1.0, 0.0, 0.0, emptyList()
+    private fun connectorRoute(
+        crossingId: String,
+        target: Int,
+        volume: Double = 1.0,
+        finalX: Double = (target + .5) * 250.0
+    ) = TypedAdaptiveConnectorRoute(
+        crossingId, finalX, 125.0, target, volume, 0.0, 0.0,
+        listOf(AdaptiveConnectorVertex(RefinedCellId(target, 4, 0), finalX, 125.0, 0.0, 0.0))
     )
+
+    private fun seedConnector() = connectorRoute("transit-seed", target = 1)
 }

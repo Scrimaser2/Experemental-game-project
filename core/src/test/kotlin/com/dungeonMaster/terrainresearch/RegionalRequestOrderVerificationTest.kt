@@ -59,7 +59,6 @@ class RegionalRequestOrderVerificationTest {
     }
 
     private fun runOrders(seed: Long, regions: List<RegionId>): Map<String, Map<RegionId, RegionalObservation>> {
-        val provider = CachedRegionalTerrainProvider(seed = seed, cacheCapacity = regions.size + 1)
         val sequences = linkedMapOf(
             "forward" to regions,
             "reversed" to regions.reversed(),
@@ -67,7 +66,9 @@ class RegionalRequestOrderVerificationTest {
         )
         val observed = linkedMapOf<String, Map<RegionId, RegionalObservation>>()
         sequences.forEach { (name, order) ->
-            provider.clearRegionCache()
+            // Rebuild provider/world context between independent order experiments. Within a
+            // sequence, all requests still share that provider's world and contract state.
+            val provider = CachedRegionalTerrainProvider(seed = seed, cacheCapacity = regions.size + 1)
             val before = provider.cacheStatistics()
             val byRegion = linkedMapOf<RegionId, RegionalObservation>()
             val retainedSnapshots = linkedMapOf<RegionId, RegionalTerrainSnapshot>()

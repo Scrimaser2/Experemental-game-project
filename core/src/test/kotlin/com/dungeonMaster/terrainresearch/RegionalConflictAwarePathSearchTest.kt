@@ -36,6 +36,22 @@ class RegionalConflictAwarePathSearchTest {
         assertNull(outcome)
     }
 
+    @Test
+    fun `search uses the stable cell order for equal cost corridors`() {
+        val routingInput = input(3, 2)
+        val routingWorkspace = workspace(setOf(0, 5))
+
+        val first = search.findPath(
+            0, 5, 7, IntArray(6) { 7 }, routingInput, routingWorkspace
+        )
+        val repeated = search.findPath(
+            0, 5, 7, IntArray(6) { 7 }, routingInput, routingWorkspace
+        )
+
+        assertEquals(listOf(0, 1, 5), first?.toList())
+        assertEquals(first?.toList(), repeated?.toList())
+    }
+
     private fun input(width: Int, height: Int): RegionalRoutingInput {
         val bounds = OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, width * 250.0, height * 250.0)
         val parentSize = width * height
