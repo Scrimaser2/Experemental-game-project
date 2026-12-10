@@ -1,0 +1,156 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-09T13:40:32Z
+exit=0
+
+$ uname -a
+Darwin MacBook-Pro.local 25.3.0 Darwin Kernel Version 25.3.0: Wed Jan 28 20:54:46 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T6000 x86_64
+exit=0
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.3.1
+ProductVersionExtra:	(a)
+BuildVersion:		25D771280a
+exit=0
+
+$ sysctl -n machdep.cpu.brand_string
+Apple M1 Pro
+exit=0
+
+$ sysctl -n hw.logicalcpu
+8
+exit=0
+
+$ sysctl -n hw.physicalcpu
+8
+exit=0
+
+$ sysctl -n hw.memsize
+17179869184
+exit=0
+
+$ sysctl vm.swapusage
+vm.swapusage: total = 6144.00M  used = 5156.94M  free = 987.06M  (encrypted)
+exit=0
+
+$ vm_stat
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                               79412.
+Pages active:                            187758.
+Pages inactive:                          187103.
+Pages speculative:                         3227.
+Pages throttled:                              0.
+Pages wired down:                        145023.
+Pages purgeable:                            302.
+"Translation faults":                1016359188.
+Pages copy-on-write:                   29249931.
+Pages zero filled:                    210739050.
+Pages reactivated:                    202933716.
+Pages purged:                          12598780.
+File-backed pages:                       139668.
+Anonymous pages:                         238420.
+Pages stored in compressor:             1632199.
+Pages occupied by compressor:            406372.
+Decompressions:                       217380680.
+Compressions:                         239901635.
+Pageins:                               13529210.
+Pageouts:                                638029.
+Swapins:                                3476841.
+Swapouts:                               4153617.
+exit=0
+
+$ memory_pressure
+The system has 17179869184 (4194304 pages with a page size of 4096).
+
+Stats: 
+Pages free: 78914 
+Pages purgeable: 304 
+Pages purged: 12598780 
+
+Swap I/O:
+Swapins: 3476897 
+Swapouts: 4153617 
+
+Page Q counts:
+Pages active: 188395 
+Pages inactive: 187104 
+Pages speculative: 3229 
+Pages throttled: 0 
+Pages wired down: 145023 
+
+Compressor Stats:
+Pages used by compressor: 406357 
+Pages decompressed: 217380913 
+Pages compressed: 239901635 
+
+File I/O:
+Pageins: 13529221 
+Pageouts: 638029 
+
+System-wide memory free percentage: 45%
+exit=0
+
+$ pmset -g batt
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23593059)	100%; charged; 0:00 remaining present: true
+exit=0
+
+$ pmset -g custom
+Battery Power:
+ lowpowermode         0
+ Sleep On Power Button 1
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         90
+ womp                 0
+ networkoversleep     0
+ sleep                1
+ lessbright           1
+ disksleep            10
+AC Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         180
+ womp                 1
+ networkoversleep     0
+ sleep                0
+ disksleep            10
+exit=0
+
+$ pmset -g therm
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+exit=0
+
+$ sh -c ps -Ao pid,ppid,pcpu,pmem,state,comm | sort -k3nr | head -n 25
+33283     1  44.9  6.5 Ss   /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+  422     1  38.9  0.3 Rs   /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  970     1  28.2  0.1 Rs   /usr/libexec/trustd
+81250  5513  23.9  1.0 S    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper (Renderer).app/Contents/MacOS/Yandex Helper (Renderer)
+46948  1354  17.9  0.1 Ss   /usr/local/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python
+64317     1  13.6  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+33389     1  12.6  0.9 S    /Applications/PhpStorm.app/Contents/MacOS/phpstorm
+64325     1  11.6  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+  597     1  10.9  0.4 Ss   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+64327     1  10.8  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+64322     1   9.7  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+  993   971   9.5  0.4 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)
+ 4751  4733   9.4  1.4 S    /Applications/Mattermost.app/Contents/Frameworks/Mattermost Helper (Renderer).app/Contents/MacOS/Mattermost Helper (Renderer)
+63828     1   8.5  0.2 Rs   /System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/BackgroundShortcutRunner.xpc/Contents/MacOS/BackgroundShortcutRunner
+63389     1   5.7  0.1 Ss   /System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/Support/accessoryupdaterd
+ 4734  4733   5.4  0.3 S    /Applications/Mattermost.app/Contents/Frameworks/Mattermost Helper (GPU).app/Contents/MacOS/Mattermost Helper (GPU)
+ 4733     1   5.0  0.5 S    /Applications/Mattermost.app/Contents/MacOS/Mattermost
+    1     0   4.6  0.1 Ss   /sbin/launchd
+63822     1   4.4  0.2 S    /System/Library/PrivateFrameworks/VoiceShortcuts.framework/Versions/A/Support/siriactionsd
+ 4650     1   3.1  0.1 Rs   /System/Library/PrivateFrameworks/Ecosystem.framework/Support/ecosystemd
+  375     1   2.8  0.1 Ss   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+  387     1   2.0  0.1 Ss   /usr/libexec/opendirectoryd
+  590     1   2.0  0.0 Ss   /usr/libexec/rosetta/oahd
+63534     1   2.0  0.1 Rs   /System/Library/PrivateFrameworks/EcosystemAnalytics.framework/Support/ecosystemanalyticsd
+  414     1   1.9  0.0 Ss   /usr/sbin/notifyd
+exit=0

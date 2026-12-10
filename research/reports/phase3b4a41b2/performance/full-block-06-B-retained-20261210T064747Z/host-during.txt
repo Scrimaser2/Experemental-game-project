@@ -1,0 +1,25 @@
+ 2033  1672 246.4  4.4 S    01:07:17 /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+21394 20819  45.3  0.6 R       00:00 /Users/redcollar/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.0.darwin-amd64/pkg/tool/darwin_amd64/compile
+20819  2046  38.5  0.3 Rs      00:11 go
+ 2449     1  36.8  0.2 Rs   01:07:06 /System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XprotectService.xpc/Contents/MacOS/XprotectService
+21414 20819  34.8  0.5 R       00:00 /Users/redcollar/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.0.darwin-amd64/pkg/tool/darwin_amd64/compile
+17974  2046  28.4 15.3 Rs      05:25 /Users/redcollar/Library/Android/sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64-headless
+  410     1  24.0  0.2 Ss   01:21:59 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+20634 20627  18.3  3.9 R       00:40 /Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home/bin/java
+21416 20819  15.8  0.3 R       00:00 /Users/redcollar/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.0.darwin-amd64/pkg/tool/darwin_amd64/compile
+21418 20819  15.3  0.2 R       00:00 (compile)
+12688     1  14.4  5.9 Ss      35:33 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+21217 20819  12.2  0.5 R       00:04 /Users/redcollar/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.0.darwin-amd64/pkg/tool/darwin_amd64/compile
+ 1684  1672   8.7  0.5 S    01:07:19 /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)
+21420 20819   3.7  0.0 R       00:00 /Users/redcollar/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.0.darwin-amd64/pkg/tool/darwin_amd64/compile
+ 2046  2031   3.6  1.9 S    01:07:16 /Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex
+  509     1   3.3  0.1 Ss   01:21:58 /usr/libexec/syspolicyd
+  946     1   3.3  0.1 Ss   01:21:38 /usr/libexec/trustd
+  338     1   1.8  0.0 Ss   01:22:00 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd
+  545     1   1.6  0.2 Ss   01:21:58 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN
+ 6042     1   1.6  0.1 Ss   01:05:58 /Applications/WireGuard.app/Contents/PlugIns/WireGuardNetworkExtension.appex/Contents/MacOS/WireGuardNetworkExtension
+  580     1   1.0  0.0 Ss   01:21:57 /usr/libexec/rosetta/oahd
+21419  2046   0.9  0.0 Ss      00:00 /bin/zsh
+  363     1   0.7  0.1 Rs   01:22:00 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+  514     1   0.7  0.1 Ss   01:21:58 /usr/sbin/mDNSResponder
+ 1632  1450   0.7  1.1 R    01:09:13 /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper (Renderer).app/Contents/MacOS/Yandex Helper (Renderer)

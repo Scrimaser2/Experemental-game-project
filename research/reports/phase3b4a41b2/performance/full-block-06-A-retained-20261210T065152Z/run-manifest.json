@@ -1,0 +1,42 @@
+{
+  "run_id": "full-block-06-A",
+  "role": "matched full corpus confirmation",
+  "revision_role": "A",
+  "revision": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+  "cases_selection": "all",
+  "case_names": [
+    "qualified-lake-free",
+    "spatial-transit",
+    "adaptive-routing",
+    "lake-bearing-scoped-balance",
+    "known-unsatisfied"
+  ],
+  "warmups_per_case_mode": 10,
+  "samples_per_case_mode": 10,
+  "block_order_index": 2,
+  "harness_sha256": "f4e7943a8b1dcd0542fdbcea222705296be61fc9c5fceaf0d9d95dac7d36d213",
+  "started_utc": "2026-12-10T06:50:15.058716+00:00",
+  "command": [
+    "./gradlew",
+    ":core:terrainPhase3A4bRuntimeBenchmark",
+    "-PresearchArgs=/Users/redcollar/Desktop/rpg/research/reports/phase3b4a41b2/performance/full-block-06-A 10",
+    "-Dterrain.research.export=FULL",
+    "-Dterrain.research.fullBudgetBytes=10485760",
+    "-Dterrain.research.selection=all",
+    "-Dterrain.benchmark.cases=all",
+    "-Dterrain.benchmark.warmups=10",
+    "-Dterrain.benchmark.captureStages=false",
+    "--no-daemon",
+    "--no-build-cache",
+    "--console",
+    "plain",
+    "--info"
+  ],
+  "java_home_requested": "/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home",
+  "expected_java_version": "23.0.2",
+  "expected_arch": "aarch64",
+  "jfr_recording": null,
+  "status": "INTERRUPTED_BY_USER_STOP",
+  "interruption_observed_utc": "2026-12-10T06:51:19.558291+00:00",
+  "interruption_reason": "Codex desktop restarted during the benchmark; no matching runner or benchmark process remained when checked, so exact process exit time is unknown."
+}

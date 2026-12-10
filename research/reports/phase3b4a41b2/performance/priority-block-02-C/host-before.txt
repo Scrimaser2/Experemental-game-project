@@ -1,0 +1,156 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-09T13:38:35Z
+exit=0
+
+$ uname -a
+Darwin MacBook-Pro.local 25.3.0 Darwin Kernel Version 25.3.0: Wed Jan 28 20:54:46 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T6000 x86_64
+exit=0
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.3.1
+ProductVersionExtra:	(a)
+BuildVersion:		25D771280a
+exit=0
+
+$ sysctl -n machdep.cpu.brand_string
+Apple M1 Pro
+exit=0
+
+$ sysctl -n hw.logicalcpu
+8
+exit=0
+
+$ sysctl -n hw.physicalcpu
+8
+exit=0
+
+$ sysctl -n hw.memsize
+17179869184
+exit=0
+
+$ sysctl vm.swapusage
+vm.swapusage: total = 6144.00M  used = 5244.94M  free = 899.06M  (encrypted)
+exit=0
+
+$ vm_stat
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                               33962.
+Pages active:                            227422.
+Pages inactive:                          211600.
+Pages speculative:                        15002.
+Pages throttled:                              0.
+Pages wired down:                        145699.
+Pages purgeable:                            644.
+"Translation faults":                1008743691.
+Pages copy-on-write:                   29171765.
+Pages zero filled:                    209594870.
+Pages reactivated:                    200142538.
+Pages purged:                          12315327.
+File-backed pages:                       160880.
+Anonymous pages:                         293144.
+Pages stored in compressor:             1574109.
+Pages occupied by compressor:            375308.
+Decompressions:                       214402927.
+Compressions:                         236615743.
+Pageins:                               13453270.
+Pageouts:                                631133.
+Swapins:                                3471701.
+Swapouts:                               4153617.
+exit=0
+
+$ memory_pressure
+The system has 17179869184 (4194304 pages with a page size of 4096).
+
+Stats: 
+Pages free: 33738 
+Pages purgeable: 644 
+Pages purged: 12315327 
+
+Swap I/O:
+Swapins: 3471701 
+Swapouts: 4153617 
+
+Page Q counts:
+Pages active: 227464 
+Pages inactive: 211741 
+Pages speculative: 15024 
+Pages throttled: 0 
+Pages wired down: 145699 
+
+Compressor Stats:
+Pages used by compressor: 375269 
+Pages decompressed: 214403008 
+Pages compressed: 236615743 
+
+File I/O:
+Pageins: 13453271 
+Pageouts: 631133 
+
+System-wide memory free percentage: 48%
+exit=0
+
+$ pmset -g batt
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23593059)	100%; charged; 0:00 remaining present: true
+exit=0
+
+$ pmset -g custom
+Battery Power:
+ lowpowermode         0
+ Sleep On Power Button 1
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         90
+ womp                 0
+ networkoversleep     0
+ sleep                1
+ lessbright           1
+ disksleep            10
+AC Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         180
+ womp                 1
+ networkoversleep     0
+ sleep                0
+ disksleep            10
+exit=0
+
+$ pmset -g therm
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+exit=0
+
+$ sh -c ps -Ao pid,ppid,pcpu,pmem,state,comm | sort -k3nr | head -n 25
+33283     1 152.3  6.9 Rs   /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+  597     1  53.7  0.4 Rs   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+  970     1  39.7  0.1 Ss   /usr/libexec/trustd
+46948  1354  19.3  0.1 Ss   /usr/local/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python
+  422     1  11.6  0.3 Ss   /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  993   971  10.1  0.4 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)
+63389     1   8.9  0.1 Ss   /System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/Support/accessoryupdaterd
+33244 33241   7.8  1.5 S    /Applications/Docker.app/Contents/MacOS/com.docker.backend
+  375     1   5.4  0.1 Us   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+63534     1   5.4  0.1 Rs   /System/Library/PrivateFrameworks/EcosystemAnalytics.framework/Support/ecosystemanalyticsd
+63574     1   4.0  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+ 5513     1   3.7  1.9 S    /Applications/Yandex.app/Contents/MacOS/Yandex
+33389     1   3.5  2.7 S    /Applications/PhpStorm.app/Contents/MacOS/phpstorm
+ 1339   971   2.6  2.7 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+52475   971   2.4  0.5 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+  590     1   2.3  0.4 Rs   /usr/libexec/rosetta/oahd
+ 1388   971   2.2  0.4 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)
+  644     1   2.1  0.2 S    /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
+63530     1   2.1  0.1 Ss   /System/Library/PrivateFrameworks/IntelligencePlatformCompute.framework/Versions/A/XPCServices/IntelligencePlatformComputeService.xpc/Contents/MacOS/IntelligencePlatformComputeService
+63560     1   1.9  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+80573  5513   1.8  1.0 S    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper (Renderer).app/Contents/MacOS/Yandex Helper (Renderer)
+45705   971   1.7  0.4 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+46025   971   1.7  0.4 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+    1     0   1.6  0.1 Ss   /sbin/launchd
+63564     1   1.6  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+exit=0

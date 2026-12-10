@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.lwjgl3.TerrainCameraPolicyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-10T07:31:19.256Z" hostname="MacBook-Pro.local" time="0.002">
+  <properties/>
+  <testcase name="ground-relative and absolute elevation are viewer policies()" classname="com.dungeonMaster.lwjgl3.TerrainCameraPolicyTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

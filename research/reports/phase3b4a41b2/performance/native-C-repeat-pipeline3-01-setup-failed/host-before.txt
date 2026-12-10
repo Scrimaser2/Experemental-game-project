@@ -1,0 +1,120 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-09T12:59:44Z
+exit=0
+
+$ uname -a
+Darwin MacBook-Pro.local 25.3.0 Darwin Kernel Version 25.3.0: Wed Jan 28 20:54:46 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T6000 x86_64
+exit=0
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.3.1
+ProductVersionExtra:	(a)
+BuildVersion:		25D771280a
+exit=0
+
+$ sysctl -n machdep.cpu.brand_string
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+exit=1
+
+$ sysctl -n hw.logicalcpu
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+exit=1
+
+$ sysctl -n hw.physicalcpu
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+exit=1
+
+$ sysctl -n hw.memsize
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+exit=1
+
+$ sysctl vm.swapusage
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+exit=1
+
+$ vm_stat
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                4679.
+Pages active:                            173804.
+Pages inactive:                          157675.
+Pages speculative:                        15262.
+Pages throttled:                              0.
+Pages wired down:                        138040.
+Pages purgeable:                              2.
+"Translation faults":                 779186373.
+Pages copy-on-write:                   24075202.
+Pages zero filled:                    179698773.
+Pages reactivated:                    133162080.
+Pages purged:                          10710791.
+File-backed pages:                       128228.
+Anonymous pages:                         218513.
+Pages stored in compressor:             1848775.
+Pages occupied by compressor:            519529.
+Decompressions:                       132466736.
+Compressions:                         148958276.
+Pageins:                               11583432.
+Pageouts:                                468153.
+Swapins:                                1469584.
+Swapouts:                               1958073.
+exit=0
+
+$ memory_pressure
+The system has 17179869184 (4194304 pages with a page size of 4096).
+
+Stats: 
+Pages free: 3983 
+Pages purgeable: 0 
+Pages purged: 10710800 
+
+Swap I/O:
+Swapins: 1469588 
+Swapouts: 1958073 
+
+Page Q counts:
+Pages active: 173604 
+Pages inactive: 157067 
+Pages speculative: 15692 
+Pages throttled: 0 
+Pages wired down: 138027 
+
+Compressor Stats:
+Pages used by compressor: 520553 
+Pages decompressed: 132467664 
+Pages compressed: 148961335 
+
+File I/O:
+Pageins: 11583459 
+Pageouts: 468153 
+
+System-wide memory free percentage: 34%
+exit=0
+
+$ pmset -g batt
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23593059)	100%; charged; 0:00 remaining present: true
+exit=0
+
+$ pmset -g custom
+AC Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         180
+ womp                 1
+ networkoversleep     0
+ sleep                0
+ disksleep            10
+exit=0
+
+$ pmset -g therm
+Error:Failed to get thermal warning level with error code 0xe00002bc
+Error: Failed to get performance warning level with error code 0xe00002bc
+Error: No CPU power status with error code 0xe00002bc
+exit=0
+
+$ sh -c ps -Ao pid,ppid,pcpu,pmem,state,comm | sort -k3nr | head -n 25
+sh: /bin/ps: Operation not permitted
+exit=0

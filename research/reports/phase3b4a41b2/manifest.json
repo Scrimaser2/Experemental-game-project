@@ -1,0 +1,3932 @@
+{
+  "report": "Phase 3B.4a.4.1b.2 — Native JVM Performance Qualification and Regional Routing Acceptance Closure",
+  "verdict": "PHASE_3B4A41B2_REGIONAL_ROUTING_PERFORMANCE_INCONCLUSIVE",
+  "source_revisions": {
+    "A": "1cda2f3f971046b155b29a137e386b7f55fd5db5",
+    "B": "225387939ac40d6a95321e5d8b4088a786a26f89",
+    "C": "08661c4dc1f9e730826fab9a6a65d7560fe43e43"
+  },
+  "payload_file_count": 783,
+  "payload_bytes": 49525909,
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 1188,
+      "sha256": "d88893824f2e4fb9d17760992d2c68bbab4d62684e1fa2f2c7388a035671f2e9"
+    },
+    {
+      "path": "acceptance-matrix.md",
+      "size_bytes": 2395,
+      "sha256": "dc2d10106b45faa9109edf863154e441ffd2c5688909cf3768d5661901fc6f21"
+    },
+    {
+      "path": "allocation-comparison.md",
+      "size_bytes": 1098,
+      "sha256": "11b013562b6a690fa74721a9fca2053daacde67a8d99f86325f865af1289b176"
+    },
+    {
+      "path": "anomaly-investigation.md",
+      "size_bytes": 2801,
+      "sha256": "00ef4b97c119771ec5d86edee8cb4a075462dfc7ab1c1c1cd43b824e5c978150"
+    },
+    {
+      "path": "baseline-revisions.md",
+      "size_bytes": 2543,
+      "sha256": "527126d0f376e08698b54fa2046543a2bf866e7fb225581aba01916a612a37c0"
+    },
+    {
+      "path": "benchmark/Phase3A4bRuntimeBenchmark.kt",
+      "size_bytes": 37917,
+      "sha256": "f4e7943a8b1dcd0542fdbcea222705296be61fc9c5fceaf0d9d95dac7d36d213"
+    },
+    {
+      "path": "benchmark/analyze.py",
+      "size_bytes": 13237,
+      "sha256": "069df33d3012cbd7a73bce68f5e453f103f004f16278e69f2d058769545a5ac4"
+    },
+    {
+      "path": "benchmark/audit_runtime_identity.py",
+      "size_bytes": 4060,
+      "sha256": "6d801b34d36750e2754786b4736594943ce506fcfddf131d0c8e1e2b025b91bf"
+    },
+    {
+      "path": "benchmark/compare_detekt_identities.py",
+      "size_bytes": 2858,
+      "sha256": "540c4015f0e03bc75f8d5f9b492aea8c7d5f55edf73927dec463f5abf59f0027"
+    },
+    {
+      "path": "benchmark/run_native.py",
+      "size_bytes": 22215,
+      "sha256": "07c4971648317d97e09724c579125551de5bac4071901f58818ff31657a32fa7"
+    },
+    {
+      "path": "benchmark-methodology.md",
+      "size_bytes": 2663,
+      "sha256": "5a373d950afdc13b221ec16327dfdc1d7479fa913f48351bf32150574b9d37b9"
+    },
+    {
+      "path": "determinism-verification.md",
+      "size_bytes": 1380,
+      "sha256": "968635c9c891ceb219876f211a5127adaa3154593443cf3c8295dc31caa7bc4b"
+    },
+    {
+      "path": "environment/class-precompile-A.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "environment/class-precompile-B.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "environment/class-precompile-C.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final-report.md",
+      "size_bytes": 3291,
+      "sha256": "0f3596c767c3270de29c77d98ae689a1fc9b2dafdb1c1ced6b0ab91805984003"
+    },
+    {
+      "path": "functional-verification.md",
+      "size_bytes": 1617,
+      "sha256": "da3e1c93af3155a2a7ef73c2485e0d38b3ebe456a81aefe5ea0a5bac36e65ef5"
+    },
+    {
+      "path": "host-environment.md",
+      "size_bytes": 1174,
+      "sha256": "4e96778b4cfbf7e4670a434092c37ac999615bf9dd8f5c0844e7d5531f3660cc"
+    },
+    {
+      "path": "native-repeatability.md",
+      "size_bytes": 2725,
+      "sha256": "61dd40724ab14f41af1e45bb6c308052f6b134b0331d4aaa93f6d7a0f558c5db"
+    },
+    {
+      "path": "native-runtime-qualification.md",
+      "size_bytes": 2750,
+      "sha256": "c76b20a979760931b8c48c98b011dbe517d1ee2052d0b33160453015a0ca4165"
+    },
+    {
+      "path": "performance/full-block-04-A/benchmark-summary.csv",
+      "size_bytes": 1638,
+      "sha256": "3add853421195b20aea0945e1901afa7a197aca9d68d584382f41df4ee22ccda"
+    },
+    {
+      "path": "performance/full-block-04-A/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/full-block-04-A/field-hashes.csv",
+      "size_bytes": 96486,
+      "sha256": "19091dd7ef72cca5bd837776c4c9569c92953b90c250e0793c91c65d87dd82aa"
+    },
+    {
+      "path": "performance/full-block-04-A/gc-notifications.csv",
+      "size_bytes": 34954,
+      "sha256": "e5e9e050b8f2a9c40d6601c921103726c0b99e3e3292b7f037b13c742cc1a6b1"
+    },
+    {
+      "path": "performance/full-block-04-A/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/full-block-04-A/host-after.txt",
+      "size_bytes": 6151,
+      "sha256": "877fd56e6fe8d7919f7feca9d4a7625fe2adebc27facb32a4bf678b261600266"
+    },
+    {
+      "path": "performance/full-block-04-A/host-before.txt",
+      "size_bytes": 6260,
+      "sha256": "149c971a219a73e12be709e8bc838eb93fae8a4fc970f64d6e04306ac4e829a5"
+    },
+    {
+      "path": "performance/full-block-04-A/host-during-late.txt",
+      "size_bytes": 3239,
+      "sha256": "d275b2bf426ae6bdba8fe0a26d029dc983e06247c828748b8f9b98126c2436a1"
+    },
+    {
+      "path": "performance/full-block-04-A/host-during.txt",
+      "size_bytes": 3047,
+      "sha256": "0c5d2cccbe05bf86e939aa7ce5e5796fdb3aa285b7574a578b98a422fefda538"
+    },
+    {
+      "path": "performance/full-block-04-A/phase3a4b-runtime-report.md",
+      "size_bytes": 5902,
+      "sha256": "599fb667bb81a5a512c0809a12e6c887a7068da1be074af0aad47da24e57b34e"
+    },
+    {
+      "path": "performance/full-block-04-A/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/full-block-04-A/reproduction-command.txt",
+      "size_bytes": 409,
+      "sha256": "4fabdf5c93982c594f3dfef7937868a8f5d9250a914b208463169b741c79c7c6"
+    },
+    {
+      "path": "performance/full-block-04-A/research-export-summary.json",
+      "size_bytes": 238,
+      "sha256": "552049bd99638dfe48dedc67a413f4f381400e147ff481c31c9198b4ffa0ee31"
+    },
+    {
+      "path": "performance/full-block-04-A/run-manifest.json",
+      "size_bytes": 1415,
+      "sha256": "7383b6ba477c54669c5ffdb84f64bc359c91e11193dc8ce4b6df9f46b54a7a94"
+    },
+    {
+      "path": "performance/full-block-04-A/runtime-environment.properties",
+      "size_bytes": 1384,
+      "sha256": "e8f4520fac068a0a78d07c460b07981a2715057a1b2ca18805d3a35f6d0cb24f"
+    },
+    {
+      "path": "performance/full-block-04-A/runtime-evidence.csv.gz",
+      "size_bytes": 8314,
+      "sha256": "3f1889afd56d775e40a6e81a13e4fa51f07d6df9911d2b2a85302f3e98b2c64c"
+    },
+    {
+      "path": "performance/full-block-04-A/setup-stages.csv",
+      "size_bytes": 850,
+      "sha256": "e24e376d65c749e936fde7132930fd6e9bf5a3babf9b0bf1be7ab4ad89fe2b97"
+    },
+    {
+      "path": "performance/full-block-04-B/benchmark-summary.csv",
+      "size_bytes": 1632,
+      "sha256": "9f47c613d1c125f5c24342f2aab56fc0b257082f6601b0bfb8a73cc9d07b10ef"
+    },
+    {
+      "path": "performance/full-block-04-B/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/full-block-04-B/field-hashes.csv",
+      "size_bytes": 96486,
+      "sha256": "19091dd7ef72cca5bd837776c4c9569c92953b90c250e0793c91c65d87dd82aa"
+    },
+    {
+      "path": "performance/full-block-04-B/gc-notifications.csv",
+      "size_bytes": 36462,
+      "sha256": "b839de69df73024b8aa720054a61d0b412447800c6c650985b4af2bf2ee48545"
+    },
+    {
+      "path": "performance/full-block-04-B/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/full-block-04-B/host-after.txt",
+      "size_bytes": 6230,
+      "sha256": "9dc3f345ea99e28d7f47e307f7cde1b3165d86e48581a67012d9f098bc0be688"
+    },
+    {
+      "path": "performance/full-block-04-B/host-before.txt",
+      "size_bytes": 6012,
+      "sha256": "80bb96f77dbe66279e2d2dc815a7e6eae9e6c8e69cbb9acb4922dcaee147ecf3"
+    },
+    {
+      "path": "performance/full-block-04-B/phase3a4b-runtime-report.md",
+      "size_bytes": 5902,
+      "sha256": "21b537d56891d89cf0dc88af8e12d535d08ed7bcbaebda805a9dea4f57463d6c"
+    },
+    {
+      "path": "performance/full-block-04-B/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/full-block-04-B/reproduction-command.txt",
+      "size_bytes": 409,
+      "sha256": "8776390034b42307b00b056d32d25c4616d939027ce79e527b9ac3d493a02e25"
+    },
+    {
+      "path": "performance/full-block-04-B/research-export-summary.json",
+      "size_bytes": 238,
+      "sha256": "ef4947bf5ba9bda8096e72e9bd2be658f1776f5858b7cc6f947d59143d1bebf9"
+    },
+    {
+      "path": "performance/full-block-04-B/run-manifest.json",
+      "size_bytes": 1415,
+      "sha256": "e2a754816adc74763bd29342bd04875e765f6b072569f338dfb812118ce22856"
+    },
+    {
+      "path": "performance/full-block-04-B/runtime-environment.properties",
+      "size_bytes": 1437,
+      "sha256": "a6eb6b983aa44fc238ae879f6f8341049b755ccb1b34f05927aaaf30dde5df01"
+    },
+    {
+      "path": "performance/full-block-04-B/runtime-evidence.csv.gz",
+      "size_bytes": 8337,
+      "sha256": "d5d234fd8ab3eee9502a0e616f8aa0e2c9de04e4a42214e07290e7c7c51f3b9c"
+    },
+    {
+      "path": "performance/full-block-04-B/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "d0ae31c5ebf1bf6c99598e99931ad913951d9dccf94010020706a0b813b25a77"
+    },
+    {
+      "path": "performance/full-block-04-C/benchmark-summary.csv",
+      "size_bytes": 1640,
+      "sha256": "ccca8859ac1c9d451cfda44803b0b5bb7a5c3853d66111bb17ccb4fb464ef237"
+    },
+    {
+      "path": "performance/full-block-04-C/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/full-block-04-C/field-hashes.csv",
+      "size_bytes": 96486,
+      "sha256": "19091dd7ef72cca5bd837776c4c9569c92953b90c250e0793c91c65d87dd82aa"
+    },
+    {
+      "path": "performance/full-block-04-C/gc-notifications.csv",
+      "size_bytes": 30830,
+      "sha256": "62282ded798a91765fb909f355f4e7c444d540243845e288a179c65c551ef2d7"
+    },
+    {
+      "path": "performance/full-block-04-C/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/full-block-04-C/host-after.txt",
+      "size_bytes": 6452,
+      "sha256": "be19b8be5ff236dedd91131ac33cc99bdec62b74fb5bea328709d353245e97a7"
+    },
+    {
+      "path": "performance/full-block-04-C/host-before.txt",
+      "size_bytes": 6317,
+      "sha256": "d40723cf973463bf19a815aa160fae63cdcb498f5908784344c19afaac2cdcf5"
+    },
+    {
+      "path": "performance/full-block-04-C/phase3a4b-runtime-report.md",
+      "size_bytes": 5902,
+      "sha256": "d5d3d24725fda45d207954bae13d1c2dd8d91a146a9ab709695d89d1c2793406"
+    },
+    {
+      "path": "performance/full-block-04-C/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/full-block-04-C/reproduction-command.txt",
+      "size_bytes": 409,
+      "sha256": "ff6bf1206fd02f44a871bd44a8420089084819b5eb92126dc3ef8497f1c5c5b0"
+    },
+    {
+      "path": "performance/full-block-04-C/research-export-summary.json",
+      "size_bytes": 238,
+      "sha256": "5a551ac2c8101eadbd660fe7b6da878447f6872b7d9d671d271ce83100a93021"
+    },
+    {
+      "path": "performance/full-block-04-C/run-manifest.json",
+      "size_bytes": 1415,
+      "sha256": "b1a2d0f1c9714bae3c4e8ac52fb59b11000eb90ca62139310cf24ea7f54303fe"
+    },
+    {
+      "path": "performance/full-block-04-C/runtime-environment.properties",
+      "size_bytes": 1437,
+      "sha256": "c1329b41c2266f69d6e6f95266b39d418ce4e3c5624e08632815bc8ccfe15c8b"
+    },
+    {
+      "path": "performance/full-block-04-C/runtime-evidence.csv.gz",
+      "size_bytes": 8166,
+      "sha256": "78bb15c4dab2fb1270e3d18f5445c7c2d76b962ba1de6093d6a2ed32a60c338a"
+    },
+    {
+      "path": "performance/full-block-04-C/setup-stages.csv",
+      "size_bytes": 850,
+      "sha256": "46e308da7e6b52f8cd9c7b13a06e073c4541dff6a95d98751750bff40f9af4bd"
+    },
+    {
+      "path": "performance/full-block-05-A/benchmark-summary.csv",
+      "size_bytes": 1642,
+      "sha256": "fbd966eabd67915e728c17fea6cda19a19aaea35b4bef1cacf8174917352d5e4"
+    },
+    {
+      "path": "performance/full-block-05-A/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/full-block-05-A/field-hashes.csv",
+      "size_bytes": 96486,
+      "sha256": "19091dd7ef72cca5bd837776c4c9569c92953b90c250e0793c91c65d87dd82aa"
+    },
+    {
+      "path": "performance/full-block-05-A/gc-notifications.csv",
+      "size_bytes": 28182,
+      "sha256": "fe1f18d4def6d2d9de6a4805fe39e38114a9433e5e6371f9042b7ba50e53d49e"
+    },
+    {
+      "path": "performance/full-block-05-A/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/full-block-05-A/host-after.txt",
+      "size_bytes": 6184,
+      "sha256": "eee0b6260f465a96e9aca2945bb35d599c64f329502f45e4b298233cdd7e4401"
+    },
+    {
+      "path": "performance/full-block-05-A/host-before.txt",
+      "size_bytes": 6531,
+      "sha256": "70160649018ad5e832e4ccfa0031d20d85aa9679dd74ebf18fd45dd9e9aedf20"
+    },
+    {
+      "path": "performance/full-block-05-A/phase3a4b-runtime-report.md",
+      "size_bytes": 5906,
+      "sha256": "9a3be87f05667e743e21571e3a4c6149d2716344ec9189f6b71b9adf42982497"
+    },
+    {
+      "path": "performance/full-block-05-A/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/full-block-05-A/reproduction-command.txt",
+      "size_bytes": 409,
+      "sha256": "bf6336cb5d908bb83f4e88dd3966b589673d6275c393832b7bdfcf7673d0baef"
+    },
+    {
+      "path": "performance/full-block-05-A/research-export-summary.json",
+      "size_bytes": 238,
+      "sha256": "10c104d9bcb65bcbb5bdcc4cf2d62bb19456c93df3bea7a8ffdd242f662b7257"
+    },
+    {
+      "path": "performance/full-block-05-A/run-manifest.json",
+      "size_bytes": 1415,
+      "sha256": "a49566976ac99844fb550f70ee3710db0116b4607d0dac94d6abed18160e6ac7"
+    },
+    {
+      "path": "performance/full-block-05-A/runtime-environment.properties",
+      "size_bytes": 1384,
+      "sha256": "29efba3ac125f593863dc01c796cbd9641187524138b1ee14b67552510a3e328"
+    },
+    {
+      "path": "performance/full-block-05-A/runtime-evidence.csv.gz",
+      "size_bytes": 8448,
+      "sha256": "6d6f92cdbbd66f44ddcbfc46ead9e623e044cf8f5e7bf035edb61551dac25f6b"
+    },
+    {
+      "path": "performance/full-block-05-A/setup-stages.csv",
+      "size_bytes": 850,
+      "sha256": "60917fe50c38a622d92878c3afe1498c0d1b77543e027e492c080aac9500a71d"
+    },
+    {
+      "path": "performance/full-block-05-B/benchmark-summary.csv",
+      "size_bytes": 1637,
+      "sha256": "1bb0df4792d3dd9c0c402aa515baf707e4225735247339027b6a7dfed24d59a5"
+    },
+    {
+      "path": "performance/full-block-05-B/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/full-block-05-B/field-hashes.csv",
+      "size_bytes": 96486,
+      "sha256": "19091dd7ef72cca5bd837776c4c9569c92953b90c250e0793c91c65d87dd82aa"
+    },
+    {
+      "path": "performance/full-block-05-B/gc-notifications.csv",
+      "size_bytes": 29884,
+      "sha256": "9686fd2c9ce078ed7cc44a3fe32f188ef841ac21225a32fce265bf74fa9f11e8"
+    },
+    {
+      "path": "performance/full-block-05-B/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/full-block-05-B/host-after.txt",
+      "size_bytes": 6403,
+      "sha256": "64234b3474c8420ba20c103f684bb6d962fd38808db8a0c5a9506f30ce69399d"
+    },
+    {
+      "path": "performance/full-block-05-B/host-before.txt",
+      "size_bytes": 6241,
+      "sha256": "410be119f40fc5d25d06bdca9f59c588f170d9a9dc2e6bbdd95c8999ce8c9a8e"
+    },
+    {
+      "path": "performance/full-block-05-B/host-during.txt",
+      "size_bytes": 3219,
+      "sha256": "96ad495877d7a93bbff75b77457fa2d104f8d31db32c16c0d11adfa0d427b66d"
+    },
+    {
+      "path": "performance/full-block-05-B/phase3a4b-runtime-report.md",
+      "size_bytes": 5906,
+      "sha256": "caf6da0328549892f5b6d6d1ad310a666b36ed2b4ac8681193a6997aef272593"
+    },
+    {
+      "path": "performance/full-block-05-B/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/full-block-05-B/reproduction-command.txt",
+      "size_bytes": 409,
+      "sha256": "357703da0fdb87f9c9638d7d69aa84a45c5d0b5683becc953db0b9e1db1f607b"
+    },
+    {
+      "path": "performance/full-block-05-B/research-export-summary.json",
+      "size_bytes": 238,
+      "sha256": "15e61ada637f9fc93890d67fa08a5f0566a2758bd8db011d408198ad625c5cb8"
+    },
+    {
+      "path": "performance/full-block-05-B/run-manifest.json",
+      "size_bytes": 1415,
+      "sha256": "a4460dd2546609f3262065747593e95ce0aa5f4d9c1dc112af80250cae41a239"
+    },
+    {
+      "path": "performance/full-block-05-B/runtime-environment.properties",
+      "size_bytes": 1437,
+      "sha256": "63820579e4d15cd65c7122389ca784ec333c8bd329945f663ec986a22bee0cd9"
+    },
+    {
+      "path": "performance/full-block-05-B/runtime-evidence.csv.gz",
+      "size_bytes": 8485,
+      "sha256": "5f1bec3f4008a851f134f71a4c9e83d6d2487ed76d86b66725d4e79bfc64cfdf"
+    },
+    {
+      "path": "performance/full-block-05-B/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "b292a31ad2e17ed11ee926e99e194b5d066587a478e869baa0ff5308c981a87c"
+    },
+    {
+      "path": "performance/full-block-05-C/benchmark-summary.csv",
+      "size_bytes": 1635,
+      "sha256": "8b59ee34b448a30306512106f2f52f7cb35680e43b7bf50ad52120995d8d9d4b"
+    },
+    {
+      "path": "performance/full-block-05-C/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/full-block-05-C/field-hashes.csv",
+      "size_bytes": 96486,
+      "sha256": "19091dd7ef72cca5bd837776c4c9569c92953b90c250e0793c91c65d87dd82aa"
+    },
+    {
+      "path": "performance/full-block-05-C/gc-notifications.csv",
+      "size_bytes": 34982,
+      "sha256": "c9deaaa6d586da049d2e381004c6a57416f8d28924d0932805502ac4945ce6b6"
+    },
+    {
+      "path": "performance/full-block-05-C/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/full-block-05-C/host-after.txt",
+      "size_bytes": 6131,
+      "sha256": "b30c903f0373a3ecd44086baf2878bf1d87f969388440e58c2285e3232ac4dcd"
+    },
+    {
+      "path": "performance/full-block-05-C/host-before.txt",
+      "size_bytes": 6229,
+      "sha256": "853138f89b06873be996e8ba9b02b59f0c7460fb6466deb605d54fd8d29f2b72"
+    },
+    {
+      "path": "performance/full-block-05-C/phase3a4b-runtime-report.md",
+      "size_bytes": 5902,
+      "sha256": "b3682a7eca40ac721959c02fede5b3ad0eb2a1027a5c6d8ae5f6c0aca50200b8"
+    },
+    {
+      "path": "performance/full-block-05-C/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/full-block-05-C/reproduction-command.txt",
+      "size_bytes": 409,
+      "sha256": "eed096c41b7b9ebccfcb7deac1ddab0b0c9350a35653fb5c60ce4b60329d914c"
+    },
+    {
+      "path": "performance/full-block-05-C/research-export-summary.json",
+      "size_bytes": 238,
+      "sha256": "3240434a41e886f8c709ae374e8e7fce1e4cd1fdb30d33f7aa926622578390a2"
+    },
+    {
+      "path": "performance/full-block-05-C/run-manifest.json",
+      "size_bytes": 1415,
+      "sha256": "66ef255439438ac64b5f655a7b46f87ab654a25c2c47bc9dd1acfc1c9c612e14"
+    },
+    {
+      "path": "performance/full-block-05-C/runtime-environment.properties",
+      "size_bytes": 1437,
+      "sha256": "cbfaee4fdf4f3a90309e3f1913513146b88b2cd5d5a47f0a8117f348cb134015"
+    },
+    {
+      "path": "performance/full-block-05-C/runtime-evidence.csv.gz",
+      "size_bytes": 8164,
+      "sha256": "5bdde0180f172f0029798519debc6abff370f3eac9aaf7c2a3cfebc859a4a62a"
+    },
+    {
+      "path": "performance/full-block-05-C/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "7c98300c54893b2c7dbea99ddf237df732fd0b626363013ce9918efb2a8276f6"
+    },
+    {
+      "path": "performance/full-block-06-A/benchmark-summary.csv",
+      "size_bytes": 1640,
+      "sha256": "b7f1f454e25a27364049127db93d2cb723fa6a7334b54d1a48d2cfaabf80ef3a"
+    },
+    {
+      "path": "performance/full-block-06-A/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/full-block-06-A/field-hashes.csv",
+      "size_bytes": 96486,
+      "sha256": "19091dd7ef72cca5bd837776c4c9569c92953b90c250e0793c91c65d87dd82aa"
+    },
+    {
+      "path": "performance/full-block-06-A/gc-notifications.csv",
+      "size_bytes": 32461,
+      "sha256": "0e5bdbf1f166b210463e2914299681d4429f345f72eebf55ab5356e3632dbec5"
+    },
+    {
+      "path": "performance/full-block-06-A/gradle-benchmark.log",
+      "size_bytes": 34376,
+      "sha256": "6e8f271f4ed993e0b9cb61d73be6a293c034dae601b39d2424e2a9e5a504012a"
+    },
+    {
+      "path": "performance/full-block-06-A/host-after.txt",
+      "size_bytes": 6173,
+      "sha256": "9aef8afed8b30889abfeff098e1e9def9c8921c8674b67a48c0ffb6b0d929535"
+    },
+    {
+      "path": "performance/full-block-06-A/host-before.txt",
+      "size_bytes": 6024,
+      "sha256": "43f9eaeee7ac2e0986d4663139e92a31f75d3ca892e9dc8934307eb279732e6b"
+    },
+    {
+      "path": "performance/full-block-06-A/phase3a4b-runtime-report.md",
+      "size_bytes": 5902,
+      "sha256": "30b5a7d7f231d71de95e94830a625d426fb978a959341b4129d1d51243d8e23b"
+    },
+    {
+      "path": "performance/full-block-06-A/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/full-block-06-A/reproduction-command.txt",
+      "size_bytes": 416,
+      "sha256": "8140b137649bfd882dc5696d3792eab910a0b45b61ea15878c2de8fee91206c7"
+    },
+    {
+      "path": "performance/full-block-06-A/research-export-summary.json",
+      "size_bytes": 238,
+      "sha256": "d41b86befa2ba311129c810e2821bc6bdf13a055102c21267d6039cc98071d62"
+    },
+    {
+      "path": "performance/full-block-06-A/run-manifest.json",
+      "size_bytes": 1429,
+      "sha256": "a9c8014b618b5fa1f77b79ccf2d846990be3481d86b37d951f62f36cbae6dff2"
+    },
+    {
+      "path": "performance/full-block-06-A/runtime-environment.properties",
+      "size_bytes": 1384,
+      "sha256": "b701f740ea8bb64a0978753237606a7f81c28bbeaefe8fc36f62efc6ae949a02"
+    },
+    {
+      "path": "performance/full-block-06-A/runtime-evidence.csv.gz",
+      "size_bytes": 8267,
+      "sha256": "acbea5f0917a4c3dc9f8e9e55a17753b6781c0fa0b1b36fc161ad40787156337"
+    },
+    {
+      "path": "performance/full-block-06-A/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "68887b2087559f8a95a3c92a383264c8204f06c108652348769f41e2cdb5b751"
+    },
+    {
+      "path": "performance/full-block-06-A-retained-20261210T065152Z/gradle-clean.log",
+      "size_bytes": 9114,
+      "sha256": "dc331c847e0f61926b41538226d418e7c546886b0e93b4bd960ae390530e8680"
+    },
+    {
+      "path": "performance/full-block-06-A-retained-20261210T065152Z/host-before.txt",
+      "size_bytes": 6396,
+      "sha256": "2e3291b8ce3930828cbf67d25901b25b5fe96e0570249b46ca50ebd9640a1405"
+    },
+    {
+      "path": "performance/full-block-06-A-retained-20261210T065152Z/reproduction-command.txt",
+      "size_bytes": 416,
+      "sha256": "8140b137649bfd882dc5696d3792eab910a0b45b61ea15878c2de8fee91206c7"
+    },
+    {
+      "path": "performance/full-block-06-A-retained-20261210T065152Z/run-manifest.json",
+      "size_bytes": 1593,
+      "sha256": "6ab567f3d070f393b66ca3144c92567215b85becfa1f4f1a9627545c4c0067a5"
+    },
+    {
+      "path": "performance/full-block-06-B/benchmark-summary.csv",
+      "size_bytes": 1638,
+      "sha256": "1f9db92275ea887b86a91a976c6d8d07dc0765d3d6f2fea7966a391a8c1a76ce"
+    },
+    {
+      "path": "performance/full-block-06-B/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/full-block-06-B/field-hashes.csv",
+      "size_bytes": 96486,
+      "sha256": "19091dd7ef72cca5bd837776c4c9569c92953b90c250e0793c91c65d87dd82aa"
+    },
+    {
+      "path": "performance/full-block-06-B/gc-notifications.csv",
+      "size_bytes": 35733,
+      "sha256": "e5f1c1bc18d01ea3c5c47a109e2eafe2d8a9789fe88b40f0a345b340c99872bf"
+    },
+    {
+      "path": "performance/full-block-06-B/gradle-benchmark.log",
+      "size_bytes": 49737,
+      "sha256": "1a0d50e1e203afc4580104a6d1fac20f48f46e7e1e2e1f9cf2b9d5a7b806e585"
+    },
+    {
+      "path": "performance/full-block-06-B/gradle-clean.log",
+      "size_bytes": 9113,
+      "sha256": "0835bb7b0095859d0cba02f1959ca1037475c31d238c8976e83f349ee196ad99"
+    },
+    {
+      "path": "performance/full-block-06-B/host-after.txt",
+      "size_bytes": 6155,
+      "sha256": "db9d0d469aca40aac4037260a7ca9be5dd269a2fb4759233ee24f43f7743e8f5"
+    },
+    {
+      "path": "performance/full-block-06-B/host-before.txt",
+      "size_bytes": 5375,
+      "sha256": "6a1776e4b9019ef0c08da6a2dc79296156f348290c31b80438172a228d047de0"
+    },
+    {
+      "path": "performance/full-block-06-B/phase3a4b-runtime-report.md",
+      "size_bytes": 5902,
+      "sha256": "0205e680aafb350b58bc076a05779fe483729477b098133e1e6a9e2613fac0cc"
+    },
+    {
+      "path": "performance/full-block-06-B/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/full-block-06-B/reproduction-command.txt",
+      "size_bytes": 416,
+      "sha256": "bac33c34676989955cc1cbdb2ed54f4c221fb33ed278642f3b9c265531c5c568"
+    },
+    {
+      "path": "performance/full-block-06-B/research-export-summary.json",
+      "size_bytes": 238,
+      "sha256": "c11eda4436a2c47b27df25b6047e3378d70989ecb1d063e844c72fe892c95df4"
+    },
+    {
+      "path": "performance/full-block-06-B/run-manifest.json",
+      "size_bytes": 1429,
+      "sha256": "cf64b9cb93f7256f49e4c4e17cb65012d55f79a732ee9cf4a830dfa6546d3f48"
+    },
+    {
+      "path": "performance/full-block-06-B/runtime-environment.properties",
+      "size_bytes": 1436,
+      "sha256": "58d5ef7b2bf1fd518e644a03de81293e4f89454a71f2c5f8fc7bd5d1646d9384"
+    },
+    {
+      "path": "performance/full-block-06-B/runtime-evidence.csv.gz",
+      "size_bytes": 8181,
+      "sha256": "0217e66de373c2fec0e24cc51605a265bf291919f7ecc53cc5fc24557a41df8d"
+    },
+    {
+      "path": "performance/full-block-06-B/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "f653c7dda25769506172a45ca723bb0340eb81a6f2da76390651adf987ac9324"
+    },
+    {
+      "path": "performance/full-block-06-B-retained-20261210T064747Z/host-before.txt",
+      "size_bytes": 5924,
+      "sha256": "b8737aaf08cc4aff8d5da13b73cd90d6410a9920994bfdb54307f4e95ee6b065"
+    },
+    {
+      "path": "performance/full-block-06-B-retained-20261210T064747Z/host-during.txt",
+      "size_bytes": 3201,
+      "sha256": "30956673ce91ef0c0211f86d3b35ee85b6d4002210472b4fd9c87feee748ad21"
+    },
+    {
+      "path": "performance/full-block-06-B-retained-20261210T064747Z/reproduction-command.txt",
+      "size_bytes": 409,
+      "sha256": "a99b0bf61583f08d1ef7dd072230d0bc184658629ba36398684debb37af01fa3"
+    },
+    {
+      "path": "performance/full-block-06-B-retained-20261210T064747Z/run-manifest.json",
+      "size_bytes": 1525,
+      "sha256": "f029f01be1301edff670e02470e49821436037c4c0abf448a94a852371d8397f"
+    },
+    {
+      "path": "performance/full-block-06-C/benchmark-summary.csv",
+      "size_bytes": 1636,
+      "sha256": "0fd3204e6f12fd9c8e4bf7ffefe868c96c1865fcb3c40225c0dc39bb53d14cd1"
+    },
+    {
+      "path": "performance/full-block-06-C/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/full-block-06-C/field-hashes.csv",
+      "size_bytes": 96486,
+      "sha256": "19091dd7ef72cca5bd837776c4c9569c92953b90c250e0793c91c65d87dd82aa"
+    },
+    {
+      "path": "performance/full-block-06-C/gc-notifications.csv",
+      "size_bytes": 35450,
+      "sha256": "6925432a8bbb19695b445e6e350d2332ac52be906958c14564d71592f157b9eb"
+    },
+    {
+      "path": "performance/full-block-06-C/gradle-benchmark.log",
+      "size_bytes": 49947,
+      "sha256": "ea541feffc2824bb0824d4fa1695df207740b6cd638f4349250dfc01b19cc2e3"
+    },
+    {
+      "path": "performance/full-block-06-C/gradle-clean.log",
+      "size_bytes": 9205,
+      "sha256": "321a21bf2d715e797951b9a1485413434ae02f1e9b6e468e6167556224703546"
+    },
+    {
+      "path": "performance/full-block-06-C/host-after.txt",
+      "size_bytes": 6113,
+      "sha256": "33aa8b377ce5ed45a5d9c17c385a3e8d2da2f1dd6a5b8b41a331ad8de39ae0d8"
+    },
+    {
+      "path": "performance/full-block-06-C/host-before.txt",
+      "size_bytes": 6212,
+      "sha256": "bec3afedb1e8e3e49bab3645b8585d4111a866be1e915f8eada6c088c82e5449"
+    },
+    {
+      "path": "performance/full-block-06-C/phase3a4b-runtime-report.md",
+      "size_bytes": 5902,
+      "sha256": "801d2a7340c4c7896e965d22dedf85ddf474dcc411854b5c489dc0986b45a10d"
+    },
+    {
+      "path": "performance/full-block-06-C/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/full-block-06-C/reproduction-command.txt",
+      "size_bytes": 416,
+      "sha256": "50bf77d7da53f005ee8c22d2d27b03e0928cdad29340b1d35c74ebd3c9487634"
+    },
+    {
+      "path": "performance/full-block-06-C/research-export-summary.json",
+      "size_bytes": 238,
+      "sha256": "f9e4bc41c1ef6f97b75a8f68f70f2c7a2fcbb53e1ea8d0ed160c6601725b12fc"
+    },
+    {
+      "path": "performance/full-block-06-C/run-manifest.json",
+      "size_bytes": 1429,
+      "sha256": "814a2c0db72010b8dc4dadc472b14122f1cea4ac7384b24f83873e906dc38990"
+    },
+    {
+      "path": "performance/full-block-06-C/runtime-environment.properties",
+      "size_bytes": 1437,
+      "sha256": "2a36ec23704957aa8a49fd4dbcc489e57eb0505bc3fc603f4e64221747165b87"
+    },
+    {
+      "path": "performance/full-block-06-C/runtime-evidence.csv.gz",
+      "size_bytes": 8282,
+      "sha256": "7b9a21fc74c4d5eb4ac579b1c698dfb04c59cd4b39d25a73f824020a7de60352"
+    },
+    {
+      "path": "performance/full-block-06-C/setup-stages.csv",
+      "size_bytes": 850,
+      "sha256": "8f46311c82b65788f74235ddbef963a014f44551518b794af986fd5ba667265a"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/benchmark-summary.csv",
+      "size_bytes": 1139,
+      "sha256": "2cc869f231d27f314a49ae90e16d92b9783c0397f04129dd31ce11a77a5b1b23"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/diagnostic.jfr",
+      "size_bytes": 11780163,
+      "sha256": "0aa46feb5bc09241eb13c219aba924d59b2afd886874a966e05a811a1a7b58b8"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/gc-notifications.csv",
+      "size_bytes": 21102,
+      "sha256": "1ef95e157dfac4289ea8a000e21123dde8cc4b5c736a54562049494ad41ff6aa"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/gradle-benchmark.log",
+      "size_bytes": 169,
+      "sha256": "e559e1bcddda2979c346d6a47aada43a1e4300a2c11153f818f5191ea2235707"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/host-after.txt",
+      "size_bytes": 6331,
+      "sha256": "492464cacad88f20e4b324c2cce647434a69be5aaf30c3e0925069565d0501f9"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/host-before.txt",
+      "size_bytes": 5802,
+      "sha256": "fa9c29553086d413e819fd7e08f5f632387b3716801da4cc9c77ef570203e0ea"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/jfr-selected-events.txt",
+      "size_bytes": 7847748,
+      "sha256": "eb01e603fcfb72e3ed2fdc9b261660d6311bcb3c8af46795695688506816be98"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/jfr-summary.txt",
+      "size_bytes": 11730,
+      "sha256": "469888668145b968dbe0ccd66c7ac771faf2f6fb54497a06813c108b8e5bd786"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/phase3a4b-runtime-report.md",
+      "size_bytes": 5107,
+      "sha256": "0b9a768833dad9e10c4d1d4c7eff96cb78d722c2a4a16d9f91c6e31bad93d354"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/reproduction-command.txt",
+      "size_bytes": 609,
+      "sha256": "9e7bbc0767f446eefcd82f9debc1274091f3c8ed5056ac114e6c8b2bdc52c851"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "7d33ebfc62bef9049b1e671a7f1a60b3a94903032b7ea9b8e5007bb0ed89be0f"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/run-manifest.json",
+      "size_bytes": 1739,
+      "sha256": "8f061651604f9027f3e5bae855bfb10ea735baad106302a0ef184fe40019d1bc"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/runtime-environment.properties",
+      "size_bytes": 1603,
+      "sha256": "444a0ee09650da758508a2f756d9e5889099fa6f38ab946bcd88582634871280"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/runtime-evidence.csv.gz",
+      "size_bytes": 5374,
+      "sha256": "38c6d7134a6d4ff2252a405991ee5fd53124734c2f6a7b11da60b0c077f2bee9"
+    },
+    {
+      "path": "performance/native-C-jfr-diagnostic-01/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "74b17b50393291c6ed3036242a9a36143db8601d7f48f32a175cc5c7d3691fe9"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/benchmark-summary.csv",
+      "size_bytes": 1143,
+      "sha256": "a6af2a0eb753b54ddfe88fdc472113fade5e29a1168b46966d0452229233f7ce"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/diagnostic.jfr",
+      "size_bytes": 13310551,
+      "sha256": "63e362c9e97cbbe6902f5cfb277efb3b0ac0a4fc391689c82f479609c39fb8dd"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/gc-notifications.csv",
+      "size_bytes": 22029,
+      "sha256": "f765e0a1be0907355a7a2ab5c70ab43499a19908a0b85a34dcbf7e8ff25899e7"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/gradle-benchmark.log",
+      "size_bytes": 229,
+      "sha256": "6016a0879463dc0d17fddad4fc5b57c4551df70daf8e81ebe1622f5c097a553a"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/host-after.txt",
+      "size_bytes": 6047,
+      "sha256": "e6411570a2ceb9a8924da5bc51f6b52d14f13a0972c5b31babfbd60cc93a5676"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/host-before.txt",
+      "size_bytes": 5952,
+      "sha256": "69f30359188484a778dcc1a5029548ffcfdf72b576c21f3bf5ee02ead68a3140"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/host-during.txt",
+      "size_bytes": 3275,
+      "sha256": "7c5da870215750349972df531b673ac120caa637e01f9ea04791bef3a7fedbd1"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/jfr-selected-events.txt",
+      "size_bytes": 6730540,
+      "sha256": "bfa0ffebc3c5368ecf78c2bd12e97a58bcc453d272df725c756a31734da5aeac"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/jfr-summary.txt",
+      "size_bytes": 11730,
+      "sha256": "7eaed68ca1a28ec4be16bf67aa3ed3e2fe42b8116fbe474654f5bf26b377ecf3"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/phase3a4b-runtime-report.md",
+      "size_bytes": 5106,
+      "sha256": "d07e7eb4bf19e753e32148cb2dd82d71755f4fc97f120a91ee84ba768f70d7ec"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/reproduction-command.txt",
+      "size_bytes": 607,
+      "sha256": "e9ae5e02651323a958e3be0b8a819a30ff28528d57477bb78e2d45fee5b44cfa"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "bb478800b4cd1ae9c1465592c5d8cfbd6d53d240f44d9e88de395a84824c77f9"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/run-manifest.json",
+      "size_bytes": 1747,
+      "sha256": "d25e0395888e439007810591e38d16a49c57a187425423b3734ea29828606836"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/runtime-environment.properties",
+      "size_bytes": 1680,
+      "sha256": "675961fbfb1af41989687652e0d9d52b2471bdea437b08531f2c9205dad18f60"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/runtime-evidence.csv.gz",
+      "size_bytes": 5332,
+      "sha256": "5c8c8a5bb2c195916fc8698c9224811bf44cbf5ffcb7db58c6509d17b5c9bba9"
+    },
+    {
+      "path": "performance/native-C-jfr-pipeline3-01/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "309720e08f2338386dec3ec1f39438028d689cdca0954bfda92f75ec256940d8"
+    },
+    {
+      "path": "performance/native-C-repeat-01/benchmark-summary.csv",
+      "size_bytes": 1141,
+      "sha256": "09b943ca11ca296ef7e822c1c74a507bff4d22138edbe995989832ddf9a452ad"
+    },
+    {
+      "path": "performance/native-C-repeat-01/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/native-C-repeat-01/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/native-C-repeat-01/gc-notifications.csv",
+      "size_bytes": 16428,
+      "sha256": "95dcfb2c40e8a2513f5b030d9bb75f89569acce6595fac60a3f2d2c4f09695be"
+    },
+    {
+      "path": "performance/native-C-repeat-01/gradle-benchmark.log",
+      "size_bytes": 48527,
+      "sha256": "91268fd1b7d0f1433b5379274d06c842761a0fe0a668a90239c54e968a085c93"
+    },
+    {
+      "path": "performance/native-C-repeat-01/gradle-clean.log",
+      "size_bytes": 9528,
+      "sha256": "a4533e8f161dd5912b1790394a42eaa2cdea3abaf906c5dee2cb1cbcf65a653a"
+    },
+    {
+      "path": "performance/native-C-repeat-01/host-after.txt",
+      "size_bytes": 6563,
+      "sha256": "a1d421fba963f71a62bf7a7c8b90de6c2d6bc8f70466a80a00a89b7f957db8d9"
+    },
+    {
+      "path": "performance/native-C-repeat-01/host-before.txt",
+      "size_bytes": 5809,
+      "sha256": "3da0e508fe17cfffaddc7bf2db9e9e8ef5a37b76e2833226f277216bd1452273"
+    },
+    {
+      "path": "performance/native-C-repeat-01/phase3a4b-runtime-report.md",
+      "size_bytes": 5108,
+      "sha256": "3e48fc950bf3b697e984c0ebc09ca7414e802591be6147d225354757e1167b93"
+    },
+    {
+      "path": "performance/native-C-repeat-01/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/native-C-repeat-01/reproduction-command.txt",
+      "size_bytes": 469,
+      "sha256": "5f1b2f086f8e5211b956a9b18ccab60c4fafd91ac1fffaa904981a9591b529d2"
+    },
+    {
+      "path": "performance/native-C-repeat-01/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "247d618a246a5bf08d1a97054cdf961cf0a0d4cf6e8500975aad1d3fcea6bbe9"
+    },
+    {
+      "path": "performance/native-C-repeat-01/run-manifest.json",
+      "size_bytes": 1659,
+      "sha256": "6fa004dd7edb2852c488851f1ae275fab93d41fbe7678956d0730779e75b28ab"
+    },
+    {
+      "path": "performance/native-C-repeat-01/runtime-environment.properties",
+      "size_bytes": 1385,
+      "sha256": "041c5bc0374a4852d58b994267b74d5584a9f9b05abfd53beb3cc39cbf2b40be"
+    },
+    {
+      "path": "performance/native-C-repeat-01/runtime-evidence.csv.gz",
+      "size_bytes": 5442,
+      "sha256": "c3fdc641590c20a63d845413283f17507d6375c274324dfc4b6921932e15ba3e"
+    },
+    {
+      "path": "performance/native-C-repeat-01/setup-stages.csv",
+      "size_bytes": 859,
+      "sha256": "a71dd969a48404fc716d4b3727b0b8330fb2b117e7f4768d4883f4323d32c9b8"
+    },
+    {
+      "path": "performance/native-C-repeat-02/benchmark-summary.csv",
+      "size_bytes": 1139,
+      "sha256": "ef04bcfb3908b620703844ac81fe9f076ee95bc175dfd853e6343b48e9ae5dd0"
+    },
+    {
+      "path": "performance/native-C-repeat-02/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/native-C-repeat-02/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/native-C-repeat-02/gc-notifications.csv",
+      "size_bytes": 16787,
+      "sha256": "5de5d80cb9d5bd2a60123cfaf451ecea535bbcc1f4f0a6848e9c3b3495daac0b"
+    },
+    {
+      "path": "performance/native-C-repeat-02/gradle-benchmark.log",
+      "size_bytes": 15414,
+      "sha256": "9c01b98401ee133035020865c44cd1d3580cdc65641e1aad29a6aeaac6f12e7d"
+    },
+    {
+      "path": "performance/native-C-repeat-02/host-after.txt",
+      "size_bytes": 6139,
+      "sha256": "a42a78767c2fb858b2ae98b30ba6b1bfccd9282220f979c61bd7e73defbe13bf"
+    },
+    {
+      "path": "performance/native-C-repeat-02/host-before.txt",
+      "size_bytes": 5976,
+      "sha256": "d0f78c21cedd9c5d9436914a259be4a869a75694613cfa7d5b2fd8b62de1f8df"
+    },
+    {
+      "path": "performance/native-C-repeat-02/phase3a4b-runtime-report.md",
+      "size_bytes": 5103,
+      "sha256": "a1bd47c3e0135a5c0998efe1d5e30468c3e65fe189cfded4b425ef3f7c54f815"
+    },
+    {
+      "path": "performance/native-C-repeat-02/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/native-C-repeat-02/reproduction-command.txt",
+      "size_bytes": 469,
+      "sha256": "9fa7f22dd63689388344aafdead7bbb3729452054c7188266999c740e2b561f9"
+    },
+    {
+      "path": "performance/native-C-repeat-02/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "95d1042b692760c42b34a88adaab8b5ead41825cd7a3cbfbba4c1d3d1cdebb8e"
+    },
+    {
+      "path": "performance/native-C-repeat-02/run-manifest.json",
+      "size_bytes": 1604,
+      "sha256": "0c792209753bca702bdb7fb70e2b13e683385f29e599f15e580aa048bea6735c"
+    },
+    {
+      "path": "performance/native-C-repeat-02/runtime-environment.properties",
+      "size_bytes": 1386,
+      "sha256": "1c14a62769492ee23010e18a78695205cf837934ae504c8fbf520cd86c56714b"
+    },
+    {
+      "path": "performance/native-C-repeat-02/runtime-evidence.csv.gz",
+      "size_bytes": 5380,
+      "sha256": "4158dbe069c204f72ecb866ae46ab25bac032e311061ad06b9720245928d8b47"
+    },
+    {
+      "path": "performance/native-C-repeat-02/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "2246a885d70fd35efa4ec4b5eb6cbad3a2858984f431312d4107f8dc9b62f380"
+    },
+    {
+      "path": "performance/native-C-repeat-03/benchmark-summary.csv",
+      "size_bytes": 1137,
+      "sha256": "222ce69c17a80cd16408da1e2f3fb1c8332662222ee7f1f970bd928861a64918"
+    },
+    {
+      "path": "performance/native-C-repeat-03/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/native-C-repeat-03/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/native-C-repeat-03/gc-notifications.csv",
+      "size_bytes": 16719,
+      "sha256": "b578f1bda13a513b52e2e166eb85d764c6fdb63b5872585809fb186018933932"
+    },
+    {
+      "path": "performance/native-C-repeat-03/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/native-C-repeat-03/host-after.txt",
+      "size_bytes": 6530,
+      "sha256": "c78a9e48ed06dea17d4e9b82e0f5520e6296b81436505e341edfea1e1812fcc5"
+    },
+    {
+      "path": "performance/native-C-repeat-03/host-before.txt",
+      "size_bytes": 6526,
+      "sha256": "91a45bc7ae3e5f56cc02aa4e2f72212cfb9d3c3ab42a742d506edd12b139559e"
+    },
+    {
+      "path": "performance/native-C-repeat-03/phase3a4b-runtime-report.md",
+      "size_bytes": 5103,
+      "sha256": "03aed2c4b89d481fa6ab386eb3f885e7c1876f2f31dcba4b17c000568134e02d"
+    },
+    {
+      "path": "performance/native-C-repeat-03/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/native-C-repeat-03/reproduction-command.txt",
+      "size_bytes": 462,
+      "sha256": "fa27b35a3a72f17e86cfc043c32e6c8e9e682cc98e368438221a1b829669ce14"
+    },
+    {
+      "path": "performance/native-C-repeat-03/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "37e6b94ac85fec13e874f351d9f8cc9c35ea5ed84412d8ef52b8bba1a1e3283c"
+    },
+    {
+      "path": "performance/native-C-repeat-03/run-manifest.json",
+      "size_bytes": 1590,
+      "sha256": "b0cfb2834bc23a02edcfaf59d3089128106045b0ce4fdcbca19625a351e14298"
+    },
+    {
+      "path": "performance/native-C-repeat-03/runtime-environment.properties",
+      "size_bytes": 1386,
+      "sha256": "ff186f79ed4e36616714c3ec7731a2e445d95f001446847e52d4229b0b06bde9"
+    },
+    {
+      "path": "performance/native-C-repeat-03/runtime-evidence.csv.gz",
+      "size_bytes": 5420,
+      "sha256": "ab192f4e6a6129743e2e326ebdd1cf5cbeeba57eacd085a9b133377d76d45a2f"
+    },
+    {
+      "path": "performance/native-C-repeat-03/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "bfba14b6899f714804785dac8465ef3b956dbd355cae84e9443b79f98ad2b858"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-01/benchmark-summary.csv",
+      "size_bytes": 1150,
+      "sha256": "a4a0d4023883aae5b69c2d239b221b0d25332c59d24a242ffd93d12d8db5bdce"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-01/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-01/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-01/gc-notifications.csv",
+      "size_bytes": 19650,
+      "sha256": "45294ffffb51b024c9fe99afe343f04fc49d74c4633607242cb19e811f79ca15"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-01/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-01/host-after.txt",
+      "size_bytes": 6541,
+      "sha256": "1526a612c10b5c19dab8206fb6e7187ff19dc05b6fbb3987f64f1157cbbe75c6"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-01/host-before.txt",
+      "size_bytes": 6194,
+      "sha256": "4386b0a55c8f805bb884d57ee0e6771128c89ad72ee15f3a98f61e14f6002293"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-01/phase3a4b-runtime-report.md",
+      "size_bytes": 5111,
+      "sha256": "30ee75bf14e158f64d04d16fea16c136cbdd45bf592427992dbaa8ba1fee262e"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-01/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-01/reproduction-command.txt",
+      "size_bytes": 467,
+      "sha256": "6390323fd1a63321de22635840205909008d6bd33d1e0e7f9ebe27a57992ff14"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-01/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "b3d9c277dc8803a732ec6f8a8c69d4b49d11871c85f607cab87c2bb84d940483"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-01/run-manifest.json",
+      "size_bytes": 1453,
+      "sha256": "f54505fd8806b45f9727045ae966c7b7583cd3ec3ced99af427dd226f2d05102"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-01/runtime-environment.properties",
+      "size_bytes": 1387,
+      "sha256": "7895c33a1721ecbfb488807480b8e4280546205c6450d2a51b5fee09985980d4"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-01/runtime-evidence.csv.gz",
+      "size_bytes": 5519,
+      "sha256": "7d3a239b614799250ad624fb05d15577e6a7e8efb5e4e4f918ab25d4c3322871"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-01/setup-stages.csv",
+      "size_bytes": 854,
+      "sha256": "dd202c5a2197e121150d4d9de9152a6b43a0f6506b253df5a014d74ce89e590d"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-02/benchmark-summary.csv",
+      "size_bytes": 1142,
+      "sha256": "f5f9f0ddbbfe5b4baa183298f8070933d986abaa5daa7b80603d1753717082ac"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-02/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-02/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-02/gc-notifications.csv",
+      "size_bytes": 18950,
+      "sha256": "50437fe097b9f934406d70ef49f64dbad14bfb055af0b1fd78d11d847aae0eaa"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-02/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-02/host-after.txt",
+      "size_bytes": 6116,
+      "sha256": "3b30c82a033b37e22a868ff8db74713145223e1e76aca3a1095d4a4419751225"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-02/host-before.txt",
+      "size_bytes": 5705,
+      "sha256": "2fd2af6ae050f944de49d071fbed2cd9b32f016e94c6e6918f9de304e3c282ad"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-02/phase3a4b-runtime-report.md",
+      "size_bytes": 5108,
+      "sha256": "d1acd039c61f409f149f5bb3472b5b9c3073aec5cf1cb94ecf5d801f89a24e25"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-02/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-02/reproduction-command.txt",
+      "size_bytes": 467,
+      "sha256": "ecb5470e91cf3267c3a0b485ffb770d150476a2f918aae517d6da32aa0a96a4c"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-02/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "4ca3340730a00b7825aaccf08901fc99436da0a85efeebe6bd4045ad99c2fc30"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-02/run-manifest.json",
+      "size_bytes": 1453,
+      "sha256": "1902400a2bc1d4216cbe2474a5911e49b1b53941376b01ae068f0db78ef26db7"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-02/runtime-environment.properties",
+      "size_bytes": 1387,
+      "sha256": "48a83860a0328a6515694d9176c8ff96096b92cb8ea335ae7d33ed372b8b2e3d"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-02/runtime-evidence.csv.gz",
+      "size_bytes": 5474,
+      "sha256": "9238341eee883238e30203cb137aa25bf3d0a14200a6af3681008cc6f80041e0"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-02/setup-stages.csv",
+      "size_bytes": 853,
+      "sha256": "156164b4057c925b4f7cb9218d3b1d4ebc04ed768e8e933ca66da73b88968279"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-03/benchmark-summary.csv",
+      "size_bytes": 1141,
+      "sha256": "92d70cef59d3b8a3be923bd8f5e577c4b217af6f8da00afa807fe5c531af5e3b"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-03/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-03/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-03/gc-notifications.csv",
+      "size_bytes": 23047,
+      "sha256": "c31175fed0fb50ca33182e96f8243daea5771b08be5868e0add9c521b717117a"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-03/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-03/host-after.txt",
+      "size_bytes": 6084,
+      "sha256": "e753f611503be6925f64d9293d80f4b676acea5fb91ef1e8eb6ff5ab7fa214ef"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-03/host-before.txt",
+      "size_bytes": 6178,
+      "sha256": "3f2a05469ee600620b467a0ed136e824933699d3af7ffd1124326d813ca0a90a"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-03/phase3a4b-runtime-report.md",
+      "size_bytes": 5105,
+      "sha256": "973dc65f6e62da1ed0be15c8e42d687cde0ae965a4c96f2b1693df7733f013a1"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-03/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-03/reproduction-command.txt",
+      "size_bytes": 467,
+      "sha256": "e84ba18bc3a0357edb2f92f3dfe3c10ae13cf946f4db068dd442ef36e0619c73"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-03/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "34a06bd1e5f1d187f9e282bcd975c544994adce4714562db570a991963961789"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-03/run-manifest.json",
+      "size_bytes": 1453,
+      "sha256": "071c896ba1d1219f71e5bb14d071e2a6deee0ebc20ab3d77bff4f04ec03d1430"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-03/runtime-environment.properties",
+      "size_bytes": 1387,
+      "sha256": "ff1cf33b18afcd627ae7d8e20488cb33e3c26f2374ee1ed97d0b66760ffe55d7"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-03/runtime-evidence.csv.gz",
+      "size_bytes": 5360,
+      "sha256": "cf6de8d7e9b77cd9cc9422e6d869677fe5c79194e537c6597fd8d5128eed83e8"
+    },
+    {
+      "path": "performance/native-C-repeat-10w-03/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "d8afc8bfdc1b68d1182a553aa9ebd4b58492f9101f3b64d1265dbd44592f1fc8"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/benchmark-summary.csv",
+      "size_bytes": 1146,
+      "sha256": "61020469f23ad0b6ba2394409d44a44836e342fd7de48fc734cf2bd8397c1f4d"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/gc-notifications.csv",
+      "size_bytes": 20180,
+      "sha256": "9cc74d65a16acddc4a9abf5e274004aa279110b938b02922c127b588b1399423"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/gradle-benchmark.log",
+      "size_bytes": 49358,
+      "sha256": "d6e8b9c05ecf3c6d5e8b3347fde85590f634c3b6b8cbcb43bbca55daa42b1c54"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/gradle-clean.log",
+      "size_bytes": 9476,
+      "sha256": "51e46b3c2f639ba0da2c251c4246f2aeeec80d851d472d28658832c7a459e4ee"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/host-after.txt",
+      "size_bytes": 6280,
+      "sha256": "20ba3de92b0fab47b4b239ace1b2caa0e23f4de396d77e541528e2e6d7d4a053"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/host-before.txt",
+      "size_bytes": 6677,
+      "sha256": "62d2d95fae2fa29d3374b73d8ffbf1f984716ad0d205b7c842265219e470a402"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/host-during.txt",
+      "size_bytes": 3539,
+      "sha256": "1242c75e8a93560f5f67d3b1526cfe983728cadf1fc85779704098d44d9a4893"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/phase3a4b-runtime-report.md",
+      "size_bytes": 5111,
+      "sha256": "7c857e187d8213361f089ae94f6b5dfaf7b2d04b5dee2a12a1b764e0b63d09f9"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/reproduction-command.txt",
+      "size_bytes": 480,
+      "sha256": "c6c09c218c61688a1c5c82896a47ece463f064d84ad12f6335d1a30a58a5a077"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "90da698801a37b0380cc6f0d10bccf58830d81e0f65f116940b5d263f881cb4e"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/run-manifest.json",
+      "size_bytes": 1526,
+      "sha256": "2d20379cb23eab47ae016ceb412c6eaf63307377b2c8140b3cc9d3307bd3676c"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/runtime-environment.properties",
+      "size_bytes": 1488,
+      "sha256": "d4c1de3fd2df0a81f9a027ece4c29ba78c22573147de7979ce93a84750838497"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/runtime-evidence.csv.gz",
+      "size_bytes": 5572,
+      "sha256": "cc0aa3617055c1fd81ac38db86385dbf95722a2c3e7b8a67ce21988399af9880"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01/setup-stages.csv",
+      "size_bytes": 857,
+      "sha256": "bb22a5ab3b80b2a265a2a8a8da063a01ae5da9e6577cf9dba261ff404be26e3f"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01-setup-failed/gradle-clean.log",
+      "size_bytes": 663,
+      "sha256": "31642d81b19f6bc6b3f4e64da95daaad906827b61423d5e83b84d83a52c19b7d"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-01-setup-failed/host-before.txt",
+      "size_bytes": 3246,
+      "sha256": "156760d55ff85bc50c1aee6cc7c0bfa24f25c1c365588d6e24e3fae2daae0b60"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-02/benchmark-summary.csv",
+      "size_bytes": 1141,
+      "sha256": "fdbee814d519ee850938b6b3fb263a9da976df06e327d5b266595d08a0772265"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-02/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-02/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-02/gc-notifications.csv",
+      "size_bytes": 22582,
+      "sha256": "be4bdceafc9f5faaed1b40c67cac81f743eecdbd59e503bc70b8444ebcdf89c0"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-02/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-02/host-after.txt",
+      "size_bytes": 6474,
+      "sha256": "8ff9d36f998af4952ea2099ce1c938b3def19941448095545544fbc1a477b133"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-02/host-before.txt",
+      "size_bytes": 6477,
+      "sha256": "905153cde10b64699515849752dc9f0d524cc98c214dc5c922e708320f007b96"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-02/host-during.txt",
+      "size_bytes": 3878,
+      "sha256": "e80d04faedf9e340e5e4cb097293e2b7f694d54db6865f7093a309d01821005f"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-02/phase3a4b-runtime-report.md",
+      "size_bytes": 5107,
+      "sha256": "e7e5354298d22b710a400b4d78e7f0470077525b1d13e36417ab4c908aee47c5"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-02/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-02/reproduction-command.txt",
+      "size_bytes": 473,
+      "sha256": "964d13373e19543fa311b05b040c9425edbac795be1606bd00d9eec3674f8771"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-02/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "8c1678110bb3e6de23797c18d3ed2192b0aceb650c48221c0923e6fabd6dfc89"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-02/run-manifest.json",
+      "size_bytes": 1512,
+      "sha256": "f2f20ae18d876574ae6df16cc8a90830e5bad13c4a891325e2bc7aaa971544e1"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-02/runtime-environment.properties",
+      "size_bytes": 1488,
+      "sha256": "a498ca4f48213aa96ff092355bccbde7c475f6e91e861949c29f282ec994a7fa"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-02/runtime-evidence.csv.gz",
+      "size_bytes": 5493,
+      "sha256": "dc99c6461632a6aab874bb4d825837921f8f102b10bf1a0e63faafd393cdfb90"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-02/setup-stages.csv",
+      "size_bytes": 854,
+      "sha256": "b45cabe232b67fd277197a2389e145872542aee60a188229318394234c3443c2"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-03/benchmark-summary.csv",
+      "size_bytes": 1145,
+      "sha256": "8ec0a429e26b8408430c8486f6d7ef610d8b19cbd16f26fc342dcbe151861456"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-03/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-03/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-03/gc-notifications.csv",
+      "size_bytes": 22546,
+      "sha256": "d665674824b95d99b3afaba3bc0c6bdf38caa6fed5c89babe537dbc918a1cfac"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-03/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-03/host-after.txt",
+      "size_bytes": 6229,
+      "sha256": "166ce937739cc39fb34f7922fb10a5181aa540e0f32511a65a35fdf86c1f020f"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-03/host-before.txt",
+      "size_bytes": 6597,
+      "sha256": "cdbc52bd8346d90758625924d8924e99ffe1b62c579fd81483a157c684b40d85"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-03/phase3a4b-runtime-report.md",
+      "size_bytes": 5104,
+      "sha256": "36fe8c6244cc9d8fedc9bf28fe0853047e83b9017ea764af9cab62feb160b94e"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-03/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-03/reproduction-command.txt",
+      "size_bytes": 473,
+      "sha256": "513d9592624c7e70a243e6401c68e4248b46606734dbe78977432723e9d50430"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-03/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "f428ebd659d830b5be115d3df53039e71056ea9251cbdfcffce5024cc1f9bb80"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-03/run-manifest.json",
+      "size_bytes": 1512,
+      "sha256": "f74eb8b723cd67e14f7fd620cdee112d332a1dc2dc7398e78c23c7aebf1ebc98"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-03/runtime-environment.properties",
+      "size_bytes": 1488,
+      "sha256": "3cae9cb724b4295ec631ae1af525d28f5ff281859a06fe663c7bbd0e526f446b"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-03/runtime-evidence.csv.gz",
+      "size_bytes": 5255,
+      "sha256": "4a343e90ea5af60ec9a1539e42ab0109c535223195ba8628d4cc3b4975f38309"
+    },
+    {
+      "path": "performance/native-C-repeat-pipeline3-03/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "f5c8f74cffbc38a93cd5fec58ba8834a51e2c9907cbb790dfd15ade54e7e9f3f"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-01/benchmark-summary.csv",
+      "size_bytes": 1141,
+      "sha256": "4c658587a264acb47dd02d5dc8c7dafc360e6437056ebd8df9096230851d3edd"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-01/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-01/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-01/gc-notifications.csv",
+      "size_bytes": 20813,
+      "sha256": "6d7e970a00c0f68339bc37a55f3a6a12ac4e9be62cbd070cec0f76a1e4216184"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-01/gradle-benchmark.log",
+      "size_bytes": 48798,
+      "sha256": "16429b98d5238e74cd07f82f37a6ba89a8f500f3e2009d3b55c53242ee786cfc"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-01/gradle-clean.log",
+      "size_bytes": 9560,
+      "sha256": "73c67bf897e7669c9a589e019683cf94321a5e7e1bcbe0240a441b8aba94544c"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-01/host-after.txt",
+      "size_bytes": 6121,
+      "sha256": "9f37ecc2ef4a58eb3218c130799f2df8e00251a4dba85f0d52d40099ac87703b"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-01/host-before.txt",
+      "size_bytes": 6121,
+      "sha256": "61a3bb541e8ca30652cf575db5eb134943475f9dba133d43622fff698df580b4"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-01/phase3a4b-runtime-report.md",
+      "size_bytes": 5104,
+      "sha256": "d3899909bf4714160f2206870049fa79abdce1c370ab1409a724847e078c20fa"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-01/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-01/reproduction-command.txt",
+      "size_bytes": 478,
+      "sha256": "c6ccd31e445c27bd8362e7d49a580a2973e1709e0a57a722b20e71e36d08cc65"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-01/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "20dc9784a5df402f4cbf4b3099e298a2c5bb9b0fe6a32538b98afa318c01db79"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-01/run-manifest.json",
+      "size_bytes": 1485,
+      "sha256": "bc8d9de7fd436ca9f58c965fdfd16abd672ce34ba142a96edf5a56689d574a7d"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-01/runtime-environment.properties",
+      "size_bytes": 1410,
+      "sha256": "572d84db90ddef21eb3a9039b3ac802af8fe9b5ef66d3134d4f7110aea949288"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-01/runtime-evidence.csv.gz",
+      "size_bytes": 5321,
+      "sha256": "d4cf444c93dd00e4793efcdf088f2c47db3d39d1600b50156c7b068d099a1947"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-01/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "4443169e01f41b5ce2d52ab623d1965ee2367dcaeb6173fd092d30629172f877"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-02/benchmark-summary.csv",
+      "size_bytes": 1141,
+      "sha256": "380e3686fc1e7f99bbdd95c1f43f26fe4c1ddf52b62d737e7413d3a97426c11b"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-02/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-02/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-02/gc-notifications.csv",
+      "size_bytes": 25281,
+      "sha256": "dd049d33f7774fb8db6708125734539b337aece4cb485a0ab3c2bfc845678b0f"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-02/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-02/host-after.txt",
+      "size_bytes": 5885,
+      "sha256": "74f18b0ecc3ce6205a0202d5a561c614498150f572cef9b1c70f5d649c78e7e0"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-02/host-before.txt",
+      "size_bytes": 6106,
+      "sha256": "56636297d0406b4796ee5335af71c90a514d6b2d5c1c0b1b0c0c2529106f6f1d"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-02/phase3a4b-runtime-report.md",
+      "size_bytes": 5104,
+      "sha256": "483f30bfe276892452411b8e34695b6154d0c4646f8a0d31c788784cdb46e0e1"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-02/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-02/reproduction-command.txt",
+      "size_bytes": 471,
+      "sha256": "c22f08f010c31b49c819cdc30c4cf011756d4451bddeb714e0f08ea9bcb5ca66"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-02/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "9bb9a4559d7b868b9b035b6455518e2dfe7e1975870e6e954723e64a08c01c0a"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-02/run-manifest.json",
+      "size_bytes": 1471,
+      "sha256": "9327e07cab0d727076bf38e53727beb7e8779c36ddb23ef8f860629b071e0786"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-02/runtime-environment.properties",
+      "size_bytes": 1410,
+      "sha256": "d13f495eaee89b25a5c501ad9f2cdc99c7939599e1583dfe4d802faa221fb7ac"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-02/runtime-evidence.csv.gz",
+      "size_bytes": 5297,
+      "sha256": "884ced50b0f818bfe0edd1e6f99464fa4d1cedef7f64293d11e04b2c11ecfe87"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-02/setup-stages.csv",
+      "size_bytes": 850,
+      "sha256": "1a72deeb150435723c289a6327b737d0299b656571efdf77f467853c6553586e"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-03/benchmark-summary.csv",
+      "size_bytes": 1140,
+      "sha256": "9f84ca3a56177f83cb5fee73cc85309895a422576642b336755c573fe7c66b2a"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-03/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-03/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-03/gc-notifications.csv",
+      "size_bytes": 22974,
+      "sha256": "e431f405046d0965bb657c954cd3ad02328f8ae130a5bc6527bc1cc51f361733"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-03/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-03/host-after.txt",
+      "size_bytes": 6351,
+      "sha256": "ec43db96e28739683b3b331668c68857ad2469f680732c641e21b1ed92b8efdb"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-03/host-before.txt",
+      "size_bytes": 6225,
+      "sha256": "c72c6206c3e6daed179e7f17f8c64cda52aee7d65fba1680cbaa820abefa125e"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-03/phase3a4b-runtime-report.md",
+      "size_bytes": 5104,
+      "sha256": "8bceb685d5b82c2d51399f317b2c3e1f4263392d11c0d775f35989792f848db8"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-03/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-03/reproduction-command.txt",
+      "size_bytes": 471,
+      "sha256": "78ea0124dba05af8bcc47a036121a365d8fc583ee818704ff4af21f8ed884a19"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-03/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "385866a2f811707c10bb05e66f252e10284dde66c655344e8f227a582b474a85"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-03/run-manifest.json",
+      "size_bytes": 1471,
+      "sha256": "859a7fa875759a0107e3f43e6b459ecf7fda621a7761652d5ea1bf3b1fe1fb23"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-03/runtime-environment.properties",
+      "size_bytes": 1410,
+      "sha256": "bf63ac850ea640076b28989ef0f5b0e1acce9314468e5c6d4c9b1bde2e4b3c75"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-03/runtime-evidence.csv.gz",
+      "size_bytes": 5300,
+      "sha256": "7aeb19e0b4c2140954ec3973338f2972385db4751978ee37cd0e1c934aaa0605"
+    },
+    {
+      "path": "performance/native-C-repeat-schema2-03/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "e956f66e9729bee7d2f60f5fac9410f2dff961e84c5891d4f0f586ff879ebf78"
+    },
+    {
+      "path": "performance/native-anomalies.csv",
+      "size_bytes": 82791,
+      "sha256": "df13f91a63d6033da186b035c8f999a1c174ab4b228e528c6b0599a8b4df87ef"
+    },
+    {
+      "path": "performance/native-block-comparison.csv",
+      "size_bytes": 38989,
+      "sha256": "773c142aa8311d27e169728539efb353b81ad3533eb9ef146ec7bb2eddd7e59f"
+    },
+    {
+      "path": "performance/native-comparison-summary.csv",
+      "size_bytes": 37446,
+      "sha256": "e57a49de9533914f143461f91d24bc6772f4ac6674dc83027683f3c451ed0760"
+    },
+    {
+      "path": "performance/native-field-hash-comparison.csv",
+      "size_bytes": 1304304,
+      "sha256": "6651ecdc2645a3909f8907fa7072c3006c36f0fda9ef05866bca8462f06a97a4"
+    },
+    {
+      "path": "performance/native-process-summary.csv",
+      "size_bytes": 255549,
+      "sha256": "044a39461482502c505d7232fd333b3bdec77e7b0d99c31d505899d2c5688706"
+    },
+    {
+      "path": "performance/native-raw-samples.csv",
+      "size_bytes": 1369269,
+      "sha256": "505566b1a586a9dd59baf26ae80a29bd398a87aeb3c6bec7490880d5776e1790"
+    },
+    {
+      "path": "performance/native-repeatability-summary.csv",
+      "size_bytes": 3505,
+      "sha256": "387752d46827ba790650441c199746ced651e271158b24f105e061e26dc50ff8"
+    },
+    {
+      "path": "performance/native-run-index.csv",
+      "size_bytes": 41495,
+      "sha256": "cda42c40f1e79f3a5ade2107813bad2adc44a4fa90dd755c2d0dfcd9f929842b"
+    },
+    {
+      "path": "performance/priority-block-01-A/benchmark-summary.csv",
+      "size_bytes": 1153,
+      "sha256": "1c85edd3d46949e7d86198240d7f2309fb7a091f677c3ee2493b7f3a2115f333"
+    },
+    {
+      "path": "performance/priority-block-01-A/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-01-A/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-01-A/gc-notifications.csv",
+      "size_bytes": 19285,
+      "sha256": "bbcc2e4aefbcd9b6902ac3478292161378907b77a52cc5068525591af107bf41"
+    },
+    {
+      "path": "performance/priority-block-01-A/gradle-benchmark.log",
+      "size_bytes": 47243,
+      "sha256": "dc97561e6c247c95eb21929f8eb87e58798a8abe5c480b9d984d9d486f664fc5"
+    },
+    {
+      "path": "performance/priority-block-01-A/gradle-clean.log",
+      "size_bytes": 9847,
+      "sha256": "b6d6c4762647c924747ed040f577e75ca94afce664e0a83587fdd4a86f45041d"
+    },
+    {
+      "path": "performance/priority-block-01-A/host-after.txt",
+      "size_bytes": 5912,
+      "sha256": "ccfda1235627a28e972dd7e76e5b25038a6b26660a278e02247adc605f840f6d"
+    },
+    {
+      "path": "performance/priority-block-01-A/host-before.txt",
+      "size_bytes": 6831,
+      "sha256": "c3385b3846c348c8f1735b803a03016fa3874df50b210d10dfa8813d11277b03"
+    },
+    {
+      "path": "performance/priority-block-01-A/host-during.txt",
+      "size_bytes": 2650,
+      "sha256": "6b2fd85a1c484c9829f9bef2538b5da6e20edb2e346d73bc2ea948cf77f4d610"
+    },
+    {
+      "path": "performance/priority-block-01-A/phase3a4b-runtime-report.md",
+      "size_bytes": 5117,
+      "sha256": "74171a54e514ada6573d1b189927fef01b7f0834b8321ce63effcad92f666b4e"
+    },
+    {
+      "path": "performance/priority-block-01-A/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-01-A/reproduction-command.txt",
+      "size_bytes": 471,
+      "sha256": "cf9bdebf309a9866b6ba397aed987fad5e2d2aa27dac6b238fcfcce6fe4dfb58"
+    },
+    {
+      "path": "performance/priority-block-01-A/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "438246d07bc70f718a203c0bfaa16358efb96f8796ab2321cdd045fc30d50c2c"
+    },
+    {
+      "path": "performance/priority-block-01-A/run-manifest.json",
+      "size_bytes": 1476,
+      "sha256": "59a9d1d5c595a9664cbb5b6f31274623c0e76b305ba5ffd8eb6e6090e63df00b"
+    },
+    {
+      "path": "performance/priority-block-01-A/runtime-environment.properties",
+      "size_bytes": 1435,
+      "sha256": "fe22f6e2556f8a7ef64e3e4bbfbdcb5df89c3befe00019fb56bfdbf6121e0e23"
+    },
+    {
+      "path": "performance/priority-block-01-A/runtime-evidence.csv.gz",
+      "size_bytes": 5605,
+      "sha256": "c82524e707dbf7fb62650e661b4c2c1e3c4f12aa69d3136c1707654723e22a67"
+    },
+    {
+      "path": "performance/priority-block-01-A/setup-stages.csv",
+      "size_bytes": 853,
+      "sha256": "64cce2c988cfd18c0657323d6859384579f669920a51c0e58dc6046d66ec5df6"
+    },
+    {
+      "path": "performance/priority-block-01-B/benchmark-summary.csv",
+      "size_bytes": 1143,
+      "sha256": "48b4f035d17b1334030ddde76a8e136a9b7d30bfe0f91a9f98e2abfd5127f185"
+    },
+    {
+      "path": "performance/priority-block-01-B/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-01-B/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-01-B/gc-notifications.csv",
+      "size_bytes": 21348,
+      "sha256": "79bb2fbcf015522cbb71006aa201f47e50fff12217749b7ef709650000564a8e"
+    },
+    {
+      "path": "performance/priority-block-01-B/gradle-benchmark.log",
+      "size_bytes": 49151,
+      "sha256": "19c26f5eec78ed346edd2ac104a9e6ce6fcca10a13e876067bf1de9d4c66b90f"
+    },
+    {
+      "path": "performance/priority-block-01-B/gradle-clean.log",
+      "size_bytes": 9578,
+      "sha256": "3b637af95f8f49deabe21e9bd19069ab7665ca3992e854956bffa9a081eb5c8e"
+    },
+    {
+      "path": "performance/priority-block-01-B/host-after.txt",
+      "size_bytes": 6090,
+      "sha256": "1d5461efd5341258c50630eea21353c845e1398c38c7ef037ff6054562cf1f94"
+    },
+    {
+      "path": "performance/priority-block-01-B/host-before.txt",
+      "size_bytes": 5641,
+      "sha256": "cb8d090693dbf094d1618671c46bb4d6cb0dd7d1d1cde0488037a5c5e57c5060"
+    },
+    {
+      "path": "performance/priority-block-01-B/host-during-benchmark-late.txt",
+      "size_bytes": 3258,
+      "sha256": "15a0b0b5839d305a5ee6b964e6f9de8b669875b6a26de0adeb288b895f737827"
+    },
+    {
+      "path": "performance/priority-block-01-B/host-during-benchmark-mid-2.txt",
+      "size_bytes": 3368,
+      "sha256": "9a65a3165a7875da667c9d92a1de1701534c8b7132ea66d8ae320aabc4bd2603"
+    },
+    {
+      "path": "performance/priority-block-01-B/host-during-benchmark.txt",
+      "size_bytes": 2607,
+      "sha256": "53e398836af4416531dba5312bc68ac4ebf43115737088ae82b5ae8b8b3e1d83"
+    },
+    {
+      "path": "performance/priority-block-01-B/host-during-measured-samples.txt",
+      "size_bytes": 3209,
+      "sha256": "74fb3c2bafd27227601881cf2b5e5c9263516d380acb49a467bc18bc51923f16"
+    },
+    {
+      "path": "performance/priority-block-01-B/host-during.txt",
+      "size_bytes": 2829,
+      "sha256": "e80a7cf7c72fb7f58e0aea5a1aa00d6236c86ad129f6e2a20bfe4c03b09b7e26"
+    },
+    {
+      "path": "performance/priority-block-01-B/phase3a4b-runtime-report.md",
+      "size_bytes": 5103,
+      "sha256": "cb8ed755e768f4be2e071199a31de2cce54430593882654ba1c7b4e8844e2c48"
+    },
+    {
+      "path": "performance/priority-block-01-B/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-01-B/reproduction-command.txt",
+      "size_bytes": 471,
+      "sha256": "cffc658c01e9378295f2bfa0ff17c0688d12fe0ef8f215967203471838285f7b"
+    },
+    {
+      "path": "performance/priority-block-01-B/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "24ac3b97252a1b0ef0d9251d59bd3dce68a34668e7db2fbad65260ed208e9a0c"
+    },
+    {
+      "path": "performance/priority-block-01-B/run-manifest.json",
+      "size_bytes": 1476,
+      "sha256": "07adc3863303e9c85b0a61e1838e0cad8e324f07c0a696037d7718f57fa5dedb"
+    },
+    {
+      "path": "performance/priority-block-01-B/runtime-environment.properties",
+      "size_bytes": 1488,
+      "sha256": "de7acf2f596c900db13bc94dd20242cde30daecaf333e251c5d95e39ffb02eb4"
+    },
+    {
+      "path": "performance/priority-block-01-B/runtime-evidence.csv.gz",
+      "size_bytes": 5418,
+      "sha256": "c5ee4161a524a5f9377fa5df8c16f29ca47f3d2459f80aacdc448aef09d3a02e"
+    },
+    {
+      "path": "performance/priority-block-01-B/setup-stages.csv",
+      "size_bytes": 859,
+      "sha256": "af3d4b52b327ae9df7e7dd5c2a1a54f3416c50e89e902bc3db5dc6f1f987bc03"
+    },
+    {
+      "path": "performance/priority-block-01-C/benchmark-summary.csv",
+      "size_bytes": 1142,
+      "sha256": "82b06cb5150f7bab3ec5ee61234a762abc1eb8d463d0b2700a291773a2e94383"
+    },
+    {
+      "path": "performance/priority-block-01-C/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-01-C/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-01-C/gc-notifications.csv",
+      "size_bytes": 18831,
+      "sha256": "c6620d05a7f57f51e1e584595688152ea1378344f5d4314b89c2d82b5f407ac8"
+    },
+    {
+      "path": "performance/priority-block-01-C/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/priority-block-01-C/host-after.txt",
+      "size_bytes": 5670,
+      "sha256": "f84bf310d6701fbf425655aeeb121e63587c7a6e3e090f49707962183a1be5de"
+    },
+    {
+      "path": "performance/priority-block-01-C/host-before.txt",
+      "size_bytes": 6339,
+      "sha256": "22b716fbb463f43da31c9b018e812fd522761ea8466fca91f6cf25efd9760595"
+    },
+    {
+      "path": "performance/priority-block-01-C/phase3a4b-runtime-report.md",
+      "size_bytes": 5109,
+      "sha256": "23bf8ce5fa6a50612cf22cb439689488cd791425ed1930065b3e09a9e8cae1e2"
+    },
+    {
+      "path": "performance/priority-block-01-C/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-01-C/reproduction-command.txt",
+      "size_bytes": 464,
+      "sha256": "64775c6cbc2730feb71b5fae23308c2123be5b175c3528a4e0eb25287dd98eaa"
+    },
+    {
+      "path": "performance/priority-block-01-C/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "d0c4e35faa6c634b7affe394542ce8e06c828f5f40777fbe6ba3d5244f3b9866"
+    },
+    {
+      "path": "performance/priority-block-01-C/run-manifest.json",
+      "size_bytes": 1462,
+      "sha256": "e032b9ef87b52d4d63e4c72a0433cc2b1d5480522421a923a0f598ace7941cb6"
+    },
+    {
+      "path": "performance/priority-block-01-C/runtime-environment.properties",
+      "size_bytes": 1488,
+      "sha256": "406f169e4160d3508a3ae6c6480c2c11a6345efe68dfd62da17ee59a4cb506eb"
+    },
+    {
+      "path": "performance/priority-block-01-C/runtime-evidence.csv.gz",
+      "size_bytes": 5546,
+      "sha256": "0425be991cdccda086ffe31bea801a728b178fe68c38c8b43158f6f3c4e5ee24"
+    },
+    {
+      "path": "performance/priority-block-01-C/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "fda81b9aab610afe9e53ebc28cd5f19fec78981c641a49e49a9e20d95f63371f"
+    },
+    {
+      "path": "performance/priority-block-02-A/benchmark-summary.csv",
+      "size_bytes": 1139,
+      "sha256": "d4dfa133a29bd2c042f32e322dba97edc32475a08329ba8133b35cc3158efd7c"
+    },
+    {
+      "path": "performance/priority-block-02-A/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-02-A/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-02-A/gc-notifications.csv",
+      "size_bytes": 24511,
+      "sha256": "02f5d33c6ec3855dd57f48490e81cc8745be1ceb2beb3a9440e6c1a5b7ce4fb9"
+    },
+    {
+      "path": "performance/priority-block-02-A/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/priority-block-02-A/host-after.txt",
+      "size_bytes": 6402,
+      "sha256": "2e78a5983332a1cd57e33d0bd1321d2bc93de4359adbe1f5faae24371290de2b"
+    },
+    {
+      "path": "performance/priority-block-02-A/host-before.txt",
+      "size_bytes": 6373,
+      "sha256": "8494fadd8c0729dc1872839352b9ca0cb8af8e1b49bb7acbc4da7fec72663b26"
+    },
+    {
+      "path": "performance/priority-block-02-A/host-during.txt",
+      "size_bytes": 3810,
+      "sha256": "2dd405e56e2f545dbb007672bc5db42a94dab87e3b5d3edacd151533247489da"
+    },
+    {
+      "path": "performance/priority-block-02-A/phase3a4b-runtime-report.md",
+      "size_bytes": 5104,
+      "sha256": "683a6c76282cbdffa089b1059cc1c5dd41625bbfaac70171b8b5057b0994a576"
+    },
+    {
+      "path": "performance/priority-block-02-A/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-02-A/reproduction-command.txt",
+      "size_bytes": 464,
+      "sha256": "5a8251bbcd3617f5b6fac8e2292aabb5703b22e19d321b2a9a10498df1b82feb"
+    },
+    {
+      "path": "performance/priority-block-02-A/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "765bc190e9e099460e3f23c04803de8ab12cfcd5f30072ff1692b821b62d98b1"
+    },
+    {
+      "path": "performance/priority-block-02-A/run-manifest.json",
+      "size_bytes": 1462,
+      "sha256": "f530d9101b1ee87d6004aea6cb2a224c1358c2c938d91d70573a648d957fc09a"
+    },
+    {
+      "path": "performance/priority-block-02-A/runtime-environment.properties",
+      "size_bytes": 1435,
+      "sha256": "93cb086375168e8e4d62ef5b9ca4f834d4fb9c12f7bcb6468675efb20de81efb"
+    },
+    {
+      "path": "performance/priority-block-02-A/runtime-evidence.csv.gz",
+      "size_bytes": 5443,
+      "sha256": "68fda6d31038ebecd336bd11c586a42ba4a4aa88472372de3beff72ea8c5c81d"
+    },
+    {
+      "path": "performance/priority-block-02-A/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "cc86bd3e45b36cd86b207dcbc53085789e4ad921342345b9240e6e8995f064bf"
+    },
+    {
+      "path": "performance/priority-block-02-B/benchmark-summary.csv",
+      "size_bytes": 1140,
+      "sha256": "1bd441d3543e6ec34e4c377654cb7ab056d4942be59051005690e2c3e0730365"
+    },
+    {
+      "path": "performance/priority-block-02-B/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-02-B/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-02-B/gc-notifications.csv",
+      "size_bytes": 19783,
+      "sha256": "42f339ed3f6d14d0e8fe04218f0966ac9d85858408f30b3e36d9cb8e6b895bab"
+    },
+    {
+      "path": "performance/priority-block-02-B/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/priority-block-02-B/host-after.txt",
+      "size_bytes": 6572,
+      "sha256": "b13e09a227c4bed65b24bd060ba0d915221b86a9001bf00e4e25259f536a3e73"
+    },
+    {
+      "path": "performance/priority-block-02-B/host-before.txt",
+      "size_bytes": 5243,
+      "sha256": "3dbb51a8ddac2992ac66c8fbcb44867d33865a17c2c0d67c081cc62b3160abf4"
+    },
+    {
+      "path": "performance/priority-block-02-B/host-during.txt",
+      "size_bytes": 1986,
+      "sha256": "d8c423f81816b11e75e8a0e08888185b0990045c4d8eff4e7280dc298d60b344"
+    },
+    {
+      "path": "performance/priority-block-02-B/phase3a4b-runtime-report.md",
+      "size_bytes": 5109,
+      "sha256": "c632495964611194b7b4e9db40ee1c1baa9ca61922f9edf41592ec7f528a36dc"
+    },
+    {
+      "path": "performance/priority-block-02-B/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-02-B/reproduction-command.txt",
+      "size_bytes": 464,
+      "sha256": "74a8a95f04a35e797b0152ac605561804fe2ddf2af94a5789708c3c96d046b46"
+    },
+    {
+      "path": "performance/priority-block-02-B/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "43ad0be037d6ff7f33265215b1e79634953628d878b03efdbb4eec913540f4c3"
+    },
+    {
+      "path": "performance/priority-block-02-B/run-manifest.json",
+      "size_bytes": 1462,
+      "sha256": "e35e979d5cfe30c727a0b544bbc36f23cebd104827d176b931b847c6f6a60dd4"
+    },
+    {
+      "path": "performance/priority-block-02-B/runtime-environment.properties",
+      "size_bytes": 1488,
+      "sha256": "c97860e36253ce61b05d7bf981a08bfec70135f29104fd174a11af5b2ffa0af9"
+    },
+    {
+      "path": "performance/priority-block-02-B/runtime-evidence.csv.gz",
+      "size_bytes": 5521,
+      "sha256": "1f6028f2430c2a0a7c5f5b37bf90a7ea048522aade00171c25ac4489cfed2be6"
+    },
+    {
+      "path": "performance/priority-block-02-B/setup-stages.csv",
+      "size_bytes": 859,
+      "sha256": "c79836961849782dc3151f05fa26338e499df01b51159dbb298e9c2f5d473492"
+    },
+    {
+      "path": "performance/priority-block-02-C/benchmark-summary.csv",
+      "size_bytes": 1142,
+      "sha256": "f980f25dd01fa67aad5fde74b025a67c525a50864897bcf3d2efa2db25e74432"
+    },
+    {
+      "path": "performance/priority-block-02-C/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-02-C/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-02-C/gc-notifications.csv",
+      "size_bytes": 18699,
+      "sha256": "65706696bc861a07e50503f85e8e95a04c7b62cbd687f45cca8a9d3ba921335f"
+    },
+    {
+      "path": "performance/priority-block-02-C/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/priority-block-02-C/host-after.txt",
+      "size_bytes": 6227,
+      "sha256": "05de7dc1594f2b328fdbab70fd9fb65ff73f18187155bcffb814acad5575ac3d"
+    },
+    {
+      "path": "performance/priority-block-02-C/host-before.txt",
+      "size_bytes": 6827,
+      "sha256": "be0a9b34cf2df27752fb3dea3e95fce523e25a8b8d0235e8e086d8d389b8f562"
+    },
+    {
+      "path": "performance/priority-block-02-C/phase3a4b-runtime-report.md",
+      "size_bytes": 5106,
+      "sha256": "7f8254263b1a3b41ccf83cedcb45a0dd8414e3cc8e3429f5e83099541f2a5341"
+    },
+    {
+      "path": "performance/priority-block-02-C/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-02-C/reproduction-command.txt",
+      "size_bytes": 464,
+      "sha256": "843f1119290fc105a8b369eea8bb2ea42076c195ae4a3d577052f8a495dc2fcb"
+    },
+    {
+      "path": "performance/priority-block-02-C/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "0e0ef77b0b98253d8c1f5a583519d5e74617e820c71d44e609ec426ba47ce777"
+    },
+    {
+      "path": "performance/priority-block-02-C/run-manifest.json",
+      "size_bytes": 1462,
+      "sha256": "c6043d1a93a4cd693e5529b2b799806f3abea73ac52c87218a9c28e9d251e7da"
+    },
+    {
+      "path": "performance/priority-block-02-C/runtime-environment.properties",
+      "size_bytes": 1488,
+      "sha256": "7c2519796be67e9ab10d4bd4c5ace9d6bd33830b10f634b5c87cf182ee5d63c0"
+    },
+    {
+      "path": "performance/priority-block-02-C/runtime-evidence.csv.gz",
+      "size_bytes": 5411,
+      "sha256": "12f135800b4bd968b98897c507fbfbdba9de44026d7f7192d50fae8a4d2f1d51"
+    },
+    {
+      "path": "performance/priority-block-02-C/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "51110edd988eb48778950341dbe8c86ecd855befccc423c7a524480daf1d2ff5"
+    },
+    {
+      "path": "performance/priority-block-03-A/benchmark-summary.csv",
+      "size_bytes": 1141,
+      "sha256": "0295fa8b18aa1c35491d9a7896314b6c95932440e5a53a8a94fe831c7e5664d3"
+    },
+    {
+      "path": "performance/priority-block-03-A/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-03-A/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-03-A/gc-notifications.csv",
+      "size_bytes": 22202,
+      "sha256": "9d1988b237a4a341f1c0ceb07f90508f6b07c02618f174e81b66331bb030ef36"
+    },
+    {
+      "path": "performance/priority-block-03-A/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/priority-block-03-A/host-after.txt",
+      "size_bytes": 6073,
+      "sha256": "dc686769815324f5e7dcd8b17555f699f29d20857eba836492fff50ece7d3c58"
+    },
+    {
+      "path": "performance/priority-block-03-A/host-before.txt",
+      "size_bytes": 6526,
+      "sha256": "fa1faeddea81c1ff07930a86c10b97172be9297d41a80f0cd139779858cc6082"
+    },
+    {
+      "path": "performance/priority-block-03-A/phase3a4b-runtime-report.md",
+      "size_bytes": 5106,
+      "sha256": "d098c8f5e0e126ed5c7741de6f2177217fa593746d67dbc30c3d9c20dc3039a8"
+    },
+    {
+      "path": "performance/priority-block-03-A/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-03-A/reproduction-command.txt",
+      "size_bytes": 464,
+      "sha256": "545a89fc5f6903b5c74c9b0429d465854569b9f699883371722624ade654e78e"
+    },
+    {
+      "path": "performance/priority-block-03-A/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "f0807e03434a34d0a9cc5e0a1f8a33b7321c799d258b7e2c080c43fc45a599b7"
+    },
+    {
+      "path": "performance/priority-block-03-A/run-manifest.json",
+      "size_bytes": 1462,
+      "sha256": "36f3642c43b7583c406f3194619c5dad06bbb9a068b9049aabfbca1b7d194c20"
+    },
+    {
+      "path": "performance/priority-block-03-A/runtime-environment.properties",
+      "size_bytes": 1435,
+      "sha256": "ca37bd613881c7d6cb5216b08695954f32210893820f28bf306516e07db91357"
+    },
+    {
+      "path": "performance/priority-block-03-A/runtime-evidence.csv.gz",
+      "size_bytes": 5523,
+      "sha256": "e0c8c271ee8025a052e74003801a7f3ac65b8cf38c8c2208b5e5f313c2712da1"
+    },
+    {
+      "path": "performance/priority-block-03-A/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "ecc6423b6cece9a56d73559104c8c28796b35e796eb3b701d396e4e5be68ae0b"
+    },
+    {
+      "path": "performance/priority-block-03-B/benchmark-summary.csv",
+      "size_bytes": 1139,
+      "sha256": "c11fd00e18869c3c9460737410308626086786b8ada9b54c3b025a515e58a382"
+    },
+    {
+      "path": "performance/priority-block-03-B/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-03-B/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-03-B/gc-notifications.csv",
+      "size_bytes": 25475,
+      "sha256": "299c580a4ea040061fc300b045e4ac4ab4a5906f27debc82d4f5453b7863d0c5"
+    },
+    {
+      "path": "performance/priority-block-03-B/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/priority-block-03-B/host-after.txt",
+      "size_bytes": 6325,
+      "sha256": "35c7b02e42d461f1d1ccdd0b7ab4092022ced9a5a00196acf39d41cddbef41b1"
+    },
+    {
+      "path": "performance/priority-block-03-B/host-before.txt",
+      "size_bytes": 6256,
+      "sha256": "cd54af4db1157bb8816ea0bbcf539f8bb7b973e849fb3773ec55ad5b0b004605"
+    },
+    {
+      "path": "performance/priority-block-03-B/phase3a4b-runtime-report.md",
+      "size_bytes": 5105,
+      "sha256": "44f46599bd944b3d598ef562e072d71766ec66a622bb5ee58c4bec7a57810a3f"
+    },
+    {
+      "path": "performance/priority-block-03-B/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-03-B/reproduction-command.txt",
+      "size_bytes": 464,
+      "sha256": "962ab61777dd5e95c9e1dc5a792c04a9936bd840bdbcadf95a28bb0b25b26b05"
+    },
+    {
+      "path": "performance/priority-block-03-B/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "91e2cbc1e2ea31cd85199b079883362a1b5c218d7daf484730d97ee269830509"
+    },
+    {
+      "path": "performance/priority-block-03-B/run-manifest.json",
+      "size_bytes": 1462,
+      "sha256": "008e270663db0c4642cc0161057438b9158bcabfb36dc177164ea4737162bace"
+    },
+    {
+      "path": "performance/priority-block-03-B/runtime-environment.properties",
+      "size_bytes": 1488,
+      "sha256": "51ed99a675ceeae8d5cb35be5af2737cffc82d06bed48e143a8afd3c73dc2908"
+    },
+    {
+      "path": "performance/priority-block-03-B/runtime-evidence.csv.gz",
+      "size_bytes": 5462,
+      "sha256": "08593ad11cc6cff879cdae1a5fba0c6bf8f0195f1e51338353cc7c91817058bd"
+    },
+    {
+      "path": "performance/priority-block-03-B/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "7872ed0369fed72de9db8e17312973d9703a13450485251615b97e06fd6805d7"
+    },
+    {
+      "path": "performance/priority-block-03-C/benchmark-summary.csv",
+      "size_bytes": 1141,
+      "sha256": "37445d8ed2d0b659eb4b572d339a89b07a8c21ecff15d61685bc3b4a6b7cfc7a"
+    },
+    {
+      "path": "performance/priority-block-03-C/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-03-C/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-03-C/gc-notifications.csv",
+      "size_bytes": 22774,
+      "sha256": "182e8ded87792fb57b8a0d95750e9446818abb2a75d0e7ad218674fd57cb00ab"
+    },
+    {
+      "path": "performance/priority-block-03-C/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/priority-block-03-C/host-after.txt",
+      "size_bytes": 6668,
+      "sha256": "b21a2a34feb3095fcb5bafd4f8cbd7458058da55b78b72bd58d1458e895d2249"
+    },
+    {
+      "path": "performance/priority-block-03-C/host-before.txt",
+      "size_bytes": 6672,
+      "sha256": "afa4565e10e65f3c080037117db77c5570c28cced6f74648b4caf38e27573e1a"
+    },
+    {
+      "path": "performance/priority-block-03-C/host-during.txt",
+      "size_bytes": 3244,
+      "sha256": "c8d69fc271d2cf7856ca3ebfcdf778ed78d640ac2448acb7a4cd8a64ec1db714"
+    },
+    {
+      "path": "performance/priority-block-03-C/phase3a4b-runtime-report.md",
+      "size_bytes": 5104,
+      "sha256": "34652fb93b6e697ea838e75105d09d4763242aeca4d992d79fa8d01f46e432d3"
+    },
+    {
+      "path": "performance/priority-block-03-C/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-03-C/reproduction-command.txt",
+      "size_bytes": 464,
+      "sha256": "ce2392bae590a1d81a6cdee8a3ddf3ddc92d02515419ae6c740f9dfd68bd08c2"
+    },
+    {
+      "path": "performance/priority-block-03-C/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "c0095b94f91b26cf0a8d080b53bda708c4095b20c0ac6c62c45df8cb270df56d"
+    },
+    {
+      "path": "performance/priority-block-03-C/run-manifest.json",
+      "size_bytes": 1462,
+      "sha256": "9c1189e01a12cb1da3c02127dede35765c8e737122318346c08fbbe23ee14257"
+    },
+    {
+      "path": "performance/priority-block-03-C/runtime-environment.properties",
+      "size_bytes": 1488,
+      "sha256": "ec7c4e61760921d99c9be51a0914fc200970f5eab7726d2a9112a58d38c221e0"
+    },
+    {
+      "path": "performance/priority-block-03-C/runtime-evidence.csv.gz",
+      "size_bytes": 5433,
+      "sha256": "dfd9ef7bdac6f8bf4d05a66c4a0d9622084a3a5fb89d82a88befd54953d00275"
+    },
+    {
+      "path": "performance/priority-block-03-C/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "ed07a39e68a8fe3348cb06829f9bfb876ddf8970515e2ca3a98490e6e9264e3f"
+    },
+    {
+      "path": "performance/priority-block-04-A/benchmark-summary.csv",
+      "size_bytes": 1138,
+      "sha256": "3aa6bb1c924ffbc73c625110c9256b92ffef71d091d54a56314e20ec14482095"
+    },
+    {
+      "path": "performance/priority-block-04-A/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-04-A/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-04-A/gc-notifications.csv",
+      "size_bytes": 22079,
+      "sha256": "4984c33c40db93c2c18d9ab2d878f4ab1f087041d3d1460d549c5bb07f23953b"
+    },
+    {
+      "path": "performance/priority-block-04-A/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/priority-block-04-A/host-after.txt",
+      "size_bytes": 6714,
+      "sha256": "b22eb593ff30d4a05f4feed793fe7d810303a1aa6d7cfd21f64eaef1bfd21f8d"
+    },
+    {
+      "path": "performance/priority-block-04-A/host-before.txt",
+      "size_bytes": 6454,
+      "sha256": "ffce3b011c2c9ebf624b6b4ab170ebe70db3b452c597d225a075704a477f668b"
+    },
+    {
+      "path": "performance/priority-block-04-A/phase3a4b-runtime-report.md",
+      "size_bytes": 5106,
+      "sha256": "891d08694ab46ff56520a28f6f648d65fa213b401b7c9e70fe0c27f557406e26"
+    },
+    {
+      "path": "performance/priority-block-04-A/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-04-A/reproduction-command.txt",
+      "size_bytes": 464,
+      "sha256": "df1df9298397c73290f248317d4c61c56c077fa70a8564e2599ddda44ab5a339"
+    },
+    {
+      "path": "performance/priority-block-04-A/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "bde1468e34aad2db47e8513139e132ed7a634a4a3e751bd6b2f544f7189d3009"
+    },
+    {
+      "path": "performance/priority-block-04-A/run-manifest.json",
+      "size_bytes": 1462,
+      "sha256": "1bca7a8a9223aa1dfe8ee4e579337c50030de8d998a3f3f4f747ff5dbe67c666"
+    },
+    {
+      "path": "performance/priority-block-04-A/runtime-environment.properties",
+      "size_bytes": 1435,
+      "sha256": "59175cedafadecc9f058fd8b5d3372c381405635e03911641c3db4120c0eef96"
+    },
+    {
+      "path": "performance/priority-block-04-A/runtime-evidence.csv.gz",
+      "size_bytes": 5460,
+      "sha256": "3f894a8c8ca1b1653ddf843125553dbd09ef702d2c4b20dab0966ff595878560"
+    },
+    {
+      "path": "performance/priority-block-04-A/setup-stages.csv",
+      "size_bytes": 852,
+      "sha256": "e9afadc51542ae95442fd91fb90ace63c99fdc7c5624aafc2f509318c0c92db1"
+    },
+    {
+      "path": "performance/priority-block-04-B/benchmark-summary.csv",
+      "size_bytes": 1137,
+      "sha256": "9d0a394f1dca1c4edb51d947a8725aa9fa183081db6ec31063d2a00fd123f8e3"
+    },
+    {
+      "path": "performance/priority-block-04-B/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-04-B/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-04-B/gc-notifications.csv",
+      "size_bytes": 24614,
+      "sha256": "9d66031e8a84184d7aea65d1f6530e302d91492fe8f549218adb99907e279ccc"
+    },
+    {
+      "path": "performance/priority-block-04-B/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/priority-block-04-B/host-after.txt",
+      "size_bytes": 6652,
+      "sha256": "5c56c99f5939895e661b43e8a591900d32bc0f61644a40edbf4fa3549f51defa"
+    },
+    {
+      "path": "performance/priority-block-04-B/host-before.txt",
+      "size_bytes": 6653,
+      "sha256": "dd8d728177f90ea63eb2087e742b382278943dd6009a3cca446ca5815987dbe3"
+    },
+    {
+      "path": "performance/priority-block-04-B/phase3a4b-runtime-report.md",
+      "size_bytes": 5105,
+      "sha256": "3b2e04612d135438aee5d20bdb47fc86b12080e29dd11c05a2ca2a24e2a5f85e"
+    },
+    {
+      "path": "performance/priority-block-04-B/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-04-B/reproduction-command.txt",
+      "size_bytes": 464,
+      "sha256": "d6f888d4ae75eea3067ef264f8db8181225e3135e0f4ff7accbe63e1a6be5b66"
+    },
+    {
+      "path": "performance/priority-block-04-B/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "1702d033f4edab66126fef67c902fe814c1cbb5d0d791b9119df70f5a5586230"
+    },
+    {
+      "path": "performance/priority-block-04-B/run-manifest.json",
+      "size_bytes": 1462,
+      "sha256": "c790089344e2b29b67ea26e7e831b1951446f696fb36fb2135ef3b902e688ac0"
+    },
+    {
+      "path": "performance/priority-block-04-B/runtime-environment.properties",
+      "size_bytes": 1488,
+      "sha256": "9458c41612cc1a4aa17073651c9ee6351a4e16fe4e044a6e2a6ccf0954ab2243"
+    },
+    {
+      "path": "performance/priority-block-04-B/runtime-evidence.csv.gz",
+      "size_bytes": 5459,
+      "sha256": "616de324b6257fab1fbe9910303e3f90d75d0269936eb702839cb82f8eb305eb"
+    },
+    {
+      "path": "performance/priority-block-04-B/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "541a1d2a33340060822aefbf036ea9e66eaa0d7c531c795f26b6c865b1140f62"
+    },
+    {
+      "path": "performance/priority-block-04-C/benchmark-summary.csv",
+      "size_bytes": 1140,
+      "sha256": "95d1318cd3c03236c21a1e132bc600e9d06b4953eebb95fcbd37d6596906153e"
+    },
+    {
+      "path": "performance/priority-block-04-C/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-04-C/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-04-C/gc-notifications.csv",
+      "size_bytes": 18855,
+      "sha256": "47e057c1de137d2c6c4817308634b9f35af03be3f46a4de4b8381de09aed6c4d"
+    },
+    {
+      "path": "performance/priority-block-04-C/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/priority-block-04-C/host-after.txt",
+      "size_bytes": 6242,
+      "sha256": "ff63c2f19ed8bdd9be7c304942316b5690f667c7fd77c383eaa67eb64d21e68e"
+    },
+    {
+      "path": "performance/priority-block-04-C/host-before.txt",
+      "size_bytes": 6622,
+      "sha256": "1edd55869cf057e6b24a438971bf5aac51b379cb3cccb1c20e72d40aaf5a098d"
+    },
+    {
+      "path": "performance/priority-block-04-C/phase3a4b-runtime-report.md",
+      "size_bytes": 5107,
+      "sha256": "144d1f025a3abf10d91013c7cc21d0a29034d2423c3312a8483470472e3af90b"
+    },
+    {
+      "path": "performance/priority-block-04-C/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-04-C/reproduction-command.txt",
+      "size_bytes": 464,
+      "sha256": "d6d42c8a733b29040854751b13ff432fb8e4a6eddf19cbbac02b3efc5fd37282"
+    },
+    {
+      "path": "performance/priority-block-04-C/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "58df9019a55a42318b73266adba1325c7b847bc8ea796e25bbf1391ff8566c2e"
+    },
+    {
+      "path": "performance/priority-block-04-C/run-manifest.json",
+      "size_bytes": 1462,
+      "sha256": "4af565b7e80a768111e6676d2c7f0c7a8209c4d6d2e36f6193dd8764aaa80cb1"
+    },
+    {
+      "path": "performance/priority-block-04-C/runtime-environment.properties",
+      "size_bytes": 1488,
+      "sha256": "1be3b381a952c192bddcdf40b0f813780d90a100e8d5064de569dff88b954b00"
+    },
+    {
+      "path": "performance/priority-block-04-C/runtime-evidence.csv.gz",
+      "size_bytes": 5437,
+      "sha256": "118cf8f2aa107cb4e33fb8445598ee85ce9f480965ff08dd737efd4acbfe64e7"
+    },
+    {
+      "path": "performance/priority-block-04-C/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "0ca2e6d41eceae12a97cd3a83bf216655cd1808ecde041e41845e6708b150da4"
+    },
+    {
+      "path": "performance/priority-block-05-A/benchmark-summary.csv",
+      "size_bytes": 1140,
+      "sha256": "66c4543f9ed4dd74a30d7c125ac599ccf344aae754a5e37c51bfceba347a5081"
+    },
+    {
+      "path": "performance/priority-block-05-A/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-05-A/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-05-A/gc-notifications.csv",
+      "size_bytes": 24630,
+      "sha256": "78e5986244b9760013b4d1e7e6308b6a2dcfefb37947305b49677496db71fe4a"
+    },
+    {
+      "path": "performance/priority-block-05-A/gradle-benchmark.log",
+      "size_bytes": 47152,
+      "sha256": "8ffe30b059d4ed182a75061b413dc99821fb10c290b876e7b7f8dbf20c4deb63"
+    },
+    {
+      "path": "performance/priority-block-05-A/gradle-clean.log",
+      "size_bytes": 9114,
+      "sha256": "77cb8383b177aed47cf455a29a279862653edc2735c2c7802aa62ae312a26ed9"
+    },
+    {
+      "path": "performance/priority-block-05-A/host-after.txt",
+      "size_bytes": 6187,
+      "sha256": "85c99700ea57550f7c7bb3282215b7583268776169cdb69d56b90d9ac86a5175"
+    },
+    {
+      "path": "performance/priority-block-05-A/host-before.txt",
+      "size_bytes": 6511,
+      "sha256": "7ea22877491b3425b1514587fb8df6daf93b4b1b2012304b5e7d609163a28b98"
+    },
+    {
+      "path": "performance/priority-block-05-A/phase3a4b-runtime-report.md",
+      "size_bytes": 5104,
+      "sha256": "5bce3f3dd2f06dd8d27346b21b7d559010f98183d3196fbbc58082bce2001736"
+    },
+    {
+      "path": "performance/priority-block-05-A/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-05-A/reproduction-command.txt",
+      "size_bytes": 471,
+      "sha256": "1b54eb6663318b41af7ccf76accdd7a628680f6f148ae31839acadc5a81207ea"
+    },
+    {
+      "path": "performance/priority-block-05-A/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "2309b1b6fecbd7075c244d1531fc92c3414cf26ab5a22a6b9aed3a97d0594181"
+    },
+    {
+      "path": "performance/priority-block-05-A/run-manifest.json",
+      "size_bytes": 1476,
+      "sha256": "53108c3893e8e3f4efd94ce00abcde6722f27bfd08562c809c7a31d3550b1ec3"
+    },
+    {
+      "path": "performance/priority-block-05-A/runtime-environment.properties",
+      "size_bytes": 1435,
+      "sha256": "1dc80b17d4c831fa18a040269a451ba606617274d3fe69231a94ce259bd7b83f"
+    },
+    {
+      "path": "performance/priority-block-05-A/runtime-evidence.csv.gz",
+      "size_bytes": 5325,
+      "sha256": "c8af5f67700744c7b57679fde3bb61896a96f4cb60adda705012fdaaf9d8eff9"
+    },
+    {
+      "path": "performance/priority-block-05-A/setup-stages.csv",
+      "size_bytes": 850,
+      "sha256": "fb98c98b6a5e3a4ee723004c256085fd988a7b027c6c37f3cd95769d7ea4a1e5"
+    },
+    {
+      "path": "performance/priority-block-05-B/benchmark-summary.csv",
+      "size_bytes": 1139,
+      "sha256": "19f19110678ef9920ee03428c381c6c80b552b57a26951fc8a02a750da773291"
+    },
+    {
+      "path": "performance/priority-block-05-B/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-05-B/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-05-B/gc-notifications.csv",
+      "size_bytes": 24698,
+      "sha256": "effccd7ccf582b381ba19a9ec076f80d6f43d2168c39dd6400f51a8fd89b1197"
+    },
+    {
+      "path": "performance/priority-block-05-B/gradle-benchmark.log",
+      "size_bytes": 49019,
+      "sha256": "bbefba95d02031b19e0e377df38ef10dd378f043dab637536cae0ac02fec8eba"
+    },
+    {
+      "path": "performance/priority-block-05-B/gradle-clean.log",
+      "size_bytes": 9205,
+      "sha256": "fab6fd49f454fff691162d88ca357c366ef429d65b5e136c18f1606591357b21"
+    },
+    {
+      "path": "performance/priority-block-05-B/host-after.txt",
+      "size_bytes": 6345,
+      "sha256": "1e7ab27370bf14d49692185513d05119fd7b80726654d2ec7b1f7722a6e2460f"
+    },
+    {
+      "path": "performance/priority-block-05-B/host-before.txt",
+      "size_bytes": 6387,
+      "sha256": "e48751b6cfe9daee747507329e12afee73c3d74760d353c06d4f9eb98adc16b4"
+    },
+    {
+      "path": "performance/priority-block-05-B/phase3a4b-runtime-report.md",
+      "size_bytes": 5104,
+      "sha256": "929384463cb049b0658b028ee6fc4d8c7fbe2b6986aee469d30c85b916a3739e"
+    },
+    {
+      "path": "performance/priority-block-05-B/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-05-B/reproduction-command.txt",
+      "size_bytes": 471,
+      "sha256": "f91655553466b140cc3ee7a240dbf0a6df4aa4e484376ccd747b713fa1cdfe43"
+    },
+    {
+      "path": "performance/priority-block-05-B/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "a6769b45bd0ddc81b3209739359682af195c0cfbc49630c486f1d4d2dc03a07a"
+    },
+    {
+      "path": "performance/priority-block-05-B/run-manifest.json",
+      "size_bytes": 1476,
+      "sha256": "69106adfbbb23fbd55f0e0c7de04ad448a6eda8748b5ce492a7f0c5090109ee6"
+    },
+    {
+      "path": "performance/priority-block-05-B/runtime-environment.properties",
+      "size_bytes": 1488,
+      "sha256": "c5b1801bfe06aeff00bb51b77c3eed2f08c2c391e7a21cf162e527e760548196"
+    },
+    {
+      "path": "performance/priority-block-05-B/runtime-evidence.csv.gz",
+      "size_bytes": 5337,
+      "sha256": "dcf0b9ebe5e601281670d7295f908cff202c3a54d494de6f357034dcd144625d"
+    },
+    {
+      "path": "performance/priority-block-05-B/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "e5b576b433d305a959efaca65a15e709414514b7515b8347821dda8ff4153653"
+    },
+    {
+      "path": "performance/priority-block-05-C/benchmark-summary.csv",
+      "size_bytes": 1141,
+      "sha256": "dde02c0c51148b3118d978c8abc3cc59cbd417242e24ef46cfb78ec7584c3561"
+    },
+    {
+      "path": "performance/priority-block-05-C/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-05-C/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-05-C/gc-notifications.csv",
+      "size_bytes": 24990,
+      "sha256": "9aafcedae192a7bf6dc4892637310bbb36cc6a16247565c9fc6a5b70b34b35f7"
+    },
+    {
+      "path": "performance/priority-block-05-C/gradle-benchmark.log",
+      "size_bytes": 49159,
+      "sha256": "564753fc07640841713494889b0a66ca6f5b2b92573ef50a1e49b967cd546f76"
+    },
+    {
+      "path": "performance/priority-block-05-C/gradle-clean.log",
+      "size_bytes": 9107,
+      "sha256": "a76e8b923867e63eaaf3b780793c43614d8e47fb852b2330b3ed3de3b3edd3f9"
+    },
+    {
+      "path": "performance/priority-block-05-C/host-after.txt",
+      "size_bytes": 6233,
+      "sha256": "e4174cab279bc250d145ec6b62adaa5d77dcb4edea810667f2a523164cc4183b"
+    },
+    {
+      "path": "performance/priority-block-05-C/host-before.txt",
+      "size_bytes": 6044,
+      "sha256": "16698bdc00c61a368545d35ccd1a0695a3b769ac1bf7d5c009b6438b6080bbab"
+    },
+    {
+      "path": "performance/priority-block-05-C/phase3a4b-runtime-report.md",
+      "size_bytes": 5104,
+      "sha256": "202a82bfc681bf989490dcb453eebc593fb8bc22f274b8d90feb131c4c0bd756"
+    },
+    {
+      "path": "performance/priority-block-05-C/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-05-C/reproduction-command.txt",
+      "size_bytes": 471,
+      "sha256": "9936a01b7ed1d7b980968f4a3452c1e528ebd7d76525b588e5d0f43914bcbd0a"
+    },
+    {
+      "path": "performance/priority-block-05-C/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "4ce43b4527f8c4e46f6eb09b2f4a4502235f3f8b180e07e64cfc8efac1dd1f9b"
+    },
+    {
+      "path": "performance/priority-block-05-C/run-manifest.json",
+      "size_bytes": 1476,
+      "sha256": "75a35eb59ca6da9ac3b79d216ad2d5f39c2af0c5f80ef28484a9ed6fa59958d2"
+    },
+    {
+      "path": "performance/priority-block-05-C/runtime-environment.properties",
+      "size_bytes": 1488,
+      "sha256": "15e6a752ed574c8929d189edb15245d074f96c536b03959aa2e2dda7d2c4981a"
+    },
+    {
+      "path": "performance/priority-block-05-C/runtime-evidence.csv.gz",
+      "size_bytes": 5348,
+      "sha256": "46fda4f36faf8026d37dcb0d099fcfbac5cefa85b3da7eb3f0007ba1606911c5"
+    },
+    {
+      "path": "performance/priority-block-05-C/setup-stages.csv",
+      "size_bytes": 851,
+      "sha256": "a2dc4e97b50b366295ca1ffa37937ed5f0962ae3106a9f6c8e2d2fc61e22e817"
+    },
+    {
+      "path": "performance/priority-block-05-C-retained-20261209T163223Z/host-before.txt",
+      "size_bytes": 5995,
+      "sha256": "140d15dc0676663acbf3359b16b824af942d44d7fd2b87c0db5156cebaaa7a01"
+    },
+    {
+      "path": "performance/priority-block-05-C-retained-20261209T163223Z/reproduction-command.txt",
+      "size_bytes": 464,
+      "sha256": "00756cdf7c309bf2db9ead19f7adfab2e72397bd447d0956eefc96d9a8b1f6d7"
+    },
+    {
+      "path": "performance/priority-block-05-C-retained-20261209T163223Z/run-manifest.json",
+      "size_bytes": 1656,
+      "sha256": "c072ded026d17e5fb74fd9c948626ed8d9d0b1c9c145f4c3844d6bfeaa53cf52"
+    },
+    {
+      "path": "performance/priority-block-06-A/benchmark-summary.csv",
+      "size_bytes": 1144,
+      "sha256": "5342913ddb1d506227b39fee69bd701d7cf62e45fb09f41c5d218900c7e576dd"
+    },
+    {
+      "path": "performance/priority-block-06-A/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-06-A/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-06-A/gc-notifications.csv",
+      "size_bytes": 22251,
+      "sha256": "9b01cf5923c75d485d8f59637bd07ee7bc39edba73e5810bc86bd901a1c342f1"
+    },
+    {
+      "path": "performance/priority-block-06-A/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/priority-block-06-A/host-after.txt",
+      "size_bytes": 6116,
+      "sha256": "c8bc3a23b71744842e626c5777914a0dbf37f92b60cddec9560eb209c8d0ab03"
+    },
+    {
+      "path": "performance/priority-block-06-A/host-before.txt",
+      "size_bytes": 6228,
+      "sha256": "073f869ba889b04c90d0e3d73d7b4d38334a1b64e98d72d89f00f84f3cce9e60"
+    },
+    {
+      "path": "performance/priority-block-06-A/phase3a4b-runtime-report.md",
+      "size_bytes": 5104,
+      "sha256": "a23d469d8d8b35ade06e45ba61ed22ddfaaa1a18c7b3b6afbc48abb95c6f705d"
+    },
+    {
+      "path": "performance/priority-block-06-A/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-06-A/reproduction-command.txt",
+      "size_bytes": 464,
+      "sha256": "01355362b8331691497a6cbf041df3da652a53aeb4268b834307172a78efa090"
+    },
+    {
+      "path": "performance/priority-block-06-A/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "df101b0fa6efb9167eb5dc4e83f95127af4401d63d8e9b3d9d940cc5cf1510d2"
+    },
+    {
+      "path": "performance/priority-block-06-A/run-manifest.json",
+      "size_bytes": 1462,
+      "sha256": "817845c3b22041dd045c8a335f166b4e21fbeb7dad7a8d04d65ec51eff4988d7"
+    },
+    {
+      "path": "performance/priority-block-06-A/runtime-environment.properties",
+      "size_bytes": 1435,
+      "sha256": "bffae25142a05fd038542e585a4aac924cb0836a33b8c4163ec4457bb083fb1c"
+    },
+    {
+      "path": "performance/priority-block-06-A/runtime-evidence.csv.gz",
+      "size_bytes": 5265,
+      "sha256": "7d811cf6b9db43332d6847918716b6ceb305baad9dbc52b602ac39afb4d9c384"
+    },
+    {
+      "path": "performance/priority-block-06-A/setup-stages.csv",
+      "size_bytes": 850,
+      "sha256": "50b316656f89722c533ecdf3dca20fd06bf09320534b034c291bdadcad9a4310"
+    },
+    {
+      "path": "performance/priority-block-06-B/benchmark-summary.csv",
+      "size_bytes": 1139,
+      "sha256": "65b5001128c4f4d4513646977ba4ca38c266497e81fdc57ef650224d7a6b4de3"
+    },
+    {
+      "path": "performance/priority-block-06-B/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-06-B/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-06-B/gc-notifications.csv",
+      "size_bytes": 23042,
+      "sha256": "3915a869c5005d73bd66fee8a4892ad45f5a81fee04546aaa5a92db8ffd43b8e"
+    },
+    {
+      "path": "performance/priority-block-06-B/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/priority-block-06-B/host-after.txt",
+      "size_bytes": 6029,
+      "sha256": "0f9c35680e4ed379db3ff705271276da3df76ccbf148fe32f9c9d0b39f0fd687"
+    },
+    {
+      "path": "performance/priority-block-06-B/host-before.txt",
+      "size_bytes": 6323,
+      "sha256": "b438ff46bd2735611b398b55679fc90f3748f9994e83a84005e8fac8e322a194"
+    },
+    {
+      "path": "performance/priority-block-06-B/phase3a4b-runtime-report.md",
+      "size_bytes": 5104,
+      "sha256": "7ec2c4b5c9cd5ce0eef2fbdec2ad345e054ae3fe609eb59d3571ccdb2d4c59de"
+    },
+    {
+      "path": "performance/priority-block-06-B/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-06-B/reproduction-command.txt",
+      "size_bytes": 464,
+      "sha256": "0a51ae656e9e37435961ddf8b23979eeeb85c85855c56cf36cef6e81ed85e7c4"
+    },
+    {
+      "path": "performance/priority-block-06-B/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "d6bba47b7df38d6805a326df2b0a5e8d74207011e1cd7ec8fcbf6acf7f6bf8f7"
+    },
+    {
+      "path": "performance/priority-block-06-B/run-manifest.json",
+      "size_bytes": 1462,
+      "sha256": "363d57cf4de333e1144f9ff10a743779782cfc0efb6aa877c9d736d4a7f760aa"
+    },
+    {
+      "path": "performance/priority-block-06-B/runtime-environment.properties",
+      "size_bytes": 1488,
+      "sha256": "7d09284e614d132f7856d29bec242f5f7316bc7f82dcef3ff6bc37ca0fc74e74"
+    },
+    {
+      "path": "performance/priority-block-06-B/runtime-evidence.csv.gz",
+      "size_bytes": 5262,
+      "sha256": "e3dec8dfdcc31dd4224405f5e95865a9f7acc04de9da879dcddb75f8c44328e8"
+    },
+    {
+      "path": "performance/priority-block-06-B/setup-stages.csv",
+      "size_bytes": 850,
+      "sha256": "9ede7212058eab2e3aaab15b32ce4e7bd3221a9afc90f4680d658e927e9ccde2"
+    },
+    {
+      "path": "performance/priority-block-06-C/benchmark-summary.csv",
+      "size_bytes": 1141,
+      "sha256": "a268e1e4314f3966afbd1e39d86ac503e931b4800aaa850ebd0cd72e6c8736e3"
+    },
+    {
+      "path": "performance/priority-block-06-C/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/priority-block-06-C/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/priority-block-06-C/gc-notifications.csv",
+      "size_bytes": 24698,
+      "sha256": "37c64bac939f7e8828bb433f98eb3db225a88fe0b1e233078552aa9a2f9d46fb"
+    },
+    {
+      "path": "performance/priority-block-06-C/gradle-benchmark.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "performance/priority-block-06-C/host-after.txt",
+      "size_bytes": 6136,
+      "sha256": "e064020566d79bf3ffbe3afd00019d589bbea4a5c2ecf0c86850ab03d6a14cfe"
+    },
+    {
+      "path": "performance/priority-block-06-C/host-before.txt",
+      "size_bytes": 6443,
+      "sha256": "2c406d36a1e66abb9e2ccf3fc16e61a30358a51601457d754255cb2a1eef52a1"
+    },
+    {
+      "path": "performance/priority-block-06-C/phase3a4b-runtime-report.md",
+      "size_bytes": 5104,
+      "sha256": "3031138489d0b51974697257dcca8a9985cc659327d8965ecab55ded49a4e560"
+    },
+    {
+      "path": "performance/priority-block-06-C/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/priority-block-06-C/reproduction-command.txt",
+      "size_bytes": 464,
+      "sha256": "eb54a02e62707dd1d12e8c6630cda6de3359193f9a5ea642c13bd36863f719bc"
+    },
+    {
+      "path": "performance/priority-block-06-C/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "aef0156018b2c4c10616ed3167edefa18422af13850107412316dd9bcba6ddd2"
+    },
+    {
+      "path": "performance/priority-block-06-C/run-manifest.json",
+      "size_bytes": 1462,
+      "sha256": "7cf33bc7fdf11eaade1ea51f804abaac0477823bcbf7bbefe5fa41cd520e86bc"
+    },
+    {
+      "path": "performance/priority-block-06-C/runtime-environment.properties",
+      "size_bytes": 1488,
+      "sha256": "007ae7cc30e1c02bf27a976adfc550d3417bc3f09f95da4a83f5409c005b3f6c"
+    },
+    {
+      "path": "performance/priority-block-06-C/runtime-evidence.csv.gz",
+      "size_bytes": 5306,
+      "sha256": "a0415271732941404371be4246144763173a745b1ec2594af9254bc524bd6bd0"
+    },
+    {
+      "path": "performance/priority-block-06-C/setup-stages.csv",
+      "size_bytes": 850,
+      "sha256": "b619541f3f3f22d80bb4c8104c7c455ce09cdc1d667a9eeb361c55e10abd955d"
+    },
+    {
+      "path": "performance/runtime-class-identity.csv",
+      "size_bytes": 17243,
+      "sha256": "322536743c90329356db4eb661fba8169404b98967daa4886bcc462c2c726ae8"
+    },
+    {
+      "path": "performance/translated-C-JDK21-x86-diagnostic/benchmark-summary.csv",
+      "size_bytes": 1142,
+      "sha256": "2bfacc50838bbb76728abb7a23037dad5ed483596b88ad847c9fce7454348899"
+    },
+    {
+      "path": "performance/translated-C-JDK21-x86-diagnostic/cache-statistics.csv",
+      "size_bytes": 115,
+      "sha256": "09531d157f795fb642dc0e524051ae6685f8c6687efc318b76ab3306d140e87a"
+    },
+    {
+      "path": "performance/translated-C-JDK21-x86-diagnostic/field-hashes.csv",
+      "size_bytes": 57406,
+      "sha256": "7694078f00d2d276e831251f5eb51b0cb9ccc1e502e1f18b5bec4b60d5cfebb2"
+    },
+    {
+      "path": "performance/translated-C-JDK21-x86-diagnostic/gc-notifications.csv",
+      "size_bytes": 25237,
+      "sha256": "6445d424696225a14ef3f06ab8f43781f27b645493c9404db6296e70ba643e7f"
+    },
+    {
+      "path": "performance/translated-C-JDK21-x86-diagnostic/gradle-benchmark.log",
+      "size_bytes": 50115,
+      "sha256": "9c4bbe9fc919b3e475ed7f6b591e3167ffc222789256648f1176779851c2d88c"
+    },
+    {
+      "path": "performance/translated-C-JDK21-x86-diagnostic/gradle-clean.log",
+      "size_bytes": 9393,
+      "sha256": "31cdefb593ec424491cf7d20617d16202cb9763d8618361e692f495d969c0c0e"
+    },
+    {
+      "path": "performance/translated-C-JDK21-x86-diagnostic/host-after.txt",
+      "size_bytes": 6032,
+      "sha256": "101d39a97bb56ac70bdae9973bd7c8f3bf3968ca4c04c1370175992e4c37ce4b"
+    },
+    {
+      "path": "performance/translated-C-JDK21-x86-diagnostic/host-before.txt",
+      "size_bytes": 5955,
+      "sha256": "bf0617dee3cedca7394256884957296d16a95a1b555497477dcb999b2403890e"
+    },
+    {
+      "path": "performance/translated-C-JDK21-x86-diagnostic/phase3a4b-runtime-report.md",
+      "size_bytes": 5105,
+      "sha256": "de1a0723d0d8cda0ed7f58dbfca7ba40317f44f4193f158c06ea1eb743f45724"
+    },
+    {
+      "path": "performance/translated-C-JDK21-x86-diagnostic/regional-generation-stages.csv",
+      "size_bytes": 48,
+      "sha256": "8925cae397d2fee3e4a9cb3ef538a3169b1f0daaccaacb284c46fdcfa3024b51"
+    },
+    {
+      "path": "performance/translated-C-JDK21-x86-diagnostic/reproduction-command.txt",
+      "size_bytes": 485,
+      "sha256": "1461905b9352e57e32ca9dab9d055bfcac985889357afde0d21dc636dc436bbe"
+    },
+    {
+      "path": "performance/translated-C-JDK21-x86-diagnostic/research-export-summary.json",
+      "size_bytes": 236,
+      "sha256": "20392f2c36fa8afdee857765dafddeb8a3accbb476d66808f36fdd61b6142cbf"
+    },
+    {
+      "path": "performance/translated-C-JDK21-x86-diagnostic/run-manifest.json",
+      "size_bytes": 1528,
+      "sha256": "490465d969d165789c6bade10b5be7c6291790e6ac930d45c8d0240ae0dc68a9"
+    },
+    {
+      "path": "performance/translated-C-JDK21-x86-diagnostic/runtime-environment.properties",
+      "size_bytes": 1493,
+      "sha256": "8576bae500852d034c7f5d45dea7178990d0e7154aaf4cc961e8266e92594186"
+    },
+    {
+      "path": "performance/translated-C-JDK21-x86-diagnostic/runtime-evidence.csv.gz",
+      "size_bytes": 5488,
+      "sha256": "1b8a719c4baaf6e98ce7389383027a728c0a5e26f440baa576cd4b2abc131809"
+    },
+    {
+      "path": "performance/translated-C-JDK21-x86-diagnostic/setup-stages.csv",
+      "size_bytes": 854,
+      "sha256": "465515c569b59a45020851a0f45ada426bdd465dd6039fffda006659561197e4"
+    },
+    {
+      "path": "performance/warmup-pilot-anomalies.csv",
+      "size_bytes": 3440,
+      "sha256": "a4abf930c042f92a5de1d56a775e41e275d2df153556266b8211a7dab41a12a1"
+    },
+    {
+      "path": "performance/warmup-pilot-repeatability-summary.csv",
+      "size_bytes": 3556,
+      "sha256": "5482460a5288139ee46e2eca46a536b3c195e2e01dda0ff4af1257160302133c"
+    },
+    {
+      "path": "performance-comparison.md",
+      "size_bytes": 12430,
+      "sha256": "d88bb20374eacfaade6769225554e96f79228d6ed91433dc02b96feb840c801a"
+    },
+    {
+      "path": "performance-uncertainty.md",
+      "size_bytes": 2183,
+      "sha256": "7eb8de5e0b557ad6325b9956cd91c1833471bf0b6185fa79016aad7bda29606e"
+    },
+    {
+      "path": "predeclared-acceptance-policy.md",
+      "size_bytes": 10463,
+      "sha256": "5a59905fb9f011e6af0784f3db6740da22648b98fc956ce02c93ee194fff47db"
+    },
+    {
+      "path": "previous-evidence-audit.md",
+      "size_bytes": 2251,
+      "sha256": "3056d2b4d47d0815188455772ecc5d1d50716ea5e212473844323d0a491d2121"
+    },
+    {
+      "path": "production-change-justification.md",
+      "size_bytes": 911,
+      "sha256": "858618c034471ffe60ab2ba37552177a447871bf74c0d7bcc168c4ab0f543177"
+    },
+    {
+      "path": "remaining-debt.md",
+      "size_bytes": 1567,
+      "sha256": "cb0143240446a7486fae09ad620a72351ea92fe4bca97b9333f082b6034f9c63"
+    },
+    {
+      "path": "reproduction.md",
+      "size_bytes": 2006,
+      "sha256": "6221bb1969b62b36c7ddb3c07b510dcf6028be5d21cdc2fb550e643438ddacb9"
+    },
+    {
+      "path": "tests/android-compile.log",
+      "size_bytes": 103947,
+      "sha256": "4e2659149fe866fd646803965d5bad63df3cfa398865d33c4e9401883e5c9668"
+    },
+    {
+      "path": "tests/architectureCheck.log",
+      "size_bytes": 22355,
+      "sha256": "55f0f859587298cbee4ab9ceb043f5d2f1bfd03075437d1d415bb4fd8bc05aab"
+    },
+    {
+      "path": "tests/check.log",
+      "size_bytes": 166243,
+      "sha256": "3d460dbecb24d4b7e0488c531892d5dc6ad69318b80b9615d31bcbc256566e3b"
+    },
+    {
+      "path": "tests/detekt-baseline/core-full.xml",
+      "size_bytes": 67062,
+      "sha256": "a97ec0d247c8c22664950fce985a209086f0039e0b85eeac3f26f05684bfc2b2"
+    },
+    {
+      "path": "tests/detekt-baseline/core-main.xml",
+      "size_bytes": 34692,
+      "sha256": "60b5385734b1f48afed3189b1e82843cc6364a39181406c93fbb02f635bd5b05"
+    },
+    {
+      "path": "tests/detekt-baseline/lwjgl3.xml",
+      "size_bytes": 995,
+      "sha256": "20324d75e4b422bd8afa6773d41fb0527e48ccdc95ef5c9f33984b19c1b05027"
+    },
+    {
+      "path": "tests/detekt-baseline/rendering.xml",
+      "size_bytes": 2020,
+      "sha256": "a3e41f45bf51d72104b2e73edbb30361ba396f0227a01b6344d2dd249d84c983"
+    },
+    {
+      "path": "tests/detekt-baseline/research.xml",
+      "size_bytes": 4424,
+      "sha256": "bb386350ce8a770e9cff59126d305e5985bb6556357f9d7037ee1eda1282705b"
+    },
+    {
+      "path": "tests/detekt-baseline/source-revisions.txt",
+      "size_bytes": 142,
+      "sha256": "6db912bb396378ab98dd01298bab4deb474a9eb3185f4000ad8aa073dc83214c"
+    },
+    {
+      "path": "tests/detekt-baseline-C.log",
+      "size_bytes": 19865,
+      "sha256": "27969175289e478aea7f7a6bfc937e0b2c79191d22d539b732b4ea938ed5a7a1"
+    },
+    {
+      "path": "tests/detekt-current/core-full.xml",
+      "size_bytes": 67062,
+      "sha256": "80798800aab10ebe3bd89d6caf057bb1e3f2548a10fb55fc4cc7543692aea755"
+    },
+    {
+      "path": "tests/detekt-current/core-main.xml",
+      "size_bytes": 34692,
+      "sha256": "cc6fa04aa0243f9775df37ded09d746ade3a964c5580c929d49c0ce44f1d6dab"
+    },
+    {
+      "path": "tests/detekt-current/lwjgl3.xml",
+      "size_bytes": 995,
+      "sha256": "20324d75e4b422bd8afa6773d41fb0527e48ccdc95ef5c9f33984b19c1b05027"
+    },
+    {
+      "path": "tests/detekt-current/rendering.xml",
+      "size_bytes": 2020,
+      "sha256": "a3e41f45bf51d72104b2e73edbb30361ba396f0227a01b6344d2dd249d84c983"
+    },
+    {
+      "path": "tests/detekt-current/research.xml",
+      "size_bytes": 4424,
+      "sha256": "b07ce3c8af22005b4705ae83cf6ba3f5ef7475b6bea5e8ac0750f3da5e15918f"
+    },
+    {
+      "path": "tests/detekt-finding-identity-comparison.csv",
+      "size_bytes": 111688,
+      "sha256": "a23bc4b8c462664aa500e7b39a12d4dc2841c20758de6afb753146f72d02288e"
+    },
+    {
+      "path": "tests/detekt-finding-identity-summary.csv",
+      "size_bytes": 205,
+      "sha256": "cde7116b96cea97af4f6752e099e549bd30ac258437c3522b8cf3dc27307b150"
+    },
+    {
+      "path": "tests/functional-test-summary.csv",
+      "size_bytes": 457,
+      "sha256": "09bfd228f45cc59b15b3027e3e2020235b7a973513877362e9c084846fb27930"
+    },
+    {
+      "path": "tests/results/core/researchTest/TEST-com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest.xml",
+      "size_bytes": 2547,
+      "sha256": "73ad5ca907168a7a6bf27c3086a18de75c245e8702aaae09ef869fd111cafb20"
+    },
+    {
+      "path": "tests/results/core/researchTest/TEST-com.dungeonMaster.terrainresearch.RegionalLakeContractTest.xml",
+      "size_bytes": 9796,
+      "sha256": "807d11b52c6b526dacceaf569a8ba0f6db0c9b399808a7f9353cdd0b107c0bdc"
+    },
+    {
+      "path": "tests/results/core/researchTest/TEST-com.dungeonMaster.terrainresearch.ResearchArtifactExportTest.xml",
+      "size_bytes": 724,
+      "sha256": "943b35bf529772372bdc7350710ffe16c2225c85cd50dbe75fd468cfbfacfadc"
+    },
+    {
+      "path": "tests/results/core/researchTest/TEST-com.dungeonMaster.terrainresearch.TerrainNoiseResearchTest.xml",
+      "size_bytes": 1051,
+      "sha256": "acfa54625e7c0a7f37bc90ffaab3297618ece54d29744b29e56da86401ecea4a"
+    },
+    {
+      "path": "tests/results/core/researchTest/TEST-com.dungeonMaster.terrainresearch.TerrainResearchTest.xml",
+      "size_bytes": 2774,
+      "sha256": "6e3547359d47566ebb526b6ff550bb5e4828f6f9078b09c33b105a376b389b33"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.generation.ConservativeHydrologyTest.xml",
+      "size_bytes": 1204,
+      "sha256": "2af0f80805d4833ca3b99214d55f1c0e42ef9904352b7b8071dbb52f9f915b68"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.generation.ConservativeLakeSolverTest.xml",
+      "size_bytes": 2486,
+      "sha256": "a5e8647edf93321ac1e66f3842bfe2d74331bab0d2397038c6b5c73895e989b9"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.generation.GenerationBaselineTest.xml",
+      "size_bytes": 1385,
+      "sha256": "71944f21f9c2e196c9f14cb4121df4a7a2fbf04bb499a10e2ef4d0427107a8c1"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.generation.TerrainMaterialResolverTest.xml",
+      "size_bytes": 692,
+      "sha256": "d26039316de247ec212144d1d5348a1983abe151de45074cb258752413f78580"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.generation.WorldHydrologyTest.xml",
+      "size_bytes": 2503,
+      "sha256": "2169e0d6cef9869cbb5c11f189abc67297d3fa035eb78002a79564d4bbae9a5e"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest.xml",
+      "size_bytes": 2228,
+      "sha256": "b96cd33f7310031d8459f2376b490e385971358c002ac4667b7fd1cd0e2a32ca"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.ChunkStreamingTest.xml",
+      "size_bytes": 4831,
+      "sha256": "917fe744dca0529ece463ff74608a1e3b1ad5968924996e9bf2803efd84ed4c5"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest.xml",
+      "size_bytes": 1839,
+      "sha256": "7648444388df6f9963ece9d4fa26f1ee05386421c480dd7cc30eb15ea9af01e1"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.EffectiveHydrologyTest.xml",
+      "size_bytes": 2757,
+      "sha256": "6511fc44f97b3e24ef63bd6e4713f4e886d2be6adbbb0aa85eb6da55c6d50e7a"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest.xml",
+      "size_bytes": 2652,
+      "sha256": "f98019c813315b22d05f57a174c23fbec396ce0e07dbbe0976339b9daad09f56"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.GlobalHydrologyGraphTest.xml",
+      "size_bytes": 1330,
+      "sha256": "f991e268c1d8ebce4c1cbeb670e8014d94b16e8a940197fafedf7e2468a3e50c"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.HierarchyPhase3ATest.xml",
+      "size_bytes": 1778,
+      "sha256": "c3e1265ef665b5e1487952120ca93414284491b2bf1b49b0f567fa0935b66fd6"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.Phase2FSpatialTest.xml",
+      "size_bytes": 1485,
+      "sha256": "5fecf2f7f50124bfd012baaf42b28ff91382d58436aca62e4a59528d231a0689"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.Phase3A4d1AcceptanceTest.xml",
+      "size_bytes": 1496,
+      "sha256": "f903888fb021956de4a4619ee3946489796f4d28427057eb55ff99e001fe2186"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.RegionalConflictAwarePathSearchTest.xml",
+      "size_bytes": 897,
+      "sha256": "2c2b6bb3fafda3aaf27ffc6ac499a0f49ac964b2c478a1a3c091aba21fb80a40"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest.xml",
+      "size_bytes": 2323,
+      "sha256": "d466d7d73f13767de5e28c78a426e5d4f89f3254ec0d903a5c446c27b1a75adb"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest.xml",
+      "size_bytes": 3435,
+      "sha256": "c83933c29e1c69e726dea61aa846f790e6e2d3c991d5be0d2ebddde5dcef9815"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeGraphAssemblyTest.xml",
+      "size_bytes": 548,
+      "sha256": "5810f89c0c4c54eee873c308ebdfe6b3777bea0d8f0dce9762b16c0384a6bb42"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.RegionalQualificationTest.xml",
+      "size_bytes": 712,
+      "sha256": "04222198908c84b9e38d70b886558ca612321231b6f476ad18b414e86b33cf9e"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.RegionalRequestOrderVerificationTest.xml",
+      "size_bytes": 3536,
+      "sha256": "f88ba81a116656cca8a3bbf6723483a9e1539830f208405eff9f6004b08659d4"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.RegionalRiverMetricsTest.xml",
+      "size_bytes": 898,
+      "sha256": "3909a0a9d47e5de839b2a038d8a3bdd9ce51bbd6bb7043f3bae6cbd0b7665912"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.RegionalRouteEmbeddingTest.xml",
+      "size_bytes": 1262,
+      "sha256": "fd45816b866b31f73ae02fcc39f153b4ae900884771181a68a0b2970822a3488"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.RegionalRoutingWorkspaceTest.xml",
+      "size_bytes": 904,
+      "sha256": "00aef36f4a02a7a3e53d3f28c7030d5c06a72fe9241a7c198510f3eb7efcfe90"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.RegionalSnapshotAssemblerTest.xml",
+      "size_bytes": 535,
+      "sha256": "a6a566590bc844ecbb7f76c5613f6ba96e1ded61bbc5cfe7c5bfc109df5f76ba"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.RegionalSourceAllocationTest.xml",
+      "size_bytes": 542,
+      "sha256": "4dbe51fdaad36e6826228860ea8832838c274cc685a14aae33b9163a7ab91b07"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest.xml",
+      "size_bytes": 3359,
+      "sha256": "dc9c253da07594ce291c3d2e995820fb7cca672386223d656796413956b4d687"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.RegionalTransitPortRelocatorTest.xml",
+      "size_bytes": 746,
+      "sha256": "a406753e87f84f603dd6d22e3eed9c7fef221fc8bb5e4c63bead5d108664e3ac"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.RegionalWaterAccountingTest.xml",
+      "size_bytes": 518,
+      "sha256": "52723b408c907da1409d01603984aed5f576985b56100d7991a4db804ac06a29"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.ResolutionHydrologySyntheticTest.xml",
+      "size_bytes": 1104,
+      "sha256": "582d823b517795c875586a2c81bf8975f3b8dce76e36f81a841e47f04f61be9a"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.ResolutionResearchMathTest.xml",
+      "size_bytes": 1578,
+      "sha256": "1c79dd9215ba2c0342c104e4e0a7e60eb3e4de8697f01caa03b1f2156895077c"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.RuntimeRegionalTerrainProviderTest.xml",
+      "size_bytes": 954,
+      "sha256": "66e69cf3c024337522d42ab54d7df09820883bb756e04db1d111a48f1e8752d6"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.SpatialTerrainContractTest.xml",
+      "size_bytes": 3390,
+      "sha256": "4aebe5c8aa2e3f106d9c6e84f9ee4407bdc547f3d4145536f7d34dbdc41ecb41"
+    },
+    {
+      "path": "tests/results/core/test/TEST-com.dungeonMaster.terrainresearch.SpatialTransferProjectorTest.xml",
+      "size_bytes": 1668,
+      "sha256": "91381731f170428bbaf03506ac160ba124ee3de7b954bcd9074e109da1226d27"
+    },
+    {
+      "path": "tests/results/lwjgl3/test/TEST-com.dungeonMaster.lwjgl3.InterestPublicationTrackerTest.xml",
+      "size_bytes": 704,
+      "sha256": "7f122b3a8061c6827cd762d51c8c21e4b0951a568bafa957d36e0abe60c0435b"
+    },
+    {
+      "path": "tests/results/lwjgl3/test/TEST-com.dungeonMaster.lwjgl3.SpatialInterestControllerTest.xml",
+      "size_bytes": 1035,
+      "sha256": "420c5709c45842326be8736171624586d8b01f35a6121b067148b49f3be4705a"
+    },
+    {
+      "path": "tests/results/lwjgl3/test/TEST-com.dungeonMaster.lwjgl3.TerrainBufferUploadTest.xml",
+      "size_bytes": 1335,
+      "sha256": "84fcd1e51c24b12ea1d850f98cf05685d0a41c7df8dfb5e9044411be803d88c4"
+    },
+    {
+      "path": "tests/results/lwjgl3/test/TEST-com.dungeonMaster.lwjgl3.TerrainCameraPolicyTest.xml",
+      "size_bytes": 497,
+      "sha256": "237aa3fac0429dabc0aa3ef2c79650ee7b869ff1840b04957d9aa968691cea07"
+    },
+    {
+      "path": "tests/results/lwjgl3/test/TEST-com.dungeonMaster.lwjgl3.TerrainMeshLifecycleTest.xml",
+      "size_bytes": 1510,
+      "sha256": "f8cfbbc8de6dfa7704a41bf6c311040610998dd13b5a8fe89aec6d7722d0b8d3"
+    },
+    {
+      "path": "tests/results/lwjgl3/test/TEST-com.dungeonMaster.lwjgl3.TerrainViewerBootstrapTest.xml",
+      "size_bytes": 1384,
+      "sha256": "2ae2db88f81fd2a39c94d8cb74850545a45ca3702cd6c671b15401d5dbde9408"
+    },
+    {
+      "path": "tests/results/lwjgl3/test/TEST-com.dungeonMaster.lwjgl3.TerrainViewerCameraControllerTest.xml",
+      "size_bytes": 682,
+      "sha256": "5258ac30a5010878abda6dc453c5fe681c10348cbb1f36ec27614a3a639b583c"
+    },
+    {
+      "path": "tests/results/lwjgl3/test/TEST-com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitorTest.xml",
+      "size_bytes": 672,
+      "sha256": "73c330f30b95eb449631e9d6915d846534c3d907452b0dfaf2a4eb287baca6bd"
+    },
+    {
+      "path": "tests/results/rendering/test/TEST-com.dungeonMaster.generation.WorldDiagnosticsTest.xml",
+      "size_bytes": 798,
+      "sha256": "1e001095ea8a4edad9ca777758c89b05970b6cd04368d0fdd3e59fc6dab447f7"
+    },
+    {
+      "path": "tests/results/rendering/test/TEST-com.dungeonMaster.terrainresearch.CpuTerrainMeshSchedulerTest.xml",
+      "size_bytes": 1239,
+      "sha256": "8890a34d62be6147e7261cca0cfb0176517637dc4c1f261686bcf8bb41c12c69"
+    },
+    {
+      "path": "tests/results/rendering/test/TEST-com.dungeonMaster.terrainresearch.FairTerrainUploadQueueTest.xml",
+      "size_bytes": 710,
+      "sha256": "dc79af61e35f2543951b75f9b7facd584335329c77a5783527897cc7ce34a2ae"
+    },
+    {
+      "path": "tests/results/rendering/test/TEST-com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest.xml",
+      "size_bytes": 3005,
+      "sha256": "160085bc92267f9b537e86adef23f762a7ac9b9b155629d029a236520a9f9ed1"
+    },
+    {
+      "path": "tests/results/rendering/test/TEST-com.dungeonMaster.terrainresearch.TerrainMeshBuilderTest.xml",
+      "size_bytes": 1381,
+      "sha256": "d9b5ecda9023c927497dac08b8bf44d62d81a80fd1d3f09f4824d1e3bf3bb830"
+    },
+    {
+      "path": "tests/results/rendering/test/TEST-com.dungeonMaster.terrainresearch.TerrainShaderSourcesTest.xml",
+      "size_bytes": 527,
+      "sha256": "2e86fb0c7bf6205e51e6d56d6e0c7dabdafcefc67adad3ffad5e3a7f0c7615d6"
+    }
+  ],
+  "self_exclusion": [
+    "manifest.json",
+    "manifest.sha256"
+  ]
+}

@@ -1,0 +1,156 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-09T13:07:05Z
+exit=0
+
+$ uname -a
+Darwin MacBook-Pro.local 25.3.0 Darwin Kernel Version 25.3.0: Wed Jan 28 20:54:46 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T6000 x86_64
+exit=0
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.3.1
+ProductVersionExtra:	(a)
+BuildVersion:		25D771280a
+exit=0
+
+$ sysctl -n machdep.cpu.brand_string
+Apple M1 Pro
+exit=0
+
+$ sysctl -n hw.logicalcpu
+8
+exit=0
+
+$ sysctl -n hw.physicalcpu
+8
+exit=0
+
+$ sysctl -n hw.memsize
+17179869184
+exit=0
+
+$ sysctl vm.swapusage
+vm.swapusage: total = 9216.00M  used = 8556.38M  free = 659.62M  (encrypted)
+exit=0
+
+$ vm_stat
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                6003.
+Pages active:                            205539.
+Pages inactive:                          200313.
+Pages speculative:                         4628.
+Pages throttled:                              0.
+Pages wired down:                        141133.
+Pages purgeable:                            195.
+"Translation faults":                 833502959.
+Pages copy-on-write:                   24786796.
+Pages zero filled:                    183621674.
+Pages reactivated:                    155836159.
+Pages purged:                          10927771.
+File-backed pages:                       125296.
+Anonymous pages:                         285184.
+Pages stored in compressor:             2032693.
+Pages occupied by compressor:            451361.
+Decompressions:                       160333598.
+Compressions:                         177856879.
+Pageins:                               12028125.
+Pageouts:                                502583.
+Swapins:                                1888987.
+Swapouts:                               2598175.
+exit=0
+
+$ memory_pressure
+The system has 17179869184 (4194304 pages with a page size of 4096).
+
+Stats: 
+Pages free: 9733 
+Pages purgeable: 199 
+Pages purged: 10927771 
+
+Swap I/O:
+Swapins: 1888995 
+Swapouts: 2598175 
+
+Page Q counts:
+Pages active: 205622 
+Pages inactive: 200482 
+Pages speculative: 4628 
+Pages throttled: 0 
+Pages wired down: 141133 
+
+Compressor Stats:
+Pages used by compressor: 447434 
+Pages decompressed: 160333860 
+Pages compressed: 177856879 
+
+File I/O:
+Pageins: 12028125 
+Pageouts: 502583 
+
+System-wide memory free percentage: 41%
+exit=0
+
+$ pmset -g batt
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23593059)	100%; charged; 0:00 remaining present: true
+exit=0
+
+$ pmset -g custom
+Battery Power:
+ lowpowermode         0
+ Sleep On Power Button 1
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         90
+ womp                 0
+ networkoversleep     0
+ sleep                1
+ lessbright           1
+ disksleep            10
+AC Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         180
+ womp                 1
+ networkoversleep     0
+ sleep                0
+ disksleep            10
+exit=0
+
+$ pmset -g therm
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+exit=0
+
+$ sh -c ps -Ao pid,ppid,pcpu,pmem,state,comm | sort -k3nr | head -n 25
+39913  1354 396.5 10.0 Rs   /Users/redcollar/Library/Android/sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64-headless
+33283     1  84.4  6.4 Rs   /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+  422     1  39.9  0.3 Ss   /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+81250  5513  22.8  2.6 R    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper (Renderer).app/Contents/MacOS/Yandex Helper (Renderer)
+42393  1354  16.3  0.1 Ss   /usr/local/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python
+  416     1   9.2  0.0 Ss   /usr/libexec/corebrightnessd
+13809  5513   6.1  1.3 S    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper (Renderer).app/Contents/MacOS/Yandex Helper (Renderer)
+ 5513     1   5.4  1.7 R    /Applications/Yandex.app/Contents/MacOS/Yandex
+43938     1   5.0  0.1 R    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+42875 42863   4.7  0.5 Rs   /Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home/bin/java
+  993   971   4.3  0.3 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)
+  644     1   3.8  0.2 S    /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
+ 5536  5513   3.4  0.5 S    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper.app/Contents/MacOS/Yandex Helper
+43468 42875   2.9  0.3 S    /Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home/bin/java
+  886     1   2.3  0.0 Ss   /System/Library/PrivateFrameworks/AmbientDisplay.framework/Versions/A/XPCServices/com.apple.AmbientDisplayAgent.xpc/Contents/MacOS/com.apple.AmbientDisplayAgent
+ 1339   971   2.2  1.0 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+44722     1   1.9  0.1 Ss   /Applications/WireGuard.app/Contents/PlugIns/WireGuardNetworkExtension.appex/Contents/MacOS/WireGuardNetworkExtension
+33389     1   1.8  0.6 S    /Applications/PhpStorm.app/Contents/MacOS/phpstorm
+34639 33756   1.6  0.0 S+   php
+    1     0   1.5  0.1 Ss   /sbin/launchd
+ 5537  5513   1.5  0.4 S    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper.app/Contents/MacOS/Yandex Helper
+  535     1   1.4  0.2 Ss   /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN
+43655     1   1.3  0.2 Rs   /usr/sbin/spindump
+  414     1   1.2  0.0 Ss   /usr/sbin/notifyd
+ 1354  1337   1.2  0.9 S    /Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex
+exit=0

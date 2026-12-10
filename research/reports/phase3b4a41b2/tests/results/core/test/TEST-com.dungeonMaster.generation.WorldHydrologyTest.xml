@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.generation.WorldHydrologyTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-10T07:22:27.925Z" hostname="MacBook-Pro.local" time="0.492">
+  <properties/>
+  <testcase name="river paths follow drainage and discharge controls channel width()" classname="com.dungeonMaster.generation.WorldHydrologyTest" time="0.013"/>
+  <testcase name="hydrology invariants hold across two hundred deterministic seeds()" classname="com.dungeonMaster.generation.WorldHydrologyTest" time="0.393"/>
+  <testcase name="same seed reproduces model while different seeds change relief()" classname="com.dungeonMaster.generation.WorldHydrologyTest" time="0.016"/>
+  <testcase name="basin graph uses topological order for chains and merged tributaries()" classname="com.dungeonMaster.generation.WorldHydrologyTest" time="0.002"/>
+  <testcase name="basin graph rejects a directed cycle()" classname="com.dungeonMaster.generation.WorldHydrologyTest" time="0.002"/>
+  <testcase name="cascade router preserves signed water correction through dry basin chains and merges()" classname="com.dungeonMaster.generation.WorldHydrologyTest" time="0.002"/>
+  <testcase name="river width grows with accumulated discharge()" classname="com.dungeonMaster.generation.WorldHydrologyTest" time="0.0"/>
+  <testcase name="smoothed river geometry preserves endpoints and control anchors()" classname="com.dungeonMaster.generation.WorldHydrologyTest" time="0.006"/>
+  <testcase name="hypsometry converts storage and level monotonically()" classname="com.dungeonMaster.generation.WorldHydrologyTest" time="0.002"/>
+  <testcase name="drainage is adjacent acyclic and descends filled surface()" classname="com.dungeonMaster.generation.WorldHydrologyTest" time="0.008"/>
+  <testcase name="subtile lake mask preserves model lake IDs and all lake cell centers()" classname="com.dungeonMaster.generation.WorldHydrologyTest" time="0.033"/>
+  <testcase name="wet closed depression forms a lake below spill and dry depression stays dry()" classname="com.dungeonMaster.generation.WorldHydrologyTest" time="0.001"/>
+  <system-out><![CDATA[PROPERTY_SEEDS=200 meanDepressions=17.895 lakeCount=1094 lakeAreaMedian=5 lakeAreaMax=115 tinyLakePct=24.13162705667276 lakeVolumeMedianM3=3.29123876953125E9 lakeVolumeMaxM3=1.2459628759765625E11 worstEndorheicResidualRatio=0.07863133395629068 cascadeTransfers=594
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

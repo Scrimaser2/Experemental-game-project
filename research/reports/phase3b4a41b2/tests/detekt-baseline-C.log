@@ -1,0 +1,197 @@
+Initialized native services in: /Users/redcollar/.gradle/native
+Initialized jansi services in: /Users/redcollar/.gradle/native
+The current JVM process isn't compatible with build requirement. The maximum heap size is insufficient.
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home, JAVA_VERSION=23.0.2, JAVA_VENDOR=Amazon.com Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=23.0.2+7-FR, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=23.0.2+7-FR, VM_VENDOR=Amazon.com Inc., OS_ARCH=aarch64}
+Starting process 'Gradle build daemon'. Working directory: /Users/redcollar/.gradle/daemon/9.5.1 Command: /Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED -Xms512M -Xmx1G -Dfile.encoding=UTF-8 -Duser.country=RU -Duser.language=ru -Duser.variant -cp /Users/redcollar/.gradle/wrapper/dists/gradle-9.5.1-bin/iq79hdu3mqx29lgffhp8bfmx/gradle-9.5.1/lib/gradle-daemon-main-9.5.1.jar -javaagent:/Users/redcollar/.gradle/wrapper/dists/gradle-9.5.1-bin/iq79hdu3mqx29lgffhp8bfmx/gradle-9.5.1/lib/agents/gradle-instrumentation-agent-9.5.1.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.5.1
+Successfully started process 'Gradle build daemon'
+An attempt to start the daemon took 0.52 secs.
+The client will now receive all logging from the daemon (pid: 17305). The daemon log file: /Users/redcollar/.gradle/daemon/9.5.1/daemon-17305.out.log
+Daemon will be stopped at the end of the build 
+Using 8 worker leases.
+Operational build model parameters: {cachingModelBuilding=false, configurationCache=false, configurationCacheDisabledReason=null, configurationCacheParallelLoad=false, configurationCacheParallelStore=false, configureOnDemand=false, invalidateCoupledProjects=false, isolatedProjects=false, modelAsProjectDependency=false, modelBuilding=false, parallelModelBuilding=false, parallelProjectConfiguration=false, parallelProjectExecution=false, resilientModelBuilding=false}
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home, JAVA_VERSION=23.0.2, JAVA_VENDOR=Amazon.com Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=23.0.2+7-FR, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=23.0.2+7-FR, VM_VENDOR=Amazon.com Inc., OS_ARCH=aarch64}
+Watching the file system is configured to be enabled if available
+Now considering [/private/tmp/phase3b4a41b2-pipeline3/worktree-C] as hierarchies to watch
+File system watching is active
+Starting Build
+Resolved plugin [id: 'org.gradle.toolchains.foojay-resolver-convention', version: '1.0.0']
+Settings evaluated using settings file '/private/tmp/phase3b4a41b2-pipeline3/worktree-C/settings.gradle'.
+Projects loaded. Root project using build file '/private/tmp/phase3b4a41b2-pipeline3/worktree-C/build.gradle'.
+Included projects: [root project 'worktree-C', project ':android', project ':core', project ':lwjgl3', project ':rendering', project ':research']
+
+> Configure project :
+Evaluating root project 'worktree-C' using build file '/private/tmp/phase3b4a41b2-pipeline3/worktree-C/build.gradle'.
+Build b3f6d4c0-ed56-44b3-a3e0-c7795263d87c is started
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+
+> Configure project :android
+Evaluating project ':android' using build file '/private/tmp/phase3b4a41b2-pipeline3/worktree-C/android/build.gradle'.
+Using default execution profile
+Using Kotlin Gradle Plugin gradle813 variant
+
+> Configure project :core
+Evaluating project ':core' using build file '/private/tmp/phase3b4a41b2-pipeline3/worktree-C/core/build.gradle'.
+kotlin scripting plugin: created the scripting discovery configuration: researchKotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: researchTestKotlinScriptDef
+
+> Configure project :rendering
+Evaluating project ':rendering' using build file '/private/tmp/phase3b4a41b2-pipeline3/worktree-C/rendering/build.gradle'.
+
+> Configure project :lwjgl3
+Evaluating project ':lwjgl3' using build file '/private/tmp/phase3b4a41b2-pipeline3/worktree-C/lwjgl3/build.gradle'.
+Resolved plugin [id: 'application']
+
+> Configure project :research
+Evaluating project ':research' using build file '/private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/build.gradle'.
+All projects evaluated.
+Task path ':lwjgl3:detekt' matched project ':lwjgl3'
+Task name matched 'detekt'
+Task path ':rendering:detekt' matched project ':rendering'
+Task name matched 'detekt'
+Task path ':research:detekt' matched project ':research'
+Task name matched 'detekt'
+Selected primary task 'detekt' from project :lwjgl3
+Selected primary task 'detekt' from project :rendering
+Selected primary task 'detekt' from project :research
+Tasks to be executed: [task ':lwjgl3:detekt', task ':rendering:detekt', task ':research:detekt']
+Tasks that were excluded: []
+Resolve mutations for :lwjgl3:detekt (Thread[#73,Execution worker,5,main]) started.
+destroyer locations for task group 0 (Thread[#79,Execution worker Thread 7,5,main]) started.
+destroyer locations for task group 1 (Thread[#79,Execution worker Thread 7,5,main]) started.
+:lwjgl3:detekt (Thread[#73,Execution worker,5,main]) started.
+
+> Task :lwjgl3:detekt FAILED
+Caching disabled for task ':lwjgl3:detekt' because:
+  Build cache is disabled
+Task ':lwjgl3:detekt' is not up-to-date because:
+  No history is available.
+Executing detekt using DetektInvoker
+Successfully generated markdown at file:///private/tmp/phase3b4a41b2-pipeline3/worktree-C/lwjgl3/build/reports/detekt/detekt.md
+Successfully generated html at file:///private/tmp/phase3b4a41b2-pipeline3/worktree-C/lwjgl3/build/reports/detekt/detekt.html
+Successfully generated sarif at file:///private/tmp/phase3b4a41b2-pipeline3/worktree-C/lwjgl3/build/reports/detekt/detekt.sarif
+Successfully generated checkstyle at file:///private/tmp/phase3b4a41b2-pipeline3/worktree-C/lwjgl3/build/reports/detekt/detekt.xml
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/lwjgl3/src/main/kotlin/com/dungeonMaster/lwjgl3/StreamingDiagnosticLauncher.kt:106:18 The function render appears to be too complex based on Cyclomatic Complexity (complexity: 42). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/lwjgl3/src/main/kotlin/com/dungeonMaster/lwjgl3/StreamingDiagnosticLauncher.kt:106:18 The function render appears to be too complex based on Cognitive Complexity (complexity: 39). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/lwjgl3/src/main/kotlin/com/dungeonMaster/lwjgl3/StreamingDiagnosticLauncher.kt:106:18 The function render is too long (111). The maximum length is 50. [LongMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/lwjgl3/src/main/kotlin/com/dungeonMaster/lwjgl3/StreamingDiagnosticLauncher.kt:106:18 Function render is nested too deeply. [NestedBlockDepth]
+
+Resolve mutations for :rendering:detekt (Thread[#73,Execution worker,5,main]) started.
+:rendering:detekt (Thread[#73,Execution worker,5,main]) started.
+
+> Task :rendering:detekt FAILED
+Caching disabled for task ':rendering:detekt' because:
+  Build cache is disabled
+Task ':rendering:detekt' is not up-to-date because:
+  No history is available.
+Executing detekt using DetektInvoker
+Successfully generated markdown at file:///private/tmp/phase3b4a41b2-pipeline3/worktree-C/rendering/build/reports/detekt/detekt.md
+Successfully generated html at file:///private/tmp/phase3b4a41b2-pipeline3/worktree-C/rendering/build/reports/detekt/detekt.html
+Successfully generated sarif at file:///private/tmp/phase3b4a41b2-pipeline3/worktree-C/rendering/build/reports/detekt/detekt.sarif
+Successfully generated checkstyle at file:///private/tmp/phase3b4a41b2-pipeline3/worktree-C/rendering/build/reports/detekt/detekt.xml
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/rendering/src/main/kotlin/com/dungeonMaster/MenuScreen.kt:33:18 The function show appears to be too complex based on Cognitive Complexity (complexity: 17). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:108:17 The function drawTransitions appears to be too complex based on Cyclomatic Complexity (complexity: 26). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:26:18 The function resolvePixmap appears to be too complex based on Cognitive Complexity (complexity: 18). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:68:17 The function materialTile appears to be too complex based on Cognitive Complexity (complexity: 23). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:108:17 The function drawTransitions appears to be too complex based on Cognitive Complexity (complexity: 31). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:138:17 The function drawCoastlines appears to be too complex based on Cognitive Complexity (complexity: 20). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:138:17 Function drawCoastlines is nested too deeply. [NestedBlockDepth]
+
+Resolve mutations for :research:detekt (Thread[#73,Execution worker,5,main]) started.
+:research:detekt (Thread[#73,Execution worker,5,main]) started.
+
+> Task :research:detekt FAILED
+Caching disabled for task ':research:detekt' because:
+  Build cache is disabled
+Task ':research:detekt' is not up-to-date because:
+  No history is available.
+Executing detekt using DetektInvoker
+Successfully generated markdown at file:///private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/build/reports/detekt/detekt.md
+Successfully generated html at file:///private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/build/reports/detekt/detekt.html
+Successfully generated sarif at file:///private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/build/reports/detekt/detekt.sarif
+Successfully generated checkstyle at file:///private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/build/reports/detekt/detekt.xml
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:81:17 The function generate appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:235:17 The function baseTile appears to be too complex based on Cyclomatic Complexity (complexity: 20). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:325:17 The function addTerrainTexture appears to be too complex based on Cyclomatic Complexity (complexity: 34). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:403:17 The function featureTile appears to be too complex based on Cyclomatic Complexity (complexity: 28). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:509:17 The function transitionTile appears to be too complex based on Cyclomatic Complexity (complexity: 17). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:235:17 The function baseTile appears to be too complex based on Cognitive Complexity (complexity: 43). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:325:17 The function addTerrainTexture appears to be too complex based on Cognitive Complexity (complexity: 40). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:403:17 The function featureTile appears to be too complex based on Cognitive Complexity (complexity: 33). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:509:17 The function transitionTile appears to be too complex based on Cognitive Complexity (complexity: 46). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:403:17 The function featureTile is too long (65). The maximum length is 50. [LongMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:235:17 The function baseTile is too long (87). The maximum length is 50. [LongMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:325:17 The function addTerrainTexture is too long (67). The maximum length is 50. [LongMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:12:8 Class TerrainAtlasGenerator is too large. Consider splitting it into smaller pieces. [LargeClass]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:509:17 Function transitionTile is nested too deeply. [NestedBlockDepth]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:12:8 Object 'TerrainAtlasGenerator' with '27' functions detected. The maximum allowed functions per object is set to '20' [TooManyFunctions]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/generation/TerrainAssetDiagnostics.kt:13:20 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/generation/TerrainAssetDiagnostics.kt:62:17 The function measureMaterialStages appears to be too complex based on Cognitive Complexity (complexity: 16). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /private/tmp/phase3b4a41b2-pipeline3/worktree-C/research/src/main/kotlin/com/dungeonMaster/generation/TerrainAssetDiagnostics.kt:108:17 Function writeMaterialDiagnostics is nested too deeply. [NestedBlockDepth]
+
+Build b3f6d4c0-ed56-44b3-a3e0-c7795263d87c is closed
+
+[Incubating] Problems report is available at: file:///private/tmp/phase3b4a41b2-pipeline3/worktree-C/build/reports/problems/problems-report.html
+
+FAILURE: Build completed with 3 failures.
+
+1: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':lwjgl3:detekt'.
+> Analysis failed with 4 issues.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':rendering:detekt'.
+> Analysis failed with 7 issues.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+3: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':research:detekt'.
+> Analysis failed with 18 issues.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 7s
+3 actionable tasks: 3 executed
+Watched directory hierarchies: [/private/tmp/phase3b4a41b2-pipeline3/worktree-C]

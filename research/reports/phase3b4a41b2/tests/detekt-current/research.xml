@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="4.3">
+<file name="research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt">
+	<error line="81" column="17" severity="error" message="The function generate appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="235" column="17" severity="error" message="The function baseTile appears to be too complex based on Cyclomatic Complexity (complexity: 20). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="325" column="17" severity="error" message="The function addTerrainTexture appears to be too complex based on Cyclomatic Complexity (complexity: 34). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="403" column="17" severity="error" message="The function featureTile appears to be too complex based on Cyclomatic Complexity (complexity: 28). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="509" column="17" severity="error" message="The function transitionTile appears to be too complex based on Cyclomatic Complexity (complexity: 17). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="235" column="17" severity="error" message="The function baseTile appears to be too complex based on Cognitive Complexity (complexity: 43). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="325" column="17" severity="error" message="The function addTerrainTexture appears to be too complex based on Cognitive Complexity (complexity: 40). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="403" column="17" severity="error" message="The function featureTile appears to be too complex based on Cognitive Complexity (complexity: 33). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="509" column="17" severity="error" message="The function transitionTile appears to be too complex based on Cognitive Complexity (complexity: 46). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="325" column="17" severity="error" message="The function addTerrainTexture is too long (67). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="403" column="17" severity="error" message="The function featureTile is too long (65). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="235" column="17" severity="error" message="The function baseTile is too long (87). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="12" column="8" severity="error" message="Class TerrainAtlasGenerator is too large. Consider splitting it into smaller pieces." source="detekt.LargeClass" />
+	<error line="509" column="17" severity="error" message="Function transitionTile is nested too deeply." source="detekt.NestedBlockDepth" />
+	<error line="12" column="8" severity="error" message="Object &apos;TerrainAtlasGenerator&apos; with &apos;27&apos; functions detected. The maximum allowed functions per object is set to &apos;20&apos;" source="detekt.TooManyFunctions" />
+</file>
+<file name="research/src/main/kotlin/com/dungeonMaster/generation/TerrainAssetDiagnostics.kt">
+	<error line="13" column="20" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="62" column="17" severity="error" message="The function measureMaterialStages appears to be too complex based on Cognitive Complexity (complexity: 16). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="108" column="17" severity="error" message="Function writeMaterialDiagnostics is nested too deeply." source="detekt.NestedBlockDepth" />
+</file>
+</checkstyle>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalRouteEmbeddingTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-10T07:28:13.438Z" hostname="MacBook-Pro.local" time="0.055">
+  <properties/>
+  <testcase name="parent receiver route is embedded into mandatory child edges and terminal()" classname="com.dungeonMaster.terrainresearch.RegionalRouteEmbeddingTest" time="0.015"/>
+  <testcase name="incompatible parent receiver preserves its preexisting mandatory edge()" classname="com.dungeonMaster.terrainresearch.RegionalRouteEmbeddingTest" time="0.012"/>
+  <testcase name="route application leaves an incompatible mandatory edge unchanged on failure()" classname="com.dungeonMaster.terrainresearch.RegionalRouteEmbeddingTest" time="0.005"/>
+  <testcase name="route application preserves and extends a compatible mandatory edge()" classname="com.dungeonMaster.terrainresearch.RegionalRouteEmbeddingTest" time="0.003"/>
+  <testcase name="collapsed parent anchors connect through the first distinct child receiver()" classname="com.dungeonMaster.terrainresearch.RegionalRouteEmbeddingTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

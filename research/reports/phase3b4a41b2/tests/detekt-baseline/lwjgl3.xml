@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="4.3">
+<file name="lwjgl3/src/main/kotlin/com/dungeonMaster/lwjgl3/StreamingDiagnosticLauncher.kt">
+	<error line="106" column="18" severity="error" message="The function render appears to be too complex based on Cyclomatic Complexity (complexity: 42). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="106" column="18" severity="error" message="The function render appears to be too complex based on Cognitive Complexity (complexity: 39). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="106" column="18" severity="error" message="The function render is too long (111). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="106" column="18" severity="error" message="Function render is nested too deeply." source="detekt.NestedBlockDepth" />
+</file>
+</checkstyle>

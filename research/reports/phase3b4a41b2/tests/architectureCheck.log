@@ -1,0 +1,215 @@
+Initialized native services in: /Users/redcollar/.gradle/native
+Initialized jansi services in: /Users/redcollar/.gradle/native
+The current JVM process isn't compatible with build requirement. The maximum heap size is insufficient.
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Starting process 'command '/usr/libexec/java_home''. Working directory: /Users/redcollar/Desktop/rpg Command: /usr/libexec/java_home -V
+Successfully started process 'command '/usr/libexec/java_home''
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home, JAVA_VERSION=23.0.2, JAVA_VENDOR=Amazon.com Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=23.0.2+7-FR, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=23.0.2+7-FR, VM_VENDOR=Amazon.com Inc., OS_ARCH=aarch64}
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-11.0.27/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm1412487605620171173probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/ms-11.0.27/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm8655067379608452866probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm9704143679280838689probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-25.0.3/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm10846803256009167798probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/ms-25.0.3/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26/Contents/Home/bin/java''
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-25.0.3/Contents/Home/bin/java''
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-11.0.27/Contents/Home/bin/java''
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home/bin/java''
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26/Contents/Home, JAVA_VERSION=26, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=26+35-2893, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=26+35-2893, VM_VENDOR=Oracle Corporation, OS_ARCH=aarch64}
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-25.0.3/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/ms-25.0.3/Contents/Home, JAVA_VERSION=25.0.3, JAVA_VENDOR=Microsoft, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=25.0.3+9-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=25.0.3+9-LTS, VM_VENDOR=Microsoft, OS_ARCH=aarch64}
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm6556484765892494941probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home/bin/java''
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home, JAVA_VERSION=23.0.2, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=23.0.2+7, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=23.0.2+7, VM_VENDOR=Eclipse Adoptium, OS_ARCH=aarch64}
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-11.0.27/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/ms-11.0.27/Contents/Home, JAVA_VERSION=11.0.27, JAVA_VENDOR=Microsoft, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=11.0.27+6-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=11.0.27+6-LTS, VM_VENDOR=Microsoft, OS_ARCH=x86_64}
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-24/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm11129698044098547159probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-24/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-24/Contents/Home/bin/java''
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home, JAVA_VERSION=23.0.2, JAVA_VENDOR=Amazon.com Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=23.0.2+7-FR, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=23.0.2+7-FR, VM_VENDOR=Amazon.com Inc., OS_ARCH=x86_64}
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26.0.1/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm5658445847497098054probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26.0.1/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26.0.1/Contents/Home/bin/java''
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26.0.1/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26.0.1/Contents/Home, JAVA_VERSION=26.0.1, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=26.0.1+8-34, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=26.0.1+8-34, VM_VENDOR=Oracle Corporation, OS_ARCH=aarch64}
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-24/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-24/Contents/Home, JAVA_VERSION=24, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=24+36-3646, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=24+36-3646, VM_VENDOR=Oracle Corporation, OS_ARCH=x86_64}
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/loom-ea-25-loom+1-11/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm13925078532637566888probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/loom-ea-25-loom+1-11/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/loom-ea-25-loom+1-11/Contents/Home/bin/java''
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/loom-ea-25-loom+1-11/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/loom-ea-25-loom+1-11/Contents/Home, JAVA_VERSION=25-loom, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=25-loom+1-11, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=25-loom+1-11, VM_VENDOR=Oracle Corporation, OS_ARCH=aarch64}
+Starting process 'Gradle build daemon'. Working directory: /Users/redcollar/.gradle/daemon/9.5.1 Command: /Users/redcollar/.gradle/jdks/eclipse_adoptium-21-x86_64-os_x.2/jdk-21.0.6+7/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED -Xms512M -Xmx1G -Dfile.encoding=UTF-8 -Duser.country=RU -Duser.language=ru -Duser.variant -cp /Users/redcollar/.gradle/wrapper/dists/gradle-9.5.1-bin/iq79hdu3mqx29lgffhp8bfmx/gradle-9.5.1/lib/gradle-daemon-main-9.5.1.jar -javaagent:/Users/redcollar/.gradle/wrapper/dists/gradle-9.5.1-bin/iq79hdu3mqx29lgffhp8bfmx/gradle-9.5.1/lib/agents/gradle-instrumentation-agent-9.5.1.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.5.1
+Successfully started process 'Gradle build daemon'
+An attempt to start the daemon took 2.186 secs.
+The client will now receive all logging from the daemon (pid: 17666). The daemon log file: /Users/redcollar/.gradle/daemon/9.5.1/daemon-17666.out.log
+Daemon will be stopped at the end of the build 
+Using 8 worker leases.
+Operational build model parameters: {cachingModelBuilding=false, configurationCache=false, configurationCacheDisabledReason=null, configurationCacheParallelLoad=false, configurationCacheParallelStore=false, configureOnDemand=false, invalidateCoupledProjects=false, isolatedProjects=false, modelAsProjectDependency=false, modelBuilding=false, parallelModelBuilding=false, parallelProjectConfiguration=false, parallelProjectExecution=false, resilientModelBuilding=false}
+Received JVM installation metadata from '/Users/redcollar/.gradle/jdks/eclipse_adoptium-21-x86_64-os_x.2/jdk-21.0.6+7/Contents/Home': {JAVA_HOME=/Users/redcollar/.gradle/jdks/eclipse_adoptium-21-x86_64-os_x.2/jdk-21.0.6+7/Contents/Home, JAVA_VERSION=21.0.6, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=21.0.6+7-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=21.0.6+7-LTS, VM_VENDOR=Eclipse Adoptium, OS_ARCH=x86_64}
+Watching the file system is configured to be enabled if available
+Now considering [/Users/redcollar/Desktop/rpg] as hierarchies to watch
+File system watching is active
+Starting Build
+Resolved plugin [id: 'org.gradle.toolchains.foojay-resolver-convention', version: '1.0.0']
+Settings evaluated using settings file '/Users/redcollar/Desktop/rpg/settings.gradle'.
+Projects loaded. Root project using build file '/Users/redcollar/Desktop/rpg/build.gradle'.
+Included projects: [root project 'rpg', project ':android', project ':core', project ':lwjgl3', project ':rendering', project ':research']
+
+> Configure project :
+Evaluating root project 'rpg' using build file '/Users/redcollar/Desktop/rpg/build.gradle'.
+Build 848b5faa-ad77-42c7-8056-9e8f10648c65 is started
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+
+> Configure project :android
+Evaluating project ':android' using build file '/Users/redcollar/Desktop/rpg/android/build.gradle'.
+Using default execution profile
+Using Kotlin Gradle Plugin gradle813 variant
+
+> Configure project :core
+Evaluating project ':core' using build file '/Users/redcollar/Desktop/rpg/core/build.gradle'.
+kotlin scripting plugin: created the scripting discovery configuration: researchKotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: researchTestKotlinScriptDef
+
+> Configure project :rendering
+Evaluating project ':rendering' using build file '/Users/redcollar/Desktop/rpg/rendering/build.gradle'.
+
+> Configure project :lwjgl3
+Evaluating project ':lwjgl3' using build file '/Users/redcollar/Desktop/rpg/lwjgl3/build.gradle'.
+Resolved plugin [id: 'application']
+
+> Configure project :research
+Evaluating project ':research' using build file '/Users/redcollar/Desktop/rpg/research/build.gradle'.
+All projects evaluated.
+Task name matched 'architectureCheck'
+Selected primary task 'architectureCheck' from project :
+Tasks to be executed: [task ':core:checkKotlinGradlePluginConfigurationErrors', task ':core:compileKotlin', task ':core:generateEffectiveLombokConfig', task ':core:compileJava', task ':core:generateAssetList', task ':core:processResources', task ':core:classes', task ':core:compileResearchKotlin', task ':core:generateResearchEffectiveLombokConfig', task ':core:compileResearchJava', task ':core:processResearchResources', task ':core:researchClasses', task ':core:spatialStreamingArchitectureCheck', task ':architectureCheck']
+Tasks that were excluded: []
+Resolve mutations for :core:checkKotlinGradlePluginConfigurationErrors (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:checkKotlinGradlePluginConfigurationErrors (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':core:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :core:compileKotlin (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:compileKotlin (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:compileKotlin UP-TO-DATE
+Caching disabled for task ':core:compileKotlin' because:
+  Build cache is disabled
+Skipping task ':core:compileKotlin' as it is up-to-date.
+Resolve mutations for :core:generateEffectiveLombokConfig (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:generateEffectiveLombokConfig (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:generateEffectiveLombokConfig UP-TO-DATE
+Custom actions are attached to task ':core:generateEffectiveLombokConfig'.
+Caching disabled for task ':core:generateEffectiveLombokConfig' because:
+  Build cache is disabled
+Skipping task ':core:generateEffectiveLombokConfig' as it is up-to-date.
+Resolve mutations for :core:compileJava (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:compileJava (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:compileJava NO-SOURCE
+Skipping task ':core:compileJava' as it has no source files and no previous output files.
+Resolve mutations for :core:generateAssetList (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:generateAssetList (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:generateAssetList UP-TO-DATE
+Skipping task ':core:generateAssetList' as it has no actions.
+Resolve mutations for :core:processResources (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:processResources (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:processResources NO-SOURCE
+Skipping task ':core:processResources' as it has no source files and no previous output files.
+Resolve mutations for :core:classes (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:classes (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:classes UP-TO-DATE
+Skipping task ':core:classes' as it has no actions.
+Resolve mutations for :core:compileResearchKotlin (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:compileResearchKotlin (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:compileResearchKotlin UP-TO-DATE
+Caching disabled for task ':core:compileResearchKotlin' because:
+  Build cache is disabled
+Skipping task ':core:compileResearchKotlin' as it is up-to-date.
+Resolve mutations for :core:generateResearchEffectiveLombokConfig (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:generateResearchEffectiveLombokConfig (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:generateResearchEffectiveLombokConfig UP-TO-DATE
+Custom actions are attached to task ':core:generateResearchEffectiveLombokConfig'.
+Caching disabled for task ':core:generateResearchEffectiveLombokConfig' because:
+  Build cache is disabled
+Skipping task ':core:generateResearchEffectiveLombokConfig' as it is up-to-date.
+Resolve mutations for :core:compileResearchJava (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:compileResearchJava (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:compileResearchJava NO-SOURCE
+Skipping task ':core:compileResearchJava' as it has no source files and no previous output files.
+Resolve mutations for :core:processResearchResources (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:processResearchResources (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:processResearchResources NO-SOURCE
+Skipping task ':core:processResearchResources' as it has no source files and no previous output files.
+Resolve mutations for :core:researchClasses (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:researchClasses (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:researchClasses UP-TO-DATE
+Skipping task ':core:researchClasses' as it has no actions.
+Resolve mutations for :core:spatialStreamingArchitectureCheck (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:spatialStreamingArchitectureCheck (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:spatialStreamingArchitectureCheck
+Caching disabled for task ':core:spatialStreamingArchitectureCheck' because:
+  Build cache is disabled
+Task ':core:spatialStreamingArchitectureCheck' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+file or directory '/Users/redcollar/Desktop/rpg/core/build/classes/java/main', not found
+file or directory '/Users/redcollar/Desktop/rpg/core/build/classes/java/main', not found
+file or directory '/Users/redcollar/Desktop/rpg/core/build/classes/java/main', not found
+file or directory '/Users/redcollar/Desktop/rpg/core/build/classes/java/main', not found
+file or directory '/Users/redcollar/Desktop/rpg/core/build/classes/java/main', not found
+ARCH-SPATIAL regionalGeneration: routing result and snapshot assembly avoid workspace dependencies.
+Note: Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+ARCH-SPATIAL regionalGeneration: forbidden research dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: forbidden workspace publication dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: orchestration dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: forbidden logical cycle negative fixture detected.
+ARCH-SPATIAL spatial: analyzed 74 fully qualified production JVM classes.
+ARCH-SPATIAL streaming: analyzed 36 fully qualified production JVM classes.
+ARCH-SPATIAL regionalProvider: analyzed 2 fully qualified production JVM classes.
+ARCH-SPATIAL canonicalTerrain: analyzed 21 fully qualified production JVM classes.
+ARCH-SPATIAL regionalGeneration: analyzed 75 fully qualified production JVM classes.
+ARCH-SPATIAL: framework, renderer, and research dependency rules passed for discovered production scopes.
+Resolve mutations for :architectureCheck (Thread[#75,Execution worker Thread 3,5,main]) started.
+:architectureCheck (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :architectureCheck
+Caching disabled for task ':architectureCheck' because:
+  Build cache is disabled
+Task ':architectureCheck' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+ARCH-002/016/017: 97 core main+research source files and 674 compiled class files scanned; full resolved compile/runtime classpaths and JAR entries have no graphics dependencies.
+ARCH-019: direct and resolved project components on JVM and Android production compile/runtime classpaths match the declared module direction.
+ARCH-022: repository root entries match the layout policy.
+ARCH-001..025: per-rule status, executable evidence, and known gaps are recorded in docs/architecture/rule-matrix.md.
+Build 848b5faa-ad77-42c7-8056-9e8f10648c65 is closed
+
+[Incubating] Problems report is available at: file:///Users/redcollar/Desktop/rpg/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 39s
+6 actionable tasks: 2 executed, 4 up-to-date
+Watched directory hierarchies: [/Users/redcollar/Desktop/rpg]

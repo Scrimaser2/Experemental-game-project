@@ -1,0 +1,25 @@
+34751 34639 359.8  1.6 S+   05:32:19 /Users/redcollar/Desktop/filament-demo-shop/frankenphp
+65760 65742 230.3  1.6 Rs      00:01 /Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home/bin/java
+33283     1  20.9  6.4 Ss   05:33:29 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+ 4650     1  15.6  0.1 Rs   07:02:21 /System/Library/PrivateFrameworks/Ecosystem.framework/Support/ecosystemd
+65761  1354  11.9  0.5 Rs      00:01 php
+  993   971  11.3  0.4 S    07:03:25 /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)
+63534     1  10.8  0.1 Ss      05:37 /System/Library/PrivateFrameworks/EcosystemAnalytics.framework/Support/ecosystemanalyticsd
+  970     1   7.9  0.1 Rs   07:03:32 /usr/libexec/trustd
+  422     1   7.3  0.3 Ss   07:03:57 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 1354  1337   4.4  1.9 S    07:03:16 /Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex
+ 1339   971   2.1  3.5 S    07:03:17 /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+44722     1   1.9  0.1 Ss   04:00:45 /Applications/WireGuard.app/Contents/PlugIns/WireGuardNetworkExtension.appex/Contents/MacOS/WireGuardNetworkExtension
+33389     1   1.5  5.5 R    05:33:02 /Applications/PhpStorm.app/Contents/MacOS/phpstorm
+52475   971   1.5  0.4 S       15:44 /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+  725     1   1.4  0.3 S    07:03:52 /System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter
+45705   971   1.4  0.4 S       30:24 /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+46025   971   1.3  0.4 S       28:10 /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+65742 46948   1.3  0.7 S       00:02 /Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home/bin/java
+33244 33241   1.2  1.1 S    05:33:31 /Applications/Docker.app/Contents/MacOS/com.docker.backend
+  535     1   1.1  0.2 Ss   07:03:56 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN
+34639 33756   1.1  0.0 S+   05:32:27 php
+ 5377     1   0.9  0.1 Ss   06:57:40 /usr/libexec/PerfPowerServices
+ 5513     1   0.7  1.8 S    06:57:14 /Applications/Yandex.app/Contents/MacOS/Yandex
+  419     1   0.5  0.1 Ss   07:03:58 /System/Library/PrivateFrameworks/CoreAnalytics.framework/Support/analyticsd
+  597     1   0.5  0.3 Ss   07:03:55 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores

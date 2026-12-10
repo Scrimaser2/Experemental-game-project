@@ -1,0 +1,1486 @@
+Initialized native services in: /Users/redcollar/.gradle/native
+Initialized jansi services in: /Users/redcollar/.gradle/native
+The current JVM process isn't compatible with build requirement. The maximum heap size is insufficient.
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Starting process 'command '/usr/libexec/java_home''. Working directory: /Users/redcollar/Desktop/rpg Command: /usr/libexec/java_home -V
+Successfully started process 'command '/usr/libexec/java_home''
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm5471108906768099501probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26.0.1/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm1386754107251311111probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26.0.1/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-11.0.27/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm3138002372022904280probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/ms-11.0.27/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm7724665793859734533probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-24/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm5249708364680109833probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-24/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26.0.1/Contents/Home/bin/java''
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-24/Contents/Home/bin/java''
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home/bin/java''
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26/Contents/Home/bin/java''
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-11.0.27/Contents/Home/bin/java''
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26.0.1/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26.0.1/Contents/Home, JAVA_VERSION=26.0.1, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=26.0.1+8-34, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=26.0.1+8-34, VM_VENDOR=Oracle Corporation, OS_ARCH=aarch64}
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26/Contents/Home, JAVA_VERSION=26, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=26+35-2893, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=26+35-2893, VM_VENDOR=Oracle Corporation, OS_ARCH=aarch64}
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/loom-ea-25-loom+1-11/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm3390295541572391350probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/loom-ea-25-loom+1-11/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home, JAVA_VERSION=23.0.2, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=23.0.2+7, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=23.0.2+7, VM_VENDOR=Eclipse Adoptium, OS_ARCH=aarch64}
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/loom-ea-25-loom+1-11/Contents/Home/bin/java''
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/loom-ea-25-loom+1-11/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/loom-ea-25-loom+1-11/Contents/Home, JAVA_VERSION=25-loom, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=25-loom+1-11, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=25-loom+1-11, VM_VENDOR=Oracle Corporation, OS_ARCH=aarch64}
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-25.0.3/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm12418370583729747015probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/ms-25.0.3/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-25.0.3/Contents/Home/bin/java''
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-25.0.3/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/ms-25.0.3/Contents/Home, JAVA_VERSION=25.0.3, JAVA_VENDOR=Microsoft, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=25.0.3+9-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=25.0.3+9-LTS, VM_VENDOR=Microsoft, OS_ARCH=aarch64}
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-24/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-24/Contents/Home, JAVA_VERSION=24, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=24+36-3646, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=24+36-3646, VM_VENDOR=Oracle Corporation, OS_ARCH=x86_64}
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home, JAVA_VERSION=23.0.2, JAVA_VENDOR=Amazon.com Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=23.0.2+7-FR, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=23.0.2+7-FR, VM_VENDOR=Amazon.com Inc., OS_ARCH=aarch64}
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm16751131356437412604probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home/bin/java''
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-11.0.27/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/ms-11.0.27/Contents/Home, JAVA_VERSION=11.0.27, JAVA_VENDOR=Microsoft, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=11.0.27+6-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=11.0.27+6-LTS, VM_VENDOR=Microsoft, OS_ARCH=x86_64}
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home, JAVA_VERSION=23.0.2, JAVA_VENDOR=Amazon.com Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=23.0.2+7-FR, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=23.0.2+7-FR, VM_VENDOR=Amazon.com Inc., OS_ARCH=x86_64}
+Starting process 'Gradle build daemon'. Working directory: /Users/redcollar/.gradle/daemon/9.5.1 Command: /Users/redcollar/.gradle/jdks/eclipse_adoptium-21-x86_64-os_x.2/jdk-21.0.6+7/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED -Xms512M -Xmx1G -Dfile.encoding=UTF-8 -Duser.country=RU -Duser.language=ru -Duser.variant -cp /Users/redcollar/.gradle/wrapper/dists/gradle-9.5.1-bin/iq79hdu3mqx29lgffhp8bfmx/gradle-9.5.1/lib/gradle-daemon-main-9.5.1.jar -javaagent:/Users/redcollar/.gradle/wrapper/dists/gradle-9.5.1-bin/iq79hdu3mqx29lgffhp8bfmx/gradle-9.5.1/lib/agents/gradle-instrumentation-agent-9.5.1.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.5.1
+Successfully started process 'Gradle build daemon'
+An attempt to start the daemon took 2.174 secs.
+The client will now receive all logging from the daemon (pid: 17112). The daemon log file: /Users/redcollar/.gradle/daemon/9.5.1/daemon-17112.out.log
+Daemon will be stopped at the end of the build 
+Using 8 worker leases.
+Operational build model parameters: {cachingModelBuilding=false, configurationCache=false, configurationCacheDisabledReason=null, configurationCacheParallelLoad=false, configurationCacheParallelStore=false, configureOnDemand=false, invalidateCoupledProjects=false, isolatedProjects=false, modelAsProjectDependency=false, modelBuilding=false, parallelModelBuilding=false, parallelProjectConfiguration=false, parallelProjectExecution=false, resilientModelBuilding=false}
+Received JVM installation metadata from '/Users/redcollar/.gradle/jdks/eclipse_adoptium-21-x86_64-os_x.2/jdk-21.0.6+7/Contents/Home': {JAVA_HOME=/Users/redcollar/.gradle/jdks/eclipse_adoptium-21-x86_64-os_x.2/jdk-21.0.6+7/Contents/Home, JAVA_VERSION=21.0.6, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=21.0.6+7-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=21.0.6+7-LTS, VM_VENDOR=Eclipse Adoptium, OS_ARCH=x86_64}
+Watching the file system is configured to be enabled if available
+Now considering [/Users/redcollar/Desktop/rpg] as hierarchies to watch
+File system watching is active
+Starting Build
+Resolved plugin [id: 'org.gradle.toolchains.foojay-resolver-convention', version: '1.0.0']
+Settings evaluated using settings file '/Users/redcollar/Desktop/rpg/settings.gradle'.
+Projects loaded. Root project using build file '/Users/redcollar/Desktop/rpg/build.gradle'.
+Included projects: [root project 'rpg', project ':android', project ':core', project ':lwjgl3', project ':rendering', project ':research']
+
+> Configure project :
+Evaluating root project 'rpg' using build file '/Users/redcollar/Desktop/rpg/build.gradle'.
+Build 5166befc-b117-4acf-8dbb-e977bead3bc6 is started
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+
+> Configure project :android
+Evaluating project ':android' using build file '/Users/redcollar/Desktop/rpg/android/build.gradle'.
+Using default execution profile
+Using Kotlin Gradle Plugin gradle813 variant
+
+> Configure project :core
+Evaluating project ':core' using build file '/Users/redcollar/Desktop/rpg/core/build.gradle'.
+kotlin scripting plugin: created the scripting discovery configuration: researchKotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: researchTestKotlinScriptDef
+
+> Configure project :rendering
+Evaluating project ':rendering' using build file '/Users/redcollar/Desktop/rpg/rendering/build.gradle'.
+
+> Configure project :lwjgl3
+Evaluating project ':lwjgl3' using build file '/Users/redcollar/Desktop/rpg/lwjgl3/build.gradle'.
+Resolved plugin [id: 'application']
+
+> Configure project :research
+Evaluating project ':research' using build file '/Users/redcollar/Desktop/rpg/research/build.gradle'.
+All projects evaluated.
+Task name matched 'check'
+Selected primary task 'check' from project :
+Adding -Xuse-inline-scopes-numbers Kotlin compiler flag for task :android:compileDebugKotlin
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+Tasks to be executed: [task ':core:checkKotlinGradlePluginConfigurationErrors', task ':core:compileKotlin', task ':core:generateEffectiveLombokConfig', task ':core:compileJava', task ':core:generateAssetList', task ':core:processResources', task ':core:classes', task ':core:compileResearchKotlin', task ':core:generateResearchEffectiveLombokConfig', task ':core:compileResearchJava', task ':core:processResearchResources', task ':core:researchClasses', task ':core:spatialStreamingArchitectureCheck', task ':architectureCheck', task ':android:detekt', task ':rendering:checkKotlinGradlePluginConfigurationErrors', task ':rendering:compileKotlin', task ':rendering:generateEffectiveLombokConfig', task ':rendering:compileJava', task ':rendering:generateAssetList', task ':rendering:processResources', task ':rendering:classes', task ':rendering:jar', task ':core:jar', task ':android:checkKotlinGradlePluginConfigurationErrors', task ':android:preBuild', task ':android:preDebugBuild', task ':android:checkDebugAarMetadata', task ':android:generateDebugResValues', task ':android:mapDebugSourceSetPaths', task ':android:generateDebugResources', task ':android:mergeDebugResources', task ':android:packageDebugResources', task ':android:parseDebugLocalResources', task ':android:createDebugCompatibleScreenManifests', task ':android:extractDeepLinksDebug', task ':android:processDebugMainManifest', task ':android:processDebugManifest', task ':android:processDebugManifestForPackage', task ':android:processDebugResources', task ':android:compileDebugKotlin', task ':android:javaPreCompileDebug', task ':android:compileDebugJavaWithJavac', task ':android:bundleDebugClassesToCompileJar', task ':android:preDebugAndroidTestBuild', task ':android:generateDebugAndroidTestResValues', task ':android:generateDebugAndroidTestLintModel', task ':android:extractProguardFiles', task ':android:generateDebugLintReportModel', task ':android:preDebugUnitTestBuild', task ':android:generateDebugUnitTestLintModel', task ':android:lintAnalyzeDebug', task ':android:lintAnalyzeDebugAndroidTest', task ':android:lintAnalyzeDebugUnitTest', task ':android:lintReportDebug', task ':android:lintDebug', task ':android:lint', task ':android:bundleDebugClassesToRuntimeJar', task ':android:compileDebugUnitTestKotlin', task ':android:javaPreCompileDebugUnitTest', task ':android:compileDebugUnitTestJavaWithJavac', task ':android:processDebugJavaRes', task ':android:processDebugUnitTestJavaRes', task ':android:testDebugUnitTest', task ':android:buildKotlinToolingMetadata', task ':android:preReleaseBuild', task ':android:checkReleaseAarMetadata', task ':android:generateReleaseResValues', task ':android:mapReleaseSourceSetPaths', task ':android:generateReleaseResources', task ':android:mergeReleaseResources', task ':android:packageReleaseResources', task ':android:parseReleaseLocalResources', task ':android:createReleaseCompatibleScreenManifests', task ':android:extractDeepLinksRelease', task ':android:processReleaseMainManifest', task ':android:processReleaseManifest', task ':android:processReleaseManifestForPackage', task ':android:processReleaseResources', task ':android:compileReleaseKotlin', task ':android:javaPreCompileRelease', task ':android:compileReleaseJavaWithJavac', task ':android:bundleReleaseClassesToRuntimeJar', task ':android:bundleReleaseClassesToCompileJar', task ':android:compileReleaseUnitTestKotlin', task ':android:preReleaseUnitTestBuild', task ':android:javaPreCompileReleaseUnitTest', task ':android:compileReleaseUnitTestJavaWithJavac', task ':android:processReleaseJavaRes', task ':android:processReleaseUnitTestJavaRes', task ':android:testReleaseUnitTest', task ':android:test', task ':android:check', task ':core:detekt', task ':core:compileTestKotlin', task ':core:generateTestEffectiveLombokConfig', task ':core:compileTestJava', task ':core:processTestResources', task ':core:testClasses', task ':core:compileResearchTestKotlin', task ':core:generateResearchTestEffectiveLombokConfig', task ':core:compileResearchTestJava', task ':core:processResearchTestResources', task ':core:researchTestClasses', task ':core:researchTest', task ':core:test', task ':core:check', task ':lwjgl3:detekt', task ':lwjgl3:checkKotlinGradlePluginConfigurationErrors', task ':lwjgl3:compileKotlin', task ':lwjgl3:generateEffectiveLombokConfig', task ':lwjgl3:compileJava', task ':lwjgl3:generateAssetList', task ':lwjgl3:processResources', task ':lwjgl3:classes', task ':lwjgl3:jar', task ':lwjgl3:compileTestKotlin', task ':lwjgl3:generateTestEffectiveLombokConfig', task ':lwjgl3:compileTestJava', task ':lwjgl3:processTestResources', task ':lwjgl3:testClasses', task ':lwjgl3:terrainRendererArchitectureCheck', task ':lwjgl3:test', task ':lwjgl3:check', task ':rendering:detekt', task ':rendering:compileTestKotlin', task ':rendering:generateTestEffectiveLombokConfig', task ':rendering:compileTestJava', task ':rendering:processTestResources', task ':rendering:testClasses', task ':rendering:test', task ':rendering:check', task ':research:detekt', task ':research:checkKotlinGradlePluginConfigurationErrors', task ':research:compileKotlin', task ':research:generateEffectiveLombokConfig', task ':research:compileJava', task ':research:generateAssetList', task ':research:processResources', task ':research:classes', task ':research:jar', task ':research:compileTestKotlin', task ':research:generateTestEffectiveLombokConfig', task ':research:compileTestJava', task ':research:processTestResources', task ':research:testClasses', task ':research:test', task ':research:check']
+Tasks that were excluded: []
+work action Parameters of IdentityTransform (Thread[#73,Execution worker,5,main]) started.
+work action Parameters of IdentityTransform (Thread[#73,Execution worker,5,main]) started.
+Resolve mutations for :core:checkKotlinGradlePluginConfigurationErrors (Thread[#73,Execution worker,5,main]) started.
+:core:checkKotlinGradlePluginConfigurationErrors (Thread[#73,Execution worker,5,main]) started.
+
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':core:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :core:compileKotlin (Thread[#73,Execution worker,5,main]) started.
+:core:compileKotlin (Thread[#73,Execution worker,5,main]) started.
+
+> Task :core:compileKotlin UP-TO-DATE
+Caching disabled for task ':core:compileKotlin' because:
+  Build cache is disabled
+Skipping task ':core:compileKotlin' as it is up-to-date.
+Resolve mutations for :core:generateEffectiveLombokConfig (Thread[#73,Execution worker,5,main]) started.
+:core:generateEffectiveLombokConfig (Thread[#73,Execution worker,5,main]) started.
+
+> Task :core:generateEffectiveLombokConfig UP-TO-DATE
+Custom actions are attached to task ':core:generateEffectiveLombokConfig'.
+Caching disabled for task ':core:generateEffectiveLombokConfig' because:
+  Build cache is disabled
+Skipping task ':core:generateEffectiveLombokConfig' as it is up-to-date.
+Resolve mutations for :core:compileJava (Thread[#73,Execution worker,5,main]) started.
+:core:compileJava (Thread[#73,Execution worker,5,main]) started.
+
+> Task :core:compileJava NO-SOURCE
+Skipping task ':core:compileJava' as it has no source files and no previous output files.
+work action resolve main (project :core) (Thread[#73,Execution worker,5,main]) started.
+work action resolve main (project :core) (Thread[#73,Execution worker,5,main]) started.
+Resolve mutations for :core:generateAssetList (Thread[#73,Execution worker,5,main]) started.
+:core:generateAssetList (Thread[#73,Execution worker,5,main]) started.
+
+> Task :core:generateAssetList UP-TO-DATE
+Skipping task ':core:generateAssetList' as it has no actions.
+Resolve mutations for :core:processResources (Thread[#73,Execution worker,5,main]) started.
+:core:processResources (Thread[#73,Execution worker,5,main]) started.
+
+> Task :core:processResources NO-SOURCE
+Skipping task ':core:processResources' as it has no source files and no previous output files.
+Resolve mutations for :core:classes (Thread[#73,Execution worker,5,main]) started.
+:core:classes (Thread[#73,Execution worker,5,main]) started.
+
+> Task :core:classes UP-TO-DATE
+Skipping task ':core:classes' as it has no actions.
+Resolve mutations for :core:compileResearchKotlin (Thread[#73,Execution worker,5,main]) started.
+:core:compileResearchKotlin (Thread[#73,Execution worker,5,main]) started.
+
+> Task :core:compileResearchKotlin UP-TO-DATE
+Caching disabled for task ':core:compileResearchKotlin' because:
+  Build cache is disabled
+Skipping task ':core:compileResearchKotlin' as it is up-to-date.
+Resolve mutations for :core:generateResearchEffectiveLombokConfig (Thread[#73,Execution worker,5,main]) started.
+:core:generateResearchEffectiveLombokConfig (Thread[#73,Execution worker,5,main]) started.
+
+> Task :core:generateResearchEffectiveLombokConfig UP-TO-DATE
+Custom actions are attached to task ':core:generateResearchEffectiveLombokConfig'.
+Caching disabled for task ':core:generateResearchEffectiveLombokConfig' because:
+  Build cache is disabled
+Skipping task ':core:generateResearchEffectiveLombokConfig' as it is up-to-date.
+Resolve mutations for :core:compileResearchJava (Thread[#73,Execution worker,5,main]) started.
+:core:compileResearchJava (Thread[#73,Execution worker,5,main]) started.
+
+> Task :core:compileResearchJava NO-SOURCE
+Skipping task ':core:compileResearchJava' as it has no source files and no previous output files.
+Resolve mutations for :core:processResearchResources (Thread[#77,Execution worker Thread 5,5,main]) started.
+:core:processResearchResources (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :core:processResearchResources NO-SOURCE
+Skipping task ':core:processResearchResources' as it has no source files and no previous output files.
+Resolve mutations for :core:researchClasses (Thread[#77,Execution worker Thread 5,5,main]) started.
+:core:researchClasses (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :core:researchClasses UP-TO-DATE
+Skipping task ':core:researchClasses' as it has no actions.
+Resolve mutations for :core:spatialStreamingArchitectureCheck (Thread[#77,Execution worker Thread 5,5,main]) started.
+:core:spatialStreamingArchitectureCheck (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :core:spatialStreamingArchitectureCheck
+Caching disabled for task ':core:spatialStreamingArchitectureCheck' because:
+  Build cache is disabled
+Task ':core:spatialStreamingArchitectureCheck' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+file or directory '/Users/redcollar/Desktop/rpg/core/build/classes/java/main', not found
+file or directory '/Users/redcollar/Desktop/rpg/core/build/classes/java/main', not found
+file or directory '/Users/redcollar/Desktop/rpg/core/build/classes/java/main', not found
+file or directory '/Users/redcollar/Desktop/rpg/core/build/classes/java/main', not found
+file or directory '/Users/redcollar/Desktop/rpg/core/build/classes/java/main', not found
+ARCH-SPATIAL regionalGeneration: routing result and snapshot assembly avoid workspace dependencies.
+Note: Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+ARCH-SPATIAL regionalGeneration: forbidden research dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: forbidden workspace publication dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: orchestration dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: forbidden logical cycle negative fixture detected.
+ARCH-SPATIAL spatial: analyzed 74 fully qualified production JVM classes.
+ARCH-SPATIAL streaming: analyzed 36 fully qualified production JVM classes.
+ARCH-SPATIAL regionalProvider: analyzed 2 fully qualified production JVM classes.
+ARCH-SPATIAL canonicalTerrain: analyzed 21 fully qualified production JVM classes.
+ARCH-SPATIAL regionalGeneration: analyzed 75 fully qualified production JVM classes.
+ARCH-SPATIAL: framework, renderer, and research dependency rules passed for discovered production scopes.
+Resolve mutations for :architectureCheck (Thread[#77,Execution worker Thread 5,5,main]) started.
+:architectureCheck (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :architectureCheck
+Caching disabled for task ':architectureCheck' because:
+  Build cache is disabled
+Task ':architectureCheck' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+ARCH-002/016/017: 97 core main+research source files and 674 compiled class files scanned; full resolved compile/runtime classpaths and JAR entries have no graphics dependencies.
+ARCH-019: direct and resolved project components on JVM and Android production compile/runtime classpaths match the declared module direction.
+ARCH-022: repository root entries match the layout policy.
+ARCH-001..025: per-rule status, executable evidence, and known gaps are recorded in docs/architecture/rule-matrix.md.
+Resolve mutations for :android:detekt (Thread[#77,Execution worker Thread 5,5,main]) started.
+:android:detekt (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :android:detekt UP-TO-DATE
+Caching disabled for task ':android:detekt' because:
+  Build cache is disabled
+Skipping task ':android:detekt' as it is up-to-date.
+Resolve mutations for :rendering:checkKotlinGradlePluginConfigurationErrors (Thread[#77,Execution worker Thread 5,5,main]) started.
+:rendering:checkKotlinGradlePluginConfigurationErrors (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :rendering:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':rendering:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :rendering:compileKotlin (Thread[#77,Execution worker Thread 5,5,main]) started.
+:rendering:compileKotlin (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :rendering:compileKotlin UP-TO-DATE
+Caching disabled for task ':rendering:compileKotlin' because:
+  Build cache is disabled
+Skipping task ':rendering:compileKotlin' as it is up-to-date.
+Resolve mutations for :rendering:generateEffectiveLombokConfig (Thread[#77,Execution worker Thread 5,5,main]) started.
+:rendering:generateEffectiveLombokConfig (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :rendering:generateEffectiveLombokConfig UP-TO-DATE
+Custom actions are attached to task ':rendering:generateEffectiveLombokConfig'.
+Caching disabled for task ':rendering:generateEffectiveLombokConfig' because:
+  Build cache is disabled
+Skipping task ':rendering:generateEffectiveLombokConfig' as it is up-to-date.
+Resolve mutations for :rendering:compileJava (Thread[#77,Execution worker Thread 5,5,main]) started.
+:rendering:compileJava (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :rendering:compileJava NO-SOURCE
+Skipping task ':rendering:compileJava' as it has no source files and no previous output files.
+work action resolve main (project :rendering) (Thread[#77,Execution worker Thread 5,5,main]) started.
+work action resolve main (project :rendering) (Thread[#77,Execution worker Thread 5,5,main]) started.
+Resolve mutations for :rendering:generateAssetList (Thread[#77,Execution worker Thread 5,5,main]) started.
+:rendering:generateAssetList (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :rendering:generateAssetList UP-TO-DATE
+Skipping task ':rendering:generateAssetList' as it has no actions.
+Resolve mutations for :rendering:processResources (Thread[#77,Execution worker Thread 5,5,main]) started.
+:rendering:processResources (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :rendering:processResources UP-TO-DATE
+Caching disabled for task ':rendering:processResources' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':rendering:processResources' as it is up-to-date.
+Resolve mutations for :rendering:classes (Thread[#77,Execution worker Thread 5,5,main]) started.
+:rendering:classes (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :rendering:classes UP-TO-DATE
+Skipping task ':rendering:classes' as it has no actions.
+Resolve mutations for :rendering:jar (Thread[#77,Execution worker Thread 5,5,main]) started.
+:rendering:jar (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :rendering:jar UP-TO-DATE
+Caching disabled for task ':rendering:jar' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':rendering:jar' as it is up-to-date.
+work action resolve rendering-1.0.0.jar (project :rendering) (Thread[#77,Execution worker Thread 5,5,main]) started.
+Resolve mutations for :core:jar (Thread[#75,Execution worker Thread 3,5,main]) started.
+IdentityTransform (Thread[#76,Execution worker Thread 4,5,main]) started.
+IdentityTransform (Thread[#77,Execution worker Thread 5,5,main]) started.
+IdentityTransform (Thread[#79,Execution worker Thread 7,5,main]) started.
+:core:jar (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:jar UP-TO-DATE
+Caching disabled for task ':core:jar' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':core:jar' as it is up-to-date.
+Resolve mutations for :android:checkKotlinGradlePluginConfigurationErrors (Thread[#79,Execution worker Thread 7,5,main]) started.
+work action resolve core-1.0.0.jar (project :core) (Thread[#75,Execution worker Thread 3,5,main]) started.
+:android:checkKotlinGradlePluginConfigurationErrors (Thread[#79,Execution worker Thread 7,5,main]) started.
+IdentityTransform (Thread[#75,Execution worker Thread 3,5,main]) started.
+IdentityTransform (Thread[#76,Execution worker Thread 4,5,main]) started.
+IdentityTransform (Thread[#74,Execution worker Thread 2,5,main]) started.
+
+> Task :android:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':android:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :android:preBuild (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:preBuild (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:preBuild UP-TO-DATE
+Skipping task ':android:preBuild' as it has no actions.
+Resolve mutations for :android:preDebugBuild (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:preDebugBuild (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:preDebugBuild UP-TO-DATE
+Skipping task ':android:preDebugBuild' as it has no actions.
+Resolve mutations for :android:checkDebugAarMetadata (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:checkDebugAarMetadata (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:checkDebugAarMetadata UP-TO-DATE
+Caching disabled for task ':android:checkDebugAarMetadata' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:checkDebugAarMetadata' as it is up-to-date.
+Resolve mutations for :android:generateDebugResValues (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:generateDebugResValues (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:generateDebugResValues UP-TO-DATE
+Caching disabled for task ':android:generateDebugResValues' because:
+  Build cache is disabled
+Skipping task ':android:generateDebugResValues' as it is up-to-date.
+Resolve mutations for :android:mapDebugSourceSetPaths (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:mapDebugSourceSetPaths (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:mapDebugSourceSetPaths UP-TO-DATE
+Caching disabled for task ':android:mapDebugSourceSetPaths' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:mapDebugSourceSetPaths' as it is up-to-date.
+Resolve mutations for :android:generateDebugResources (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:generateDebugResources (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:generateDebugResources UP-TO-DATE
+Caching disabled for task ':android:generateDebugResources' because:
+  Build cache is disabled
+Skipping task ':android:generateDebugResources' as it is up-to-date.
+Resolve mutations for :android:mergeDebugResources (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:mergeDebugResources (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:mergeDebugResources UP-TO-DATE
+Caching disabled for task ':android:mergeDebugResources' because:
+  Build cache is disabled
+Skipping task ':android:mergeDebugResources' as it is up-to-date.
+Resolve mutations for :android:packageDebugResources (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:packageDebugResources (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:packageDebugResources UP-TO-DATE
+Caching disabled for task ':android:packageDebugResources' because:
+  Build cache is disabled
+Skipping task ':android:packageDebugResources' as it is up-to-date.
+Resolve mutations for :android:parseDebugLocalResources (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:parseDebugLocalResources (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:parseDebugLocalResources UP-TO-DATE
+Caching disabled for task ':android:parseDebugLocalResources' because:
+  Build cache is disabled
+Skipping task ':android:parseDebugLocalResources' as it is up-to-date.
+Resolve mutations for :android:createDebugCompatibleScreenManifests (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:createDebugCompatibleScreenManifests (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:createDebugCompatibleScreenManifests UP-TO-DATE
+Caching disabled for task ':android:createDebugCompatibleScreenManifests' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:createDebugCompatibleScreenManifests' as it is up-to-date.
+Resolve mutations for :android:extractDeepLinksDebug (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:extractDeepLinksDebug (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:extractDeepLinksDebug UP-TO-DATE
+Caching disabled for task ':android:extractDeepLinksDebug' because:
+  Build cache is disabled
+Skipping task ':android:extractDeepLinksDebug' as it is up-to-date.
+Resolve mutations for :android:processDebugMainManifest (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:processDebugMainManifest (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:processDebugMainManifest UP-TO-DATE
+Caching disabled for task ':android:processDebugMainManifest' because:
+  Build cache is disabled
+Skipping task ':android:processDebugMainManifest' as it is up-to-date.
+Resolve mutations for :android:processDebugManifest (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:processDebugManifest (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:processDebugManifest UP-TO-DATE
+Caching disabled for task ':android:processDebugManifest' because:
+  Build cache is disabled
+Skipping task ':android:processDebugManifest' as it is up-to-date.
+Resolve mutations for :android:processDebugManifestForPackage (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:processDebugManifestForPackage (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:processDebugManifestForPackage UP-TO-DATE
+Custom actions are attached to task ':android:processDebugManifestForPackage'.
+Caching disabled for task ':android:processDebugManifestForPackage' because:
+  Build cache is disabled
+Skipping task ':android:processDebugManifestForPackage' as it is up-to-date.
+Resolve mutations for :android:processDebugResources (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:processDebugResources (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:processDebugResources UP-TO-DATE
+Caching disabled for task ':android:processDebugResources' because:
+  Build cache is disabled
+Skipping task ':android:processDebugResources' as it is up-to-date.
+Resolve mutations for :android:compileDebugKotlin (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:compileDebugKotlin (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:compileDebugKotlin UP-TO-DATE
+Adding -Xuse-inline-scopes-numbers Kotlin compiler flag for task :android:compileDebugAndroidTestKotlin
+Caching disabled for task ':android:compileDebugKotlin' because:
+  Build cache is disabled
+Skipping task ':android:compileDebugKotlin' as it is up-to-date.
+Resolve mutations for :android:javaPreCompileDebug (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:javaPreCompileDebug (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:javaPreCompileDebug UP-TO-DATE
+Caching disabled for task ':android:javaPreCompileDebug' because:
+  Build cache is disabled
+Skipping task ':android:javaPreCompileDebug' as it is up-to-date.
+Resolve mutations for :android:compileDebugJavaWithJavac (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:compileDebugJavaWithJavac (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:compileDebugJavaWithJavac NO-SOURCE
+Skipping task ':android:compileDebugJavaWithJavac' as it has no source files and no previous output files.
+Resolve mutations for :android:bundleDebugClassesToCompileJar (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:bundleDebugClassesToCompileJar (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:bundleDebugClassesToCompileJar UP-TO-DATE
+Caching disabled for task ':android:bundleDebugClassesToCompileJar' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:bundleDebugClassesToCompileJar' as it is up-to-date.
+work action resolve classes.jar (project :android) (Thread[#79,Execution worker Thread 7,5,main]) started.
+work action resolve classes.jar (project :android) (Thread[#79,Execution worker Thread 7,5,main]) started.
+Resolve mutations for :android:preDebugAndroidTestBuild (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:preDebugAndroidTestBuild (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:preDebugAndroidTestBuild SKIPPED
+Skipping task ':android:preDebugAndroidTestBuild' as task onlyIf 'Task is enabled' is false.
+Resolve mutations for :android:generateDebugAndroidTestResValues (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:generateDebugAndroidTestResValues (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:generateDebugAndroidTestResValues UP-TO-DATE
+Caching disabled for task ':android:generateDebugAndroidTestResValues' because:
+  Build cache is disabled
+Skipping task ':android:generateDebugAndroidTestResValues' as it is up-to-date.
+Resolve mutations for :android:generateDebugAndroidTestLintModel (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:generateDebugAndroidTestLintModel (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:generateDebugAndroidTestLintModel UP-TO-DATE
+Caching disabled for task ':android:generateDebugAndroidTestLintModel' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:generateDebugAndroidTestLintModel' as it is up-to-date.
+Resolve mutations for :android:extractProguardFiles (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:extractProguardFiles (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:extractProguardFiles UP-TO-DATE
+Caching disabled for task ':android:extractProguardFiles' because:
+  Build cache is disabled
+  Fast task
+Skipping task ':android:extractProguardFiles' as it is up-to-date.
+Resolve mutations for :android:generateDebugLintReportModel (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:generateDebugLintReportModel (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:generateDebugLintReportModel UP-TO-DATE
+Caching disabled for task ':android:generateDebugLintReportModel' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:generateDebugLintReportModel' as it is up-to-date.
+Resolve mutations for :android:preDebugUnitTestBuild (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:preDebugUnitTestBuild (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:preDebugUnitTestBuild UP-TO-DATE
+Skipping task ':android:preDebugUnitTestBuild' as it has no actions.
+Resolve mutations for :android:generateDebugUnitTestLintModel (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:generateDebugUnitTestLintModel (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:generateDebugUnitTestLintModel UP-TO-DATE
+Caching disabled for task ':android:generateDebugUnitTestLintModel' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:generateDebugUnitTestLintModel' as it is up-to-date.
+Resolve mutations for :android:lintAnalyzeDebug (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:lintAnalyzeDebug (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:lintAnalyzeDebug UP-TO-DATE
+Caching disabled for task ':android:lintAnalyzeDebug' because:
+  Build cache is disabled
+Skipping task ':android:lintAnalyzeDebug' as it is up-to-date.
+Resolve mutations for :android:lintAnalyzeDebugAndroidTest (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:lintAnalyzeDebugAndroidTest (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:lintAnalyzeDebugAndroidTest UP-TO-DATE
+Caching disabled for task ':android:lintAnalyzeDebugAndroidTest' because:
+  Build cache is disabled
+Skipping task ':android:lintAnalyzeDebugAndroidTest' as it is up-to-date.
+Resolve mutations for :android:lintAnalyzeDebugUnitTest (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:lintAnalyzeDebugUnitTest (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:lintAnalyzeDebugUnitTest UP-TO-DATE
+Caching disabled for task ':android:lintAnalyzeDebugUnitTest' because:
+  Build cache is disabled
+Skipping task ':android:lintAnalyzeDebugUnitTest' as it is up-to-date.
+Resolve mutations for :android:lintReportDebug (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:lintReportDebug (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:lintReportDebug UP-TO-DATE
+Caching disabled for task ':android:lintReportDebug' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:lintReportDebug' as it is up-to-date.
+Resolve mutations for :android:lintDebug (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:lintDebug (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:lintDebug
+Caching disabled for task ':android:lintDebug' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Task ':android:lintDebug' is not up-to-date because:
+  Task.upToDateWhen is false.
+Resolve mutations for :android:lint (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:lint (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:lint
+Skipping task ':android:lint' as it has no actions.
+Resolve mutations for :android:bundleDebugClassesToRuntimeJar (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:bundleDebugClassesToRuntimeJar (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:bundleDebugClassesToRuntimeJar UP-TO-DATE
+Caching disabled for task ':android:bundleDebugClassesToRuntimeJar' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:bundleDebugClassesToRuntimeJar' as it is up-to-date.
+work action resolve classes.jar (project :android) (Thread[#79,Execution worker Thread 7,5,main]) started.
+Resolve mutations for :android:compileDebugUnitTestKotlin (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:compileDebugUnitTestKotlin (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:compileDebugUnitTestKotlin NO-SOURCE
+Skipping task ':android:compileDebugUnitTestKotlin' as it has no source files and no previous output files.
+Resolve mutations for :android:javaPreCompileDebugUnitTest (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:javaPreCompileDebugUnitTest (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:javaPreCompileDebugUnitTest UP-TO-DATE
+Caching disabled for task ':android:javaPreCompileDebugUnitTest' because:
+  Build cache is disabled
+Skipping task ':android:javaPreCompileDebugUnitTest' as it is up-to-date.
+Resolve mutations for :android:compileDebugUnitTestJavaWithJavac (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:compileDebugUnitTestJavaWithJavac (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:compileDebugUnitTestJavaWithJavac NO-SOURCE
+Skipping task ':android:compileDebugUnitTestJavaWithJavac' as it has no source files and no previous output files.
+Resolve mutations for :android:processDebugJavaRes (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:processDebugJavaRes (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :android:processDebugJavaRes UP-TO-DATE
+file or directory '/Users/redcollar/Desktop/rpg/android/src/main/resources', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/resources', not found
+Caching disabled for task ':android:processDebugJavaRes' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:processDebugJavaRes' as it is up-to-date.
+work action resolve out (project :android) (Thread[#79,Execution worker Thread 7,5,main]) started.
+Resolve mutations for :android:processDebugUnitTestJavaRes (Thread[#79,Execution worker Thread 7,5,main]) started.
+:android:processDebugUnitTestJavaRes (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:processDebugUnitTestJavaRes NO-SOURCE
+file or directory '/Users/redcollar/Desktop/rpg/android/src/test/resources', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/testDebug/resources', not found
+Skipping task ':android:processDebugUnitTestJavaRes' as it has no source files and no previous output files.
+Resolve mutations for :android:testDebugUnitTest (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:testDebugUnitTest (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:testDebugUnitTest NO-SOURCE
+Skipping task ':android:testDebugUnitTest' as it has no source files and no previous output files.
+Resolve mutations for :android:buildKotlinToolingMetadata (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:buildKotlinToolingMetadata (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:buildKotlinToolingMetadata UP-TO-DATE
+Caching disabled for task ':android:buildKotlinToolingMetadata' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:buildKotlinToolingMetadata' as it is up-to-date.
+Resolve mutations for :android:preReleaseBuild (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:preReleaseBuild (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:preReleaseBuild UP-TO-DATE
+Skipping task ':android:preReleaseBuild' as it has no actions.
+Resolve mutations for :android:checkReleaseAarMetadata (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:checkReleaseAarMetadata (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:checkReleaseAarMetadata UP-TO-DATE
+Caching disabled for task ':android:checkReleaseAarMetadata' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:checkReleaseAarMetadata' as it is up-to-date.
+Resolve mutations for :android:generateReleaseResValues (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:generateReleaseResValues (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:generateReleaseResValues UP-TO-DATE
+Caching disabled for task ':android:generateReleaseResValues' because:
+  Build cache is disabled
+Skipping task ':android:generateReleaseResValues' as it is up-to-date.
+Resolve mutations for :android:mapReleaseSourceSetPaths (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:mapReleaseSourceSetPaths (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:mapReleaseSourceSetPaths UP-TO-DATE
+Caching disabled for task ':android:mapReleaseSourceSetPaths' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:mapReleaseSourceSetPaths' as it is up-to-date.
+Resolve mutations for :android:generateReleaseResources (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:generateReleaseResources (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:generateReleaseResources UP-TO-DATE
+Caching disabled for task ':android:generateReleaseResources' because:
+  Build cache is disabled
+Skipping task ':android:generateReleaseResources' as it is up-to-date.
+Resolve mutations for :android:mergeReleaseResources (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:mergeReleaseResources (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:mergeReleaseResources UP-TO-DATE
+Caching disabled for task ':android:mergeReleaseResources' because:
+  Build cache is disabled
+Skipping task ':android:mergeReleaseResources' as it is up-to-date.
+Resolve mutations for :android:packageReleaseResources (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:packageReleaseResources (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:packageReleaseResources UP-TO-DATE
+Caching disabled for task ':android:packageReleaseResources' because:
+  Build cache is disabled
+Skipping task ':android:packageReleaseResources' as it is up-to-date.
+Resolve mutations for :android:parseReleaseLocalResources (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:parseReleaseLocalResources (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:parseReleaseLocalResources UP-TO-DATE
+Caching disabled for task ':android:parseReleaseLocalResources' because:
+  Build cache is disabled
+Skipping task ':android:parseReleaseLocalResources' as it is up-to-date.
+Resolve mutations for :android:createReleaseCompatibleScreenManifests (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:createReleaseCompatibleScreenManifests (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:createReleaseCompatibleScreenManifests UP-TO-DATE
+Caching disabled for task ':android:createReleaseCompatibleScreenManifests' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:createReleaseCompatibleScreenManifests' as it is up-to-date.
+Resolve mutations for :android:extractDeepLinksRelease (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:extractDeepLinksRelease (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:extractDeepLinksRelease UP-TO-DATE
+Caching disabled for task ':android:extractDeepLinksRelease' because:
+  Build cache is disabled
+Skipping task ':android:extractDeepLinksRelease' as it is up-to-date.
+Resolve mutations for :android:processReleaseMainManifest (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:processReleaseMainManifest (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:processReleaseMainManifest UP-TO-DATE
+Caching disabled for task ':android:processReleaseMainManifest' because:
+  Build cache is disabled
+Skipping task ':android:processReleaseMainManifest' as it is up-to-date.
+Resolve mutations for :android:processReleaseManifest (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:processReleaseManifest (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:processReleaseManifest UP-TO-DATE
+Caching disabled for task ':android:processReleaseManifest' because:
+  Build cache is disabled
+Skipping task ':android:processReleaseManifest' as it is up-to-date.
+Resolve mutations for :android:processReleaseManifestForPackage (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:processReleaseManifestForPackage (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:processReleaseManifestForPackage UP-TO-DATE
+Custom actions are attached to task ':android:processReleaseManifestForPackage'.
+Caching disabled for task ':android:processReleaseManifestForPackage' because:
+  Build cache is disabled
+Skipping task ':android:processReleaseManifestForPackage' as it is up-to-date.
+Resolve mutations for :android:processReleaseResources (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:processReleaseResources (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:processReleaseResources UP-TO-DATE
+Caching disabled for task ':android:processReleaseResources' because:
+  Build cache is disabled
+Skipping task ':android:processReleaseResources' as it is up-to-date.
+Resolve mutations for :android:compileReleaseKotlin (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:compileReleaseKotlin (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:compileReleaseKotlin UP-TO-DATE
+Caching disabled for task ':android:compileReleaseKotlin' because:
+  Build cache is disabled
+Skipping task ':android:compileReleaseKotlin' as it is up-to-date.
+Resolve mutations for :android:javaPreCompileRelease (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:javaPreCompileRelease (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:javaPreCompileRelease UP-TO-DATE
+Caching disabled for task ':android:javaPreCompileRelease' because:
+  Build cache is disabled
+Skipping task ':android:javaPreCompileRelease' as it is up-to-date.
+Resolve mutations for :android:compileReleaseJavaWithJavac (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:compileReleaseJavaWithJavac (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:compileReleaseJavaWithJavac NO-SOURCE
+Skipping task ':android:compileReleaseJavaWithJavac' as it has no source files and no previous output files.
+Resolve mutations for :android:bundleReleaseClassesToRuntimeJar (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:bundleReleaseClassesToRuntimeJar (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:bundleReleaseClassesToRuntimeJar UP-TO-DATE
+Caching disabled for task ':android:bundleReleaseClassesToRuntimeJar' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:bundleReleaseClassesToRuntimeJar' as it is up-to-date.
+work action resolve classes.jar (project :android) (Thread[#78,Execution worker Thread 6,5,main]) started.
+Resolve mutations for :android:bundleReleaseClassesToCompileJar (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:bundleReleaseClassesToCompileJar (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:bundleReleaseClassesToCompileJar UP-TO-DATE
+Caching disabled for task ':android:bundleReleaseClassesToCompileJar' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:bundleReleaseClassesToCompileJar' as it is up-to-date.
+work action resolve classes.jar (project :android) (Thread[#78,Execution worker Thread 6,5,main]) started.
+Resolve mutations for :android:compileReleaseUnitTestKotlin (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:compileReleaseUnitTestKotlin (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:compileReleaseUnitTestKotlin NO-SOURCE
+Skipping task ':android:compileReleaseUnitTestKotlin' as it has no source files and no previous output files.
+Resolve mutations for :android:preReleaseUnitTestBuild (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:preReleaseUnitTestBuild (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:preReleaseUnitTestBuild UP-TO-DATE
+Skipping task ':android:preReleaseUnitTestBuild' as it has no actions.
+Resolve mutations for :android:javaPreCompileReleaseUnitTest (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:javaPreCompileReleaseUnitTest (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:javaPreCompileReleaseUnitTest UP-TO-DATE
+Caching disabled for task ':android:javaPreCompileReleaseUnitTest' because:
+  Build cache is disabled
+Skipping task ':android:javaPreCompileReleaseUnitTest' as it is up-to-date.
+Resolve mutations for :android:compileReleaseUnitTestJavaWithJavac (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:compileReleaseUnitTestJavaWithJavac (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+Skipping task ':android:compileReleaseUnitTestJavaWithJavac' as it has no source files and no previous output files.
+Resolve mutations for :android:processReleaseJavaRes (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:processReleaseJavaRes (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:processReleaseJavaRes UP-TO-DATE
+file or directory '/Users/redcollar/Desktop/rpg/android/src/main/resources', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/release/resources', not found
+Caching disabled for task ':android:processReleaseJavaRes' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':android:processReleaseJavaRes' as it is up-to-date.
+work action resolve out (project :android) (Thread[#78,Execution worker Thread 6,5,main]) started.
+Resolve mutations for :android:processReleaseUnitTestJavaRes (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:processReleaseUnitTestJavaRes (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:processReleaseUnitTestJavaRes NO-SOURCE
+file or directory '/Users/redcollar/Desktop/rpg/android/src/test/resources', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/testRelease/resources', not found
+Skipping task ':android:processReleaseUnitTestJavaRes' as it has no source files and no previous output files.
+Resolve mutations for :android:testReleaseUnitTest (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:testReleaseUnitTest (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:testReleaseUnitTest NO-SOURCE
+Skipping task ':android:testReleaseUnitTest' as it has no source files and no previous output files.
+Resolve mutations for :android:test (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:test (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:test UP-TO-DATE
+Skipping task ':android:test' as it has no actions.
+Resolve mutations for :android:check (Thread[#78,Execution worker Thread 6,5,main]) started.
+:android:check (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :android:check
+Skipping task ':android:check' as it has no actions.
+Resolve mutations for :core:detekt (Thread[#78,Execution worker Thread 6,5,main]) started.
+:core:detekt (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :core:detekt
+Caching disabled for task ':core:detekt' because:
+  Build cache is disabled
+Task ':core:detekt' is not up-to-date because:
+  Task has failed previously.
+Executing detekt using DetektInvoker
+Successfully generated markdown at file:///Users/redcollar/Desktop/rpg/core/build/reports/detekt/detekt.md
+Successfully generated html at file:///Users/redcollar/Desktop/rpg/core/build/reports/detekt/detekt.html
+Successfully generated sarif at file:///Users/redcollar/Desktop/rpg/core/build/reports/detekt/detekt.sarif
+Successfully generated checkstyle at file:///Users/redcollar/Desktop/rpg/core/build/reports/detekt/detekt.xml
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/BiomeResolver.kt:20:9 The function resolve appears to be too complex based on Cyclomatic Complexity (complexity: 28). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/BiomeResolver.kt:20:9 The function resolve appears to be too complex based on Cognitive Complexity (complexity: 49). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/BiomeResolver.kt:20:9 Function resolve is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/ConservativeHydrologyResolver.kt:35:9 The function resolveTerrain appears to be too complex based on Cyclomatic Complexity (complexity: 96). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/ConservativeHydrologyResolver.kt:35:9 The function resolveTerrain appears to be too complex based on Cognitive Complexity (complexity: 203). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/ConservativeHydrologyResolver.kt:35:9 The function resolveTerrain is too long (227). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/ConservativeHydrologyResolver.kt:35:9 Function resolveTerrain is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/ConservativeLakeSolver.kt:54:9 The function solve appears to be too complex based on Cyclomatic Complexity (complexity: 20). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/ConservativeLakeSolver.kt:54:9 The function solve appears to be too complex based on Cognitive Complexity (complexity: 20). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/ConservativeLakeSolver.kt:54:9 The function solve is too long (67). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt:118:9 The function resolve appears to be too complex based on Cyclomatic Complexity (complexity: 41). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt:230:17 The function labelDepressions appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt:311:17 The function buildLakes appears to be too complex based on Cyclomatic Complexity (complexity: 35). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt:436:17 The function traceRiverNetwork appears to be too complex based on Cyclomatic Complexity (complexity: 33). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt:118:9 The function resolve appears to be too complex based on Cognitive Complexity (complexity: 59). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt:230:17 The function labelDepressions appears to be too complex based on Cognitive Complexity (complexity: 29). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt:265:17 The function buildBasins appears to be too complex based on Cognitive Complexity (complexity: 21). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt:311:17 The function buildLakes appears to be too complex based on Cognitive Complexity (complexity: 47). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt:436:17 The function traceRiverNetwork appears to be too complex based on Cognitive Complexity (complexity: 45). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt:118:9 The function resolve is too long (97). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt:311:17 The function buildLakes is too long (83). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt:100:17 Class HydrologyResolver is too large. Consider splitting it into smaller pieces. [LargeClass]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt:230:17 Function labelDepressions is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt:436:17 Function traceRiverNetwork is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/NoiseFields.kt:51:13 The function generate appears to be too complex based on Cyclomatic Complexity (complexity: 27). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/NoiseFields.kt:51:13 The function generate appears to be too complex based on Cognitive Complexity (complexity: 36). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/NoiseFields.kt:51:13 The function generate is too long (80). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/AdaptiveRegionalRefinement.kt:229:9 The function refine appears to be too complex based on Cyclomatic Complexity (complexity: 21). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/AdaptiveRegionalRefinement.kt:299:9 The function routeTypedConnector appears to be too complex based on Cyclomatic Complexity (complexity: 27). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/AdaptiveRegionalRefinement.kt:378:9 The function conditionRoutes appears to be too complex based on Cyclomatic Complexity (complexity: 17). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/AdaptiveRegionalRefinement.kt:299:9 The function routeTypedConnector appears to be too complex based on Cognitive Complexity (complexity: 28). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/AdaptiveRegionalRefinement.kt:378:9 The function conditionRoutes appears to be too complex based on Cognitive Complexity (complexity: 18). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/AdaptiveRegionalRefinement.kt:299:9 The function routeTypedConnector is too long (61). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConservativeRegionPartitioner.kt:297:9 The function contract appears to be too complex based on Cyclomatic Complexity (complexity: 26). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConservativeRegionPartitioner.kt:445:9 The function validatePhysicalTransfers appears to be too complex based on Cyclomatic Complexity (complexity: 17). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConservativeRegionPartitioner.kt:506:9 The function partition appears to be too complex based on Cyclomatic Complexity (complexity: 67). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConservativeRegionPartitioner.kt:708:18 The function canonicalCrossing appears to be too complex based on Cyclomatic Complexity (complexity: 19). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConservativeRegionPartitioner.kt:297:9 The function contract appears to be too complex based on Cognitive Complexity (complexity: 20). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConservativeRegionPartitioner.kt:445:9 The function validatePhysicalTransfers appears to be too complex based on Cognitive Complexity (complexity: 21). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConservativeRegionPartitioner.kt:506:9 The function partition appears to be too complex based on Cognitive Complexity (complexity: 58). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConservativeRegionPartitioner.kt:708:18 The function canonicalCrossing appears to be too complex based on Cognitive Complexity (complexity: 33). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConservativeRegionPartitioner.kt:297:9 The function contract is too long (100). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConservativeRegionPartitioner.kt:506:9 The function partition is too long (180). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConservativeRegionPartitioner.kt:409:8 Class ConservativeRegionPartitioner is too large. Consider splitting it into smaller pieces. [LargeClass]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConstrainedRegionalRouter.kt:44:17 The function findPath appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConstrainedRegionalRouter.kt:22:9 The function route appears to be too complex based on Cognitive Complexity (complexity: 17). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConstrainedRegionalRouter.kt:44:17 The function findPath appears to be too complex based on Cognitive Complexity (complexity: 26). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt:74:9 The function fromConservative appears to be too complex based on Cyclomatic Complexity (complexity: 129). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt:317:9 The function fromLegacy appears to be too complex based on Cyclomatic Complexity (complexity: 57). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt:459:18 The function validateSpatialPaths appears to be too complex based on Cyclomatic Complexity (complexity: 75). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt:582:9 The function validate appears to be too complex based on Cyclomatic Complexity (complexity: 68). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt:74:9 The function fromConservative appears to be too complex based on Cognitive Complexity (complexity: 176). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt:317:9 The function fromLegacy appears to be too complex based on Cognitive Complexity (complexity: 63). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt:459:18 The function validateSpatialPaths appears to be too complex based on Cognitive Complexity (complexity: 111). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt:582:9 The function validate appears to be too complex based on Cognitive Complexity (complexity: 61). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt:459:18 The function validateSpatialPaths is too long (122). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt:74:9 The function fromConservative is too long (241). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt:582:9 The function validate is too long (85). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt:317:9 The function fromLegacy is too long (134). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt:72:17 Class EffectiveHydrologyGraphBuilder is too large. Consider splitting it into smaller pieces. [LargeClass]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/GlobalHydrologyGraph.kt:133:9 The function from appears to be too complex based on Cyclomatic Complexity (complexity: 63). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/GlobalHydrologyGraph.kt:133:9 The function from appears to be too complex based on Cognitive Complexity (complexity: 62). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/GlobalHydrologyGraph.kt:133:9 The function from is too long (62). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/HierarchyPhase3A.kt:73:18 The function contract appears to be too complex based on Cyclomatic Complexity (complexity: 41). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/HierarchyPhase3A.kt:173:18 The function refine appears to be too complex based on Cyclomatic Complexity (complexity: 33). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/HierarchyPhase3A.kt:73:18 The function contract appears to be too complex based on Cognitive Complexity (complexity: 50). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/HierarchyPhase3A.kt:173:18 The function refine appears to be too complex based on Cognitive Complexity (complexity: 21). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/HierarchyPhase3A.kt:173:18 The function refine is too long (53). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/HierarchyPhase3A.kt:73:18 The function contract is too long (51). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalDrainageResolver.kt:37:9 The function resolve appears to be too complex based on Cyclomatic Complexity (complexity: 89). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalDrainageResolver.kt:256:18 The function boundedBreachConditioning appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalDrainageResolver.kt:37:9 The function resolve appears to be too complex based on Cognitive Complexity (complexity: 107). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalDrainageResolver.kt:256:18 The function boundedBreachConditioning appears to be too complex based on Cognitive Complexity (complexity: 25). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalDrainageResolver.kt:37:9 The function resolve is too long (135). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeFootprint.kt:38:9 The function refine appears to be too complex based on Cyclomatic Complexity (complexity: 28). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeFootprint.kt:38:9 The function refine appears to be too complex based on Cognitive Complexity (complexity: 34). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeFootprint.kt:38:9 The function refine is too long (65). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeGraph.kt:87:9 The function validate appears to be too complex based on Cyclomatic Complexity (complexity: 33). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeGraph.kt:87:9 The function validate appears to be too complex based on Cognitive Complexity (complexity: 41). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeGraph.kt:87:9 The function validate is too long (54). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeShoreline.kt:103:9 The function measureConnectedFlood appears to be too complex based on Cyclomatic Complexity (complexity: 23). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeShoreline.kt:172:9 The function selectDeepInterior appears to be too complex based on Cyclomatic Complexity (complexity: 36). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeShoreline.kt:308:9 The function validate appears to be too complex based on Cyclomatic Complexity (complexity: 66). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeShoreline.kt:463:9 The function rasterize appears to be too complex based on Cyclomatic Complexity (complexity: 58). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeShoreline.kt:103:9 The function measureConnectedFlood appears to be too complex based on Cognitive Complexity (complexity: 25). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeShoreline.kt:172:9 The function selectDeepInterior appears to be too complex based on Cognitive Complexity (complexity: 58). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeShoreline.kt:308:9 The function validate appears to be too complex based on Cognitive Complexity (complexity: 102). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeShoreline.kt:463:9 The function rasterize appears to be too complex based on Cognitive Complexity (complexity: 82). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeShoreline.kt:308:9 The function validate is too long (100). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeShoreline.kt:463:9 The function rasterize is too long (100). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeShoreline.kt:172:9 The function selectDeepInterior is too long (84). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeShoreline.kt:103:9 The function measureConnectedFlood is too long (57). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:150:18 The function generate appears to be too complex based on Cyclomatic Complexity (complexity: 303). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:1210:18 The function constrainedPath appears to be too complex based on Cyclomatic Complexity (complexity: 29). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:150:18 The function generate appears to be too complex based on Cognitive Complexity (complexity: 296). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:1210:18 The function constrainedPath appears to be too complex based on Cognitive Complexity (complexity: 43). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:150:18 The function generate is too long (963). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:146:8 Class RegionalTerrainGenerator is too large. Consider splitting it into smaller pieces. [LargeClass]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainSnapshot.kt:58:9 The function copyResult is too long (76). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/ConflictAwareRegionalRouter.kt:17:9 The function findPath appears to be too complex based on Cyclomatic Complexity (complexity: 44). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/ConflictAwareRegionalRouter.kt:77:9 The function findRoutes appears to be too complex based on Cyclomatic Complexity (complexity: 24). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/ConflictAwareRegionalRouter.kt:17:9 The function findPath appears to be too complex based on Cognitive Complexity (complexity: 55). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/ConflictAwareRegionalRouter.kt:77:9 The function findRoutes appears to be too complex based on Cognitive Complexity (complexity: 38). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrain/GameplayTerrainSurface.kt:158:18 The function sampleHeightGrid appears to be too complex based on Cognitive Complexity (complexity: 18). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/IndependentLakeWaterBalance.kt:44:9 The function reconstruct appears to be too complex based on Cyclomatic Complexity (complexity: 28). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/IndependentLakeWaterBalance.kt:44:9 The function reconstruct appears to be too complex based on Cognitive Complexity (complexity: 27). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/IndependentLakeWaterBalance.kt:44:9 The function reconstruct is too long (73). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/Phase2FSpatial.kt:130:9 The function shortestPath appears to be too complex based on Cyclomatic Complexity (complexity: 16). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/Phase2FSpatial.kt:145:9 The function traverse appears to be too complex based on Cyclomatic Complexity (complexity: 33). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/Phase2FSpatial.kt:69:9 The function components appears to be too complex based on Cognitive Complexity (complexity: 24). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/Phase2FSpatial.kt:130:9 The function shortestPath appears to be too complex based on Cognitive Complexity (complexity: 19). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/Phase2FSpatial.kt:145:9 The function traverse appears to be too complex based on Cognitive Complexity (complexity: 39). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/Phase2FSpatial.kt:69:9 Function components is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/RegionalRiverMetrics.kt:26:9 The function resolve appears to be too complex based on Cyclomatic Complexity (complexity: 33). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/RegionalRiverMetrics.kt:26:9 The function resolve appears to be too complex based on Cognitive Complexity (complexity: 38). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/RegionalRiverMetrics.kt:26:9 The function resolve is too long (65). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/HierarchyPhase3A.kt:26:20 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 19). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/HierarchyPhase3A.kt:26:20 The function main appears to be too complex based on Cognitive Complexity (complexity: 24). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/HierarchyPhase3A.kt:26:20 The function main is too long (103). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bRuntimeBenchmark.kt:91:9 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 33). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bRuntimeBenchmark.kt:91:9 The function main appears to be too complex based on Cognitive Complexity (complexity: 37). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bRuntimeBenchmark.kt:91:9 The function main is too long (226). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bRuntimeBenchmark.kt:39:8 Class Phase3A4bRuntimeBenchmark is too large. Consider splitting it into smaller pieces. [LargeClass]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowPerformanceResearch.kt:31:20 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 28). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowPerformanceResearch.kt:109:17 The function flatRank appears to be too complex based on Cyclomatic Complexity (complexity: 30). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowPerformanceResearch.kt:31:20 The function main appears to be too complex based on Cognitive Complexity (complexity: 47). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowPerformanceResearch.kt:109:17 The function flatRank appears to be too complex based on Cognitive Complexity (complexity: 45). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt:40:20 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 30). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt:239:17 The function emitConfig appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt:288:17 The function rankFromPhysicalSurface appears to be too complex based on Cyclomatic Complexity (complexity: 30). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt:374:17 The function renderDiagnostics appears to be too complex based on Cyclomatic Complexity (complexity: 47). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt:40:20 The function main appears to be too complex based on Cognitive Complexity (complexity: 37). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt:239:17 The function emitConfig appears to be too complex based on Cognitive Complexity (complexity: 18). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt:288:17 The function rankFromPhysicalSurface appears to be too complex based on Cognitive Complexity (complexity: 45). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt:374:17 The function renderDiagnostics appears to be too complex based on Cognitive Complexity (complexity: 57). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt:469:17 The function loadReferenceDinfAccumulations appears to be too complex based on Cognitive Complexity (complexity: 18). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt:40:20 The function main is too long (103). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt:374:17 The function renderDiagnostics is too long (65). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt:29:8 Class TerrainFlowResearch is too large. Consider splitting it into smaller pieces. [LargeClass]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt:40:20 Function main is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowResearch.kt:29:8 Object 'TerrainFlowResearch' with '29' functions detected. The maximum allowed functions per object is set to '20' [TooManyFunctions]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowScalingResearch.kt:70:17 The function flatRank appears to be too complex based on Cyclomatic Complexity (complexity: 28). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainFlowScalingResearch.kt:70:17 The function flatRank appears to be too complex based on Cognitive Complexity (complexity: 45). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A1.kt:15:20 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 76). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A1.kt:15:20 The function main appears to be too complex based on Cognitive Complexity (complexity: 137). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A1.kt:15:20 The function main is too long (169). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A1.kt:15:20 Function main is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A1bImplementation.kt:21:20 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 91). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A1bImplementation.kt:21:20 The function main appears to be too complex based on Cognitive Complexity (complexity: 64). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A1bImplementation.kt:21:20 The function main is too long (207). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2.kt:21:20 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 189). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2.kt:461:17 The function render appears to be too complex based on Cyclomatic Complexity (complexity: 37). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2.kt:605:17 The function renderStitched appears to be too complex based on Cyclomatic Complexity (complexity: 27). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2.kt:21:20 The function main appears to be too complex based on Cognitive Complexity (complexity: 252). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2.kt:461:17 The function render appears to be too complex based on Cognitive Complexity (complexity: 46). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2.kt:605:17 The function renderStitched appears to be too complex based on Cognitive Complexity (complexity: 46). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2.kt:461:17 The function render is too long (109). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2.kt:21:20 The function main is too long (369). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2.kt:20:8 Class TerrainHierarchyPhase3A2 is too large. Consider splitting it into smaller pieces. [LargeClass]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2.kt:21:20 Function main is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:105:20 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 533). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:1680:17 The function stitchLakeShoreline appears to be too complex based on Cyclomatic Complexity (complexity: 19). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:1733:18 The function hashResult appears to be too complex based on Cyclomatic Complexity (complexity: 46). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:1847:18 The function hashResultComponents appears to be too complex based on Cyclomatic Complexity (complexity: 56). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:2031:17 The function hashContract appears to be too complex based on Cyclomatic Complexity (complexity: 24). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:2137:17 The function writeL1LayerArtifacts appears to be too complex based on Cyclomatic Complexity (complexity: 44). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:105:20 The function main appears to be too complex based on Cognitive Complexity (complexity: 526). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:1680:17 The function stitchLakeShoreline appears to be too complex based on Cognitive Complexity (complexity: 17). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:2137:17 The function writeL1LayerArtifacts appears to be too complex based on Cognitive Complexity (complexity: 54). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:483:21 The function lakeScope is too long (53). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:2137:17 The function writeL1LayerArtifacts is too long (170). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:1733:18 The function hashResult is too long (111). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:1847:18 The function hashResultComponents is too long (139). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:541:21 The function independentlyMeasureLake is too long (73). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:105:20 The function main is too long (1220). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:2031:17 The function hashContract is too long (51). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:32:8 Class TerrainHierarchyPhase3A2bReplay is too large. Consider splitting it into smaller pieces. [LargeClass]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:105:20 Function main is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:2137:17 Function writeL1LayerArtifacts is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A4aOriginalStageCReplay.kt:28:20 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 46). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A4aOriginalStageCReplay.kt:28:20 The function main appears to be too complex based on Cognitive Complexity (complexity: 33). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A4aOriginalStageCReplay.kt:28:20 The function main is too long (109). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainNoiseResearch.kt:32:20 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 88). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainNoiseResearch.kt:32:20 The function main appears to be too complex based on Cognitive Complexity (complexity: 120). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainNoiseResearch.kt:214:17 The function writeDiagnostics appears to be too complex based on Cognitive Complexity (complexity: 28). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainNoiseResearch.kt:235:17 The function writeBaselineCompatibility appears to be too complex based on Cognitive Complexity (complexity: 16). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainNoiseResearch.kt:32:20 The function main is too long (168). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainNoiseResearch.kt:32:20 Function main is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2BCompatibilityResearch.kt:75:17 The function compareRows appears to be too complex based on Cognitive Complexity (complexity: 24). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:28:20 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 77). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:248:17 The function writeDiagnostics appears to be too complex based on Cyclomatic Complexity (complexity: 43). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:270:17 The function writeRouteMap appears to be too complex based on Cyclomatic Complexity (complexity: 16). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:331:17 The function distanceTransform appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:356:17 The function reportFrom appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:379:17 The function qualifyDecision appears to be too complex based on Cyclomatic Complexity (complexity: 36). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:28:20 The function main appears to be too complex based on Cognitive Complexity (complexity: 145). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:221:17 The function largestLandComponent appears to be too complex based on Cognitive Complexity (complexity: 27). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:223:17 The function routeGrid appears to be too complex based on Cognitive Complexity (complexity: 21). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:239:17 The function settlementMask appears to be too complex based on Cognitive Complexity (complexity: 20). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:248:17 The function writeDiagnostics appears to be too complex based on Cognitive Complexity (complexity: 31). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:270:17 The function writeRouteMap appears to be too complex based on Cognitive Complexity (complexity: 35). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:319:17 The function toleranceStats appears to be too complex based on Cognitive Complexity (complexity: 23). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:331:17 The function distanceTransform appears to be too complex based on Cognitive Complexity (complexity: 38). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:356:17 The function reportFrom appears to be too complex based on Cognitive Complexity (complexity: 28). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:379:17 The function qualifyDecision appears to be too complex based on Cognitive Complexity (complexity: 24). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:28:20 The function main is too long (175). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:20:8 Class TerrainPhase2FResearch is too large. Consider splitting it into smaller pieces. [LargeClass]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:28:20 Function main is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:221:17 Function largestLandComponent is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:223:17 Function routeGrid is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:239:17 Function settlementMask is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2FResearch.kt:20:8 Object 'TerrainPhase2FResearch' with '41' functions detected. The maximum allowed functions per object is set to '20' [TooManyFunctions]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainRegionalPartitionQualification.kt:24:20 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 32). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainRegionalPartitionQualification.kt:24:20 The function main appears to be too complex based on Cognitive Complexity (complexity: 41). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainRegionalPartitionQualification.kt:24:20 The function main is too long (132). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainRegionalPartitionQualification.kt:24:20 Function main is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:27:9 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 39). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:406:17 The function measure appears to be too complex based on Cyclomatic Complexity (complexity: 24). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:502:17 The function addSinuosityWindows appears to be too complex based on Cyclomatic Complexity (complexity: 19). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:601:17 The function directionRows appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:1267:17 The function renderDiagnostics appears to be too complex based on Cyclomatic Complexity (complexity: 22). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:27:9 The function main appears to be too complex based on Cognitive Complexity (complexity: 35). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:406:17 The function measure appears to be too complex based on Cognitive Complexity (complexity: 26). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:472:18 The function strahlerOrders appears to be too complex based on Cognitive Complexity (complexity: 22). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:502:17 The function addSinuosityWindows appears to be too complex based on Cognitive Complexity (complexity: 19). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:601:17 The function directionRows appears to be too complex based on Cognitive Complexity (complexity: 30). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:802:17 The function pairedRiverMetrics appears to be too complex based on Cognitive Complexity (complexity: 21). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:861:18 The function countSelfIntersections appears to be too complex based on Cognitive Complexity (complexity: 22). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:908:17 The function writePairedSummary appears to be too complex based on Cognitive Complexity (complexity: 16). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:1267:17 The function renderDiagnostics appears to be too complex based on Cognitive Complexity (complexity: 41). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:406:17 The function measure is too long (64). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:1042:17 The function report is too long (198). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:1267:17 The function renderDiagnostics is too long (107). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:601:17 The function directionRows is too long (52). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:27:9 The function main is too long (333). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:739:17 The function benchmark is too long (62). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:802:17 The function pairedRiverMetrics is too long (54). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:19:8 Class TerrainResearch is too large. Consider splitting it into smaller pieces. [LargeClass]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:601:17 Function directionRows is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearch.kt:19:8 Object 'TerrainResearch' with '33' functions detected. The maximum allowed functions per object is set to '20' [TooManyFunctions]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt:30:20 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 24). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt:111:17 The function measure appears to be too complex based on Cyclomatic Complexity (complexity: 84). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt:370:17 The function writeReport appears to be too complex based on Cyclomatic Complexity (complexity: 42). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt:444:17 The function renderComparisonPanels appears to be too complex based on Cyclomatic Complexity (complexity: 22). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt:30:20 The function main appears to be too complex based on Cognitive Complexity (complexity: 29). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt:111:17 The function measure appears to be too complex based on Cognitive Complexity (complexity: 119). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt:332:17 The function paired appears to be too complex based on Cognitive Complexity (complexity: 21). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt:370:17 The function writeReport appears to be too complex based on Cognitive Complexity (complexity: 28). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt:423:17 The function renderDiagnostics appears to be too complex based on Cognitive Complexity (complexity: 25). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt:444:17 The function renderComparisonPanels appears to be too complex based on Cognitive Complexity (complexity: 37). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt:111:17 The function measure is too long (191). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt:30:20 The function main is too long (72). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt:21:8 Class TerrainResolutionResearch is too large. Consider splitting it into smaller pieces. [LargeClass]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt:30:20 Function main is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt:111:17 Function measure is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResolutionResearch.kt:21:8 Object 'TerrainResolutionResearch' with '24' functions detected. The maximum allowed functions per object is set to '20' [TooManyFunctions]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainTopologyAudit.kt:23:20 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 121). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainTopologyAudit.kt:255:17 The function drawDiagnosticPanel appears to be too complex based on Cyclomatic Complexity (complexity: 53). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainTopologyAudit.kt:23:20 The function main appears to be too complex based on Cognitive Complexity (complexity: 164). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainTopologyAudit.kt:255:17 The function drawDiagnosticPanel appears to be too complex based on Cognitive Complexity (complexity: 59). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainTopologyAudit.kt:255:17 The function drawDiagnosticPanel is too long (59). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainTopologyAudit.kt:23:20 The function main is too long (189). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainTopologyAudit.kt:22:8 Class TerrainTopologyAudit is too large. Consider splitting it into smaller pieces. [LargeClass]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainTopologyAudit.kt:23:20 Function main is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/flow/DInfinityFlowRouter.kt:92:9 The function route appears to be too complex based on Cyclomatic Complexity (complexity: 37). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/flow/DInfinityFlowRouter.kt:184:9 The function accumulate appears to be too complex based on Cyclomatic Complexity (complexity: 22). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/flow/DInfinityFlowRouter.kt:92:9 The function route appears to be too complex based on Cognitive Complexity (complexity: 69). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/flow/DInfinityFlowRouter.kt:184:9 The function accumulate appears to be too complex based on Cognitive Complexity (complexity: 30). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/flow/DInfinityFlowRouter.kt:92:9 The function route is too long (81). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/flow/DInfinityFlowRouter.kt:92:9 Function route is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/flow/DInfinityReferenceRouter.kt:18:9 The function route appears to be too complex based on Cyclomatic Complexity (complexity: 29). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/flow/DInfinityReferenceRouter.kt:18:9 The function route appears to be too complex based on Cognitive Complexity (complexity: 47). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+
+
+> Task :core:detekt FAILED
+Resolve mutations for :core:compileTestKotlin (Thread[#78,Execution worker Thread 6,5,main]) started.
+:core:compileTestKotlin (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :core:compileTestKotlin UP-TO-DATE
+Caching disabled for task ':core:compileTestKotlin' because:
+  Build cache is disabled
+Skipping task ':core:compileTestKotlin' as it is up-to-date.
+Resolve mutations for :core:generateTestEffectiveLombokConfig (Thread[#78,Execution worker Thread 6,5,main]) started.
+:core:generateTestEffectiveLombokConfig (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :core:generateTestEffectiveLombokConfig UP-TO-DATE
+Custom actions are attached to task ':core:generateTestEffectiveLombokConfig'.
+Caching disabled for task ':core:generateTestEffectiveLombokConfig' because:
+  Build cache is disabled
+Skipping task ':core:generateTestEffectiveLombokConfig' as it is up-to-date.
+Resolve mutations for :core:compileTestJava (Thread[#78,Execution worker Thread 6,5,main]) started.
+:core:compileTestJava (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :core:compileTestJava NO-SOURCE
+Skipping task ':core:compileTestJava' as it has no source files and no previous output files.
+Resolve mutations for :core:processTestResources (Thread[#78,Execution worker Thread 6,5,main]) started.
+:core:processTestResources (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :core:processTestResources NO-SOURCE
+Skipping task ':core:processTestResources' as it has no source files and no previous output files.
+Resolve mutations for :core:testClasses (Thread[#78,Execution worker Thread 6,5,main]) started.
+:core:testClasses (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :core:testClasses UP-TO-DATE
+Skipping task ':core:testClasses' as it has no actions.
+Resolve mutations for :core:compileResearchTestKotlin (Thread[#78,Execution worker Thread 6,5,main]) started.
+:core:compileResearchTestKotlin (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :core:compileResearchTestKotlin UP-TO-DATE
+Caching disabled for task ':core:compileResearchTestKotlin' because:
+  Build cache is disabled
+Skipping task ':core:compileResearchTestKotlin' as it is up-to-date.
+Resolve mutations for :core:generateResearchTestEffectiveLombokConfig (Thread[#78,Execution worker Thread 6,5,main]) started.
+:core:generateResearchTestEffectiveLombokConfig (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :core:generateResearchTestEffectiveLombokConfig UP-TO-DATE
+Custom actions are attached to task ':core:generateResearchTestEffectiveLombokConfig'.
+Caching disabled for task ':core:generateResearchTestEffectiveLombokConfig' because:
+  Build cache is disabled
+Skipping task ':core:generateResearchTestEffectiveLombokConfig' as it is up-to-date.
+Resolve mutations for :core:compileResearchTestJava (Thread[#78,Execution worker Thread 6,5,main]) started.
+:core:compileResearchTestJava (Thread[#78,Execution worker Thread 6,5,main]) started.
+
+> Task :core:compileResearchTestJava NO-SOURCE
+Skipping task ':core:compileResearchTestJava' as it has no source files and no previous output files.
+Resolve mutations for :core:processResearchTestResources (Thread[#78,Execution worker Thread 6,5,main]) started.
+:core:processResearchTestResources (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:processResearchTestResources NO-SOURCE
+Skipping task ':core:processResearchTestResources' as it has no source files and no previous output files.
+Resolve mutations for :core:researchTestClasses (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:researchTestClasses (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:researchTestClasses UP-TO-DATE
+Skipping task ':core:researchTestClasses' as it has no actions.
+Resolve mutations for :core:researchTest (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:researchTest (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:researchTest UP-TO-DATE
+Caching disabled for task ':core:researchTest' because:
+  Build cache is disabled
+Skipping task ':core:researchTest' as it is up-to-date.
+Resolve mutations for :core:test (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:test (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:test UP-TO-DATE
+Caching disabled for task ':core:test' because:
+  Build cache is disabled
+Skipping task ':core:test' as it is up-to-date.
+Resolve mutations for :lwjgl3:detekt (Thread[#75,Execution worker Thread 3,5,main]) started.
+:lwjgl3:detekt (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :lwjgl3:detekt FAILED
+Caching disabled for task ':lwjgl3:detekt' because:
+  Build cache is disabled
+Task ':lwjgl3:detekt' is not up-to-date because:
+  Task has failed previously.
+Executing detekt using DetektInvoker
+Successfully generated markdown at file:///Users/redcollar/Desktop/rpg/lwjgl3/build/reports/detekt/detekt.md
+Successfully generated html at file:///Users/redcollar/Desktop/rpg/lwjgl3/build/reports/detekt/detekt.html
+Successfully generated sarif at file:///Users/redcollar/Desktop/rpg/lwjgl3/build/reports/detekt/detekt.sarif
+Successfully generated checkstyle at file:///Users/redcollar/Desktop/rpg/lwjgl3/build/reports/detekt/detekt.xml
+e: /Users/redcollar/Desktop/rpg/lwjgl3/src/main/kotlin/com/dungeonMaster/lwjgl3/StreamingDiagnosticLauncher.kt:106:18 The function render appears to be too complex based on Cyclomatic Complexity (complexity: 42). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/lwjgl3/src/main/kotlin/com/dungeonMaster/lwjgl3/StreamingDiagnosticLauncher.kt:106:18 The function render appears to be too complex based on Cognitive Complexity (complexity: 39). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/lwjgl3/src/main/kotlin/com/dungeonMaster/lwjgl3/StreamingDiagnosticLauncher.kt:106:18 The function render is too long (111). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/lwjgl3/src/main/kotlin/com/dungeonMaster/lwjgl3/StreamingDiagnosticLauncher.kt:106:18 Function render is nested too deeply. [NestedBlockDepth]
+
+Resolve mutations for :lwjgl3:checkKotlinGradlePluginConfigurationErrors (Thread[#75,Execution worker Thread 3,5,main]) started.
+:lwjgl3:checkKotlinGradlePluginConfigurationErrors (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :lwjgl3:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':lwjgl3:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :lwjgl3:compileKotlin (Thread[#75,Execution worker Thread 3,5,main]) started.
+:lwjgl3:compileKotlin (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :lwjgl3:compileKotlin UP-TO-DATE
+Caching disabled for task ':lwjgl3:compileKotlin' because:
+  Build cache is disabled
+Skipping task ':lwjgl3:compileKotlin' as it is up-to-date.
+Resolve mutations for :lwjgl3:generateEffectiveLombokConfig (Thread[#75,Execution worker Thread 3,5,main]) started.
+:lwjgl3:generateEffectiveLombokConfig (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :lwjgl3:generateEffectiveLombokConfig UP-TO-DATE
+Custom actions are attached to task ':lwjgl3:generateEffectiveLombokConfig'.
+Caching disabled for task ':lwjgl3:generateEffectiveLombokConfig' because:
+  Build cache is disabled
+Skipping task ':lwjgl3:generateEffectiveLombokConfig' as it is up-to-date.
+Resolve mutations for :lwjgl3:compileJava (Thread[#75,Execution worker Thread 3,5,main]) started.
+:lwjgl3:compileJava (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :lwjgl3:compileJava UP-TO-DATE
+Caching disabled for task ':lwjgl3:compileJava' because:
+  Build cache is disabled
+Skipping task ':lwjgl3:compileJava' as it is up-to-date.
+No compile result for :lwjgl3:compileJava
+No compile result for :lwjgl3:compileJava
+Resolve mutations for :lwjgl3:generateAssetList (Thread[#75,Execution worker Thread 3,5,main]) started.
+:lwjgl3:generateAssetList (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :lwjgl3:generateAssetList UP-TO-DATE
+Skipping task ':lwjgl3:generateAssetList' as it has no actions.
+Resolve mutations for :lwjgl3:processResources (Thread[#75,Execution worker Thread 3,5,main]) started.
+:lwjgl3:processResources (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :lwjgl3:processResources UP-TO-DATE
+Caching disabled for task ':lwjgl3:processResources' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':lwjgl3:processResources' as it is up-to-date.
+Resolve mutations for :lwjgl3:classes (Thread[#75,Execution worker Thread 3,5,main]) started.
+:lwjgl3:classes (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :lwjgl3:classes UP-TO-DATE
+Skipping task ':lwjgl3:classes' as it has no actions.
+Resolve mutations for :lwjgl3:jar (Thread[#79,Execution worker Thread 7,5,main]) started.
+:lwjgl3:jar (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :lwjgl3:jar UP-TO-DATE
+Custom actions are attached to task ':lwjgl3:jar'.
+Caching disabled for task ':lwjgl3:jar' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':lwjgl3:jar' as it is up-to-date.
+Resolve mutations for :lwjgl3:compileTestKotlin (Thread[#79,Execution worker Thread 7,5,main]) started.
+:lwjgl3:compileTestKotlin (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :lwjgl3:compileTestKotlin UP-TO-DATE
+Caching disabled for task ':lwjgl3:compileTestKotlin' because:
+  Build cache is disabled
+Skipping task ':lwjgl3:compileTestKotlin' as it is up-to-date.
+Resolve mutations for :lwjgl3:generateTestEffectiveLombokConfig (Thread[#79,Execution worker Thread 7,5,main]) started.
+:lwjgl3:generateTestEffectiveLombokConfig (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :lwjgl3:generateTestEffectiveLombokConfig UP-TO-DATE
+Custom actions are attached to task ':lwjgl3:generateTestEffectiveLombokConfig'.
+Caching disabled for task ':lwjgl3:generateTestEffectiveLombokConfig' because:
+  Build cache is disabled
+Skipping task ':lwjgl3:generateTestEffectiveLombokConfig' as it is up-to-date.
+Resolve mutations for :lwjgl3:compileTestJava (Thread[#79,Execution worker Thread 7,5,main]) started.
+:lwjgl3:compileTestJava (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :lwjgl3:compileTestJava NO-SOURCE
+Skipping task ':lwjgl3:compileTestJava' as it has no source files and no previous output files.
+Resolve mutations for :lwjgl3:processTestResources (Thread[#79,Execution worker Thread 7,5,main]) started.
+:lwjgl3:processTestResources (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :lwjgl3:processTestResources NO-SOURCE
+Skipping task ':lwjgl3:processTestResources' as it has no source files and no previous output files.
+Resolve mutations for :lwjgl3:testClasses (Thread[#79,Execution worker Thread 7,5,main]) started.
+:lwjgl3:testClasses (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :lwjgl3:testClasses UP-TO-DATE
+Skipping task ':lwjgl3:testClasses' as it has no actions.
+Resolve mutations for :lwjgl3:terrainRendererArchitectureCheck (Thread[#79,Execution worker Thread 7,5,main]) started.
+:lwjgl3:terrainRendererArchitectureCheck (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :lwjgl3:terrainRendererArchitectureCheck
+Caching disabled for task ':lwjgl3:terrainRendererArchitectureCheck' because:
+  Build cache is disabled
+Task ':lwjgl3:terrainRendererArchitectureCheck' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+ARCH-SPATIAL fixture discovery: analyzed 1 classes and detected an unlisted GPU dependency.
+ARCH-TERRAIN: screen/resource ownership, graphics-free lifecycle, scheduler and research isolation passed; JVM cycle analysis passed; Mesh and cycle negative fixtures were detected.
+Resolve mutations for :lwjgl3:test (Thread[#79,Execution worker Thread 7,5,main]) started.
+:lwjgl3:test (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :lwjgl3:test UP-TO-DATE
+Caching disabled for task ':lwjgl3:test' because:
+  Build cache is disabled
+Skipping task ':lwjgl3:test' as it is up-to-date.
+Resolve mutations for :rendering:detekt (Thread[#75,Execution worker Thread 3,5,main]) started.
+:rendering:detekt (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :rendering:detekt FAILED
+Caching disabled for task ':rendering:detekt' because:
+  Build cache is disabled
+Task ':rendering:detekt' is not up-to-date because:
+  Task has failed previously.
+Executing detekt using DetektInvoker
+Successfully generated markdown at file:///Users/redcollar/Desktop/rpg/rendering/build/reports/detekt/detekt.md
+Successfully generated html at file:///Users/redcollar/Desktop/rpg/rendering/build/reports/detekt/detekt.html
+Successfully generated sarif at file:///Users/redcollar/Desktop/rpg/rendering/build/reports/detekt/detekt.sarif
+Successfully generated checkstyle at file:///Users/redcollar/Desktop/rpg/rendering/build/reports/detekt/detekt.xml
+e: /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/MenuScreen.kt:33:18 The function show appears to be too complex based on Cognitive Complexity (complexity: 17). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:108:17 The function drawTransitions appears to be too complex based on Cyclomatic Complexity (complexity: 26). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:26:18 The function resolvePixmap appears to be too complex based on Cognitive Complexity (complexity: 18). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:68:17 The function materialTile appears to be too complex based on Cognitive Complexity (complexity: 23). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:108:17 The function drawTransitions appears to be too complex based on Cognitive Complexity (complexity: 31). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:138:17 The function drawCoastlines appears to be too complex based on Cognitive Complexity (complexity: 20). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:138:17 Function drawCoastlines is nested too deeply. [NestedBlockDepth]
+
+Resolve mutations for :rendering:compileTestKotlin (Thread[#75,Execution worker Thread 3,5,main]) started.
+:rendering:compileTestKotlin (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :rendering:compileTestKotlin UP-TO-DATE
+Caching disabled for task ':rendering:compileTestKotlin' because:
+  Build cache is disabled
+Skipping task ':rendering:compileTestKotlin' as it is up-to-date.
+Resolve mutations for :rendering:generateTestEffectiveLombokConfig (Thread[#79,Execution worker Thread 7,5,main]) started.
+:rendering:generateTestEffectiveLombokConfig (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :rendering:generateTestEffectiveLombokConfig UP-TO-DATE
+Custom actions are attached to task ':rendering:generateTestEffectiveLombokConfig'.
+Caching disabled for task ':rendering:generateTestEffectiveLombokConfig' because:
+  Build cache is disabled
+Skipping task ':rendering:generateTestEffectiveLombokConfig' as it is up-to-date.
+Resolve mutations for :rendering:compileTestJava (Thread[#79,Execution worker Thread 7,5,main]) started.
+:rendering:compileTestJava (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :rendering:compileTestJava NO-SOURCE
+Skipping task ':rendering:compileTestJava' as it has no source files and no previous output files.
+Resolve mutations for :rendering:processTestResources (Thread[#79,Execution worker Thread 7,5,main]) started.
+:rendering:processTestResources (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :rendering:processTestResources NO-SOURCE
+Skipping task ':rendering:processTestResources' as it has no source files and no previous output files.
+Resolve mutations for :rendering:testClasses (Thread[#79,Execution worker Thread 7,5,main]) started.
+:rendering:testClasses (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :rendering:testClasses UP-TO-DATE
+Skipping task ':rendering:testClasses' as it has no actions.
+Resolve mutations for :rendering:test (Thread[#79,Execution worker Thread 7,5,main]) started.
+:rendering:test (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :rendering:test UP-TO-DATE
+Caching disabled for task ':rendering:test' because:
+  Build cache is disabled
+Skipping task ':rendering:test' as it is up-to-date.
+Resolve mutations for :research:detekt (Thread[#79,Execution worker Thread 7,5,main]) started.
+:research:detekt (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :research:detekt FAILED
+Caching disabled for task ':research:detekt' because:
+  Build cache is disabled
+Task ':research:detekt' is not up-to-date because:
+  Task has failed previously.
+Executing detekt using DetektInvoker
+Successfully generated markdown at file:///Users/redcollar/Desktop/rpg/research/build/reports/detekt/detekt.md
+Successfully generated html at file:///Users/redcollar/Desktop/rpg/research/build/reports/detekt/detekt.html
+Successfully generated sarif at file:///Users/redcollar/Desktop/rpg/research/build/reports/detekt/detekt.sarif
+Successfully generated checkstyle at file:///Users/redcollar/Desktop/rpg/research/build/reports/detekt/detekt.xml
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:81:17 The function generate appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:235:17 The function baseTile appears to be too complex based on Cyclomatic Complexity (complexity: 20). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:325:17 The function addTerrainTexture appears to be too complex based on Cyclomatic Complexity (complexity: 34). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:403:17 The function featureTile appears to be too complex based on Cyclomatic Complexity (complexity: 28). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:509:17 The function transitionTile appears to be too complex based on Cyclomatic Complexity (complexity: 17). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:235:17 The function baseTile appears to be too complex based on Cognitive Complexity (complexity: 43). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:325:17 The function addTerrainTexture appears to be too complex based on Cognitive Complexity (complexity: 40). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:403:17 The function featureTile appears to be too complex based on Cognitive Complexity (complexity: 33). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:509:17 The function transitionTile appears to be too complex based on Cognitive Complexity (complexity: 46). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:325:17 The function addTerrainTexture is too long (67). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:403:17 The function featureTile is too long (65). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:235:17 The function baseTile is too long (87). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:12:8 Class TerrainAtlasGenerator is too large. Consider splitting it into smaller pieces. [LargeClass]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:509:17 Function transitionTile is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/TerrainAtlasGenerator.kt:12:8 Object 'TerrainAtlasGenerator' with '27' functions detected. The maximum allowed functions per object is set to '20' [TooManyFunctions]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/generation/TerrainAssetDiagnostics.kt:13:20 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/generation/TerrainAssetDiagnostics.kt:62:17 The function measureMaterialStages appears to be too complex based on Cognitive Complexity (complexity: 16). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/research/src/main/kotlin/com/dungeonMaster/generation/TerrainAssetDiagnostics.kt:108:17 Function writeMaterialDiagnostics is nested too deeply. [NestedBlockDepth]
+
+Resolve mutations for :research:checkKotlinGradlePluginConfigurationErrors (Thread[#75,Execution worker Thread 3,5,main]) started.
+:research:checkKotlinGradlePluginConfigurationErrors (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :research:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':research:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :research:compileKotlin (Thread[#75,Execution worker Thread 3,5,main]) started.
+:research:compileKotlin (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :research:compileKotlin UP-TO-DATE
+Caching disabled for task ':research:compileKotlin' because:
+  Build cache is disabled
+Skipping task ':research:compileKotlin' as it is up-to-date.
+Resolve mutations for :research:generateEffectiveLombokConfig (Thread[#75,Execution worker Thread 3,5,main]) started.
+:research:generateEffectiveLombokConfig (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :research:generateEffectiveLombokConfig UP-TO-DATE
+Custom actions are attached to task ':research:generateEffectiveLombokConfig'.
+Caching disabled for task ':research:generateEffectiveLombokConfig' because:
+  Build cache is disabled
+Skipping task ':research:generateEffectiveLombokConfig' as it is up-to-date.
+Resolve mutations for :research:compileJava (Thread[#75,Execution worker Thread 3,5,main]) started.
+:research:compileJava (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :research:compileJava NO-SOURCE
+Skipping task ':research:compileJava' as it has no source files and no previous output files.
+Resolve mutations for :research:generateAssetList (Thread[#75,Execution worker Thread 3,5,main]) started.
+:research:generateAssetList (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :research:generateAssetList UP-TO-DATE
+Skipping task ':research:generateAssetList' as it has no actions.
+Resolve mutations for :research:processResources (Thread[#75,Execution worker Thread 3,5,main]) started.
+:research:processResources (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :research:processResources NO-SOURCE
+Skipping task ':research:processResources' as it has no source files and no previous output files.
+Resolve mutations for :research:classes (Thread[#75,Execution worker Thread 3,5,main]) started.
+:research:classes (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :research:classes UP-TO-DATE
+Skipping task ':research:classes' as it has no actions.
+Resolve mutations for :research:jar (Thread[#75,Execution worker Thread 3,5,main]) started.
+:research:jar (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :research:jar UP-TO-DATE
+Caching disabled for task ':research:jar' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':research:jar' as it is up-to-date.
+Resolve mutations for :research:compileTestKotlin (Thread[#75,Execution worker Thread 3,5,main]) started.
+:research:compileTestKotlin (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :research:compileTestKotlin NO-SOURCE
+Skipping task ':research:compileTestKotlin' as it has no source files and no previous output files.
+Resolve mutations for :research:generateTestEffectiveLombokConfig (Thread[#79,Execution worker Thread 7,5,main]) started.
+:research:generateTestEffectiveLombokConfig (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :research:generateTestEffectiveLombokConfig UP-TO-DATE
+Custom actions are attached to task ':research:generateTestEffectiveLombokConfig'.
+Caching disabled for task ':research:generateTestEffectiveLombokConfig' because:
+  Build cache is disabled
+Skipping task ':research:generateTestEffectiveLombokConfig' as it is up-to-date.
+Resolve mutations for :research:compileTestJava (Thread[#79,Execution worker Thread 7,5,main]) started.
+:research:compileTestJava (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :research:compileTestJava NO-SOURCE
+Skipping task ':research:compileTestJava' as it has no source files and no previous output files.
+Resolve mutations for :research:processTestResources (Thread[#79,Execution worker Thread 7,5,main]) started.
+:research:processTestResources (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :research:processTestResources NO-SOURCE
+Skipping task ':research:processTestResources' as it has no source files and no previous output files.
+Resolve mutations for :research:testClasses (Thread[#79,Execution worker Thread 7,5,main]) started.
+:research:testClasses (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :research:testClasses UP-TO-DATE
+Skipping task ':research:testClasses' as it has no actions.
+Resolve mutations for :research:test (Thread[#79,Execution worker Thread 7,5,main]) started.
+:research:test (Thread[#79,Execution worker Thread 7,5,main]) started.
+
+> Task :research:test NO-SOURCE
+Skipping task ':research:test' as it has no source files and no previous output files.
+Build 5166befc-b117-4acf-8dbb-e977bead3bc6 is closed
+
+[Incubating] Problems report is available at: file:///Users/redcollar/Desktop/rpg/build/reports/problems/problems-report.html
+
+FAILURE: Build completed with 4 failures.
+
+1: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':core:detekt'.
+> Analysis failed with 272 issues.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':lwjgl3:detekt'.
+> Analysis failed with 4 issues.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+3: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':rendering:detekt'.
+> Analysis failed with 7 issues.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+4: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':research:detekt'.
+> Analysis failed with 18 issues.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 1m 42s
+87 actionable tasks: 8 executed, 79 up-to-date
+Watched directory hierarchies: [/Users/redcollar/Desktop/rpg]

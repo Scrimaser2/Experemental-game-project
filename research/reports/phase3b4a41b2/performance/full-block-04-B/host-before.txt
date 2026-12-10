@@ -1,0 +1,156 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-09T16:57:18Z
+exit=0
+
+$ uname -a
+Darwin MacBook-Pro.local 25.3.0 Darwin Kernel Version 25.3.0: Wed Jan 28 20:54:46 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T6000 x86_64
+exit=0
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.3.1
+ProductVersionExtra:	(a)
+BuildVersion:		25D771280a
+exit=0
+
+$ sysctl -n machdep.cpu.brand_string
+Apple M1 Pro
+exit=0
+
+$ sysctl -n hw.logicalcpu
+8
+exit=0
+
+$ sysctl -n hw.physicalcpu
+8
+exit=0
+
+$ sysctl -n hw.memsize
+17179869184
+exit=0
+
+$ sysctl vm.swapusage
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+exit=0
+
+$ vm_stat
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                              139193.
+Pages active:                            211724.
+Pages inactive:                          221733.
+Pages speculative:                         3854.
+Pages throttled:                              0.
+Pages wired down:                        120358.
+Pages purgeable:                           1516.
+"Translation faults":                  58283396.
+Pages copy-on-write:                    3314797.
+Pages zero filled:                     22248361.
+Pages reactivated:                      4629483.
+Pages purged:                            221288.
+File-backed pages:                       157413.
+Anonymous pages:                         279898.
+Pages stored in compressor:              788260.
+Pages occupied by compressor:            312162.
+Decompressions:                         1845855.
+Compressions:                           3778935.
+Pageins:                                1577130.
+Pageouts:                                 27940.
+Swapins:                                      0.
+Swapouts:                                     0.
+exit=0
+
+$ memory_pressure
+The system has 17179869184 (4194304 pages with a page size of 4096).
+
+Stats: 
+Pages free: 139080 
+Pages purgeable: 1932 
+Pages purged: 221288 
+
+Swap I/O:
+Swapins: 0 
+Swapouts: 0 
+
+Page Q counts:
+Pages active: 211875 
+Pages inactive: 221734 
+Pages speculative: 3854 
+Pages throttled: 0 
+Pages wired down: 120217 
+
+Compressor Stats:
+Pages used by compressor: 312162 
+Pages decompressed: 1845858 
+Pages compressed: 3778935 
+
+File I/O:
+Pageins: 1577130 
+Pageouts: 27940 
+
+System-wide memory free percentage: 57%
+exit=0
+
+$ pmset -g batt
+Now drawing from 'Battery Power'
+ -InternalBattery-0 (id=22806627)	70%; discharging; 2:15 remaining present: true
+exit=0
+
+$ pmset -g custom
+Battery Power:
+ lowpowermode         0
+ Sleep On Power Button 1
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         90
+ womp                 0
+ networkoversleep     0
+ sleep                1
+ lessbright           1
+ disksleep            10
+AC Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         180
+ womp                 1
+ networkoversleep     0
+ sleep                0
+ disksleep            10
+exit=0
+
+$ pmset -g therm
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+exit=0
+
+$ sh -c ps -Ao pid,ppid,pcpu,pmem,state,comm | sort -k3nr | head -n 25
+1350     1  42.7  0.1 Rs   /System/Library/PrivateFrameworks/Ecosystem.framework/Support/ecosystemd
+  584     1  33.7  0.1 Rs   /System/Library/PrivateFrameworks/EcosystemAnalytics.framework/Support/ecosystemanalyticsd
+16935  1450  29.7  5.9 R    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper (Renderer).app/Contents/MacOS/Yandex Helper (Renderer)
+  946     1  27.1  0.1 Ss   /usr/libexec/trustd
+  410     1  27.0  0.4 Rs   /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+16497  2046  16.1  0.1 Ss   /usr/local/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python
+ 1457  1450   9.1  1.0 S    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper.app/Contents/MacOS/Yandex Helper
+17038 16497   8.0  0.0 S    sh
+13668  1450   6.9  1.7 S    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper (Renderer).app/Contents/MacOS/Yandex Helper (Renderer)
+  419     1   6.8  0.3 Ss   /usr/sbin/coreaudiod
+12688     1   5.6  6.9 Ss   /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+  529     1   4.8  0.3 Ss   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+17015     1   3.3  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+12653 12651   3.1  1.1 S    /Applications/Docker.app/Contents/MacOS/com.docker.backend
+17039 17038   3.1  0.0 R    ps
+13883  1450   2.7  2.6 S    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper (Renderer).app/Contents/MacOS/Yandex Helper (Renderer)
+17002     1   2.5  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+17040 17038   2.5  0.0 R    sort
+    1     0   2.0  0.1 Ss   /sbin/launchd
+  580     1   2.0  0.0 Ss   /usr/libexec/rosetta/oahd
+12651     1   2.0  0.5 S    /Applications/Docker.app/Contents/MacOS/com.docker.backend
+  402     1   1.9  0.0 Ss   /usr/sbin/notifyd
+17041 17038   1.6  0.0 R    head
+ 6042     1   1.4  0.1 Ss   /Applications/WireGuard.app/Contents/PlugIns/WireGuardNetworkExtension.appex/Contents/MacOS/WireGuardNetworkExtension
+  363     1   1.3  0.1 Ss   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+exit=0

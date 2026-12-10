@@ -1,0 +1,25 @@
+63626 63614  71.1  2.0 Rs      00:03 /Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home/bin/java
+33283     1  61.8  9.7 Rs   05:27:58 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+  422     1  15.4  0.4 Ss   06:58:26 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+63711  1388  12.0  0.0 Rs      00:00 (git)
+  993   971  11.9  0.4 S    06:57:54 /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)
+63715  1388  11.6  0.0 Rs      00:00 /usr/local/bin/git
+63716  1388  11.4  0.0 Rs      00:00 (git)
+63712  1388  10.9  0.0 Rs      00:00 (git)
+63703  1388  10.8  0.0 Rs      00:00 (git)
+63718  1388  10.7  0.0 Rs      00:00 (git)
+63714  1388  10.5  0.0 Rs      00:00 (git)
+63704  1388  10.4  0.0 Rs      00:00 (git)
+63710  1388   9.0  0.0 Rs      00:00 /usr/local/bin/git
+63709  1388   8.8  0.0 Rs      00:00 (git)
+ 1388   971   8.6  0.5 S    06:57:32 /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)
+63694  1388   8.5  0.0 Rs      00:00 (git)
+63707  1388   8.2  0.0 Rs      00:00 (git)
+63702  1388   7.9  0.0 Rs      00:00 (git)
+ 5513     1   7.1  2.0 S    06:51:43 /Applications/Yandex.app/Contents/MacOS/Yandex
+63719  1388   7.1  0.0 Rs      00:00 /usr/local/bin/git
+63708  1388   7.0  0.0 Rs      00:00 (git)
+  795     1   6.9  0.2 R    06:58:20 /usr/libexec/duetexpertd
+  483     1   6.8  0.1 Ss   06:58:25 /usr/libexec/syspolicyd
+ 1339   971   6.8  3.3 S    06:57:46 /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+63706  1388   6.7  0.0 Rs      00:00 (git)

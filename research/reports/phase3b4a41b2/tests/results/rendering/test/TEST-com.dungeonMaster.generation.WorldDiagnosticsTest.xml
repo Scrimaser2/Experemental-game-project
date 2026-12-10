@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.generation.WorldDiagnosticsTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-10T07:30:40.860Z" hostname="MacBook-Pro.local" time="5.761">
+  <properties/>
+  <testcase name="write diagnostic maps for reference seed()" classname="com.dungeonMaster.generation.WorldDiagnosticsTest" time="5.718"/>
+  <system-out><![CDATA[DIAGNOSTICS basins=96, lakes=52, lakeAreaMedian=9.0 lakeAreaMax=181, lakeMeanDepthMedianM=38.828521728515625 lakeCells=1031, regionalLakeCounts=0/0/0/0/0/0/0/0/10/5/6/5/6/5/7/8, cascadeFlowLinks=40, correctionEdges=45, riverPaths=36
+DIAGNOSTIC_MAPS=/Users/redcollar/Desktop/rpg/rendering/build/diagnostics/seed-24301
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

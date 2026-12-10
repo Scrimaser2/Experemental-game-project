@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.generation.ConservativeLakeSolverTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-10T07:22:26.091Z" hostname="MacBook-Pro.local" time="0.048">
+  <properties/>
+  <testcase name="cascade forwards each upstream overflow once into downstream equilibrium()" classname="com.dungeonMaster.generation.ConservativeLakeSolverTest" time="0.003"/>
+  <testcase name="solver finds a valid root across a nonmonotone balance curve()" classname="com.dungeonMaster.generation.ConservativeLakeSolverTest" time="0.002"/>
+  <testcase name="changing membership follows independently solvable hypsometry()" classname="com.dungeonMaster.generation.ConservativeLakeSolverTest" time="0.001"/>
+  <testcase name="multi-band volume is additive and continuous at every boundary()" classname="com.dungeonMaster.generation.ConservativeLakeSolverTest" time="0.001"/>
+  <testcase name="fully flooded lake replaces former dry runoff()" classname="com.dungeonMaster.generation.ConservativeLakeSolverTest" time="0.001"/>
+  <testcase name="dry land drainage remains source minus land losses()" classname="com.dungeonMaster.generation.ConservativeLakeSolverTest" time="0.001"/>
+  <testcase name="endorheic equilibrium has no overflow or storage residual()" classname="com.dungeonMaster.generation.ConservativeLakeSolverTest" time="0.0"/>
+  <testcase name="two lake cascade matches analytical fixture()" classname="com.dungeonMaster.generation.ConservativeLakeSolverTest" time="0.002"/>
+  <testcase name="cascade cycles and missing receiver fail explicitly()" classname="com.dungeonMaster.generation.ConservativeLakeSolverTest" time="0.005"/>
+  <testcase name="nested depression candidates reject duplicate physical ownership()" classname="com.dungeonMaster.generation.ConservativeLakeSolverTest" time="0.012"/>
+  <testcase name="partially flooded depression keeps dry catchment runoff and spills balance()" classname="com.dungeonMaster.generation.ConservativeLakeSolverTest" time="0.002"/>
+  <testcase name="overlapping ownership and impossible balance fail explicitly()" classname="com.dungeonMaster.generation.ConservativeLakeSolverTest" time="0.002"/>
+  <testcase name="lake volume integrates fractional hypsometry continuously and monotonically()" classname="com.dungeonMaster.generation.ConservativeLakeSolverTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

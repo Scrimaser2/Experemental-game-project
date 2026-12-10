@@ -1,0 +1,156 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-10T06:51:52Z
+exit=0
+
+$ uname -a
+Darwin MacBook-Pro.local 25.3.0 Darwin Kernel Version 25.3.0: Wed Jan 28 20:54:46 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T6000 x86_64
+exit=0
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.3.1
+ProductVersionExtra:	(a)
+BuildVersion:		25D771280a
+exit=0
+
+$ sysctl -n machdep.cpu.brand_string
+Apple M1 Pro
+exit=0
+
+$ sysctl -n hw.logicalcpu
+8
+exit=0
+
+$ sysctl -n hw.physicalcpu
+8
+exit=0
+
+$ sysctl -n hw.memsize
+17179869184
+exit=0
+
+$ sysctl vm.swapusage
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+exit=0
+
+$ vm_stat
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                              114474.
+Pages active:                            317516.
+Pages inactive:                          336885.
+Pages speculative:                         8292.
+Pages throttled:                              0.
+Pages wired down:                        123209.
+Pages purgeable:                           2102.
+"Translation faults":                  14545809.
+Pages copy-on-write:                     938540.
+Pages zero filled:                      6408822.
+Pages reactivated:                       924395.
+Pages purged:                             79727.
+File-backed pages:                       280671.
+Anonymous pages:                         382022.
+Pages stored in compressor:              273133.
+Pages occupied by compressor:            108630.
+Decompressions:                          193202.
+Compressions:                            673060.
+Pageins:                                1147710.
+Pageouts:                                  9754.
+Swapins:                                      0.
+Swapouts:                                     0.
+exit=0
+
+$ memory_pressure
+The system has 17179869184 (4194304 pages with a page size of 4096).
+
+Stats: 
+Pages free: 114494 
+Pages purgeable: 1566 
+Pages purged: 79727 
+
+Swap I/O:
+Swapins: 0 
+Swapouts: 0 
+
+Page Q counts:
+Pages active: 317519 
+Pages inactive: 336885 
+Pages speculative: 8293 
+Pages throttled: 0 
+Pages wired down: 123209 
+
+Compressor Stats:
+Pages used by compressor: 108630 
+Pages decompressed: 193202 
+Pages compressed: 673060 
+
+File I/O:
+Pageins: 1147710 
+Pageouts: 9754 
+
+System-wide memory free percentage: 76%
+exit=0
+
+$ pmset -g batt
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23527523)	72%; charging; 1:11 remaining present: true
+exit=0
+
+$ pmset -g custom
+Battery Power:
+ lowpowermode         0
+ Sleep On Power Button 1
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         90
+ womp                 0
+ networkoversleep     0
+ sleep                1
+ lessbright           1
+ disksleep            10
+AC Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         180
+ womp                 1
+ networkoversleep     0
+ sleep                0
+ disksleep            10
+exit=0
+
+$ pmset -g therm
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+exit=0
+
+$ sh -c ps -Ao pid,ppid,pcpu,pmem,state,comm | sort -k3nr | head -n 25
+1093     1  67.4  0.1 Rs   /System/Library/PrivateFrameworks/Ecosystem.framework/Support/ecosystemd
+ 7857  7490  63.8  7.4 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+  598     1  31.4  0.1 Rs   /System/Library/PrivateFrameworks/EcosystemAnalytics.framework/Support/ecosystemanalyticsd
+  947     1  28.6  0.1 Ss   /usr/libexec/trustd
+11370  7876  16.5  0.2 Ss   /usr/local/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python
+ 7490     1  13.2  3.2 S    /Applications/ChatGPT.app/Contents/MacOS/ChatGPT
+  421     1  12.7  0.6 Ss   /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 7516  7490   7.6  0.8 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)
+  424     1   2.2  0.2 Ss   /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow
+ 7517  7490   1.8  0.5 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)
+    1     0   1.5  0.1 Ss   /sbin/launchd
+  969     1   1.5  0.5 Ss   /Applications/WireGuard.app/Contents/PlugIns/WireGuardNetworkExtension.appex/Contents/MacOS/WireGuardNetworkExtension
+  596     1   1.4  0.0 Ss   /usr/libexec/rosetta/oahd
+  374     1   1.3  0.3 Ss   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+  524     1   1.3  1.4 Ss   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+  640     1   1.3  0.4 S    /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
+  349     1   1.1  0.1 Ss   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd
+  413     1   0.9  0.0 Ss   /usr/sbin/notifyd
+  559     1   0.9  0.2 Ss   /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN
+  566     1   0.9  0.0 Ss   /System/Library/DriverExtensions/com.apple.AppleUserHIDDrivers.dext/com.apple.AppleUserHIDDrivers
+  345     1   0.7  0.2 Ss   /usr/libexec/logd
+  423     1   0.1  0.0 Ss   /usr/sbin/cfprefsd
+  427     1   0.1  0.1 Ss   /usr/libexec/runningboardd
+  509     1   0.1  0.2 Ss   /usr/libexec/syspolicyd
+ 5553  5455   0.1  3.9 S    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper (Renderer).app/Contents/MacOS/Yandex Helper (Renderer)
+exit=0

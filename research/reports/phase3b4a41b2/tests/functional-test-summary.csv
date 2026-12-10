@@ -1,0 +1,5 @@
+module,task,execution,xml_files,tests,passed,failures,errors,skipped,reported_test_seconds,latest_xml_mtime
+core,test,EXECUTED_WITH_RERUN_TASKS,33,221,221,0,0,0,507.013,2026-12-10T10:30:37+03:00
+core,researchTest,EXECUTED_WITH_RERUN_TASKS,5,84,84,0,0,0,18.716,2026-12-10T10:31:08+03:00
+rendering,test,EXECUTED_WITH_RERUN_TASKS,6,29,29,0,0,0,6.039,2026-12-10T10:30:47+03:00
+lwjgl3,test,EXECUTED_WITH_RERUN_TASKS,8,30,30,0,0,0,0.675,2026-12-10T10:31:19+03:00

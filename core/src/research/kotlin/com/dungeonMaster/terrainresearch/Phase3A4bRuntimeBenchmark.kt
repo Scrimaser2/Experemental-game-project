@@ -12,8 +12,28 @@ import com.dungeonMaster.generation.WorldModelGenerator
 import com.dungeonMaster.generation.WorldSeed
 import java.io.File
 import java.lang.management.ManagementFactory
+import java.security.MessageDigest
 import java.util.Arrays
+import java.util.Collections
+import javax.management.NotificationEmitter
+import javax.management.NotificationListener
+import javax.management.openmbean.CompositeData
 import kotlin.math.ceil
+
+private fun threadCpuNanos(bean: java.lang.management.ThreadMXBean): Long =
+    if (bean.isCurrentThreadCpuTimeSupported) bean.currentThreadCpuTime else -1L
+
+private fun processCpuNanos(bean: com.sun.management.OperatingSystemMXBean?): Long =
+    bean?.processCpuTime ?: -1L
+
+private fun compilationTimeMillis(bean: java.lang.management.CompilationMXBean?): Long =
+    if (bean?.isCompilationTimeMonitoringSupported == true) bean.totalCompilationTime else -1L
+
+private fun threadAllocatedBytes(bean: com.sun.management.ThreadMXBean?, threadId: Long): Long =
+    if (bean?.isThreadAllocatedMemorySupported == true) bean.getThreadAllocatedBytes(threadId) else -1L
+
+private fun supportedCounterDelta(start: Long, end: Long): Long =
+    if (start >= 0L && end >= 0L) end - start else -1L
 
 /** Focused runtime-path benchmark. Research fingerprinting and visualization happen outside timed calls. */
 object Phase3A4bRuntimeBenchmark {
@@ -35,7 +55,37 @@ object Phase3A4bRuntimeBenchmark {
     )
 
     private data class BenchmarkCase(val name: String, val seed: Long, val region: RegionId, val note: String)
-    private data class Sample(val nanos: Long, val allocatedBytes: Long, val heapUsedBytes: Long, val gcCount: Long, val gcMillis: Long, val rssBytes: Long)
+    private data class Sample(
+        val nanos: Long,
+        val startEpochMs: Long,
+        val endEpochMs: Long,
+        val startUptimeMs: Long,
+        val endUptimeMs: Long,
+        val threadCpuNanos: Long,
+        val processCpuNanos: Long,
+        val allocatedBytes: Long,
+        val heapUsedBytes: Long,
+        val gcCount: Long,
+        val gcMillis: Long,
+        val jitCompilationMillis: Long,
+        val rssBytes: Long
+    ) {
+        fun telemetryColumns(): List<String> = listOf(
+            startEpochMs, endEpochMs, startUptimeMs, endUptimeMs, threadCpuNanos,
+            processCpuNanos, jitCompilationMillis, ProcessHandle.current().pid()
+        ).map(Any::toString)
+    }
+
+    private data class GcEvent(
+        val collector: String,
+        val id: Long,
+        val startUptimeMs: Long,
+        val durationMs: Long,
+        val action: String,
+        val cause: String
+    )
+
+    private val gcEvents = Collections.synchronizedList(mutableListOf<GcEvent>())
 
     @JvmStatic
     fun main(args: Array<String>) {
@@ -46,13 +96,14 @@ object Phase3A4bRuntimeBenchmark {
         require(!output.exists() || output.isDirectory)
         require(output.exists() || output.mkdirs()) { "Could not create benchmark output directory: $output" }
         require(output.usableSpace >= 15L * 1024 * 1024 * 1024) { "At least 15 GiB free disk space is required for research output" }
+        installGcEventListeners()
         val started = System.nanoTime()
         val config = HydrologyConfig()
         val regionalConfig = RegionalTerrainConfig()
         val seeds = listOf(24301L, 285101L, 229668L).associateWith { prepare(it, config) }
-        val cases = selectCases(seeds)
+        val cases = selectBenchmarkCases(seeds)
         val exportPolicy = ResearchArtifactPolicy.fromSystemProperties()
-        val rows = mutableListOf("case,seed,region,mode,status,sample,nanos,allocated_bytes,heap_used_bytes,gc_count,gc_time_ms,rss_bytes,fingerprint,qualification_note")
+        val rows = mutableListOf("case,seed,region,mode,status,sample,nanos,allocated_bytes,heap_used_bytes,gc_count,gc_time_ms,rss_bytes,sample_start_epoch_ms,sample_end_epoch_ms,jvm_uptime_start_ms,jvm_uptime_end_ms,thread_cpu_nanos,process_cpu_nanos,jit_compilation_ms_delta,benchmark_pid,fingerprint,qualification_note")
         val stageRows = mutableListOf("seed,stage,nanos")
         val stageSamples = linkedMapOf<String, MutableList<Long>>()
         seeds.values.forEach { prepared -> prepared.timing.forEach { (name, nanos) ->
@@ -75,7 +126,13 @@ object Phase3A4bRuntimeBenchmark {
                 metrics = metrics
             )
             val modes = listOf("uncached", "shared-contracts")
-            modes.forEach { mode -> repeat(WARMUPS) { generate(mode == "shared-contracts") } }
+            val warmupResults = mutableMapOf<String, RegionalTerrainResult>()
+            modes.forEach { mode -> repeat(WARMUPS) {
+                val value = generate(mode == "shared-contracts")
+                TerrainHierarchyPhase3A2bReplay.regionalStateFingerprint(value, case.seed, config, regionalConfig)
+                val prior = warmupResults.putIfAbsent(mode, value)
+                if (prior != null) requireEquivalent(prior, value, case.name)
+            } }
             repeat(sampleCount) { sampleIndex ->
                 val orderedModes = if (sampleIndex % 2 == 0) modes else modes.reversed()
                 orderedModes.forEach { mode ->
@@ -113,7 +170,8 @@ object Phase3A4bRuntimeBenchmark {
                         value.status, sampleIndex.toString(), measured.second.nanos.toString(),
                         measured.second.allocatedBytes.toString(), measured.second.heapUsedBytes.toString(),
                         measured.second.gcCount.toString(), measured.second.gcMillis.toString(),
-                        measured.second.rssBytes.toString(), fingerprint, csv(case.note)).joinToString(",")
+                        measured.second.rssBytes.toString(), *measured.second.telemetryColumns().toTypedArray(),
+                        fingerprint, csv(case.note)).joinToString(",")
                 }
             }
             requireEquivalent(resultByKey.getValue(case.name to "uncached"),
@@ -134,7 +192,8 @@ object Phase3A4bRuntimeBenchmark {
         rows += listOf("adaptive-routing", "285101", csv(adaptiveRegion.toString()), "cached-provider",
                 snapshot.status, index.toString(), sample.nanos.toString(), sample.allocatedBytes.toString(),
                 sample.heapUsedBytes.toString(), sample.gcCount.toString(), sample.gcMillis.toString(),
-                sample.rssBytes.toString(), snapshot.graphIdentity, csv("same canonical context; no dependency closure"))
+            sample.rssBytes.toString(), *sample.telemetryColumns().toTypedArray(), snapshot.graphIdentity,
+            csv("same canonical context; no dependency closure"))
                 .joinToString(",")
         }
         val neighbor = RegionId(adaptiveRegion.x + 1, adaptiveRegion.y)
@@ -145,7 +204,8 @@ object Phase3A4bRuntimeBenchmark {
             neighborSample.first.status, "0", neighborSample.second.nanos.toString(),
             neighborSample.second.allocatedBytes.toString(), neighborSample.second.heapUsedBytes.toString(),
             neighborSample.second.gcCount.toString(), neighborSample.second.gcMillis.toString(),
-            neighborSample.second.rssBytes.toString(), neighborSample.first.graphIdentity,
+            neighborSample.second.rssBytes.toString(), *neighborSample.second.telemetryColumns().toTypedArray(),
+            neighborSample.first.graphIdentity,
             csv("adjacent request only; no research dependency closure")).joinToString(",")
         val cacheStats = provider.cacheStatistics()
         val exportWriter = ResearchArtifactWriter(output, exportPolicy, "runtime-evidence.csv.gz")
@@ -170,6 +230,8 @@ object Phase3A4bRuntimeBenchmark {
                     cacheStats.evictions, cacheStats.currentEntries, cacheStats.capacity,
                     cacheStats.dependencyRegionsGenerated).joinToString(",") + "\n"
         )
+        writeRuntimeEnvironment(output)
+        writeGcEvents(output)
         val summaryRows = mutableListOf("case,seed,region,mode,samples,median_ms,p95_ms,min_ms,max_ms,median_allocated_bytes,max_sampled_heap_bytes,gc_count_max,gc_time_ms_max,median_rss_bytes,status")
         cases.forEach { case -> listOf("uncached", "shared-contracts").forEach { mode ->
             val samples = profiles.getValue(case.name to mode)
@@ -211,6 +273,7 @@ object Phase3A4bRuntimeBenchmark {
             appendLine("Generated from source revision ${gitHead()}; seed 175-cell canonical worlds; region 16 × 16 km; base 250 m; detail refinement parameters preserved; warm-up=$WARMUPS; measured samples=$sampleCount per case and mode; stage metrics captured=$CAPTURE_STAGES.")
             appendLine("JVM: ${System.getProperty("java.vm.name")} ${System.getProperty("java.version")}; architecture=${System.getProperty("os.arch")}; max heap=${Runtime.getRuntime().maxMemory()} bytes; OS=${System.getProperty("os.name")} ${System.getProperty("os.version")}; processors=${Runtime.getRuntime().availableProcessors()}.")
             appendLine("P95 uses nearest-rank `ceil(p × n)`; with three samples P95 is the sample maximum. Allocation bytes use the per-thread JVM counter. Peak heap is the maximum before/after live-heap sample, not the JVM's peak-heap counter. RSS uses per-sample `ps` RSS when available.")
+            appendLine("Runtime evidence records wall-clock timestamps, JVM uptime boundaries, generation-thread CPU time, process CPU time, JIT compilation-time delta, GC counters, and asynchronous GC notification events. GC collection-time counters are cumulative JVM observations and are not exact per-sample stop-the-world pause durations. Runtime and loaded-class identities are retained in `runtime-environment.properties`.")
             appendLine()
             appendLine("Export mode: ${exportPolicy.mode}; evidence bytes: ${exportStats.bytesWritten}; evaluated rows: ${exportStats.measurementsEvaluated}; violations: ${exportStats.violationsObserved}; persisted rows: ${exportStats.recordsPersisted}; truncated rows: ${exportStats.recordsTruncated}. SUMMARY stores bounded failures and compact aggregates; DIAGNOSTIC stores selected case keys plus failures; FULL requires `-Dterrain.research.fullBudgetBytes=<bytes>` and stores all timed rows. Validation and fingerprints run before export filtering.")
             appendLine()
@@ -309,20 +372,138 @@ object Phase3A4bRuntimeBenchmark {
         )
     }
 
+    private fun selectBenchmarkCases(prepared: Map<Long, Prepared>): List<BenchmarkCase> {
+        val available = selectCases(prepared)
+        val configured = System.getProperty("terrain.benchmark.cases")?.trim()?.takeIf { it.isNotEmpty() } ?: "all"
+        if (configured == "all") return available
+        val requested = configured.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+        val selected = available.filter { it.name in requested }
+        require(selected.map { it.name }.toSet() == requested) {
+            "Unknown benchmark cases: ${requested - selected.map { it.name }.toSet()}"
+        }
+        require(selected.any { it.name == "adaptive-routing" }) {
+            "The benchmark provider observation requires adaptive-routing in terrain.benchmark.cases"
+        }
+        return selected
+    }
+
     private fun <T> measure(action: () -> T): Pair<T, Sample> {
         val allocationBean = ManagementFactory.getThreadMXBean() as? com.sun.management.ThreadMXBean
         val threadId = Thread.currentThread().id
-        val allocationStart = if (allocationBean?.isThreadAllocatedMemorySupported == true) allocationBean.getThreadAllocatedBytes(threadId) else -1L
+        val threadBean = ManagementFactory.getThreadMXBean()
+        val processBean = ManagementFactory.getOperatingSystemMXBean() as? com.sun.management.OperatingSystemMXBean
+        val compilationBean = ManagementFactory.getCompilationMXBean()
         val heap = Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()
         val gcBefore = gcTotals()
+        val startEpochMs = System.currentTimeMillis()
+        val startUptimeMs = ManagementFactory.getRuntimeMXBean().uptime
+        val threadCpuStart = threadCpuNanos(threadBean)
+        val processCpuStart = processCpuNanos(processBean)
+        val compilationStart = compilationTimeMillis(compilationBean)
+        val allocationStart = threadAllocatedBytes(allocationBean, threadId)
         val start = System.nanoTime()
         val value = action()
-        val elapsed = System.nanoTime() - start
-        val allocated = if (allocationStart >= 0) allocationBean!!.getThreadAllocatedBytes(threadId) - allocationStart else -1L
+        val end = System.nanoTime()
+        val elapsed = end - start
+        val allocationEnd = threadAllocatedBytes(allocationBean, threadId)
+        val endEpochMs = System.currentTimeMillis()
+        val endUptimeMs = ManagementFactory.getRuntimeMXBean().uptime
+        val threadCpuEnd = threadCpuNanos(threadBean)
+        val processCpuEnd = processCpuNanos(processBean)
+        val compilationEnd = compilationTimeMillis(compilationBean)
         val gcAfter = gcTotals()
-        return value to Sample(elapsed, allocated, maxOf(heap, Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()),
-            gcAfter.first - gcBefore.first, gcAfter.second - gcBefore.second, processRssBytes())
+        return value to Sample(
+            elapsed, startEpochMs, endEpochMs, startUptimeMs, endUptimeMs,
+            supportedCounterDelta(threadCpuStart, threadCpuEnd),
+            supportedCounterDelta(processCpuStart, processCpuEnd),
+            supportedCounterDelta(allocationStart, allocationEnd),
+            maxOf(heap, Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()),
+            gcAfter.first - gcBefore.first, gcAfter.second - gcBefore.second,
+            supportedCounterDelta(compilationStart, compilationEnd),
+            processRssBytes()
+        )
     }
+
+    private fun installGcEventListeners() {
+        ManagementFactory.getGarbageCollectorMXBeans().forEach { bean ->
+            val emitter = bean as? NotificationEmitter ?: return@forEach
+            runCatching {
+                emitter.addNotificationListener(NotificationListener { notification, _ ->
+                    if (notification.type == com.sun.management.GarbageCollectionNotificationInfo.GARBAGE_COLLECTION_NOTIFICATION) {
+                        runCatching {
+                            val info = com.sun.management.GarbageCollectionNotificationInfo.from(notification.userData as CompositeData)
+                            val gc = info.gcInfo
+                            gcEvents += GcEvent(bean.name, gc.id, gc.startTime, gc.duration, info.gcAction, info.gcCause)
+                        }
+                    }
+                }, null, null)
+            }
+        }
+    }
+
+    private fun writeRuntimeEnvironment(output: File) {
+        val runtime = ManagementFactory.getRuntimeMXBean()
+        val osBean = ManagementFactory.getOperatingSystemMXBean() as? com.sun.management.OperatingSystemMXBean
+        val properties = linkedMapOf(
+            "measurement_schema" to "2",
+            "benchmark_pipeline" to "3-generate-plus-fingerprint-and-repeatability-validation",
+            "benchmark_revision" to gitHead(),
+            "benchmark_pid" to ProcessHandle.current().pid().toString(),
+            "java.home" to System.getProperty("java.home"),
+            "java.version" to System.getProperty("java.version"),
+            "java.vendor" to System.getProperty("java.vendor"),
+            "java.vm.name" to System.getProperty("java.vm.name"),
+            "java.vm.version" to System.getProperty("java.vm.version"),
+            "java.vm.info" to System.getProperty("java.vm.info"),
+            "os.arch" to System.getProperty("os.arch"),
+            "os.name" to System.getProperty("os.name"),
+            "os.version" to System.getProperty("os.version"),
+            "available_processors" to Runtime.getRuntime().availableProcessors().toString(),
+            "max_heap_bytes" to Runtime.getRuntime().maxMemory().toString(),
+            "gc_collectors" to ManagementFactory.getGarbageCollectorMXBeans().joinToString("|") { it.name },
+            "compilation_time_supported" to (ManagementFactory.getCompilationMXBean()?.isCompilationTimeMonitoringSupported ?: false).toString(),
+            "thread_cpu_time_supported" to ManagementFactory.getThreadMXBean().isCurrentThreadCpuTimeSupported.toString(),
+            "process_cpu_time_supported" to (osBean?.processCpuTime?.let { it >= 0 } ?: false).toString(),
+            "jvm_input_arguments" to runtime.inputArguments.joinToString(" "),
+            "benchmark_class_location" to (Phase3A4bRuntimeBenchmark::class.java.protectionDomain.codeSource?.location?.toString() ?: "unavailable"),
+            "regional_generator_class_sha256" to classSha256("com/dungeonMaster/geography/RegionalTerrainGenerator.class"),
+            "routing_workspace_class_sha256" to classSha256("com/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace.class"),
+            "harness_sha256" to sha256(File("core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bRuntimeBenchmark.kt")),
+            "thread_allocated_bytes_supported" to ((ManagementFactory.getThreadMXBean() as? com.sun.management.ThreadMXBean)?.isThreadAllocatedMemorySupported ?: false).toString()
+        )
+        File(output, "runtime-environment.properties").writeText(
+            properties.entries.joinToString("\n", postfix = "\n") { (key, value) ->
+                "$key=${value.replace("\\", "\\\\").replace("\n", " ").replace("\r", " ")}"
+            }
+        )
+    }
+
+    private fun writeGcEvents(output: File) {
+        val expected = gcTotals().first
+        repeat(100) {
+            if (gcEvents.size >= expected) return@repeat
+            Thread.sleep(2)
+        }
+        val rows = synchronized(gcEvents) {
+            gcEvents.sortedBy { it.startUptimeMs }.map { event ->
+                listOf(event.collector, event.id, event.startUptimeMs, event.durationMs,
+                    csv(event.action), csv(event.cause)).joinToString(",")
+            }
+        }
+        File(output, "gc-notifications.csv").writeText(
+            (listOf("collector,gc_id,start_jvm_uptime_ms,duration_ms,action,cause") + rows).joinToString("\n", postfix = "\n")
+        )
+    }
+
+    private fun classSha256(resourceName: String): String = runCatching {
+        Phase3A4bRuntimeBenchmark::class.java.classLoader.getResourceAsStream(resourceName)?.use { stream ->
+            MessageDigest.getInstance("SHA-256").digest(stream.readBytes()).joinToString("") { "%02x".format(it) }
+        } ?: "NOT_PRESENT"
+    }.getOrDefault("UNAVAILABLE")
+
+    private fun sha256(file: File): String = runCatching {
+        MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString("") { "%02x".format(it) }
+    }.getOrDefault("UNAVAILABLE")
 
     private fun gcTotals(): Pair<Long, Long> = ManagementFactory.getGarbageCollectorMXBeans().fold(0L to 0L) { total, bean ->
         (total.first + bean.collectionCount.coerceAtLeast(0)) to (total.second + bean.collectionTime.coerceAtLeast(0))
@@ -370,6 +551,6 @@ object Phase3A4bRuntimeBenchmark {
         return fields
     }
     private fun gitHead(): String = runCatching {
-        ProcessBuilder("git", "rev-parse", "--short", "HEAD").start().inputStream.bufferedReader().readText().trim()
+        ProcessBuilder("git", "rev-parse", "HEAD").start().inputStream.bufferedReader().readText().trim()
     }.getOrDefault("unknown")
 }

@@ -1,0 +1,156 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-09T13:44:08Z
+exit=0
+
+$ uname -a
+Darwin MacBook-Pro.local 25.3.0 Darwin Kernel Version 25.3.0: Wed Jan 28 20:54:46 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T6000 x86_64
+exit=0
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.3.1
+ProductVersionExtra:	(a)
+BuildVersion:		25D771280a
+exit=0
+
+$ sysctl -n machdep.cpu.brand_string
+Apple M1 Pro
+exit=0
+
+$ sysctl -n hw.logicalcpu
+8
+exit=0
+
+$ sysctl -n hw.physicalcpu
+8
+exit=0
+
+$ sysctl -n hw.memsize
+17179869184
+exit=0
+
+$ sysctl vm.swapusage
+vm.swapusage: total = 6144.00M  used = 4932.94M  free = 1211.06M  (encrypted)
+exit=0
+
+$ vm_stat
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                               81916.
+Pages active:                            196128.
+Pages inactive:                          208768.
+Pages speculative:                         3788.
+Pages throttled:                              0.
+Pages wired down:                        130114.
+Pages purgeable:                             80.
+"Translation faults":                1027153983.
+Pages copy-on-write:                   29383122.
+Pages zero filled:                    212905737.
+Pages reactivated:                    207100153.
+Pages purged:                          13428267.
+File-backed pages:                       132292.
+Anonymous pages:                         276392.
+Pages stored in compressor:             1594784.
+Pages occupied by compressor:            388269.
+Decompressions:                       222176851.
+Compressions:                         245122083.
+Pageins:                               13618106.
+Pageouts:                                641149.
+Swapins:                                3490927.
+Swapouts:                               4153617.
+exit=0
+
+$ memory_pressure
+The system has 17179869184 (4194304 pages with a page size of 4096).
+
+Stats: 
+Pages free: 81940 
+Pages purgeable: 624 
+Pages purged: 13428267 
+
+Swap I/O:
+Swapins: 3490927 
+Swapouts: 4153617 
+
+Page Q counts:
+Pages active: 196133 
+Pages inactive: 208768 
+Pages speculative: 3790 
+Pages throttled: 0 
+Pages wired down: 130114 
+
+Compressor Stats:
+Pages used by compressor: 388266 
+Pages decompressed: 222176861 
+Pages compressed: 245122083 
+
+File I/O:
+Pageins: 13618106 
+Pageouts: 641149 
+
+System-wide memory free percentage: 48%
+exit=0
+
+$ pmset -g batt
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23593059)	100%; charged; 0:00 remaining present: true
+exit=0
+
+$ pmset -g custom
+Battery Power:
+ lowpowermode         0
+ Sleep On Power Button 1
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         90
+ womp                 0
+ networkoversleep     0
+ sleep                1
+ lessbright           1
+ disksleep            10
+AC Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         180
+ womp                 1
+ networkoversleep     0
+ sleep                0
+ disksleep            10
+exit=0
+
+$ pmset -g therm
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+exit=0
+
+$ sh -c ps -Ao pid,ppid,pcpu,pmem,state,comm | sort -k3nr | head -n 25
+4650     1  36.1  0.1 Rs   /System/Library/PrivateFrameworks/Ecosystem.framework/Support/ecosystemd
+33328 33272  30.2  1.0 S    /Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/Frameworks/Docker Desktop Helper (Renderer).app/Contents/MacOS/Docker Desktop Helper (Renderer)
+63534     1  25.1  0.1 Rs   /System/Library/PrivateFrameworks/EcosystemAnalytics.framework/Support/ecosystemanalyticsd
+33283     1  20.9  6.3 Rs   /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+  970     1  19.0  0.1 Ss   /usr/libexec/trustd
+ 1354  1337  15.0  1.8 S    /Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex
+46948  1354  13.8  0.1 Ss   /usr/local/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python
+  993   971   8.9  0.4 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)
+  422     1   8.0  0.3 Ss   /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+65535     1   5.8  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+  597     1   5.3  0.2 Ss   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+  375     1   2.8  0.1 Ss   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+44722     1   2.8  0.1 Rs   /Applications/WireGuard.app/Contents/PlugIns/WireGuardNetworkExtension.appex/Contents/MacOS/WireGuardNetworkExtension
+65262     1   2.7  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+ 1339   971   2.1  3.3 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+  535     1   1.9  0.2 Ss   /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN
+33389     1   1.9  5.5 R    /Applications/PhpStorm.app/Contents/MacOS/phpstorm
+  590     1   1.8  0.0 Ss   /usr/libexec/rosetta/oahd
+65536     1   1.8  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+34639 33756   1.6  0.0 R+   php
+46025   971   1.6  0.4 R    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+52475   971   1.6  0.4 R    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+  419     1   1.4  0.1 Ss   /System/Library/PrivateFrameworks/CoreAnalytics.framework/Support/analyticsd
+45705   971   1.4  0.4 R    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+    1     0   1.1  0.0 Ss   /sbin/launchd
+exit=0

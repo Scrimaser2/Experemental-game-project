@@ -1,0 +1,156 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-10T06:50:07Z
+exit=0
+
+$ uname -a
+Darwin MacBook-Pro.local 25.3.0 Darwin Kernel Version 25.3.0: Wed Jan 28 20:54:46 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T6000 x86_64
+exit=0
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.3.1
+ProductVersionExtra:	(a)
+BuildVersion:		25D771280a
+exit=0
+
+$ sysctl -n machdep.cpu.brand_string
+Apple M1 Pro
+exit=0
+
+$ sysctl -n hw.logicalcpu
+8
+exit=0
+
+$ sysctl -n hw.physicalcpu
+8
+exit=0
+
+$ sysctl -n hw.memsize
+17179869184
+exit=0
+
+$ sysctl vm.swapusage
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+exit=0
+
+$ vm_stat
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                              139446.
+Pages active:                            298750.
+Pages inactive:                          321459.
+Pages speculative:                         6461.
+Pages throttled:                              0.
+Pages wired down:                        111899.
+Pages purgeable:                           4643.
+"Translation faults":                  11262650.
+Pages copy-on-write:                     680732.
+Pages zero filled:                      5091253.
+Pages reactivated:                       753956.
+Pages purged:                             60427.
+File-backed pages:                       275051.
+Anonymous pages:                         351619.
+Pages stored in compressor:              320066.
+Pages occupied by compressor:            130990.
+Decompressions:                          144236.
+Compressions:                            591717.
+Pageins:                                1033397.
+Pageouts:                                  8664.
+Swapins:                                      0.
+Swapouts:                                     0.
+exit=0
+
+$ memory_pressure
+The system has 17179869184 (4194304 pages with a page size of 4096).
+
+Stats: 
+Pages free: 139378 
+Pages purgeable: 4427 
+Pages purged: 60427 
+
+Swap I/O:
+Swapins: 0 
+Swapouts: 0 
+
+Page Q counts:
+Pages active: 298755 
+Pages inactive: 321459 
+Pages speculative: 6463 
+Pages throttled: 0 
+Pages wired down: 111899 
+
+Compressor Stats:
+Pages used by compressor: 130990 
+Pages decompressed: 144238 
+Pages compressed: 591717 
+
+File I/O:
+Pageins: 1033397 
+Pageouts: 8664 
+
+System-wide memory free percentage: 75%
+exit=0
+
+$ pmset -g batt
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23527523)	70%; charging; 1:13 remaining present: true
+exit=0
+
+$ pmset -g custom
+Battery Power:
+ lowpowermode         0
+ Sleep On Power Button 1
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         90
+ womp                 0
+ networkoversleep     0
+ sleep                1
+ lessbright           1
+ disksleep            10
+AC Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         180
+ womp                 1
+ networkoversleep     0
+ sleep                0
+ disksleep            10
+exit=0
+
+$ pmset -g therm
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+exit=0
+
+$ sh -c ps -Ao pid,ppid,pcpu,pmem,state,comm | sort -k3nr | head -n 25
+421     1  37.9  0.6 Ss   /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 1093     1  31.2  0.1 Ss   /System/Library/PrivateFrameworks/Ecosystem.framework/Support/ecosystemd
+  598     1  22.2  0.1 Ss   /System/Library/PrivateFrameworks/EcosystemAnalytics.framework/Support/ecosystemanalyticsd
+  947     1  19.0  0.1 Ss   /usr/libexec/trustd
+ 6073  1457  14.4  0.1 Ss   /usr/local/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python
+ 7395     1  10.6  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+ 1445  1094   9.4  3.3 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+ 7388     1   8.6  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+ 7391     1   8.6  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+ 7389     1   8.5  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+ 7390     1   8.1  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+ 7393     1   7.9  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+ 7392     1   7.1  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+    1     0   5.0  0.1 Ss   /sbin/launchd
+  976     1   4.6  2.1 S    /Applications/Telegram.app/Contents/MacOS/Telegram
+ 1103  1094   4.5  0.5 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)
+  413     1   3.6  0.0 Ss   /usr/sbin/notifyd
+  524     1   3.2  1.1 Ss   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+  374     1   3.0  0.2 Ss   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+  386     1   2.6  0.1 Ss   /usr/libexec/opendirectoryd
+  619     1   2.6  0.0 S    /usr/sbin/cfprefsd
+  423     1   2.3  0.0 Ss   /usr/sbin/cfprefsd
+  345     1   1.6  0.2 Ss   /usr/libexec/logd
+  640     1   1.3  0.4 S    /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
+  969     1   1.3  0.1 Ss   /Applications/WireGuard.app/Contents/PlugIns/WireGuardNetworkExtension.appex/Contents/MacOS/WireGuardNetworkExtension
+exit=0

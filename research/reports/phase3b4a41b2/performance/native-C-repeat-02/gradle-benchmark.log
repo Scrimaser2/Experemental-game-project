@@ -1,0 +1,158 @@
+Initialized native services in: /Users/redcollar/.gradle/native
+Initialized jansi services in: /Users/redcollar/.gradle/native
+The current JVM process isn't compatible with build requirement. The maximum heap size is insufficient.
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home, JAVA_VERSION=23.0.2, JAVA_VENDOR=Amazon.com Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=23.0.2+7-FR, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=23.0.2+7-FR, VM_VENDOR=Amazon.com Inc., OS_ARCH=aarch64}
+Starting process 'Gradle build daemon'. Working directory: /Users/redcollar/.gradle/daemon/9.5.1 Command: /Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED -Xms512M -Xmx1G -Dfile.encoding=UTF-8 -Duser.country=RU -Duser.language=ru -Duser.variant -cp /Users/redcollar/.gradle/wrapper/dists/gradle-9.5.1-bin/iq79hdu3mqx29lgffhp8bfmx/gradle-9.5.1/lib/gradle-daemon-main-9.5.1.jar -javaagent:/Users/redcollar/.gradle/wrapper/dists/gradle-9.5.1-bin/iq79hdu3mqx29lgffhp8bfmx/gradle-9.5.1/lib/agents/gradle-instrumentation-agent-9.5.1.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.5.1
+Successfully started process 'Gradle build daemon'
+An attempt to start the daemon took 0.696 secs.
+The client will now receive all logging from the daemon (pid: 21612). The daemon log file: /Users/redcollar/.gradle/daemon/9.5.1/daemon-21612.out.log
+Daemon will be stopped at the end of the build 
+Using 8 worker leases.
+Operational build model parameters: {cachingModelBuilding=false, configurationCache=false, configurationCacheDisabledReason=null, configurationCacheParallelLoad=false, configurationCacheParallelStore=false, configureOnDemand=false, invalidateCoupledProjects=false, isolatedProjects=false, modelAsProjectDependency=false, modelBuilding=false, parallelModelBuilding=false, parallelProjectConfiguration=false, parallelProjectExecution=false, resilientModelBuilding=false}
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home, JAVA_VERSION=23.0.2, JAVA_VENDOR=Amazon.com Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=23.0.2+7-FR, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=23.0.2+7-FR, VM_VENDOR=Amazon.com Inc., OS_ARCH=aarch64}
+Watching the file system is configured to be enabled if available
+Now considering [/private/tmp/phase3b4a41b2-bench/worktree-C] as hierarchies to watch
+File system watching is active
+Starting Build
+Resolved plugin [id: 'org.gradle.toolchains.foojay-resolver-convention', version: '1.0.0']
+Settings evaluated using settings file '/private/tmp/phase3b4a41b2-bench/worktree-C/settings.gradle'.
+Projects loaded. Root project using build file '/private/tmp/phase3b4a41b2-bench/worktree-C/build.gradle'.
+Included projects: [root project 'worktree-C', project ':android', project ':core', project ':lwjgl3', project ':rendering', project ':research']
+
+> Configure project :
+Evaluating root project 'worktree-C' using build file '/private/tmp/phase3b4a41b2-bench/worktree-C/build.gradle'.
+Build e95efa1f-e650-4f3a-b7ac-b533e1c22af4 is started
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+
+> Configure project :android
+Evaluating project ':android' using build file '/private/tmp/phase3b4a41b2-bench/worktree-C/android/build.gradle'.
+Using default execution profile
+Using Kotlin Gradle Plugin gradle813 variant
+
+> Configure project :core
+Evaluating project ':core' using build file '/private/tmp/phase3b4a41b2-bench/worktree-C/core/build.gradle'.
+kotlin scripting plugin: created the scripting discovery configuration: researchKotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: researchTestKotlinScriptDef
+
+> Configure project :rendering
+Evaluating project ':rendering' using build file '/private/tmp/phase3b4a41b2-bench/worktree-C/rendering/build.gradle'.
+
+> Configure project :lwjgl3
+Evaluating project ':lwjgl3' using build file '/private/tmp/phase3b4a41b2-bench/worktree-C/lwjgl3/build.gradle'.
+Resolved plugin [id: 'application']
+
+> Configure project :research
+Evaluating project ':research' using build file '/private/tmp/phase3b4a41b2-bench/worktree-C/research/build.gradle'.
+All projects evaluated.
+Task path ':core:terrainPhase3A4bRuntimeBenchmark' matched project ':core'
+Task name matched 'terrainPhase3A4bRuntimeBenchmark'
+Selected primary task 'terrainPhase3A4bRuntimeBenchmark' from project :core
+Tasks to be executed: [task ':core:checkKotlinGradlePluginConfigurationErrors', task ':core:compileKotlin', task ':core:generateEffectiveLombokConfig', task ':core:compileJava', task ':core:generateAssetList', task ':core:processResources', task ':core:classes', task ':core:compileResearchKotlin', task ':core:generateResearchEffectiveLombokConfig', task ':core:compileResearchJava', task ':core:processResearchResources', task ':core:researchClasses', task ':core:terrainPhase3A4bRuntimeBenchmark']
+Tasks that were excluded: []
+Resolve mutations for :core:checkKotlinGradlePluginConfigurationErrors (Thread[#74,Execution worker Thread 2,5,main]) started.
+:core:checkKotlinGradlePluginConfigurationErrors (Thread[#74,Execution worker Thread 2,5,main]) started.
+
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':core:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :core:compileKotlin (Thread[#74,Execution worker Thread 2,5,main]) started.
+:core:compileKotlin (Thread[#72,included builds,5,main]) started.
+
+> Task :core:compileKotlin UP-TO-DATE
+Caching disabled for task ':core:compileKotlin' because:
+  Build cache is disabled
+Skipping task ':core:compileKotlin' as it is up-to-date.
+Resolve mutations for :core:generateEffectiveLombokConfig (Thread[#72,included builds,5,main]) started.
+:core:generateEffectiveLombokConfig (Thread[#72,included builds,5,main]) started.
+
+> Task :core:generateEffectiveLombokConfig UP-TO-DATE
+Custom actions are attached to task ':core:generateEffectiveLombokConfig'.
+Caching disabled for task ':core:generateEffectiveLombokConfig' because:
+  Build cache is disabled
+Skipping task ':core:generateEffectiveLombokConfig' as it is up-to-date.
+Resolve mutations for :core:compileJava (Thread[#72,included builds,5,main]) started.
+:core:compileJava (Thread[#72,included builds,5,main]) started.
+
+> Task :core:compileJava NO-SOURCE
+Skipping task ':core:compileJava' as it has no source files and no previous output files.
+Resolve mutations for :core:generateAssetList (Thread[#72,included builds,5,main]) started.
+:core:generateAssetList (Thread[#72,included builds,5,main]) started.
+
+> Task :core:generateAssetList UP-TO-DATE
+Skipping task ':core:generateAssetList' as it has no actions.
+Resolve mutations for :core:processResources (Thread[#72,included builds,5,main]) started.
+:core:processResources (Thread[#72,included builds,5,main]) started.
+
+> Task :core:processResources NO-SOURCE
+Skipping task ':core:processResources' as it has no source files and no previous output files.
+Resolve mutations for :core:classes (Thread[#72,included builds,5,main]) started.
+:core:classes (Thread[#72,included builds,5,main]) started.
+
+> Task :core:classes UP-TO-DATE
+Skipping task ':core:classes' as it has no actions.
+Resolve mutations for :core:compileResearchKotlin (Thread[#72,included builds,5,main]) started.
+:core:compileResearchKotlin (Thread[#72,included builds,5,main]) started.
+
+> Task :core:compileResearchKotlin UP-TO-DATE
+Caching disabled for task ':core:compileResearchKotlin' because:
+  Build cache is disabled
+Skipping task ':core:compileResearchKotlin' as it is up-to-date.
+Resolve mutations for :core:generateResearchEffectiveLombokConfig (Thread[#72,included builds,5,main]) started.
+:core:generateResearchEffectiveLombokConfig (Thread[#72,included builds,5,main]) started.
+
+> Task :core:generateResearchEffectiveLombokConfig UP-TO-DATE
+Custom actions are attached to task ':core:generateResearchEffectiveLombokConfig'.
+Caching disabled for task ':core:generateResearchEffectiveLombokConfig' because:
+  Build cache is disabled
+Skipping task ':core:generateResearchEffectiveLombokConfig' as it is up-to-date.
+Resolve mutations for :core:compileResearchJava (Thread[#72,included builds,5,main]) started.
+:core:compileResearchJava (Thread[#72,included builds,5,main]) started.
+
+> Task :core:compileResearchJava NO-SOURCE
+Skipping task ':core:compileResearchJava' as it has no source files and no previous output files.
+Resolve mutations for :core:processResearchResources (Thread[#72,included builds,5,main]) started.
+:core:processResearchResources (Thread[#72,included builds,5,main]) started.
+
+> Task :core:processResearchResources NO-SOURCE
+Skipping task ':core:processResearchResources' as it has no source files and no previous output files.
+Resolve mutations for :core:researchClasses (Thread[#72,included builds,5,main]) started.
+:core:researchClasses (Thread[#72,included builds,5,main]) started.
+
+> Task :core:researchClasses UP-TO-DATE
+Skipping task ':core:researchClasses' as it has no actions.
+Resolve mutations for :core:terrainPhase3A4bRuntimeBenchmark (Thread[#72,included builds,5,main]) started.
+:core:terrainPhase3A4bRuntimeBenchmark (Thread[#72,included builds,5,main]) started.
+
+> Task :core:terrainPhase3A4bRuntimeBenchmark
+Caching disabled for task ':core:terrainPhase3A4bRuntimeBenchmark' because:
+  Build cache is disabled
+Task ':core:terrainPhase3A4bRuntimeBenchmark' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home/bin/java''. Working directory: /private/tmp/phase3b4a41b2-bench/worktree-C Command: /Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home/bin/java -Dterrain.benchmark.captureStages=false -Dterrain.benchmark.cases=adaptive-routing,known-unsatisfied,qualified-lake-free -Dterrain.benchmark.warmups=5 -Dterrain.research.export=FULL -Dterrain.research.fullBudgetBytes=10485760 -Dterrain.research.selection=all -XX:+UseG1GC -Xms512m -Xmx2g -Dfile.encoding=UTF-8 -Duser.country=RU -Duser.language=ru -Duser.variant -cp /private/tmp/phase3b4a41b2-bench/worktree-C/core/build/classes/java/research:/private/tmp/phase3b4a41b2-bench/worktree-C/core/build/classes/kotlin/research:/private/tmp/phase3b4a41b2-bench/worktree-C/core/build/resources/research:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.squidpony/squidgrid/4.0.11/bdcd737cd167a829d9547527f3b32ce7827ffae1/squidgrid-4.0.11.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/919f0dfe192fb4e063e7dacadee7f8bb9a2672a9/annotations-13.0.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.squidpony/squidcore/4.0.11/e60bfd93091c0ca30f5a13f1b95656fea3a59d36/squidcore-4.0.11.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/crux/0.1.3/626c91ae4ec3b4776760c7f04800b3e06e82c62e/crux-0.1.3.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/digital/0.10.0/de1d86dc6ac4a53e04a86112e6cf8121c401d50d/digital-0.10.0.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/jdkgdxds/2.1.3/b80a2b3762e2b1752cb00451338b949ee3651bb3/jdkgdxds-2.1.3.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/regexodus/0.1.21/30d9a10dfabd871d2eebeca64c1e8c6372546d0c/regexodus-0.1.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/juniper/0.10.3/9487b0da31d20b555f7b70e02fc51da9db3c81a6/juniper-0.10.3.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/funderby/0.1.2/551f80e10d199fd55b16b79206afd58350e4d8a7/funderby-0.1.2.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.44/503fd0b002dbb237fa4656cf4b8021666a8aebac/lombok-1.18.44.jar:/private/tmp/phase3b4a41b2-bench/worktree-C/core/build/classes/java/main:/private/tmp/phase3b4a41b2-bench/worktree-C/core/build/classes/kotlin/main:/private/tmp/phase3b4a41b2-bench/worktree-C/core/build/resources/main com.dungeonMaster.terrainresearch.Phase3A4bRuntimeBenchmark /Users/redcollar/Desktop/rpg/research/reports/phase3b4a41b2/performance/native-C-repeat-02 10
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home/bin/java''
+Build e95efa1f-e650-4f3a-b7ac-b533e1c22af4 is closed
+
+[Incubating] Problems report is available at: file:///private/tmp/phase3b4a41b2-bench/worktree-C/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 28s
+5 actionable tasks: 1 executed, 4 up-to-date
+Watched directory hierarchies: [/private/tmp/phase3b4a41b2-bench/worktree-C]
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.1/userguide/configuration_cache_enabling.html

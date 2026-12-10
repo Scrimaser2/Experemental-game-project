@@ -1,0 +1,3 @@
+[0.232s][info][jfr,startup] Started recording 1.
+[0.232s][info][jfr,startup] 
+[0.232s][info][jfr,startup] Use jcmd 34859 JFR.dump name=1 to copy recording data to file.

@@ -1,0 +1,9 @@
+case,seed,region,mode,samples,median_ms,p95_ms,min_ms,max_ms,median_allocated_bytes,max_sampled_heap_bytes,gc_count_max,gc_time_ms_max,median_rss_bytes,status
+qualified-lake-free,24301,"10,19",uncached,10,176.000,200.892,156.523,200.892,556026736,655970000,2,9,812531712,PASS
+qualified-lake-free,24301,"10,19",shared-contracts,10,164.681,192.478,146.623,192.478,526309544,628063736,2,10,815284224,PASS
+adaptive-routing,285101,"12,16",uncached,10,172.442,350.734,140.877,350.734,557817080,680308344,2,13,865943552,PASS
+adaptive-routing,285101,"12,16",shared-contracts,10,154.614,275.971,138.651,275.971,544944376,673207392,2,8,863584256,PASS
+known-unsatisfied,229668,"13,18",uncached,10,337.791,821.906,315.115,821.906,554331152,679550368,2,38,957235200,UNSATISFIED_CONSTRAINTS
+known-unsatisfied,229668,"13,18",shared-contracts,10,354.566,495.021,275.102,495.021,485639680,709215376,2,20,942800896,UNSATISFIED_CONSTRAINTS
+adaptive-routing,285101,"12,16",cached-provider,10,0.016,0.335,0.014,0.335,216,293928112,0,0,NA,PASS
+neighbor-region,285101,"13,16",provider-generation,1,186.132,186.132,186.132,186.132,539380656,400422752,1,12,NA,PASS

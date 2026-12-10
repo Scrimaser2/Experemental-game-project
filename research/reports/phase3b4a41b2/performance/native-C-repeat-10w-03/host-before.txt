@@ -1,0 +1,156 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-09T12:36:46Z
+exit=0
+
+$ uname -a
+Darwin MacBook-Pro.local 25.3.0 Darwin Kernel Version 25.3.0: Wed Jan 28 20:54:46 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T6000 x86_64
+exit=0
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.3.1
+ProductVersionExtra:	(a)
+BuildVersion:		25D771280a
+exit=0
+
+$ sysctl -n machdep.cpu.brand_string
+Apple M1 Pro
+exit=0
+
+$ sysctl -n hw.logicalcpu
+8
+exit=0
+
+$ sysctl -n hw.physicalcpu
+8
+exit=0
+
+$ sysctl -n hw.memsize
+17179869184
+exit=0
+
+$ sysctl vm.swapusage
+vm.swapusage: total = 8192.00M  used = 7638.12M  free = 553.88M  (encrypted)
+exit=0
+
+$ vm_stat
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                               35038.
+Pages active:                            189668.
+Pages inactive:                          183872.
+Pages speculative:                         4672.
+Pages throttled:                              0.
+Pages wired down:                        126828.
+Pages purgeable:                             39.
+"Translation faults":                 699659387.
+Pages copy-on-write:                   21383122.
+Pages zero filled:                    163928854.
+Pages reactivated:                    117589327.
+Pages purged:                          10163118.
+File-backed pages:                       121412.
+Anonymous pages:                         256800.
+Pages stored in compressor:             1917613.
+Pages occupied by compressor:            468933.
+Decompressions:                       116711966.
+Compressions:                         131345886.
+Pageins:                               10722374.
+Pageouts:                                448396.
+Swapins:                                1208772.
+Swapouts:                               1816465.
+exit=0
+
+$ memory_pressure
+The system has 17179869184 (4194304 pages with a page size of 4096).
+
+Stats: 
+Pages free: 33983 
+Pages purgeable: 39 
+Pages purged: 10163118 
+
+Swap I/O:
+Swapins: 1208780 
+Swapouts: 1816465 
+
+Page Q counts:
+Pages active: 190143 
+Pages inactive: 184427 
+Pages speculative: 4687 
+Pages throttled: 0 
+Pages wired down: 126828 
+
+Compressor Stats:
+Pages used by compressor: 468863 
+Pages decompressed: 116712168 
+Pages compressed: 131345886 
+
+File I/O:
+Pageins: 10722383 
+Pageouts: 448396 
+
+System-wide memory free percentage: 40%
+exit=0
+
+$ pmset -g batt
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23593059)	100%; charged; 0:00 remaining present: true
+exit=0
+
+$ pmset -g custom
+Battery Power:
+ lowpowermode         0
+ Sleep On Power Button 1
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         90
+ womp                 0
+ networkoversleep     0
+ sleep                1
+ lessbright           1
+ disksleep            10
+AC Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         180
+ womp                 1
+ networkoversleep     0
+ sleep                0
+ disksleep            10
+exit=0
+
+$ pmset -g therm
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+exit=0
+
+$ sh -c ps -Ao pid,ppid,pcpu,pmem,state,comm | sort -k3nr | head -n 25
+27116 27104 552.7  8.0 Rs   /Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home/bin/java
+  422     1  42.5  0.2 Rs   /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+81250  5513  24.0  1.5 R    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper (Renderer).app/Contents/MacOS/Yandex Helper (Renderer)
+ 5536  5513  19.8  0.4 S    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper.app/Contents/MacOS/Yandex Helper
+33283     1  10.7  3.2 Ss   /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+24595  1354   9.6  0.1 Ss   /usr/local/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python
+24788  1354   5.3  2.4 Ss   /Users/redcollar/Library/Android/sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64-headless
+ 5513     1   3.9  1.5 S    /Applications/Yandex.app/Contents/MacOS/Yandex
+  725     1   3.3  0.2 S    /System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter
+33389     1   2.1  0.6 R    /Applications/PhpStorm.app/Contents/MacOS/phpstorm
+28708     1   2.0  0.1 R    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+28706     1   1.9  0.1 R    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+28705     1   1.7  0.1 R    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+  375     1   1.6  0.1 Rs   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+34639 33756   1.5  0.0 S+   php
+33244 33241   1.2  0.7 S    /Applications/Docker.app/Contents/MacOS/com.docker.backend
+  350     1   1.1  0.0 Ss   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd
+  414     1   1.1  0.0 Ss   /usr/sbin/notifyd
+28702     1   1.1  0.1 R    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+    1     0   1.0  0.1 Ss   /sbin/launchd
+  424     1   1.0  0.0 Ss   /usr/sbin/cfprefsd
+  590     1   0.9  0.0 Ss   /usr/libexec/rosetta/oahd
+  616     1   0.9  0.0 S    /usr/sbin/cfprefsd
+ 5537  5513   0.9  0.4 S    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper.app/Contents/MacOS/Yandex Helper
+  644     1   0.6  0.2 S    /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
+exit=0

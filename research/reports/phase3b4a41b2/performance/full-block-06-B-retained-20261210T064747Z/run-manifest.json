@@ -1,0 +1,41 @@
+{
+  "run_id": "full-block-06-B",
+  "role": "matched full corpus confirmation",
+  "revision_role": "B",
+  "revision": "225387939ac40d6a95321e5d8b4088a786a26f89",
+  "cases_selection": "all",
+  "case_names": [
+    "qualified-lake-free",
+    "spatial-transit",
+    "adaptive-routing",
+    "lake-bearing-scoped-balance",
+    "known-unsatisfied"
+  ],
+  "warmups_per_case_mode": 10,
+  "samples_per_case_mode": 10,
+  "block_order_index": 1,
+  "harness_sha256": "f4e7943a8b1dcd0542fdbcea222705296be61fc9c5fceaf0d9d95dac7d36d213",
+  "started_utc": "2026-12-09T17:06:02.006793+00:00",
+  "command": [
+    "./gradlew",
+    ":core:terrainPhase3A4bRuntimeBenchmark",
+    "-PresearchArgs=/Users/redcollar/Desktop/rpg/research/reports/phase3b4a41b2/performance/full-block-06-B 10",
+    "-Dterrain.research.export=FULL",
+    "-Dterrain.research.fullBudgetBytes=10485760",
+    "-Dterrain.research.selection=all",
+    "-Dterrain.benchmark.cases=all",
+    "-Dterrain.benchmark.warmups=10",
+    "-Dterrain.benchmark.captureStages=false",
+    "--no-daemon",
+    "--no-build-cache",
+    "--console",
+    "plain"
+  ],
+  "java_home_requested": "/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home",
+  "expected_java_version": "23.0.2",
+  "expected_arch": "aarch64",
+  "jfr_recording": null,
+  "status": "INTERRUPTED_BY_USER_STOP",
+  "interruption_observed_utc": "2026-12-10T06:42:51.235581+00:00",
+  "interruption_reason": "Benchmark process was absent after the user interruption; exact process exit time is unknown."
+}

@@ -1,0 +1,125 @@
+Initialized native services in: /Users/redcollar/.gradle/native
+Initialized jansi services in: /Users/redcollar/.gradle/native
+The current JVM process isn't compatible with build requirement. The maximum heap size is insufficient.
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home, JAVA_VERSION=23.0.2, JAVA_VENDOR=Amazon.com Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=23.0.2+7-FR, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=23.0.2+7-FR, VM_VENDOR=Amazon.com Inc., OS_ARCH=aarch64}
+Starting process 'Gradle build daemon'. Working directory: /Users/redcollar/.gradle/daemon/9.5.1 Command: /Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED -Xms512M -Xmx1G -Dfile.encoding=UTF-8 -Duser.country=RU -Duser.language=ru -Duser.variant -cp /Users/redcollar/.gradle/wrapper/dists/gradle-9.5.1-bin/iq79hdu3mqx29lgffhp8bfmx/gradle-9.5.1/lib/gradle-daemon-main-9.5.1.jar -javaagent:/Users/redcollar/.gradle/wrapper/dists/gradle-9.5.1-bin/iq79hdu3mqx29lgffhp8bfmx/gradle-9.5.1/lib/agents/gradle-instrumentation-agent-9.5.1.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.5.1
+Successfully started process 'Gradle build daemon'
+An attempt to start the daemon took 1.361 secs.
+The client will now receive all logging from the daemon (pid: 7535). The daemon log file: /Users/redcollar/.gradle/daemon/9.5.1/daemon-7535.out.log
+Daemon will be stopped at the end of the build 
+Using 8 worker leases.
+Operational build model parameters: {cachingModelBuilding=false, configurationCache=false, configurationCacheDisabledReason=null, configurationCacheParallelLoad=false, configurationCacheParallelStore=false, configureOnDemand=false, invalidateCoupledProjects=false, isolatedProjects=false, modelAsProjectDependency=false, modelBuilding=false, parallelModelBuilding=false, parallelProjectConfiguration=false, parallelProjectExecution=false, resilientModelBuilding=false}
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home, JAVA_VERSION=23.0.2, JAVA_VENDOR=Amazon.com Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=23.0.2+7-FR, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=23.0.2+7-FR, VM_VENDOR=Amazon.com Inc., OS_ARCH=aarch64}
+Watching the file system is configured to be enabled if available
+Now considering [/private/tmp/phase3b4a41b2-bench/worktree-C] as hierarchies to watch
+File system watching is active
+Starting Build
+Resolved plugin [id: 'org.gradle.toolchains.foojay-resolver-convention', version: '1.0.0']
+Settings evaluated using settings file '/private/tmp/phase3b4a41b2-bench/worktree-C/settings.gradle'.
+Projects loaded. Root project using build file '/private/tmp/phase3b4a41b2-bench/worktree-C/build.gradle'.
+Included projects: [root project 'worktree-C', project ':android', project ':core', project ':lwjgl3', project ':rendering', project ':research']
+
+> Configure project :
+Evaluating root project 'worktree-C' using build file '/private/tmp/phase3b4a41b2-bench/worktree-C/build.gradle'.
+Build 6b766ff4-5a13-42ca-ae0c-59fae377767f is started
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+
+> Configure project :android
+Evaluating project ':android' using build file '/private/tmp/phase3b4a41b2-bench/worktree-C/android/build.gradle'.
+Using default execution profile
+Using Kotlin Gradle Plugin gradle813 variant
+
+> Configure project :core
+Evaluating project ':core' using build file '/private/tmp/phase3b4a41b2-bench/worktree-C/core/build.gradle'.
+Caching disabled for Groovy DSL script compilation (cp_proj) because:
+  Build cache is disabled
+  Not worth caching.
+Compiling build file '/private/tmp/phase3b4a41b2-bench/worktree-C/core/build.gradle' using SubsetScriptTransformer.
+Caching disabled for Groovy DSL script compilation (proj) because:
+  Build cache is disabled
+  Not worth caching.
+Compiling build file '/private/tmp/phase3b4a41b2-bench/worktree-C/core/build.gradle' using BuildScriptTransformer.
+kotlin scripting plugin: created the scripting discovery configuration: researchKotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: researchTestKotlinScriptDef
+
+> Configure project :rendering
+Evaluating project ':rendering' using build file '/private/tmp/phase3b4a41b2-bench/worktree-C/rendering/build.gradle'.
+
+> Configure project :lwjgl3
+Evaluating project ':lwjgl3' using build file '/private/tmp/phase3b4a41b2-bench/worktree-C/lwjgl3/build.gradle'.
+Resolved plugin [id: 'application']
+
+> Configure project :research
+Evaluating project ':research' using build file '/private/tmp/phase3b4a41b2-bench/worktree-C/research/build.gradle'.
+All projects evaluated.
+Task name matched 'clean'
+Selected primary task 'clean' from project :
+Tasks to be executed: [task ':android:clean', task ':core:clean', task ':lwjgl3:clean', task ':rendering:clean', task ':research:clean']
+Tasks that were excluded: []
+Resolve mutations for :android:clean (Thread[#73,Execution worker,5,main]) started.
+:android:clean (Thread[#73,Execution worker,5,main]) started.
+
+> Task :android:clean UP-TO-DATE
+Caching disabled for task ':android:clean' because:
+  Build cache is disabled
+Task ':android:clean' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+Resolve mutations for :core:clean (Thread[#72,included builds,5,main]) started.
+:core:clean (Thread[#72,included builds,5,main]) started.
+
+> Task :core:clean UP-TO-DATE
+Caching disabled for task ':core:clean' because:
+  Build cache is disabled
+Task ':core:clean' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+Resolve mutations for :lwjgl3:clean (Thread[#72,included builds,5,main]) started.
+:lwjgl3:clean (Thread[#72,included builds,5,main]) started.
+
+> Task :lwjgl3:clean UP-TO-DATE
+Caching disabled for task ':lwjgl3:clean' because:
+  Build cache is disabled
+Task ':lwjgl3:clean' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+Resolve mutations for :rendering:clean (Thread[#72,included builds,5,main]) started.
+:rendering:clean (Thread[#72,included builds,5,main]) started.
+
+> Task :rendering:clean UP-TO-DATE
+Caching disabled for task ':rendering:clean' because:
+  Build cache is disabled
+Task ':rendering:clean' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+Resolve mutations for :research:clean (Thread[#72,included builds,5,main]) started.
+:research:clean (Thread[#72,included builds,5,main]) started.
+
+> Task :research:clean UP-TO-DATE
+Caching disabled for task ':research:clean' because:
+  Build cache is disabled
+Task ':research:clean' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+Build 6b766ff4-5a13-42ca-ae0c-59fae377767f is closed
+
+[Incubating] Problems report is available at: file:///private/tmp/phase3b4a41b2-bench/worktree-C/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 11s
+5 actionable tasks: 5 up-to-date
+Watched directory hierarchies: []
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.1/userguide/configuration_cache_enabling.html

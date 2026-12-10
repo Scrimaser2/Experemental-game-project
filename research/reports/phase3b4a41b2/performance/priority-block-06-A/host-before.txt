@@ -1,0 +1,156 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-09T16:40:29Z
+exit=0
+
+$ uname -a
+Darwin MacBook-Pro.local 25.3.0 Darwin Kernel Version 25.3.0: Wed Jan 28 20:54:46 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T6000 x86_64
+exit=0
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.3.1
+ProductVersionExtra:	(a)
+BuildVersion:		25D771280a
+exit=0
+
+$ sysctl -n machdep.cpu.brand_string
+Apple M1 Pro
+exit=0
+
+$ sysctl -n hw.logicalcpu
+8
+exit=0
+
+$ sysctl -n hw.physicalcpu
+8
+exit=0
+
+$ sysctl -n hw.memsize
+17179869184
+exit=0
+
+$ sysctl vm.swapusage
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+exit=0
+
+$ vm_stat
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                              146899.
+Pages active:                            208820.
+Pages inactive:                          251986.
+Pages speculative:                         2339.
+Pages throttled:                              0.
+Pages wired down:                        108015.
+Pages purgeable:                           2326.
+"Translation faults":                  47392434.
+Pages copy-on-write:                    2754140.
+Pages zero filled:                     16633488.
+Pages reactivated:                      3476920.
+Pages purged:                            200067.
+File-backed pages:                       192608.
+Anonymous pages:                         270537.
+Pages stored in compressor:              728014.
+Pages occupied by compressor:            290959.
+Decompressions:                         1391410.
+Compressions:                           3116421.
+Pageins:                                1402550.
+Pageouts:                                 26983.
+Swapins:                                      0.
+Swapouts:                                     0.
+exit=0
+
+$ memory_pressure
+The system has 17179869184 (4194304 pages with a page size of 4096).
+
+Stats: 
+Pages free: 147342 
+Pages purgeable: 2318 
+Pages purged: 200067 
+
+Swap I/O:
+Swapins: 0 
+Swapouts: 0 
+
+Page Q counts:
+Pages active: 208309 
+Pages inactive: 251987 
+Pages speculative: 2339 
+Pages throttled: 0 
+Pages wired down: 108015 
+
+Compressor Stats:
+Pages used by compressor: 290959 
+Pages decompressed: 1391414 
+Pages compressed: 3116421 
+
+File I/O:
+Pageins: 1402550 
+Pageouts: 26983 
+
+System-wide memory free percentage: 60%
+exit=0
+
+$ pmset -g batt
+Now drawing from 'Battery Power'
+ -InternalBattery-0 (id=22806627)	78%; discharging; 2:21 remaining present: true
+exit=0
+
+$ pmset -g custom
+Battery Power:
+ lowpowermode         0
+ Sleep On Power Button 1
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         90
+ womp                 0
+ networkoversleep     0
+ sleep                1
+ lessbright           1
+ disksleep            10
+AC Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         180
+ womp                 1
+ networkoversleep     0
+ sleep                0
+ disksleep            10
+exit=0
+
+$ pmset -g therm
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+exit=0
+
+$ sh -c ps -Ao pid,ppid,pcpu,pmem,state,comm | sort -k3nr | head -n 25
+1350     1  37.3  0.1 Rs   /System/Library/PrivateFrameworks/Ecosystem.framework/Support/ecosystemd
+  584     1  27.1  0.1 Rs   /System/Library/PrivateFrameworks/EcosystemAnalytics.framework/Support/ecosystemanalyticsd
+  946     1  24.3  0.1 Ss   /usr/libexec/trustd
+12884  2046  17.1  0.1 Ss   /usr/local/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python
+  529     1  14.3  0.4 Ss   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+  410     1  13.9  0.3 Ss   /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 1457  1450  10.5  0.9 R    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper.app/Contents/MacOS/Yandex Helper
+15072     1   9.0  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+12688     1   8.7  9.8 Ss   /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+13883  1450   8.3  2.5 S    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper (Renderer).app/Contents/MacOS/Yandex Helper (Renderer)
+  419     1   7.2  0.3 Ss   /usr/sbin/coreaudiod
+15059     1   5.8  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+15057     1   3.0  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+15060     1   2.9  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+15061     1   2.5  0.1 S    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+    1     0   2.4  0.1 Ss   /sbin/launchd
+  402     1   2.1  0.0 Ss   /usr/sbin/notifyd
+  363     1   1.9  0.1 Rs   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+  580     1   1.8  0.0 Ss   /usr/libexec/rosetta/oahd
+13881  1450   1.6  0.3 S    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper.app/Contents/MacOS/Yandex Helper
+  334     1   1.1  0.1 Ss   /usr/libexec/logd
+ 1529     1   1.0  0.1 Ss   /System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService
+  412     1   0.8  0.0 Ss   /usr/sbin/cfprefsd
+  625     1   0.8  0.1 S    /System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd
+ 1450     1   0.7  2.3 S    /Applications/Yandex.app/Contents/MacOS/Yandex
+exit=0

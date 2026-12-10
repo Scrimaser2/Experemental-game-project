@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.lwjgl3.TerrainBufferUploadTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-10T07:31:19.179Z" hostname="MacBook-Pro.local" time="0.076">
+  <properties/>
+  <testcase name="vertex upload failure disposes the partially allocated target exactly once()" classname="com.dungeonMaster.lwjgl3.TerrainBufferUploadTest" time="0.002"/>
+  <testcase name="cleanup failure is retained as suppressed while upload error propagates()" classname="com.dungeonMaster.lwjgl3.TerrainBufferUploadTest" time="0.002"/>
+  <testcase name="missing OpenGL context is classified before native allocation()" classname="com.dungeonMaster.lwjgl3.TerrainBufferUploadTest" time="0.002"/>
+  <testcase name="index upload failure disposes target after vertices were uploaded()" classname="com.dungeonMaster.lwjgl3.TerrainBufferUploadTest" time="0.001"/>
+  <testcase name="invalid mesh buffers are classified before requiring an OpenGL context()" classname="com.dungeonMaster.lwjgl3.TerrainBufferUploadTest" time="0.001"/>
+  <testcase name="fatal graphics error also disposes the partially allocated target()" classname="com.dungeonMaster.lwjgl3.TerrainBufferUploadTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

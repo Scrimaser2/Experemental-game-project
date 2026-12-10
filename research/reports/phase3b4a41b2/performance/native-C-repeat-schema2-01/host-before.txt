@@ -1,0 +1,156 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-09T12:43:35Z
+exit=0
+
+$ uname -a
+Darwin MacBook-Pro.local 25.3.0 Darwin Kernel Version 25.3.0: Wed Jan 28 20:54:46 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T6000 x86_64
+exit=0
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.3.1
+ProductVersionExtra:	(a)
+BuildVersion:		25D771280a
+exit=0
+
+$ sysctl -n machdep.cpu.brand_string
+Apple M1 Pro
+exit=0
+
+$ sysctl -n hw.logicalcpu
+8
+exit=0
+
+$ sysctl -n hw.physicalcpu
+8
+exit=0
+
+$ sysctl -n hw.memsize
+17179869184
+exit=0
+
+$ sysctl vm.swapusage
+vm.swapusage: total = 7168.00M  used = 5974.62M  free = 1193.38M  (encrypted)
+exit=0
+
+$ vm_stat
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                5417.
+Pages active:                            348707.
+Pages inactive:                          335197.
+Pages speculative:                        13096.
+Pages throttled:                              0.
+Pages wired down:                        133397.
+Pages purgeable:                           8364.
+"Translation faults":                 721247596.
+Pages copy-on-write:                   22209390.
+Pages zero filled:                    168426476.
+Pages reactivated:                    119593926.
+Pages purged:                          10279782.
+File-backed pages:                       165873.
+Anonymous pages:                         531127.
+Pages stored in compressor:             1240120.
+Pages occupied by compressor:            173124.
+Decompressions:                       118720429.
+Compressions:                         133202953.
+Pageins:                               10950570.
+Pageouts:                                456009.
+Swapins:                                1305678.
+Swapouts:                               1834166.
+exit=0
+
+$ memory_pressure
+The system has 17179869184 (4194304 pages with a page size of 4096).
+
+Stats: 
+Pages free: 5489 
+Pages purgeable: 8581 
+Pages purged: 10279782 
+
+Swap I/O:
+Swapins: 1305678 
+Swapouts: 1834166 
+
+Page Q counts:
+Pages active: 348704 
+Pages inactive: 335203 
+Pages speculative: 13097 
+Pages throttled: 0 
+Pages wired down: 133397 
+
+Compressor Stats:
+Pages used by compressor: 173124 
+Pages decompressed: 118720429 
+Pages compressed: 133202953 
+
+File I/O:
+Pageins: 10950570 
+Pageouts: 456009 
+
+System-wide memory free percentage: 69%
+exit=0
+
+$ pmset -g batt
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23593059)	100%; charged; 0:00 remaining present: true
+exit=0
+
+$ pmset -g custom
+Battery Power:
+ lowpowermode         0
+ Sleep On Power Button 1
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         90
+ womp                 0
+ networkoversleep     0
+ sleep                1
+ lessbright           1
+ disksleep            10
+AC Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         180
+ womp                 1
+ networkoversleep     0
+ sleep                0
+ disksleep            10
+exit=0
+
+$ pmset -g therm
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+exit=0
+
+$ sh -c ps -Ao pid,ppid,pcpu,pmem,state,comm | sort -k3nr | head -n 25
+33283     1  71.7  8.9 Ss   /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+33328 33272  63.6  1.1 S    /Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/Frameworks/Docker Desktop Helper (Renderer).app/Contents/MacOS/Docker Desktop Helper (Renderer)
+  422     1  43.4  0.6 Rs   /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 4650     1  43.0  0.1 Ss   /System/Library/PrivateFrameworks/Ecosystem.framework/Support/ecosystemd
+31724     1  31.4  0.1 Ss   /System/Library/PrivateFrameworks/EcosystemAnalytics.framework/Support/ecosystemanalyticsd
+  970     1  25.3  0.1 Ss   /usr/libexec/trustd
+31908  1354  14.0  0.1 Ss   /usr/local/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python
+  350     1   8.7  0.1 Ss   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd
+33244 33241   4.1  2.0 S    /Applications/Docker.app/Contents/MacOS/com.docker.backend
+  993   971   3.3  0.5 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)
+  375     1   1.8  0.1 Ss   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+  590     1   1.8  0.0 Ss   /usr/libexec/rosetta/oahd
+33389     1   1.7  7.7 S    /Applications/PhpStorm.app/Contents/MacOS/phpstorm
+    1     0   1.6  0.1 Ss   /sbin/launchd
+ 1339   971   1.5  5.2 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+34639 33756   1.5  0.0 S+   php
+  419     1   1.4  0.1 Ss   /System/Library/PrivateFrameworks/CoreAnalytics.framework/Support/analyticsd
+  414     1   1.1  0.0 Ss   /usr/sbin/notifyd
+  346     1   0.9  0.1 Ss   /usr/libexec/logd
+  597     1   0.8  0.4 Ss   /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+ 1354  1337   0.6  1.9 S    /Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex
+33272 33245   0.5  0.7 S    /Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/MacOS/Docker Desktop
+  424     1   0.3  0.0 Ss   /usr/sbin/cfprefsd
+  535     1   0.3  0.2 Rs   /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN
+ 5537  5513   0.3  0.4 S    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper.app/Contents/MacOS/Yandex Helper
+exit=0

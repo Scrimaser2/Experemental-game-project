@@ -1,0 +1,4 @@
+[0.221s][info][jfr,startup] Started recording 1.
+[0.221s][info][jfr,startup] 
+[0.221s][info][jfr,startup] Use jcmd 45608 JFR.dump name=1 to copy recording data to file.
+[56.098s][error][jfr        ] Thread method sampler crashed

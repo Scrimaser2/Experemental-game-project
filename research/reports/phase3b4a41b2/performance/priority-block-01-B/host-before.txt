@@ -1,0 +1,156 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-09T13:26:04Z
+exit=0
+
+$ uname -a
+Darwin MacBook-Pro.local 25.3.0 Darwin Kernel Version 25.3.0: Wed Jan 28 20:54:46 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T6000 x86_64
+exit=0
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.3.1
+ProductVersionExtra:	(a)
+BuildVersion:		25D771280a
+exit=0
+
+$ sysctl -n machdep.cpu.brand_string
+Apple M1 Pro
+exit=0
+
+$ sysctl -n hw.logicalcpu
+8
+exit=0
+
+$ sysctl -n hw.physicalcpu
+8
+exit=0
+
+$ sysctl -n hw.memsize
+17179869184
+exit=0
+
+$ sysctl vm.swapusage
+vm.swapusage: total = 9216.00M  used = 8096.94M  free = 1119.06M  (encrypted)
+exit=0
+
+$ vm_stat
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                8286.
+Pages active:                            200037.
+Pages inactive:                          194688.
+Pages speculative:                         4366.
+Pages throttled:                              0.
+Pages wired down:                        131482.
+Pages purgeable:                              5.
+"Translation faults":                 897776832.
+Pages copy-on-write:                   26128696.
+Pages zero filled:                    193473015.
+Pages reactivated:                    176877916.
+Pages purged:                          11706461.
+File-backed pages:                       130540.
+Anonymous pages:                         268551.
+Pages stored in compressor:             2016259.
+Pages occupied by compressor:            470122.
+Decompressions:                       185480516.
+Compressions:                         205682482.
+Pageins:                               12853684.
+Pageouts:                                541460.
+Swapins:                                2638350.
+Swapouts:                               3405419.
+exit=0
+
+$ memory_pressure
+The system has 17179869184 (4194304 pages with a page size of 4096).
+
+Stats: 
+Pages free: 7290 
+Pages purgeable: 5 
+Pages purged: 11706461 
+
+Swap I/O:
+Swapins: 2638374 
+Swapouts: 3405419 
+
+Page Q counts:
+Pages active: 200818 
+Pages inactive: 195546 
+Pages speculative: 4364 
+Pages throttled: 0 
+Pages wired down: 131224 
+
+Compressor Stats:
+Pages used by compressor: 469747 
+Pages decompressed: 185480969 
+Pages compressed: 205682482 
+
+File I/O:
+Pageins: 12853684 
+Pageouts: 541460 
+
+System-wide memory free percentage: 40%
+exit=0
+
+$ pmset -g batt
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23593059)	100%; charged; 0:00 remaining present: true
+exit=0
+
+$ pmset -g custom
+Battery Power:
+ lowpowermode         0
+ Sleep On Power Button 1
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         90
+ womp                 0
+ networkoversleep     0
+ sleep                1
+ lessbright           1
+ disksleep            10
+AC Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ ttyskeepawake        1
+ hibernatemode        3
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         180
+ womp                 1
+ networkoversleep     0
+ sleep                0
+ disksleep            10
+exit=0
+
+$ pmset -g therm
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+exit=0
+
+$ sh -c ps -Ao pid,ppid,pcpu,pmem,state,comm | sort -k3nr | head -n 25
+47748  1354 107.0  7.3 Rs   /Users/redcollar/Library/Android/sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64-headless
+33283     1 103.8  6.2 Rs   /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+50207 48456  24.7  0.1 R    php
+49812 47846  23.4  0.2 R    /Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home/bin/java
+50211 48456  23.1  0.1 R    php
+50204 48456  23.0  0.1 R    php
+50209 48456  22.3  0.1 R    php
+50214 48456  22.3  0.1 R    php
+50222 48456  21.3  0.1 R    php
+50201 48456  19.3  0.1 R    php
+50224 48456  17.9  0.1 R    php
+  422     1  17.0  0.3 Ss   /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  590     1  12.6  0.0 Ss   /usr/libexec/rosetta/oahd
+46948  1354  11.1  0.1 Ss   /usr/local/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python
+  483     1  10.7  0.1 Ss   /usr/libexec/syspolicyd
+  993   971  10.5  0.4 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif).app/Contents/MacOS/Codex (Aperitif)
+80573  5513   9.5  0.8 S    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper (Renderer).app/Contents/MacOS/Yandex Helper (Renderer)
+ 5536  5513   9.2  0.5 S    /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper.app/Contents/MacOS/Yandex Helper
+33244 33241   7.8  1.0 S    /Applications/Docker.app/Contents/MacOS/com.docker.backend
+ 5513     1   3.2  1.9 R    /Applications/Yandex.app/Contents/MacOS/Yandex
+ 1354  1337   3.0  1.4 S    /Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex
+50221 33272   2.9  0.2 S    /Applications/Docker.app/Contents/Resources/bin/docker
+ 1339   971   2.7  1.9 S    /Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/158.0.8127.108/Helpers/Codex (Aperitif Renderer).app/Contents/MacOS/Codex (Aperitif Renderer)
+50218 33272   2.7  0.2 S    /Applications/Docker.app/Contents/Resources/bin/docker
+33389     1   2.4  1.2 R    /Applications/PhpStorm.app/Contents/MacOS/phpstorm
+exit=0

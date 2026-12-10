@@ -1,0 +1,25 @@
+17974  2046 492.9 14.8 Rs      00:37 /Users/redcollar/Library/Android/sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64-headless
+17970 17957  82.2  2.5 R       00:44 /Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home/bin/java
+18024  1450  18.8  1.5 S       00:10 /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper (Renderer).app/Contents/MacOS/Yandex Helper (Renderer)
+  410     1  17.5  0.3 Ss   01:17:11 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+17982 17974  17.0  0.1 S       00:35 /Users/redcollar/Library/Android/sdk/emulator/netsimd
+ 6042     1  11.2  0.2 Ss   01:01:10 /Applications/WireGuard.app/Contents/PlugIns/WireGuardNetworkExtension.appex/Contents/MacOS/WireGuardNetworkExtension
+ 1450     1  11.0  2.6 S    01:12:14 /Applications/Yandex.app/Contents/MacOS/Yandex
+12688     1   9.9  3.7 Ss      30:45 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+ 1457  1450   7.4  0.8 S    01:12:10 /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper.app/Contents/MacOS/Yandex Helper
+  545     1   4.8  0.2 Ss   01:17:10 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN
+ 1458  1450   3.9  0.7 S    01:12:10 /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper.app/Contents/MacOS/Yandex Helper
+  514     1   2.7  0.1 Ss   01:17:10 /usr/sbin/mDNSResponder
+ 2046  2031   1.4  1.4 S    01:02:28 /Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex
+  694     1   1.0  0.2 S    01:17:07 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd
+ 1350     1   0.6  0.1 Ss   01:16:16 /System/Library/PrivateFrameworks/Ecosystem.framework/Support/ecosystemd
+  691     1   0.4  0.4 S    01:17:07 /System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter
+ 1632  1450   0.4  1.1 S    01:04:25 /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper (Renderer).app/Contents/MacOS/Yandex Helper (Renderer)
+  334     1   0.3  0.1 Ss   01:17:12 /usr/libexec/logd
+  451     1   0.3  0.1 Ss   01:17:11 /usr/libexec/symptomsd
+  606     1   0.3  0.1 S    01:17:08 /System/Library/CoreServices/WindowManager.app/Contents/MacOS/WindowManager
+16935  1450   0.3  2.0 S       05:13 /Applications/Yandex.app/Contents/Frameworks/Yandex Framework.framework/Versions/26.11.0.2030/Helpers/Yandex Helper (Renderer).app/Contents/MacOS/Yandex Helper (Renderer)
+  617     1   0.2  0.3 S    01:17:08 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
+17957 17947   0.2  0.3 Ss      00:50 /Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home/bin/java
+    1     0   0.1  0.0 Ss   01:17:33 /sbin/launchd
+  404     1   0.1  0.1 Ss   01:17:12 /usr/libexec/corebrightnessd

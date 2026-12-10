@@ -1,0 +1,40 @@
+{
+  "run_id": "native-C-repeat-02",
+  "role": "warm-up sufficiency pilot, 5 warmups",
+  "revision_role": "C",
+  "revision": "08661c4dc1f9e730826fab9a6a65d7560fe43e43",
+  "cases_selection": "adaptive-routing,known-unsatisfied,qualified-lake-free",
+  "case_names": [
+    "qualified-lake-free",
+    "adaptive-routing",
+    "known-unsatisfied"
+  ],
+  "warmups_per_case_mode": 5,
+  "samples_per_case_mode": 10,
+  "block_order_index": null,
+  "harness_sha256": "2e2ca50fb2376acb376c2ce34468bc38866b0aa5d207b7dec6961e23a3a9d9a7",
+  "started_utc": "2026-12-09T12:22:53.445840+00:00",
+  "command": [
+    "./gradlew",
+    ":core:terrainPhase3A4bRuntimeBenchmark",
+    "-PresearchArgs=/Users/redcollar/Desktop/rpg/research/reports/phase3b4a41b2/performance/native-C-repeat-02 10",
+    "-Dterrain.research.export=FULL",
+    "-Dterrain.research.fullBudgetBytes=10485760",
+    "-Dterrain.research.selection=all",
+    "-Dterrain.benchmark.cases=adaptive-routing,known-unsatisfied,qualified-lake-free",
+    "-Dterrain.benchmark.warmups=5",
+    "-Dterrain.benchmark.captureStages=false",
+    "--no-daemon",
+    "--no-build-cache",
+    "--console",
+    "plain",
+    "--info"
+  ],
+  "java_home_requested": "/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home",
+  "expected_java_version": "23.0.2",
+  "expected_arch": "aarch64",
+  "status": "PASS_RUNTIME_AND_SAMPLE_VALIDATION",
+  "ended_utc": "2026-12-09T12:24:21.945904+00:00",
+  "exit_code": 0,
+  "protocol_note": "Retained as pilot evidence; excluded from acceptance comparisons after JIT activity showed five warmups were insufficient."
+}

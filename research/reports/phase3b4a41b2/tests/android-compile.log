@@ -1,0 +1,780 @@
+Initialized native services in: /Users/redcollar/.gradle/native
+Initialized jansi services in: /Users/redcollar/.gradle/native
+The current JVM process isn't compatible with build requirement. The maximum heap size is insufficient.
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Starting process 'command '/usr/libexec/java_home''. Working directory: /Users/redcollar/Desktop/rpg Command: /usr/libexec/java_home -V
+Successfully started process 'command '/usr/libexec/java_home''
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/loom-ea-25-loom+1-11/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm2590713522901609514probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/loom-ea-25-loom+1-11/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-25.0.3/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm14832130694381117814probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/ms-25.0.3/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26.0.1/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm7426191696525250221probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26.0.1/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm10890741987701099124probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-11.0.27/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm2470276112595836528probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/ms-11.0.27/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm9534586480174322095probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/loom-ea-25-loom+1-11/Contents/Home/bin/java''
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home/bin/java''
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-11.0.27/Contents/Home/bin/java''
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home/bin/java''
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26.0.1/Contents/Home/bin/java''
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-25.0.3/Contents/Home/bin/java''
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/loom-ea-25-loom+1-11/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/loom-ea-25-loom+1-11/Contents/Home, JAVA_VERSION=25-loom, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=25-loom+1-11, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=25-loom+1-11, VM_VENDOR=Oracle Corporation, OS_ARCH=aarch64}
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26.0.1/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26.0.1/Contents/Home, JAVA_VERSION=26.0.1, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=26.0.1+8-34, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=26.0.1+8-34, VM_VENDOR=Oracle Corporation, OS_ARCH=aarch64}
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-25.0.3/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/ms-25.0.3/Contents/Home, JAVA_VERSION=25.0.3, JAVA_VENDOR=Microsoft, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=25.0.3+9-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=25.0.3+9-LTS, VM_VENDOR=Microsoft, OS_ARCH=aarch64}
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/temurin-23.0.2+7.jdk/Contents/Home, JAVA_VERSION=23.0.2, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=23.0.2+7, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=23.0.2+7, VM_VENDOR=Eclipse Adoptium, OS_ARCH=aarch64}
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-24/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm5289590172231375932probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-24/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-24/Contents/Home/bin/java''
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-24/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-24/Contents/Home, JAVA_VERSION=24, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=24+36-3646, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=24+36-3646, VM_VENDOR=Oracle Corporation, OS_ARCH=x86_64}
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/ms-11.0.27/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/ms-11.0.27/Contents/Home, JAVA_VERSION=11.0.27, JAVA_VENDOR=Microsoft, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=11.0.27+6-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=11.0.27+6-LTS, VM_VENDOR=Microsoft, OS_ARCH=x86_64}
+Starting process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26/Contents/Home/bin/java''. Working directory: /Users/redcollar/.gradle/.tmp/tmp-jvm6738066929246573773probe Command: /Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26/Contents/Home/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26/Contents/Home/bin/java''
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2/Contents/Home, JAVA_VERSION=23.0.2, JAVA_VENDOR=Amazon.com Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=23.0.2+7-FR, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=23.0.2+7-FR, VM_VENDOR=Amazon.com Inc., OS_ARCH=x86_64}
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/openjdk-26/Contents/Home, JAVA_VERSION=26, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=26+35-2893, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=26+35-2893, VM_VENDOR=Oracle Corporation, OS_ARCH=aarch64}
+Received JVM installation metadata from '/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home': {JAVA_HOME=/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home, JAVA_VERSION=23.0.2, JAVA_VENDOR=Amazon.com Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=23.0.2+7-FR, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=23.0.2+7-FR, VM_VENDOR=Amazon.com Inc., OS_ARCH=aarch64}
+Starting process 'Gradle build daemon'. Working directory: /Users/redcollar/.gradle/daemon/9.5.1 Command: /Users/redcollar/.gradle/jdks/eclipse_adoptium-21-x86_64-os_x.2/jdk-21.0.6+7/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED -Xms512M -Xmx1G -Dfile.encoding=UTF-8 -Duser.country=RU -Duser.language=ru -Duser.variant -cp /Users/redcollar/.gradle/wrapper/dists/gradle-9.5.1-bin/iq79hdu3mqx29lgffhp8bfmx/gradle-9.5.1/lib/gradle-daemon-main-9.5.1.jar -javaagent:/Users/redcollar/.gradle/wrapper/dists/gradle-9.5.1-bin/iq79hdu3mqx29lgffhp8bfmx/gradle-9.5.1/lib/agents/gradle-instrumentation-agent-9.5.1.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.5.1
+Successfully started process 'Gradle build daemon'
+An attempt to start the daemon took 2.3 secs.
+The client will now receive all logging from the daemon (pid: 17003). The daemon log file: /Users/redcollar/.gradle/daemon/9.5.1/daemon-17003.out.log
+Daemon will be stopped at the end of the build 
+Using 8 worker leases.
+Operational build model parameters: {cachingModelBuilding=false, configurationCache=false, configurationCacheDisabledReason=null, configurationCacheParallelLoad=false, configurationCacheParallelStore=false, configureOnDemand=false, invalidateCoupledProjects=false, isolatedProjects=false, modelAsProjectDependency=false, modelBuilding=false, parallelModelBuilding=false, parallelProjectConfiguration=false, parallelProjectExecution=false, resilientModelBuilding=false}
+Received JVM installation metadata from '/Users/redcollar/.gradle/jdks/eclipse_adoptium-21-x86_64-os_x.2/jdk-21.0.6+7/Contents/Home': {JAVA_HOME=/Users/redcollar/.gradle/jdks/eclipse_adoptium-21-x86_64-os_x.2/jdk-21.0.6+7/Contents/Home, JAVA_VERSION=21.0.6, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=21.0.6+7-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=21.0.6+7-LTS, VM_VENDOR=Eclipse Adoptium, OS_ARCH=x86_64}
+Watching the file system is configured to be enabled if available
+Now considering [/Users/redcollar/Desktop/rpg] as hierarchies to watch
+File system watching is active
+Starting Build
+Resolved plugin [id: 'org.gradle.toolchains.foojay-resolver-convention', version: '1.0.0']
+Settings evaluated using settings file '/Users/redcollar/Desktop/rpg/settings.gradle'.
+Projects loaded. Root project using build file '/Users/redcollar/Desktop/rpg/build.gradle'.
+Included projects: [root project 'rpg', project ':android', project ':core', project ':lwjgl3', project ':rendering', project ':research']
+
+> Configure project :
+Evaluating root project 'rpg' using build file '/Users/redcollar/Desktop/rpg/build.gradle'.
+Build bb622481-d377-4092-b149-c9cefa096a51 is started
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+
+> Configure project :android
+Evaluating project ':android' using build file '/Users/redcollar/Desktop/rpg/android/build.gradle'.
+Using default execution profile
+Using Kotlin Gradle Plugin gradle813 variant
+
+> Configure project :core
+Evaluating project ':core' using build file '/Users/redcollar/Desktop/rpg/core/build.gradle'.
+kotlin scripting plugin: created the scripting discovery configuration: researchKotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: researchTestKotlinScriptDef
+
+> Configure project :rendering
+Evaluating project ':rendering' using build file '/Users/redcollar/Desktop/rpg/rendering/build.gradle'.
+
+> Configure project :lwjgl3
+Evaluating project ':lwjgl3' using build file '/Users/redcollar/Desktop/rpg/lwjgl3/build.gradle'.
+Resolved plugin [id: 'application']
+
+> Configure project :research
+Evaluating project ':research' using build file '/Users/redcollar/Desktop/rpg/research/build.gradle'.
+All projects evaluated.
+Task path ':android:compileDebugKotlin' matched project ':android'
+Task name matched 'compileDebugKotlin'
+Adding -Xuse-inline-scopes-numbers Kotlin compiler flag for task :android:compileDebugKotlin
+Selected primary task 'compileDebugKotlin' from project :android
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+Tasks to be executed: [task ':core:checkKotlinGradlePluginConfigurationErrors', task ':core:compileKotlin', task ':core:generateEffectiveLombokConfig', task ':core:compileJava', task ':rendering:checkKotlinGradlePluginConfigurationErrors', task ':rendering:compileKotlin', task ':rendering:generateEffectiveLombokConfig', task ':rendering:compileJava', task ':rendering:generateAssetList', task ':rendering:processResources', task ':rendering:classes', task ':rendering:jar', task ':core:generateAssetList', task ':core:processResources', task ':core:classes', task ':core:jar', task ':android:checkKotlinGradlePluginConfigurationErrors', task ':android:preBuild', task ':android:preDebugBuild', task ':android:checkDebugAarMetadata', task ':android:generateDebugResValues', task ':android:mapDebugSourceSetPaths', task ':android:generateDebugResources', task ':android:mergeDebugResources', task ':android:packageDebugResources', task ':android:parseDebugLocalResources', task ':android:createDebugCompatibleScreenManifests', task ':android:extractDeepLinksDebug', task ':android:processDebugMainManifest', task ':android:processDebugManifest', task ':android:processDebugManifestForPackage', task ':android:processDebugResources', task ':android:compileDebugKotlin']
+Tasks that were excluded: []
+work action Parameters of IdentityTransform (Thread[#74,Execution worker Thread 2,5,main]) started.
+Resolve mutations for :core:checkKotlinGradlePluginConfigurationErrors (Thread[#74,Execution worker Thread 2,5,main]) started.
+:core:checkKotlinGradlePluginConfigurationErrors (Thread[#74,Execution worker Thread 2,5,main]) started.
+
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':core:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :core:compileKotlin (Thread[#74,Execution worker Thread 2,5,main]) started.
+:core:compileKotlin (Thread[#74,Execution worker Thread 2,5,main]) started.
+Resolve mutations for :core:generateEffectiveLombokConfig (Thread[#75,Execution worker Thread 3,5,main]) started.
+:core:generateEffectiveLombokConfig (Thread[#75,Execution worker Thread 3,5,main]) started.
+Resolve mutations for :rendering:checkKotlinGradlePluginConfigurationErrors (Thread[#72,included builds,5,main]) started.
+:rendering:checkKotlinGradlePluginConfigurationErrors (Thread[#72,included builds,5,main]) started.
+
+> Task :rendering:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':rendering:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :rendering:generateEffectiveLombokConfig (Thread[#73,Execution worker,5,main]) started.
+:rendering:generateEffectiveLombokConfig (Thread[#73,Execution worker,5,main]) started.
+
+> Task :rendering:generateEffectiveLombokConfig
+Custom actions are attached to task ':rendering:generateEffectiveLombokConfig'.
+Caching disabled for task ':rendering:generateEffectiveLombokConfig' because:
+  Build cache is disabled
+Task ':rendering:generateEffectiveLombokConfig' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+Resolve mutations for :rendering:generateAssetList (Thread[#73,Execution worker,5,main]) started.
+:rendering:generateAssetList (Thread[#73,Execution worker,5,main]) started.
+
+> Task :rendering:generateAssetList UP-TO-DATE
+Skipping task ':rendering:generateAssetList' as it has no actions.
+Resolve mutations for :rendering:processResources (Thread[#73,Execution worker,5,main]) started.
+:rendering:processResources (Thread[#73,Execution worker,5,main]) started.
+
+> Task :rendering:processResources
+Caching disabled for task ':rendering:processResources' because:
+  Build cache is disabled
+  Not worth caching
+Task ':rendering:processResources' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+Resolve mutations for :core:generateAssetList (Thread[#72,included builds,5,main]) started.
+:core:generateAssetList (Thread[#72,included builds,5,main]) started.
+
+> Task :core:generateAssetList UP-TO-DATE
+Skipping task ':core:generateAssetList' as it has no actions.
+Resolve mutations for :core:processResources (Thread[#72,included builds,5,main]) started.
+:core:processResources (Thread[#72,included builds,5,main]) started.
+
+> Task :core:processResources NO-SOURCE
+Skipping task ':core:processResources' as it has no source files and no previous output files.
+Resolve mutations for :android:checkKotlinGradlePluginConfigurationErrors (Thread[#72,included builds,5,main]) started.
+:android:checkKotlinGradlePluginConfigurationErrors (Thread[#72,included builds,5,main]) started.
+
+> Task :android:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':android:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+
+> Task :core:generateEffectiveLombokConfig
+Custom actions are attached to task ':core:generateEffectiveLombokConfig'.
+Caching disabled for task ':core:generateEffectiveLombokConfig' because:
+  Build cache is disabled
+Task ':core:generateEffectiveLombokConfig' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+lombok config [/Users/redcollar/Desktop/rpg/core/src/main/java] took 129ms
+Resolve mutations for :android:preBuild (Thread[#75,Execution worker Thread 3,5,main]) started.
+:android:preBuild (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :android:preBuild UP-TO-DATE
+Skipping task ':android:preBuild' as it has no actions.
+Resolve mutations for :android:preDebugBuild (Thread[#75,Execution worker Thread 3,5,main]) started.
+:android:preDebugBuild (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :android:preDebugBuild UP-TO-DATE
+Skipping task ':android:preDebugBuild' as it has no actions.
+Resolve mutations for :android:checkDebugAarMetadata (Thread[#75,Execution worker Thread 3,5,main]) started.
+:android:checkDebugAarMetadata (Thread[#75,Execution worker Thread 3,5,main]) started.
+
+> Task :core:compileKotlin
+Caching disabled for task ':core:compileKotlin' because:
+  Build cache is disabled
+Task ':core:compileKotlin' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+The input changes require a full rebuild for incremental task ':core:compileKotlin'.
+Kotlin source files: /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/runtime/streaming/ChunkStreaming.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/runtime/streaming/ChunkInterestReconciler.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/runtime/streaming/ChunkCandidateSelector.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/runtime/terrain/RuntimeRegionalTerrainProvider.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrain/GameplayTerrainSurface.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/spatial/ChunkDependencyResolver.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/spatial/RegionalTerrainProvider.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/spatial/ExperimentalChunkSnapshotData.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/spatial/SpatialTerrainContract.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/spatial/SpatialSnapshotFingerprintBuilder.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/spatial/WorldSpatialConfig.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/spatial/SpatialIdentity.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/spatial/ChunkSpatialMaterializationComponents.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/spatial/RegionCacheStatistics.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/spatial/SourceQualificationPolicy.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/RegionalRiverMetrics.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/D8GraphAudit.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/IndependentLakeWaterBalance.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/RiverEndpointClassification.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/ResolutionResearchMath.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/NoiseCalibrator.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/terrainresearch/Phase2FSpatial.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeShoreline.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConstrainedRegionalRouter.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeFootprint.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeGraph.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/GlobalHydrologyGraph.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConservativeRegionPartitioner.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/HierarchyPhase3A.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/SpatialTransferProjector.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalGenerationMetrics.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainSnapshot.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/AdaptiveRegionalRefinement.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalDrainageResolver.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalDrainageRepairCoordinator.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRouteEmbedder.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalBoundaryPreparation.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRoutingResult.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalLakeGraphAssembly.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalFineEdgeBarrierBuilder.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalConflictAwarePathSearch.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalSourceAllocation.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTransitPortRelocator.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTransitRoutingCoordinator.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalWaterAccounting.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRoutingInput.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalResolvedTerminalResolver.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTypedTransitResolver.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalSnapshotAssembler.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalCollapsedAnchorEmbedder.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/ConflictAwareRegionalRouter.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalParentRouteEmbedder.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalIncomingPortConnector.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTransitSegmentRouter.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalAdaptiveTransitResolver.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRouteLineBuilder.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalQualification.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalElevationFieldBuilder.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/ConservativeLakeSolver.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/RiverGeometryResolver.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/BiomeResolver.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/ConservativeHydrologyResolver.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/CascadeTopology.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/LakeHypsometry.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/TerrainMaterialResolver.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/DomainWarping.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/LakeSurfaceMask.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/WorldSeed.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/GeneratedWorld.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/NoiseFields.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/ConservativeCascadeRouter.kt, /Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/generation/RiverWidthResolver.kt
+Java source files: 
+Script source files: 
+Script file extensions: 
+Using Kotlin/JVM incremental compilation
+[KOTLIN] Kotlin compilation 'jdkHome' argument: /Users/redcollar/.gradle/jdks/eclipse_adoptium-21-x86_64-os_x.2/jdk-21.0.6+7/Contents/Home
+
+Resolve mutations for :android:generateDebugResValues (Thread[#73,Execution worker,5,main]) started.
+:android:generateDebugResValues (Thread[#76,Execution worker Thread 4,5,main]) started.
+
+> Task :android:generateDebugResValues
+Caching disabled for task ':android:generateDebugResValues' because:
+  Build cache is disabled
+Task ':android:generateDebugResValues' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+Resolve mutations for :android:mapDebugSourceSetPaths (Thread[#76,Execution worker Thread 4,5,main]) started.
+:android:mapDebugSourceSetPaths (Thread[#76,Execution worker Thread 4,5,main]) started.
+
+> Task :android:checkDebugAarMetadata
+Caching disabled for task ':android:checkDebugAarMetadata' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Task ':android:checkDebugAarMetadata' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+
+> Task :android:mapDebugSourceSetPaths
+Caching disabled for task ':android:mapDebugSourceSetPaths' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Task ':android:mapDebugSourceSetPaths' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+Resolve mutations for :android:generateDebugResources (Thread[#76,Execution worker Thread 4,5,main]) started.
+:android:generateDebugResources (Thread[#76,Execution worker Thread 4,5,main]) started.
+
+> Task :android:generateDebugResources
+Caching disabled for task ':android:generateDebugResources' because:
+  Build cache is disabled
+Task ':android:generateDebugResources' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+Resolve mutations for :android:mergeDebugResources (Thread[#76,Execution worker Thread 4,5,main]) started.
+:android:mergeDebugResources (Thread[#76,Execution worker Thread 4,5,main]) started.
+Resolve mutations for :android:packageDebugResources (Thread[#73,Execution worker,5,main]) started.
+:android:packageDebugResources (Thread[#73,Execution worker,5,main]) started.
+
+> Task :android:mergeDebugResources
+Caching disabled for task ':android:mergeDebugResources' because:
+  Build cache is disabled
+Task ':android:mergeDebugResources' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+The input changes require a full rebuild for incremental task ':android:mergeDebugResources'.
+[MergeResources] Inputs are non-incremental full task action.
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values/values.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values_values.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hr/values-hr.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-hr_values-hr.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-lo/values-lo.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-lo_values-lo.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-de/values-de.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-de_values-de.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hi/values-hi.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-hi_values-hi.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-lt/values-lt.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-lt_values-lt.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pt/values-pt.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-pt_values-pt.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-mk/values-mk.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-mk_values-mk.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hy/values-hy.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-hy_values-hy.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ml/values-ml.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-ml_values-ml.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-uk/values-uk.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-uk_values-uk.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ur/values-ur.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-ur_values-ur.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rIN/values-en-rIN.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-en-rIN_values-en-rIN.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fr-rCA/values-fr-rCA.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-fr-rCA_values-fr-rCA.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-mr/values-mr.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-mr_values-mr.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-af/values-af.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-af_values-af.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ms/values-ms.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-ms_values-ms.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-in/values-in.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-in_values-in.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-it/values-it.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-it_values-it.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-el/values-el.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-el_values-el.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-am/values-am.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-am_values-am.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-my/values-my.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-my_values-my.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ar/values-ar.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-ar_values-ar.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-iw/values-iw.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-iw_values-iw.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-is/values-is.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-is_values-is.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-vi/values-vi.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-vi_values-vi.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-b+sr+Latn/values-b+sr+Latn.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-b+sr+Latn_values-b+sr+Latn.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-as/values-as.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-as_values-as.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v21/values-v21.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-v21_values-v21.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-zu/values-zu.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-zu_values-zu.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-eu/values-eu.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-eu_values-eu.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-nb/values-nb.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-nb_values-nb.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pt-rPT/values-pt-rPT.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-pt-rPT_values-pt-rPT.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-az/values-az.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-az_values-az.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hu/values-hu.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-hu_values-hu.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rXC/values-en-rXC.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-en-rXC_values-en-rXC.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ja/values-ja.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-ja_values-ja.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ru/values-ru.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-ru_values-ru.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-uz/values-uz.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-uz_values-uz.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fi/values-fi.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-fi_values-fi.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-si/values-si.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-si_values-si.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fa/values-fa.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-fa_values-fa.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ro/values-ro.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-ro_values-ro.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-kn/values-kn.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-kn_values-kn.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fr/values-fr.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-fr_values-fr.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ka/values-ka.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-ka_values-ka.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-bg/values-bg.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-bg_values-bg.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-be/values-be.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-be_values-be.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rGB/values-en-rGB.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-en-rGB_values-en-rGB.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-gu/values-gu.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-gu_values-gu.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-zh-rHK/values-zh-rHK.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-zh-rHK_values-zh-rHK.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-kk/values-kk.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-kk_values-kk.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rCA/values-en-rCA.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-en-rCA_values-en-rCA.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-km/values-km.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-km_values-km.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-et/values-et.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-et_values-et.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-da/values-da.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-da_values-da.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ky/values-ky.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-ky_values-ky.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ta/values-ta.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-ta_values-ta.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sk/values-sk.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-sk_values-sk.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sr/values-sr.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-sr_values-sr.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sl/values-sl.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-sl_values-sl.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pl/values-pl.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-pl_values-pl.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-tl/values-tl.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-tl_values-tl.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ne/values-ne.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-ne_values-ne.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-or/values-or.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-or_values-or.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-gl/values-gl.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-gl_values-gl.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sv/values-sv.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-sv_values-sv.arsc.flat
+Compiling xml file /Users/redcollar/Desktop/rpg/android/res/drawable-anydpi-v26/ic_launcher.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/drawable-anydpi-v26_ic_launcher.xml.flat
+Compiling xml file /Users/redcollar/Desktop/rpg/android/res/drawable-anydpi-v26/ic_launcher_foreground.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/drawable-anydpi-v26_ic_launcher_foreground.xml.flat
+Compiling image file /Users/redcollar/Desktop/rpg/android/res/drawable-xxhdpi/ic_launcher.png
+Compiling file /Users/redcollar/Desktop/rpg/android/res/drawable-xxhdpi/ic_launcher.png to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/drawable-xxhdpi_ic_launcher.png.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-zh-rCN/values-zh-rCN.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-zh-rCN_values-zh-rCN.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-cs/values-cs.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-cs_values-cs.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pt-rBR/values-pt-rBR.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-pt-rBR_values-pt-rBR.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-th/values-th.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-th_values-th.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-tr/values-tr.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-tr_values-tr.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-bs/values-bs.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-bs_values-bs.arsc.flat
+Compiling image file /Users/redcollar/Desktop/rpg/android/res/drawable-hdpi/ic_launcher.png
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rAU/values-en-rAU.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-en-rAU_values-en-rAU.arsc.flat
+Compiling file /Users/redcollar/Desktop/rpg/android/res/drawable-hdpi/ic_launcher.png to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/drawable-hdpi_ic_launcher.png.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ca/values-ca.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-ca_values-ca.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-lv/values-lv.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-lv_values-lv.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ko/values-ko.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-ko_values-ko.arsc.flat
+Compiling image file /Users/redcollar/Desktop/rpg/android/res/drawable-mdpi/ic_launcher.png
+Compiling file /Users/redcollar/Desktop/rpg/android/res/drawable-mdpi/ic_launcher.png to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/drawable-mdpi_ic_launcher.png.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-mn/values-mn.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-mn_values-mn.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pa/values-pa.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-pa_values-pa.arsc.flat
+Compiling image file /Users/redcollar/Desktop/rpg/android/res/drawable-xxxhdpi/ic_launcher.png
+Compiling file /Users/redcollar/Desktop/rpg/android/res/drawable-xxxhdpi/ic_launcher.png to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/drawable-xxxhdpi_ic_launcher.png.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-zh-rTW/values-zh-rTW.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-zh-rTW_values-zh-rTW.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-es/values-es.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-es_values-es.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-es-rUS/values-es-rUS.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-es-rUS_values-es-rUS.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-nl/values-nl.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-nl_values-nl.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-bn/values-bn.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-bn_values-bn.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sq/values-sq.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-sq_values-sq.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sw/values-sw.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-sw_values-sw.arsc.flat
+Compiling XML table /Users/redcollar/Desktop/rpg/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-te/values-te.xml to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/values-te_values-te.arsc.flat
+Compiling image file /Users/redcollar/Desktop/rpg/android/res/drawable-xhdpi/ic_launcher.png
+Compiling file /Users/redcollar/Desktop/rpg/android/res/drawable-xhdpi/ic_launcher.png to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_res/debug/mergeDebugResources/drawable-xhdpi_ic_launcher.png.flat
+
+> Task :android:packageDebugResources
+Caching disabled for task ':android:packageDebugResources' because:
+  Build cache is disabled
+Task ':android:packageDebugResources' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+The input changes require a full rebuild for incremental task ':android:packageDebugResources'.
+[MergeResources] Inputs are non-incremental full task action.
+Resolve mutations for :android:parseDebugLocalResources (Thread[#73,Execution worker,5,main]) started.
+:android:parseDebugLocalResources (Thread[#76,Execution worker Thread 4,5,main]) started.
+Resolve mutations for :android:createDebugCompatibleScreenManifests (Thread[#73,Execution worker,5,main]) started.
+:android:createDebugCompatibleScreenManifests (Thread[#73,Execution worker,5,main]) started.
+
+> Task :android:createDebugCompatibleScreenManifests
+Caching disabled for task ':android:createDebugCompatibleScreenManifests' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Task ':android:createDebugCompatibleScreenManifests' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+Resolve mutations for :android:extractDeepLinksDebug (Thread[#73,Execution worker,5,main]) started.
+:android:extractDeepLinksDebug (Thread[#73,Execution worker,5,main]) started.
+
+> Task :android:extractDeepLinksDebug
+Caching disabled for task ':android:extractDeepLinksDebug' because:
+  Build cache is disabled
+Task ':android:extractDeepLinksDebug' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+Resolve mutations for :android:processDebugMainManifest (Thread[#75,Execution worker Thread 3,5,main]) started.
+:android:processDebugMainManifest (Thread[#73,Execution worker,5,main]) started.
+
+> Task :core:compileKotlin
+i: starting the daemon as: /Users/redcollar/.gradle/jdks/eclipse_adoptium-21-x86_64-os_x.2/jdk-21.0.6+7/Contents/Home/bin/java -cp /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-build-tools-compat/2.3.21/d96ec659bcf373765197eddfcf19995bfeed9896/kotlin-build-tools-compat-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-build-tools-impl/2.3.21/c6c11fd63ff15677c11f14dbdbad624f8d8dbf04/kotlin-build-tools-impl-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-tooling-core/2.3.21/7a050c09910ee587944bc2a7413e2d97d751f647/kotlin-tooling-core-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-build-tools-cri-impl/2.3.21/15fb91d42e1985323b900ed0e0c24e70e601387a/kotlin-build-tools-cri-impl-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-build-tools-api/2.3.21/9b0a49a4d4c570c63a3a2553816bf0539536ab69/kotlin-build-tools-api-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-runner/2.3.21/3245f77bb78bff349c35e0f4dfaede07e9d1249c/kotlin-compiler-runner-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/2.3.21/c4b47f8e33cdbeedd8c1415ab9f9ade870388162/kotlin-compiler-embeddable-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-daemon-client/2.3.21/8bd63e265ea5e6472f96f7e9e2431d02b4e69f3e/kotlin-daemon-client-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/919f0dfe192fb4e063e7dacadee7f8bb9a2672a9/annotations-13.0.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-script-runtime/2.3.21/8dafd7f0eb5efef35a446683a2774fef61c68aeb/kotlin-script-runtime-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-reflect/1.6.10/1cbe9c92c12a94eea200d23c2bbaedaf3daf5132/kotlin-reflect-1.6.10.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-daemon-embeddable/2.3.21/384c12222b10aaa06fdd2163435709efdade5a02/kotlin-daemon-embeddable-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm/1.8.0/ac1dc37a30a93150b704022f8d895ee1bd3a36b3/kotlinx-coroutines-core-jvm-1.8.0.jar -Djava.awt.headless=true -Djava.rmi.server.hostname=127.0.0.1 -Xmx1G -XX:ReservedCodeCacheSize=320m -Dkotlin.environment.keepalive -ea -Dkotlin.daemon.custom.run.files.path.for.tests=/Users/redcollar/Library/Application Support/kotlin/daemon -XX:+UseCodeCacheFlushing -XX:+UseParallelGC -Dkotlin.daemon.initiator.marker.file=/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/kotlin-compiler-client-1306991816936984807-is-running --add-exports java.base/sun.nio.ch=ALL-UNNAMED org.jetbrains.kotlin.daemon.KotlinCompileDaemon --daemon-runFilesPath /Users/redcollar/Library/Application Support/kotlin/daemon --daemon-autoshutdownIdleSeconds=7200 --daemon-compilerClasspath /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-build-tools-compat/2.3.21/d96ec659bcf373765197eddfcf19995bfeed9896/kotlin-build-tools-compat-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-build-tools-impl/2.3.21/c6c11fd63ff15677c11f14dbdbad624f8d8dbf04/kotlin-build-tools-impl-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-tooling-core/2.3.21/7a050c09910ee587944bc2a7413e2d97d751f647/kotlin-tooling-core-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-build-tools-cri-impl/2.3.21/15fb91d42e1985323b900ed0e0c24e70e601387a/kotlin-build-tools-cri-impl-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-build-tools-api/2.3.21/9b0a49a4d4c570c63a3a2553816bf0539536ab69/kotlin-build-tools-api-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-runner/2.3.21/3245f77bb78bff349c35e0f4dfaede07e9d1249c/kotlin-compiler-runner-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/2.3.21/c4b47f8e33cdbeedd8c1415ab9f9ade870388162/kotlin-compiler-embeddable-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-daemon-client/2.3.21/8bd63e265ea5e6472f96f7e9e2431d02b4e69f3e/kotlin-daemon-client-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/919f0dfe192fb4e063e7dacadee7f8bb9a2672a9/annotations-13.0.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-script-runtime/2.3.21/8dafd7f0eb5efef35a446683a2774fef61c68aeb/kotlin-script-runtime-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-reflect/1.6.10/1cbe9c92c12a94eea200d23c2bbaedaf3daf5132/kotlin-reflect-1.6.10.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-daemon-embeddable/2.3.21/384c12222b10aaa06fdd2163435709efdade5a02/kotlin-daemon-embeddable-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm/1.8.0/ac1dc37a30a93150b704022f8d895ee1bd3a36b3/kotlinx-coroutines-core-jvm-1.8.0.jar
+i: #1 retrying connecting to the daemon 
+i: Options for KOTLIN DAEMON: IncrementalCompilationOptions(super=CompilationOptions(compilerMode=INCREMENTAL_COMPILER, targetPlatform=JVM, reportCategories=[0], reportSeverity=2, requestedCompilationResults=[0], kotlinScriptExtensions=[], generateCompilerRefIndex=false), sourceChanges=org.jetbrains.kotlin.buildtools.api.SourcesChanges$Unknown@4bce176a, classpathChanges=NotAvailableDueToMissingClasspathSnapshot, workingDir=/Users/redcollar/Desktop/rpg/core/build/kotlin/compileKotlin/cacheable, multiModuleICSettings=null, icFeatures=IncrementalCompilationFeatures(usePreciseJavaTracking=true, withAbiSnapshot=false, preciseCompilationResultsBackup=true, keepIncrementalCompilationCachesInMemory=true, enableUnsafeIncrementalCompilationForMultiplatform=false, enableMonotonousIncrementalCompileSetExpansion=true), outputFiles=[/Users/redcollar/Desktop/rpg/core/build/classes/kotlin/main, /Users/redcollar/Desktop/rpg/core/build/kotlin/compileKotlin/cacheable, /Users/redcollar/Desktop/rpg/core/build/kotlin/compileKotlin/local-state])
+
+> Task :android:parseDebugLocalResources
+Caching disabled for task ':android:parseDebugLocalResources' because:
+  Build cache is disabled
+Task ':android:parseDebugLocalResources' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+The input changes require a full rebuild for incremental task ':android:parseDebugLocalResources'.
+
+> Task :android:processDebugMainManifest
+Caching disabled for task ':android:processDebugMainManifest' because:
+  Build cache is disabled
+Task ':android:processDebugMainManifest' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+Loading library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/e25727cf8f16e426ef5986b9ead7db80/transformed/gdx-controllers-android-2.2.4/AndroidManifest.xml
+Loading library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/503c4c2fb4fb8a5457f915b5202ae0bd/transformed/gdx-controllers-android-2.2.1/AndroidManifest.xml
+Loading library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/85ceb21758e5adcebdcf928884701b67/transformed/gdx-backend-android-1.14.2/AndroidManifest.xml
+Loading library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/d427bb6a4b66da80d8ae266390ab5cdc/transformed/core-1.17.0/AndroidManifest.xml
+Loading library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/1ee9a5504cf4b42ec444c62589b517ea/transformed/annotation-experimental-1.4.1/AndroidManifest.xml
+Loading library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/ff9afb57b7430958fe8c1ce612c63682/transformed/core-viewtree-1.0.0/AndroidManifest.xml
+Loading library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/b10268247450409bc7d201f596234060/transformed/lifecycle-runtime-2.6.2/AndroidManifest.xml
+Loading library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/970e23b798739b6d74094ecd48feeb6e/transformed/interpolator-1.0.0/AndroidManifest.xml
+Loading library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml
+Loading library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/2a3e9a07acc08d8b3bba0e32176eb90e/transformed/startup-runtime-1.1.1/AndroidManifest.xml
+Loading library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/3ddb53a7642c00a0dded8e05b2cdb3d6/transformed/tracing-1.2.0/AndroidManifest.xml
+Loading library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/008234bd545d00a43d5c6d18190e2359/transformed/versionedparcelable-1.1.1/AndroidManifest.xml
+Loading library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/3c2fab7fd30780dda5474f4c0868a748/transformed/core-runtime-2.2.0/AndroidManifest.xml
+Loading library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/2ba0557071c381a065dd7eb1917427d3/transformed/gdx-autumn-android-1.10.1.12.1/AndroidManifest.xml
+Merging main manifest /Users/redcollar/Desktop/rpg/android/AndroidManifest.xml
+
+Merging library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/e25727cf8f16e426ef5986b9ead7db80/transformed/gdx-controllers-android-2.2.4/AndroidManifest.xml
+Merging manifest with lower [com.badlogicgames.gdx-controllers:gdx-controllers-android:2.2.4] AndroidManifest.xml:2:1-11:12
+uses-sdk defined in both files...
+Merging uses-sdk with lower [com.badlogicgames.gdx-controllers:gdx-controllers-android:2.2.4] AndroidManifest.xml:5:5-7:41
+application defined in both files...
+Merging application with lower [com.badlogicgames.gdx-controllers:gdx-controllers-android:2.2.4] AndroidManifest.xml:9:5-20
+Merging library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/503c4c2fb4fb8a5457f915b5202ae0bd/transformed/gdx-controllers-android-2.2.1/AndroidManifest.xml
+Merging manifest with lower [de.golfgl.gdxcontrollerutils:gdx-controllers-android:2.2.1] AndroidManifest.xml:2:1-11:12
+uses-sdk defined in both files...
+Merging uses-sdk with lower [de.golfgl.gdxcontrollerutils:gdx-controllers-android:2.2.1] AndroidManifest.xml:5:5-7:41
+application defined in both files...
+Merging application with lower [de.golfgl.gdxcontrollerutils:gdx-controllers-android:2.2.1] AndroidManifest.xml:9:5-20
+Merging library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/85ceb21758e5adcebdcf928884701b67/transformed/gdx-backend-android-1.14.2/AndroidManifest.xml
+Merging manifest with lower [com.badlogicgames.gdx:gdx-backend-android:1.14.2] AndroidManifest.xml:2:1-11:12
+uses-sdk defined in both files...
+Merging uses-sdk with lower [com.badlogicgames.gdx:gdx-backend-android:1.14.2] AndroidManifest.xml:5:5-44
+uses-feature#0x00020000 defined in both files...
+Merging uses-feature#0x00020000 with lower [com.badlogicgames.gdx:gdx-backend-android:1.14.2] AndroidManifest.xml:7:5-9:35
+Merging library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/d427bb6a4b66da80d8ae266390ab5cdc/transformed/core-1.17.0/AndroidManifest.xml
+Merging manifest with lower [androidx.core:core:1.17.0] AndroidManifest.xml:17:1-30:12
+uses-sdk defined in both files...
+Merging uses-sdk with lower [androidx.core:core:1.17.0] AndroidManifest.xml:20:5-44
+Adopted [permission: null]
+Adopted [uses-permission: null]
+application defined in both files...
+Merging application with lower [androidx.core:core:1.17.0] AndroidManifest.xml:28:5-89
+Merging library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/1ee9a5504cf4b42ec444c62589b517ea/transformed/annotation-experimental-1.4.1/AndroidManifest.xml
+Merging manifest with lower [androidx.annotation:annotation-experimental:1.4.1] AndroidManifest.xml:2:1-7:12
+uses-sdk defined in both files...
+Merging uses-sdk with lower [androidx.annotation:annotation-experimental:1.4.1] AndroidManifest.xml:5:5-44
+Merging library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/ff9afb57b7430958fe8c1ce612c63682/transformed/core-viewtree-1.0.0/AndroidManifest.xml
+Merging manifest with lower [androidx.core:core-viewtree:1.0.0] AndroidManifest.xml:2:1-7:12
+uses-sdk defined in both files...
+Merging uses-sdk with lower [androidx.core:core-viewtree:1.0.0] AndroidManifest.xml:5:5-44
+Merging library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/b10268247450409bc7d201f596234060/transformed/lifecycle-runtime-2.6.2/AndroidManifest.xml
+Merging manifest with lower [androidx.lifecycle:lifecycle-runtime:2.6.2] AndroidManifest.xml:2:1-7:12
+uses-sdk defined in both files...
+Merging uses-sdk with lower [androidx.lifecycle:lifecycle-runtime:2.6.2] AndroidManifest.xml:5:5-44
+Merging library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/970e23b798739b6d74094ecd48feeb6e/transformed/interpolator-1.0.0/AndroidManifest.xml
+Merging manifest with lower [androidx.interpolator:interpolator:1.0.0] AndroidManifest.xml:17:1-22:12
+uses-sdk defined in both files...
+Merging uses-sdk with lower [androidx.interpolator:interpolator:1.0.0] AndroidManifest.xml:20:5-44
+Merging library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml
+Merging manifest with lower [androidx.profileinstaller:profileinstaller:1.3.0] AndroidManifest.xml:17:1-55:12
+uses-sdk defined in both files...
+Merging uses-sdk with lower [androidx.profileinstaller:profileinstaller:1.3.0] AndroidManifest.xml:21:5-44
+application defined in both files...
+Merging application with lower [androidx.profileinstaller:profileinstaller:1.3.0] AndroidManifest.xml:23:5-53:19
+Adopted [provider: null]
+Adopted [receiver: null]
+Merging library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/2a3e9a07acc08d8b3bba0e32176eb90e/transformed/startup-runtime-1.1.1/AndroidManifest.xml
+Merging manifest with lower [androidx.startup:startup-runtime:1.1.1] AndroidManifest.xml:17:1-33:12
+uses-sdk defined in both files...
+Merging uses-sdk with lower [androidx.startup:startup-runtime:1.1.1] AndroidManifest.xml:21:5-23:41
+application defined in both files...
+Merging application with lower [androidx.startup:startup-runtime:1.1.1] AndroidManifest.xml:25:5-31:19
+provider#androidx.startup.InitializationProvider defined in both files...
+Merging provider#androidx.startup.InitializationProvider with lower [androidx.startup:startup-runtime:1.1.1] AndroidManifest.xml:26:9-30:34
+Merging library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/3ddb53a7642c00a0dded8e05b2cdb3d6/transformed/tracing-1.2.0/AndroidManifest.xml
+Merging manifest with lower [androidx.tracing:tracing:1.2.0] AndroidManifest.xml:17:1-22:12
+uses-sdk defined in both files...
+Merging uses-sdk with lower [androidx.tracing:tracing:1.2.0] AndroidManifest.xml:20:5-44
+Merging library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/008234bd545d00a43d5c6d18190e2359/transformed/versionedparcelable-1.1.1/AndroidManifest.xml
+Merging manifest with lower [androidx.versionedparcelable:versionedparcelable:1.1.1] AndroidManifest.xml:17:1-27:12
+uses-sdk defined in both files...
+Merging uses-sdk with lower [androidx.versionedparcelable:versionedparcelable:1.1.1] AndroidManifest.xml:20:5-22:41
+application defined in both files...
+Merging application with lower [androidx.versionedparcelable:versionedparcelable:1.1.1] AndroidManifest.xml:24:5-25:19
+Merging library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/3c2fab7fd30780dda5474f4c0868a748/transformed/core-runtime-2.2.0/AndroidManifest.xml
+Merging manifest with lower [androidx.arch.core:core-runtime:2.2.0] AndroidManifest.xml:17:1-22:12
+uses-sdk defined in both files...
+Merging uses-sdk with lower [androidx.arch.core:core-runtime:2.2.0] AndroidManifest.xml:20:5-44
+Merging library manifest /Users/redcollar/.gradle/caches/9.5.1/transforms/2ba0557071c381a065dd7eb1917427d3/transformed/gdx-autumn-android-1.10.1.12.1/AndroidManifest.xml
+Merging manifest with lower [com.crashinvaders.lml:gdx-autumn-android:1.10.1.12.1] AndroidManifest.xml:2:1-11:12
+uses-sdk defined in both files...
+Merging uses-sdk with lower [com.crashinvaders.lml:gdx-autumn-android:1.10.1.12.1] AndroidManifest.xml:5:5-44
+uses-feature#0x00020000 defined in both files...
+Merging uses-feature#0x00020000 with lower [com.crashinvaders.lml:gdx-autumn-android:1.10.1.12.1] AndroidManifest.xml:7:5-9:35
+Merging result: SUCCESS
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.dungeonMaster"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="21"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-feature
+11-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:4:3-75
+12        android:glEsVersion="0x00020000"
+12-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:4:17-49
+13        android:required="true" />
+13-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:4:50-73
+14    <uses-feature
+14-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:5:3-84
+15        android:name="android.hardware.type.pc"
+15-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:5:17-56
+16        android:required="false" />
+16-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:5:57-81
+17
+18    <uses-permission android:name="android.permission.INTERNET" />
+18-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:27:3-65
+18-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:27:20-62
+19
+20    <permission
+20-->[androidx.core:core:1.17.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/d427bb6a4b66da80d8ae266390ab5cdc/transformed/core-1.17.0/AndroidManifest.xml:22:5-24:47
+21        android:name="com.dungeonMaster.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+21-->[androidx.core:core:1.17.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/d427bb6a4b66da80d8ae266390ab5cdc/transformed/core-1.17.0/AndroidManifest.xml:23:9-81
+22        android:protectionLevel="signature" />
+22-->[androidx.core:core:1.17.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/d427bb6a4b66da80d8ae266390ab5cdc/transformed/core-1.17.0/AndroidManifest.xml:24:9-44
+23
+24    <uses-permission android:name="com.dungeonMaster.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+24-->[androidx.core:core:1.17.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/d427bb6a4b66da80d8ae266390ab5cdc/transformed/core-1.17.0/AndroidManifest.xml:26:5-97
+24-->[androidx.core:core:1.17.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/d427bb6a4b66da80d8ae266390ab5cdc/transformed/core-1.17.0/AndroidManifest.xml:26:22-94
+25
+26    <application
+26-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:6:3-26:17
+27        android:allowBackup="true"
+27-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:7:7-33
+28        android:appCategory="game"
+28-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:11:7-33
+29        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+29-->[androidx.core:core:1.17.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/d427bb6a4b66da80d8ae266390ab5cdc/transformed/core-1.17.0/AndroidManifest.xml:28:18-86
+30        android:debuggable="true"
+31        android:extractNativeLibs="true"
+32        android:fullBackupContent="true"
+32-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:8:7-39
+33        android:icon="@drawable/ic_launcher"
+33-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:9:7-43
+34        android:isGame="true"
+34-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:10:7-28
+35        android:label="@string/app_name"
+35-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:12:7-39
+36        android:theme="@style/GdxTheme" >
+36-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:14:7-38
+37        <activity
+37-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:15:5-25:16
+38            android:name="com.dungeonMaster.android.AndroidLauncher"
+38-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:16:9-65
+39            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout"
+39-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:19:9-103
+40            android:exported="true"
+40-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:20:9-32
+41            android:label="@string/app_name"
+41-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:17:9-41
+42            android:screenOrientation="landscape" >
+42-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:18:9-46
+43            <intent-filter>
+43-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:21:9-24:23
+44                <action android:name="android.intent.action.MAIN" />
+44-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:22:9-60
+44-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:22:17-58
+45
+46                <category android:name="android.intent.category.LAUNCHER" />
+46-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:23:9-68
+46-->/Users/redcollar/Desktop/rpg/android/AndroidManifest.xml:23:19-66
+47            </intent-filter>
+48        </activity>
+49
+50        <provider
+50-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:24:9-32:20
+51            android:name="androidx.startup.InitializationProvider"
+51-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:25:13-67
+52            android:authorities="com.dungeonMaster.androidx-startup"
+52-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:26:13-68
+53            android:exported="false" >
+53-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:27:13-37
+54            <meta-data
+54-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+55                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+55-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+56                android:value="androidx.startup" />
+56-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+57        </provider>
+58
+59        <receiver
+59-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+60            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+60-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+61            android:directBootAware="false"
+61-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+62            android:enabled="true"
+62-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+63            android:exported="true"
+63-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+64            android:permission="android.permission.DUMP" >
+64-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+65            <intent-filter>
+65-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+66                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+66-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+66-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+67            </intent-filter>
+68            <intent-filter>
+68-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+69                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+69-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+69-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+70            </intent-filter>
+71            <intent-filter>
+71-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+72                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+72-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+72-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+73            </intent-filter>
+74            <intent-filter>
+74-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+75                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+75-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+75-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/redcollar/.gradle/caches/9.5.1/transforms/c5f4b377aac239a79fbd5cbeb267285b/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+76            </intent-filter>
+77        </receiver>
+78    </application>
+79
+80</manifest>
+
+Merged manifest saved to /Users/redcollar/Desktop/rpg/android/build/intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml
+Resolve mutations for :android:processDebugManifest (Thread[#73,Execution worker,5,main]) started.
+:android:processDebugManifest (Thread[#73,Execution worker,5,main]) started.
+
+> Task :android:processDebugManifest
+Caching disabled for task ':android:processDebugManifest' because:
+  Build cache is disabled
+Task ':android:processDebugManifest' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+Resolve mutations for :android:processDebugManifestForPackage (Thread[#73,Execution worker,5,main]) started.
+:android:processDebugManifestForPackage (Thread[#73,Execution worker,5,main]) started.
+
+> Task :android:processDebugManifestForPackage
+Custom actions are attached to task ':android:processDebugManifestForPackage'.
+Caching disabled for task ':android:processDebugManifestForPackage' because:
+  Build cache is disabled
+Task ':android:processDebugManifestForPackage' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+Resolve mutations for :android:processDebugResources (Thread[#76,Execution worker Thread 4,5,main]) started.
+:android:processDebugResources (Thread[#76,Execution worker Thread 4,5,main]) started.
+
+> Task :android:processDebugResources
+Caching disabled for task ':android:processDebugResources' because:
+  Build cache is disabled
+Task ':android:processDebugResources' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+The input changes require a full rebuild for incremental task ':android:processDebugResources'.
+AAPT2 aapt2-8.9.3-12782657-osx Daemon #0: starting
+Aapt output file /Users/redcollar/Desktop/rpg/android/build/intermediates/linked_resources_binary_format/debug/processDebugResources/linked-resources-binary-format-debug.ap_
+
+> Task :core:compileKotlin
+w: file:///Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/ConservativeRegionPartitioner.kt:435:56 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Int'.
+w: file:///Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt:241:57 Elvis operator (?:) always returns the left operand of non-nullable type 'Int'.
+w: file:///Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:178:38 Unnecessary safe call on a non-null receiver of type 'RegionalGenerationMetrics'.
+w: file:///Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:198:39 Unnecessary safe call on a non-null receiver of type 'RegionalGenerationMetrics'.
+w: file:///Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:269:40 Unnecessary safe call on a non-null receiver of type 'RegionalGenerationMetrics'.
+w: file:///Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:291:38 Unnecessary safe call on a non-null receiver of type 'RegionalGenerationMetrics'.
+w: file:///Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:551:46 Unnecessary safe call on a non-null receiver of type 'RegionalGenerationMetrics'.
+w: file:///Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:553:42 Elvis operator (?:) always returns the left operand of non-nullable type 'String'.
+w: file:///Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:595:39 Unnecessary safe call on a non-null receiver of type 'RegionalGenerationMetrics'.
+w: file:///Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:731:40 Unnecessary safe call on a non-null receiver of type 'RegionalGenerationMetrics'.
+w: file:///Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:762:68 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Triple<RegionalLakeCascadeTransfer, Int, Int>'.
+w: file:///Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:921:46 Unnecessary safe call on a non-null receiver of type 'RegionalGenerationMetrics'.
+w: file:///Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:1085:120 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Double'.
+w: file:///Users/redcollar/Desktop/rpg/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt:1144:41 Unnecessary safe call on a non-null receiver of type 'RegionalGenerationMetrics'.
+i: Finished executing kotlin compiler using DAEMON strategy
+Resolve mutations for :core:compileJava (Thread[#74,Execution worker Thread 2,5,main]) started.
+:core:compileJava (Thread[#74,Execution worker Thread 2,5,main]) started.
+
+> Task :core:compileJava NO-SOURCE
+Skipping task ':core:compileJava' as it has no source files and no previous output files.
+work action resolve main (project :core) (Thread[#74,Execution worker Thread 2,5,main]) started.
+work action resolve main (project :core) (Thread[#74,Execution worker Thread 2,5,main]) started.
+Resolve mutations for :rendering:compileKotlin (Thread[#74,Execution worker Thread 2,5,main]) started.
+:rendering:compileKotlin (Thread[#74,Execution worker Thread 2,5,main]) started.
+Resolve mutations for :core:classes (Thread[#77,Execution worker Thread 5,5,main]) started.
+:core:classes (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :core:classes UP-TO-DATE
+Skipping task ':core:classes' as it has no actions.
+Resolve mutations for :core:jar (Thread[#77,Execution worker Thread 5,5,main]) started.
+:core:jar (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :core:jar
+Caching disabled for task ':core:jar' because:
+  Build cache is disabled
+  Not worth caching
+Task ':core:jar' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+file or directory '/Users/redcollar/Desktop/rpg/core/build/classes/java/main', not found
+file or directory '/Users/redcollar/Desktop/rpg/core/build/resources/main', not found
+work action resolve core-1.0.0.jar (project :core) (Thread[#77,Execution worker Thread 5,5,main]) started.
+IdentityTransform (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :rendering:compileKotlin
+Caching disabled for task ':rendering:compileKotlin' because:
+  Build cache is disabled
+Task ':rendering:compileKotlin' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+The input changes require a full rebuild for incremental task ':rendering:compileKotlin'.
+file or directory '/Users/redcollar/Desktop/rpg/rendering/src/main/java', not found
+file or directory '/Users/redcollar/Desktop/rpg/rendering/src/main/java', not found
+file or directory '/Users/redcollar/Desktop/rpg/rendering/src/main/java', not found
+file or directory '/Users/redcollar/Desktop/rpg/rendering/src/main/java', not found
+Kotlin source files: /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/WorldMapScreen.kt, /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/Main.kt, /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/GameAssets.kt, /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/rendering/terrain/FairTerrainUploadQueue.kt, /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/rendering/terrain/TerrainMeshBuilder.kt, /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/rendering/terrain/TerrainShaderSources.kt, /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/rendering/terrain/TerrainGpuResourceManager.kt, /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/rendering/terrain/CpuTerrainMeshScheduler.kt, /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/MenuScreen.kt, /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt, /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/generation/WorldGenerationPipeline.kt, /Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/WorldMapGenerator.kt
+Java source files: 
+Script source files: 
+Script file extensions: 
+Using Kotlin/JVM incremental compilation
+[KOTLIN] Kotlin compilation 'jdkHome' argument: /Users/redcollar/.gradle/jdks/eclipse_adoptium-21-x86_64-os_x.2/jdk-21.0.6+7/Contents/Home
+i: Options for KOTLIN DAEMON: IncrementalCompilationOptions(super=CompilationOptions(compilerMode=INCREMENTAL_COMPILER, targetPlatform=JVM, reportCategories=[0], reportSeverity=2, requestedCompilationResults=[0], kotlinScriptExtensions=[], generateCompilerRefIndex=false), sourceChanges=org.jetbrains.kotlin.buildtools.api.SourcesChanges$Unknown@4bce176a, classpathChanges=NotAvailableDueToMissingClasspathSnapshot, workingDir=/Users/redcollar/Desktop/rpg/rendering/build/kotlin/compileKotlin/cacheable, multiModuleICSettings=null, icFeatures=IncrementalCompilationFeatures(usePreciseJavaTracking=true, withAbiSnapshot=false, preciseCompilationResultsBackup=true, keepIncrementalCompilationCachesInMemory=true, enableUnsafeIncrementalCompilationForMultiplatform=false, enableMonotonousIncrementalCompileSetExpansion=true), outputFiles=[/Users/redcollar/Desktop/rpg/rendering/build/classes/kotlin/main, /Users/redcollar/Desktop/rpg/rendering/build/kotlin/compileKotlin/cacheable, /Users/redcollar/Desktop/rpg/rendering/build/kotlin/compileKotlin/local-state])
+w: file:///Users/redcollar/Desktop/rpg/rendering/src/main/kotlin/com/dungeonMaster/rendering/terrain/TerrainGpuResourceManager.kt:250:83 Unnecessary safe call on a non-null receiver of type 'Throwable'.
+i: Finished executing kotlin compiler using DAEMON strategy
+Resolve mutations for :rendering:compileJava (Thread[#74,Execution worker Thread 2,5,main]) started.
+:rendering:compileJava (Thread[#74,Execution worker Thread 2,5,main]) started.
+
+> Task :rendering:compileJava NO-SOURCE
+Skipping task ':rendering:compileJava' as it has no source files and no previous output files.
+Resolve mutations for :rendering:classes (Thread[#74,Execution worker Thread 2,5,main]) started.
+:rendering:classes (Thread[#74,Execution worker Thread 2,5,main]) started.
+
+> Task :rendering:classes
+Skipping task ':rendering:classes' as it has no actions.
+Resolve mutations for :rendering:jar (Thread[#74,Execution worker Thread 2,5,main]) started.
+:rendering:jar (Thread[#74,Execution worker Thread 2,5,main]) started.
+
+> Task :rendering:jar
+Caching disabled for task ':rendering:jar' because:
+  Build cache is disabled
+  Not worth caching
+Task ':rendering:jar' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+file or directory '/Users/redcollar/Desktop/rpg/rendering/build/classes/java/main', not found
+work action resolve rendering-1.0.0.jar (project :rendering) (Thread[#74,Execution worker Thread 2,5,main]) started.
+IdentityTransform (Thread[#77,Execution worker Thread 5,5,main]) started.
+Resolve mutations for :android:compileDebugKotlin (Thread[#77,Execution worker Thread 5,5,main]) started.
+:android:compileDebugKotlin (Thread[#77,Execution worker Thread 5,5,main]) started.
+
+> Task :android:compileDebugKotlin
+Adding -Xuse-inline-scopes-numbers Kotlin compiler flag for task :android:compileDebugAndroidTestKotlin
+Caching disabled for task ':android:compileDebugKotlin' because:
+  Build cache is disabled
+Task ':android:compileDebugKotlin' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+The input changes require a full rebuild for incremental task ':android:compileDebugKotlin'.
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/kotlin', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/java', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/kotlin', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/kotlin', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/java', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/java', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/kotlin', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/java', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/kotlin', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/kotlin', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/java', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/kotlin', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/java', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/kotlin', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/kotlin', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/java', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/java', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/kotlin', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/java', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/kotlin', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/kotlin', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/java', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/java', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/kotlin', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/java', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/kotlin', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/kotlin', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/java', not found
+file or directory '/Users/redcollar/Desktop/rpg/android/src/debug/java', not found
+Kotlin source files: /Users/redcollar/Desktop/rpg/android/src/main/kotlin/com/dungeonMaster/android/AndroidLauncher.kt
+Java source files: 
+Script source files: 
+Script file extensions: 
+Using Kotlin/JVM incremental compilation
+[KOTLIN] Kotlin compilation 'jdkHome' argument: null
+i: Options for KOTLIN DAEMON: IncrementalCompilationOptions(super=CompilationOptions(compilerMode=INCREMENTAL_COMPILER, targetPlatform=JVM, reportCategories=[0], reportSeverity=2, requestedCompilationResults=[0], kotlinScriptExtensions=[], generateCompilerRefIndex=false), sourceChanges=org.jetbrains.kotlin.buildtools.api.SourcesChanges$Unknown@4bce176a, classpathChanges=NotAvailableDueToMissingClasspathSnapshot, workingDir=/Users/redcollar/Desktop/rpg/android/build/kotlin/compileDebugKotlin/cacheable, multiModuleICSettings=null, icFeatures=IncrementalCompilationFeatures(usePreciseJavaTracking=true, withAbiSnapshot=false, preciseCompilationResultsBackup=true, keepIncrementalCompilationCachesInMemory=true, enableUnsafeIncrementalCompilationForMultiplatform=false, enableMonotonousIncrementalCompileSetExpansion=true), outputFiles=[/Users/redcollar/Desktop/rpg/android/build/tmp/kotlin-classes/debug, /Users/redcollar/Desktop/rpg/android/build/kotlin/compileDebugKotlin/cacheable, /Users/redcollar/Desktop/rpg/android/build/kotlin/compileDebugKotlin/local-state])
+i: Finished executing kotlin compiler using DAEMON strategy
+AAPT2 aapt2-8.9.3-12782657-osx Daemon #0: shutdown
+Build bb622481-d377-4092-b149-c9cefa096a51 is closed
+
+[Incubating] Problems report is available at: file:///Users/redcollar/Desktop/rpg/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 35s
+21 actionable tasks: 21 executed
+Watched directory hierarchies: [/Users/redcollar/Desktop/rpg]
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.1/userguide/configuration_cache_enabling.html
