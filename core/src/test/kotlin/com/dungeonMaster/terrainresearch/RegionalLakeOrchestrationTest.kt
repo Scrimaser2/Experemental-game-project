@@ -290,6 +290,8 @@ class RegionalLakeOrchestrationTest {
         assertEquals(16, constructed.candidateSubcellCount)
         assertEquals(8.0, constructed.wetSubcellCoverage.values.sum(), 1e-12)
         assertEquals(31_250.0, constructed.floodedAreaM2)
+        assertEquals(footprint.getValue("lake").authoritativeFloodedAreaM2, constructed.floodedAreaM2)
+        assertNotNull(constructed.terrainFloodMeasurement)
         val orderedFailure = RegionalLakeShorelineQualificationEvidence().evaluate(
             constructionFootprints, emptyMap(), mapOf("lake" to 20.0), constructionBounds, 250, 100.0
         )
@@ -308,8 +310,27 @@ class RegionalLakeOrchestrationTest {
         assertEquals(50.0, audited.bathymetryAuditBySubcell.getValue(5).hydrologicalCorrectionM)
         assertEquals(90.01, audited.bathymetryAuditBySubcell.getValue(5).totalEffectiveDisplacementM, 1e-9)
         assertTrue(audited.bathymetryAuditBySubcell.getValue(5).withinTerrainBudget)
+        assertNotNull(audited.terrainFloodMeasurement)
         assertEquals(15, audited.terrainReconciliationCorrectionBySubcellM.size)
         assertTrue(audited.bathymetryAuditBySubcell.filterKeys { it != 5 }.values.all { !it.isWetSubcell })
+
+        val overBudget = RegionalLakeBathymetryReconciliation().reconcile(
+            RegionalLakeBathymetryInput(
+                mapOf("lake" to geometry), footprint, 1, 4, 62.5,
+                doubleArrayOf(20.0), doubleArrayOf(170.0), terrain, 100.0
+            )
+        ).getValue("lake")
+        assertFalse(overBudget.bathymetryAuditBySubcell.getValue(5).withinTerrainBudget)
+        assertTrue(overBudget.bathymetryAuditBySubcell.getValue(5).totalEffectiveDisplacementM > 100.0)
+
+        val drySkip = RegionalLakeBathymetryReconciliation().reconcile(
+            RegionalLakeBathymetryInput(
+                mapOf("lake" to geometry), footprint, 1, 4, 62.5,
+                doubleArrayOf(20.0), doubleArrayOf(20.0), DoubleArray(16) { 30.0 }, 100.0
+            )
+        ).getValue("lake")
+        assertTrue(drySkip.terrainReconciliationCorrectionBySubcellM.isEmpty(),
+            "dry terrain above the surface with no hydrology correction keeps the historical skip")
     }
 
     private fun spillwayFeedback(overflowM3PerYear: Double): RegionalLakeSpillwayFeedbackResult {
