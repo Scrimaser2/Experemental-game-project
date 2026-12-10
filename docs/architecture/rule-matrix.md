@@ -44,3 +44,17 @@ The repository-wide statuses above remain separate. The renderer-specific check 
 | Renderer research isolation | PASS | jdeps checks TerrainRenderer class dependencies for research tooling. | No full renderer package-cycle analysis. |
 | Negative fixture | PASS | Compiled TerrainMeshAllocationFixture deliberately references LibGDX Mesh; the same jdeps analyzer detects it. | Only this ownership violation has an executable negative fixture. |
 | Scoped logical dependency cycles | NOT_ENFORCED | No class graph cycle assertion is implemented. | Add package graph cycle/path fixtures. |
+
+## Phase 3B.4a.4.1c regional lake boundaries
+
+The compiled `com.dungeonMaster.geography.regionalstage` scope also contains the lake orchestration stages. Existing automatic scope discovery and the regional-generation bytecode rules apply to every newly compiled stage; no per-class allowlist is used.
+
+| Lake boundary | Enforcement | Evidence required |
+|---|---|---|
+| Lake stages do not depend on rendering, platform adapters, or research exporters | Existing regional-generation `jdeps` forbidden-dependency analysis and its compiled research negative fixture | `architectureCheck` output and discovered class count |
+| Lake stages do not depend on `RegionalTerrainGenerator` | Existing regional-generation `jdeps` orchestration negative fixture | `architectureCheck` output |
+| Snapshot/result publication does not depend on mutable lake preparation state | No mutable lake workspace is introduced; published routing workspace access remains checked by the existing publication boundary | Compiled scope analysis and result-stability tests |
+| Spillway import mutation and conditional drainage recomputation retain one ordered owner | Runtime contract, not inferred from bytecode dependencies | Direct spillway feedback tests plus regional characterization |
+| Shoreline selection and independent terrain flood remain distinct observations | Runtime contract, not inferred from architecture scanning | Shoreline and bathymetry orchestration tests |
+
+These rules do not qualify physical lake geometry or close the deferred routing performance gate.

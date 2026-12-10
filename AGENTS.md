@@ -53,3 +53,15 @@
 - Verify routing request-order independence separately from cache-mode equivalence; each independent order uses a fresh provider/world context, and retained publication stability is asserted after later requests.
 - Directly characterize routing mutation and repair failure behavior, including bounded attempts and intentionally preserved partial mutations; do not assume failures roll back state.
 - Compare performance on matched revisions, harnesses, environments, and per-case execution modes. Keep raw samples and report inconclusive results as inconclusive.
+
+## Regional lake orchestration
+
+- Preserve authoritative logical lake identities through regional footprint, terminal, spillway, graph, and snapshot stages.
+- Keep lake geometry, shared routing mutation, water accounting, and qualification as explicit responsibilities with bounded contracts.
+- Preserve the interleaved feedback order: base drainage, measured spillway imports, conditional drainage recomputation, routing repair and publication, then shoreline and bathymetry work.
+- Treat imported lake flow as a coupled mutation of routing imports, terminal expectations, and lake attribution; do not double-count logical lake flow as terrestrial discharge.
+- Keep authoritative footprint selection separate from independent terrain-threshold flood measurement.
+- Wet bed correction and dry terrain reconciliation share the configured hydrology displacement budget.
+- Preserve ordered first-failure lake diagnostics and unsupported-geometry outcomes during structural changes.
+- Publish completed lake values without retaining mutable preparation or routing workspaces; transfer large arrays only with explicit ownership.
+- Structural lake orchestration changes require deterministic baseline-versus-candidate evidence; owner-approved historical performance deferral remains a deferral, not a pass.
