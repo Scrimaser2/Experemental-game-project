@@ -1,0 +1,7 @@
+case,mode,regional_generator_invocations
+adaptive-routing,uncached,20
+adaptive-routing,shared-contracts,20
+lake-bearing-scoped-balance,uncached,20
+lake-bearing-scoped-balance,shared-contracts,20
+known-unsatisfied,uncached,20
+known-unsatisfied,shared-contracts,20

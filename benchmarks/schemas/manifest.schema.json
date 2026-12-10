@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "release_id", "created_utc", "platform", "execution_mode", "revisions", "runtime", "execution_policy", "harness_sha256", "payloads"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "release_id": {"type": "string", "pattern": "^rpg-benchmark-phase3b4a41b3-[0-9]{8}T[0-9]{6}Z-[a-f0-9]{12}$"},
+    "created_utc": {"type": "string", "format": "date-time"},
+    "platform": {"enum": ["linux/amd64", "linux/arm64"]},
+    "execution_mode": {"const": "direct-jvm"},
+    "revisions": {"type": "object", "required": ["A", "B", "C"], "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{40}$"}},
+    "runtime": {"type": "object", "required": ["jdk_distribution", "jdk_version", "jdk_archive", "jdk_sha256", "jvm_options", "research_export_mode", "research_export_budget_bytes"], "properties": {"research_export_mode": {"const": "FULL"}, "research_export_budget_bytes": {"const": 67108864}}},
+    "execution_policy": {"type": "object", "required": ["cpuset_cpus", "memory_limit_bytes", "network_isolation", "user", "container"]},
+    "harness_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "payloads": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+  },
+  "additionalProperties": true
+}

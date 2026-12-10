@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["run_id", "phase", "revision_role", "revision", "status", "started_utc", "ended_utc", "exit_code", "platform", "resource_limits", "protocol", "research_export"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "phase": {"enum": ["repeatability", "comparison", "diagnostic"]},
+    "revision_role": {"enum": ["A", "B", "C"]},
+    "revision": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "status": {"enum": ["PASS", "FAILED", "INTERRUPTED", "INVALID"]},
+    "started_utc": {"type": "string", "format": "date-time"},
+    "ended_utc": {"type": "string", "format": "date-time"},
+    "exit_code": {"type": ["integer", "null"]},
+    "platform": {"type": "string"},
+    "resource_limits": {"type": "object"},
+    "protocol": {"type": "object"},
+    "research_export": {"type": "object", "required": ["mode", "budget_bytes", "requested_rows"], "properties": {"mode": {"const": "FULL"}, "budget_bytes": {"const": 67108864}, "requested_rows": {"type": "integer", "minimum": 1}}}
+  },
+  "additionalProperties": true
+}

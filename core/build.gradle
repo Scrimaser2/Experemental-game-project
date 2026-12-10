@@ -265,7 +265,9 @@ researchRunners.each { taskName, runnerClass ->
     if (taskName == 'terrainPhase3A4bRuntimeBenchmark') {
       ['terrain.research.export', 'terrain.research.fullBudgetBytes', 'terrain.research.diagnosticBudgetBytes',
        'terrain.research.selection', 'terrain.benchmark.warmups', 'terrain.benchmark.captureStages',
-       'terrain.benchmark.cases'].each { propertyName ->
+       'terrain.benchmark.cases', 'terrain.benchmark.stabilizationMillis', 'terrain.benchmark.isolated',
+       'terrain.benchmark.providerObservation', 'terrain.benchmark.revision',
+       'terrain.benchmark.harnessSha256'].each { propertyName ->
         if (System.getProperty(propertyName) != null) systemProperty propertyName, System.getProperty(propertyName)
       }
     }

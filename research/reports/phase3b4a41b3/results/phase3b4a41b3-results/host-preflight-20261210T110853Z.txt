@@ -1,0 +1,344 @@
+phase=phase3b4a41b3-host-preflight
+started_utc=2026-12-10T11:08:53Z
+observation_seconds=60
+
+## OS, kernel and virtualization
+
+$ uname -a
+Linux klwyaqutta 6.12.117+deb13-cloud-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.117-1 (2026-11-12) x86_64 GNU/Linux
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.8
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+
+$ systemd-detect-virt
+kvm
+architecture=x86_64
+
+$ lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           52 bits physical, 57 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  8
+On-line CPU(s) list:                     0-7
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 9654 96-Core Processor
+CPU family:                              25
+Model:                                   17
+Thread(s) per core:                      1
+Core(s) per socket:                      1
+Socket(s):                               8
+Stepping:                                1
+BogoMIPS:                                4792.79
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid overflow_recov succor fsrm flush_l1d
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               512 KiB (8 instances)
+L1i cache:                               512 KiB (8 instances)
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                128 MiB (8 instances)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-7
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Mitigation; Safe RET
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Mitigation; Clear CPU buffers
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+hypervisor_type=UNAVAILABLE
+
+## CPU topology and effective affinity
+logical_cpu_count=8
+processor	: 0
+model name	: AMD EPYC 9654 96-Core Processor
+physical id	: 0
+siblings	: 1
+core id		: 0
+cpu cores	: 1
+processor	: 1
+model name	: AMD EPYC 9654 96-Core Processor
+physical id	: 1
+siblings	: 1
+core id		: 0
+cpu cores	: 1
+processor	: 2
+model name	: AMD EPYC 9654 96-Core Processor
+physical id	: 2
+siblings	: 1
+core id		: 0
+cpu cores	: 1
+processor	: 3
+model name	: AMD EPYC 9654 96-Core Processor
+physical id	: 3
+siblings	: 1
+core id		: 0
+cpu cores	: 1
+processor	: 4
+model name	: AMD EPYC 9654 96-Core Processor
+physical id	: 4
+siblings	: 1
+core id		: 0
+cpu cores	: 1
+processor	: 5
+model name	: AMD EPYC 9654 96-Core Processor
+physical id	: 5
+siblings	: 1
+core id		: 0
+cpu cores	: 1
+processor	: 6
+model name	: AMD EPYC 9654 96-Core Processor
+physical id	: 6
+siblings	: 1
+core id		: 0
+cpu cores	: 1
+processor	: 7
+model name	: AMD EPYC 9654 96-Core Processor
+physical id	: 7
+siblings	: 1
+core id		: 0
+cpu cores	: 1
+Cpus_allowed:	ff
+Cpus_allowed_list:	0-7
+Mems_allowed:	00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001
+Mems_allowed_list:	0
+
+$ taskset -pc $$
+pid 14703's current affinity list: 0-7
+/sys/devices/system/cpu/cpu0/topology/thread_siblings_list=0
+/sys/devices/system/cpu/cpu1/topology/thread_siblings_list=1
+/sys/devices/system/cpu/cpu2/topology/thread_siblings_list=2
+/sys/devices/system/cpu/cpu3/topology/thread_siblings_list=3
+/sys/devices/system/cpu/cpu4/topology/thread_siblings_list=4
+/sys/devices/system/cpu/cpu5/topology/thread_siblings_list=5
+/sys/devices/system/cpu/cpu6/topology/thread_siblings_list=6
+/sys/devices/system/cpu/cpu7/topology/thread_siblings_list=7
+cpu_frequency_observations=UNAVAILABLE
+
+## CPU cgroup limits and inherited hierarchy
+cgroup_filesystem=cgroup2fs
+0::/user.slice/user-0.slice/session-8.scope
+
+[cgroup=/sys/fs/cgroup/user.slice/user-0.slice/session-8.scope]
+cpu.max=max 100000;
+cpu.stat=usage_usec 5331136;user_usec 3637281;system_usec 1693854;nice_usec 0;nr_periods 0;nr_throttled 0;throttled_usec 0;nr_bursts 0;burst_usec 0;
+cpu.pressure=some avg10=0.00 avg60=0.00 avg300=0.00 total=14930;full avg10=0.00 avg60=0.00 avg300=0.00 total=14887;
+
+[cgroup=/sys/fs/cgroup/user.slice/user-0.slice]
+cpu.max=max 100000;
+cpu.stat=usage_usec 5519233;user_usec 3696956;system_usec 1822276;nice_usec 0;nr_periods 0;nr_throttled 0;throttled_usec 0;nr_bursts 0;burst_usec 0;
+cpu.pressure=some avg10=0.00 avg60=0.00 avg300=0.00 total=15143;full avg10=0.00 avg60=0.00 avg300=0.00 total=15103;
+
+[cgroup=/sys/fs/cgroup/user.slice]
+cpu.max=max 100000;
+cpu.stat=usage_usec 9098945;user_usec 4936098;system_usec 4162847;nice_usec 0;nr_periods 0;nr_throttled 0;throttled_usec 0;nr_bursts 0;burst_usec 0;
+cpu.pressure=some avg10=0.00 avg60=0.04 avg300=0.04 total=309305;full avg10=0.00 avg60=0.00 avg300=0.00 total=99528;
+
+[cgroup=/sys/fs/cgroup]
+cpuset.cpus.effective=0-7;
+cpu.stat=usage_usec 278173124;user_usec 181948797;system_usec 96224327;nice_usec 15546283;nr_periods 0;nr_throttled 0;throttled_usec 0;nr_bursts 0;burst_usec 0;
+cpu.pressure=some avg10=0.18 avg60=0.08 avg300=0.04 total=2698762;full avg10=0.00 avg60=0.00 avg300=0.00 total=0;
+
+[cgroup=/sys/fs]
+
+[cgroup=/sys]
+
+[cgroup-v1 mounts]
+
+## Memory, swap and storage
+MemTotal:       16381772 kB
+MemFree:        14047360 kB
+MemAvailable:   15503812 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+
+$ free -b
+               total        used        free      shared  buff/cache   available
+Mem:     16774934528   902225920 14381301760      528384  1797648384 15872708608
+Swap:              0           0           0
+
+$ swapon --show
+Filename				Type		Size		Used		Priority
+
+$ lsblk -o NAME,TYPE,SIZE,ROTA,FSTYPE,MOUNTPOINTS
+NAME    TYPE   SIZE ROTA FSTYPE  MOUNTPOINTS
+sr0     rom    368K    1 iso9660 
+vda     disk   220G    1         
+├─vda1  part 219.9G    1 ext4    /
+├─vda14 part     3M    1         
+└─vda15 part   124M    1 vfat    /boot/efi
+
+$ df -hT $HOME
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/vda1      ext4  217G  2.5G  214G   2% /
+
+## Direct JVM runtime and cgroup configuration
+
+$ java -version
+openjdk version "23.0.2" 2025-01-21
+OpenJDK Runtime Environment Corretto-23.0.2.7.1 (build 23.0.2+7-FR)
+OpenJDK 64-Bit Server VM Corretto-23.0.2.7.1 (build 23.0.2+7-FR, mixed mode, sharing)
+
+$ javac -version
+javac 23.0.2
+direct_execution=java process; no container limits or network namespace are applied
+execution_uid=0
+
+## Existing workloads (observation only)
+
+$ ps -eo pid,ppid,stat,pcpu,pmem,comm --sort=-pcpu | head -n 31
+    PID    PPID STAT %CPU %MEM COMMAND
+  14703   14690 S+    4.0  0.0 bash
+  14618       1 Ss    0.4  0.0 systemd
+  14643   14611 S     0.2  0.0 sshd-session
+    958       1 Ssl   0.0  0.1 fail2ban-server
+  14644   14643 Ss    0.0  0.0 bash
+  14611    1072 Ss    0.0  0.0 sshd-session
+    954       1 Ssl   0.0  0.0 beget-agent
+   1030       1 Ss    0.0  0.1 unattended-upgr
+  14482       2 I     0.0  0.0 kworker/7:1-events
+    956       1 Ss    0.0  0.0 dbus-daemon
+     93       2 S     0.0  0.0 kcompactd0
+    965       1 Ss    0.0  0.0 systemd-logind
+      9       2 I     0.0  0.0 kworker/0:0-events
+     58       2 I     0.0  0.0 kworker/6:0-mm_percpu_wq
+      1       0 Ss    0.0  0.0 systemd
+  10789       2 I     0.0  0.0 kworker/3:0-events
+  13713       1 Ss    0.0  0.0 systemd-journal
+     95       2 SN    0.0  0.0 khugepaged
+    103       2 I     0.0  0.0 kworker/2:1-events
+  14502       2 I     0.0  0.0 kworker/u35:0-ext4-rsv-conversion
+  14267       2 I     0.0  0.0 kworker/5:1-ata_sff
+   1072       1 Ss    0.0  0.0 sshd
+     18       2 I     0.0  0.0 rcu_preempt
+  12354       2 I     0.0  0.0 kworker/u38:0-events_unbound
+     56       2 S     0.0  0.0 migration/6
+  14260       2 I     0.0  0.0 kworker/1:1-events
+     62       2 S     0.0  0.0 migration/7
+     32       2 S     0.0  0.0 migration/2
+     38       2 S     0.0  0.0 migration/3
+     44       2 S     0.0  0.0 migration/4
+
+## Idle CPU, steal and pressure observation
+
+$ mpstat -P ALL 1 5
+Linux 6.12.117+deb13-cloud-amd64 (klwyaqutta) 	12/10/2026 	_x86_64_	(8 CPU)
+
+11:08:53 AM  CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest  %gnice   %idle
+11:08:54 AM  all    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:54 AM    0    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:54 AM    1    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:54 AM    2    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:54 AM    3    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:54 AM    4    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:54 AM    5    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:54 AM    6    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:54 AM    7    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+
+11:08:54 AM  CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest  %gnice   %idle
+11:08:55 AM  all    0.12    0.00    0.12    0.00    0.00    0.00    0.00    0.00    0.00   99.75
+11:08:55 AM    0    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:55 AM    1    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:55 AM    2    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:55 AM    3    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:55 AM    4    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:55 AM    5    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:55 AM    6    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:55 AM    7    0.99    0.00    0.99    0.00    0.00    0.00    0.00    0.00    0.00   98.02
+
+11:08:55 AM  CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest  %gnice   %idle
+11:08:56 AM  all    0.00    0.00    0.13    0.00    0.00    0.00    0.00    0.00    0.00   99.87
+11:08:56 AM    0    0.00    0.00    1.01    0.00    0.00    0.00    0.00    0.00    0.00   98.99
+11:08:56 AM    1    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:56 AM    2    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:56 AM    3    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:56 AM    4    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:56 AM    5    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:56 AM    6    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:56 AM    7    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+
+11:08:56 AM  CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest  %gnice   %idle
+11:08:57 AM  all    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:57 AM    0    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:57 AM    1    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:57 AM    2    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:57 AM    3    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:57 AM    4    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:57 AM    5    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:57 AM    6    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:57 AM    7    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+
+11:08:57 AM  CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest  %gnice   %idle
+11:08:58 AM  all    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:58 AM    0    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:58 AM    1    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:58 AM    2    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:58 AM    3    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:58 AM    4    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:58 AM    5    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:58 AM    6    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+11:08:58 AM    7    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+
+Average:     CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest  %gnice   %idle
+Average:     all    0.03    0.00    0.05    0.00    0.00    0.00    0.00    0.00    0.00   99.92
+Average:       0    0.00    0.00    0.20    0.00    0.00    0.00    0.00    0.00    0.00   99.80
+Average:       1    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+Average:       2    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+Average:       3    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+Average:       4    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+Average:       5    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+Average:       6    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  100.00
+Average:       7    0.20    0.00    0.20    0.00    0.00    0.00    0.00    0.00    0.00   99.60
+
+$ vmstat 1 5
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 0  0      0 14056940  47396 1708204    0    0     2    13   77    0  0  0 100  0  0  0
+ 0  0      0 14073068  47396 1708204    0    0     0     0  103   80  0  0 100  0  0  0
+ 0  0      0 14073068  47400 1708200    0    0     0  1464  104   76  0  0 100  0  0  0
+ 0  0      0 14089196  47400 1708208    0    0     0     0   80   66  0  0 100  0  0  0
+ 0  0      0 14089196  47400 1708208    0    0     0     0   82   85  0  0 100  0  0  0
+
+### /proc/pressure/cpu
+some avg10=0.06 avg60=0.06 avg300=0.04 total=2703456
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+
+### /proc/pressure/memory
+some avg10=0.00 avg60=0.00 avg300=0.00 total=14
+full avg10=0.00 avg60=0.00 avg300=0.00 total=13
+baseline_proc_stat_total_ticks=129699972
+baseline_proc_stat_steal_ticks=150
+baseline_timestamp_utc=2026-12-10T11:09:02Z
+final_proc_stat_total_ticks=129747963
+final_proc_stat_steal_ticks=150
+final_timestamp_utc=2026-12-10T11:10:02Z
+steal_tick_delta=0
+total_tick_delta=47991
+steal_percent_of_observed_cpu_time=0.000000
+
+### /proc/pressure/cpu
+some avg10=0.00 avg60=0.03 avg300=0.04 total=2734399
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+
+### /proc/pressure/memory
+some avg10=0.00 avg60=0.00 avg300=0.00 total=14
+full avg10=0.00 avg60=0.00 avg300=0.00 total=13
+
+completed_utc=2026-12-10T11:10:02Z

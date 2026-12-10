@@ -141,7 +141,7 @@ tasks.register('architectureCheck') {
           constantPoolText.contains('com/dungeonMaster/lwjgl3/') || constantPoolText.contains('com/dungeonMaster/rendering/')
     }
     if (bytecodeViolations) throw new GradleException('ARCH-017 forbidden framework/presentation symbols in core bytecode: ' + bytecodeViolations.collect { rootDir.toPath().relativize(it.toPath()) })
-    def topAllowed = ['.git', '.gradle', '.idea', '.kotlin', '.editorconfig', '.gitattributes', '.gitignore', 'AGENTS.md', 'README.md', 'android', 'assets', 'build', 'build.gradle', 'core', 'docs', 'gradle', 'gradle.properties', 'gradlew', 'gradlew.bat', 'local.properties', 'lwjgl3', 'rendering', 'research', 'settings.gradle', 'tools'] as Set
+    def topAllowed = ['.git', '.gradle', '.idea', '.kotlin', '.editorconfig', '.gitattributes', '.gitignore', 'AGENTS.md', 'README.md', 'android', 'assets', 'benchmarks', 'build', 'build.gradle', 'core', 'docs', 'gradle', 'gradle.properties', 'gradlew', 'gradlew.bat', 'local.properties', 'lwjgl3', 'rendering', 'research', 'settings.gradle', 'tools'] as Set
     def misplaced = rootDir.listFiles().findAll { !topAllowed.contains(it.name) && it.name != '.DS_Store' }
     if (misplaced) throw new GradleException('ARCH-022 unclassified repository root entries: ' + misplaced*.name)
     println "ARCH-002/016/017: ${coreSources.size()} core main+research source files and ${coreClasses.size()} compiled class files scanned; full resolved compile/runtime classpaths and JAR entries have no graphics dependencies."

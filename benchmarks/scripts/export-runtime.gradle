@@ -1,0 +1,41 @@
+gradle.projectsEvaluated {
+  def core = gradle.rootProject.project(':core')
+  core.tasks.register('exportBenchmarkRuntime') {
+    group = 'benchmark'
+    description = 'Copies compiled research runtime classes and resolved JARs into a portable classpath bundle.'
+    dependsOn core.tasks.named('researchClasses')
+    doLast {
+      def destination = core.rootProject.findProperty('benchmarkRuntimeOutput')
+      if (!destination) throw new GradleException('Pass -PbenchmarkRuntimeOutput=<directory>')
+      def output = new File(destination.toString())
+      if (output.exists()) output.deleteDir()
+      if (!output.mkdirs()) throw new GradleException("Could not create runtime output ${output}")
+      def classpath = core.sourceSets.research.runtimeClasspath.asPath
+      def declaredOutputDirs = core.sourceSets.main.output.classesDirs.files +
+          core.sourceSets.research.output.classesDirs.files +
+          [core.sourceSets.main.output.resourcesDir, core.sourceSets.research.output.resourcesDir]
+      def entries = []
+      classpath.split(java.util.regex.Pattern.quote(File.pathSeparator)).eachWithIndex { entry, index ->
+        def source = new File(entry)
+        if (!source.exists()) {
+          if (declaredOutputDirs.contains(source)) return
+          throw new GradleException("Resolved runtime entry is missing: ${source}")
+        }
+        if (source.isDirectory()) {
+          def relative = "classes/${String.format('%03d', index)}-${source.name}"
+          core.copy { from source; into new File(output, relative) }
+          entries << relative
+        } else if (source.name.endsWith('.jar')) {
+          def relative = "libs/${String.format('%03d', index)}-${source.name}"
+          new File(output, 'libs').mkdirs()
+          java.nio.file.Files.copy(source.toPath(), new File(output, relative).toPath(),
+              java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+          entries << relative
+        } else {
+          throw new GradleException("Unexpected runtime classpath entry: ${source}")
+        }
+      }
+      new File(output, 'classpath.txt').text = entries.join(File.pathSeparator) + '\n'
+    }
+  }
+}

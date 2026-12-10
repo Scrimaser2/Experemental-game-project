@@ -40,8 +40,21 @@ object Phase3A4bRuntimeBenchmark {
     private const val REGION_SIZE_M = 16_000.0
     private const val CELL_SIZE_M = 250
     private val WARMUPS = System.getProperty("terrain.benchmark.warmups")?.toIntOrNull() ?: 1
+    private val STABILIZATION_MILLIS = System.getProperty("terrain.benchmark.stabilizationMillis")?.toLongOrNull() ?: 2_000L
     private val CAPTURE_STAGES = System.getProperty("terrain.benchmark.captureStages")?.toBooleanStrictOrNull() ?: true
+    private val ISOLATED = System.getProperty("terrain.benchmark.isolated")?.toBooleanStrictOrNull() ?: false
+    private val PROVIDER_OBSERVATION = System.getProperty("terrain.benchmark.providerObservation")
+        ?.toBooleanStrictOrNull() ?: !ISOLATED
     private const val DEFAULT_SAMPLES = 3
+    private const val MAX_WARMUPS = 200
+    private const val MAX_SAMPLES = 100
+    private val SEED_BY_CASE = mapOf(
+        "qualified-lake-free" to 24301L,
+        "spatial-transit" to 285101L,
+        "adaptive-routing" to 285101L,
+        "lake-bearing-scoped-balance" to 24301L,
+        "known-unsatisfied" to 229668L
+    )
 
     private data class Prepared(
         val seed: Long,
@@ -91,8 +104,9 @@ object Phase3A4bRuntimeBenchmark {
     fun main(args: Array<String>) {
         val output = File(args.firstOrNull() ?: "research/build/artifacts/phase3a4b-runtime")
         val sampleCount = args.getOrNull(1)?.toIntOrNull() ?: DEFAULT_SAMPLES
-        require(sampleCount in 1..10)
-        require(WARMUPS in 1..10)
+        require(sampleCount in 1..MAX_SAMPLES) { "Sample count must be between 1 and $MAX_SAMPLES" }
+        require(WARMUPS in 0..MAX_WARMUPS) { "Warm-up count must be between 0 and $MAX_WARMUPS" }
+        require(STABILIZATION_MILLIS in 0..60_000L) { "Measurement stabilization must be between 0 and 60000 ms" }
         require(!output.exists() || output.isDirectory)
         require(output.exists() || output.mkdirs()) { "Could not create benchmark output directory: $output" }
         require(output.usableSpace >= 15L * 1024 * 1024 * 1024) { "At least 15 GiB free disk space is required for research output" }
@@ -100,10 +114,29 @@ object Phase3A4bRuntimeBenchmark {
         val started = System.nanoTime()
         val config = HydrologyConfig()
         val regionalConfig = RegionalTerrainConfig()
-        val seeds = listOf(24301L, 285101L, 229668L).associateWith { prepare(it, config) }
-        val cases = selectBenchmarkCases(seeds)
+        val configuredCases = System.getProperty("terrain.benchmark.cases")?.trim()?.takeIf { it.isNotEmpty() } ?: "all"
+        val requestedCases = if (configuredCases == "all") null else configuredCases.split(',').map { it.trim() }
+            .filter { it.isNotEmpty() }.toSet()
+        require(requestedCases == null || requestedCases.isNotEmpty()) { "At least one benchmark case must be selected" }
+        require(requestedCases == null || requestedCases.all { it in SEED_BY_CASE }) {
+            "Unknown benchmark cases: ${requestedCases.orEmpty() - SEED_BY_CASE.keys}"
+        }
+        require(!ISOLATED || requestedCases?.size == 1) {
+            "Isolated mode requires exactly one explicit case in terrain.benchmark.cases"
+        }
+        val seedIds = if (ISOLATED) requestedCases!!.map { SEED_BY_CASE.getValue(it) }.distinct()
+            else listOf(24301L, 285101L, 229668L)
+        val seeds = seedIds.associateWith { prepare(it, config) }
+        val cases = selectBenchmarkCases(seeds, requestedCases)
+        require(!PROVIDER_OBSERVATION || cases.any { it.name == "adaptive-routing" }) {
+            "The cached-provider observation requires adaptive-routing; disable it for isolated diagnostics"
+        }
         val exportPolicy = ResearchArtifactPolicy.fromSystemProperties()
         val rows = mutableListOf("case,seed,region,mode,status,sample,nanos,allocated_bytes,heap_used_bytes,gc_count,gc_time_ms,rss_bytes,sample_start_epoch_ms,sample_end_epoch_ms,jvm_uptime_start_ms,jvm_uptime_end_ms,thread_cpu_nanos,process_cpu_nanos,jit_compilation_ms_delta,benchmark_pid,fingerprint,qualification_note")
+        val protocolRows = mutableListOf("case,seed,mode,stage,index,wall_nanos,thread_cpu_nanos,process_cpu_nanos,allocated_bytes,jit_compilation_ms_delta,rss_bytes,fingerprint")
+        val jvmUptimeAtMainNanos = ManagementFactory.getRuntimeMXBean().uptime * 1_000_000L
+        protocolRows += listOf("", "", "", "jvm-initialization", 0, jvmUptimeAtMainNanos,
+            -1, -1, -1, -1, processRssBytes(), "").joinToString(",")
         val stageRows = mutableListOf("seed,stage,nanos")
         val stageSamples = linkedMapOf<String, MutableList<Long>>()
         seeds.values.forEach { prepared -> prepared.timing.forEach { (name, nanos) ->
@@ -113,26 +146,44 @@ object Phase3A4bRuntimeBenchmark {
         val profiles = linkedMapOf<Pair<String, String>, MutableList<Sample>>()
         val resultByKey = mutableMapOf<Pair<String, String>, RegionalTerrainResult>()
         val regionalStages = linkedMapOf<Triple<String, String, String>, MutableList<Long>>()
+        val generationInvocations = linkedMapOf<Pair<String, String>, Int>()
         val fieldHashRows = mutableListOf("case,seed,region,mode,sample,component,sha256")
         cases.forEach { case ->
             val prepared = seeds.getValue(case.seed)
             val bounds = prepared.partition.ownership.bounds.firstOrNull { it.id == case.region }
                 ?: error("Selected region ${case.region} is outside seed ${case.seed} partition")
-            fun generate(precomputed: Boolean, metrics: RegionalGenerationMetrics? = null): RegionalTerrainResult = RegionalTerrainGenerator.generate(
-                prepared.world, bounds, REGION_SIZE_M, CELL_SIZE_M, prepared.graph, prepared.partition,
-                prepared.inventory, regionalConfig,
-                precomputedSpatialContracts = if (precomputed) prepared.spatial else null,
-                precomputedGraphIdentity = if (precomputed) prepared.graphIdentity else null,
-                metrics = metrics
-            )
+            fun generate(precomputed: Boolean, metrics: RegionalGenerationMetrics? = null): RegionalTerrainResult {
+                val mode = if (precomputed) "shared-contracts" else "uncached"
+                generationInvocations[case.name to mode] = (generationInvocations[case.name to mode] ?: 0) + 1
+                return RegionalTerrainGenerator.generate(
+                    prepared.world, bounds, REGION_SIZE_M, CELL_SIZE_M, prepared.graph, prepared.partition,
+                    prepared.inventory, regionalConfig,
+                    precomputedSpatialContracts = if (precomputed) prepared.spatial else null,
+                    precomputedGraphIdentity = if (precomputed) prepared.graphIdentity else null,
+                    metrics = metrics
+                )
+            }
             val modes = listOf("uncached", "shared-contracts")
             val warmupResults = mutableMapOf<String, RegionalTerrainResult>()
-            modes.forEach { mode -> repeat(WARMUPS) {
-                val value = generate(mode == "shared-contracts")
-                TerrainHierarchyPhase3A2bReplay.regionalStateFingerprint(value, case.seed, config, regionalConfig)
-                val prior = warmupResults.putIfAbsent(mode, value)
-                if (prior != null) requireEquivalent(prior, value, case.name)
-            } }
+            modes.forEach { mode ->
+                repeat(WARMUPS) { warmupIndex ->
+                    val numerical = measure { generate(mode == "shared-contracts") }
+                    val value = numerical.first
+                    protocolRows += protocolRow(case, mode, "numerical-warmup", warmupIndex, numerical.second, "")
+                    val fingerprinted = measure {
+                        TerrainHierarchyPhase3A2bReplay.regionalStateFingerprint(value, case.seed, config, regionalConfig)
+                    }
+                    protocolRows += protocolRow(case, mode, "fingerprint-warmup", warmupIndex, fingerprinted.second,
+                        fingerprinted.first.sha256)
+                    val prior = warmupResults.putIfAbsent(mode, value)
+                    if (prior != null) requireEquivalent(prior, value, case.name)
+                }
+                val stabilizationStart = System.nanoTime()
+                if (STABILIZATION_MILLIS > 0) Thread.sleep(STABILIZATION_MILLIS)
+                protocolRows += listOf(case.name, case.seed, mode, "measurement-stabilization", 0,
+                    System.nanoTime() - stabilizationStart, -1, -1, -1, -1, processRssBytes(), "")
+                    .joinToString(",")
+            }
             repeat(sampleCount) { sampleIndex ->
                 val orderedModes = if (sampleIndex % 2 == 0) modes else modes.reversed()
                 orderedModes.forEach { mode ->
@@ -177,37 +228,47 @@ object Phase3A4bRuntimeBenchmark {
             requireEquivalent(resultByKey.getValue(case.name to "uncached"),
                 resultByKey.getValue(case.name to "shared-contracts"), case.name)
         }
-        val providerStart = System.nanoTime()
-        val provider = CachedRegionalTerrainProvider(285101L)
-        stageRows += "285101,provider_context_initialization,${System.nanoTime() - providerStart}"
-        val adaptiveRegion = cases.first { it.name == "adaptive-routing" }.region
-        val coldRequestStart = System.nanoTime()
-        provider.getRegion(adaptiveRegion)
-        stageRows += "285101,first_provider_region_generation,${System.nanoTime() - coldRequestStart}"
-        val cachedSamples = (1..sampleCount).map { measure { provider.getRegion(adaptiveRegion) } }
-        cachedSamples.forEachIndexed { index, pair ->
-            val snapshot = pair.first
-            val sample = pair.second
-            profiles.getOrPut("adaptive-routing" to "cached-provider") { mutableListOf() } += sample
-        rows += listOf("adaptive-routing", "285101", csv(adaptiveRegion.toString()), "cached-provider",
-                snapshot.status, index.toString(), sample.nanos.toString(), sample.allocatedBytes.toString(),
-                sample.heapUsedBytes.toString(), sample.gcCount.toString(), sample.gcMillis.toString(),
-            sample.rssBytes.toString(), *sample.telemetryColumns().toTypedArray(), snapshot.graphIdentity,
-            csv("same canonical context; no dependency closure"))
-                .joinToString(",")
+        var cacheStatisticsRow: String? = null
+        var neighborGenerationStatus = "NA"
+        var providerGenerationInvocations = 0L
+        if (PROVIDER_OBSERVATION) {
+            val providerStart = System.nanoTime()
+            val provider = CachedRegionalTerrainProvider(285101L)
+            stageRows += "285101,provider_context_initialization,${System.nanoTime() - providerStart}"
+            val adaptiveRegion = cases.first { it.name == "adaptive-routing" }.region
+            val coldRequestStart = System.nanoTime()
+            provider.getRegion(adaptiveRegion)
+            stageRows += "285101,first_provider_region_generation,${System.nanoTime() - coldRequestStart}"
+            val cachedSamples = (1..sampleCount).map { measure { provider.getRegion(adaptiveRegion) } }
+            cachedSamples.forEachIndexed { index, pair ->
+                val snapshot = pair.first
+                val sample = pair.second
+                profiles.getOrPut("adaptive-routing" to "cached-provider") { mutableListOf() } += sample
+                rows += listOf("adaptive-routing", "285101", csv(adaptiveRegion.toString()), "cached-provider",
+                    snapshot.status, index.toString(), sample.nanos.toString(), sample.allocatedBytes.toString(),
+                    sample.heapUsedBytes.toString(), sample.gcCount.toString(), sample.gcMillis.toString(),
+                    sample.rssBytes.toString(), *sample.telemetryColumns().toTypedArray(), snapshot.graphIdentity,
+                    csv("same canonical context; no dependency closure"))
+                    .joinToString(",")
+            }
+            val neighbor = RegionId(adaptiveRegion.x + 1, adaptiveRegion.y)
+            val neighborSample = measure { provider.getRegion(neighbor) }
+            neighborGenerationStatus = neighborSample.first.status
+            profiles.getOrPut("neighbor-region" to "provider-generation") { mutableListOf() } += neighborSample.second
+            stageRows += "285101,neighbor_region_generation,${neighborSample.second.nanos}"
+            rows += listOf("neighbor-region", "285101", csv(neighbor.toString()), "provider-generation",
+                neighborSample.first.status, "0", neighborSample.second.nanos.toString(),
+                neighborSample.second.allocatedBytes.toString(), neighborSample.second.heapUsedBytes.toString(),
+                neighborSample.second.gcCount.toString(), neighborSample.second.gcMillis.toString(),
+                neighborSample.second.rssBytes.toString(), *neighborSample.second.telemetryColumns().toTypedArray(),
+                neighborSample.first.graphIdentity,
+                csv("adjacent request only; no research dependency closure")).joinToString(",")
+            val cacheStats = provider.cacheStatistics()
+            providerGenerationInvocations = cacheStats.generations
+            cacheStatisticsRow = listOf(cacheStats.requests, cacheStats.hits, cacheStats.misses,
+                cacheStats.generations, cacheStats.evictions, cacheStats.currentEntries, cacheStats.capacity,
+                cacheStats.dependencyRegionsGenerated).joinToString(",")
         }
-        val neighbor = RegionId(adaptiveRegion.x + 1, adaptiveRegion.y)
-        val neighborSample = measure { provider.getRegion(neighbor) }
-        profiles.getOrPut("neighbor-region" to "provider-generation") { mutableListOf() } += neighborSample.second
-        stageRows += "285101,neighbor_region_generation,${neighborSample.second.nanos}"
-        rows += listOf("neighbor-region", "285101", csv(neighbor.toString()), "provider-generation",
-            neighborSample.first.status, "0", neighborSample.second.nanos.toString(),
-            neighborSample.second.allocatedBytes.toString(), neighborSample.second.heapUsedBytes.toString(),
-            neighborSample.second.gcCount.toString(), neighborSample.second.gcMillis.toString(),
-            neighborSample.second.rssBytes.toString(), *neighborSample.second.telemetryColumns().toTypedArray(),
-            neighborSample.first.graphIdentity,
-            csv("adjacent request only; no research dependency closure")).joinToString(",")
-        val cacheStats = provider.cacheStatistics()
         val exportWriter = ResearchArtifactWriter(output, exportPolicy, "runtime-evidence.csv.gz")
         exportWriter.use { writer -> rows.drop(1).forEach { row ->
             val fields = parseCsvRow(row)
@@ -215,6 +276,7 @@ object Phase3A4bRuntimeBenchmark {
         } }
         val exportStats = exportWriter.statistics()
         File(output, "setup-stages.csv").writeText(stageRows.joinToString("\n", postfix = "\n"))
+        File(output, "protocol-stages.csv").writeText(protocolRows.joinToString("\n", postfix = "\n"))
         File(output, "field-hashes.csv").writeText(fieldHashRows.joinToString("\n", postfix = "\n"))
         val regionalStageRows = mutableListOf("case,mode,stage,samples,median_ms,p95_ms,max_ms")
         regionalStages.forEach { (key, values) ->
@@ -226,10 +288,15 @@ object Phase3A4bRuntimeBenchmark {
         File(output, "regional-generation-stages.csv").writeText(regionalStageRows.joinToString("\n", postfix = "\n"))
         File(output, "cache-statistics.csv").writeText(
             "requests,hits,misses,generations,evictions,current_entries,capacity,dependency_regions_generated\n" +
-                listOf(cacheStats.requests, cacheStats.hits, cacheStats.misses, cacheStats.generations,
-                    cacheStats.evictions, cacheStats.currentEntries, cacheStats.capacity,
-                    cacheStats.dependencyRegionsGenerated).joinToString(",") + "\n"
+                (cacheStatisticsRow?.let { "$it\n" } ?: "")
         )
+        val invocationRows = mutableListOf("case,mode,regional_generator_invocations")
+        generationInvocations.forEach { (key, count) ->
+            invocationRows += listOf(key.first, key.second, count).joinToString(",")
+        }
+        if (PROVIDER_OBSERVATION) invocationRows += listOf("provider-observation", "cached-provider", providerGenerationInvocations)
+            .joinToString(",")
+        File(output, "regional-generation-invocations.csv").writeText(invocationRows.joinToString("\n", postfix = "\n"))
         writeRuntimeEnvironment(output)
         writeGcEvents(output)
         val summaryRows = mutableListOf("case,seed,region,mode,samples,median_ms,p95_ms,min_ms,max_ms,median_allocated_bytes,max_sampled_heap_bytes,gc_count_max,gc_time_ms_max,median_rss_bytes,status")
@@ -246,21 +313,24 @@ object Phase3A4bRuntimeBenchmark {
                 samples.maxOf { it.gcMillis }.toString(), if (rss.isEmpty()) "NA" else percentile(rss, .5).toString(),
                 result.status).joinToString(",")
         } }
-        val cached = profiles.getValue("adaptive-routing" to "cached-provider")
-        val cachedTimes = cached.map { it.nanos }.sorted()
-        summaryRows += listOf("adaptive-routing", "285101", csv(RegionId(12, 16).toString()), "cached-provider",
-            cached.size.toString(), fmt(percentile(cachedTimes, .5) / 1e6), fmt(percentile(cachedTimes, .95) / 1e6),
-            fmt(cachedTimes.first() / 1e6), fmt(cachedTimes.last() / 1e6),
-            percentile(cached.map { it.allocatedBytes }.sorted(), .5).toString(),
-            cached.maxOf { it.heapUsedBytes }.toString(), cached.maxOf { it.gcCount }.toString(),
-            cached.maxOf { it.gcMillis }.toString(), "NA", "PASS").joinToString(",")
-        val neighborSummary = profiles.getValue("neighbor-region" to "provider-generation").single()
-        summaryRows += listOf("neighbor-region", "285101", csv(neighbor.toString()), "provider-generation",
-            "1", fmt(neighborSummary.nanos / 1e6), fmt(neighborSummary.nanos / 1e6),
-            fmt(neighborSummary.nanos / 1e6), fmt(neighborSummary.nanos / 1e6),
-            neighborSummary.allocatedBytes.toString(), neighborSummary.heapUsedBytes.toString(),
-            neighborSummary.gcCount.toString(), neighborSummary.gcMillis.toString(), "NA", neighborSample.first.status)
-            .joinToString(",")
+        if (PROVIDER_OBSERVATION) {
+            val cached = profiles.getValue("adaptive-routing" to "cached-provider")
+            val cachedTimes = cached.map { it.nanos }.sorted()
+            summaryRows += listOf("adaptive-routing", "285101", csv(RegionId(12, 16).toString()), "cached-provider",
+                cached.size.toString(), fmt(percentile(cachedTimes, .5) / 1e6), fmt(percentile(cachedTimes, .95) / 1e6),
+                fmt(cachedTimes.first() / 1e6), fmt(cachedTimes.last() / 1e6),
+                percentile(cached.map { it.allocatedBytes }.sorted(), .5).toString(),
+                cached.maxOf { it.heapUsedBytes }.toString(), cached.maxOf { it.gcCount }.toString(),
+                cached.maxOf { it.gcMillis }.toString(), "NA", "PASS").joinToString(",")
+            val neighbor = RegionId(RegionId(12, 16).x + 1, RegionId(12, 16).y)
+            val neighborSummary = profiles.getValue("neighbor-region" to "provider-generation").single()
+            summaryRows += listOf("neighbor-region", "285101", csv(neighbor.toString()), "provider-generation",
+                "1", fmt(neighborSummary.nanos / 1e6), fmt(neighborSummary.nanos / 1e6),
+                fmt(neighborSummary.nanos / 1e6), fmt(neighborSummary.nanos / 1e6),
+                neighborSummary.allocatedBytes.toString(), neighborSummary.heapUsedBytes.toString(),
+                neighborSummary.gcCount.toString(), neighborSummary.gcMillis.toString(), "NA", neighborGenerationStatus)
+                .joinToString(",")
+        }
         File(output, "benchmark-summary.csv").writeText(summaryRows.joinToString("\n", postfix = "\n"))
         val report = buildString {
             val topRegionalStages = regionalStages.entries
@@ -270,14 +340,14 @@ object Phase3A4bRuntimeBenchmark {
                 .entries.sortedByDescending { it.value }.take(3)
             appendLine("# Phase 3A.4b focused runtime baseline")
             appendLine()
-            appendLine("Generated from source revision ${gitHead()}; seed 175-cell canonical worlds; region 16 × 16 km; base 250 m; detail refinement parameters preserved; warm-up=$WARMUPS; measured samples=$sampleCount per case and mode; stage metrics captured=$CAPTURE_STAGES.")
+            appendLine("Generated from source revision ${benchmarkRevision()}; seed 175-cell canonical worlds; region 16 × 16 km; base 250 m; detail refinement parameters preserved; numerical/fingerprint warm-ups=$WARMUPS; stabilization=${STABILIZATION_MILLIS} ms; measured samples=$sampleCount per case and mode; isolated=$ISOLATED; stage metrics captured=$CAPTURE_STAGES.")
             appendLine("JVM: ${System.getProperty("java.vm.name")} ${System.getProperty("java.version")}; architecture=${System.getProperty("os.arch")}; max heap=${Runtime.getRuntime().maxMemory()} bytes; OS=${System.getProperty("os.name")} ${System.getProperty("os.version")}; processors=${Runtime.getRuntime().availableProcessors()}.")
-            appendLine("P95 uses nearest-rank `ceil(p × n)`; with three samples P95 is the sample maximum. Allocation bytes use the per-thread JVM counter. Peak heap is the maximum before/after live-heap sample, not the JVM's peak-heap counter. RSS uses per-sample `ps` RSS when available.")
+            appendLine("P95 uses nearest-rank `ceil(p × n)`. Allocation bytes use the per-thread JVM counter. Peak heap is the maximum before/after live-heap sample, not the JVM's peak-heap counter. RSS is read from `/proc/self/status` on Linux and is unavailable where that interface is absent.")
             appendLine("Runtime evidence records wall-clock timestamps, JVM uptime boundaries, generation-thread CPU time, process CPU time, JIT compilation-time delta, GC counters, and asynchronous GC notification events. GC collection-time counters are cumulative JVM observations and are not exact per-sample stop-the-world pause durations. Runtime and loaded-class identities are retained in `runtime-environment.properties`.")
             appendLine()
             appendLine("Export mode: ${exportPolicy.mode}; evidence bytes: ${exportStats.bytesWritten}; evaluated rows: ${exportStats.measurementsEvaluated}; violations: ${exportStats.violationsObserved}; persisted rows: ${exportStats.recordsPersisted}; truncated rows: ${exportStats.recordsTruncated}. SUMMARY stores bounded failures and compact aggregates; DIAGNOSTIC stores selected case keys plus failures; FULL requires `-Dterrain.research.fullBudgetBytes=<bytes>` and stores all timed rows. Validation and fingerprints run before export filtering.")
             appendLine()
-            appendLine("The `uncached` path repeats spatial-contract projection and graph identity construction on every generation, matching the prior call path. `shared-contracts` reuses both immutable values within a prepared world context. Both paths use identical regional generation and have bitwise fingerprint equality. `cached-provider` includes repeated cached access and an adjacent region request; its world/context initialization is reported separately.")
+            appendLine("The `uncached` path repeats spatial-contract projection and graph identity construction on every generation, matching the prior call path. `shared-contracts` reuses both immutable values within a prepared world context. Both paths use identical regional generation and have bitwise fingerprint equality. Cached-provider observation enabled=$PROVIDER_OBSERVATION; it is outside generation gates and may be disabled for isolated diagnostics.")
             appendLine()
             appendLine("## Timed generation summary")
             appendLine()
@@ -303,10 +373,11 @@ object Phase3A4bRuntimeBenchmark {
                 val newAllocation = percentile(newSamples.map { it.allocatedBytes }.sorted(), .5).toDouble()
                 appendLine("| ${case.name} | ${fmt((oldTime - newTime) / oldTime * 100.0)}% | ${fmt((oldAllocation - newAllocation) / oldAllocation * 100.0)}% |")
             }
-            val cached = profiles.getValue("adaptive-routing" to "cached-provider")
-            val neighbor = profiles.getValue("neighbor-region" to "provider-generation")
-            appendLine()
-            appendLine("Cached region access median: ${fmt(percentile(cached.map { it.nanos }.sorted(), .5) / 1e6)} ms. Neighbor generation: ${fmt(neighbor.single().nanos / 1e6)} ms (${provider.cacheStatistics().generations} unique requests, ${provider.cacheStatistics().hits} hits, ${provider.cacheStatistics().misses} misses, ${provider.cacheStatistics().evictions} evictions; dependency regions generated equals requested unique regions).")
+            if (PROVIDER_OBSERVATION) {
+                val cached = profiles.getValue("adaptive-routing" to "cached-provider")
+                appendLine()
+                appendLine("Cached-provider median: ${fmt(percentile(cached.map { it.nanos }.sorted(), .5) / 1e6)} ms. These retrieval observations remain outside generation performance gates.")
+            }
             appendLine()
             appendLine("## Setup stages")
             appendLine()
@@ -347,42 +418,44 @@ object Phase3A4bRuntimeBenchmark {
     }
 
     private fun selectCases(prepared: Map<Long, Prepared>): List<BenchmarkCase> {
-        val seed24301 = prepared.getValue(24301L)
-        val seed285101 = prepared.getValue(285101L)
-        val seed229668 = prepared.getValue(229668L)
-        val eligible = seed24301.partition.ownership.bounds.map { it.id }.filter { id ->
-            seed24301.graph.lakeOwnershipByCell.keys.none { seed24301.partition.ownership.owner(it) == id } &&
-                seed24301.graph.floodedLakeByCell.keys.none { seed24301.partition.ownership.owner(it) == id }
+        val selected = mutableMapOf<String, BenchmarkCase>()
+        prepared[24301L]?.let { seed24301 ->
+            val eligible = seed24301.partition.ownership.bounds.map { it.id }.filter { id ->
+                seed24301.graph.lakeOwnershipByCell.keys.none { seed24301.partition.ownership.owner(it) == id } &&
+                    seed24301.graph.floodedLakeByCell.keys.none { seed24301.partition.ownership.owner(it) == id }
+            }
+            val stageC = listOf(RegionId(10, 19), RegionId(10, 18))
+            val lakeFree = stageC.firstOrNull { it in eligible } ?: eligible.firstOrNull()
+                ?: error("No lake-free benchmark region found for seed 24301")
+            val lake46Cells = seed24301.graph.lakeOwnershipByCell.filterValues { it == "lake-node:46" }.keys
+            val lakeRegion = lake46Cells.firstOrNull()?.let { seed24301.partition.ownership.owner(it) }
+                ?: error("Seed 24301 lake 46 is unavailable in benchmark world")
+            selected["qualified-lake-free"] = BenchmarkCase("qualified-lake-free", 24301L, lakeFree,
+                "selected Stage C candidate; lake-free parent support")
+            selected["lake-bearing-scoped-balance"] = BenchmarkCase("lake-bearing-scoped-balance", 24301L,
+                lakeRegion, "contains authoritative lake 46; scoped balance does not imply geometric qualification")
         }
-        val stageC = listOf(RegionId(10, 19), RegionId(10, 18))
-        val lakeFree = stageC.firstOrNull { it in eligible } ?: eligible.firstOrNull()
-            ?: error("No lake-free benchmark region found for seed 24301")
-        val transit = listOf(RegionId(11, 17), RegionId(11, 16)).firstOrNull { id ->
-            seed285101.spatial[id]?.transitSegments?.isNotEmpty() == true
-        } ?: RegionId(11, 17)
-        val lake46Cells = seed24301.graph.lakeOwnershipByCell.filterValues { it == "lake-node:46" }.keys
-        val lakeRegion = lake46Cells.firstOrNull()?.let { seed24301.partition.ownership.owner(it) }
-            ?: error("Seed 24301 lake 46 is unavailable in benchmark world")
-        return listOf(
-            BenchmarkCase("qualified-lake-free", 24301L, lakeFree, "selected Stage C candidate; lake-free parent support"),
-            BenchmarkCase("spatial-transit", 285101L, transit, "selected original Stage C transit pair"),
-            BenchmarkCase("adaptive-routing", 285101L, RegionId(12, 16), "required seed 285101 adaptive-routing region"),
-            BenchmarkCase("lake-bearing-scoped-balance", 24301L, lakeRegion, "contains authoritative lake 46; scoped balance does not imply geometric qualification"),
-            BenchmarkCase("known-unsatisfied", 229668L, RegionId(13, 18), "known Phase 3A.4a UNSATISFIED_CONSTRAINTS region; status is recorded without qualification changes")
-        )
+        prepared[285101L]?.let { seed285101 ->
+            val transit = listOf(RegionId(11, 17), RegionId(11, 16)).firstOrNull { id ->
+                seed285101.spatial[id]?.transitSegments?.isNotEmpty() == true
+            } ?: RegionId(11, 17)
+            selected["spatial-transit"] = BenchmarkCase("spatial-transit", 285101L, transit,
+                "selected original Stage C transit pair")
+            selected["adaptive-routing"] = BenchmarkCase("adaptive-routing", 285101L, RegionId(12, 16),
+                "required seed 285101 adaptive-routing region")
+        }
+        if (prepared.containsKey(229668L)) selected["known-unsatisfied"] = BenchmarkCase("known-unsatisfied",
+            229668L, RegionId(13, 18), "known Phase 3A.4a UNSATISFIED_CONSTRAINTS region; status is recorded without qualification changes")
+        return listOf("qualified-lake-free", "spatial-transit", "adaptive-routing", "lake-bearing-scoped-balance",
+            "known-unsatisfied").mapNotNull(selected::get)
     }
 
-    private fun selectBenchmarkCases(prepared: Map<Long, Prepared>): List<BenchmarkCase> {
+    private fun selectBenchmarkCases(prepared: Map<Long, Prepared>, requested: Set<String>?): List<BenchmarkCase> {
         val available = selectCases(prepared)
-        val configured = System.getProperty("terrain.benchmark.cases")?.trim()?.takeIf { it.isNotEmpty() } ?: "all"
-        if (configured == "all") return available
-        val requested = configured.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+        if (requested == null) return available
         val selected = available.filter { it.name in requested }
         require(selected.map { it.name }.toSet() == requested) {
-            "Unknown benchmark cases: ${requested - selected.map { it.name }.toSet()}"
-        }
-        require(selected.any { it.name == "adaptive-routing" }) {
-            "The benchmark provider observation requires adaptive-routing in terrain.benchmark.cases"
+            "Benchmark cases unavailable for the selected world contexts: ${requested - selected.map { it.name }.toSet()}"
         }
         return selected
     }
@@ -445,9 +518,15 @@ object Phase3A4bRuntimeBenchmark {
         val runtime = ManagementFactory.getRuntimeMXBean()
         val osBean = ManagementFactory.getOperatingSystemMXBean() as? com.sun.management.OperatingSystemMXBean
         val properties = linkedMapOf(
-            "measurement_schema" to "2",
-            "benchmark_pipeline" to "3-generate-plus-fingerprint-and-repeatability-validation",
-            "benchmark_revision" to gitHead(),
+            "measurement_schema" to "3",
+            "benchmark_pipeline" to "4-separated-warmup-isolated-scenario-and-linux-telemetry",
+            "benchmark_revision" to benchmarkRevision(),
+            "benchmark_isolated" to ISOLATED.toString(),
+            "benchmark_provider_observation" to PROVIDER_OBSERVATION.toString(),
+            "benchmark_warmups" to WARMUPS.toString(),
+            "benchmark_stabilization_millis" to STABILIZATION_MILLIS.toString(),
+            "jvm_start_epoch_ms" to runtime.startTime.toString(),
+            "jvm_uptime_at_benchmark_start_ms" to runtime.uptime.toString(),
             "benchmark_pid" to ProcessHandle.current().pid().toString(),
             "java.home" to System.getProperty("java.home"),
             "java.version" to System.getProperty("java.version"),
@@ -468,7 +547,9 @@ object Phase3A4bRuntimeBenchmark {
             "benchmark_class_location" to (Phase3A4bRuntimeBenchmark::class.java.protectionDomain.codeSource?.location?.toString() ?: "unavailable"),
             "regional_generator_class_sha256" to classSha256("com/dungeonMaster/geography/RegionalTerrainGenerator.class"),
             "routing_workspace_class_sha256" to classSha256("com/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace.class"),
-            "harness_sha256" to sha256(File("core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bRuntimeBenchmark.kt")),
+            "harness_sha256" to (System.getProperty("terrain.benchmark.harnessSha256")
+                ?: File("core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bRuntimeBenchmark.kt")
+                    .takeIf { it.isFile }?.let(::sha256) ?: "UNAVAILABLE"),
             "thread_allocated_bytes_supported" to ((ManagementFactory.getThreadMXBean() as? com.sun.management.ThreadMXBean)?.isThreadAllocatedMemorySupported ?: false).toString()
         )
         File(output, "runtime-environment.properties").writeText(
@@ -510,10 +591,18 @@ object Phase3A4bRuntimeBenchmark {
     }
 
     private fun processRssBytes(): Long = runCatching {
-        val processId = ProcessHandle.current().pid().toString()
-        val output = ProcessBuilder("ps", "-o", "rss=", "-p", processId).start().inputStream.bufferedReader().readText().trim()
-        output.toLongOrNull()?.times(1024) ?: -1L
+        val rssKilobytes = File("/proc/self/status").useLines { lines ->
+            lines.firstOrNull { it.startsWith("VmRSS:") }?.substringAfter(':')?.trim()?.substringBefore(' ')?.toLongOrNull()
+        }
+        rssKilobytes?.times(1024) ?: -1L
     }.getOrDefault(-1L)
+
+    private fun protocolRow(case: BenchmarkCase, mode: String, stage: String, index: Int, sample: Sample,
+                            fingerprint: String): String = listOf(
+        case.name, case.seed, mode, stage, index, sample.nanos, sample.threadCpuNanos,
+        sample.processCpuNanos, sample.allocatedBytes, sample.jitCompilationMillis,
+        sample.rssBytes, fingerprint
+    ).joinToString(",")
 
     private fun requireEquivalent(first: RegionalTerrainResult, other: RegionalTerrainResult, caseName: String) {
         val a = TerrainHierarchyPhase3A2bReplay.regionalStateFingerprint(first, 0L, HydrologyConfig(), RegionalTerrainConfig())
@@ -553,4 +642,7 @@ object Phase3A4bRuntimeBenchmark {
     private fun gitHead(): String = runCatching {
         ProcessBuilder("git", "rev-parse", "HEAD").start().inputStream.bufferedReader().readText().trim()
     }.getOrDefault("unknown")
+
+    private fun benchmarkRevision(): String = System.getProperty("terrain.benchmark.revision")
+        ?.takeIf { it.isNotBlank() } ?: gitHead()
 }

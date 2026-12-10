@@ -1,0 +1,8 @@
+{
+ "run_id":"preflight-C-r1-p1-20261210T111340Z","phase":"repeatability","revision_role":"C","revision":"08661c4dc1f9e730826fab9a6a65d7560fe43e43","status":"PASS",
+ "started_utc":"2026-12-10T11:13:40Z","ended_utc":"2026-12-10T11:15:35Z","exit_code":0,"platform":"linux/amd64","execution_mode":"direct-jvm",
+ "release_id":"rpg-benchmark-phase3b4a41b3-20261210T110435Z-7c4495d39d83","harness_sha256":"7c4495d39d83b5320b49e3ace6bb3523ed3355ad44097fb90be5ceed3a07370b",
+ "resource_limits":{"cpuset_cpus":"0-5","memory_limit_bytes":null,"network_isolation":"none","cpu_bandwidth_quota":"inherited host cgroup only","container":false,"uid":0},
+ "protocol":{"cases":"adaptive-routing,known-unsatisfied,lake-bearing-scoped-balance","isolated":false,"provider_observation":false,"samples_per_case_mode":10,"warmups":10,"stabilization_millis":2000,"jfr":false,"block_id":"","elapsed_seconds_upper_bound":115},
+ "telemetry_exit_code":0
+}

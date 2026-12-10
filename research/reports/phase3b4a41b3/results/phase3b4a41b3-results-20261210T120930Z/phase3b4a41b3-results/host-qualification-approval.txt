@@ -1,0 +1,4 @@
+host_qualification=PASS
+platform=linux/amd64
+release_id=rpg-benchmark-phase3b4a41b3-20261210T114307Z-a3f319d17a11
+host_report_sha256=3a8f163e52da3cb678d857fc1d81600ec51a72e4089a4d6afb58419ca06d49f6

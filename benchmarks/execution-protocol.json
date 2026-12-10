@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "execution_mode": "direct-jvm",
+  "profile": "profiles/regional-routing.json",
+  "runtime": {"distribution": "Amazon Corretto", "version": "23.0.2", "archive_sha256": "0370c1b48048e55619eff9beace91077da9ece35d4a57d0c5513cd546341c09c", "heap_initial": "512 MiB", "heap_maximum": "2 GiB", "gc": "G1", "active_processors": 6},
+  "research_export": {"mode": "FULL", "budget_bytes": 67108864, "required_persisted_rows": "all requested timed measurements", "truncation_allowed": false},
+  "host_policy": {"cpu_affinity": "6 observed guest CPUs via taskset", "memory_limit": "none", "network_isolation": "none", "user": "authorized SSH account", "container": "none"},
+  "cases": [
+    "qualified-lake-free",
+    "spatial-transit",
+    "adaptive-routing",
+    "lake-bearing-scoped-balance",
+    "known-unsatisfied"
+  ],
+  "modes": ["uncached", "shared-contracts"],
+  "samples_per_case_mode": 10,
+  "warmup": {"initial_candidate": 10, "maximum": 200, "stabilization_millis": 2000},
+  "revision_orders": ["ABC", "BCA", "CAB", "ACB", "CBA", "BAC"],
+  "acceptance": {"median_ratio_max": 1.05, "final_ca_upper_95_max_exclusive": 1.1},
+  "budget": {
+    "preflight_successes": 6,
+    "comparison_processes": 18,
+    "diagnostic_processes": 4,
+    "invalid_replacements": 3,
+    "cumulative_process_minutes": 120
+  }
+}

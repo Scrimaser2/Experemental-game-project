@@ -1,0 +1,59 @@
+{
+  "profile_id": "phase3b4a41b3-regional-routing",
+  "schema_version": 1,
+  "scenarios": [
+    {"id": "RG01", "name": "qualified-lake-free", "seed": 24301},
+    {"id": "RG02", "name": "spatial-transit", "seed": 285101},
+    {"id": "RG03", "name": "adaptive-routing", "seed": 285101},
+    {"id": "RG04", "name": "lake-bearing-scoped-balance", "seed": 24301},
+    {"id": "RG05", "name": "known-unsatisfied", "seed": 229668}
+  ],
+  "modes": ["uncached", "shared-contracts"],
+  "repeatability_cases": ["adaptive-routing", "known-unsatisfied", "lake-bearing-scoped-balance"],
+  "comparison_cases": [
+    "qualified-lake-free",
+    "spatial-transit",
+    "adaptive-routing",
+    "lake-bearing-scoped-balance",
+    "known-unsatisfied"
+  ],
+  "samples_per_case_mode": 10,
+  "warmup": {
+    "initial_candidate": 10,
+    "maximum": 200,
+    "stabilization_millis": 2000,
+    "freeze_after_repeatability_pilot": true
+  },
+  "runtime": {
+    "jdk_distribution": "Amazon Corretto",
+    "jdk_version": "23.0.2",
+    "initial_heap": "512m",
+    "maximum_heap": "2g",
+    "garbage_collector": "G1",
+    "active_processor_count": 6
+  },
+  "execution": {
+    "mode": "direct-jvm",
+    "benchmark_cpu_affinity": "six observed guest CPUs, pinned with taskset",
+    "memory_limit_bytes": null,
+    "memory_swap_limit_bytes": null,
+    "network_isolation": "none",
+    "account": "authorized SSH account; effective uid recorded per process",
+    "one_jvm_at_a_time": true
+  },
+  "revision_orders": ["ABC", "BCA", "CAB", "ACB", "CBA", "BAC"],
+  "acceptance": {
+    "median_ratio_max": 1.05,
+    "final_ca_upper_95_max_exclusive": 1.1,
+    "repeatability_review_signal": 0.05,
+    "bootstrap_draws": 20000,
+    "bootstrap_seed": 215474
+  },
+  "budget": {
+    "preflight_successes": 6,
+    "comparison_processes": 18,
+    "diagnostic_processes": 4,
+    "invalid_replacements": 3,
+    "cumulative_process_minutes": 120
+  }
+}

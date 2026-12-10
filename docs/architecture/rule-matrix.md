@@ -25,7 +25,7 @@ Status reflects executable evidence in this revision. A source scan, a focused t
 | ARCH-019 Gradle module direction | PASS | Direct and resolved project components checked on production compile/runtime configurations, including Android variants. | No checked-in negative Gradle fixture. |
 | ARCH-020 framework-global access restrictions | PARTIAL | Core has no GDX/LWJGL symbols. | No approved-adapter allowlist for global framework calls in platform modules. |
 | ARCH-021 GPU allocation/upload/disposal ownership | PARTIAL | Calls are on desktop render thread. | Calls have not been moved behind a dedicated resource owner; no ownership fixture. |
-| ARCH-022 repository root layout | PASS | Root entry allowlist fails on unclassified paths. | No separate negative fixture. |
+| ARCH-022 repository root layout | PASS | Root entry allowlist fails on unclassified paths; `benchmarks/` is the permanent, phase-independent performance infrastructure root. | No separate negative fixture. |
 | ARCH-023 research output isolation | PARTIAL | Research runners and artifacts use research source/output locations. | No production runtime filesystem-output gate/fixture. |
 | ARCH-024 actual graphics-free headless execution | NOT_RUN | Core tests execute in normal JVM test task. | No separate process/runtime-classpath evidence recorded for this revision. |
 | ARCH-025 platform dependencies do not leak into reusable runtime | PARTIAL | Physical dependency allowlist and core bytecode isolation. | No explicit desktop/Android adapter leakage fixtures. |

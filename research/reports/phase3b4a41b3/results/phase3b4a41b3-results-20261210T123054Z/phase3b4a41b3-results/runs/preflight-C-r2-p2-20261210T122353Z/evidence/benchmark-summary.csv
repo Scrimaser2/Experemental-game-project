@@ -1,0 +1,7 @@
+case,seed,region,mode,samples,median_ms,p95_ms,min_ms,max_ms,median_allocated_bytes,max_sampled_heap_bytes,gc_count_max,gc_time_ms_max,median_rss_bytes,status
+adaptive-routing,285101,"12,16",uncached,10,153.973,179.894,146.156,179.894,558154792,638678888,2,12,1080713216,PASS
+adaptive-routing,285101,"12,16",shared-contracts,10,144.589,170.033,139.259,170.033,545189648,639640280,2,9,1080766464,PASS
+lake-bearing-scoped-balance,24301,"9,14",uncached,10,225.819,244.375,218.102,244.375,569588264,673488480,2,8,1472450560,PASS
+lake-bearing-scoped-balance,24301,"9,14",shared-contracts,10,202.504,220.022,201.224,220.022,539859584,654710640,2,5,1472503808,PASS
+known-unsatisfied,229668,"13,18",uncached,10,351.358,370.484,336.763,370.484,555060576,723641992,2,7,1620844544,UNSATISFIED_CONSTRAINTS
+known-unsatisfied,229668,"13,18",shared-contracts,10,295.354,316.178,289.831,316.178,485998048,719265024,2,16,1620848640,UNSATISFIED_CONSTRAINTS
