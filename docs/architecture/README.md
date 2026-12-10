@@ -60,3 +60,9 @@ The Kotlin Detekt plugin is part of each module's `check` lifecycle. Its thresho
 ## Terrain renderer scoped checks
 
 The desktop module task :lwjgl3:terrainRendererArchitectureCheck uses the JDK jdeps bytecode analyzer. It checks that the terrain screen does not depend on LibGDX Mesh or concrete GPU-owner construction, that CpuTerrainMeshScheduler does not depend on desktop classes, that the framework-free GPU policy and terrain renderer do not cross into prohibited dependencies, and that a compiled negative Mesh fixture is detected. This scoped check does not claim that all internal package cycles or all repository architecture rules are enforced; see the phase 3B.4a.2 report and acceptance matrix.
+
+## Phase roadmap and verification debt
+
+Phase 3B.4a.4.1c has a partial acceptance verdict; its current debt register is [research/reports/phase3b4a41c/remaining-debt.md](../../research/reports/phase3b4a41c/remaining-debt.md). The project owner authorized architectural continuation while deferring the unresolved routing performance gate to Phase 3B.4a.6. Preserve `BLOCKED_REPEATABILITY` for the historical gate and `DEFERRED_OWNER_APPROVED_TO_PHASE_3B4A6` for the authorization; neither is a pass.
+
+Recommended order remains: 3B.4a.4.2 global/regional hydrology decomposition, 3B.4a.5 architecture qualification and Detekt/CI, then 3B.4a.6 allocation/performance profiling including the deferred routing repeatability work. Later gameplay, vegetation, navigation, settlement and simulation phases remain on the existing project roadmap. This is sequencing guidance only; it does not begin a later phase.
