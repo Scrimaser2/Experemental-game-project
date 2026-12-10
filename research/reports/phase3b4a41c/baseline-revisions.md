@@ -38,3 +38,5 @@ At task start, the only non-clean path was an untracked user report at `research
 | Focused lake orchestration class | 9 passed |
 
 The production source is unchanged by the characterization follow-up. The final evidence documentation and its commit identity are recorded at delivery. The untracked user report noted above remains outside this phase.
+
+| Evidence content commit | `fc391e89bea928d8038f7bb11d3730df4eb86252` |

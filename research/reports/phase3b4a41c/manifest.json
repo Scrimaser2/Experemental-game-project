@@ -6,6 +6,7 @@
     "baseline": "3f1115075dffcda0276b7c8e6302c9312f586ad5",
     "production": "0b7ed4ef6134ba6d914e0805b9e3e9ab6e0da102",
     "characterization": "e6ef744903503b4893f7ecde034be54ba22eddd6",
+    "evidence_content_commit": "fc391e89bea928d8038f7bb11d3730df4eb86252",
     "candidate_generator_sha256": "3dc32a36281183562150f315807c3c2b35e256e31e1e05b22b47813d36b0fe4f"
   },
   "verification": {
@@ -545,8 +546,8 @@
     },
     {
       "path": "reports/baseline-revisions.md",
-      "size_bytes": 2834,
-      "sha256": "bec230eef84b252ea4c42c8d6c6d5e2b120cf7d4a58b1988a0db98a95795407e"
+      "size_bytes": 2908,
+      "sha256": "d11c2872d2494a4a009cf3af0aba8ad9611929871a147950042b7bc6e18e6521"
     },
     {
       "path": "reports/bathymetry-budget-invariants.md",
@@ -565,8 +566,8 @@
     },
     {
       "path": "reports/final-report.md",
-      "size_bytes": 6103,
-      "sha256": "b62d7235d5ed1a5ef6fd2f290081b37ef9824b7de0eed6102871a541629f1132"
+      "size_bytes": 6109,
+      "sha256": "0fe50737586b97d20d856c04e95c9392b88eaafe26658240099f16820c3c7f55"
     },
     {
       "path": "reports/lake-architecture-after.md",

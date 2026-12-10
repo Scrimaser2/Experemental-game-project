@@ -18,7 +18,7 @@ The extraction preserves the key sequence: lake routing inputs precede workspace
 | Production extraction commit | `0b7ed4ef6134ba6d914e0805b9e3e9ab6e0da102` |
 | Focused characterization commit | `e6ef744903503b4893f7ecde034be54ba22eddd6` |
 | Candidate generator SHA-256 | `3dc32a36281183562150f315807c3c2b35e256e31e1e05b22b47813d36b0fe4f` |
-| Evidence commit | See repository HEAD / final package manifest |
+| Evidence content commit | `fc391e89bea928d8038f7bb11d3730df4eb86252` |
 
 ## Functional and deterministic evidence
 
