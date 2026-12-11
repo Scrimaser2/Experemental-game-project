@@ -1,0 +1,5 @@
+task,revision,command,filter,outcome,xml_files,tests,failures,errors,skips,xml_directory
+core:test,262cdf357c1c34966160bcdad2c678a78be7b935,./gradlew :core:test :core:researchTest :rendering:test :lwjgl3:test --rerun-tasks --continue --no-daemon --console plain,none,PASS (Gradle exit 0),39,247,0,0,0,core-test
+core:researchTest,262cdf357c1c34966160bcdad2c678a78be7b935,./gradlew :core:test :core:researchTest :rendering:test :lwjgl3:test --rerun-tasks --continue --no-daemon --console plain,none,PASS (Gradle exit 0),6,85,0,0,0,core-researchTest
+rendering:test,262cdf357c1c34966160bcdad2c678a78be7b935,./gradlew :core:test :core:researchTest :rendering:test :lwjgl3:test --rerun-tasks --continue --no-daemon --console plain,none,PASS (Gradle exit 0),6,29,0,0,0,rendering-test
+lwjgl3:test,262cdf357c1c34966160bcdad2c678a78be7b935,./gradlew :core:test :core:researchTest :rendering:test :lwjgl3:test --rerun-tasks --continue --no-daemon --console plain,none,PASS (Gradle exit 0),8,30,0,0,0,lwjgl3-test

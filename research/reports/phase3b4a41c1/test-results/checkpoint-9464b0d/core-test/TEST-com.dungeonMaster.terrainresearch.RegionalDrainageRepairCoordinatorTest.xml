@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-11T08:55:52.715Z" hostname="MacBook-Pro.local" time="0.037">
+  <properties/>
+  <testcase name="repair skips transferable physical volume at the existing minimum()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest" time="0.005"/>
+  <testcase name="failed drainage after a successful transfer preserves historical partial mutation()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest" time="0.005"/>
+  <testcase name="failed route construction publishes diagnostic without applying its transfer()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest" time="0.005"/>
+  <testcase name="repair skips transfer volume above available source runoff tolerance()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest" time="0.001"/>
+  <testcase name="repair converges after transferring the mismatched source to its expected terminal()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest" time="0.001"/>
+  <testcase name="repair loop makes exactly sixteen attempts and never starts a seventeenth()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest" time="0.003"/>
+  <testcase name="repair entry requires valid downstream and a typed connector but still reconciles destinations()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest" time="0.001"/>
+  <testcase name="fine route that does not reach its target stops before transferring its source()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest" time="0.003"/>
+  <testcase name="repair skips a source with no compatible physical source parents()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest" time="0.002"/>
+  <testcase name="repair skips an expected destination that is not an active terminal()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

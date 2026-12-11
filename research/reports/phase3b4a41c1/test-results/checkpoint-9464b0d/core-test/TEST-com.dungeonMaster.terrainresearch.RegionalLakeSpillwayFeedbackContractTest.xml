@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalLakeSpillwayFeedbackContractTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-11T08:55:53.064Z" hostname="MacBook-Pro.local" time="0.036">
+  <properties/>
+  <testcase name="positive import and authoritative balance use strict inherited thresholds()" classname="com.dungeonMaster.terrainresearch.RegionalLakeSpillwayFeedbackContractTest" time="0.007"/>
+  <testcase name="feedback invokes additional drainage exactly once only for conflict free positive imports()" classname="com.dungeonMaster.terrainresearch.RegionalLakeSpillwayFeedbackContractTest" time="0.011"/>
+  <testcase name="multiple lakes preserve sorted partial mutations and conflict overwrite semantics()" classname="com.dungeonMaster.terrainresearch.RegionalLakeSpillwayFeedbackContractTest" time="0.003"/>
+  <testcase name="incompatible physical source ownership is reached only after balanced local outlet measurement()" classname="com.dungeonMaster.terrainresearch.RegionalLakeSpillwayFeedbackContractTest" time="0.001"/>
+  <testcase name="spillway eligibility skips ineligible edges and includes accounting import in measured balance()" classname="com.dungeonMaster.terrainresearch.RegionalLakeSpillwayFeedbackContractTest" time="0.0"/>
+  <testcase name="nonfinite and negative measured outflow preserve exact historical failure boundary()" classname="com.dungeonMaster.terrainresearch.RegionalLakeSpillwayFeedbackContractTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

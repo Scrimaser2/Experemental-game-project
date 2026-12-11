@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-11T08:53:47.228Z" hostname="MacBook-Pro.local" time="0.09">
+  <properties/>
+  <testcase name="fatal allocation releases reservation and propagates()" classname="com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest" time="0.011"/>
+  <testcase name="resident publication failure closes only the candidate and retains the old lod()" classname="com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest" time="0.007"/>
+  <testcase name="failed eviction is surfaced without allocating an additional resource()" classname="com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest" time="0.005"/>
+  <testcase name="failed retirement removes the handle before surfacing and never retries disposal()" classname="com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest" time="0.003"/>
+  <testcase name="failed unpublished candidate cleanup locks out further gpu allocations()" classname="com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest" time="0.006"/>
+  <testcase name="replacement is deferred rather than evicting old lod when overlap cannot fit()" classname="com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest" time="0.008"/>
+  <testcase name="count and byte reservations precede device allocation and release exactly once()" classname="com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest" time="0.003"/>
+  <testcase name="successful lod replacement retains only candidate and releases previous resource once()" classname="com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest" time="0.003"/>
+  <testcase name="oversized resources are permanently rejected and failed uploads release reservations()" classname="com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest" time="0.003"/>
+  <testcase name="typed upload failures distinguish invalid data permanent resources and missing context()" classname="com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest" time="0.003"/>
+  <testcase name="old lod remains owned during candidate allocation and until successful publication()" classname="com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest" time="0.003"/>
+  <testcase name="recoverable candidate failure keeps old lod and releases overlap reservation()" classname="com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest" time="0.007"/>
+  <testcase name="replacement stays published when previous handle disposal fails and disables later allocation()" classname="com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest" time="0.002"/>
+  <testcase name="repeatedManagerDisposalClosesEachAcceptedHandleExactlyOnce()" classname="com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

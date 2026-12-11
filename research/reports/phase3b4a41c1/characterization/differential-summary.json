@@ -1,7 +1,7 @@
 {
   "schema": "regional-physical-state-v2",
   "baseline_source_revision": "3f1115075dffcda0276b7c8e6302c9312f586ad5",
-  "candidate_source_revision": "working tree based on 9464b0d; characterization update to commit",
+  "candidate_source_revision": "262cdf357c1c34966160bcdad2c678a78be7b935",
   "harness_sha256": "2d753a94ca1a26941d9a66617348fa4f42c759e72ce2686ef6f599db2a209f0e",
   "regional_generate_invocations_per_revision": 18,
   "baseline_tests": {

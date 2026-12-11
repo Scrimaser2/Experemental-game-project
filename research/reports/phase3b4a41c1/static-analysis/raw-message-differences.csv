@@ -1,0 +1,7 @@
+file,rule,message,baseline_count,candidate_count,status
+core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt,detekt.CognitiveComplexMethod,The function generate appears to be too complex based on Cognitive Complexity (complexity: 151). Defined maximum allowed complexity for methods is set to '15',0,1,NEW
+core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt,detekt.CognitiveComplexMethod,The function generate appears to be too complex based on Cognitive Complexity (complexity: 296). Defined maximum allowed complexity for methods is set to '15',1,0,REMOVED
+core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt,detekt.CyclomaticComplexMethod,The function generate appears to be too complex based on Cyclomatic Complexity (complexity: 156). The maximum allowed complexity for methods is set to '15',0,1,NEW
+core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt,detekt.CyclomaticComplexMethod,The function generate appears to be too complex based on Cyclomatic Complexity (complexity: 303). The maximum allowed complexity for methods is set to '15',1,0,REMOVED
+core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt,detekt.LongMethod,The function generate is too long (630). The maximum length is 50.,0,1,NEW
+core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt,detekt.LongMethod,The function generate is too long (963). The maximum length is 50.,1,0,REMOVED

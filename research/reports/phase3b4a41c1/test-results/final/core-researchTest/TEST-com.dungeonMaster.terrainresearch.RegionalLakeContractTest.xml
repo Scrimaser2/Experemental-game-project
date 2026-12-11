@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" tests="53" skipped="0" failures="0" errors="0" timestamp="2026-12-11T10:14:58.655Z" hostname="MacBook-Pro.local" time="1.227">
+  <properties/>
+  <testcase name="shared lake boundary rejects mismatched terrain threshold wet intervals()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.032"/>
+  <testcase name="measured upstream discharge enters downstream cascade once()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.005"/>
+  <testcase name="shoreline rasterizer accounts fractional subcell area without rounding it away()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.003"/>
+  <testcase name="terrain threshold flood measures connected geometry independently from allocated fraction()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.002"/>
+  <testcase name="bathymetry audit counts water depth separately from terrain displacement()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.002"/>
+  <testcase name="nearby independent lakes retain independent footprint identities()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.007"/>
+  <testcase name="logical lake graph supports separate inflow and spillway edges()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.005"/>
+  <testcase name="shoreline rasterizer preserves distinct nearby lake components()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.002"/>
+  <testcase name="a fully flooded lake parent remains contained in its one regional footprint()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.001"/>
+  <testcase name="dry footprint reconciliation must clear the water surface within the shared budget()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.001"/>
+  <testcase name="lake footprint and shoreline output do not depend on parent input order()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.003"/>
+  <testcase name="two lake cascade conserves multiple tributaries through the authoritative outlet()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.002"/>
+  <testcase name="independent lake outflow comes from measured inputs and expected edge is comparison only()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.002"/>
+  <testcase name="authoritative spillway may cross a regional boundary as one typed physical edge()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.001"/>
+  <testcase name="wet subcell selection preserves each parent area and prefers footprint interior()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.01"/>
+  <testcase name="graph identity streams records and is independent of input ordering()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.606"/>
+  <testcase name="typed lake destination resolver preserves separate lake identities and rejects cycles()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.004"/>
+  <testcase name="logical lake graph detects outlet mismatch and river bypass()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.018"/>
+  <testcase name="lakes outside regional bounds do not create empty ghost fragments()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.002"/>
+  <testcase name="fractional parent water area is conserved on fixed L1 grid()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.001"/>
+  <testcase name="one authoritative flooded cell conserves across a four region corner()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.001"/>
+  <testcase name="logical lake graph rejects lake cascade cycle()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.001"/>
+  <testcase name="one logical lake may describe regional fragments without owning a new level()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.004"/>
+  <testcase name="child allocation conserves four water terms separately()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.002"/>
+  <testcase name="shoreline rasterizer exports canonical closed cell-edge geometry()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.004"/>
+  <testcase name="regional lake contract rejects invalid flooded fractions()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.003"/>
+  <testcase name="parent route destination is the first authoritative flooded lake()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.001"/>
+  <testcase name="imported regional transit reaches the authoritative lake through typed shoreline inflow()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.002"/>
+  <testcase name="fractional lake footprint stays unqualified when no dry subcell fits the terrain budget()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.001"/>
+  <testcase name="physical water splitter rejects lake terms exceeding source inventory()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.002"/>
+  <testcase name="regional lake fragments reject duplicate physical ownership and flooded fractions()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.117"/>
+  <testcase name="conservation reconstruction without measured outlet route is unqualified()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.015"/>
+  <testcase name="lake with unmeasured upstream contribution cannot publish measured outflow()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.004"/>
+  <testcase name="regional state fingerprint includes coverage bed and physical source terms()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.213"/>
+  <testcase name="wet subcell selection chooses assignments feasible within the shared terrain budget()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.008"/>
+  <testcase name="different shoreline entry cells resolve to one logical lake destination()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.002"/>
+  <testcase name="independent lake shorelines preserve a narrow dry barrier()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.005"/>
+  <testcase name="land and lake water terms conserve independently()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.001"/>
+  <testcase name="neighboring shoreline geometry stitches edge masks and rejects incompatible lake identity()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.006"/>
+  <testcase name="graph cascade identity does not depend on regional closure membership()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.002"/>
+  <testcase name="disconnected fragments retain one logical lake identity()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.001"/>
+  <testcase name="bathymetry audit combines conditioning and bed correction in one terrain budget()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.0"/>
+  <testcase name="regional fragments keep one authoritative lake surface and disjoint ownership()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.004"/>
+  <testcase name="regional lake contract rejects duplicated accounting and physical crossing IDs()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.004"/>
+  <testcase name="region clipping preserves only the physical lake fragment()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.001"/>
+  <testcase name="one logical lake footprint conserves across two neighboring regions()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.002"/>
+  <testcase name="submerged bed reconciliation changes only wet subcells and preserves lake surface()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.001"/>
+  <testcase name="authoritative terminal lake remains valid without an outlet()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.001"/>
+  <testcase name="logical terminal lake rejects an unauthorized spillway()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.001"/>
+  <testcase name="cascade source spillway excludes same terminal shoreline inflow from discharge measurement()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.002"/>
+  <testcase name="regional fragment validator identifies inconsistent lake levels()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.011"/>
+  <testcase name="parent route lake destination resolver does not invent lake for a cycle()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.0"/>
+  <testcase name="spillway profile must descend from the authoritative lake surface()" classname="com.dungeonMaster.terrainresearch.RegionalLakeContractTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

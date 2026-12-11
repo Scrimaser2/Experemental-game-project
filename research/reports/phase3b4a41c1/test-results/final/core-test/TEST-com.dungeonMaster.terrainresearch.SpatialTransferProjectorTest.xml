@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.SpatialTransferProjectorTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-11T10:14:46.770Z" hostname="MacBook-Pro.local" time="0.106">
+  <properties/>
+  <testcase name="outgoing crossing collision is resolved to distinct boundary adjacent cells()" classname="com.dungeonMaster.terrainresearch.SpatialTransferProjectorTest" time="0.006"/>
+  <testcase name="subcell transit keeps distinct physical ports while using one raster terminal()" classname="com.dungeonMaster.terrainresearch.SpatialTransferProjectorTest" time="0.013"/>
+  <testcase name="direct and exact corner transfers retain a single physical crossing()" classname="com.dungeonMaster.terrainresearch.SpatialTransferProjectorTest" time="0.003"/>
+  <testcase name="sequential crossings project exact shared ports and conserved transit()" classname="com.dungeonMaster.terrainresearch.SpatialTransferProjectorTest" time="0.001"/>
+  <testcase name="transit projection order hashes canonically and inherited flow traverses an actual D8 route()" classname="com.dungeonMaster.terrainresearch.SpatialTransferProjectorTest" time="0.059"/>
+  <testcase name="rejects malformed crossing order and duplicate ownership transfer()" classname="com.dungeonMaster.terrainresearch.SpatialTransferProjectorTest" time="0.003"/>
+  <testcase name="distinct outgoing port flows sharing a raster terminal are explicitly unrepresentable()" classname="com.dungeonMaster.terrainresearch.SpatialTransferProjectorTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

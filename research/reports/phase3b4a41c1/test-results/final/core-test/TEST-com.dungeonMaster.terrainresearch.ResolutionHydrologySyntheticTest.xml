@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.ResolutionHydrologySyntheticTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-11T10:14:00.965Z" hostname="MacBook-Pro.local" time="1.889">
+  <properties/>
+  <testcase name="D8 audit accepts outlet chains and detects invalid receivers and cycles()" classname="com.dungeonMaster.terrainresearch.ResolutionHydrologySyntheticTest" time="0.004"/>
+  <testcase name="closed analytic bowl has physical positive depression volume at all resolutions()" classname="com.dungeonMaster.terrainresearch.ResolutionHydrologySyntheticTest" time="0.365"/>
+  <testcase name="physical annual runoff is conserved when flat world is refined()" classname="com.dungeonMaster.terrainresearch.ResolutionHydrologySyntheticTest" time="1.416"/>
+  <testcase name="a downstream cell in a modeled lake is classified by lake spill state()" classname="com.dungeonMaster.terrainresearch.ResolutionHydrologySyntheticTest" time="0.03"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

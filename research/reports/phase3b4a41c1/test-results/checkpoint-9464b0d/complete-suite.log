@@ -1,0 +1,1 @@
+Gradle console emitted no text because gradle.properties sets org.gradle.logging.level=quiet. The executor observed exit code 0; per-task outcomes and XML checksums are recorded in complete-test-suite-inventory.json and xml-checksums.csv.

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalConflictAwarePathSearchTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-11T10:08:18.941Z" hostname="MacBook-Pro.local" time="0.03">
+  <properties/>
+  <testcase name="search uses the stable cell order for equal cost corridors()" classname="com.dungeonMaster.terrainresearch.RegionalConflictAwarePathSearchTest" time="0.009"/>
+  <testcase name="search preserves the deterministic conflict free corridor()" classname="com.dungeonMaster.terrainresearch.RegionalConflictAwarePathSearchTest" time="0.005"/>
+  <testcase name="search rejects a corridor blocked by an existing downstream edge()" classname="com.dungeonMaster.terrainresearch.RegionalConflictAwarePathSearchTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

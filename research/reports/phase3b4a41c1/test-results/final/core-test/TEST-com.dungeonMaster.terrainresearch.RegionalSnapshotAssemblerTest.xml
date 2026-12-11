@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalSnapshotAssemblerTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-11T10:12:25.532Z" hostname="MacBook-Pro.local" time="0.004">
+  <properties/>
+  <testcase name="publishes owned arrays and canonical boundary identities unchanged()" classname="com.dungeonMaster.terrainresearch.RegionalSnapshotAssemblerTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

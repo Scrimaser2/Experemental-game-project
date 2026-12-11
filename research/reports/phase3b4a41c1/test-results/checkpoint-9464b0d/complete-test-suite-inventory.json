@@ -1,0 +1,68 @@
+{
+  "source_revision": "9464b0d0e5dfce92e79d636fe95874b735929bcc",
+  "command": "./gradlew :core:test :core:researchTest :rendering:test :lwjgl3:test --rerun-tasks --continue --no-daemon --console plain",
+  "filter": "none; no --tests or include/exclude filter supplied",
+  "gradle_exit_code": 0,
+  "modules": [
+    {
+      "task": "core:test",
+      "revision": "9464b0d0e5dfce92e79d636fe95874b735929bcc",
+      "command": "./gradlew :core:test :core:researchTest :rendering:test :lwjgl3:test --rerun-tasks --continue --no-daemon --console plain",
+      "test_filter": "none",
+      "outcome": "PASS (Gradle exit 0)",
+      "xml_files": 39,
+      "tests": 247,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "preserved_artifact_path": "research/reports/phase3b4a41c1/test-results/checkpoint-9464b0d/core-test"
+    },
+    {
+      "task": "core:researchTest",
+      "revision": "9464b0d0e5dfce92e79d636fe95874b735929bcc",
+      "command": "./gradlew :core:test :core:researchTest :rendering:test :lwjgl3:test --rerun-tasks --continue --no-daemon --console plain",
+      "test_filter": "none",
+      "outcome": "PASS (Gradle exit 0)",
+      "xml_files": 6,
+      "tests": 85,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "preserved_artifact_path": "research/reports/phase3b4a41c1/test-results/checkpoint-9464b0d/core-researchTest"
+    },
+    {
+      "task": "rendering:test",
+      "revision": "9464b0d0e5dfce92e79d636fe95874b735929bcc",
+      "command": "./gradlew :core:test :core:researchTest :rendering:test :lwjgl3:test --rerun-tasks --continue --no-daemon --console plain",
+      "test_filter": "none",
+      "outcome": "PASS (Gradle exit 0)",
+      "xml_files": 6,
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "preserved_artifact_path": "research/reports/phase3b4a41c1/test-results/checkpoint-9464b0d/rendering-test"
+    },
+    {
+      "task": "lwjgl3:test",
+      "revision": "9464b0d0e5dfce92e79d636fe95874b735929bcc",
+      "command": "./gradlew :core:test :core:researchTest :rendering:test :lwjgl3:test --rerun-tasks --continue --no-daemon --console plain",
+      "test_filter": "none",
+      "outcome": "PASS (Gradle exit 0)",
+      "xml_files": 8,
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "preserved_artifact_path": "research/reports/phase3b4a41c1/test-results/checkpoint-9464b0d/lwjgl3-test"
+    }
+  ],
+  "totals": {
+    "tests": 391,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xml_files": 59
+  },
+  "xml_checksums": "research/reports/phase3b4a41c1/test-results/checkpoint-9464b0d/xml-checksums.csv"
+}

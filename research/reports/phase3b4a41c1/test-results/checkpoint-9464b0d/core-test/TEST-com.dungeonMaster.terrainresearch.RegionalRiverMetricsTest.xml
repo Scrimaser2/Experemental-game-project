@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalRiverMetricsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-11T08:59:58.978Z" hostname="MacBook-Pro.local" time="0.043">
+  <properties/>
+  <testcase name="confluence is counted and smaller research threshold reveals a connected tributary()" classname="com.dungeonMaster.terrainresearch.RegionalRiverMetricsTest" time="0.019"/>
+  <testcase name="connected new segment joins inherited river and counts diagonal length()" classname="com.dungeonMaster.terrainresearch.RegionalRiverMetricsTest" time="0.006"/>
+  <testcase name="isolated terminal cells have no physical length and are not tributaries()" classname="com.dungeonMaster.terrainresearch.RegionalRiverMetricsTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.TerrainResearchTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-11T10:16:20.781Z" hostname="MacBook-Pro.local" time="23.471">
+  <properties/>
+  <testcase name="length weighted accumulation handles constant and variable flow and partial windows()" classname="com.dungeonMaster.terrainresearch.TerrainResearchTest" time="0.007"/>
+  <testcase name="screen directions follow clockwise screen coordinates()" classname="com.dungeonMaster.terrainresearch.TerrainResearchTest" time="0.002"/>
+  <testcase name="route sinuosity is one for a straight route and analytically known for a bend()" classname="com.dungeonMaster.terrainresearch.TerrainResearchTest" time="0.003"/>
+  <testcase name="csv exports have stable widths and omit missing sinuosity values()" classname="com.dungeonMaster.terrainresearch.TerrainResearchTest" time="14.903"/>
+  <testcase name="D8 edge mapping follows geometry subdivision count and rejects ambiguity()" classname="com.dungeonMaster.terrainresearch.TerrainResearchTest" time="0.014"/>
+  <testcase name="report refuses old result schema()" classname="com.dungeonMaster.terrainresearch.TerrainResearchTest" time="0.013"/>
+  <testcase name="length weighted accumulation includes partial boundary segments exactly once()" classname="com.dungeonMaster.terrainresearch.TerrainResearchTest" time="0.002"/>
+  <testcase name="strahler is topological and respects stream order rules()" classname="com.dungeonMaster.terrainresearch.TerrainResearchTest" time="0.006"/>
+  <testcase name="strict nonadjacent crossings are detected once()" classname="com.dungeonMaster.terrainresearch.TerrainResearchTest" time="0.012"/>
+  <testcase name="same seed has stable model exports and manifest hash()" classname="com.dungeonMaster.terrainresearch.TerrainResearchTest" time="8.33"/>
+  <testcase name="paired diagnostic fields map only to the declared schema()" classname="com.dungeonMaster.terrainresearch.TerrainResearchTest" time="0.103"/>
+  <system-out><![CDATA[[1/1] seed=17 totalMs=157.825833
+Wrote /private/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/junit3730955101215188164/schema/run configHash=836f22f2b1742600f7ce57a888f41e891a2154851746847b94b52b07143fffb7
+[1/1] seed=24301 totalMs=57.670625
+Wrote /private/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/junit15139014156078947542/first/out configHash=8262e4ac91b665480022f9d7f3565618bf75dc06b2c4b8b0e62436ad40b39138
+[1/1] seed=24301 totalMs=49.0835
+Wrote /private/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/junit15139014156078947542/second/out configHash=8262e4ac91b665480022f9d7f3565618bf75dc06b2c4b8b0e62436ad40b39138
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

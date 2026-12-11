@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.TerrainNoiseResearchTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-11T10:16:20.669Z" hostname="MacBook-Pro.local" time="0.1">
+  <properties/>
+  <testcase name="controlled alternatives share land climate and independent deterministic fields()" classname="com.dungeonMaster.terrainresearch.TerrainNoiseResearchTest" time="0.052"/>
+  <testcase name="research baseline is exactly production and repeatable()" classname="com.dungeonMaster.terrainresearch.TerrainNoiseResearchTest" time="0.007"/>
+  <testcase name="factorial noise configs are deterministic and preserve production A()" classname="com.dungeonMaster.terrainresearch.TerrainNoiseResearchTest" time="0.026"/>
+  <testcase name="rms calibration is deterministic and handles zero variance explicitly()" classname="com.dungeonMaster.terrainresearch.TerrainNoiseResearchTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,1 @@
+Gradle is configured with org.gradle.logging.level=quiet, so its redirected console log contains no task lines. Executor captured process exit code 0. Complete task outcomes and raw XML checksums are recorded in complete-test-suite-inventory.json and xml-checksums.csv.

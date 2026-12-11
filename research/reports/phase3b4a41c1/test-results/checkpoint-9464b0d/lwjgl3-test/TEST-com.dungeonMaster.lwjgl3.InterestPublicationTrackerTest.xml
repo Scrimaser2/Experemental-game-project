@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.lwjgl3.InterestPublicationTrackerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-11T09:06:01.446Z" hostname="MacBook-Pro.local" time="0.074">
+  <properties/>
+  <testcase name="delayed runtime does not mark interest until submission and stationary observer submits once()" classname="com.dungeonMaster.lwjgl3.InterestPublicationTrackerTest" time="0.035"/>
+  <testcase name="failed submission and runtime replacement permit retry()" classname="com.dungeonMaster.lwjgl3.InterestPublicationTrackerTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

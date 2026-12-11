@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-11T10:14:58.445Z" hostname="MacBook-Pro.local" time="0.204">
+  <properties/>
+  <testcase name="symmetricAndAsymmetricPeaksAndSaddleHaveAcyclicOutcomes()" classname="com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest" time="0.067"/>
+  <testcase name="flatRankProducesAcyclicConservativeRoutingAndBoundaryExit()" classname="com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest" time="0.001"/>
+  <testcase name="repeatedRoutingAndAccumulationAreBitwiseDeterministic()" classname="com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest" time="0.003"/>
+  <testcase name="graphRejectsInvalidIndicesAndWeights()" classname="com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest" time="0.003"/>
+  <testcase name="primitiveFacetSelectionMatchesObjectReferenceAcrossDeterministicDemSamples()" classname="com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest" time="0.036"/>
+  <testcase name="eastAndSouthPlanarSlopesHaveAnalyticDirections()" classname="com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest" time="0.003"/>
+  <testcase name="diagonalAndIntermediateFacetSplitConservatively()" classname="com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest" time="0.001"/>
+  <testcase name="accumulationMergesFractionalContributionsAndDetectsCycles()" classname="com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest" time="0.002"/>
+  <testcase name="rotationsAndReflectionsTransformTheAnalyticDirection()" classname="com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest" time="0.008"/>
+  <testcase name="directionNormalizationCrossesZeroAndTwoPi()" classname="com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest" time="0.011"/>
+  <testcase name="accumulationPreservesVeryLargeAndVerySmallVolumes()" classname="com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest" time="0.002"/>
+  <testcase name="localExtremaAndMapCornerHaveExplicitStates()" classname="com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest" time="0.003"/>
+  <testcase name="balanceReportsMapExitAndClosedSinkSeparately()" classname="com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest" time="0.001"/>
+  <testcase name="analyticPlanesCoverAllOctantsAndSectorBoundaries()" classname="com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

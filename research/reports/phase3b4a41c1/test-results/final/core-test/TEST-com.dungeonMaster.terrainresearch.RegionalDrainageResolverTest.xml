@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-11T10:08:19.013Z" hostname="MacBook-Pro.local" time="0.073">
+  <properties/>
+  <testcase name="multiple incoming transfers and local runoff join once at the authoritative outlet()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.01"/>
+  <testcase name="conditioning limit violation stays unsatisfied and reports the raise()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.011"/>
+  <testcase name="incoming and outgoing river fixture preserves parent chain and adds local tributary()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.004"/>
+  <testcase name="river may originate inside a region from local precipitation runoff()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.002"/>
+  <testcase name="two separate physical drainage destinations remain separate()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.002"/>
+  <testcase name="diffuse and diagonal boundary crossings use the same conservative graph()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.002"/>
+  <testcase name="redistributed parent runoff is represented exactly once across child cells()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.002"/>
+  <testcase name="flat terrain drains every cell to an explicit outlet and conserves water()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.001"/>
+  <testcase name="mandatory corridor cannot capture runoff owned by another outlet()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.004"/>
+  <testcase name="sloped fixture accumulates analytically known runoff()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.001"/>
+  <testcase name="multiple tributaries and independent drainage destinations balance per node()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.001"/>
+  <testcase name="unmatched mandatory boundary receiver is explicitly unsupported()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.001"/>
+  <testcase name="imported water is injected exactly once and invalid cycles are rejected()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.001"/>
+  <testcase name="partial edge regions and independent generation order are deterministic()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.0"/>
+  <testcase name="breach alternative rejects a cut that exceeds the same conditioning cap()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.002"/>
+  <testcase name="accounting-only lake volume is not a physical import()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.004"/>
+  <testcase name="bounded mixed breach preserves the routed D8 destination while sharing cut and fill()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

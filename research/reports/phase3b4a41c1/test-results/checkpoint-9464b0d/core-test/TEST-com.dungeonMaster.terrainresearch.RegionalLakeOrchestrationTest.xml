@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalLakeOrchestrationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-11T08:55:52.952Z" hostname="MacBook-Pro.local" time="0.096">
+  <properties/>
+  <testcase name="cascade indexing retains canonical first and final crossing positions()" classname="com.dungeonMaster.terrainresearch.RegionalLakeOrchestrationTest" time="0.005"/>
+  <testcase name="terminal preparation preserves one logical lake and reports coarse collisions before mutation()" classname="com.dungeonMaster.terrainresearch.RegionalLakeOrchestrationTest" time="0.003"/>
+  <testcase name="cascade crossing attribution uses physical volume tolerance and canonical port id()" classname="com.dungeonMaster.terrainresearch.RegionalLakeOrchestrationTest" time="0.009"/>
+  <testcase name="lake water balance removes imported spillway duplication and excludes lake terminals()" classname="com.dungeonMaster.terrainresearch.RegionalLakeOrchestrationTest" time="0.003"/>
+  <testcase name="measured overflow mutates routing imports only after balance and conditionally re-resolves drainage()" classname="com.dungeonMaster.terrainresearch.RegionalLakeOrchestrationTest" time="0.012"/>
+  <testcase name="external spillway import couples imported volume terminal and lake attribution()" classname="com.dungeonMaster.terrainresearch.RegionalLakeOrchestrationTest" time="0.036"/>
+  <testcase name="shoreline preparation keeps lake free grid empty and wet dry audit shares one budget()" classname="com.dungeonMaster.terrainresearch.RegionalLakeOrchestrationTest" time="0.011"/>
+  <testcase name="cascade flow evidence avoids double counting source lake terminal flow()" classname="com.dungeonMaster.terrainresearch.RegionalLakeOrchestrationTest" time="0.002"/>
+  <testcase name="first cascade crossing owns its lake destination before routing publication()" classname="com.dungeonMaster.terrainresearch.RegionalLakeOrchestrationTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

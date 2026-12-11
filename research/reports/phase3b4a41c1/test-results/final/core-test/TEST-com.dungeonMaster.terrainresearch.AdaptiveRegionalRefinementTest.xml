@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-11T10:06:06.839Z" hostname="MacBook-Pro.local" time="0.055">
+  <properties/>
+  <testcase name="invalid coarse source budget is rejected instead of duplicated()" classname="com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest" time="0.006"/>
+  <testcase name="typed transit connector follows a local fine grid and preserves its crossing ID()" classname="com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest" time="0.014"/>
+  <testcase name="coarse to fine and fine to coarse transitions use physical adjacency()" classname="com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest" time="0.004"/>
+  <testcase name="fine overlay conserves source budgets and keeps connector identities independent()" classname="com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest" time="0.008"/>
+  <testcase name="dry zero flow cells adopt resolved outlet without moving active sources()" classname="com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest" time="0.001"/>
+  <testcase name="fine route conditioning stays bounded and rejects an impossible coarse exit()" classname="com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest" time="0.004"/>
+  <testcase name="ledger reconstructs conservation without adding both transfer representations()" classname="com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest" time="0.003"/>
+  <testcase name="typed transit outlet is aligned only when its coarse footprint has no local source()" classname="com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest" time="0.001"/>
+  <testcase name="stitched three region graph conserves transit and terminal discharge()" classname="com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest" time="0.001"/>
+  <testcase name="shared crossing elevation is symmetric and bounded across build order()" classname="com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

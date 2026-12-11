@@ -1,0 +1,6 @@
+class,tests,failures,errors,xml_path
+com.dungeonMaster.terrainresearch.RegionalLakeGeometryPreparationTest,3,0,0,research/reports/phase3b4a41c1/test-results/final/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeGeometryPreparationTest.xml
+com.dungeonMaster.terrainresearch.RegionalLakeSpillwayFeedbackContractTest,6,0,0,research/reports/phase3b4a41c1/test-results/final/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeSpillwayFeedbackContractTest.xml
+com.dungeonMaster.terrainresearch.RegionalLakeShorelineQualificationEvidenceTest,3,0,0,research/reports/phase3b4a41c1/test-results/final/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeShorelineQualificationEvidenceTest.xml
+com.dungeonMaster.terrainresearch.RegionalLakeBathymetryReconciliationTest,3,0,0,research/reports/phase3b4a41c1/test-results/final/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeBathymetryReconciliationTest.xml
+com.dungeonMaster.terrainresearch.RegionalLakeGraphIntegrationTest,2,0,0,research/reports/phase3b4a41c1/test-results/final/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeGraphIntegrationTest.xml

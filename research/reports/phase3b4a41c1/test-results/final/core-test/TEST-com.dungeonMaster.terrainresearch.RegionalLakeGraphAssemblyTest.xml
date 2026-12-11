@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalLakeGraphAssemblyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-11T10:08:19.177Z" hostname="MacBook-Pro.local" time="0.011">
+  <properties/>
+  <testcase name="assembles deterministic land shoreline spillway cascade and physical port edges()" classname="com.dungeonMaster.terrainresearch.RegionalLakeGraphAssemblyTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

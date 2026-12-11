@@ -1,0 +1,67 @@
+{
+  "source_revision": "262cdf357c1c34966160bcdad2c678a78be7b935",
+  "command": "./gradlew :core:test :core:researchTest :rendering:test :lwjgl3:test --rerun-tasks --continue --no-daemon --console plain",
+  "filter": "none",
+  "gradle_exit_code": 0,
+  "tasks": [
+    {
+      "task": "core:test",
+      "revision": "262cdf357c1c34966160bcdad2c678a78be7b935",
+      "command": "./gradlew :core:test :core:researchTest :rendering:test :lwjgl3:test --rerun-tasks --continue --no-daemon --console plain",
+      "filter": "none",
+      "outcome": "PASS (Gradle exit 0)",
+      "xml_files": 39,
+      "tests": 247,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_directory": "core-test"
+    },
+    {
+      "task": "core:researchTest",
+      "revision": "262cdf357c1c34966160bcdad2c678a78be7b935",
+      "command": "./gradlew :core:test :core:researchTest :rendering:test :lwjgl3:test --rerun-tasks --continue --no-daemon --console plain",
+      "filter": "none",
+      "outcome": "PASS (Gradle exit 0)",
+      "xml_files": 6,
+      "tests": 85,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_directory": "core-researchTest"
+    },
+    {
+      "task": "rendering:test",
+      "revision": "262cdf357c1c34966160bcdad2c678a78be7b935",
+      "command": "./gradlew :core:test :core:researchTest :rendering:test :lwjgl3:test --rerun-tasks --continue --no-daemon --console plain",
+      "filter": "none",
+      "outcome": "PASS (Gradle exit 0)",
+      "xml_files": 6,
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_directory": "rendering-test"
+    },
+    {
+      "task": "lwjgl3:test",
+      "revision": "262cdf357c1c34966160bcdad2c678a78be7b935",
+      "command": "./gradlew :core:test :core:researchTest :rendering:test :lwjgl3:test --rerun-tasks --continue --no-daemon --console plain",
+      "filter": "none",
+      "outcome": "PASS (Gradle exit 0)",
+      "xml_files": 8,
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_directory": "lwjgl3-test"
+    }
+  ],
+  "totals": {
+    "files": 59,
+    "tests": 391,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}
