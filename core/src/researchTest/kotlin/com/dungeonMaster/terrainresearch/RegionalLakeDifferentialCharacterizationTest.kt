@@ -54,6 +54,8 @@ class RegionalLakeDifferentialCharacterizationTest {
                         "ports=${result.physicalBoundaryPorts.map { it.crossingId }.sorted()}|" +
                         "lakeEdges=${result.regionalLakeGraph?.edges.orEmpty().filter { it.kind != RegionalLakeEdgeKind.LAND_DRAINAGE }
                             .map { it.id }.sorted()}|status=${result.status}")
+                    println("RG_AGGREGATE|schema=regional-physical-state-v2|id=${case.id}|seed=${case.seed}|" +
+                        "region=$region|mode=$mode|status=${result.status}|sha256=${fingerprint.sha256}")
                     Observation(result.status, fingerprint.sha256, fingerprint.components,
                         result.physicalBoundaryPorts.map { it.crossingId }.sorted())
                 }
@@ -65,6 +67,9 @@ class RegionalLakeDifferentialCharacterizationTest {
 
         assertEquals("UNSATISFIED_CONSTRAINTS", hashesByCaseAndMode.getValue("RG05" to "uncached")
             .getValue(RegionId(13, 18)).status)
+        assertEquals("f2d79e49b6fe569ad7d1945594615d669f2dbfc68e755c11dea44d69daba8fec",
+            hashesByCaseAndMode.getValue("RG05" to "uncached").getValue(RegionId(13, 18)).fingerprint,
+            "RG05 retains its established aggregate regional-physical-state-v2 digest")
         val rg07Context = contexts.getValue(285101L)
         val transfer = rg07Context.partition.physicalTransfers.single { it.id == "raster:22495:22321" }
         val canonicalCrossings = SpatialTransferProjector.project(listOf(transfer)).values

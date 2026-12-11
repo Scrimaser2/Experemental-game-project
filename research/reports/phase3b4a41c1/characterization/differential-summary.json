@@ -1,22 +1,22 @@
 {
   "schema": "regional-physical-state-v2",
   "baseline_source_revision": "3f1115075dffcda0276b7c8e6302c9312f586ad5",
-  "candidate_source_revision": "working tree based on 7d3860f; final commit assigned after checkpoint",
-  "baseline_harness_sha256": "a3a1e70b778c6b63424399b7409f08010346e001dc0182204b30b7428bd40082",
-  "candidate_harness_sha256": "a3a1e70b778c6b63424399b7409f08010346e001dc0182204b30b7428bd40082",
+  "candidate_source_revision": "working tree based on 9464b0d; characterization update to commit",
+  "harness_sha256": "2d753a94ca1a26941d9a66617348fa4f42c759e72ce2686ef6f599db2a209f0e",
+  "regional_generate_invocations_per_revision": 18,
   "baseline_tests": {
     "tests": "1",
     "skipped": "0",
     "failures": "0",
     "errors": "0",
-    "time": "92.864"
+    "time": "89.085"
   },
   "candidate_tests": {
     "tests": "1",
     "skipped": "0",
     "failures": "0",
     "errors": "0",
-    "time": "87.227"
+    "time": "112.681"
   },
   "component_comparisons": 126,
   "component_matches": 126,
@@ -24,10 +24,15 @@
   "identity_comparisons": 18,
   "identity_matches": 18,
   "identity_mismatches": 0,
+  "aggregate_comparisons": 18,
+  "aggregate_matches": 18,
+  "aggregate_mismatches": 0,
+  "rg05_expected_digest": "f2d79e49b6fe569ad7d1945594615d669f2dbfc68e755c11dea44d69daba8fec",
+  "rg05_all_revisions_modes_match": true,
   "cache_mode_identity_equal_baseline": 9,
   "cache_mode_identity_equal_candidate": 9,
   "candidate_rg05_status": "UNSATISFIED_CONSTRAINTS",
   "candidate_rg07_canonical_line": "RG07_CANONICAL|seed=285101|regions=11,16;12,16|transfer=raster:22495:22321|crossings=raster:22495:22321#crossing:0,raster:22495:22321#crossing:1",
-  "baseline_xml_sha256": "ce83b07964014d69e8c727535408250be9a02588d9c9248229aac4e9dd7a3486",
-  "candidate_xml_sha256": "da2c259aed83e95a361f8a674f5bf34e40293088964d95506d159f80067811d1"
+  "baseline_xml_sha256": "e5f1c876c541ef7daec6d4e4e420320d1c7c4aee158c25318755c41da2d513c5",
+  "candidate_xml_sha256": "9ac2f3fe4d06ff7e83c87a6cf7b071decdf4d86e95df18ddc3fa6b8a9426a91c"
 }
