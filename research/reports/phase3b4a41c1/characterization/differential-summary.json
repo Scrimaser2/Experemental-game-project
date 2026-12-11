@@ -1,0 +1,33 @@
+{
+  "schema": "regional-physical-state-v2",
+  "baseline_source_revision": "3f1115075dffcda0276b7c8e6302c9312f586ad5",
+  "candidate_source_revision": "working tree based on 7d3860f; final commit assigned after checkpoint",
+  "baseline_harness_sha256": "a3a1e70b778c6b63424399b7409f08010346e001dc0182204b30b7428bd40082",
+  "candidate_harness_sha256": "a3a1e70b778c6b63424399b7409f08010346e001dc0182204b30b7428bd40082",
+  "baseline_tests": {
+    "tests": "1",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "time": "92.864"
+  },
+  "candidate_tests": {
+    "tests": "1",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "time": "87.227"
+  },
+  "component_comparisons": 126,
+  "component_matches": 126,
+  "component_mismatches": 0,
+  "identity_comparisons": 18,
+  "identity_matches": 18,
+  "identity_mismatches": 0,
+  "cache_mode_identity_equal_baseline": 9,
+  "cache_mode_identity_equal_candidate": 9,
+  "candidate_rg05_status": "UNSATISFIED_CONSTRAINTS",
+  "candidate_rg07_canonical_line": "RG07_CANONICAL|seed=285101|regions=11,16;12,16|transfer=raster:22495:22321|crossings=raster:22495:22321#crossing:0,raster:22495:22321#crossing:1",
+  "baseline_xml_sha256": "ce83b07964014d69e8c727535408250be9a02588d9c9248229aac4e9dd7a3486",
+  "candidate_xml_sha256": "da2c259aed83e95a361f8a674f5bf34e40293088964d95506d159f80067811d1"
+}

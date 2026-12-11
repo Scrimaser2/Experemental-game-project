@@ -7,6 +7,8 @@ import com.dungeonMaster.generation.WorldSeed
 import com.dungeonMaster.geography.*
 import com.dungeonMaster.runtime.terrain.CachedRegionalTerrainProvider
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertSame
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.security.MessageDigest
 import java.util.Collections
@@ -22,10 +24,12 @@ class RegionalRequestOrderVerificationTest {
     }
 
     private fun verifySeed24301() {
-        val regions = listOf(RegionId(10, 19), RegionId(10, 18), RegionId(21, 0), RegionId(20, 0))
+        val regions = listOf(RegionId(9, 14), RegionId(10, 19), RegionId(10, 18), RegionId(21, 0), RegionId(20, 0))
         val outputs = runOrders(24301L, regions)
         assertEquals(outputs.getValue("forward"), outputs.getValue("reversed"))
         assertEquals(outputs.getValue("forward"), outputs.getValue("shuffled"))
+        assertTrue(outputs.getValue("forward").getValue(RegionId(9, 14)).lakeIds.isNotEmpty(),
+            "RG04 is the lake-bearing regional request-order fixture")
         assertEquals("PASS", outputs.getValue("forward").getValue(RegionId(21, 0)).status)
     }
 
@@ -76,7 +80,7 @@ class RegionalRequestOrderVerificationTest {
                 val snapshot = provider.getRegion(region)
                 retainedSnapshots[region] = snapshot
                 val result = snapshot.copyResult()
-                byRegion[region] = RegionalObservation(result.status, fingerprint(result))
+                byRegion[region] = RegionalObservation(result.status, fingerprint(result), result.refinedLakeFootprints.keys.toSet())
             }
             val after = provider.cacheStatistics()
             assertEquals(regions.size.toLong(), after.generations - before.generations, "$seed/$name generation count")
@@ -84,8 +88,12 @@ class RegionalRequestOrderVerificationTest {
             assertEquals(regions.size.toLong(), after.misses - before.misses, "$seed/$name cache misses")
             assertEquals(regions.toSet(), byRegion.keys, "$seed/$name canonical request set")
             retainedSnapshots.forEach { (region, snapshot) ->
-                assertEquals(byRegion.getValue(region).fingerprint, fingerprint(snapshot.copyResult()),
+                val retainedResult = snapshot.copyResult()
+                assertEquals(byRegion.getValue(region).lakeIds, snapshot.lakeIds,
+                    "$seed/$name retained lake identities for $region")
+                assertEquals(byRegion.getValue(region).fingerprint, fingerprint(retainedResult),
                     "$seed/$name published result stability for $region")
+                assertSame(snapshot, retainedSnapshots.getValue(region), "$seed/$name retained snapshot instance for $region")
             }
             observed[name] = byRegion
             println("REQUEST_ORDER seed=$seed order=$name requested=${order.joinToString()} " +
@@ -128,6 +136,42 @@ class RegionalRequestOrderVerificationTest {
                             "${it.originalElevationM.toBits()}/${it.conditionedElevationM.toBits()}"
                     }
             })
+            append("|lakeFootprints="); append(result.refinedLakeFootprints.toSortedMap().mapValues { (_, footprint) ->
+                listOf(footprint.authoritativeFloodedAreaM2.toBits(), footprint.refinedFloodedAreaM2.toBits(),
+                    footprint.absoluteAreaDiscrepancyM2.toBits(), footprint.geometryValid,
+                    footprint.authoritativeParentFractions.toSortedMap().mapValues { it.value.toBits() },
+                    footprint.parentCellOwnership.toSortedMap(), footprint.floodedCoverageByL1Cell.toSortedMap().mapValues { it.value.toBits() })
+            })
+            append("|lakeShorelines="); append(result.lakeShorelines.toSortedMap().mapValues { (_, shoreline) ->
+                listOf(
+                    shoreline.waterSurfaceElevationM.toBits(), shoreline.wetL1Cells.sorted(),
+                    shoreline.wetSubcellCoverage.toSortedMap().mapValues { it.value.toBits() },
+                    shoreline.shorelineSegments.map { listOf(it.x1M.toBits(), it.y1M.toBits(), it.x2M.toBits(), it.y2M.toBits()) },
+                    shoreline.floodedAreaM2.toBits(), shoreline.shorelineLengthM.toBits(),
+                    shoreline.bathymetryAuditBySubcell.toSortedMap().mapValues { (_, audit) ->
+                        listOf(audit.originalElevationM.toBits(), audit.conditionedElevationM.toBits(),
+                            audit.lakeBedCandidateElevationM.toBits(), audit.finalLakeBedElevationM.toBits(),
+                            audit.authoritativeWaterSurfaceM.toBits(), audit.hydrologicalCorrectionM.toBits(),
+                            audit.additionalBedCorrectionM.toBits(), audit.totalEffectiveDisplacementM.toBits(),
+                            audit.waterDepthM.toBits(), audit.isWetSubcell, audit.withinTerrainBudget)
+                    },
+                    shoreline.terrainReconciliationCorrectionBySubcellM.toSortedMap().mapValues { it.value.toBits() },
+                    shoreline.terrainFloodMeasurement?.let { flood ->
+                        listOf(flood.floodedCells.sorted(), flood.floodedAreaM2.toBits(), flood.shorelineLengthM.toBits(),
+                            flood.seedCellCount, flood.floodedCellsOutsideAuthoritativeFootprint,
+                            flood.floodedBoundaryCellCount, flood.minimumUniformRaiseToDryLeakM.toBits())
+                    }
+                )
+            })
+            append("|lakeGraph="); append(result.regionalLakeGraph?.let { graph ->
+                listOf(graph.nodes.sorted(), graph.edges.sortedBy { it.id }.map {
+                    listOf(it.id, it.fromNode, it.toNode, it.kind, it.annualVolumeM3PerYear.toBits())
+                })
+            })
+            append("|lakeSpillways=")
+            append(result.lakeSpillwayOutflowM3PerYear.toSortedMap())
+            append(result.lakeSpillwayOutletChildByLake.toSortedMap())
+            append(result.lakeSpillwayOutletNodeByLake.toSortedMap())
             append("|message=").append(result.message)
         }
         return MessageDigest.getInstance("SHA-256").digest(fields.toByteArray()).joinToString("") { "%02x".format(it) }
@@ -135,5 +179,5 @@ class RegionalRequestOrderVerificationTest {
 
     private fun DoubleArray.rawBits(): String = joinToString(",") { java.lang.Double.doubleToRawLongBits(it).toString() }
 
-    private data class RegionalObservation(val status: String, val fingerprint: String)
+    private data class RegionalObservation(val status: String, val fingerprint: String, val lakeIds: Set<String>)
 }

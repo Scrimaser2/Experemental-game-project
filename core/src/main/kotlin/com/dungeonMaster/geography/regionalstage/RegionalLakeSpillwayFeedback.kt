@@ -43,8 +43,23 @@ private data class RegionalLakeSpillwayFeedbackState(
     val spillwayLakeTerminalCells: MutableSet<Int> = linkedSetOf()
 )
 
+internal fun interface RegionalLakeFeedbackDrainageResolver {
+    fun resolve(input: RegionalLakeSpillwayFeedbackInput): RegionalDrainageResult
+}
+
+internal object ProductionRegionalLakeFeedbackDrainageResolver : RegionalLakeFeedbackDrainageResolver {
+    override fun resolve(input: RegionalLakeSpillwayFeedbackInput): RegionalDrainageResult =
+        RegionalDrainageResolver.resolve(
+            input.width, input.height, input.originalElevationM, input.localRunoffM3PerYear, input.terminals,
+            input.fixedDownstream, input.importedByChild, input.config.riverThresholdM3PerYear,
+            1.0, input.config.maxConditioningM, input.zoneAnchorByChild, input.expectedTerminalByChild
+        )
+}
+
 /** Measures overflow after base drainage, mutates imported source ownership, then conditionally resolves drainage again. */
-internal class RegionalLakeSpillwayFeedback {
+internal class RegionalLakeSpillwayFeedback(
+    private val drainageResolver: RegionalLakeFeedbackDrainageResolver = ProductionRegionalLakeFeedbackDrainageResolver
+) {
     fun apply(input: RegionalLakeSpillwayFeedbackInput): RegionalLakeSpillwayFeedbackResult {
         val state = RegionalLakeSpillwayFeedbackState(input.initialDrainage, input.initialConflict)
         if (state.drainage.status == "PASS") {
@@ -137,9 +152,5 @@ internal class RegionalLakeSpillwayFeedback {
     } else null
 
     private fun resolveWithMeasuredImports(input: RegionalLakeSpillwayFeedbackInput): RegionalDrainageResult =
-        RegionalDrainageResolver.resolve(
-            input.width, input.height, input.originalElevationM, input.localRunoffM3PerYear, input.terminals,
-            input.fixedDownstream, input.importedByChild, input.config.riverThresholdM3PerYear,
-            1.0, input.config.maxConditioningM, input.zoneAnchorByChild, input.expectedTerminalByChild
-        )
+        drainageResolver.resolve(input)
 }

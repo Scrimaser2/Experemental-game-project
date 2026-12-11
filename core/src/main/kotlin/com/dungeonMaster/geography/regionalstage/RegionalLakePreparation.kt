@@ -39,8 +39,21 @@ internal data class RegionalLakeGeometryPreparationInput(
     val config: RegionalTerrainConfig
 )
 
+internal fun interface RegionalLakeTerrainSampler {
+    fun sample(world: GeneratedWorld, x: Double, y: Double, config: RegionalTerrainConfig): Double
+}
+
+private object ProductionRegionalLakeTerrainSampler : RegionalLakeTerrainSampler {
+    override fun sample(world: GeneratedWorld, x: Double, y: Double, config: RegionalTerrainConfig): Double =
+        HierarchyPhase3A.sampleTerrain(
+            world, x, y, config.detail2KmPeakAmplitudeM, config.detail1KmPeakAmplitudeM
+        )
+}
+
 /** Owns authoritative-inventory projection and its fine terrain overlay. */
-internal class RegionalLakeGeometryPreparation {
+internal class RegionalLakeGeometryPreparation(
+    private val terrainSampler: RegionalLakeTerrainSampler = ProductionRegionalLakeTerrainSampler
+) {
     fun prepare(input: RegionalLakeGeometryPreparationInput, metrics: RegionalGenerationMetrics?): RegionalPreparedLakeGeometry {
         val footprintStarted = metrics?.let { System.nanoTime() }
         val footprints = RegionalLakeFootprintRefiner.refine(
@@ -70,9 +83,7 @@ internal class RegionalLakeGeometryPreparation {
             val y = child / fineWidth
             val wx = input.bounds.minX + (x + .5) * fineCellSizeM
             val wy = input.bounds.minY + (y + .5) * fineCellSizeM
-            sampledTerrain[child] = HierarchyPhase3A.sampleTerrain(
-                input.world, wx, wy, input.config.detail2KmPeakAmplitudeM, input.config.detail1KmPeakAmplitudeM
-            )
+            sampledTerrain[child] = terrainSampler.sample(input.world, wx, wy, input.config)
         }
         overlayStarted?.let { metrics?.record("lake_overlay_generation", System.nanoTime() - it) }
         return RegionalPreparedLakeGeometry(

@@ -1,0 +1,11 @@
+# Lake result ownership and publication audit
+
+No aggregate workspace or universal context was added. Existing stage outputs remain local to `RegionalTerrainGenerator.generate`; `RegionalSnapshotLakes` is a publication input bundle, and `RegionalSnapshotAssembler` assigns already completed values to the established `RegionalTerrainResult` contract without computing physical values.
+
+The final generator call copies the spillway maps and existing logical destination map. Footprint and shoreline maps transfer from the completed preparation/reconciliation results at the publication boundary. Their arrays and mutable stage workspaces are not stored in `RegionalSnapshotLakes`. Routing mutations remain owned by the routing workspace until repair and publication have completed; the existing workspace drops aliases before the result is assembled.
+
+The public cached object is `RegionalTerrainSnapshot`, which privately owns the result. `copyResult()` copies primitive arrays, drainage arrays/sets, lake footprint maps and nested coverage/fraction/ownership maps, shoreline sets/maps/lists, bathymetry audits, flood cell sets, graph nodes/edges, destination maps and spillway maps. Narrow shoreline/footprint accessors also return detached collections. No claim is made that Kotlin's read-only `Map` type alone provides immutability.
+
+`RegionalRequestOrderVerificationTest` retains real provider snapshots for lake-bearing RG04 and other corpus cases, generates subsequent regions, then re-reads the same retained snapshot objects. Its lake-inclusive fingerprint covers footprint areas/fractions/ownership/coverage, water surfaces, shoreline cells/segments/coverage, bathymetry audits, independent flood measurements, graph identities/edges/volumes and spillway values. Identities and fingerprints remain unchanged across subsequent requests and across independent request orders.
+
+The existing generator sequence keeps base drainage → measured spillway feedback → conditional re-drain → bounded repair → routing publication → shoreline construction → flow/accounting and bathymetry → graph/qualification → final snapshot. The existing 16-attempt drainage repair cap is source-verified in `RegionalDrainageRepairCoordinator`; this task changed no ordering or retry semantics.
