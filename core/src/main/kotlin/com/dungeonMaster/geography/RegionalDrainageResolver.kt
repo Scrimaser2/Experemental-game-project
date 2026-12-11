@@ -76,11 +76,11 @@ object RegionalDrainageResolver {
         val unresolvedMandatoryReceivers = mandatoryDownstream.values.filter { it !in mandatoryDownstream && it !in terminalCells }
         if (unresolvedMandatoryReceivers.isNotEmpty()) return failure(count, elevationM,
             "Mandatory topology ends before a declared outlet at ${unresolvedMandatoryReceivers.first()}")
-        if (hasCycle(downstream)) return failure(count, elevationM, "Mandatory parent topology contains a cycle")
+        if (RegionalDrainageTopology.hasCycle(downstream)) return failure(count, elevationM, "Mandatory parent topology contains a cycle")
 
         var conditioned = elevationM.copyOf()
         // Respect fixed receiver edges on the declared surface. Conditioning raises upstream cells only.
-        val mandatoryOrder = topologicalOrder(downstream) ?: return failure(count, elevationM, "Mandatory parent topology contains a cycle")
+        val mandatoryOrder = RegionalDrainageTopology.topologicalOrder(downstream) ?: return failure(count, elevationM, "Mandatory parent topology contains a cycle")
         for (index in mandatoryOrder.indices.reversed()) {
             val from = mandatoryOrder[index]; val to = downstream[from]
             if (to >= 0 && from in mandatoryDownstream) {
@@ -155,45 +155,43 @@ object RegionalDrainageResolver {
                     "Child source $cell drains to terminal $actual; authoritative parent destination is $expected")
             }
         }
-        val fillMaximum = maxRaise(elevationM, conditioned)
+        val fillMaximum = RegionalDrainageConditioning.maxRaise(elevationM, conditioned)
         val breachCandidate = boundedBreachConditioning(elevationM, downstream, maxConditioningM)
-        val breachMaximum = breachCandidate?.let { maxAbsoluteDelta(elevationM, it) } ?: Double.NaN
+        val breachMaximum = breachCandidate?.let { RegionalDrainageConditioning.maxAbsoluteDelta(elevationM, it) } ?: Double.NaN
         var conditioningMode = "FILL_ONLY"
         if (breachCandidate != null && breachMaximum + 1e-9 < fillMaximum) {
             conditioned = breachCandidate
             conditioningMode = "BOUNDED_MIXED_BREACH"
         }
-        val maximumConditioning = maxAbsoluteDelta(elevationM, conditioned)
+        val maximumConditioning = RegionalDrainageConditioning.maxAbsoluteDelta(elevationM, conditioned)
         if (maximumConditioning > maxConditioningM) return RegionalDrainageResult("UNSATISFIED_CONSTRAINTS", downstream,
             conditioned, DoubleArray(count), terminalCells, emptySet(), maximumConditioning, DoubleArray(count), Double.NaN,
             "Fill conditioning $fillMaximum m exceeds limit; bounded breach ${breachMaximum.takeIf { it.isFinite() } ?: "NOT_FEASIBLE_WITHIN_${maxConditioningM}m"} m; " +
                 "selected conditioning $maximumConditioning m exceeds limit $maxConditioningM m",
             conditioningMode, fillMaximum, breachMaximum)
-        if (hasCycle(downstream)) return failure(count, conditioned, "Resolved drainage contains a cycle")
+        if (RegionalDrainageTopology.hasCycle(downstream)) return failure(count, conditioned, "Resolved drainage contains a cycle")
 
-        val order = topologicalOrder(downstream) ?: return failure(count, conditioned, "Topological accumulation failed")
+        val order = RegionalDrainageTopology.topologicalOrder(downstream) ?: return failure(count, conditioned, "Topological accumulation failed")
 
-        val accumulation = DoubleArray(count) { localNetRunoffM3PerYear[it] + (importedFlowM3PerYear[it] ?: 0.0) }
-        val incoming = DoubleArray(count)
+        val flow = RegionalDrainageFlowAccumulation.calculate(
+            downstream, order, localNetRunoffM3PerYear, importedFlowM3PerYear
+        )
+        val accumulation = flow.accumulationM3PerYear
         val residual = DoubleArray(count)
-        for (cell in order) {
-            val to = downstream[cell]
-            if (to >= 0) {
-                accumulation[to] += accumulation[cell]
-                incoming[to] += accumulation[cell]
-            }
-        }
         for (cell in 0 until count) {
-            residual[cell] = incoming[cell] + localNetRunoffM3PerYear[cell] + (importedFlowM3PerYear[cell] ?: 0.0) - accumulation[cell]
+            residual[cell] = flow.incomingM3PerYear[cell] + localNetRunoffM3PerYear[cell] +
+                (importedFlowM3PerYear[cell] ?: 0.0) - accumulation[cell]
             if (abs(residual[cell]) > toleranceM3PerYear) return RegionalDrainageResult("UNSATISFIED_CONSTRAINTS", downstream, conditioned,
-                accumulation, terminalCells, emptySet(), maxRaise(elevationM, conditioned), residual, Double.NaN,
+                accumulation, terminalCells, emptySet(), RegionalDrainageConditioning.maxRaise(elevationM, conditioned), residual, Double.NaN,
                 "Node balance failed at $cell: ${residual[cell]} m³/year")
         }
         val totalSources = localNetRunoffM3PerYear.sum() + importedFlowM3PerYear.values.sum()
         val outletFlow = terminalCells.sumOf { accumulation[it] }
         val regionalResidual = totalSources - outletFlow
         val maxConditioning = maximumConditioning
-        val rivers = accumulation.indices.filterTo(sortedSetOf()) { accumulation[it] >= riverThresholdM3PerYear && accumulation[it] > 0.0 }
+        val rivers = accumulation.indices.filterTo(sortedSetOf()) {
+            accumulation[it] >= riverThresholdM3PerYear && accumulation[it] > 0.0
+        }
         if (abs(regionalResidual) > toleranceM3PerYear) return RegionalDrainageResult("UNSATISFIED_CONSTRAINTS", downstream,
             conditioned, accumulation, terminalCells, rivers, maxConditioning, residual, regionalResidual,
             "Regional water balance residual $regionalResidual m³/year")
@@ -215,79 +213,8 @@ object RegionalDrainageResolver {
         return dx <= 1 && dy <= 1 && (dx != 0 || dy != 0)
     }
 
-    private fun topologicalOrder(downstream: IntArray): IntArray? {
-        val indegree = IntArray(downstream.size)
-        downstream.forEach { to -> if (to >= 0) indegree[to]++ }
-        val ready = PriorityQueue<Int>(); indegree.indices.filter { indegree[it] == 0 }.forEach(ready::add)
-        val order = IntArray(downstream.size); var count = 0
-        while (ready.isNotEmpty()) {
-            val from = ready.remove(); order[count++] = from
-            val to = downstream[from]
-            if (to >= 0 && --indegree[to] == 0) ready += to
-        }
-        return if (count == downstream.size) order else null
-    }
-
-    private fun hasCycle(downstream: IntArray): Boolean {
-        val state = ByteArray(downstream.size)
-        for (start in downstream.indices) {
-            var at = start
-            while (at >= 0 && at < downstream.size && state[at].toInt() == 0) {
-                state[at] = 1
-                at = downstream[at]
-            }
-            if (at >= 0 && at < downstream.size && state[at].toInt() == 1) return true
-            at = start
-            while (at >= 0 && at < downstream.size && state[at].toInt() == 1) {
-                state[at] = 2
-                at = downstream[at]
-            }
-        }
-        return false
-    }
-
-    private fun maxRaise(original: DoubleArray, conditioned: DoubleArray): Double =
-        original.indices.maxOfOrNull { conditioned[it] - original[it] } ?: 0.0
-
-    private fun maxAbsoluteDelta(original: DoubleArray, conditioned: DoubleArray): Double =
-        original.indices.maxOfOrNull { abs(conditioned[it] - original[it]) } ?: 0.0
-
     /** Find a minimum-maximum, destination-preserving fill/cut surface on a fixed acyclic D8 forest. */
     internal fun boundedBreachConditioning(original: DoubleArray, downstream: IntArray, maxDeviationM: Double): DoubleArray? {
-        if (original.size != downstream.size || !maxDeviationM.isFinite() || maxDeviationM < 0.0 || hasCycle(downstream)) return null
-        val order = topologicalOrder(downstream) ?: return null
-        val parents = Array(original.size) { mutableListOf<Int>() }
-        downstream.forEachIndexed { from, to -> if (to >= 0) parents[to] += from }
-        val epsilon = 0.01
-        fun feasible(limit: Double): DoubleArray? {
-            val levels = original.copyOf()
-            val forwardUpper = DoubleArray(original.size)
-            for (cell in order) {
-                val lower = original[cell] - limit
-                var upper = original[cell] + limit
-                parents[cell].forEach { parent -> upper = minOf(upper, levels[parent] - epsilon) }
-                if (upper + 1e-9 < lower) return null
-                levels[cell] = upper // the greatest feasible level leaves the most room for downstream cells
-                forwardUpper[cell] = upper
-            }
-            for (cell in order.reversed()) {
-                val to = downstream[cell]
-                val required = if (to >= 0) levels[to] + epsilon else Double.NEGATIVE_INFINITY
-                val lower = maxOf(original[cell] - limit, required)
-                val upper = minOf(original[cell] + limit, forwardUpper[cell])
-                if (lower > upper) return null
-                levels[cell] = original[cell].coerceIn(lower, upper)
-            }
-            if (downstream.indices.any { from -> downstream[from] >= 0 && levels[from] + 1e-8 < levels[downstream[from]] + epsilon }) return null
-            return levels
-        }
-        if (feasible(maxDeviationM) == null) return null
-        var low = 0.0
-        var high = maxDeviationM
-        repeat(48) {
-            val middle = (low + high) * 0.5
-            if (feasible(middle) == null) low = middle else high = middle
-        }
-        return feasible(high)
+        return RegionalDrainageConditioning.boundedBreachConditioning(original, downstream, maxDeviationM)
     }
 }

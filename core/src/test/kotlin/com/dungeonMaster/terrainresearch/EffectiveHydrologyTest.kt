@@ -54,6 +54,34 @@ class EffectiveHydrologyTest {
         assertTrue(EffectiveHydrologyValidator.validate(bad).issues.any { it.startsWith("INVALID_EDGE_FROM_VOLUME:") })
     }
 
+    @Test fun `validator preserves ordered diagnostics when several graph records are malformed`() {
+        val graph = EffectiveHydrologyGraphV1(
+            nodes = listOf(EffectiveHydrologyNode("land", "RASTER_DRAINAGE", 1.0)),
+            edges = listOf(EffectiveFlowEdge("bad", "missing", "missing-target", -1.0, "", provenance = "")),
+            sources = listOf(HydrologicalSource("src", "ghost", Double.NaN, "RUNOFF")),
+            losses = listOf(HydrologicalLoss("loss", "ghost", -2.0, "LOSS")),
+            terminals = setOf("missing-terminal", "land")
+        )
+
+        val audit = EffectiveHydrologyValidator.validate(graph, absoluteToleranceM3 = 0.1)
+
+        assertEquals(listOf(
+            "INVALID_EDGE_FROM_NODE:bad:missing",
+            "INVALID_EDGE_FROM_VOLUME:bad",
+            "INVALID_EDGE_TO:bad:missing-target",
+            "MISSING_EDGE_PROVENANCE:bad",
+            "INVALID_SOURCE_NODE:src:ghost",
+            "INVALID_SOURCE_VOLUME:src",
+            "INVALID_LOSS_NODE:loss:ghost",
+            "INVALID_LOSS_VOLUME:loss",
+            "INVALID_TERMINAL_REFERENCE",
+            "UNSUPPORTED_STORAGE_CHANGE:land",
+            "INVALID_TERMINAL_KIND:land:RASTER_DRAINAGE",
+            "NODE_BALANCE:land:-1.0",
+            "WORLD_BALANCE:NaN"
+        ), audit.issues)
+    }
+
     @Test fun `legacy adapter routes a dry raster world to boundary outlets exactly once`() {
         val scalar = Array(3) { FloatArray(3) { 0.5f } }
         val landness = Array(3) { FloatArray(3) { 1f } }
