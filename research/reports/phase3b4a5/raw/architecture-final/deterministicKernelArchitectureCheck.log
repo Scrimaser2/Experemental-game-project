@@ -1,0 +1,3 @@
+ARCH-015: analyzed 617 compiled kernel classes; no wall-clock, unseeded randomness or random identity references.
+ARCH-015: negative fixtures detected and seeded/injected/nanoTime control accepted.
+EXIT=0

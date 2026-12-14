@@ -87,3 +87,25 @@ The task reports successful module direction, core graphics isolation, root layo
 | Headless production execution has an isolated process/classpath proof | Not executed as a separate task | Ordinary JVM tests ran; ARCH-024 remains NOT_RUN |
 
 The prior ARCH-001..025 matrix remains 8 PASS, 13 PARTIAL, 3 NOT_ENFORCED and 1 NOT_RUN for its separately scoped rules. These new component scopes and fixtures strengthen hydrology dependency enforcement, but do not close every repository architecture gap. The gate passes at this revision; repository-wide Detekt/check still fails on inherited findings.
+
+## Phase 3B.4a.5 qualification update
+
+At `1bcf1398` plus the Phase 3B.4a.5 working-tree changes, the independently re-evaluated
+distribution is **10 PASS, 13 PARTIAL, 2 NOT_ENFORCED** (historically 8 PASS, 13 PARTIAL,
+3 NOT_ENFORCED, 1 NOT_RUN). Full per-rule evidence and limitations are in
+`research/reports/phase3b4a5/architecture-qualification-matrix.md`.
+
+| Rule | Change | Reason |
+|---|---|---|
+| ARCH-015 | NOT_ENFORCED -> PASS | `:core:deterministicKernelArchitectureCheck` scans 617 compiled kernel classes with `javap`; compiled clock/random fixtures are detected and a seeded/injected/`nanoTime` control is accepted |
+| ARCH-024 | NOT_RUN -> PASS | `:core:headlessRuntimeQualification` runs production world generation, hydrology, graph, partition, contract and regional generation in a separate graphics-free JVM (Adoptium 21.0.6) |
+| ARCH-001 | PARTIAL (unchanged) | Measured logical SCC `geography` ↔ `geography.regionalstage` (391 class references); no permanent cycle analyzer yet |
+
+New limitations recorded:
+
+- Deterministic-kernel scan does not detect mutable global state or implicit environment
+  configuration; behavioral determinism tests remain authoritative.
+- Headless qualification covers core production generation, not GPU driver behavior.
+- Detekt closure is not achieved: `:core:detektMain` 92, `:core:detekt` 238,
+  `:core:detektResearch` 167, `:research:detekt` 18, `:rendering:detekt` 7 remain;
+  `:lwjgl3:detekt` and `:android:detekt` pass with 0.
