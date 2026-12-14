@@ -1,0 +1,682 @@
+[
+  {
+    "rule": "ARCH-001",
+    "kind": "package-cycle",
+    "packages": [
+      "com.dungeonMaster.geography",
+      "com.dungeonMaster.geography.regionalstage"
+    ],
+    "cycle_path": [
+      "com.dungeonMaster.geography",
+      "com.dungeonMaster.geography.regionalstage",
+      "com.dungeonMaster.geography"
+    ],
+    "message": "forbidden package cycle: com.dungeonMaster.geography -> com.dungeonMaster.geography.regionalstage -> com.dungeonMaster.geography"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.AdaptiveRegionalRefinement",
+    "target": "com.dungeonMaster.geography.regionalstage.ConflictAwareRegionalRouter",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.AdaptiveRegionalRefinement",
+    "target": "com.dungeonMaster.geography.regionalstage.ConflictAwareRegionalRouter$Result",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalDestinationMismatchInput",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingResult",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalDestinationMismatchWorkspace",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingResult",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalPhysicalPortPublication",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalPreparedBoundary",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalPhysicalPortPublication",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingResult",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalSharedBoundaryConditioning",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingResult",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalSharedBoundaryConditioning$apply$$inlined$sortedBy$1",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingResult",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalAdaptiveTransitResolver",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalAllocatedSources",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalBoundaryPreparation",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalConflictAwarePathSearch",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalDrainageRepairCoordinator",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalDrainageRepairResult",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalDrainageRepairTestHooks",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeBathymetryInput",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeBathymetryReconciliation",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeCascadeIndexes",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeCascadePreparation",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeExternalSpillwayInput",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeFeedbackDrainageResolver",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeFlowEvidence",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeFlowEvidenceBuilder",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeFlowMeasurementInput",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeGeometryPreparation",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeGeometryPreparationInput",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeGraphEvidence",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeGraphIntegration",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeGraphIntegrationInput",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeInflowAttribution",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeRoutingDestinationInput",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeRoutingDestinationIntegration",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeRoutingDestinationIntegrationResult",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeShorelineConstruction",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeShorelineConstructionInput",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeShorelineQualification",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeShorelineQualificationEvidence",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeSpillwayFeedback",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeSpillwayFeedbackInput",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeSpillwayFeedbackResult",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeSpillwayPreparation",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeTerminalPreparation",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeTerminalPreparationStage",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeTerrainSampler",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeWaterBalance",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeWaterBalanceEvidence",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalLakeWaterBalanceInput",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalParentRouteEmbedder",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalParentRoutingContext",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalPreparedBoundary",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalPreparedLakeGeometry",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalQualification",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalQualificationDecision",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalQualificationEvidence",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRouteEmbedder",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRouteOwnershipState",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingInput",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingPortState",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingResult",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingSourceState",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalSnapshotAdaptive",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalSnapshotAssembler",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalSnapshotCore",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalSnapshotFlows",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalSnapshotLakes",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalSourceAllocation",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalSourceAllocationInput",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalSourceGrid",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalTransitRoutingCoordinator",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalTransitRoutingPlan",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalTransitRoutingResult",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalWaterAccounting",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  },
+  {
+    "rule": "ARCH-010",
+    "kind": "forbidden-logical-dependency",
+    "from_logical": "geography",
+    "to_logical": "regional.stage",
+    "source": "com.dungeonMaster.geography.RegionalTerrainGenerator",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalWaterAccountingInput",
+    "message": "geography contracts/kernels are lower than regional stages and must not depend upward on them"
+  }
+]

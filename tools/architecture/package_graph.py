@@ -375,7 +375,7 @@ def main(argv=None):
 
     class_edges, _ = build_graph(inventory, jdeps_edges)
     with (out / "class-edges.csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.writer(handle)
+        writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["source_class", "source_package", "target_class", "target_package"])
         for edge in class_edges:
             writer.writerow([edge["source"], edge["source_package"], edge["target"], edge["target_package"]])

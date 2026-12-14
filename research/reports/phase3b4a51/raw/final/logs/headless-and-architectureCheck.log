@@ -1,0 +1,74 @@
+logicalDependencyArchitectureCheck: analyzer unit tests passed.
+logicalDependencyArchitectureCheck fixture acyclic: OK
+logicalDependencyArchitectureCheck fixture two-cycle: OK
+logicalDependencyArchitectureCheck fixture three-cycle: OK
+logicalDependencyArchitectureCheck fixture diamond: OK
+logicalDependencyArchitectureCheck fixture cycle-with-tails: OK
+logicalDependencyArchitectureCheck fixture same-package: OK
+logicalDependencyArchitectureCheck fixture multiple-sccs: OK
+logicalDependencyArchitectureCheck fixture lower-contract: OK
+logicalDependencyArchitectureCheck fixture nested-class: OK
+logicalDependencyArchitectureCheck fixture empty-scope: OK
+logicalDependencyArchitectureCheck fixture unresolved-internal: OK
+logicalDependencyArchitectureCheck fixture production-generation-forbidden: OK
+logicalDependencyArchitectureCheck fixture production-geography-forbidden: OK
+logicalDependencyArchitectureCheck fixture production-unlisted-package: OK
+logicalDependencyArchitectureCheck: 617 compiled production classes analyzed; no package SCCs or forbidden directions.
+logicalDependencyArchitectureCheck: unit tests and compiled fixtures passed (acyclic, 2-/3-cycles, diamond, tails, same-package, multiple SCCs, lower contract, nested class, empty/unresolved scope, production forbidden edges, unlisted package).
+HEADLESS_RUNTIME_ENTRY kind=other path=/Users/redcollar/Desktop/rpg/core/build/classes/java/headlessTest classes=0
+HEADLESS_RUNTIME_ENTRY kind=dir path=/Users/redcollar/Desktop/rpg/core/build/classes/kotlin/headlessTest classes=1
+HEADLESS_RUNTIME_ENTRY kind=other path=/Users/redcollar/Desktop/rpg/core/build/resources/headlessTest classes=0
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar classes=988
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.squidpony/squidgrid/4.0.11/bdcd737cd167a829d9547527f3b32ce7827ffae1/squidgrid-4.0.11.jar classes=119
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/919f0dfe192fb4e063e7dacadee7f8bb9a2672a9/annotations-13.0.jar classes=32
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.squidpony/squidcore/4.0.11/e60bfd93091c0ca30f5a13f1b95656fea3a59d36/squidcore-4.0.11.jar classes=28
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/crux/0.1.3/626c91ae4ec3b4776760c7f04800b3e06e82c62e/crux-0.1.3.jar classes=9
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/digital/0.10.0/de1d86dc6ac4a53e04a86112e6cf8121c401d50d/digital-0.10.0.jar classes=22
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/jdkgdxds/2.1.3/b80a2b3762e2b1752cb00451338b949ee3651bb3/jdkgdxds-2.1.3.jar classes=533
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/regexodus/0.1.21/30d9a10dfabd871d2eebeca64c1e8c6372546d0c/regexodus-0.1.21.jar classes=63
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/juniper/0.10.3/9487b0da31d20b555f7b70e02fc51da9db3c81a6/juniper-0.10.3.jar classes=100
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/funderby/0.1.2/551f80e10d199fd55b16b79206afd58350e4d8a7/funderby-0.1.2.jar classes=463
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.44/503fd0b002dbb237fa4656cf4b8021666a8aebac/lombok-1.18.44.jar classes=180
+HEADLESS_RUNTIME_ENTRY kind=other path=/Users/redcollar/Desktop/rpg/core/build/classes/java/main classes=0
+HEADLESS_RUNTIME_ENTRY kind=dir path=/Users/redcollar/Desktop/rpg/core/build/classes/kotlin/main classes=617
+HEADLESS_RUNTIME_ENTRY kind=other path=/Users/redcollar/Desktop/rpg/core/build/resources/main classes=0
+HEADLESS_PINNED_DEFAULT=seed=24301|size=175|status=PASS
+HEADLESS_JAVA=21.0.6 vendor=Eclipse Adoptium
+HEADLESS_CLASSPATH=/Users/redcollar/Desktop/rpg/core/build/classes/java/headlessTest:/Users/redcollar/Desktop/rpg/core/build/classes/kotlin/headlessTest:/Users/redcollar/Desktop/rpg/core/build/resources/headlessTest:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.squidpony/squidgrid/4.0.11/bdcd737cd167a829d9547527f3b32ce7827ffae1/squidgrid-4.0.11.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/919f0dfe192fb4e063e7dacadee7f8bb9a2672a9/annotations-13.0.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.squidpony/squidcore/4.0.11/e60bfd93091c0ca30f5a13f1b95656fea3a59d36/squidcore-4.0.11.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/crux/0.1.3/626c91ae4ec3b4776760c7f04800b3e06e82c62e/crux-0.1.3.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/digital/0.10.0/de1d86dc6ac4a53e04a86112e6cf8121c401d50d/digital-0.10.0.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/jdkgdxds/2.1.3/b80a2b3762e2b1752cb00451338b949ee3651bb3/jdkgdxds-2.1.3.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/regexodus/0.1.21/30d9a10dfabd871d2eebeca64c1e8c6372546d0c/regexodus-0.1.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/juniper/0.10.3/9487b0da31d20b555f7b70e02fc51da9db3c81a6/juniper-0.10.3.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/funderby/0.1.2/551f80e10d199fd55b16b79206afd58350e4d8a7/funderby-0.1.2.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.44/503fd0b002dbb237fa4656cf4b8021666a8aebac/lombok-1.18.44.jar:/Users/redcollar/Desktop/rpg/core/build/classes/java/main:/Users/redcollar/Desktop/rpg/core/build/classes/kotlin/main:/Users/redcollar/Desktop/rpg/core/build/resources/main
+HEADLESS_RESULT=seed=24301|lakes=51|lake-owners=1229|nodes=12338|edges=11989|terminals=347|regions=484|partition=7ebc169c0f5eca7c5762d5b1759cfcf855c12efc29dbfc87efec72c98cad4e46|contract=1c6782d77ed976c3fc71e80fd76fdc205db73d39c78764ef5a7c3fc35a7faf4e|region=0,0:PASS|region-cells=4096
+HEADLESS_FINGERPRINT=7d4dcedbc90b5e9fb93fc73d9a5e648178438aead4ca159631f0ded1d49367b1
+ARCH-024: wrong pinned fingerprint negative control detected.
+ARCH-024: forbidden graphics classpath-entry negative control detected.
+ARCH-SPATIAL regionalGeneration: routing result and snapshot assembly avoid workspace dependencies.
+Note: Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+ARCH-SPATIAL regionalGeneration: forbidden research dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: forbidden workspace publication dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: orchestration dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: forbidden logical cycle negative fixture detected.
+ARCH-SPATIAL globalHydrology: forbidden geography dependency negative fixture detected.
+Note: Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+ARCH-SPATIAL geography: forbidden research dependency negative fixture detected.
+ARCH-SPATIAL spatial: analyzed 74 fully qualified production JVM classes.
+ARCH-SPATIAL streaming: analyzed 36 fully qualified production JVM classes.
+ARCH-SPATIAL regionalProvider: analyzed 2 fully qualified production JVM classes.
+ARCH-SPATIAL canonicalTerrain: analyzed 21 fully qualified production JVM classes.
+ARCH-SPATIAL globalHydrology: analyzed 68 fully qualified production JVM classes.
+ARCH-SPATIAL geography: analyzed 394 fully qualified production JVM classes.
+ARCH-SPATIAL regionalGeneration: analyzed 138 fully qualified production JVM classes.
+ARCH-SPATIAL: framework, renderer, and research dependency rules passed for discovered production scopes.
+ARCH-002/016/017: 132 core main+research source files and 836 compiled class files scanned; full resolved compile/runtime classpaths and JAR entries have no graphics dependencies.
+ARCH-019: direct and resolved project components on JVM and Android production compile/runtime classpaths match the declared module direction.
+ARCH-022: repository root entries match the layout policy.
+ARCH-001..025: per-rule status, executable evidence, and known gaps are recorded in docs/architecture/rule-matrix.md.

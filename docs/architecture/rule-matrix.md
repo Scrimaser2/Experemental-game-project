@@ -109,3 +109,26 @@ New limitations recorded:
 - Detekt closure is not achieved: `:core:detektMain` 92, `:core:detekt` 238,
   `:core:detektResearch` 167, `:research:detekt` 18, `:rendering:detekt` 7 remain;
   `:lwjgl3:detekt` and `:android:detekt` pass with 0.
+
+## Phase 3B.4a.5.1 scoped update (logical dependency and regional boundary closure)
+
+At `b13a292` (over starting HEAD `a0a2b89`), scoped verdict
+`PHASE_3B4A51_LOGICAL_DEPENDENCY_AND_REGIONAL_BOUNDARY_CLOSURE_COMPLETE`.
+The independently audited starting distribution was **9 PASS, 14 PARTIAL,
+2 NOT_ENFORCED** (ARCH-015 PARTIAL per audit); this subphase changes no
+full-rule status, so the distribution is unchanged. Evidence:
+`research/reports/phase3b4a51/`.
+
+| Rule | Full status | Scoped evidence |
+|---|---|---|
+| ARCH-001 | PARTIAL | Core main scoped PASS: `:core:logicalDependencyArchitectureCheck` (Tarjan SCC over 617 compiled classes, real cycle paths, unclassified/unresolved detection) finds 0 SCCs after moving `RegionalTerrainGenerator` orchestration and its stages into `geography.regionalstage`; the same analyzer detected the pre-correction `geography` ↔ `regionalstage` SCC. Other module package graphs remain unqualified by this gate. |
+| ARCH-010 | PARTIAL | Core regional scoped PASS: explicit logical policy in `tools/architecture/policy.json` (geography ↛ regional.*, regional.stage ↛ regional.orchestration, generation ↛ geography/regional.*) enforced with production-policy fixtures. |
+| ARCH-015 | PARTIAL | Existing scan preserved and passing; broader deterministic-input closure remains Phase 3B.4a.5.2. |
+| ARCH-024 | PASS | Strengthened: pinned default payload/fingerprint enforced in-process, runtime JAR/directory entry classification, wrong-fingerprint and polluted-classpath negative controls. |
+
+The logical gate is wired into root `architectureCheck` and Core `check`;
+`:core:spatialStreamingArchitectureCheck` and
+`:lwjgl3:terrainRendererArchitectureCheck` are preserved. Detekt counts are
+identical before/after (263 report-level / 284 unique inherited findings);
+root `check` still fails only on those inherited Detekt tasks. The parent
+Phase 3B.4a.5 verdict (`PARTIALLY_ACCEPTED`) is not overwritten.

@@ -1,0 +1,199 @@
+{
+  "scanned_classes": 617,
+  "exact_packages": [
+    "com.dungeonMaster.generation",
+    "com.dungeonMaster.geography",
+    "com.dungeonMaster.geography.regionalstage",
+    "com.dungeonMaster.runtime.streaming",
+    "com.dungeonMaster.runtime.terrain",
+    "com.dungeonMaster.spatial",
+    "com.dungeonMaster.terrain",
+    "com.dungeonMaster.terrainresearch"
+  ],
+  "package_class_counts": {
+    "com.dungeonMaster.generation": 68,
+    "com.dungeonMaster.geography": 273,
+    "com.dungeonMaster.geography.regionalstage": 121,
+    "com.dungeonMaster.runtime.streaming": 36,
+    "com.dungeonMaster.runtime.terrain": 2,
+    "com.dungeonMaster.spatial": 74,
+    "com.dungeonMaster.terrain": 21,
+    "com.dungeonMaster.terrainresearch": 22
+  },
+  "exact_package_edges": [
+    {
+      "from": "com.dungeonMaster.geography",
+      "to": "com.dungeonMaster.generation",
+      "class_references": 69
+    },
+    {
+      "from": "com.dungeonMaster.geography",
+      "to": "com.dungeonMaster.geography.regionalstage",
+      "class_references": 74
+    },
+    {
+      "from": "com.dungeonMaster.geography.regionalstage",
+      "to": "com.dungeonMaster.generation",
+      "class_references": 4
+    },
+    {
+      "from": "com.dungeonMaster.geography.regionalstage",
+      "to": "com.dungeonMaster.geography",
+      "class_references": 317
+    },
+    {
+      "from": "com.dungeonMaster.runtime.streaming",
+      "to": "com.dungeonMaster.spatial",
+      "class_references": 65
+    },
+    {
+      "from": "com.dungeonMaster.runtime.terrain",
+      "to": "com.dungeonMaster.generation",
+      "class_references": 9
+    },
+    {
+      "from": "com.dungeonMaster.runtime.terrain",
+      "to": "com.dungeonMaster.geography",
+      "class_references": 17
+    },
+    {
+      "from": "com.dungeonMaster.runtime.terrain",
+      "to": "com.dungeonMaster.spatial",
+      "class_references": 3
+    },
+    {
+      "from": "com.dungeonMaster.spatial",
+      "to": "com.dungeonMaster.geography",
+      "class_references": 57
+    },
+    {
+      "from": "com.dungeonMaster.terrain",
+      "to": "com.dungeonMaster.generation",
+      "class_references": 1
+    },
+    {
+      "from": "com.dungeonMaster.terrain",
+      "to": "com.dungeonMaster.geography",
+      "class_references": 2
+    },
+    {
+      "from": "com.dungeonMaster.terrain",
+      "to": "com.dungeonMaster.spatial",
+      "class_references": 22
+    },
+    {
+      "from": "com.dungeonMaster.terrainresearch",
+      "to": "com.dungeonMaster.generation",
+      "class_references": 1
+    }
+  ],
+  "logical_nodes": [
+    "generation",
+    "geography",
+    "regional.stage",
+    "runtime.streaming",
+    "runtime.terrain",
+    "spatial",
+    "terrain",
+    "terrainresearch"
+  ],
+  "logical_edges": [
+    {
+      "from": "geography",
+      "to": "generation",
+      "class_references": 69
+    },
+    {
+      "from": "geography",
+      "to": "regional.stage",
+      "class_references": 74
+    },
+    {
+      "from": "regional.stage",
+      "to": "generation",
+      "class_references": 4
+    },
+    {
+      "from": "regional.stage",
+      "to": "geography",
+      "class_references": 317
+    },
+    {
+      "from": "runtime.streaming",
+      "to": "spatial",
+      "class_references": 65
+    },
+    {
+      "from": "runtime.terrain",
+      "to": "generation",
+      "class_references": 9
+    },
+    {
+      "from": "runtime.terrain",
+      "to": "geography",
+      "class_references": 17
+    },
+    {
+      "from": "runtime.terrain",
+      "to": "spatial",
+      "class_references": 3
+    },
+    {
+      "from": "spatial",
+      "to": "geography",
+      "class_references": 57
+    },
+    {
+      "from": "terrain",
+      "to": "generation",
+      "class_references": 1
+    },
+    {
+      "from": "terrain",
+      "to": "geography",
+      "class_references": 2
+    },
+    {
+      "from": "terrain",
+      "to": "spatial",
+      "class_references": 22
+    },
+    {
+      "from": "terrainresearch",
+      "to": "generation",
+      "class_references": 1
+    }
+  ],
+  "sccs": [
+    {
+      "packages": [
+        "com.dungeonMaster.geography",
+        "com.dungeonMaster.geography.regionalstage"
+      ],
+      "class_counts": {
+        "com.dungeonMaster.geography": 273,
+        "com.dungeonMaster.geography.regionalstage": 121
+      },
+      "cycle_path": [
+        "com.dungeonMaster.geography",
+        "com.dungeonMaster.geography.regionalstage",
+        "com.dungeonMaster.geography"
+      ],
+      "representative_edges": [
+        {
+          "from_package": "com.dungeonMaster.geography",
+          "to_package": "com.dungeonMaster.geography.regionalstage",
+          "source_class": "com.dungeonMaster.geography.AdaptiveRegionalRefinement",
+          "target_class": "com.dungeonMaster.geography.regionalstage.ConflictAwareRegionalRouter"
+        },
+        {
+          "from_package": "com.dungeonMaster.geography.regionalstage",
+          "to_package": "com.dungeonMaster.geography",
+          "source_class": "com.dungeonMaster.geography.regionalstage.AdaptiveCandidateRoute",
+          "target_class": "com.dungeonMaster.geography.AdaptiveFlowPath"
+        }
+      ]
+    }
+  ],
+  "unresolved_internal": []
+}

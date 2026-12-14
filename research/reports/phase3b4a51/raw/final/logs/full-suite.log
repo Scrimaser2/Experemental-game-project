@@ -1,0 +1,6 @@
+Final unfiltered suite invocation (candidate b13a292):
+./gradlew :core:test :core:researchTest :rendering:test :lwjgl3:test --rerun-tasks --continue --no-daemon --console plain
+Exit: 0 (captured by the invoking shell; Gradle test-event stdout was not included
+in the redirected console stream in this environment, so the authoritative record
+is the retained JUnit XML in raw/final/junit/ plus junit-inventory.json:)
+tests=432 suites=67 failures=0 errors=0 skipped=0

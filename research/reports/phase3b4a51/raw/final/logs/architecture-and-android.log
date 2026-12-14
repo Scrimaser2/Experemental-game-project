@@ -1,0 +1,53 @@
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+ARCH-SPATIAL regionalGeneration: routing result and snapshot assembly avoid workspace dependencies.
+Note: Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+ARCH-SPATIAL regionalGeneration: forbidden research dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: forbidden workspace publication dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: orchestration dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: forbidden logical cycle negative fixture detected.
+ARCH-SPATIAL globalHydrology: forbidden geography dependency negative fixture detected.
+Note: Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+ARCH-SPATIAL geography: forbidden research dependency negative fixture detected.
+ARCH-SPATIAL spatial: analyzed 74 fully qualified production JVM classes.
+ARCH-SPATIAL streaming: analyzed 36 fully qualified production JVM classes.
+ARCH-SPATIAL regionalProvider: analyzed 2 fully qualified production JVM classes.
+ARCH-SPATIAL canonicalTerrain: analyzed 21 fully qualified production JVM classes.
+ARCH-SPATIAL globalHydrology: analyzed 68 fully qualified production JVM classes.
+ARCH-SPATIAL geography: analyzed 394 fully qualified production JVM classes.
+ARCH-SPATIAL regionalGeneration: analyzed 138 fully qualified production JVM classes.
+ARCH-SPATIAL: framework, renderer, and research dependency rules passed for discovered production scopes.
+ARCH-SPATIAL fixture discovery: analyzed 1 classes and detected an unlisted GPU dependency.
+ARCH-TERRAIN: screen/resource ownership, graphics-free lifecycle, scheduler and research isolation passed; JVM cycle analysis passed; Mesh and cycle negative fixtures were detected.
+logicalDependencyArchitectureCheck: analyzer unit tests passed.
+logicalDependencyArchitectureCheck fixture acyclic: OK
+logicalDependencyArchitectureCheck fixture two-cycle: OK
+logicalDependencyArchitectureCheck fixture three-cycle: OK
+logicalDependencyArchitectureCheck fixture diamond: OK
+logicalDependencyArchitectureCheck fixture cycle-with-tails: OK
+logicalDependencyArchitectureCheck fixture same-package: OK
+logicalDependencyArchitectureCheck fixture multiple-sccs: OK
+logicalDependencyArchitectureCheck fixture lower-contract: OK
+logicalDependencyArchitectureCheck fixture nested-class: OK
+logicalDependencyArchitectureCheck fixture empty-scope: OK
+logicalDependencyArchitectureCheck fixture unresolved-internal: OK
+logicalDependencyArchitectureCheck fixture production-generation-forbidden: OK
+logicalDependencyArchitectureCheck fixture production-geography-forbidden: OK
+logicalDependencyArchitectureCheck fixture production-unlisted-package: OK
+logicalDependencyArchitectureCheck: 617 compiled production classes analyzed; no package SCCs or forbidden directions.
+logicalDependencyArchitectureCheck: unit tests and compiled fixtures passed (acyclic, 2-/3-cycles, diamond, tails, same-package, multiple SCCs, lower contract, nested class, empty/unresolved scope, production forbidden edges, unlisted package).
+ARCH-002/016/017: 132 core main+research source files and 836 compiled class files scanned; full resolved compile/runtime classpaths and JAR entries have no graphics dependencies.
+ARCH-019: direct and resolved project components on JVM and Android production compile/runtime classpaths match the declared module direction.
+ARCH-022: repository root entries match the layout policy.
+ARCH-001..025: per-rule status, executable evidence, and known gaps are recorded in docs/architecture/rule-matrix.md.
