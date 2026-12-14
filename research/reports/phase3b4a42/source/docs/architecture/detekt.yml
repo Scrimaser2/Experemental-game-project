@@ -1,0 +1,68 @@
+config:
+  validation: true
+
+empty-blocks:
+  active: false
+
+naming:
+  active: false
+
+complexity:
+  active: true
+  CyclomaticComplexMethod:
+    active: true
+    allowedComplexity: 15
+  CognitiveComplexMethod:
+    active: true
+    allowedComplexity: 15
+  LongMethod:
+    active: true
+    allowedLines: 50
+  LargeClass:
+    active: true
+    allowedLines: 300
+  LongParameterList:
+    active: true
+    allowedFunctionParameters: 8
+    allowedConstructorParameters: 8
+  NestedBlockDepth:
+    active: true
+    allowedDepth: 4
+  TooManyFunctions:
+    active: true
+    allowedFunctionsPerFile: 25
+    allowedFunctionsPerClass: 20
+    allowedFunctionsPerInterface: 20
+    allowedFunctionsPerObject: 20
+    allowedFunctionsPerEnum: 20
+  ComplexCondition:
+    active: false
+
+style:
+  active: false
+  UnusedPrivateClass:
+    active: true
+  UnusedPrivateFunction:
+    active: true
+  UnusedPrivateProperty:
+    active: true
+  UnusedImport:
+    active: true
+  WildcardImport:
+    active: true
+  MagicNumber:
+    active: false
+  ReturnCount:
+    active: false
+
+potential-bugs:
+  active: false
+  UnnecessaryNotNullOperator:
+    active: true
+
+exceptions:
+  active: false
+  SwallowedException:
+    active: true
+  TooGenericExceptionCaught:
+    active: true

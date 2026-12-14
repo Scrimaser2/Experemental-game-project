@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.HydrologyStateDifferentialCharacterizationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-11T11:57:20.245Z" hostname="MacBook-Pro.local" time="84.904">
+  <properties/>
+  <testcase name="baseline component fingerprints cover the established world seeds()" classname="com.dungeonMaster.terrainresearch.HydrologyStateDifferentialCharacterizationTest" time="84.847"/>
+  <system-out><![CDATA[HYDROLOGY_STATE|schema=global-hydrology-state-v1|seed=24301|region=10,19|sha256=0c9a8b20dec418cf1023cfa4c1615810eb4adbe33de9c1b3999090b571d20810
+HYDROLOGY_STATE|schema=effective-hydrology-state-v1|seed=24301|region=10,19|sha256=f97660e87ebaf8839156dc050564186795f1242253d224ea2dc79000923183b2
+HYDROLOGY_STATE|schema=global-validation-state-v1|seed=24301|region=10,19|sha256=367d64d92186e0596c13e8c688e80316c8e60add6d0411df27d04f36c7f423e5
+HYDROLOGY_STATE|schema=physical-inventory-state-v1|seed=24301|region=10,19|sha256=11979ac0241eb28baf3d58ef8ea7b6b392229be03da84e53f998ff962ccc8448
+HYDROLOGY_STATE|schema=regional-partition-state-v1|seed=24301|region=10,19|sha256=d8cf9bebfd5b7de2fe71120020d96cf13774b812b3b78d499741f4d513674828
+HYDROLOGY_STATE|schema=regional-contract-state-v1|seed=24301|region=10,19|sha256=6c1205dc86a8fe8ae7232a23e401bf37ea219cae035f6463001196aa1121be31
+HYDROLOGY_STATE|schema=global-hydrology-state-v1|seed=285101|region=11,16|sha256=64c8c07348ce4d704b9de191f9664bbf78ddccf2285030de97ba428dadfdfb39
+HYDROLOGY_STATE|schema=effective-hydrology-state-v1|seed=285101|region=11,16|sha256=bbe3cb3bd2fb89f7685b03098c74166b0d7d18bb635645cc6a6d207e03feb8bd
+HYDROLOGY_STATE|schema=global-validation-state-v1|seed=285101|region=11,16|sha256=98ed0b7150d3bd9726e476372bb082e1b4383385d276e190b3f7ec8e4119441b
+HYDROLOGY_STATE|schema=physical-inventory-state-v1|seed=285101|region=11,16|sha256=c5c6099d1d5714836a658fb891e05a685740f8c31f427e6c4976fbd7bcb67bdf
+HYDROLOGY_STATE|schema=regional-partition-state-v1|seed=285101|region=11,16|sha256=b840dd135f081565e126278d0924472251a91b8dee91f631abec6e914f7a0f25
+HYDROLOGY_STATE|schema=regional-contract-state-v1|seed=285101|region=11,16|sha256=f986a1036c9c526fd3d6166f5ff461097b0cfaa0cce016370a101fe98bd219d9
+HYDROLOGY_STATE|schema=global-hydrology-state-v1|seed=229668|region=13,18|sha256=f4a9e86f51b4044a610b1007dead7d4524621c8ca6ff20a8d52e9b49e22cf347
+HYDROLOGY_STATE|schema=effective-hydrology-state-v1|seed=229668|region=13,18|sha256=1e8c5cc0a57a3850a3d6f8213dc3d93a85c3357b403189709244e5168d0d1be6
+HYDROLOGY_STATE|schema=global-validation-state-v1|seed=229668|region=13,18|sha256=a216f8ba051eb4d019014ebaa95cd9acb40f9b52652b918c0590a0bf45355083
+HYDROLOGY_STATE|schema=physical-inventory-state-v1|seed=229668|region=13,18|sha256=42e7c09bcdb2fe43d4996134474f35862ebc4c2e0ae45a4010bdfd45ab30881f
+HYDROLOGY_STATE|schema=regional-partition-state-v1|seed=229668|region=13,18|sha256=a2f04df991efe6e50689a83fe2749a78a881533ec1487510cd6df19647b423a0
+HYDROLOGY_STATE|schema=regional-contract-state-v1|seed=229668|region=13,18|sha256=e78206664f1b9381cc14250294eb904ece3419c3dd20825ecf5bc90eda2477be
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

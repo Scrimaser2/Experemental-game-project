@@ -1,0 +1,4 @@
+Command: /Users/redcollar/.gradle/wrapper/dists/gradle-9.5.1-bin/iq79hdu3mqx29lgffhp8bfmx/gradle-9.5.1/bin/gradle --offline --no-daemon --no-parallel --max-workers=1 --console=plain --continue check
+Result: exit 1
+Cause: Detekt tasks failed in Core (238 findings), LWJGL (4), Rendering (7), and Research (18). The functional test suites were run separately immediately before this check. architectureCheck, renderer architecture check, Android Kotlin compilation, test compilation and static reports executed within the check task graph as available. No rule thresholds or suppressions were changed.
+Android lint report was generated. The Android SDK emitted a compatibility warning because it encountered SDK XML version 4 while this processing tool supports up to version 3.

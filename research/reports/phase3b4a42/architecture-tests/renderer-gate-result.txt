@@ -1,0 +1,3 @@
+Task: :lwjgl3:terrainRendererArchitectureCheck
+Result: PASS, exit 0
+Evidence: ARCH-TERRAIN screen/resource ownership, graphics-free lifecycle, scheduler/research isolation and JVM cycle analysis passed; Mesh and cycle negative fixtures were detected.

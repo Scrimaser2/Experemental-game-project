@@ -1,0 +1,5 @@
+Command: Gradle 9.5.1 --offline --no-daemon --console=plain :lwjgl3:terrainRendererArchitectureCheck :android:compileDebugKotlin
+Result: exit 0
+Android compile status: PASS
+Renderer architecture status: PASS
+Warning: Android SDK processing understands XML versions up to 3; an SDK XML version 4 file was encountered.

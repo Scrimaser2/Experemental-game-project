@@ -1,0 +1,20 @@
+{
+  "RegionalTerrainGenerator.generate": {
+    "baseline_source_file_lines": 922,
+    "current_source_file_lines": 631,
+    "baseline_detekt_loc": 630,
+    "current_detekt_loc": 450,
+    "baseline_cognitive_complexity": 151,
+    "current_cognitive_complexity": 36,
+    "baseline_cyclomatic_complexity": 156,
+    "current_cyclomatic_complexity": 37
+  },
+  "summary": {
+    "core_detekt_main_baseline": 126,
+    "core_detekt_main_current": 92,
+    "full_core_detekt_baseline": 272,
+    "full_core_detekt_current": 238,
+    "new_normalized_identities": 0,
+    "removed_normalized_identities": 34
+  }
+}

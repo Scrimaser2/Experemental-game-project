@@ -1,0 +1,2013 @@
+{
+  "schema": "phase3b4a42-review-payload-v1",
+  "phase": "3B.4a.4.2",
+  "task_baseline": "51c863afd9d615b351a029a9a544373602c4ffbe",
+  "initial_source_checkpoint": "939b705",
+  "final_production_source_revision": "3a353d3c30d59e4b4f032f7037a88db8f93410b2",
+  "branch": "codex/phase3b4a42",
+  "structural_functional_verdict": "PHASE_3B4A42_GLOBAL_REGIONAL_HYDROLOGY_DECOMPOSITION_PARTIALLY_ACCEPTED",
+  "historical_performance": {
+    "routing": "BLOCKED_REPEATABILITY",
+    "lake": "NOT_PROVEN",
+    "deferral": "DEFERRED_OWNER_APPROVED_TO_PHASE_3B4A6"
+  },
+  "current_hydrology_performance": "NOT_PROVEN",
+  "functional_suite": {
+    "command": "/Users/redcollar/.gradle/wrapper/dists/gradle-9.5.1-bin/iq79hdu3mqx29lgffhp8bfmx/gradle-9.5.1/bin/gradle :core:test :core:researchTest :rendering:test :lwjgl3:test --rerun-tasks --continue --no-daemon --console=plain",
+    "exit_code": 0,
+    "runtime": "Local Gradle 9.5.1, JDK 21 (Eclipse Temurin); cached dependencies",
+    "suites": {
+      "core-test": {
+        "xml_files": 39,
+        "tests": 249,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "core-researchTest": {
+        "xml_files": 7,
+        "tests": 86,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rendering-test": {
+        "xml_files": 6,
+        "tests": 29,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lwjgl3-test": {
+        "xml_files": 8,
+        "tests": 30,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "total": {
+      "xml_files": 60,
+      "tests": 394,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "source_commit": "3a353d3c30d59e4b4f032f7037a88db8f93410b2",
+    "baseline_commit": "51c863afd9d615b351a029a9a544373602c4ffbe"
+  },
+  "characterization": {
+    "global_fingerprints": 18,
+    "regional_observation_lines": 163,
+    "global_sha256": "3f66bda915e8df6a8b4b0d8ae16c4b3827c1a8163596eaf0af0e02d86ad2bf41",
+    "regional_sha256": "0305a74f99a806a19fcad621a798c85533a89cc7344e00d402cef3059c0c88af",
+    "pinned_rg05_status": "UNSATISFIED_CONSTRAINTS",
+    "rg07_crossings": [
+      "raster:22495:22321#crossing:0",
+      "raster:22495:22321#crossing:1"
+    ]
+  },
+  "matrix_counts": {
+    "total": 91,
+    "pass": 60,
+    "partial": 29,
+    "not_proven": 2,
+    "fail": 0,
+    "not_run": 0
+  },
+  "architecture": {
+    "architectureCheck": "PASS",
+    "rendererArchitectureCheck": "PASS",
+    "androidCompileDebugKotlin": "PASS",
+    "scope_class_counts": {
+      "spatial": 74,
+      "streaming": 36,
+      "regionalProvider": 2,
+      "canonicalTerrain": 21,
+      "globalHydrology": 68,
+      "geography": 394,
+      "regionalGeneration": 121
+    }
+  },
+  "static_analysis": {
+    "core_detekt_main": 92,
+    "core_detekt_full": 238,
+    "baseline_core_detekt_main": 126,
+    "baseline_core_detekt_full": 272,
+    "new_normalized_identities": 0,
+    "removed_normalized_identities": 34,
+    "repository_check": "FAIL"
+  },
+  "benchmark_infrastructure_tests": {
+    "tests": 26,
+    "outcome": "PASS"
+  },
+  "source_snapshot_files_verified_against_final_commit": 112,
+  "payload_files": [
+    {
+      "path": "README.md",
+      "size_bytes": 2468,
+      "sha256": "74e01ae509b0fd0151dc3ab0eee26b7c9a07816ef6388bac9ca3a4bc689b9e3f"
+    },
+    {
+      "path": "acceptance-matrix.md",
+      "size_bytes": 4444,
+      "sha256": "a331e1453a9b2225b412e510b9d933ce3971ae3b47b875f1e3b967243114cee0"
+    },
+    {
+      "path": "architecture-tests/android-compile-result.txt",
+      "size_bytes": 317,
+      "sha256": "7778dc92723963ebcb0ceb8753598d2f3c222a427cacd70507f7730c825c24f9"
+    },
+    {
+      "path": "architecture-tests/architectureCheck-final.log",
+      "size_bytes": 2757,
+      "sha256": "491cbd0d619788280c048db0f05afc99afa095e8ea667494ffb37753da42928e"
+    },
+    {
+      "path": "architecture-tests/architectureCheck-initial-checkpoint.log",
+      "size_bytes": 1949,
+      "sha256": "e68ce47b9eac934e60ae7f37ad0bfb0ed1f3088dc5f6b0846c17aaca3163ac92"
+    },
+    {
+      "path": "architecture-tests/check-result.txt",
+      "size_bytes": 777,
+      "sha256": "4000fba228c48ae5d8479ee5f39729590b9ff18d83213515f62328fcd9a8e833"
+    },
+    {
+      "path": "architecture-tests/core-build.gradle",
+      "size_bytes": 23078,
+      "sha256": "2a0483281e598a5d0ede1bd172f4fb8e32f5cdb40f53713897529905d4f79dd4"
+    },
+    {
+      "path": "architecture-tests/negative-fixtures/com/dungeonMaster/generation/fixture/ForbiddenGeographyDependencyFixture.java",
+      "size_bytes": 175,
+      "sha256": "8d58119e695b9fbcfc5a3f7055c8ed574426fc2eb860b74a084b7079c71864bb"
+    },
+    {
+      "path": "architecture-tests/negative-fixtures/com/dungeonMaster/geography/fixture/CycleOrchestratorFixture.java",
+      "size_bytes": 177,
+      "sha256": "d552f965bbb272bb3f31c5af6690251b445a6ed9722224bc276f4b8a7b771041"
+    },
+    {
+      "path": "architecture-tests/negative-fixtures/com/dungeonMaster/geography/fixture/ForbiddenResearchDependencyFixture.java",
+      "size_bytes": 177,
+      "sha256": "19dfc346fbc9665e15609e515ad49f57681a0b969f81405df7362cb8f273aceb"
+    },
+    {
+      "path": "architecture-tests/negative-fixtures/com/dungeonMaster/geography/regionalstage/fixture/CycleStageFixture.java",
+      "size_bytes": 184,
+      "sha256": "f0976d54ce291571120ae665654db2168c33d9553daa937e367a0765edd6a67e"
+    },
+    {
+      "path": "architecture-tests/negative-fixtures/com/dungeonMaster/geography/regionalstage/fixture/ForbiddenGeneratorFixture.java",
+      "size_bytes": 181,
+      "sha256": "8f75df0d6c6020bef58e4158715ab94ae66cd58a7bab6ab99cf40e358387e7d6"
+    },
+    {
+      "path": "architecture-tests/negative-fixtures/com/dungeonMaster/geography/regionalstage/fixture/ForbiddenSnapshotWorkspaceFixture.java",
+      "size_bytes": 203,
+      "sha256": "cd6b1d32f74353a6d1459f44923e33a192aa9033466b4ac2b7d7d7891ca42baa"
+    },
+    {
+      "path": "architecture-tests/negative-fixtures/com/dungeonMaster/geography/regionalstage/fixture/ForbiddenStageFixture.java",
+      "size_bytes": 178,
+      "sha256": "63d40c72a98a933d2654af730e755483b74c56122bc0ec04fda8a4171e018aa7"
+    },
+    {
+      "path": "architecture-tests/renderer-gate-result.txt",
+      "size_bytes": 251,
+      "sha256": "0b2feff700fd38e71dd5a05e7bd544f5570b28a9728af48cf5c650f3ce632140"
+    },
+    {
+      "path": "architecture-tests/rule-matrix-at-verification.md",
+      "size_bytes": 11605,
+      "sha256": "02e37f4c6d3f6cc9d7490dce48af3a16099b07bb0e11c005e6254d745fc949ae"
+    },
+    {
+      "path": "architecture-tests.md",
+      "size_bytes": 1769,
+      "sha256": "96f0fbb1b0ac09317dedbfcc86bdba4e8a02615bf5553e373df933a6292e3fd7"
+    },
+    {
+      "path": "baseline-revisions.md",
+      "size_bytes": 5433,
+      "sha256": "e9436485268c9705247b4c9ad92ea092143b7aae49fd681ffcf325642c786825"
+    },
+    {
+      "path": "benchmark-infrastructure-tests.txt",
+      "size_bytes": 93,
+      "sha256": "b79b5dee03cb433e8fb70f6b750e9eede5da92d1ce72f5a91ee8ff2d5ec353ba"
+    },
+    {
+      "path": "characterization/baseline/global-regional-state-fingerprints.txt",
+      "size_bytes": 2649,
+      "sha256": "3f66bda915e8df6a8b4b0d8ae16c4b3827c1a8163596eaf0af0e02d86ad2bf41"
+    },
+    {
+      "path": "characterization/baseline/hydrology-state.xml",
+      "size_bytes": 3221,
+      "sha256": "593612f9d599f617c926457e08efd4dbf844c672b43c7bf98b581e71523e6b06"
+    },
+    {
+      "path": "characterization/checkpoint-complete-decomposition/TEST-com.dungeonMaster.terrainresearch.HydrologyStateDifferentialCharacterizationTest.xml",
+      "size_bytes": 3219,
+      "sha256": "936295b7b91f044351d3044481cb67addfcb934faebeff9c6b76e8ae60f6ac04"
+    },
+    {
+      "path": "characterization/checkpoint-complete-decomposition/TEST-com.dungeonMaster.terrainresearch.RegionalLakeDifferentialCharacterizationTest.xml",
+      "size_bytes": 54477,
+      "sha256": "da39d665842fb9f0726c9b53f02d604f958a022078fa52403c1be16322c18577"
+    },
+    {
+      "path": "characterization/checkpoint-complete-decomposition/sha256.txt",
+      "size_bytes": 87,
+      "sha256": "41458df59d48be0c3ee6708b03a834a9fef1260bd51a3359bd3162fc5735a609"
+    },
+    {
+      "path": "characterization/checkpoint-conservative-hydrology/hydrology-state.xml",
+      "size_bytes": 3219,
+      "sha256": "8ed8e843c7ec184a5d395146856b4ecd7a6e76191ca863de4df2d30ed495cd61"
+    },
+    {
+      "path": "characterization/checkpoint-current-source/TEST-com.dungeonMaster.terrainresearch.HydrologyStateDifferentialCharacterizationTest.xml",
+      "size_bytes": 3219,
+      "sha256": "3340c38406332f62e87861fc6340bd9d34aa01ff397bdb5a545aa3ccf2681cca"
+    },
+    {
+      "path": "characterization/checkpoint-current-source/TEST-com.dungeonMaster.terrainresearch.RegionalLakeDifferentialCharacterizationTest.xml",
+      "size_bytes": 54477,
+      "sha256": "702c60fe6904bec1b9dadb2e524d626ee31c83c4339a5db10e1750a885dd6e90"
+    },
+    {
+      "path": "characterization/checkpoint-current-source/command.txt",
+      "size_bytes": 499,
+      "sha256": "3da2afd89554edf9d886adb108930fd010c5a855ce7ec16a938d0bc498695cf6"
+    },
+    {
+      "path": "characterization/checkpoint-current-source/global-regional-state-fingerprints.txt",
+      "size_bytes": 2649,
+      "sha256": "3f66bda915e8df6a8b4b0d8ae16c4b3827c1a8163596eaf0af0e02d86ad2bf41"
+    },
+    {
+      "path": "characterization/checkpoint-current-source/regional-corpus-fingerprints.txt",
+      "size_bytes": 53891,
+      "sha256": "0305a74f99a806a19fcad621a798c85533a89cc7344e00d402cef3059c0c88af"
+    },
+    {
+      "path": "characterization/checkpoint-effective-graph/hydrology-state.xml",
+      "size_bytes": 3219,
+      "sha256": "6dce7cf7ce40b2eb2f20a3e75606bc777dfcb8d4ac6a536bf4d1ad749e154948"
+    },
+    {
+      "path": "characterization/checkpoint-principal-decomposition/HydrologyStateDifferentialCharacterizationTest.xml",
+      "size_bytes": 3219,
+      "sha256": "2da625782b9c89e664e713467c5817b191e6e33599bb6c9c860fff38fc6ea0da"
+    },
+    {
+      "path": "characterization/checkpoint-principal-decomposition/RegionalLakeDifferentialCharacterizationTest.xml",
+      "size_bytes": 54477,
+      "sha256": "4458d8b38d36c3ca122a2aadd6f8801143380f12a440d1a216a18af5123b8fbf"
+    },
+    {
+      "path": "characterization/checkpoint-regional-drainage/hydrology-state.xml",
+      "size_bytes": 3219,
+      "sha256": "35016fac2d6976a574f56f0d0c27fc3981a2760149789c81db1a0ab496c89249"
+    },
+    {
+      "path": "characterization/final-current-source/TEST-com.dungeonMaster.terrainresearch.HydrologyStateDifferentialCharacterizationTest.xml",
+      "size_bytes": 3219,
+      "sha256": "c58431c56717a582d650df8d74c18a3baa7732feb36f697938fac9a6dc615bd3"
+    },
+    {
+      "path": "characterization/final-current-source/TEST-com.dungeonMaster.terrainresearch.RegionalLakeDifferentialCharacterizationTest.xml",
+      "size_bytes": 54476,
+      "sha256": "69f43584037765101cbdfc24445cd11dbcdc186f003ea26325a07eb0985f3095"
+    },
+    {
+      "path": "characterization/final-current-source/global-regional-state-fingerprints.txt",
+      "size_bytes": 2649,
+      "sha256": "3f66bda915e8df6a8b4b0d8ae16c4b3827c1a8163596eaf0af0e02d86ad2bf41"
+    },
+    {
+      "path": "characterization/final-current-source/regional-corpus-fingerprints.txt",
+      "size_bytes": 53891,
+      "sha256": "0305a74f99a806a19fcad621a798c85533a89cc7344e00d402cef3059c0c88af"
+    },
+    {
+      "path": "complete-test-suite-inventory.md",
+      "size_bytes": 1798,
+      "sha256": "fa4f853439ae0489487099a2b76913d5b303be1310058b50446b8ce35c9f6875"
+    },
+    {
+      "path": "determinism-verification.md",
+      "size_bytes": 1536,
+      "sha256": "a84f50fc16f17bc6528d9aa439063099011beee41a0ff85cf0c478d8a08da3a4"
+    },
+    {
+      "path": "drainage-characterization-matrix.md",
+      "size_bytes": 3285,
+      "sha256": "ea3ea86d38371498d47a991c25dcfcaf6c9a9c68c5b8176f57004b5d15727156"
+    },
+    {
+      "path": "final-report.md",
+      "size_bytes": 8271,
+      "sha256": "2cccc1961bfee203491b900b7c9679c03796750daa4bbf0305a2493dc7a13b05"
+    },
+    {
+      "path": "global-characterization-matrix.md",
+      "size_bytes": 4048,
+      "sha256": "4e94a3a79f86f123075a3fa98a5a642761c896c8b9140992474d93f7259ce851"
+    },
+    {
+      "path": "global-differential-characterization.md",
+      "size_bytes": 2346,
+      "sha256": "feae5fa82c96c94232dd102a850bc6e37d92cb995c75d2b6225fdaea07e68ec9"
+    },
+    {
+      "path": "hydrology-architecture-after.md",
+      "size_bytes": 7679,
+      "sha256": "c7b4a7ccab63337b1b4a28b26b4e050c433b317da9584e45c7eea559b59568e2"
+    },
+    {
+      "path": "hydrology-architecture-before.md",
+      "size_bytes": 5575,
+      "sha256": "7fe62d55de199df9cfd9e0813b7adfc2171ac71fd5eba8cfa68675897bc8b7f3"
+    },
+    {
+      "path": "hydrology-dependency-map.md",
+      "size_bytes": 3324,
+      "sha256": "281d95ff747396fba39ac1275386bc26df79db05ac847265f92dd489ac89ca84"
+    },
+    {
+      "path": "hydrology-state-ownership.md",
+      "size_bytes": 4247,
+      "sha256": "9d32f77a47856e79e7f3cf1502016bc447e90788e61af53c02b112c88f0c29ba"
+    },
+    {
+      "path": "owner-performance-deferral.md",
+      "size_bytes": 2095,
+      "sha256": "6528e996621059c0e07584d9ed5eec4b229c62f0e9034f7937c137bdad58fdc9"
+    },
+    {
+      "path": "partition-characterization-matrix.md",
+      "size_bytes": 3363,
+      "sha256": "3183651d8359843a999d84abccd61ee33a41eb5e223cd73ec82bef1dfcf20e78"
+    },
+    {
+      "path": "performance-observations.md",
+      "size_bytes": 1648,
+      "sha256": "58c87e3d90586e4686aa38e12e7d26d942772619318d811202d8ddb571b8c672"
+    },
+    {
+      "path": "published-result-stability.md",
+      "size_bytes": 2042,
+      "sha256": "f8c9286296343c654f63d48c24fcdea6795bb79bdfa402ae9fe0943ad7121584"
+    },
+    {
+      "path": "regional-differential-characterization.md",
+      "size_bytes": 2335,
+      "sha256": "4d77d0d37d14a1d886a284773202033383f81ef348b3cd54ed5ef9f8196b3d72"
+    },
+    {
+      "path": "regional-orchestration-characterization-matrix.md",
+      "size_bytes": 2917,
+      "sha256": "c11bff0521351c11f4e4bab1cb2aef1e0269291decd62d3832d390a8764ec801"
+    },
+    {
+      "path": "remaining-debt.md",
+      "size_bytes": 2229,
+      "sha256": "c0a189b346a2ebc99147a12997719db9e49f9bd24da2727011e2e65e12c2fef8"
+    },
+    {
+      "path": "remaining-generator-responsibilities.md",
+      "size_bytes": 2752,
+      "sha256": "ed81c47c97514e7faa012509cc6f6153490ecfaa0e3318352b60420da7ae7b4b"
+    },
+    {
+      "path": "reproduction.md",
+      "size_bytes": 1794,
+      "sha256": "66063a38665508b64d49b503eabb094732cbb6232e40e2d8532c9033da4eb971"
+    },
+    {
+      "path": "source/AGENTS.md",
+      "size_bytes": 10933,
+      "sha256": "c1aa1a61111d3ca3b9663ef10f2eee92cfc7d7d7bf03e372e1554d9717652b96"
+    },
+    {
+      "path": "source/build.gradle",
+      "size_bytes": 8595,
+      "sha256": "6cd347389d93411c0ff4ef39791a686f7e42adc2c44254a4aba5dfc6a31bb467"
+    },
+    {
+      "path": "source/core/build.gradle",
+      "size_bytes": 23078,
+      "sha256": "2a0483281e598a5d0ede1bd172f4fb8e32f5cdb40f53713897529905d4f79dd4"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/generation/BiomeResolver.kt",
+      "size_bytes": 3245,
+      "sha256": "566d1c23beee4e38fcb6e5fb81caea30906ad2d031fe534e016de89db3e2cc8a"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/generation/CascadeTopology.kt",
+      "size_bytes": 2342,
+      "sha256": "d8ba3f98e47ae08f261310b419d4782856775313076207edda9c906e07336908"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/generation/ConservativeCascadeRouter.kt",
+      "size_bytes": 2363,
+      "sha256": "16003a49216d69369f2b5a21db76467f7ee0996f457fcbb340332ca3028c134d"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/generation/ConservativeHydrologyResolver.kt",
+      "size_bytes": 3692,
+      "sha256": "cb6367758031da264480129aa1e4c94c1d0c5199eddd0ce7342bcc84b4908280"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/generation/ConservativeHydrologyStages.kt",
+      "size_bytes": 22040,
+      "sha256": "d44a70711d3b3cf7578dd47c691984ced8dcb3d8c2e88eba1001fdd43dc3e42a"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/generation/ConservativeLakeSolver.kt",
+      "size_bytes": 8503,
+      "sha256": "3a530b1489697cfdc4f193714f6fe330da8d996e615f622803d63e5b1b67c1e7"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/generation/DomainWarping.kt",
+      "size_bytes": 1802,
+      "sha256": "aa3575358e8aaf7f7d4da5d520a6866a5a49cd37f42e988877488410e66da72b"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/generation/GeneratedWorld.kt",
+      "size_bytes": 833,
+      "sha256": "16b50a85fdf78b87d22ea9109a33393a28622e9c20ef65d539ca32240a5226a7"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/generation/HydrologyResolver.kt",
+      "size_bytes": 24397,
+      "sha256": "d88c7f7bcd6b4c95251ee7774a1d1beeab47cd0066e0bab7ce5a8dc83e8f323f"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/generation/LakeHypsometry.kt",
+      "size_bytes": 1753,
+      "sha256": "ca4aab758724b7a4261ead0f59a601713a51791ff7a2f7889c0d033316e9f080"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/generation/LakeSurfaceMask.kt",
+      "size_bytes": 3183,
+      "sha256": "d316dec08381553a63411165ea7d38616aa77d8c2829eb40ee2b93dd4515b7c6"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/generation/NoiseFields.kt",
+      "size_bytes": 11821,
+      "sha256": "9c9be05dd9b17ada6f292b42fd9a8b161e69f7bb9194824e68c74afd75803bb8"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/generation/RiverGeometryResolver.kt",
+      "size_bytes": 2458,
+      "sha256": "9d1721a42fbbde06f0b96c5f14e45af91aafd0d531104532b808c4926adc8770"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/generation/RiverWidthResolver.kt",
+      "size_bytes": 519,
+      "sha256": "462e35870de83a991f209af0c53152cfb728592ae234429ef77055f47798775c"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/generation/TerrainMaterialResolver.kt",
+      "size_bytes": 3060,
+      "sha256": "66fba3c8ada96ea2f4408895f4f6f5eb0731aa0e601968076c04e3094cdccbad"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/generation/WorldSeed.kt",
+      "size_bytes": 424,
+      "sha256": "c5895d25a357430a1dd6c41f71e9fbd341ff887e72e33318522bdc816d2c1f40"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/AdaptiveRegionalRefinement.kt",
+      "size_bytes": 25758,
+      "sha256": "044fb3e177b6ceb6e17ccfd7700e1828a17b640cf1cc4dcef120e808d684ea6f"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/ConservativePhysicalInventoryBuilder.kt",
+      "size_bytes": 2881,
+      "sha256": "48c297c1a23dce0a7afd1ff4721d674ba5e2c570add8a568351ad5980b8e95a6"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/ConservativeRegionPartitioner.kt",
+      "size_bytes": 26810,
+      "sha256": "de6c0e966262e8ea59d5b62cc354b16cc02ff2bebd998cc64b041ef4f3952fba"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/ConservativeSpatialPathReconstruction.kt",
+      "size_bytes": 5739,
+      "sha256": "f5beb9c828055488ca4e3c87f8f53b7a5f4c011232a06eb17a14a1cb21139079"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/ConstrainedRegionalRouter.kt",
+      "size_bytes": 4579,
+      "sha256": "f3ca8288158033a5d053a0d70f8159bad3658af1cdaa2638a1dea56242ec1d90"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrology.kt",
+      "size_bytes": 7765,
+      "sha256": "18832a317f221ccd5e86f9270eab254dc3890e3e71f49df91e834dc5b5893e39"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrologyFlowPropagation.kt",
+      "size_bytes": 5818,
+      "sha256": "19af46a37e31aa72eaeb95d64a1a1c0c9724831c5f687a1e9eedd46ab04d781c"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrologyGraphIdentity.kt",
+      "size_bytes": 1369,
+      "sha256": "b8cabb4f176a33cd32f1d9dc34e9e3fcf08457c4e53f36e9242f84a5123e78f8"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrologyTopologyPreparation.kt",
+      "size_bytes": 20413,
+      "sha256": "40f121aca0009bd73f25f9a3c4f22961e7f9b04cb383dd2cb84f47a5786bb75b"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/EffectiveHydrologyValidationStages.kt",
+      "size_bytes": 22017,
+      "sha256": "05f5d0b394e853e4eabada6b80fb2ecdb3582d0004e316ab89bebfb752c71b3b"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/GlobalHydrologyGraph.kt",
+      "size_bytes": 15661,
+      "sha256": "5544d1624edffea8ff672667d8074d37f13228b51d13b2945a234fac0f907d96"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/HierarchyPhase3A.kt",
+      "size_bytes": 17087,
+      "sha256": "cd87b35205b0a3d226237c8d325f6a335e6ee68df5581bb4e415038c5c564e02"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalConnectorElevationQualification.kt",
+      "size_bytes": 1261,
+      "sha256": "2d444c059c19fa66482e1b7945b8f58f0d81afff048e89926c909ac4723c5abc"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalConstrainedPathSearch.kt",
+      "size_bytes": 3641,
+      "sha256": "3990934fc0bd8e817e2eeee008972bfa00fb92a4b70183a13099b9bbe7b807cc"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalContractMaterializationStages.kt",
+      "size_bytes": 13046,
+      "sha256": "7af1462a1ef7fb30c765a0f0fdabe1e9073bacc36a996bf6478358823d157748"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalDestinationMismatchDiagnostics.kt",
+      "size_bytes": 7094,
+      "sha256": "539e8f3750405ac127ce89628cbce0ff24de736709f7dc4429acf060ca9058f3"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalDestinationPreparation.kt",
+      "size_bytes": 9899,
+      "sha256": "de75969ee9c5ca9a91486416d051fd1e9e88666634a4f497c504a780dca7a985"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalDrainageResolution.kt",
+      "size_bytes": 16175,
+      "sha256": "4cea5c907b0fbfef465f3027025a665b5b012289b84d24d5f9d0c36e7e562820"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalDrainageResolver.kt",
+      "size_bytes": 2461,
+      "sha256": "398b967ca901bfe8cd6a9b30e7924fb7e03ea441ff7592db1079e8dd4610f2b0"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalDrainageStages.kt",
+      "size_bytes": 6144,
+      "sha256": "fcd21f1d0c2f6e390792a78c4f2b0b109fc0510a09a714ff4f75422329aae5dd"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalElevationFieldBuilder.kt",
+      "size_bytes": 1640,
+      "sha256": "3032b465cfe9aa307e6e57f6961e4bc1c820a799fb6de1c63d1c2afc6526843b"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalFailureMessageAssembly.kt",
+      "size_bytes": 3096,
+      "sha256": "d5330252be47e10ca3988f14b66e18441c28e5954230fe658aa6b6c4c04e7645"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalGenerationMetrics.kt",
+      "size_bytes": 1086,
+      "sha256": "c160d6a232c25bc0926d10bafd7d573f67a3cfb59cc83495c85f479f7c5e7c55"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeFootprint.kt",
+      "size_bytes": 7497,
+      "sha256": "da2eedbbd1a91476fd6c52122bcecf95a2aaf6c9944789b46a7bacf8e1b39573"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeGraph.kt",
+      "size_bytes": 8067,
+      "sha256": "b39e0c6e25bf5d0003282563af3e4ce6e35c5aa6718e13b76a2a326ddc1a0219"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalLakeShoreline.kt",
+      "size_bytes": 32461,
+      "sha256": "dd9ee860ef690bc89eb80b6d3742c1d6ed9e235a05b442d3d5bb44289650953a"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalOwnershipPreparation.kt",
+      "size_bytes": 1575,
+      "sha256": "80fcbb9f370e2bc868dd5a403d35a001e3ca73ccd1f6cccafe37f640e6d6dcc3"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalParentChildOwnershipPreparation.kt",
+      "size_bytes": 5481,
+      "sha256": "a9c062d5b6a8e8c477bbfbdb7c4c93a100a0b90a977f2956091068ace04f2831"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalPartitionStages.kt",
+      "size_bytes": 7360,
+      "sha256": "311c4952262d4fb30074c704b14e188f7372a1600218466511a2a00aaa469722"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalPhysicalInventoryValidation.kt",
+      "size_bytes": 3723,
+      "sha256": "24dc5028ae56babafaa488554fa680e7e8448c69bcba6b3ec7896f3b91eb653c"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalPhysicalPortPublication.kt",
+      "size_bytes": 1937,
+      "sha256": "95dc8ceea3d6b4cf74e78bf33ccab364795de87c8edb90320f9d642739c47c02"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalPhysicalTransferStages.kt",
+      "size_bytes": 9662,
+      "sha256": "a07f49a6a3769f069e130f410e24f1bb19cb0af7cd3ced12352e71fd2bbf5cd0"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalSharedBoundaryConditioning.kt",
+      "size_bytes": 2711,
+      "sha256": "1d209dd0318c194807171ef842f3b6b6567447edcea24ad750421d5f1e888baf"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalSourceBudgetEvidence.kt",
+      "size_bytes": 1728,
+      "sha256": "67e26a72459d4f81aa2ed6e0af52d0b6dc97b9de0380389854b48d38370fe3eb"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainGenerator.kt",
+      "size_bytes": 36265,
+      "sha256": "0b08d3e65c61e27c729a9087c9f79a2ddfdb962b177b2cb82ddc23c4f7ea9805"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/RegionalTerrainSnapshot.kt",
+      "size_bytes": 9351,
+      "sha256": "772da288ec115fa1556e2ac7e0311946bce66e343db61ad4812474765cff18d7"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/SpatialTransferProjector.kt",
+      "size_bytes": 9861,
+      "sha256": "43bc6b9c1bfaad681659b5b367b0efc9ccb11c7103b0d45dde484c07c6013310"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/ConflictAwareRegionalRouter.kt",
+      "size_bytes": 7892,
+      "sha256": "12591ebc2d8f80efad3f9e21b690651dcb10508943bd5e1dad63cd9accf73c08"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalAdaptiveTransitResolver.kt",
+      "size_bytes": 13945,
+      "sha256": "121482e998d56bbccf6364213d6918bfa5dd0daca481d3819f7e203ea5253f18"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalBoundaryPreparation.kt",
+      "size_bytes": 5288,
+      "sha256": "960a63dd7ece7bd67104d43ed287dd9bdb9b1c6cab95dab51f450e903e18d362"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalCollapsedAnchorEmbedder.kt",
+      "size_bytes": 14364,
+      "sha256": "575dc521f336cfe69ba9038cf7e5e043e383bc37da384ad51c6b31f2acc36642"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalConflictAwarePathSearch.kt",
+      "size_bytes": 1727,
+      "sha256": "de89902bc188080c689df714886c48a7a1ff468a3030566dab1b9f3a87b6fa7d"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalDrainageRepairCoordinator.kt",
+      "size_bytes": 13491,
+      "sha256": "956d1fb5c4747fae05238a98e9b0eff454c3f273d6b2acb263623f48c5a037fa"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalFineEdgeBarrierBuilder.kt",
+      "size_bytes": 1526,
+      "sha256": "0ac11c7717e8eb88ac7f0d854ff64093b02e1ffb4817245d18f8e2673a2c0f4f"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalFlowEvidence.kt",
+      "size_bytes": 4397,
+      "sha256": "1325198ae1dd90276dd1e5d4092e7b6a72967cf983b3a3bf6a7535d5c8b47a46"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalIncomingPortConnector.kt",
+      "size_bytes": 7940,
+      "sha256": "629f8e6446d1ff2c973be67c2f2a8ed2a973ac2e7924371bce5ee0f180193e7a"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalLakeCascadePreparation.kt",
+      "size_bytes": 1827,
+      "sha256": "114d8f436ec97a579315e9ec5d709869d1f42517052c84eeb01d0a724b2d5e61"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalLakeFlowEvidence.kt",
+      "size_bytes": 6042,
+      "sha256": "7e8a9fd4e3016e6d98a35902cb74702883d0043df9bf25269b87ee7c092d5ae1"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalLakeGraphAssembly.kt",
+      "size_bytes": 2982,
+      "sha256": "fc7e3cffe240cb0fdd3553f50406442030fac68a209b9fe8145620bc180f407a"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalLakeGraphIntegration.kt",
+      "size_bytes": 3250,
+      "sha256": "01b399751ac70b9ca20190db19759645b0bf89fab165af5f8c3b8b968dfb62ea"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalLakePreparation.kt",
+      "size_bytes": 6058,
+      "sha256": "eae12b32b67a540eeae56ffbda9a43ab99cc57a59e716192e00ac0fa628410ec"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalLakeRoutingDestinationIntegration.kt",
+      "size_bytes": 3151,
+      "sha256": "350c7710fb3f2b9d9fb6b04401d923b6922314053e72fabdab8a8993d153d436"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalLakeShorelineOrchestration.kt",
+      "size_bytes": 16575,
+      "sha256": "4b74146cbb9f951dd5eaf591e48b11a9fe65a07187cc566af473b3514a618b47"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalLakeSpillwayFeedback.kt",
+      "size_bytes": 7576,
+      "sha256": "fef3607a78bde56f3e3eddbb4c5003b5d9f295804e0e057961ed75be63060b7a"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalLakeSpillwayPreparation.kt",
+      "size_bytes": 4138,
+      "sha256": "e4b808031e932c009e4006ba32ccc539384bf2a67f032f48b8d197a69055385f"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalLakeWaterBalance.kt",
+      "size_bytes": 2827,
+      "sha256": "7169ce6f1a46d38dafd14f2403752ef94c5d1a6182cf3cf7954a842e8fefb629"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalParentRouteEmbedder.kt",
+      "size_bytes": 6816,
+      "sha256": "3b00c300b8b116c2b0903b01bb717338de8efa504511b454d64c87e422f2e840"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalQualification.kt",
+      "size_bytes": 2379,
+      "sha256": "badfabbd7ec478a65873591d88b25311838d82f7854a0a1278f02a30274e5983"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalResolvedTerminalResolver.kt",
+      "size_bytes": 510,
+      "sha256": "daf555d9843b8f7d0c93ca5d11dd838f2c369913c6987dec303fb57e426cd9c5"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRouteEmbedder.kt",
+      "size_bytes": 6011,
+      "sha256": "bac85a43a73936a6c23ac31c0b5c0deb1c1a48a523081462802dead7f0f75034"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRouteLineBuilder.kt",
+      "size_bytes": 950,
+      "sha256": "c10c0c4c8b262d7ec9e5b7e4d01f3bbd8109f60a979ac2075b0ee46ca68427ba"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRoutingInput.kt",
+      "size_bytes": 1194,
+      "sha256": "330e0ace79bc4c87e0b987d70693231bc60d0f7fdcc192d89b71306c39b31160"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRoutingResult.kt",
+      "size_bytes": 3100,
+      "sha256": "048330aca2b5e5d7b6415c18e40a7f79c791daa44f9e28285e5ecbba4049e372"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace.kt",
+      "size_bytes": 10503,
+      "sha256": "1443f665a5327afa3af479e21383fe337e1916b71691e123f27da430f8c67214"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalSnapshotAssembler.kt",
+      "size_bytes": 5959,
+      "sha256": "e7b2ba4c89ca30a47bb25758ba594881e60668be377c1095fb9dd9056e6db6bb"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalSourceAllocation.kt",
+      "size_bytes": 6466,
+      "sha256": "ea406ae78ecc6488f58aa71a4b90553250cc7df5b4c4cbccadd110f843025b5c"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTransitPortRelocator.kt",
+      "size_bytes": 4820,
+      "sha256": "727facb87e1e20fc5e56154ccb45b0a51dfb0a52b9825d275907f24c9810d314"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTransitRoutingCoordinator.kt",
+      "size_bytes": 3792,
+      "sha256": "c43484b57ea1d2935f6802321a90b1e831b4338639807cdf96ecc43a0a35507c"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTransitSegmentRouter.kt",
+      "size_bytes": 13731,
+      "sha256": "40164de40679bb67c9da4ef59f1138e679719775d30f223f9bc4d493bd8b8024"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalTypedTransitResolver.kt",
+      "size_bytes": 7117,
+      "sha256": "99987632be2059016485a38044bba786d987fe083f0cdad147d1e098e39f358e"
+    },
+    {
+      "path": "source/core/src/main/kotlin/com/dungeonMaster/geography/regionalstage/RegionalWaterAccounting.kt",
+      "size_bytes": 3291,
+      "sha256": "5658fd51bb010921503e6e92d9124de96988c7cb4a94ee9165d28336e78d0bee"
+    },
+    {
+      "path": "source/docs/architecture/README.md",
+      "size_bytes": 8382,
+      "sha256": "01c197b51edf0a111761c5d42aef9b79c3659f2984ec6632e2fd9ba47d02c8ae"
+    },
+    {
+      "path": "source/docs/architecture/adr/0001-physical-boundaries.md",
+      "size_bytes": 865,
+      "sha256": "0bfc326b9d584ad18d8f69d2dfc4bd58e548987d67872abee6cf7af5a29b1c75"
+    },
+    {
+      "path": "source/docs/architecture/adr/0002-canonical-surface.md",
+      "size_bytes": 843,
+      "sha256": "2c47c18f8c9322bedb6b409702ed16fbd0a84c1c2636284a7e4759c6deab31f7"
+    },
+    {
+      "path": "source/docs/architecture/adr/0003-runtime-and-research.md",
+      "size_bytes": 724,
+      "sha256": "b44dcb518a290b04ebe936984934e260b36f02229a73a89077593eec5dc311e8"
+    },
+    {
+      "path": "source/docs/architecture/detekt.yml",
+      "size_bytes": 1237,
+      "sha256": "2e554be18ba276c9e8c73bb1ef7b6f026dcbde90ebd0ee328b135d535952fa79"
+    },
+    {
+      "path": "source/docs/architecture/rule-matrix.md",
+      "size_bytes": 8124,
+      "sha256": "f6b89518611ac97fec36155cae8640cf8345a30189600772a69a2207f7226a9b"
+    },
+    {
+      "path": "source/gradle.properties",
+      "size_bytes": 2336,
+      "sha256": "40483f2829855263074a32ceb71f3b6bb06256e29b7d35141c101cbadc6f0bf4"
+    },
+    {
+      "path": "source/settings.gradle",
+      "size_bytes": 420,
+      "sha256": "10d82c520c7e7ccf6a3588cc084fc24cf91eff60de320c7e5fac52434aaef760"
+    },
+    {
+      "path": "static-analysis/core-detekt-full-baseline.xml",
+      "size_bytes": 67063,
+      "sha256": "c8ed8f1fc30f600ae6dab5b2b4feb6a998a98dfc24be55a6be50810eeaafcf87"
+    },
+    {
+      "path": "static-analysis/core-detekt-full-final.md",
+      "size_bytes": 173070,
+      "sha256": "17bb0a01417ba428cd8df7f77631e7ffdb6faa890970ea052e8bd0125e728ac0"
+    },
+    {
+      "path": "static-analysis/core-detekt-full-final.xml",
+      "size_bytes": 58759,
+      "sha256": "3cb0450e909da26417b3ad7f33c6e8212c1f73b7e1445e254da2022785e987c1"
+    },
+    {
+      "path": "static-analysis/core-detekt-main-baseline.xml",
+      "size_bytes": 34690,
+      "sha256": "7bd42516474c91fdb6b80ebea4b5c3a1a528815b2e4efe1768cfa1d65526e447"
+    },
+    {
+      "path": "static-analysis/core-detekt-main-final.md",
+      "size_bytes": 64201,
+      "sha256": "e360f11f4c3f0cbbd175b680c1b9489d3920c75bf91829395f7ac7c568e11e70"
+    },
+    {
+      "path": "static-analysis/core-detekt-main-final.xml",
+      "size_bytes": 26485,
+      "sha256": "f841443cf3537687f1abf04100f499133e67bc36b07ba7fd5650eff64ca03e94"
+    },
+    {
+      "path": "static-analysis/lwjgl3-detekt-final.xml",
+      "size_bytes": 995,
+      "sha256": "20324d75e4b422bd8afa6773d41fb0527e48ccdc95ef5c9f33984b19c1b05027"
+    },
+    {
+      "path": "static-analysis/normalized-finding-comparison.json",
+      "size_bytes": 16992,
+      "sha256": "c0e17b1e36efc379e56f93155a002e8e7f8f2cee8a4fa64bc4671d18e0779220"
+    },
+    {
+      "path": "static-analysis/rendering-detekt-final.xml",
+      "size_bytes": 2020,
+      "sha256": "a3e41f45bf51d72104b2e73edbb30361ba396f0227a01b6344d2dd249d84c983"
+    },
+    {
+      "path": "static-analysis/research-detekt-final.xml",
+      "size_bytes": 4424,
+      "sha256": "38616b0177395dcdedbd0f67fabe040e0ddce752ffc54575423defd21b170e03"
+    },
+    {
+      "path": "static-analysis/source-metrics.json",
+      "size_bytes": 599,
+      "sha256": "431fe95833d9c996d2a5a789ecaae555fccc2f89be16a490167fc031859049ed"
+    },
+    {
+      "path": "static-analysis/summary.txt",
+      "size_bytes": 516,
+      "sha256": "b1cd99c3210ad460346cb3e0d9a93872113b0f0f2fdffa07cf0dd4fdb339e443"
+    },
+    {
+      "path": "static-analysis.md",
+      "size_bytes": 2339,
+      "sha256": "10f5dde5c27c1d136bf1e1002222230d5e9f41a1433002fda169e01d3e177def"
+    },
+    {
+      "path": "test-results/baseline/core-researchTest/TEST-com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest.xml",
+      "size_bytes": 2548,
+      "sha256": "3cd8196ff8d5ec0863b0a60643e80fbf7fe250e16f24d40cb47f058989beb4e7"
+    },
+    {
+      "path": "test-results/baseline/core-researchTest/TEST-com.dungeonMaster.terrainresearch.RegionalLakeContractTest.xml",
+      "size_bytes": 9800,
+      "sha256": "6d33b715fbf847cf731b34f39ca6551e85dd454ba5ee55aed8de995cdb93b715"
+    },
+    {
+      "path": "test-results/baseline/core-researchTest/TEST-com.dungeonMaster.terrainresearch.RegionalLakeDifferentialCharacterizationTest.xml",
+      "size_bytes": 54477,
+      "sha256": "287f6c1ffab3c775b8d86eccbe738827539634328c5e7b27814c9d3d5e4cda34"
+    },
+    {
+      "path": "test-results/baseline/core-researchTest/TEST-com.dungeonMaster.terrainresearch.ResearchArtifactExportTest.xml",
+      "size_bytes": 724,
+      "sha256": "8be6fb9d468b57214677f4c40037b20a6cef7f664ffc6d64636abebc5eee5290"
+    },
+    {
+      "path": "test-results/baseline/core-researchTest/TEST-com.dungeonMaster.terrainresearch.TerrainNoiseResearchTest.xml",
+      "size_bytes": 1052,
+      "sha256": "8115353041f0cea78860b3765a37dad37e9332a4bd5a2c629e504587a005ee9d"
+    },
+    {
+      "path": "test-results/baseline/core-researchTest/TEST-com.dungeonMaster.terrainresearch.TerrainResearchTest.xml",
+      "size_bytes": 2775,
+      "sha256": "79089ce63ba91b03b8950c47af7abd05d8df2f3a2f9a56f6d5543a65e6232a62"
+    },
+    {
+      "path": "test-results/baseline/core-researchTest/output-events.bin",
+      "size_bytes": 57726,
+      "sha256": "ecf6f98c5d2f58f7c68f5ccd9aeb19ef6680a38415d15a6b3711d910309f5561"
+    },
+    {
+      "path": "test-results/baseline/core-researchTest/results-generic.bin",
+      "size_bytes": 14316,
+      "sha256": "5a77c992e22c302376bd08b0602f440df6689d4efbb85de085eb032fc1a81cbc"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.generation.ConservativeHydrologyTest.xml",
+      "size_bytes": 1204,
+      "sha256": "151d58cf8ac93facb15d4cf917501b5ca46912756fa1e25227a3c0c8f773bdcc"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.generation.ConservativeLakeSolverTest.xml",
+      "size_bytes": 2488,
+      "sha256": "8d8976088eed8a2cbc513356d59a08a9e0dc777f0a5c08cef3bfa07db5ba9fe9"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.generation.GenerationBaselineTest.xml",
+      "size_bytes": 1399,
+      "sha256": "8a9b87093558ec0c38b473e7c66149b2a32d0f8798cb0ba28d50d4612a9fccdf"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.generation.TerrainMaterialResolverTest.xml",
+      "size_bytes": 692,
+      "sha256": "e145eccab6cfd7d452795ae1f8eba9557c8c7f8c24eb7239d5f5933423811811"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.generation.WorldHydrologyTest.xml",
+      "size_bytes": 2504,
+      "sha256": "433383087a650d498032824400363e5e8587b4acf979c321d4744829026de19b"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest.xml",
+      "size_bytes": 2226,
+      "sha256": "d7954ce95ef3de3ad6208c944985b88670874fa00567b993ba9ee29903943c06"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.ChunkStreamingTest.xml",
+      "size_bytes": 4831,
+      "sha256": "6669362417e54f48bd9148e0fa80960f6f020da919dc1972f5a35462194d692d"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest.xml",
+      "size_bytes": 1840,
+      "sha256": "af4cb1b5881adc64fa6e8d9a23996a19ebec6a4154f49c3fdac7f99740dc6562"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.EffectiveHydrologyTest.xml",
+      "size_bytes": 2752,
+      "sha256": "0efb0a428a2f7c0646efd8a6f46ea25c00c16443fa2aa6b2d566c8eb3cfa1f9f"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest.xml",
+      "size_bytes": 2650,
+      "sha256": "7205303bed801632b9b706c3c72bcbee30c97ef714a3027a4d45f75b3701550e"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.GlobalHydrologyGraphTest.xml",
+      "size_bytes": 1328,
+      "sha256": "2c7e99545330442c41537a1a746df62d4d10a823c62b9479c7855fb8db391347"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.HierarchyPhase3ATest.xml",
+      "size_bytes": 1778,
+      "sha256": "84242e467e3464a972a34518afd4e3e2f0c69f9025ac242a83312a85e72fb8b0"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.Phase2FSpatialTest.xml",
+      "size_bytes": 1489,
+      "sha256": "0464b570972b3bc288fdfb57bd6372daa1026eee1f16e1fd958c950d445f2414"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.Phase3A4d1AcceptanceTest.xml",
+      "size_bytes": 1495,
+      "sha256": "f15a14e47961b22fa00f6de3b3198ca64d1a7fe2c56e2186824e782cf13ab4b3"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalConflictAwarePathSearchTest.xml",
+      "size_bytes": 897,
+      "sha256": "17f25f2d594b0c6673f4ad3a8c1481936bfd14daae6289d76b89b0a361271929"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest.xml",
+      "size_bytes": 2322,
+      "sha256": "f16e326b0739ffe7ea7762657a06d1885601e020ce8edfc2ae99928d0238778c"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest.xml",
+      "size_bytes": 3438,
+      "sha256": "74829ea86f207f3a854ec42ca1f11b198f2a91c7484a12713f3bbba30a59f741"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeBathymetryReconciliationTest.xml",
+      "size_bytes": 976,
+      "sha256": "9754e3fa6d24a4957fc77443131ec970472caee1d071f40647980d885bb72842"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeGeometryPreparationTest.xml",
+      "size_bytes": 988,
+      "sha256": "3d194dc156f37c9a6a0af22b6df878bc68c68a0973d4533fb3b6172648b6ecaa"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeGraphAssemblyTest.xml",
+      "size_bytes": 548,
+      "sha256": "52f179eb1c209cd35db21e85d0216bf8012ddcfc2febf66a0eb2bfab35dd19e3"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeGraphIntegrationTest.xml",
+      "size_bytes": 753,
+      "sha256": "8bd6adfb5615a1b22163c38540caebca5f4233b55af3835b667f42d3fe47e845"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeOrchestrationTest.xml",
+      "size_bytes": 2105,
+      "sha256": "47725ec3503781b6af0fda5d75c5967af169b6f4638c532d9e7f9c197acf0931"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeShorelineQualificationEvidenceTest.xml",
+      "size_bytes": 1017,
+      "sha256": "1e268e4dc44b2d3ade0481390a73b5ebdd356e23b9278f25935729938565a977"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeSpillwayFeedbackContractTest.xml",
+      "size_bytes": 1623,
+      "sha256": "9b733f5ea1f3bdc4924aea68b5710dd01cae5f94181f5a31304a62a730ff0b2f"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalQualificationTest.xml",
+      "size_bytes": 712,
+      "sha256": "23d08ed81575c009665abcb2879a5b5b8bd40ce436276495927d142ab1566af3"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalRequestOrderVerificationTest.xml",
+      "size_bytes": 3767,
+      "sha256": "6905608af1833f4cc88f59482385977165c78dbea9578724ff449182e463231a"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalRiverMetricsTest.xml",
+      "size_bytes": 896,
+      "sha256": "94719b7c7c8d1629b5b0dd958ffdad48912158dda852bc1a15ed5d7537215f73"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalRouteEmbeddingTest.xml",
+      "size_bytes": 1262,
+      "sha256": "66dfcf740c5e4e21820542f50a2f150872b71ca3aae54e51314432f926236c06"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalRoutingWorkspaceTest.xml",
+      "size_bytes": 904,
+      "sha256": "431d4c5afd249d139a54b847f6bed292b2d855a283e2b328cc35a0d8268751c5"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalSnapshotAssemblerTest.xml",
+      "size_bytes": 535,
+      "sha256": "ae2d8185080fd93a12d20e9fea5456ced0c8d75772661fc8a02757d4d9db1228"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalSourceAllocationTest.xml",
+      "size_bytes": 542,
+      "sha256": "2c5a4c2ca18e578a5476432a6546b00fb868f1f91a8044fa7cd996ab0db2428c"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest.xml",
+      "size_bytes": 3361,
+      "sha256": "13b7904bf6e2056b4b947c746ad8e1b8bc71de449231323239ccc149894a4a41"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalTransitPortRelocatorTest.xml",
+      "size_bytes": 745,
+      "sha256": "61bdbf529a41f11eb16bb9fe81a01d70a3cc33751436d008acf24eeb48cf9632"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalWaterAccountingTest.xml",
+      "size_bytes": 518,
+      "sha256": "10aa504d9225603554c36b3a8b202c565e79d9a8a15aab8bd67e4103df4e1831"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.ResolutionHydrologySyntheticTest.xml",
+      "size_bytes": 1103,
+      "sha256": "8b1f71aa508c34135cd147c533c4e3ea19966615629c6022cc90a15ecad92b4a"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.ResolutionResearchMathTest.xml",
+      "size_bytes": 1580,
+      "sha256": "f6dd55c581e0c976e56c2a1c4f5f064b96a5d510f53d3116a70fb3e447b33cf5"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.RuntimeRegionalTerrainProviderTest.xml",
+      "size_bytes": 955,
+      "sha256": "ab1392c0da2c4c0928eb6b36983a651838bb22144655188c4f2b9204faea39db"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.SpatialTerrainContractTest.xml",
+      "size_bytes": 3393,
+      "sha256": "ed50c1b3b9c5a7371029ee2f961d617f8016acff0ae8f9ec5a42e93e23fc7af7"
+    },
+    {
+      "path": "test-results/baseline/core-test/TEST-com.dungeonMaster.terrainresearch.SpatialTransferProjectorTest.xml",
+      "size_bytes": 1668,
+      "sha256": "e6eb5a3cd59c237b8ab5c03de0ae2c8fb5cd75604bdc9f78a20f980245498b32"
+    },
+    {
+      "path": "test-results/baseline/core-test/output-events.bin",
+      "size_bytes": 8046,
+      "sha256": "03927576d5cd81ad79cd85b4c46c2836e7195b43cd2f1fa7463ecd7c0f385036"
+    },
+    {
+      "path": "test-results/baseline/core-test/results-generic.bin",
+      "size_bytes": 47169,
+      "sha256": "d7482a9aedba2faa5680de3281b32d8fc4e8744f835aee5483cd4f3c81639589"
+    },
+    {
+      "path": "test-results/baseline/xml-sha256.txt",
+      "size_bytes": 8991,
+      "sha256": "c858791b1ac17f0fdcbc0fa0d6024eaf3df29550bfd5b56602734b8380236857"
+    },
+    {
+      "path": "test-results/checkpoint-complete-decomposition/TEST-com.dungeonMaster.generation.ConservativeHydrologyTest.xml",
+      "size_bytes": 1202,
+      "sha256": "b12d337e1522ce7468b50b519171225cdafe7a6564c13d538ae2b6dbcdb87ce5"
+    },
+    {
+      "path": "test-results/checkpoint-complete-decomposition/TEST-com.dungeonMaster.terrainresearch.EffectiveHydrologyTest.xml",
+      "size_bytes": 2943,
+      "sha256": "6133f71300d15faa716964916ef9cb95bf7cc790a7b7e236f98f7ad89680f75e"
+    },
+    {
+      "path": "test-results/checkpoint-complete-decomposition/sha256.txt",
+      "size_bytes": 350,
+      "sha256": "9eb08788645c347910072c1710624c24c027748e84d96ce1e618f12d6c0fe211"
+    },
+    {
+      "path": "test-results/checkpoint-complete-decomposition/xml-sha256.txt",
+      "size_bytes": 1041,
+      "sha256": "5b54d9345e4a717b3e7c83a79c165a215bcfd2a155d415664db274438efea0ce"
+    },
+    {
+      "path": "test-results/checkpoint-conservative-hydrology/core-test/TEST-com.dungeonMaster.generation.ConservativeHydrologyTest.xml",
+      "size_bytes": 1203,
+      "sha256": "00b3aa69e5f4210acaac5e62e1c13275b3a798cb213dcec852c8950d17a7d697"
+    },
+    {
+      "path": "test-results/checkpoint-conservative-hydrology/core-test/TEST-com.dungeonMaster.generation.WorldHydrologyTest.xml",
+      "size_bytes": 2503,
+      "sha256": "e641ccbe639a5a36cdee0e8fe09263d6687632e4eaf195110de1f8d589730ed8"
+    },
+    {
+      "path": "test-results/checkpoint-conservative-hydrology/core-test/TEST-com.dungeonMaster.terrainresearch.EffectiveHydrologyTest.xml",
+      "size_bytes": 2757,
+      "sha256": "a64d5eac4a4963f21a3b3f7c5ac32447834ba7778b1ec6844cf40c1142470018"
+    },
+    {
+      "path": "test-results/checkpoint-conservative-hydrology/xml-sha256.txt",
+      "size_bytes": 643,
+      "sha256": "8fface34438199b09bc5df180205a7a2e855e5c195641934be9007e9cb57fa49"
+    },
+    {
+      "path": "test-results/checkpoint-effective-graph/core-test/TEST-com.dungeonMaster.terrainresearch.EffectiveHydrologyTest.xml",
+      "size_bytes": 2757,
+      "sha256": "86336e16a73f01f091e33b92a03a100638bdb343c3d6a482da894ab10f1e8055"
+    },
+    {
+      "path": "test-results/checkpoint-principal-decomposition/core-researchTest/TEST-com.dungeonMaster.terrainresearch.HydrologyStateDifferentialCharacterizationTest.xml",
+      "size_bytes": 3219,
+      "sha256": "2da625782b9c89e664e713467c5817b191e6e33599bb6c9c860fff38fc6ea0da"
+    },
+    {
+      "path": "test-results/checkpoint-principal-decomposition/core-researchTest/TEST-com.dungeonMaster.terrainresearch.RegionalLakeContractTest.xml",
+      "size_bytes": 9798,
+      "sha256": "89e87c2f9e9ba1f2c71ac8d1b2d1733c8dd404bef87f077e933afaab67ef3071"
+    },
+    {
+      "path": "test-results/checkpoint-principal-decomposition/core-researchTest/TEST-com.dungeonMaster.terrainresearch.RegionalLakeDifferentialCharacterizationTest.xml",
+      "size_bytes": 54477,
+      "sha256": "4458d8b38d36c3ca122a2aadd6f8801143380f12a440d1a216a18af5123b8fbf"
+    },
+    {
+      "path": "test-results/checkpoint-principal-decomposition/core-test/TEST-com.dungeonMaster.generation.ConservativeHydrologyTest.xml",
+      "size_bytes": 1203,
+      "sha256": "9fb675fc0431933ffb8bfd8464f9ddcc0ded1858c736cbe1b2a8d86e3af16060"
+    },
+    {
+      "path": "test-results/checkpoint-principal-decomposition/core-test/TEST-com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest.xml",
+      "size_bytes": 1842,
+      "sha256": "97b8dd5d91bd75537ab6a6613d560eb9cf790313512d0fcc5e0a4633634366e7"
+    },
+    {
+      "path": "test-results/checkpoint-principal-decomposition/core-test/TEST-com.dungeonMaster.terrainresearch.EffectiveHydrologyTest.xml",
+      "size_bytes": 2755,
+      "sha256": "e2ab1bd46089b6aad92153fed6babec7cf3ff21891a07c337efc5e4c226a0cd1"
+    },
+    {
+      "path": "test-results/checkpoint-principal-decomposition/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest.xml",
+      "size_bytes": 3438,
+      "sha256": "750ec779893723050f8da5b17ace8c039397faa023c4392ac611540ab95fad2f"
+    },
+    {
+      "path": "test-results/checkpoint-principal-decomposition/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest.xml",
+      "size_bytes": 3360,
+      "sha256": "ffd91ffe68d4756875a6f1c6015dfabf8c396d141320272fac0db60758fc3068"
+    },
+    {
+      "path": "test-results/checkpoint-regional-drainage/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest.xml",
+      "size_bytes": 3436,
+      "sha256": "e0d092eaf5db4d665416232fdf18feb36e8b5af68b9ae4d0e802da40a92c4d69"
+    },
+    {
+      "path": "test-results/final-suite/checkpoint-source-suite-summary.json",
+      "size_bytes": 916,
+      "sha256": "6266b4b715792221d87647108aa4bbbc90ced1da3be239dec52cb22ca88e6e89"
+    },
+    {
+      "path": "test-results/final-suite/checkpoint-source-xml-sha256.txt",
+      "size_bytes": 8890,
+      "sha256": "6ea59e980a475ccdedd2fd7614ca029de12c96f6f658e14eeda01749d467cdcb"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-researchTest/TEST-com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest.xml",
+      "size_bytes": 2548,
+      "sha256": "a44f90236608a622e17eef5ff096cb520d59ceb53dfd43b2a0c93534e050dd44"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-researchTest/TEST-com.dungeonMaster.terrainresearch.HydrologyStateDifferentialCharacterizationTest.xml",
+      "size_bytes": 3219,
+      "sha256": "c58431c56717a582d650df8d74c18a3baa7732feb36f697938fac9a6dc615bd3"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-researchTest/TEST-com.dungeonMaster.terrainresearch.RegionalLakeContractTest.xml",
+      "size_bytes": 9800,
+      "sha256": "53f58694f3a49276dc298377a51efa6c2d4507c73218553635a3a4c66a8149ff"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-researchTest/TEST-com.dungeonMaster.terrainresearch.RegionalLakeDifferentialCharacterizationTest.xml",
+      "size_bytes": 54476,
+      "sha256": "69f43584037765101cbdfc24445cd11dbcdc186f003ea26325a07eb0985f3095"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-researchTest/TEST-com.dungeonMaster.terrainresearch.ResearchArtifactExportTest.xml",
+      "size_bytes": 724,
+      "sha256": "dfc3c8896b37758c9ef934d0c24c575673d231775c19a1783d35ebd6348aec6a"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-researchTest/TEST-com.dungeonMaster.terrainresearch.TerrainNoiseResearchTest.xml",
+      "size_bytes": 1051,
+      "sha256": "93daf9d07d9e196f93adc3691111c708d4872662c60c66e04e4b6d665a924b0a"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-researchTest/TEST-com.dungeonMaster.terrainresearch.TerrainResearchTest.xml",
+      "size_bytes": 2775,
+      "sha256": "ab8624e62363dd2663e3807c4d7fd6f90fbd6257c974b69e1f6d7c85e71cb201"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.generation.ConservativeHydrologyTest.xml",
+      "size_bytes": 1202,
+      "sha256": "30fdc45930451afb5e82ab96e28151cb81b920c35a04e7cf689e7d9acf56c7f0"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.generation.ConservativeLakeSolverTest.xml",
+      "size_bytes": 2487,
+      "sha256": "40070d0f09d98de3cfb994ceae36d9899ebceb5ac5b7b5acaebec18f77e2aafa"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.generation.GenerationBaselineTest.xml",
+      "size_bytes": 1390,
+      "sha256": "adf1e4e59ef955b855fb3970df96b16e2d8ac476d8cd0aedf4470eb803a338a3"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.generation.TerrainMaterialResolverTest.xml",
+      "size_bytes": 692,
+      "sha256": "9bf8e4f15edd1af3d020615582ab3ab2dfa2f704946f5879273754b4184b480d"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.generation.WorldHydrologyTest.xml",
+      "size_bytes": 2504,
+      "sha256": "35b10d50f64b85e975482d5d550ca067be7d3b72beb29c3470893c373165c227"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest.xml",
+      "size_bytes": 2227,
+      "sha256": "c2a0f31c8fa29f0f93ee303e286b7a2fe0bf5b6629e39270af46a89150357a17"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.ChunkStreamingTest.xml",
+      "size_bytes": 4829,
+      "sha256": "b39ca7fb2fb410fae68fad1dd5754866b1949e43ebe75d5fa4fbda6198553c87"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest.xml",
+      "size_bytes": 1842,
+      "sha256": "04aaebc87ee3fb9995cfa228f7a216d8700b8b34a5f5cd80498c7143bafafa96"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.EffectiveHydrologyTest.xml",
+      "size_bytes": 2942,
+      "sha256": "0941ef311a9c18b80c9ada094a9f61b0f2fee7786950bdcce15d6856b15f9a77"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest.xml",
+      "size_bytes": 2656,
+      "sha256": "3aa3f6c5a7b208575c486532ab5234b0c8c1f67673cb6cf1ca7dfec8a17e3942"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.GlobalHydrologyGraphTest.xml",
+      "size_bytes": 1328,
+      "sha256": "f021266d8ecd4a5b18ec11a263426e9a288bc4e9b68fb0cd280e666663e8dfe7"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.HierarchyPhase3ATest.xml",
+      "size_bytes": 1778,
+      "sha256": "fe709b17874c896ec024dbffb39ad8b8f737ccbedb60efd55fd6b4e486356007"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.Phase2FSpatialTest.xml",
+      "size_bytes": 1489,
+      "sha256": "6dc92ea0a7d615bc4e26c938521dc474da957320a7011afb5c8286c0dfdb6ff5"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.Phase3A4d1AcceptanceTest.xml",
+      "size_bytes": 1496,
+      "sha256": "f556b358b709227068b3cd6dbc94f2392146ed7881fa01e9887cbe7773a4c07c"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalConflictAwarePathSearchTest.xml",
+      "size_bytes": 898,
+      "sha256": "048244db55ca0574bd1f0bdb2ecb70886bb17fd7f218cdd7ffedc79c0e36535a"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest.xml",
+      "size_bytes": 2323,
+      "sha256": "841ce3d7dc5338e2d165556f5ec2b8f4eccb52c8ae0013900202eb1e8e54fef0"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest.xml",
+      "size_bytes": 3435,
+      "sha256": "0860fb403dea57b04d5153d87b921e03191617153035872dfcfd44062591eabc"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeBathymetryReconciliationTest.xml",
+      "size_bytes": 976,
+      "sha256": "2a0da34a0bf6c6f70ff08290a2cae30e67a2f4fa348da41c34679709b8167d21"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeGeometryPreparationTest.xml",
+      "size_bytes": 988,
+      "sha256": "19a6a0a35a654e70ddae97eb01e8452708386df04a50fcda7c4adf16a4b45bc6"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeGraphAssemblyTest.xml",
+      "size_bytes": 548,
+      "sha256": "dab81e109300f2b46892864e36b11b462274b82f08bb3e9babe2ac57327ae03b"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeGraphIntegrationTest.xml",
+      "size_bytes": 753,
+      "sha256": "a338cb4a0794a0f35d36ea9c9543b8d7f85d27f471d5c9a50f58f3e68f6ed9ff"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeOrchestrationTest.xml",
+      "size_bytes": 2298,
+      "sha256": "86dc308f6f4c86b41c47c27e16e0592aa5debfce20b8c383c99c2715d128f1e0"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeShorelineQualificationEvidenceTest.xml",
+      "size_bytes": 1018,
+      "sha256": "b5600c9ba5dabb3946798dde9cb5adcf67ce6523ac7b06a961cbed01fa09b7d1"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeSpillwayFeedbackContractTest.xml",
+      "size_bytes": 1624,
+      "sha256": "2a40e214d54a5860eb43009c64e697b064fea05ce6e024e197554958998b2b43"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalQualificationTest.xml",
+      "size_bytes": 710,
+      "sha256": "98b8374ad3b7d7dbe4842deb94a6f692f9431d64ddd0f07b8932e4f2c2817b00"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalRequestOrderVerificationTest.xml",
+      "size_bytes": 3767,
+      "sha256": "c2effa8b703e86112dda440e9d3d26082657a126683b1948b46cd3d7a0824a3e"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalRiverMetricsTest.xml",
+      "size_bytes": 898,
+      "sha256": "96740491bd0403089d106aefc8f9dede245a00688b287fdb16d70b69e0f26931"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalRouteEmbeddingTest.xml",
+      "size_bytes": 1262,
+      "sha256": "b7bb83852257fe9e48c9f393e16073debc6dbfbd69a2efd7db5280edd0e04ecb"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalRoutingWorkspaceTest.xml",
+      "size_bytes": 904,
+      "sha256": "76ca78fbaddba0090c24a7fe6b6388fbfe9f6c07f09577b8943fe2f1c780f619"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalSnapshotAssemblerTest.xml",
+      "size_bytes": 535,
+      "sha256": "398cb4cb3bbbf511f84b5194b930c075b8c1d61325bb1493bd6c598d26dd99ad"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalSourceAllocationTest.xml",
+      "size_bytes": 541,
+      "sha256": "7c4fdca953f5807e632611f25b702662c7781fb1efb18b43dfe7952241a4d8b7"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest.xml",
+      "size_bytes": 3361,
+      "sha256": "2a5d870799bc0b0cafc0c4089449ac7984251771297089281e11db345ccbadbf"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalTransitPortRelocatorTest.xml",
+      "size_bytes": 746,
+      "sha256": "b001aa37e76b899e4716c4a91872fbabd02e45c9f911825f8eaaf1cdca786d58"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalWaterAccountingTest.xml",
+      "size_bytes": 518,
+      "sha256": "a4256966f2a1deb191ba165dae8e92a09f369abc32fe10970be176a8674e0229"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.ResolutionHydrologySyntheticTest.xml",
+      "size_bytes": 1104,
+      "sha256": "d51dcf1efc5b796ff6e42e56c1d1d22231be6680fd47845f0498854b1ddd4dee"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.ResolutionResearchMathTest.xml",
+      "size_bytes": 1583,
+      "sha256": "dbdad1fa3b973d8ea8f4bd649f0152e23b39ddcdda542792b92bcd579b003562"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.RuntimeRegionalTerrainProviderTest.xml",
+      "size_bytes": 955,
+      "sha256": "5aac871b58489455e1810b1520aa5d36633db3ecce0b74594d539ded1dc0a89a"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.SpatialTerrainContractTest.xml",
+      "size_bytes": 3390,
+      "sha256": "1f2485ae5928bb27d8126a8c3e70e4d11e7edaac7665ad51ef74e1944ebe1932"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/core-test/TEST-com.dungeonMaster.terrainresearch.SpatialTransferProjectorTest.xml",
+      "size_bytes": 1667,
+      "sha256": "e3b075ebcda2aa4f35e4c64bb68787047fba53332d7929c1cbb82b21a9440c4f"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/execution-provenance.txt",
+      "size_bytes": 295,
+      "sha256": "407ff01288787ad616d2d0973098752e80c4c77e81f6bbb1102ad21649414134"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.InterestPublicationTrackerTest.xml",
+      "size_bytes": 704,
+      "sha256": "4a2631646327cbd26bb13f76af39c46d91f8bf974e2cb0b6b83e1b669b08e600"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.SpatialInterestControllerTest.xml",
+      "size_bytes": 1035,
+      "sha256": "c01442ae575e5e1b2a2f4df6834d296fcd02627cb6e8daa1385c8a9b7a06f0cd"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainBufferUploadTest.xml",
+      "size_bytes": 1335,
+      "sha256": "157f5b456503d6b23cb62d8cf2361a89b7d5b9465d9538f9ed51258b2a6e9f41"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainCameraPolicyTest.xml",
+      "size_bytes": 497,
+      "sha256": "9f4f334cb3e041646b714680531e2203550ffd8e28dc5c2677334b2b8c67cbd7"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainMeshLifecycleTest.xml",
+      "size_bytes": 1509,
+      "sha256": "adee1e0ac47cccc70fca39eb611cef5c73c849450f8c716da23208134ae8f72b"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainViewerBootstrapTest.xml",
+      "size_bytes": 1385,
+      "sha256": "f1288ebdcc9b3995fd67cdcb4c99803004fe96775e80382d19f26a86ec711233"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainViewerCameraControllerTest.xml",
+      "size_bytes": 682,
+      "sha256": "5495752948ef683f57725acc2a52d50814adc81bd85ff5a806844f566a03cd6a"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitorTest.xml",
+      "size_bytes": 672,
+      "sha256": "e0f67a2c625705f1fb049355d32002b8f585a53533bfcf02eec919c3745829a5"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/rendering-test/TEST-com.dungeonMaster.generation.WorldDiagnosticsTest.xml",
+      "size_bytes": 798,
+      "sha256": "aeaed91c88520f10f96bd8df66971ad53c22b37bd9e72d22dad6d0845bcc7ef2"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/rendering-test/TEST-com.dungeonMaster.terrainresearch.CpuTerrainMeshSchedulerTest.xml",
+      "size_bytes": 1239,
+      "sha256": "0d9beb61dd75a7ae0f8725f0ba680d0fa955f13e1ed937b43cdeafbd405d7dcc"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/rendering-test/TEST-com.dungeonMaster.terrainresearch.FairTerrainUploadQueueTest.xml",
+      "size_bytes": 710,
+      "sha256": "a1d46874aae7c2db1e45f9c8dd64eaddb162c27a31e3e5e8c4303cbde483cf55"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/rendering-test/TEST-com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest.xml",
+      "size_bytes": 3005,
+      "sha256": "d2c0d737c503aef67009b55560c0c83baddb9a5a7b5a0675b4ff19f1f64a2a07"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/rendering-test/TEST-com.dungeonMaster.terrainresearch.TerrainMeshBuilderTest.xml",
+      "size_bytes": 1381,
+      "sha256": "daa15663d5990f926a7e671a33f57e0ca75edc1b31306eeac52c1b553aa18142"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/rendering-test/TEST-com.dungeonMaster.terrainresearch.TerrainShaderSourcesTest.xml",
+      "size_bytes": 527,
+      "sha256": "3a8c4e42581a483697107eb5142e43a2541acf676a24474b3bb41db16e55f289"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/suite-summary.json",
+      "size_bytes": 1113,
+      "sha256": "4f2b364f57beaa65291e28a8eb2ff7c4c2c375c81b4eb3952ac5257845347102"
+    },
+    {
+      "path": "test-results/final-suite/complete-final-rerun/xml-sha256.txt",
+      "size_bytes": 8890,
+      "sha256": "17cb5d498332a8f0ef4cec133afda949f13c6f592ff573364c996f0b2705c2a8"
+    },
+    {
+      "path": "test-results/final-suite/core-researchTest/TEST-com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest.xml",
+      "size_bytes": 2549,
+      "sha256": "85674b30be671ec9f3847848cb34499895768ab073e2ce4c337ef1e0addd25f0"
+    },
+    {
+      "path": "test-results/final-suite/core-researchTest/TEST-com.dungeonMaster.terrainresearch.HydrologyStateDifferentialCharacterizationTest.xml",
+      "size_bytes": 3219,
+      "sha256": "8ec1c4a7b59e0e9ab6d87a95ba13dbdc03b134a2bf07d85e7324e0ac8789df26"
+    },
+    {
+      "path": "test-results/final-suite/core-researchTest/TEST-com.dungeonMaster.terrainresearch.RegionalLakeContractTest.xml",
+      "size_bytes": 9803,
+      "sha256": "64fa1b3a900cc736d3fb0a108573cc5724964c06ca906da353bcd9bf5795b4b6"
+    },
+    {
+      "path": "test-results/final-suite/core-researchTest/TEST-com.dungeonMaster.terrainresearch.RegionalLakeDifferentialCharacterizationTest.xml",
+      "size_bytes": 54475,
+      "sha256": "3a8e9ea6b31d79b6c19ec805511c01a0bf14f49533ae20fab3631110f55876c3"
+    },
+    {
+      "path": "test-results/final-suite/core-researchTest/TEST-com.dungeonMaster.terrainresearch.ResearchArtifactExportTest.xml",
+      "size_bytes": 724,
+      "sha256": "5b99dcd2c638d1427c43ee6782b6f3922c94423225c2a2f99a5a66adc8a8361d"
+    },
+    {
+      "path": "test-results/final-suite/core-researchTest/TEST-com.dungeonMaster.terrainresearch.TerrainNoiseResearchTest.xml",
+      "size_bytes": 1052,
+      "sha256": "f2f80eb774dce4c892c326e170c076ce5d93fe6c8e36b8f51c8f88f44f872e13"
+    },
+    {
+      "path": "test-results/final-suite/core-researchTest/TEST-com.dungeonMaster.terrainresearch.TerrainResearchTest.xml",
+      "size_bytes": 2775,
+      "sha256": "81646122ff998984b038cce8509de0224c88f28ccf3f84f2cb9b249f7c8e06da"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.generation.ConservativeHydrologyTest.xml",
+      "size_bytes": 1201,
+      "sha256": "07564ec80a8c7bbf809bb51ebb518a9a1e48d8e2ec33c6528979c158ba975abc"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.generation.ConservativeLakeSolverTest.xml",
+      "size_bytes": 2486,
+      "sha256": "3c8688d83b784fd329eb0934486e930520ad6b09e0f2e6f139d54c3d0401ae2f"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.generation.GenerationBaselineTest.xml",
+      "size_bytes": 1397,
+      "sha256": "210fc249765a3b7594e3abccef645ea836b05e93f6ce6dcdb84eb8f1a78034ed"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.generation.TerrainMaterialResolverTest.xml",
+      "size_bytes": 691,
+      "sha256": "6f4284cee8c4c0d9b0174d65717bdd017ac42f3452d67fdc4b28a55966ced90b"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.generation.WorldHydrologyTest.xml",
+      "size_bytes": 2502,
+      "sha256": "4ef5770b8c70e0ed73574674bcca86a8e9ef7eacfb4f29dfe83c9db02db540e4"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest.xml",
+      "size_bytes": 2229,
+      "sha256": "276b609cbf5568bc64e5527bbd512288f6651e2e2f956aae723783a4c10033fb"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.ChunkStreamingTest.xml",
+      "size_bytes": 4834,
+      "sha256": "3a75813f8781233d865f51e7399d07a4cbaa88b092a63d1eb491ca29f51f3831"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest.xml",
+      "size_bytes": 1842,
+      "sha256": "3480161459871136d8b7149d453d08c71d69c6ee9e9533bb362aaba987a49ea4"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.EffectiveHydrologyTest.xml",
+      "size_bytes": 2942,
+      "sha256": "9bd76fedd8abd7fe9689e8517e067cb2374472bbeb127749ee09a684ec7964fb"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest.xml",
+      "size_bytes": 2654,
+      "sha256": "d08e48fa0bf7a7d3e21eadb4082786d6de1b7f5b463326e891a7f502b3f31827"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.GlobalHydrologyGraphTest.xml",
+      "size_bytes": 1329,
+      "sha256": "28b56b40e7004470fbcd76278e2e3344a9c880d07d0aa9cdf0380ce61709dd76"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.HierarchyPhase3ATest.xml",
+      "size_bytes": 1776,
+      "sha256": "b2546355c3eaa933158cc24f254ee59d539b5eb5d712294a05313f5888b737fe"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.Phase2FSpatialTest.xml",
+      "size_bytes": 1486,
+      "sha256": "ce8ee31885f6856a4f17ca0a9763b64c0514ced0cd910bda9d7abebc1d052b37"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.Phase3A4d1AcceptanceTest.xml",
+      "size_bytes": 1497,
+      "sha256": "03404b4eb6faf222a148d6d69bfb3eeaa3e7312e3ffc10459a3a89cb4e7cbd0b"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalConflictAwarePathSearchTest.xml",
+      "size_bytes": 898,
+      "sha256": "ba4a06d2572d85ecd6c25c1cfada5843e1a1daee218c5ea342553cf156ffcd18"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest.xml",
+      "size_bytes": 2322,
+      "sha256": "116c88973754619e5e837bf04f10002fa66468aa419858093ef037d055a37985"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest.xml",
+      "size_bytes": 3438,
+      "sha256": "9d17d0f5510595af4fc0b03c84e972f23de75b913b69ea96ac56414b8fa78a42"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeBathymetryReconciliationTest.xml",
+      "size_bytes": 976,
+      "sha256": "b0b3cbb4635ae9199130d354f5cfcd044989e49c933e987186765595bce81278"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeGeometryPreparationTest.xml",
+      "size_bytes": 988,
+      "sha256": "79c57372273df164bf5ff92098c113fd4076025bd9ce5477117f38bd26217916"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeGraphAssemblyTest.xml",
+      "size_bytes": 548,
+      "sha256": "e523d81e7192c01e52e9d69d269f92f2299fca366604c312f7b593b000e7fac2"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeGraphIntegrationTest.xml",
+      "size_bytes": 753,
+      "sha256": "db59e36a6f71ef37b7951307702f7bb48db24c3433564f3eef6e006693dbfaab"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeOrchestrationTest.xml",
+      "size_bytes": 2106,
+      "sha256": "0e1adc05415cc9f423ee7bbc112153d555f26a01d8eed932ab7bea59126dc3cc"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeShorelineQualificationEvidenceTest.xml",
+      "size_bytes": 1018,
+      "sha256": "a5d8a9b0becf67fd172ea2d46150158eb6f7430c3c3c3fc15173e10642970358"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeSpillwayFeedbackContractTest.xml",
+      "size_bytes": 1624,
+      "sha256": "671ee75415eace7f43daa349c1c28cd0af3356f55c1b1feb963c2c477ec38211"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalQualificationTest.xml",
+      "size_bytes": 712,
+      "sha256": "ae653291e0416ca2582ba20fee177974ec21c1f06c349f031afefd405f243b81"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalRequestOrderVerificationTest.xml",
+      "size_bytes": 3767,
+      "sha256": "16fac6dfc7fd96d614608e5ba68d1f98b18bd260d1f34e0e03f8121da9f5c518"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalRiverMetricsTest.xml",
+      "size_bytes": 898,
+      "sha256": "57c8caf475833a9611c725a1711bd8ca864752a26dee1c0dd20fcadffa851112"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalRouteEmbeddingTest.xml",
+      "size_bytes": 1262,
+      "sha256": "404cd1946a45eaccf9518f10cac48d5e613820841e4d39fe3545b589ce835748"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalRoutingWorkspaceTest.xml",
+      "size_bytes": 904,
+      "sha256": "818f7461c42b878f8fbdc0b466304f0029eb9a350c0340ade9ac1ae8b0f9faff"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalSnapshotAssemblerTest.xml",
+      "size_bytes": 535,
+      "sha256": "fd225ec097d3772e9f499f8e50a279a599c9de9b141539ff755d724ab693f20c"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalSourceAllocationTest.xml",
+      "size_bytes": 542,
+      "sha256": "b9abb18104ede5eeff65214db35fb7df0dca20db0b849a01a58b3e68bddc3675"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest.xml",
+      "size_bytes": 3360,
+      "sha256": "d8105629df5102dec9835e25f485ab5051cbf730fca199e25a4bff429d3ad07d"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalTransitPortRelocatorTest.xml",
+      "size_bytes": 745,
+      "sha256": "d4167b539f8ecc2adadf4ff6ee4ccb6b6eef3c4ed3bb4cf3cbb8d1e135801bc0"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalWaterAccountingTest.xml",
+      "size_bytes": 517,
+      "sha256": "45e0865012deff44745d24a0e3f9cd7a13ae4d80f14bc885ff6fbb65c83cd59d"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.ResolutionHydrologySyntheticTest.xml",
+      "size_bytes": 1105,
+      "sha256": "037dba9e444d3d3e298bdcc839b8cf5d7eefeaec12cf32c0be2f6f085ba51fd1"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.ResolutionResearchMathTest.xml",
+      "size_bytes": 1580,
+      "sha256": "9f57589150770be5a4b5da8c7d0d3393d2330f53d2218446f6c5eda191536c04"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.RuntimeRegionalTerrainProviderTest.xml",
+      "size_bytes": 955,
+      "sha256": "b6a09277dc211faab14d8b3f9aec404758283c5e9f12a679d647f5a891af9541"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.SpatialTerrainContractTest.xml",
+      "size_bytes": 3395,
+      "sha256": "4d0438a63f84e152da9ecfde41be7b5bab70b02384f86004e97aedde25cf9caf"
+    },
+    {
+      "path": "test-results/final-suite/core-test/TEST-com.dungeonMaster.terrainresearch.SpatialTransferProjectorTest.xml",
+      "size_bytes": 1667,
+      "sha256": "523ff4c9c0476256ce5f0f70a5997ce8430953f0724843358600c298f7867883"
+    },
+    {
+      "path": "test-results/final-suite/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.InterestPublicationTrackerTest.xml",
+      "size_bytes": 704,
+      "sha256": "34543f9a11fbfc515a7c8f81dc5c2b6d51821387c94bd99d0e8677058e5756b5"
+    },
+    {
+      "path": "test-results/final-suite/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.SpatialInterestControllerTest.xml",
+      "size_bytes": 1035,
+      "sha256": "d8680f9ce3ea1806d5c2edd01d89942c2d8df44556d6efe47f02881e2068f3d2"
+    },
+    {
+      "path": "test-results/final-suite/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainBufferUploadTest.xml",
+      "size_bytes": 1335,
+      "sha256": "147ec9ed4e993b29be191f40d395181291c43f17b95449cd3c13b9bee37a5ea8"
+    },
+    {
+      "path": "test-results/final-suite/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainCameraPolicyTest.xml",
+      "size_bytes": 497,
+      "sha256": "d234eb2ceabfbc50a9fff143d057e444541cfc2cebf3acda7c3fe82c5ca7f81f"
+    },
+    {
+      "path": "test-results/final-suite/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainMeshLifecycleTest.xml",
+      "size_bytes": 1510,
+      "sha256": "5a7f7a86ae6c6748be8fef6df56f658398f617ccf8bd22a66373696e70862373"
+    },
+    {
+      "path": "test-results/final-suite/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainViewerBootstrapTest.xml",
+      "size_bytes": 1384,
+      "sha256": "75f8c06f21a251fdc31a665fb73de1667536ec7bd13f48011e82c3bce101f640"
+    },
+    {
+      "path": "test-results/final-suite/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainViewerCameraControllerTest.xml",
+      "size_bytes": 682,
+      "sha256": "c7eecda886fd9098435bcfdc63aa5b296a2efee8e4995efbc47db5e65986e960"
+    },
+    {
+      "path": "test-results/final-suite/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitorTest.xml",
+      "size_bytes": 672,
+      "sha256": "dabca35c3cb48fb4b315252c3cab9c87f63a52ae03c56ea4f21df285cce8a061"
+    },
+    {
+      "path": "test-results/final-suite/rendering-test/TEST-com.dungeonMaster.generation.WorldDiagnosticsTest.xml",
+      "size_bytes": 800,
+      "sha256": "0ab6d309cd16fcc34431f9a96b1e04a7710e82b7590e86eb426bf905f3e01021"
+    },
+    {
+      "path": "test-results/final-suite/rendering-test/TEST-com.dungeonMaster.terrainresearch.CpuTerrainMeshSchedulerTest.xml",
+      "size_bytes": 1239,
+      "sha256": "94d0c0b2082faba99accfcbd3dec49db40d2f08bb33a42bab5302640f051aadb"
+    },
+    {
+      "path": "test-results/final-suite/rendering-test/TEST-com.dungeonMaster.terrainresearch.FairTerrainUploadQueueTest.xml",
+      "size_bytes": 710,
+      "sha256": "3339b6fe19af9c68358e76ab943c9cd72dedf0fc9b0b780fd154dcd4c1f39b8a"
+    },
+    {
+      "path": "test-results/final-suite/rendering-test/TEST-com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest.xml",
+      "size_bytes": 3004,
+      "sha256": "8c7c20b6955b907a67b5eb5d02016bfbfda9b179491e9b21106219df4fcd4f67"
+    },
+    {
+      "path": "test-results/final-suite/rendering-test/TEST-com.dungeonMaster.terrainresearch.TerrainMeshBuilderTest.xml",
+      "size_bytes": 1379,
+      "sha256": "c17d38785910055a960c221b0c5271ba2c02dcdd866ebca686afdcef6536de08"
+    },
+    {
+      "path": "test-results/final-suite/rendering-test/TEST-com.dungeonMaster.terrainresearch.TerrainShaderSourcesTest.xml",
+      "size_bytes": 527,
+      "sha256": "340db45d576499ed95017468b62157cb415e6ca04f59321ef8a7ad18bf789dca"
+    },
+    {
+      "path": "test-results/final-suite/suite-summary.json",
+      "size_bytes": 1113,
+      "sha256": "4f2b364f57beaa65291e28a8eb2ff7c4c2c375c81b4eb3952ac5257845347102"
+    },
+    {
+      "path": "test-results/final-suite/xml-sha256.txt",
+      "size_bytes": 8890,
+      "sha256": "17cb5d498332a8f0ef4cec133afda949f13c6f592ff573364c996f0b2705c2a8"
+    },
+    {
+      "path": "tests/core/src/researchTest/kotlin/com/dungeonMaster/terrainresearch/HydrologyStateDifferentialCharacterizationTest.kt",
+      "size_bytes": 8261,
+      "sha256": "815e0bc247fe0f29aaa004a73a5e7ac0737db0b721af243371b985ae1b98e742"
+    },
+    {
+      "path": "tests/core/src/researchTest/kotlin/com/dungeonMaster/terrainresearch/RegionalLakeContractTest.kt",
+      "size_bytes": 47503,
+      "sha256": "95eb946980e7b739cb78377742fe9afb82b0b16c1fa8888ebc43d03a5b39fbdb"
+    },
+    {
+      "path": "tests/core/src/researchTest/kotlin/com/dungeonMaster/terrainresearch/RegionalLakeDifferentialCharacterizationTest.kt",
+      "size_bytes": 6943,
+      "sha256": "2d753a94ca1a26941d9a66617348fa4f42c759e72ce2686ef6f599db2a209f0e"
+    },
+    {
+      "path": "tests/core/src/test/kotlin/com/dungeonMaster/generation/ConservativeHydrologyTest.kt",
+      "size_bytes": 14368,
+      "sha256": "88fbf91cb1a1646c6acea878f46084fa696bc29d5d5ff3ab71e4005bd36c5b65"
+    },
+    {
+      "path": "tests/core/src/test/kotlin/com/dungeonMaster/terrainresearch/ConservativeRegionPartitionerTest.kt",
+      "size_bytes": 9167,
+      "sha256": "7af7123958e08c53b4d7d0079f463e46a64dfba058fbeb2d26c3d2a992df7367"
+    },
+    {
+      "path": "tests/core/src/test/kotlin/com/dungeonMaster/terrainresearch/EffectiveHydrologyTest.kt",
+      "size_bytes": 19499,
+      "sha256": "f28214efffaf96de9117fb29bce6b3bf33f1655b1f41dd928826d048cb4ccb62"
+    },
+    {
+      "path": "tests/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalDrainageRepairCoordinatorTest.kt",
+      "size_bytes": 14616,
+      "sha256": "ed49c7934aa31dd141ea02a5345c342af2a2563e8069c3ae08d31ac26c72eb6a"
+    },
+    {
+      "path": "tests/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalDrainageResolverTest.kt",
+      "size_bytes": 11364,
+      "sha256": "e7db40cdddbd3199cf9ef329831d4e65fb0e7834751f7a68ded743ac99333423"
+    },
+    {
+      "path": "tests/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalLakeGraphAssemblyTest.kt",
+      "size_bytes": 1736,
+      "sha256": "0239fbde6e24053f44d15f8eb1cdb82ea7ae4fd1ffca5832ad75043f8089aa75"
+    },
+    {
+      "path": "tests/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalLakeGraphIntegrationTest.kt",
+      "size_bytes": 8443,
+      "sha256": "00a262a0ed4bce14d9fc6276e8c17fe210d05dbf8ad92a4bf94d345f31a55355"
+    },
+    {
+      "path": "tests/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalLakeOrchestrationTest.kt",
+      "size_bytes": 20093,
+      "sha256": "caa38f96c577ff79799a8f593dda8bbf6d3c65e9b994e21598b0a7c8521706de"
+    },
+    {
+      "path": "tests/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalLakeSpillwayFeedbackContractTest.kt",
+      "size_bytes": 21284,
+      "sha256": "898ce77652cf596ed51314d7ea57fc6a27a247f3d3cd3ca5f7c350dd5a1d8340"
+    },
+    {
+      "path": "tests/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalRequestOrderVerificationTest.kt",
+      "size_bytes": 12339,
+      "sha256": "f629d80f5b8cebd92759c1aced4d508ff6f8c4b48aa48771299fec6e26552ee5"
+    },
+    {
+      "path": "tests/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalSourceAllocationTest.kt",
+      "size_bytes": 2461,
+      "sha256": "003d984d102040d8b62a198fafa45942e0d02e8389b5eb22b3389a5bfd29c0c4"
+    },
+    {
+      "path": "tests/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalTerrainGeneratorTest.kt",
+      "size_bytes": 38493,
+      "sha256": "b97089974f82d0fdf3c9e1a98975bc9d8175bd53cc45b3960ac2fccd4dd5b1b9"
+    },
+    {
+      "path": "tests/core/src/test/kotlin/com/dungeonMaster/terrainresearch/RegionalWaterAccountingTest.kt",
+      "size_bytes": 2856,
+      "sha256": "fb2f79ffd75833c2c14cd1657325b2bbcb240851efa1d7b368527b4c61f23d19"
+    },
+    {
+      "path": "tests/core/src/test/kotlin/com/dungeonMaster/terrainresearch/SpatialTerrainContractTest.kt",
+      "size_bytes": 20471,
+      "sha256": "e93296973d275f72e90492fde99aa610564ea1aa682b48ae588e91d49f4d26cf"
+    },
+    {
+      "path": "tests/core/src/test/kotlin/com/dungeonMaster/terrainresearch/SpatialTransferProjectorTest.kt",
+      "size_bytes": 7560,
+      "sha256": "f34bbd610495621d2599a90b502ce02e9fe88552663609a165b2b9575f4048e4"
+    }
+  ]
+}

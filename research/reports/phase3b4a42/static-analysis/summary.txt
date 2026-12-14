@@ -1,0 +1,6 @@
+Commands: :core:detektMain and :core:detekt (also executed as part of root check)
+Core main findings: 92; baseline 126; 34 fewer normalized identities; 0 new.
+Full Core findings: 238; baseline 272; 34 fewer normalized identities; 0 new.
+Other current root-check findings: lwjgl3 4; rendering 7; research 18.
+Root check: FAIL due Detekt.
+Identity key: source file + rule + normalized message/function; complexity and method-length numbers normalized as measurements. No suppressions, thresholds or baselines changed.

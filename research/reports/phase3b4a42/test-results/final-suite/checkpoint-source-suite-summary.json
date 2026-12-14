@@ -1,0 +1,42 @@
+{
+  "source_commit": "939b705",
+  "gradle_distribution": "9.5.1",
+  "java_runtime": "JDK 21 (Eclipse Temurin)",
+  "command": "gradle --offline --continue --no-daemon --console=plain --rerun-tasks :core:test :core:researchTest :rendering:test :lwjgl3:test",
+  "exit_code": 0,
+  "suite_totals": {
+    "core-test": {
+      "xml_files": 39,
+      "tests": 248,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "core-researchTest": {
+      "xml_files": 7,
+      "tests": 86,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "rendering-test": {
+      "xml_files": 6,
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lwjgl3-test": {
+      "xml_files": 8,
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "total_xml_files": 60,
+  "total_tests": 393,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+}

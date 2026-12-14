@@ -1,0 +1,4 @@
+Command: /Users/redcollar/.gradle/wrapper/dists/gradle-9.5.1-bin/iq79hdu3mqx29lgffhp8bfmx/gradle-9.5.1/bin/gradle --offline --no-daemon --console=plain :core:researchTest --tests com.dungeonMaster.terrainresearch.HydrologyStateDifferentialCharacterizationTest --tests com.dungeonMaster.terrainresearch.RegionalLakeDifferentialCharacterizationTest
+Result: exit 0
+Runtime: JDK 21, local Gradle 9.5.1, offline dependencies
+Current source base: 939b705 plus uncommitted decomposition edits at execution

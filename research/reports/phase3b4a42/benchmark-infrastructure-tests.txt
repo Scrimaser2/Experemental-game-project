@@ -1,0 +1,2 @@
+Command: python3 -m unittest discover -s benchmarks/tests -v
+Result: PASS, 26 tests, exit 0.

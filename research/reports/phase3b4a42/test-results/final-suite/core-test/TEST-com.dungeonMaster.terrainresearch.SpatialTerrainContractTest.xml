@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.SpatialTerrainContractTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-11T13:21:11.375Z" hostname="MacBook-Pro.local" time="50.908">
+  <properties/>
+  <testcase name="cache eviction and regeneration preserve deterministic chunk content()" classname="com.dungeonMaster.terrainresearch.SpatialTerrainContractTest" time="10.275"/>
+  <testcase name="region ownership is half open and includes the closed world edge()" classname="com.dungeonMaster.terrainresearch.SpatialTerrainContractTest" time="0.046"/>
+  <testcase name="sample cap rejects oversized grids before coordinate or elevation allocation()" classname="com.dungeonMaster.terrainresearch.SpatialTerrainContractTest" time="0.013"/>
+  <testcase name="experimental chunks reproduce content and share absolute-coordinate edges()" classname="com.dungeonMaster.terrainresearch.SpatialTerrainContractTest" time="34.461"/>
+  <testcase name="chunk identity is stable across content revisions and changes by location()" classname="com.dungeonMaster.terrainresearch.SpatialTerrainContractTest" time="0.013"/>
+  <testcase name="indexed point access does not invoke bulk elevation array copies()" classname="com.dungeonMaster.terrainresearch.SpatialTerrainContractTest" time="5.673"/>
+  <testcase name="canonical coordinates retain positive-side boundaries and partial final chunks()" classname="com.dungeonMaster.terrainresearch.SpatialTerrainContractTest" time="0.107"/>
+  <testcase name="dependency plan includes edge-only region without sample or anchor center()" classname="com.dungeonMaster.terrainresearch.SpatialTerrainContractTest" time="0.028"/>
+  <testcase name="content fingerprint covers coordinates capabilities water geometry and canonical order()" classname="com.dungeonMaster.terrainresearch.SpatialTerrainContractTest" time="0.029"/>
+  <testcase name="snapshot publication detaches mutable materialization buffers()" classname="com.dungeonMaster.terrainresearch.SpatialTerrainContractTest" time="0.014"/>
+  <system-out><![CDATA[SPATIAL_SAMPLING_METRIC spacing_m=250 sample_count=4 generation_ns=1071283375 allocated_bytes=2329458280 primitive_elevation_bytes=64
+SPATIAL_SAMPLING_METRIC spacing_m=25 sample_count=121 generation_ns=1235033125 allocated_bytes=2329492752 primitive_elevation_bytes=1936
+SPATIAL_SAMPLING_METRIC spacing_m=5 sample_count=2601 generation_ns=1945997083 allocated_bytes=2330134088 primitive_elevation_bytes=41616
+SPATIAL_SAMPLING_METRIC spacing_m=1 sample_count=63001 generation_ns=1018301708 allocated_bytes=2338926128 primitive_elevation_bytes=1008016
+SPATIAL_CHUNK_METRICS seed=24301 key=640,1216 source_region=10,19 samples=4 generation_ns=937340834 heap_used_delta_bytes=-27319752 cache=RegionCacheStatistics(requests=78, hits=4, misses=74, generations=74, evictions=72, currentEntries=2, capacity=2, dependencyRegionsGenerated=74, worldInitializationNanos=53001333, conservativeHydrologyNanos=4782736750, graphConstructionNanos=130608667, partitionConstructionNanos=328466166, spatialContractConstructionNanos=35245959, graphIdentityNanos=55913375)
+SPATIAL_POINT_ALLOCATION sample_count=2601 before_bytes=170542368 before_ns=23518375 after_bytes=0 after_ns=432083 before_full_array_copies=5202 after_full_array_copies=0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

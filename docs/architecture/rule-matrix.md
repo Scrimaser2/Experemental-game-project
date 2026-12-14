@@ -58,3 +58,32 @@ The compiled `com.dungeonMaster.geography.regionalstage` scope also contains the
 | Shoreline selection and independent terrain flood remain distinct observations | Runtime contract, not inferred from architecture scanning | Shoreline and bathymetry orchestration tests |
 
 These rules do not qualify physical lake geometry or close the deferred routing performance gate.
+
+## Phase 3B.4a.4.2 global and regional hydrology boundaries
+
+The final `architectureCheck` run at source revision `3a353d3` scanned 130 core main+research source files and 827 compiled classes. The automatic `jdeps` scopes were nonempty and discovered new classes without a per-class allowlist:
+
+| Compiled scope | Classes | Enforced boundary |
+|---|---:|---|
+| `spatial` | 74 | No renderer, platform, or research dependencies |
+| `streaming` | 36 | No renderer/platform/research dependencies |
+| `regionalProvider` | 2 | No renderer/platform/research dependencies |
+| `canonicalTerrain` | 21 | No desktop renderer dependencies |
+| `globalHydrology` (`com.dungeonMaster.generation`) | 68 | No geography, renderer, platform, graphics-framework or research dependencies |
+| `geography` (`com.dungeonMaster.geography`) | 394 | No renderer, platform, graphics-framework or research dependencies |
+| `regionalGeneration` (`com.dungeonMaster.geography.regionalstage`) | 121 | No renderer/platform/research dependencies or direct dependency on `RegionalTerrainGenerator` |
+
+The task reports successful module direction, core graphics isolation, root layout and all compiled-scope rules. The two new negative fixtures deliberately compile global generation → `EffectiveHydrologyGraphV1` and geography → research exporter references; both are detected. Existing fixtures still detect regional generation → research, mutable routing workspace publication, orchestration dependencies and a forbidden logical cycle. The renderer gate separately detects its GPU Mesh and cycle fixtures.
+
+| Hydrology boundary | Enforcement | Evidence / remaining limit |
+|---|---|---|
+| Global hydrology cannot depend on geography, platform or research | `globalHydrology` compiled `jdeps` scope | Scope scan and forbidden geography negative fixture passed |
+| Geography cannot depend on rendering, platform or research | `geography` compiled `jdeps` scope | Scope scan and forbidden research negative fixture passed |
+| Regional stage classes are automatically included | `regionalGeneration` compiled scope | 121 classes discovered, including the new drainage/evidence components |
+| Routing result publication cannot retain the mutable route workspace | Existing regional publication boundary plus compiled negative fixture | Workspace fixture detected; regional retained snapshot test passed |
+| Independent graph validator does not use a solver workspace | Source ownership boundary and code review | No dedicated validator-workspace negative fixture; not inferred from generic geography scope |
+| Effective graph construction does not depend on partition orchestration | Source dependency review | Not a dedicated intra-geography bytecode rule; remains a Phase 3B.4a.5 architecture gap |
+| Deterministic kernels exclude clock/random/global mutable inputs | Not enforced by this gate | Existing deterministic tests are not a static dependency rule |
+| Headless production execution has an isolated process/classpath proof | Not executed as a separate task | Ordinary JVM tests ran; ARCH-024 remains NOT_RUN |
+
+The prior ARCH-001..025 matrix remains 8 PASS, 13 PARTIAL, 3 NOT_ENFORCED and 1 NOT_RUN for its separately scoped rules. These new component scopes and fixtures strengthen hydrology dependency enforcement, but do not close every repository architecture gap. The gate passes at this revision; repository-wide Detekt/check still fails on inherited findings.
