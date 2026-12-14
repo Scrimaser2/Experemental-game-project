@@ -1,6 +1,5 @@
 package com.dungeonMaster.geography.regionalstage
 
-import com.dungeonMaster.geography.AdaptiveRegionalRefinement
 import com.dungeonMaster.geography.RegionalDrainageResolver
 import com.dungeonMaster.geography.RegionalDrainageResult
 import com.dungeonMaster.geography.RefinedCellId

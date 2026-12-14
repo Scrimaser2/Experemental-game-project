@@ -1,6 +1,7 @@
 package com.dungeonMaster.terrainresearch
 
 import com.dungeonMaster.geography.*
+import com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator
 import com.dungeonMaster.spatial.*
 import com.dungeonMaster.runtime.terrain.*
 import com.dungeonMaster.runtime.streaming.*
@@ -545,7 +546,7 @@ object Phase3A4bRuntimeBenchmark {
             "process_cpu_time_supported" to (osBean?.processCpuTime?.let { it >= 0 } ?: false).toString(),
             "jvm_input_arguments" to runtime.inputArguments.joinToString(" "),
             "benchmark_class_location" to (Phase3A4bRuntimeBenchmark::class.java.protectionDomain.codeSource?.location?.toString() ?: "unavailable"),
-            "regional_generator_class_sha256" to classSha256("com/dungeonMaster/geography/RegionalTerrainGenerator.class"),
+            "regional_generator_class_sha256" to classSha256("com/dungeonMaster/geography/regionalstage/RegionalTerrainGenerator.class"),
             "routing_workspace_class_sha256" to classSha256("com/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace.class"),
             "harness_sha256" to (System.getProperty("terrain.benchmark.harnessSha256")
                 ?: File("core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bRuntimeBenchmark.kt")

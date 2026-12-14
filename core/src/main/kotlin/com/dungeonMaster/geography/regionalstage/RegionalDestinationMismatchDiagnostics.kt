@@ -1,6 +1,6 @@
-package com.dungeonMaster.geography
+package com.dungeonMaster.geography.regionalstage
 
-import com.dungeonMaster.geography.regionalstage.RegionalRoutingResult
+import com.dungeonMaster.geography.*
 import com.dungeonMaster.generation.GeneratedWorld
 
 /** Produces the first deterministic child-to-parent destination mismatch trace. */

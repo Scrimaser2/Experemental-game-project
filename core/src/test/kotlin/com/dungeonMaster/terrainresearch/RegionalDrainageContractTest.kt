@@ -208,6 +208,7 @@ class RegionalDrainageContractTest {
         val nodeResidual = retained.nodeResidualM3PerYear.copyOf()
         val residual = retained.regionalResidualM3PerYear
         val maximumConditioning = retained.maximumConditioningM
+        val riverCellsBefore = retained.riverCells.toSet()
         val before = fingerprint(retained)
 
         elevation[0] = 99.0
@@ -223,5 +224,12 @@ class RegionalDrainageContractTest {
         assertEquals(residual, retained.regionalResidualM3PerYear)
         assertEquals(maximumConditioning, retained.maximumConditioningM)
         assertEquals(setOf(2), retained.terminalCells)
+        // RD22: status/message/river identities are re-read from the retained partial
+        // publication after caller-buffer mutation and subsequent requests, not only
+        // captured before them (the fingerprint above covers the same fields jointly).
+        assertEquals("UNSATISFIED_CONSTRAINTS", retained.status)
+        assertTrue(retained.message != null && retained.message!!.isNotBlank())
+        assertEquals(setOf(2), retained.terminalCells)
+        assertEquals(riverCellsBefore, retained.riverCells)
     }
 }

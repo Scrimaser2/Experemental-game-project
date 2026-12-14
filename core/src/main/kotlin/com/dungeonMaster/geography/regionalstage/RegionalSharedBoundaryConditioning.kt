@@ -1,6 +1,6 @@
-package com.dungeonMaster.geography
+package com.dungeonMaster.geography.regionalstage
 
-import com.dungeonMaster.geography.regionalstage.RegionalRoutingResult
+import com.dungeonMaster.geography.*
 
 /** Applies the shared crossing elevation constraint to the published child drainage profile. */
 internal object RegionalSharedBoundaryConditioning {

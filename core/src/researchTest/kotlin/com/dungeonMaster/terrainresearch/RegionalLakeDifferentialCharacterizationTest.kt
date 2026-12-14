@@ -5,6 +5,7 @@ import com.dungeonMaster.generation.HydrologyConfig
 import com.dungeonMaster.generation.WorldModelGenerator
 import com.dungeonMaster.generation.WorldSeed
 import com.dungeonMaster.geography.*
+import com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test

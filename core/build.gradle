@@ -96,7 +96,7 @@ tasks.register('spatialStreamingArchitectureCheck') {
       canonicalTerrain: ~/^(com\.dungeonMaster\.(rendering|lwjgl3)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
       globalHydrology: ~/^(com\.dungeonMaster\.(geography|rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
       geography: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
-      regionalGeneration: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.dungeonMaster\.geography\.RegionalTerrainGenerator$|com\.badlogic\.gdx\.|org\.lwjgl\.)/
+      regionalGeneration: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.dungeonMaster\.geography\.regionalstage\.RegionalTerrainGenerator$|com\.badlogic\.gdx\.|org\.lwjgl\.)/
     ]
     def violations = []
     analyzed.each { label, files ->
@@ -107,7 +107,14 @@ tasks.register('spatialStreamingArchitectureCheck') {
       if (process.waitFor() != 0) throw new GradleException("ARCH-SPATIAL jdeps failed for ${label}: ${output}")
       output.readLines().each { line ->
         def matcher = line =~ /^\s*([^\s]+)\s+->\s+([^\s]+)\s+.*$/
-        if (matcher.matches() && matcher[0][2] ==~ forbiddenByScope[label])
+        // RegionalTerrainGenerator now lives in the regionalstage package as the
+        // orchestration owner; its own generated inner/lambda classes legitimately
+        // reference the enclosing object. Every other regionalstage source still
+        // must not depend on it (negative fixture below proves detection).
+        def orchestratorSelf = label == 'regionalGeneration' &&
+            (matcher.matches() && (matcher[0][1] == 'com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator' ||
+                matcher[0][1].startsWith('com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator$')))
+        if (matcher.matches() && !orchestratorSelf && matcher[0][2] ==~ forbiddenByScope[label])
           violations << "${label}: ${matcher[0][1]} -> ${matcher[0][2]}"
       }
     }
@@ -187,7 +194,7 @@ public final class ForbiddenSnapshotWorkspaceFixture {
     def generatorFixtureSource = new File(fixtureRoot, 'src/com/dungeonMaster/geography/regionalstage/fixture/ForbiddenGeneratorFixture.java')
     generatorFixtureSource.text = '''package com.dungeonMaster.geography.regionalstage.fixture;
 public final class ForbiddenGeneratorFixture {
-  public com.dungeonMaster.geography.RegionalTerrainGenerator generator;
+  public com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator generator;
 }
 '''
     def generatorCompileResult = compiler.run(null, null, null, '-classpath', sourceSets.main.runtimeClasspath.asPath,
@@ -198,7 +205,7 @@ public final class ForbiddenGeneratorFixture {
         '--class-path', sourceSets.main.runtimeClasspath.asPath, generatorFixtureClass.absolutePath]).redirectErrorStream(true).start()
     def generatorFixtureOutput = generatorFixtureProcess.inputStream.getText('UTF-8')
     if (generatorFixtureProcess.waitFor() != 0) throw new GradleException("ARCH-SPATIAL RegionalTerrainGenerator fixture analysis failed: ${generatorFixtureOutput}")
-    if (!generatorFixtureOutput.readLines().any { it.contains(' -> com.dungeonMaster.geography.RegionalTerrainGenerator ') })
+    if (!generatorFixtureOutput.readLines().any { it.contains(' -> com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator ') })
       throw new GradleException("ARCH-SPATIAL RegionalTerrainGenerator negative fixture was not detected: ${generatorFixtureOutput}")
     println 'ARCH-SPATIAL regionalGeneration: orchestration dependency negative fixture detected.'
 
@@ -404,8 +411,251 @@ tasks.register('headlessRuntimeQualification', JavaExec) {
   mainClass = 'com.dungeonMaster.headless.HeadlessRuntimeQualification'
   workingDir = rootProject.projectDir
   maxHeapSize = '2g'
+  doLast {
+    // Negative controls run the same launcher in separate JVMs: a deliberately wrong
+    // pinned fingerprint and a classpath carrying a synthetic graphics JAR entry must
+    // both fail. The normal process above never sets the override property.
+    def javaExecutable = new File(System.getProperty('java.home'), 'bin/java').absolutePath
+    def runtimeClasspath = sourceSets.headlessTest.runtimeClasspath.asPath
+    def runLauncher = { List<String> jvmArgs, String classpath ->
+      def process = new ProcessBuilder([javaExecutable, '-Xmx2g'] + jvmArgs +
+          ['-cp', classpath, 'com.dungeonMaster.headless.HeadlessRuntimeQualification'])
+          .redirectErrorStream(true).directory(rootProject.projectDir).start()
+      def output = process.inputStream.getText('UTF-8')
+      return [exit: process.waitFor(), output: output]
+    }
+    def wrongFingerprint = runLauncher(['-Dheadless.expectedFingerprint=' + '0' * 64], runtimeClasspath)
+    if (wrongFingerprint.exit == 0 || !wrongFingerprint.output.contains('ARCH-024 headless fingerprint mismatch'))
+      throw new GradleException("ARCH-024 wrong-fingerprint negative control was not detected:\n${wrongFingerprint.output}")
+    println 'ARCH-024: wrong pinned fingerprint negative control detected.'
+
+    def fakeGraphicsJar = layout.buildDirectory.file('tmp/headless-negative/fake-graphics.jar').get().asFile
+    fakeGraphicsJar.parentFile.mkdirs()
+    new java.util.zip.ZipOutputStream(new FileOutputStream(fakeGraphicsJar)).withCloseable { zip ->
+      zip.putNextEntry(new java.util.zip.ZipEntry('org/lwjgl/FakeGraphicsEntry.class'))
+      zip.write(new byte[8])
+      zip.closeEntry()
+    }
+    def polluted = runLauncher([], runtimeClasspath + File.pathSeparator + fakeGraphicsJar.absolutePath)
+    if (polluted.exit == 0 || !polluted.output.contains('ARCH-024 graphics or research infrastructure'))
+      throw new GradleException("ARCH-024 polluted-classpath negative control was not detected:\n${polluted.output}")
+    println 'ARCH-024: forbidden graphics classpath-entry negative control detected.'
+  }
 }
 check.dependsOn tasks.named('headlessRuntimeQualification')
+
+// ARCH-001/010: permanent logical package graph gate. The analyzer itself lives in
+// tools/architecture/package_graph.py (separately unit-tested); this task only
+// orchestrates jdeps extraction over freshly compiled production classes, runs the
+// analyzer unit tests and compiled fixture scenarios through the same analyzer, and
+// fails on forbidden SCCs, direction violations, unclassified packages or scope errors.
+tasks.register('logicalDependencyArchitectureCheck') {
+  group = 'verification'
+  description = 'ARCH-001/010: analyzes the compiled Core production package graph for cycles and forbidden directions.'
+  dependsOn tasks.named('classes')
+  doLast {
+    def analyzerScript = rootProject.file('tools/architecture/package_graph.py').absolutePath
+    def productionPolicy = rootProject.file('tools/architecture/policy.json')
+    def jdeps = new File(System.getProperty('java.home'), 'bin/jdeps').absolutePath
+    def reportDir = layout.buildDirectory.dir('reports/logical-dependency').get().asFile
+    def fixtureRoot = layout.buildDirectory.dir('tmp/logical-dependency-fixtures').get().asFile
+    reportDir.mkdirs(); fixtureRoot.mkdirs()
+    def runProcess = { List<String> command ->
+      def process = new ProcessBuilder(command).redirectErrorStream(true)
+          .directory(rootProject.projectDir).start()
+      def output = process.inputStream.getText('UTF-8')
+      return [exit: process.waitFor(), output: output]
+    }
+    def runAnalyzer = { File jdepsFile, File inventoryFile, File policyFile, File outDir ->
+      runProcess(['python3', analyzerScript, '--jdeps', jdepsFile.absolutePath,
+          '--inventory', inventoryFile.absolutePath, '--policy', policyFile.absolutePath,
+          '--out-dir', outDir.absolutePath])
+    }
+    def inventoryFor = { File classesDir ->
+      fileTree(classesDir) { include '**/*.class' }.files.sort { it.absolutePath }.collect { classFile ->
+        def relative = classesDir.toPath().relativize(classFile.toPath()).toString().replace(File.separatorChar, '/' as char)
+        def fqcn = relative.substring(0, relative.length() - '.class'.length()).replace('/', '.')
+        def pkg = fqcn.contains('.') ? fqcn.substring(0, fqcn.lastIndexOf('.')) : ''
+        "${fqcn} ${pkg}"
+      }
+    }
+    def runJdeps = { List<File> classFiles, String classpath, File outFile ->
+      def command = [jdeps, '--multi-release', 'base', '-verbose:class', '-filter:none', '--class-path', classpath] +
+          classFiles.collect { it.absolutePath }
+      def result = runProcess(command)
+      if (result.exit != 0) throw new GradleException("logicalDependencyArchitectureCheck jdeps failed: ${result.output}")
+      outFile.text = result.output
+      outFile
+    }
+    def compiler = javax.tools.ToolProvider.systemJavaCompiler
+    if (compiler == null) throw new GradleException('logicalDependencyArchitectureCheck fixtures require a JDK compiler')
+    def compileFixture = { String scenario, Map<String, String> sources, String classpath ->
+      def dir = new File(fixtureRoot, scenario)
+      def srcDir = new File(dir, 'src'); def classesDir = new File(dir, 'classes')
+      srcDir.mkdirs(); classesDir.mkdirs()
+      def sourceFiles = sources.collect { relative, text ->
+        def sourceFile = new File(srcDir, relative); sourceFile.parentFile.mkdirs(); sourceFile.text = text; sourceFile
+      }
+      def compileResult = compiler.run(null, null, null, '-classpath', classpath, '-d', classesDir.absolutePath,
+          *sourceFiles.collect { it.absolutePath })
+      if (compileResult != 0) throw new GradleException("logicalDependencyArchitectureCheck fixture ${scenario} did not compile: ${compileResult}")
+      classesDir
+    }
+    def fixturePolicy = { String name, List<String> packages, List<Map> forbidden = [] ->
+      def file = new File(fixtureRoot, "${name}-policy.json")
+      def packagesMap = packages.collectEntries { [(it): it] }
+      file.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(
+          [packages: packagesMap, required_packages: packages, forbidden_logical_edges: forbidden]))
+      file
+    }
+    def expectFixture = { String scenario, boolean condition, String detail ->
+      if (!condition) throw new GradleException("logicalDependencyArchitectureCheck fixture ${scenario} failed: ${detail}")
+      println "logicalDependencyArchitectureCheck fixture ${scenario}: OK"
+    }
+    def analyzeFixture = { String scenario, Map<String, String> sources, List<String> packages,
+                           List<Map> forbidden = [], String classpath = sourceSets.main.runtimeClasspath.asPath ->
+      def classesDir = compileFixture(scenario, sources, classpath)
+      def invFile = new File(fixtureRoot, "${scenario}-inventory.txt")
+      invFile.text = inventoryFor(classesDir).join('\n') + '\n'
+      def jdepsFile = runJdeps(fileTree(classesDir) { include '**/*.class' }.files.sort { it.absolutePath },
+          classpath, new File(fixtureRoot, "${scenario}-jdeps.txt"))
+      def outDir = new File(fixtureRoot, "${scenario}-out")
+      def result = runAnalyzer(jdepsFile, invFile, fixturePolicy(scenario, packages, forbidden), outDir)
+      return [result: result, outDir: outDir, classesDir: classesDir]
+    }
+
+    // Pure graph-algorithm unit tests for the analyzer itself.
+    def unitResult = runProcess(['python3', '-m', 'unittest', 'discover', '-s', 'tools/architecture/tests'])
+    if (unitResult.exit != 0)
+      throw new GradleException("logicalDependencyArchitectureCheck analyzer unit tests failed:\n${unitResult.output}")
+    println 'logicalDependencyArchitectureCheck: analyzer unit tests passed.'
+
+    def a = analyzeFixture('acyclic', [
+        'fixa/A.java': 'package fixa; public final class A { public fixb.B b; }',
+        'fixb/B.java': 'package fixb; public final class B { public fixc.C c; }',
+        'fixc/C.java': 'package fixc; public final class C { }'], ['fixa', 'fixb', 'fixc'])
+    expectFixture('acyclic', a.result.exit == 0, a.result.output)
+
+    def two = analyzeFixture('two-cycle', [
+        'fixa/A.java': 'package fixa; public final class A { public fixb.B b; }',
+        'fixb/B.java': 'package fixb; public final class B { public fixa.A a; }'], ['fixa', 'fixb'])
+    expectFixture('two-cycle', two.result.exit != 0 && two.result.output.contains('fixa -> fixb -> fixa'), two.result.output)
+
+    def three = analyzeFixture('three-cycle', [
+        'fixa/A.java': 'package fixa; public final class A { public fixb.B b; }',
+        'fixb/B.java': 'package fixb; public final class B { public fixc.C c; }',
+        'fixc/C.java': 'package fixc; public final class C { public fixa.A a; }'], ['fixa', 'fixb', 'fixc'])
+    expectFixture('three-cycle', three.result.exit != 0 && three.result.output.contains('fixa -> fixb -> fixc -> fixa'), three.result.output)
+
+    def diamond = analyzeFixture('diamond', [
+        'fixa/A.java': 'package fixa; public final class A { public fixb.B b; public fixc.C c; }',
+        'fixb/B.java': 'package fixb; public final class B { public fixd.D d; }',
+        'fixc/C.java': 'package fixc; public final class C { public fixd.D d; }',
+        'fixd/D.java': 'package fixd; public final class D { }',
+        'fixx/X.java': 'package fixx; public final class X { }'], ['fixa', 'fixb', 'fixc', 'fixd', 'fixx'])
+    expectFixture('diamond', diamond.result.exit == 0, diamond.result.output)
+
+    def tail = analyzeFixture('cycle-with-tails', [
+        'fixhead/H.java': 'package fixhead; public final class H { public fixa.A a; }',
+        'fixa/A.java': 'package fixa; public final class A { public fixb.B b; }',
+        'fixb/B.java': 'package fixb; public final class B { public fixa.A a; public fixtail.T t; }',
+        'fixtail/T.java': 'package fixtail; public final class T { }'], ['fixhead', 'fixa', 'fixb', 'fixtail'])
+    def tailGraph = new groovy.json.JsonSlurper().parse(new File(tail.outDir, 'package-graph.json'))
+    expectFixture('cycle-with-tails', tail.result.exit != 0 && tailGraph.sccs.size() == 1 &&
+        tailGraph.sccs[0].packages == ['fixa', 'fixb'], tail.result.output)
+
+    def samePkg = analyzeFixture('same-package', [
+        'fixa/A.java': 'package fixa; public final class A { public B b; }',
+        'fixa/B.java': 'package fixa; public final class B { public A a; }'], ['fixa'])
+    expectFixture('same-package', samePkg.result.exit == 0, samePkg.result.output)
+
+    def multi = analyzeFixture('multiple-sccs', [
+        'fixa/A.java': 'package fixa; public final class A { public fixb.B b; }',
+        'fixb/B.java': 'package fixb; public final class B { public fixa.A a; }',
+        'fixc/C.java': 'package fixc; public final class C { public fixd.D d; }',
+        'fixd/D.java': 'package fixd; public final class D { public fixc.C c; }'], ['fixa', 'fixb', 'fixc', 'fixd'])
+    def multiGraph = new groovy.json.JsonSlurper().parse(new File(multi.outDir, 'package-graph.json'))
+    expectFixture('multiple-sccs', multi.result.exit != 0 && multiGraph.sccs.size() == 2 &&
+        multiGraph.sccs[0].packages == ['fixa', 'fixb'] && multiGraph.sccs[1].packages == ['fixc', 'fixd'], multi.result.output)
+
+    def contract = analyzeFixture('lower-contract', [
+        'fixcontract/C.java': 'package fixcontract; public final class C { }',
+        'fixu1/U.java': 'package fixu1; public final class U { public fixcontract.C c; }',
+        'fixu2/U.java': 'package fixu2; public final class U { public fixcontract.C c; }'], ['fixcontract', 'fixu1', 'fixu2'])
+    expectFixture('lower-contract', contract.result.exit == 0, contract.result.output)
+
+    def nested = analyzeFixture('nested-class', [
+        'fixa/Outer.java': 'package fixa; public final class Outer { public static final class Inner { public fixb.B b; } }',
+        'fixb/B.java': 'package fixb; public final class B { public fixa.Outer a; }'], ['fixa', 'fixb'])
+    def nestedJdeps = new File(fixtureRoot, 'nested-class-jdeps.txt').text
+    expectFixture('nested-class', nested.result.exit != 0 &&
+        nestedJdeps.contains('Outer$Inner') && new File(nested.outDir, 'violations.json').text.contains('package-cycle'), nested.result.output)
+
+    // Empty scope and unresolved internal class must fail explicitly, never pass green.
+    def emptyInv = new File(fixtureRoot, 'empty-inventory.txt'); emptyInv.text = ''
+    def emptyJdeps = new File(fixtureRoot, 'empty-jdeps.txt'); emptyJdeps.text = ''
+    def emptyOut = new File(fixtureRoot, 'empty-out')
+    def emptyResult = runAnalyzer(emptyJdeps, emptyInv, fixturePolicy('empty', ['fixa']), emptyOut)
+    expectFixture('empty-scope', emptyResult.exit != 0 &&
+        new File(emptyOut, 'violations.json').text.contains('empty-scope'), emptyResult.output)
+
+    def unresolved = analyzeFixture('unresolved-internal', [
+        'fixa/A.java': 'package fixa; public final class A { public com.dungeonMaster.geography.EffectiveHydrologyGraphV1 g; }'], ['fixa'])
+    expectFixture('unresolved-internal', unresolved.result.exit != 0 &&
+        new File(unresolved.outDir, 'violations.json').text.contains('unresolved-internal'), unresolved.result.output)
+
+    // Production-policy fixtures: a newly added (unlisted) class in a known package that
+    // creates a forbidden edge is discovered from the compiled inventory, not a class list.
+    def productionFiles = sourceSets.main.output.classesDirs.files.collectMany { dir ->
+      inventoryFor(dir)
+    }.unique().sort()
+    if (productionFiles.isEmpty()) throw new GradleException('logicalDependencyArchitectureCheck production scope is empty')
+    def productionAnalyze = { String scenario, Map<String, String> sources ->
+      def classesDir = compileFixture(scenario, sources, sourceSets.main.runtimeClasspath.asPath)
+      def invLines = new ArrayList<>(productionFiles)
+      inventoryFor(classesDir).each { invLines.add(it) }
+      def invFile = new File(fixtureRoot, "${scenario}-inventory.txt"); invFile.text = invLines.join('\n') + '\n'
+      def jdepsFile = runJdeps(fileTree(classesDir) { include '**/*.class' }.files.sort { it.absolutePath },
+          sourceSets.main.runtimeClasspath.asPath, new File(fixtureRoot, "${scenario}-jdeps.txt"))
+      def outDir = new File(fixtureRoot, "${scenario}-out")
+      return [result: runAnalyzer(jdepsFile, invFile, productionPolicy, outDir), outDir: outDir]
+    }
+    def genForbidden = productionAnalyze('production-generation-forbidden', [
+        'com/dungeonMaster/generation/FixtureForbiddenGenerationEdge.java':
+          'package com.dungeonMaster.generation; public final class FixtureForbiddenGenerationEdge { public com.dungeonMaster.geography.EffectiveHydrologyGraphV1 g; }'])
+    expectFixture('production-generation-forbidden', genForbidden.result.exit != 0 &&
+        new File(genForbidden.outDir, 'violations.json').text.contains('forbidden-logical-dependency'), genForbidden.result.output)
+
+    def geoForbidden = productionAnalyze('production-geography-forbidden', [
+        'com/dungeonMaster/geography/FixtureForbiddenGeographyEdge.java':
+          'package com.dungeonMaster.geography; public final class FixtureForbiddenGeographyEdge { public com.dungeonMaster.geography.regionalstage.RegionalRoutingResult r; }'])
+    expectFixture('production-geography-forbidden', geoForbidden.result.exit != 0 &&
+        new File(geoForbidden.outDir, 'violations.json').text.contains('forbidden-logical-dependency'), geoForbidden.result.output)
+
+    def unlisted = productionAnalyze('production-unlisted-package', [
+        'com/dungeonMaster/unlistedfixture/F.java':
+          'package com.dungeonMaster.unlistedfixture; public final class F { public com.dungeonMaster.generation.GeneratedWorld w; }'])
+    expectFixture('production-unlisted-package', unlisted.result.exit != 0 &&
+        new File(unlisted.outDir, 'violations.json').text.contains('unclassified-package'), unlisted.result.output)
+
+    // Production graph over all freshly compiled Core main classes.
+    def inventoryFile = new File(reportDir, 'class-inventory.txt')
+    inventoryFile.text = productionFiles.join('\n') + '\n'
+    def allClassFiles = sourceSets.main.output.classesDirs.files.collectMany { dir ->
+      fileTree(dir) { include '**/*.class' }.files
+    }.unique().sort { it.absolutePath }
+    if (allClassFiles.isEmpty()) throw new GradleException('logicalDependencyArchitectureCheck compiled scope is empty')
+    def jdepsFile = runJdeps(allClassFiles, sourceSets.main.runtimeClasspath.asPath, new File(reportDir, 'jdeps-core-main.txt'))
+    def productionResult = runAnalyzer(jdepsFile, inventoryFile, productionPolicy, reportDir)
+    if (productionResult.exit != 0) {
+      def tailLines = productionResult.output.readLines().take(40).join('\n')
+      throw new GradleException("logicalDependencyArchitectureCheck production graph violations (full report: ${reportDir}):\n${tailLines}")
+    }
+    println "logicalDependencyArchitectureCheck: ${allClassFiles.size()} compiled production classes analyzed; no package SCCs or forbidden directions."
+    println "logicalDependencyArchitectureCheck: unit tests and compiled fixtures passed (acyclic, 2-/3-cycles, diamond, tails, same-package, multiple SCCs, lower contract, nested class, empty/unresolved scope, production forbidden edges, unlisted package)."
+  }
+}
+check.dependsOn tasks.named('logicalDependencyArchitectureCheck')
 
 def researchRunners = [
   terrainResearch: 'com.dungeonMaster.terrainresearch.TerrainResearch',

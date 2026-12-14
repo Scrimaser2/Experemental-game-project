@@ -1,7 +1,6 @@
-package com.dungeonMaster.geography
+package com.dungeonMaster.geography.regionalstage
 
-import com.dungeonMaster.geography.regionalstage.RegionalPreparedBoundary
-import com.dungeonMaster.geography.regionalstage.RegionalRoutingResult
+import com.dungeonMaster.geography.*
 
 /** Publishes final physical transfer ports from the selected, repaired routing state. */
 internal object RegionalPhysicalPortPublication {

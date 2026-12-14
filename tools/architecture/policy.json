@@ -1,0 +1,57 @@
+{
+  "packages": {
+    "com.dungeonMaster.generation": "generation",
+    "com.dungeonMaster.geography": "geography",
+    "com.dungeonMaster.geography.regionalstage": "regional.stage",
+    "com.dungeonMaster.runtime.streaming": "runtime.streaming",
+    "com.dungeonMaster.runtime.terrain": "runtime.terrain",
+    "com.dungeonMaster.spatial": "spatial",
+    "com.dungeonMaster.terrain": "terrain",
+    "com.dungeonMaster.terrainresearch": "terrainresearch"
+  },
+  "class_overrides": {
+    "com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator": "regional.orchestration"
+  },
+  "class_prefix_overrides": {
+    "com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator": "regional.orchestration"
+  },
+  "required_packages": [
+    "com.dungeonMaster.generation",
+    "com.dungeonMaster.geography",
+    "com.dungeonMaster.geography.regionalstage",
+    "com.dungeonMaster.runtime.streaming",
+    "com.dungeonMaster.runtime.terrain",
+    "com.dungeonMaster.spatial",
+    "com.dungeonMaster.terrain",
+    "com.dungeonMaster.terrainresearch"
+  ],
+  "forbidden_logical_edges": [
+    {"from": "generation", "to": "geography", "rule": "ARCH-010", "reason": "global generation must not depend on geography contracts"},
+    {"from": "generation", "to": "regional.stage", "rule": "ARCH-010", "reason": "global generation must not depend on regional stages"},
+    {"from": "generation", "to": "regional.orchestration", "rule": "ARCH-010", "reason": "global generation must not depend on regional orchestration"},
+    {"from": "generation", "to": "terrainresearch", "rule": "ARCH-010", "reason": "global generation must not depend on research infrastructure"},
+    {"from": "geography", "to": "regional.stage", "rule": "ARCH-010", "reason": "geography contracts/kernels are lower than regional stages and must not depend upward on them"},
+    {"from": "geography", "to": "regional.orchestration", "rule": "ARCH-010", "reason": "geography contracts/kernels must not depend on regional orchestration"},
+    {"from": "geography", "to": "terrainresearch", "rule": "ARCH-010", "reason": "geography production code must not depend on research infrastructure"},
+    {"from": "regional.stage", "to": "regional.orchestration", "rule": "ARCH-010", "reason": "regional stages must not depend on RegionalTerrainGenerator orchestration"},
+    {"from": "regional.stage", "to": "terrainresearch", "rule": "ARCH-010", "reason": "regional stages must not depend on research infrastructure"},
+    {"from": "regional.orchestration", "to": "terrainresearch", "rule": "ARCH-010", "reason": "regional orchestration must not depend on research infrastructure"},
+    {"from": "spatial", "to": "regional.stage", "rule": "ARCH-010", "reason": "spatial infrastructure is lower than regional stages"},
+    {"from": "spatial", "to": "regional.orchestration", "rule": "ARCH-010", "reason": "spatial infrastructure is lower than regional orchestration"},
+    {"from": "terrain", "to": "regional.stage", "rule": "ARCH-010", "reason": "canonical terrain is lower than regional stages"},
+    {"from": "terrain", "to": "regional.orchestration", "rule": "ARCH-010", "reason": "canonical terrain is lower than regional orchestration"},
+    {"from": "runtime.streaming", "to": "regional.stage", "rule": "ARCH-010", "reason": "streaming transport is lower than regional stages"},
+    {"from": "runtime.streaming", "to": "regional.orchestration", "rule": "ARCH-010", "reason": "streaming transport is lower than regional orchestration"}
+  ],
+  "forbidden_class_edges": [
+    {
+      "to_class": "com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace",
+      "from_classes": [
+        "com.dungeonMaster.geography.regionalstage.RegionalRoutingResult",
+        "com.dungeonMaster.geography.regionalstage.RegionalSnapshotAssembler"
+      ],
+      "rule": "ARCH-010",
+      "reason": "published routing result/snapshot assembly must not retain or depend on the mutable routing workspace"
+    }
+  ]
+}

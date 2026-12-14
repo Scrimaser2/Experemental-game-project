@@ -5,6 +5,7 @@ import com.dungeonMaster.generation.HydrologyConfig
 import com.dungeonMaster.generation.WorldModelGenerator
 import com.dungeonMaster.generation.WorldSeed
 import com.dungeonMaster.geography.*
+import com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Assertions.assertThrows
@@ -266,7 +267,11 @@ class RegionalPartitionContractTest {
         fun materializeAll(order: List<RegionId>): Map<RegionId, RegionalHydrologyContract> =
             order.associateWith { partitionA.contract(it, graphA, original, conditioned, inventoryA) }
 
-        val sharedBefore = sharedContractFingerprint(SpatialTransferProjector.project(partitionA))
+        // RP24: retain one actual shared-contract map and pass that same instance into
+        // regional generation below; reprojection is asserted separately at the end.
+        val retainedShared = SpatialTransferProjector.project(partitionA)
+        val sharedBefore = sharedContractFingerprint(retainedShared)
+        val partitionBefore = partitionInventoryFingerprint(partitionA)
         val canonical = materializeAll(regionsA)
         val canonicalFingerprints = canonical.mapValues { contractFingerprint(it.value) }
         assertEquals(canonical, materializeAll(regionsA))
@@ -283,7 +288,7 @@ class RegionalPartitionContractTest {
         val bounds = partitionA.ownership.bounds.first()
         val generated = RegionalTerrainGenerator.generate(
             worldA, bounds, 16_000.0, 250, graphA, partitionA, inventoryA,
-            precomputedSpatialContracts = SpatialTransferProjector.project(partitionA)
+            precomputedSpatialContracts = retainedShared
         )
         assertEquals(bounds.id, generated.region)
 
@@ -300,9 +305,68 @@ class RegionalPartitionContractTest {
         }
         assertNotEquals(partitionA.canonicalHash, partitionB.canonicalHash)
 
-        // Retained partition A and its contracts are unchanged after B work.
+        // Retained partition A and its contracts are unchanged after B work. The first
+        // assertion reads the retained canonical instances themselves; rematerialization
+        // equality is a separate property asserted here again for completeness.
+        assertEquals(canonicalFingerprints, canonical.mapValues { contractFingerprint(it.value) })
         assertEquals(canonicalFingerprints, materializeAll(regionsA).mapValues { contractFingerprint(it.value) })
+        assertEquals(partitionBefore, partitionInventoryFingerprint(partitionA))
+        assertEquals(sharedBefore, sharedContractFingerprint(retainedShared))
         assertEquals(sharedBefore, sharedContractFingerprint(SpatialTransferProjector.project(partitionA)))
+    }
+
+
+    /** Complete retained-state inventory of a partition: ownership, bounds, transfers,
+     * crossings, lake accounting, ledgers, residuals and mandatory identities. */
+    private fun partitionInventoryFingerprint(partition: RegionalPartitionResult): String {
+        fun bits(value: Double): Long = java.lang.Double.doubleToRawLongBits(value)
+        fun digest(payload: String): String =
+            java.security.MessageDigest.getInstance("SHA-256").digest(payload.toByteArray())
+                .joinToString("") { "%02x".format(it) }
+        return digest(buildString {
+            append("seed:").append(partition.seed).append('\n')
+            append("hash:").append(partition.canonicalHash).append('\n')
+            append("millis:").append(bits(partition.partitionMillis)).append('\n')
+            append("raster:").append(partition.ownership.rasterSize).append('\n')
+            partition.ownership.byCell.forEachIndexed { cell, region ->
+                append("owner:").append(cell).append(':').append(region).append('\n')
+            }
+            partition.ownership.bounds.forEach { bound ->
+                append("bounds:").append(bound.id).append(':').append(bits(bound.minX))
+                    .append(':').append(bits(bound.minY)).append(':').append(bits(bound.maxX))
+                    .append(':').append(bits(bound.maxY)).append('\n')
+            }
+            partition.physicalTransfers.forEach { transfer ->
+                append("transfer:").append(transfer.id).append(':').append(transfer.fromCell)
+                    .append('>').append(transfer.toCell).append(':').append(transfer.fromRegion)
+                    .append('>').append(transfer.toRegion).append(':').append(bits(transfer.annualVolumeM3))
+                    .append(':').append(bits(transfer.crossingX_M)).append(':').append(bits(transfer.crossingY_M))
+                    .append(':').append(transfer.intermediateRegions).append('\n')
+                transfer.crossings.forEach { crossing ->
+                    append("crossing:").append(bits(crossing.crossingX_M)).append(':')
+                        .append(bits(crossing.crossingY_M)).append(':').append(crossing.fromRegion)
+                        .append('>').append(crossing.toRegion).append('\n')
+                }
+            }
+            partition.lakeTransfers.forEach { transfer ->
+                append("lake-transfer:").append(transfer.id).append(':').append(transfer.lakeId)
+                    .append(':').append(transfer.fromRegion).append('>').append(transfer.toRegion)
+                    .append(':').append(bits(transfer.annualVolumeM3)).append('\n')
+            }
+            partition.ledgers.forEach { ledger ->
+                append("ledger:").append(ledger.region).append(':').append(bits(ledger.localPrecipitationM3))
+                    .append(':').append(bits(ledger.boundaryInflowM3)).append(':').append(bits(ledger.lakeAccountingInM3))
+                    .append(':').append(bits(ledger.localLossesM3)).append(':').append(bits(ledger.boundaryOutflowM3))
+                    .append(':').append(bits(ledger.lakeAccountingOutM3)).append(':').append(bits(ledger.terminalDischargeM3))
+                    .append(':').append(bits(ledger.residualM3)).append('\n')
+            }
+            partition.lakeRegionResidualsM3.toSortedMap(compareBy({ it.first }, { it.second.x }, { it.second.y }))
+                .forEach { (key, residual) ->
+                    append("lake-residual:").append(key.first).append(':').append(key.second)
+                        .append(':').append(bits(residual)).append('\n')
+                }
+            partition.mandatoryRiverTransferIds.sorted().forEach { append("river:").append(it).append('\n') }
+        })
     }
 
     @Test

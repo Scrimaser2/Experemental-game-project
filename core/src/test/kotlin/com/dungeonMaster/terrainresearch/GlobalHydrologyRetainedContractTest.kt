@@ -1,6 +1,7 @@
 package com.dungeonMaster.terrainresearch
 
 import com.dungeonMaster.geography.*
+import com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator
 import com.dungeonMaster.generation.*
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -194,6 +195,65 @@ class GlobalHydrologyRetainedContractTest {
         partition.mandatoryRiverTransferIds.sorted().forEach { append("river:").append(it).append('\n') }
     })
 
+
+    /** Complete published-state inventory of one physical inventory item list (raw bits). */
+    private fun inventoryFingerprint(inventory: List<PhysicalCellInventory>): String =
+        digest(buildString {
+            inventory.forEach { item ->
+                append(item.cell).append(':').append(item.lakeId)
+                    .append(':').append(bits(item.precipitationM3PerYear))
+                    .append(':').append(bits(item.lossesM3PerYear))
+                    .append(':').append(bits(item.lakePrecipitationM3PerYear))
+                    .append(':').append(bits(item.lakeLossesM3PerYear))
+                    .append(':').append(bits(item.physicalAreaM2))
+                    .append(':').append(bits(item.dryFraction))
+                    .append(':').append(bits(item.floodedFraction))
+                    .append(':').append(bits(item.dryEvaporationM3PerYear))
+                    .append(':').append(bits(item.dryInfiltrationM3PerYear))
+                    .append(':').append(bits(item.lakeEvaporationM3PerYear))
+                    .append(':').append(bits(item.lakeInfiltrationM3PerYear))
+                    .append(':').append(bits(item.lakeVolumeM3))
+                    .append(':').append(bits(item.expectedPrecipitationM3PerYear)).append('\n')
+            }
+        })
+
+    /** Complete published-state inventory of the independent audit result objects. */
+    private fun auditFingerprint(
+        audit: EffectiveHydrologyAudit,
+        spatial: SpatialPathAudit,
+        worldAudit: EffectiveHydrologyAudit
+    ): String = digest(buildString {
+        fun appendAudit(label: String, value: EffectiveHydrologyAudit) {
+            append(label).append(':').append(value.valid).append(':').append(value.issues).append('\n')
+            value.balances.forEach { balance ->
+                append(label).append("-balance:").append(balance.nodeId)
+                    .append(':').append(bits(balance.incomingM3))
+                    .append(':').append(bits(balance.sourcesM3))
+                    .append(':').append(bits(balance.outgoingM3))
+                    .append(':').append(bits(balance.lossesM3))
+                    .append(':').append(bits(balance.storageChangeM3))
+                    .append(':').append(bits(balance.residualM3)).append('\n')
+            }
+        }
+        appendAudit("audit", audit)
+        appendAudit("world-audit", worldAudit)
+        append("spatial:").append(spatial.valid).append(':').append(spatial.issues)
+            .append(':').append(spatial.unsupportedEdgeIds)
+            .append(':').append(spatial.uphillOriginalTransitions)
+            .append(':').append(spatial.uphillConditionedTransitions)
+            .append(':').append(bits(spatial.maximumPositiveOriginalDelta))
+            .append(':').append(bits(spatial.maximumPositiveConditionedDelta))
+            .append(':').append(spatial.conditionedToleranceViolations).append('\n')
+    })
+
+    /** Published world surfaces retained for the GH25 before/after comparison. */
+    private fun worldFingerprint(world: GeneratedWorld): String = digest(buildString {
+        append(world.size).append(':')
+        world.hydrology.downstream.forEach { append(it).append(',') }
+        append(':')
+        world.hydrology.filledHeight.forEach { append(floatBits(it)).append(',') }
+    })
+
     private fun contractFingerprint(contract: RegionalHydrologyContract): String = digest(contract.toString())
 
     @Test
@@ -201,6 +261,16 @@ class GlobalHydrologyRetainedContractTest {
         val globalBefore = globalFingerprint(resolvedA, graphA)
         val partitionBefore = partitionFingerprint(partitionA)
         val contractBefore = contractFingerprint(contractA)
+        // GH25: retain the actual published inventory, world and independent audit objects.
+        // RegionalPhysicalInventoryValidation.validate publishes no result object (Unit), so
+        // it is exercised before the later operations and cannot be retained as an instance.
+        RegionalPhysicalInventoryValidation.validate(graphA, inventoryA, size * size)
+        val inventoryBefore = inventoryFingerprint(inventoryA)
+        val worldBefore = worldFingerprint(worldA)
+        val auditA = EffectiveHydrologyValidator.validate(graphA)
+        val spatialAuditA = EffectiveHydrologyValidator.validateSpatialPaths(graphA, worldA)
+        val worldAuditA = EffectiveHydrologyValidator.validateAgainstWorld(graphA, worldA)
+        val auditBefore = auditFingerprint(auditA, spatialAuditA, worldAuditA)
 
         val worldB = WorldModelGenerator(size).generate(WorldSeed(285101L), config)
         val resolvedB = ConservativeHydrologyResolver.resolveTerrain(worldB.fields, worldB.hydrology, config)
@@ -217,6 +287,15 @@ class GlobalHydrologyRetainedContractTest {
         assertEquals(globalBefore, globalFingerprint(resolvedA, graphA))
         assertEquals(partitionBefore, partitionFingerprint(partitionA))
         assertEquals(contractBefore, contractFingerprint(contractA))
+        // The same retained inventory/world/audit instances still publish identical state.
+        assertEquals(inventoryBefore, inventoryFingerprint(inventoryA))
+        assertEquals(worldBefore, worldFingerprint(worldA))
+        assertEquals(auditBefore, auditFingerprint(auditA, spatialAuditA, worldAuditA))
+        assertNotEquals(inventoryBefore, inventoryFingerprint(inventoryB))
+        assertNotEquals(auditBefore, auditFingerprint(
+            EffectiveHydrologyValidator.validate(graphB),
+            EffectiveHydrologyValidator.validateSpatialPaths(graphB, worldB),
+            EffectiveHydrologyValidator.validateAgainstWorld(graphB, worldB)))
         assertEquals(contractBefore, contractFingerprint(
             materialize(worldA, resolvedA, graphA, inventoryA, partitionA)
         ))

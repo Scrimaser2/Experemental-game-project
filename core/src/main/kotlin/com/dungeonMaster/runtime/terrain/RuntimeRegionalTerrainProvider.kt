@@ -2,6 +2,7 @@ package com.dungeonMaster.runtime.terrain
 
 import com.dungeonMaster.generation.*
 import com.dungeonMaster.geography.*
+import com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator
 import com.dungeonMaster.spatial.*
 import java.util.LinkedHashMap
 import java.util.concurrent.CompletableFuture
