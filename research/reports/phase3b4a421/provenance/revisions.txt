@@ -1,0 +1,19 @@
+Repository: Scrimaser2/Experemental-game-project
+Verification HEAD: f3168e7f0bfa0fd0ef3b3a2805c6dc8948028826
+Task test commit: f3168e7f0bfa0fd0ef3b3a2805c6dc8948028826
+Task base commit: 821925702764c933b3aff5275adfd05e13994f25
+Production source revision: 3a353d3c30d59e4b4f032f7037a88db8f93410b2
+Historical baseline: 51c863afd9d615b351a029a9a544373602c4ffbe
+
+git diff --stat 8219257..f3168e7 -- core/src/main:
+(empty above means no production diff)
+
+git show --stat --oneline f3168e7:
+f3168e7 test: add phase3b4a421 global and regional hydrology contract fixtures
+ .../EffectiveHydrologyOrderingAndSpatialTest.kt    | 164 +++++++++++
+ .../GlobalBasinCascadeContractTest.kt              | 191 +++++++++++++
+ .../GlobalHydrologyRetainedContractTest.kt         | 172 ++++++++++++
+ .../RegionalDrainageContractTest.kt                | 195 +++++++++++++
+ .../RegionalOrchestrationEvidenceContractTest.kt   | 311 +++++++++++++++++++++
+ .../RegionalPartitionContractTest.kt               | 240 ++++++++++++++++
+ 6 files changed, 1273 insertions(+)

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-14T09:46:18Z" hostname="MacBook-Pro.local" time="0.094">
+  <properties/>
+  <testcase name="river threshold classifies below equal and above the exact configured boundary()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.034"/>
+  <testcase name="equal elevation ties resolve to the canonical terminal and cell order()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.003"/>
+  <testcase name="terminal and authoritative destination maps reject missing and out of range identities()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.001"/>
+  <testcase name="imported boundary flow rejects invalid indices negative and nonfinite values()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.003"/>
+  <testcase name="routing anchor maps require one canonical representative per catchment()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.004"/>
+  <testcase name="dimension numerical and configuration violations fail at the physical boundary()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.017"/>
+  <testcase name="published drainage result is isolated from later requests and caller array mutation()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.014"/>
+  <testcase name="mandatory parent edges reject nonadjacent self terminal and unresolved transitions()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

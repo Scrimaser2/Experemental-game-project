@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.GlobalBasinCascadeContractTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-14T09:44:51.895Z" hostname="MacBook-Pro.local" time="0.026">
+  <properties/>
+  <testcase name="basin routing claims members and routes every depression cell to its spill port()" classname="com.dungeonMaster.terrainresearch.GlobalBasinCascadeContractTest" time="0.002"/>
+  <testcase name="basin terms retain exact land evaporation infiltration and runoff arithmetic()" classname="com.dungeonMaster.terrainresearch.GlobalBasinCascadeContractTest" time="0.0"/>
+  <testcase name="unsupported basin geometry fails with the established diagnostics()" classname="com.dungeonMaster.terrainresearch.GlobalBasinCascadeContractTest" time="0.006"/>
+  <testcase name="basin cascade order is deterministic and independent of the basin input order()" classname="com.dungeonMaster.terrainresearch.GlobalBasinCascadeContractTest" time="0.001"/>
+  <testcase name="measured overflow propagates through a multi basin chain to the terminal discharge()" classname="com.dungeonMaster.terrainresearch.GlobalBasinCascadeContractTest" time="0.011"/>
+  <testcase name="basin terms exclude cells at or above the declared spill elevation()" classname="com.dungeonMaster.terrainresearch.GlobalBasinCascadeContractTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

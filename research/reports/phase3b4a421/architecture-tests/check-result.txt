@@ -1,0 +1,6 @@
+Command: /Users/redcollar/.gradle/wrapper/dists/gradle-9.5.1-bin/iq79hdu3mqx29lgffhp8bfmx/gradle-9.5.1/bin/gradle --offline --no-daemon --no-parallel --max-workers=1 --console=plain --continue check
+Result: exit 1
+Runtime: 6m 12s
+Cause: exactly four Detekt tasks failed — Core (238 findings), LWJGL (4), Rendering (7) and Research (18). No other task failure is reported in the build result.
+Within the check graph: architectureCheck passed (all discovered scopes and negative fixtures), Android lint completed and generated its report, and the Android SDK emitted the known XML version 4 compatibility warning. The functional test suites were executed separately immediately before this check and passed (427 tests, 66 XML, 0 failures/errors/skips).
+No Detekt rule, threshold, suppression or baseline was changed.
