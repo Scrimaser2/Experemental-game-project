@@ -1,7 +1,12 @@
 package com.dungeonMaster.terrainresearch
 
+import com.dungeonMaster.generation.ConservativeHydrologyResolver
+import com.dungeonMaster.generation.HydrologyConfig
+import com.dungeonMaster.generation.WorldModelGenerator
+import com.dungeonMaster.generation.WorldSeed
 import com.dungeonMaster.geography.*
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -211,6 +216,93 @@ class RegionalPartitionContractTest {
         assertEquals(20.0, contract.authoritativeLakeSurfaceElevationM.getValue("lake-A"))
         assertTrue(contract.regionalLakes.containsKey("lake-A"))
         assertEquals(0.0, RegionalSourceBudgetEvidence.measure(graph, partition, inventory, RegionId(0, 0)))
+    }
+
+    private fun bits(value: Double) = java.lang.Double.doubleToRawLongBits(value)
+
+    /** RP24: canonical inventory of every published contract field; nested value objects use sorted data-class order. */
+    private fun contractFingerprint(contract: RegionalHydrologyContract): String = buildString {
+        append("region=").append(contract.region)
+        append("|seed=").append(contract.seed)
+        append("|version=").append(contract.generatorVersion)
+        append("|identity=").append(contract.authoritativeGraphIdentity)
+        append("|budget=").append(bits(contract.localPhysicalSourceBudgetM3)).append(',')
+            .append(bits(contract.localNetRunoffBudgetM3PerYear))
+        append("|boundary=").append(contract.physicalBoundaryConstraints.joinToString(";"))
+        append("|rivers=").append(contract.mandatoryRiverConnections.joinToString(";"))
+        append("|lakeMembership=").append(contract.lakeMembership.sorted())
+        append("|lakeSurfaces=").append(contract.authoritativeLakeSurfaceElevationM.toSortedMap().mapValues { bits(it.value) })
+        append("|accounting=").append(contract.accountingOnlyTransfers.joinToString(";"))
+        append("|parentCells=").append(contract.parentCellIds)
+        append("|ownership=").append(contract.parentOwnership.toSortedMap())
+        append("|original=").append(contract.originalParentElevationsM.toSortedMap().mapValues { bits(it.value) })
+        append("|conditioned=").append(contract.conditionedParentElevationsM.toSortedMap().mapValues { bits(it.value) })
+        append("|topology=").append(contract.internalEffectiveDrainageTopology.toSortedMap())
+        append("|destinations=").append(contract.parentDrainageDestinations.toSortedMap())
+        append("|terms=").append(contract.physicalTermsByParentCell.joinToString(";"))
+        append("|spillways=").append(contract.spillwayGeometry.toSortedMap())
+        append("|lakeContracts=").append(contract.regionalLakes.toSortedMap())
+        append("|lakeDestinations=").append(contract.authoritativeLakeDestinationByParentCell.toSortedMap())
+        append("|footprints=").append(contract.refinedLakeFootprints.toSortedMap())
+    }
+
+    private fun sharedContractFingerprint(contracts: Map<RegionId, RegionalSpatialFlowContract>): Map<RegionId, String> =
+        contracts.toSortedMap().mapValues { it.value.toString() }
+
+    @Test
+    fun `retained partition contracts survive rematerialization shared generation and a second partition`() {
+        val size = 64
+        val config = HydrologyConfig()
+        val worldA = WorldModelGenerator(size).generate(WorldSeed(24301L), config)
+        val resolvedA = ConservativeHydrologyResolver.resolveTerrain(worldA.fields, worldA.hydrology, config)
+        val graphA = EffectiveHydrologyGraphBuilder.fromConservative(worldA, resolvedA)
+        val inventoryA = ConservativeRegionPartitioner.physicalInventory(worldA, resolvedA, config)
+        val partitionA = ConservativeRegionPartitioner.partition(graphA, inventoryA, 16_000.0, seed = 24301L)
+        val regionsA = partitionA.ownership.bounds.map { it.id }
+        assertTrue(regionsA.size >= 2, "partition fixture must retain multiple regions")
+        val original = worldA.hydrology.filledHeight.map { it.toDouble() }.toDoubleArray()
+        val conditioned = graphA.conditionedElevationByCell.toDoubleArray()
+
+        fun materializeAll(order: List<RegionId>): Map<RegionId, RegionalHydrologyContract> =
+            order.associateWith { partitionA.contract(it, graphA, original, conditioned, inventoryA) }
+
+        val sharedBefore = sharedContractFingerprint(SpatialTransferProjector.project(partitionA))
+        val canonical = materializeAll(regionsA)
+        val canonicalFingerprints = canonical.mapValues { contractFingerprint(it.value) }
+        assertEquals(canonical, materializeAll(regionsA))
+
+        // Rematerialization in a different valid order is equal but not the same instances.
+        val reversed = materializeAll(regionsA.reversed())
+        reversed.forEach { (region, contract) ->
+            assertEquals(canonicalFingerprints.getValue(region), contractFingerprint(contract),
+                "reversed rematerialization for $region")
+            assertTrue(canonical.getValue(region) !== contract, "rematerialization must not return retained instance")
+        }
+
+        // Representative regional generation consuming retained shared contracts.
+        val bounds = partitionA.ownership.bounds.first()
+        val generated = RegionalTerrainGenerator.generate(
+            worldA, bounds, 16_000.0, 250, graphA, partitionA, inventoryA,
+            precomputedSpatialContracts = SpatialTransferProjector.project(partitionA)
+        )
+        assertEquals(bounds.id, generated.region)
+
+        // Independent partition B from a meaningfully different world.
+        val worldB = WorldModelGenerator(size).generate(WorldSeed(285101L), config)
+        val resolvedB = ConservativeHydrologyResolver.resolveTerrain(worldB.fields, worldB.hydrology, config)
+        val graphB = EffectiveHydrologyGraphBuilder.fromConservative(worldB, resolvedB)
+        val inventoryB = ConservativeRegionPartitioner.physicalInventory(worldB, resolvedB, config)
+        val partitionB = ConservativeRegionPartitioner.partition(graphB, inventoryB, 16_000.0, seed = 285101L)
+        val originalB = worldB.hydrology.filledHeight.map { it.toDouble() }.toDoubleArray()
+        val conditionedB = graphB.conditionedElevationByCell.toDoubleArray()
+        partitionB.ownership.bounds.forEach {
+            partitionB.contract(it.id, graphB, originalB, conditionedB, inventoryB)
+        }
+        assertNotEquals(partitionA.canonicalHash, partitionB.canonicalHash)
+
+        // Retained partition A and its contracts are unchanged after B work.
+        assertEquals(canonicalFingerprints, materializeAll(regionsA).mapValues { contractFingerprint(it.value) })
+        assertEquals(sharedBefore, sharedContractFingerprint(SpatialTransferProjector.project(partitionA)))
     }
 
     @Test

@@ -2,14 +2,23 @@ package com.dungeonMaster.terrainresearch
 
 import com.dungeonMaster.geography.*
 import com.dungeonMaster.generation.*
+import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotEquals
+import org.junit.jupiter.api.Assertions.assertNotSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
 import java.security.MessageDigest
 
-/** Retained global/partition publication and physical inventory evidence over a lake-bearing world. */
+/**
+ * GH25 retained global publication and physical inventory evidence over lake-bearing worlds.
+ *
+ * The fingerprint below inventories every published field of the conservative result and the
+ * effective graph. Mutable primitive buffers are included because a Kotlin `val` or a read-only
+ * collection interface does not imply deep immutability; their ownership is asserted separately.
+ */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class GlobalHydrologyRetainedContractTest {
     private val size = 175
@@ -40,46 +49,129 @@ class GlobalHydrologyRetainedContractTest {
         )
     }
 
+    /** Representative subsequent regional generation consuming world B partition state. */
+    private fun generateRegion(
+        world: GeneratedWorld,
+        graph: EffectiveHydrologyGraphV1,
+        inventory: List<PhysicalCellInventory>,
+        partition: RegionalPartitionResult
+    ): RegionalTerrainResult {
+        val bounds = partition.ownership.bounds.first()
+        return RegionalTerrainGenerator.generate(
+            world, bounds, 16_000.0, 250, graph, partition, inventory
+        )
+    }
+
     private fun digest(payload: String): String =
         MessageDigest.getInstance("SHA-256").digest(payload.toByteArray()).joinToString("") { "%02x".format(it) }
 
     private fun bits(value: Double) = java.lang.Double.doubleToRawLongBits(value)
 
+    private fun floatBits(value: Float) = java.lang.Float.floatToRawIntBits(value)
+
+    private fun solutionFingerprint(solution: ConservativeLakeSolution): String = buildString {
+        append(bits(solution.surfaceElevationM)).append(':')
+        append(bits(solution.physicalAreaCells)).append(':')
+        append(bits(solution.volumeM3)).append(':')
+        append(bits(solution.dryCatchmentInflowM3PerYear)).append(':')
+        append(bits(solution.externalInflowM3PerYear)).append(':')
+        append(bits(solution.precipitationM3PerYear)).append(':')
+        append(bits(solution.evaporationM3PerYear)).append(':')
+        append(bits(solution.infiltrationM3PerYear)).append(':')
+        append(bits(solution.overflowM3PerYear)).append(':')
+        append(solution.spills).append(':')
+        append(bits(solution.balanceResidualM3PerYear)).append(':')
+        solution.floodedFractions.toSortedMap().forEach { (cell, fraction) ->
+            append(cell).append('=').append(bits(fraction)).append(',')
+        }
+    }
+
+    private fun lakeInputFingerprint(input: ConservativeLakeInput): String = buildString {
+        append(bits(input.spillwayElevationM)).append(':')
+        append(bits(input.externalInflowM3PerYear)).append(':')
+        append(bits(input.localDryCatchmentInflowM3PerYear)).append(':')
+        append(input.minimumLakeAreaCells).append(':')
+        append(bits(input.toleranceM3PerYear)).append(':')
+        input.cells.forEach { cell ->
+            append(cell.cellId).append(',')
+            append(bits(cell.bottomElevationM)).append(',')
+            append(bits(cell.bandHeightM)).append(',')
+            append(bits(cell.dryRunoffM3PerYear)).append(',')
+            append(bits(cell.precipitationM3PerYear)).append(',')
+            append(bits(cell.evaporationM3PerYear)).append(',')
+            append(bits(cell.infiltrationM3PerYear)).append(',')
+            append(bits(cell.cellAreaM2)).append(';')
+        }
+    }
+
+    private fun edgeFingerprint(edge: EffectiveFlowEdge): String = buildString {
+        append(edge.id).append(':').append(edge.from).append('>').append(edge.to).append(':')
+        append(bits(edge.annualVolumeM3)).append(':').append(edge.type).append(':')
+        append(edge.parentCell).append(':').append(edge.provenance).append(':')
+        edge.parentRasterPath.forEach { append(it).append(',') }
+        append(':').append(edge.entryCoordinate).append(':').append(edge.exitCoordinate)
+        append(':').append(edge.lakeSemantics).append(':').append(edge.parentCatchmentId)
+        append(':').append(edge.spatialStatus)
+    }
+
+    /** Complete published-state inventory: scalars, value objects, arrays and collections with backing storage. */
     private fun globalFingerprint(resolved: ConservativeHydrologyResultV1, graph: EffectiveHydrologyGraphV1): String =
         digest(buildString {
             resolved.lakes.toSortedMap().forEach { (lakeId, solution) ->
-                append("lake:").append(lakeId).append(':').append(bits(solution.surfaceElevationM))
-                append(':').append(bits(solution.volumeM3)).append(':').append(bits(solution.overflowM3PerYear))
-                solution.floodedFractions.toSortedMap().forEach { (cell, fraction) ->
-                    append(':').append(cell).append('=').append(bits(fraction))
-                }
-                append('\n')
+                append("lake:").append(lakeId).append(':').append(solutionFingerprint(solution)).append('\n')
             }
+            resolved.lakeOwnerByCell.toSortedMap().forEach { (cell, lakeId) ->
+                append("owner:").append(cell).append(':').append(lakeId).append('\n')
+            }
+            resolved.lakeInputs.toSortedMap().forEach { (lakeId, input) ->
+                append("input:").append(lakeId).append(':').append(lakeInputFingerprint(input)).append('\n')
+            }
+            resolved.cascadeNodes.forEach { lake ->
+                append("cascade:").append(lake.id).append(':').append(lake.downstreamLakeId).append(':')
+                    .append(lake.outletCell).append(':').append(lake.spillCell).append(':')
+                    .append(lakeInputFingerprint(lake.input)).append('\n')
+            }
+            append("terminal-discharge:").append(bits(resolved.terminalDischargeM3PerYear)).append('\n')
             resolved.routingReceivers.forEachIndexed { cell, receiver ->
                 append("receiver:").append(cell).append(':').append(receiver).append('\n')
             }
             resolved.conditionedSurface.forEach { value ->
-                append("conditioned:").append(java.lang.Float.floatToRawIntBits(value)).append('\n')
+                append("conditioned:").append(floatBits(value)).append('\n')
             }
             graph.nodes.forEach {
                 append("node:").append(it.id).append(':').append(it.kind).append(':')
                     .append(bits(it.storageChangeM3PerYear)).append('\n')
             }
-            graph.edges.forEach {
-                append("edge:").append(it.id).append(':').append(it.from).append('>').append(it.to).append(':')
-                    .append(bits(it.annualVolumeM3)).append(':').append(it.spatialStatus).append('\n')
-            }
+            graph.edges.forEach { append("edge:").append(edgeFingerprint(it)).append('\n') }
             graph.sources.forEach {
                 append("source:").append(it.id).append(':').append(it.nodeId).append(':')
-                    .append(bits(it.annualVolumeM3)).append('\n')
+                    .append(bits(it.annualVolumeM3)).append(':').append(it.type).append(':')
+                    .append(it.physicalCellId).append('\n')
             }
             graph.losses.forEach {
                 append("loss:").append(it.id).append(':').append(it.nodeId).append(':')
-                    .append(bits(it.annualVolumeM3)).append('\n')
+                    .append(bits(it.annualVolumeM3)).append(':').append(it.type).append('\n')
             }
+            graph.terminals.sorted().forEach { append("terminal:").append(it).append('\n') }
             graph.lakeEquilibria.forEach {
                 append("equilibrium:").append(it.lakeNodeId).append(':').append(bits(it.surfaceElevationM))
-                    .append(':').append(bits(it.overflowM3PerYear)).append('\n')
+                    .append(':').append(bits(it.spillwayElevationM)).append(':')
+                    .append(bits(it.overflowM3PerYear)).append(':').append(it.spills).append('\n')
+            }
+            graph.routingReceivers.forEachIndexed { cell, receiver ->
+                append("graph-receiver:").append(cell).append(':').append(receiver).append('\n')
+            }
+            graph.floodedLakeByCell.toSortedMap().forEach { (cell, lake) ->
+                append("flooded:").append(cell).append(':').append(lake).append('\n')
+            }
+            graph.conditionedElevationByCell.forEachIndexed { cell, elevation ->
+                append("graph-conditioned:").append(cell).append(':').append(bits(elevation)).append('\n')
+            }
+            graph.spillwayByLakeNode.toSortedMap().forEach { (lake, transition) ->
+                append("spillway:").append(lake).append(':').append(transition).append('\n')
+            }
+            graph.lakeOwnershipByCell.toSortedMap().forEach { (cell, lake) ->
+                append("lake-owner:").append(cell).append(':').append(lake).append('\n')
             }
         })
 
@@ -116,6 +208,11 @@ class GlobalHydrologyRetainedContractTest {
         val inventoryB = ConservativeRegionPartitioner.physicalInventory(worldB, resolvedB, config)
         val partitionB = ConservativeRegionPartitioner.partition(graphB, inventoryB, 16_000.0, seed = 285101L)
         materialize(worldB, resolvedB, graphB, inventoryB, partitionB)
+        val regionB = generateRegion(worldB, graphB, inventoryB, partitionB)
+        assertTrue(regionB.status in setOf("PASS", "UNSATISFIED_CONSTRAINTS", "UNSATISFIED_LAKE_FOOTPRINT",
+            "UNSUPPORTED_LAKE_SHORELINE", "UNSUPPORTED_PHYSICAL_PORTS"),
+            "representative regional generation status ${regionB.status}: ${regionB.message}")
+        assertEquals(partitionB.ownership.bounds.first().id, regionB.region)
 
         assertEquals(globalBefore, globalFingerprint(resolvedA, graphA))
         assertEquals(partitionBefore, partitionFingerprint(partitionA))
@@ -124,6 +221,36 @@ class GlobalHydrologyRetainedContractTest {
             materialize(worldA, resolvedA, graphA, inventoryA, partitionA)
         ))
         assertNotEquals(globalBefore, globalFingerprint(resolvedB, graphB))
+        assertNotEquals(partitionBefore, partitionFingerprint(partitionB))
+    }
+
+    @Test
+    fun `published hydrology buffers own their storage and never alias world state`() {
+        // conditionedSurface is a defensive copy of the legacy conditioned height field.
+        val worldConditioned = worldA.hydrology.filledHeight.copyOf()
+        resolvedA.conditionedSurface[0] = resolvedA.conditionedSurface[0] + 1.0f
+        assertArrayEquals(worldConditioned, worldA.hydrology.filledHeight)
+        resolvedA.conditionedSurface[0] = worldConditioned[0]
+
+        // routingReceivers is a transferred owned buffer, not the legacy downstream array.
+        assertNotSame(worldA.hydrology.downstream, resolvedA.routingReceivers)
+        assertFalse(resolvedA.routingReceivers === worldA.hydrology.downstream)
+
+        // The effective graph publishes copies: keeping a reference does not observe later mutation
+        // of the conservative result arrays.
+        val graphReceivers = graphA.routingReceivers.toIntArray()
+        val graphConditioned = graphA.conditionedElevationByCell.toDoubleArray()
+        val savedReceiver = resolvedA.routingReceivers[0]
+        val savedConditioned = resolvedA.conditionedSurface[0]
+        resolvedA.routingReceivers[0] = 123_456_789
+        resolvedA.conditionedSurface[0] = savedConditioned + 7.0f
+        try {
+            assertArrayEquals(graphReceivers, graphA.routingReceivers.toIntArray())
+            assertArrayEquals(graphConditioned, graphA.conditionedElevationByCell.toDoubleArray(), 0.0)
+        } finally {
+            resolvedA.routingReceivers[0] = savedReceiver
+            resolvedA.conditionedSurface[0] = savedConditioned
+        }
     }
 
     @Test
@@ -155,18 +282,20 @@ class GlobalHydrologyRetainedContractTest {
 
     @Test
     fun `legacy topology duplicate identities are structurally uniform before first wins`() {
-        val topology = LegacyEffectiveHydrologyTopologyPreparation.prepare(worldA)
-        val duplicates = topology.nodes.groupBy { it.id }.filterValues { it.size > 1 }
-        assertTrue(duplicates.isNotEmpty(), "expected repeated ocean/boundary identities")
-        duplicates.forEach { (id, group) ->
-            assertEquals(1, group.map { it.kind }.distinct().size, "conflicting duplicate kind for $id")
-            assertEquals(1, group.map { it.storageChangeM3PerYear }.distinct().size,
-                "conflicting duplicate storage for $id")
-        }
+        listOf(24301L, 285101L, 229668L).forEach { seed ->
+            val world = if (seed == 24301L) worldA else WorldModelGenerator(size).generate(WorldSeed(seed), config)
+            val topology = LegacyEffectiveHydrologyTopologyPreparation.prepare(world)
+            val duplicates = topology.nodes.groupBy { it.id }.filterValues { it.size > 1 }
+            assertTrue(duplicates.isNotEmpty(), "seed $seed expected repeated ocean/boundary identities")
+            duplicates.forEach { (id, group) ->
+                assertEquals(1, group.map { it.kind }.distinct().size, "seed $seed conflicting duplicate kind for $id")
+                assertEquals(1, group.map { it.storageChangeM3PerYear }.distinct().size,
+                    "seed $seed conflicting duplicate storage for $id")
+            }
 
-        val graph = EffectiveHydrologyGraphBuilder.fromLegacy(worldA)
-        assertEquals(graph.nodes.size, graph.nodes.map { it.id }.distinct().size)
-        assertEquals(topology.nodes.map { it.id }.distinct(),
-            graph.nodes.map { it.id })
+            val graph = EffectiveHydrologyGraphBuilder.fromLegacy(world)
+            assertEquals(graph.nodes.size, graph.nodes.map { it.id }.distinct().size, "seed $seed")
+            assertEquals(topology.nodes.map { it.id }.distinct(), graph.nodes.map { it.id }, "seed $seed")
+        }
     }
 }

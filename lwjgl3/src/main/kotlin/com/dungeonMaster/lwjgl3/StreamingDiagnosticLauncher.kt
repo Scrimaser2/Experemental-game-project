@@ -105,6 +105,19 @@ private class StreamingDiagnosticScreen : ScreenAdapter() {
 
     override fun render(delta: Float) {
         val streaming = manager
+        updateView(delta, streaming)
+        Gdx.gl.glClearColor(.055f, .065f, .08f, 1f); Gdx.gl.glClear(16384)
+        shapes.projectionMatrix = camera.combined
+        shapes.begin(ShapeRenderer.ShapeType.Filled)
+        drawChunkTiles(streaming)
+        drawBoundaryOverlays()
+        shapes.color = Color(1f, .92f, .15f, 1f)
+        shapes.circle(x.toFloat(), y.toFloat(), 12f)
+        shapes.end()
+        drawHud(streaming)
+    }
+
+    private fun updateView(delta: Float, streaming: ChunkStreamingManager?) {
         if (streaming != null) {
             if (Gdx.input.isKeyPressed(Input.Keys.W) || Gdx.input.isKeyPressed(Input.Keys.UP)) y += panSpeed * delta * camera.zoom
             if (Gdx.input.isKeyPressed(Input.Keys.S) || Gdx.input.isKeyPressed(Input.Keys.DOWN)) y -= panSpeed * delta * camera.zoom
@@ -115,82 +128,92 @@ private class StreamingDiagnosticScreen : ScreenAdapter() {
             updateInterest()
             streaming.update()
         }
-        Gdx.gl.glClearColor(.055f, .065f, .08f, 1f); Gdx.gl.glClear(16384)
-        shapes.projectionMatrix = camera.combined
-        shapes.begin(ShapeRenderer.ShapeType.Filled)
+    }
+
+    private fun drawChunkTiles(streaming: ChunkStreamingManager?) {
         streaming?.lifecycle()?.forEach { view ->
             val key = view.key.chunk
             val size = 250f
-            val color = when (view.state.name) {
-                "QUEUED" -> Color.YELLOW; "GENERATING" -> Color.ORANGE; "ACTIVE" -> Color(0.12f, .58f, .22f, 1f)
-                "CACHED" -> Color(0.1f, .34f, .38f, 1f); "RESTRICTED" -> Color.PURPLE; "FAILED" -> Color.RED
-                else -> Color.DARK_GRAY
-            }
-            shapes.color = color
+            shapes.color = tileColor(view.state.name)
             shapes.rect(key.x * size, key.y * size, size, size)
-            view.snapshot?.let { snapshot ->
-                val xs = snapshot.sampleXCoordinatesM; val ys = snapshot.sampleYCoordinatesM
-                val stepX = max(1, snapshot.width / 11); val stepY = max(1, snapshot.height / 11)
-                for (iy in 0 until snapshot.height step stepY) for (ix in 0 until snapshot.width step stepX) {
-                    val elevation = snapshot.originalAt(iy * snapshot.width + ix)
-                    val shade = ((elevation + 100.0) / 4_000.0).toFloat().coerceIn(.08f, .8f)
-                    shapes.color = if (snapshot.gameplaySuitability.name == "UNSUITABLE") Color(.45f, .08f, .5f, 1f) else Color(shade, shade * .85f, shade * .58f, 1f)
-                    shapes.circle(xs[ix].toFloat(), ys[iy].toFloat(), 7f)
-                }
-                snapshot.waterFeatures.forEach { feature ->
-                    feature.position?.let { point ->
-                        shapes.color = Color.BLUE
-                        shapes.circle(point.xMeters.toFloat(), point.yMeters.toFloat(), 12f)
-                    }
-                    feature.clippedBounds?.let { bounds ->
-                        shapes.color = Color.PURPLE
-                        shapes.rectLine(bounds.minX.toFloat(), bounds.minY.toFloat(), bounds.maxX.toFloat(), bounds.minY.toFloat(), 3f)
-                        shapes.rectLine(bounds.maxX.toFloat(), bounds.minY.toFloat(), bounds.maxX.toFloat(), bounds.maxY.toFloat(), 3f)
-                        shapes.rectLine(bounds.maxX.toFloat(), bounds.maxY.toFloat(), bounds.minX.toFloat(), bounds.maxY.toFloat(), 3f)
-                        shapes.rectLine(bounds.minX.toFloat(), bounds.maxY.toFloat(), bounds.minX.toFloat(), bounds.minY.toFloat(), 3f)
-                    }
-                }
+            view.snapshot?.let { drawSnapshot(it) }
+        }
+    }
+
+    private fun tileColor(state: String): Color = when (state) {
+        "QUEUED" -> Color.YELLOW
+        "GENERATING" -> Color.ORANGE
+        "ACTIVE" -> Color(0.12f, .58f, .22f, 1f)
+        "CACHED" -> Color(0.1f, .34f, .38f, 1f)
+        "RESTRICTED" -> Color.PURPLE
+        "FAILED" -> Color.RED
+        else -> Color.DARK_GRAY
+    }
+
+    private fun drawSnapshot(snapshot: ExperimentalChunkSnapshot) {
+        val xs = snapshot.sampleXCoordinatesM; val ys = snapshot.sampleYCoordinatesM
+        val stepX = max(1, snapshot.width / 11); val stepY = max(1, snapshot.height / 11)
+        for (iy in 0 until snapshot.height step stepY) for (ix in 0 until snapshot.width step stepX) {
+            val elevation = snapshot.originalAt(iy * snapshot.width + ix)
+            val shade = ((elevation + 100.0) / 4_000.0).toFloat().coerceIn(.08f, .8f)
+            shapes.color = if (snapshot.gameplaySuitability.name == "UNSUITABLE") Color(.45f, .08f, .5f, 1f)
+            else Color(shade, shade * .85f, shade * .58f, 1f)
+            shapes.circle(xs[ix].toFloat(), ys[iy].toFloat(), 7f)
+        }
+        snapshot.waterFeatures.forEach { feature ->
+            feature.position?.let { point ->
+                shapes.color = Color.BLUE
+                shapes.circle(point.xMeters.toFloat(), point.yMeters.toFloat(), 12f)
+            }
+            feature.clippedBounds?.let { bounds ->
+                shapes.color = Color.PURPLE
+                shapes.rectLine(bounds.minX.toFloat(), bounds.minY.toFloat(), bounds.maxX.toFloat(), bounds.minY.toFloat(), 3f)
+                shapes.rectLine(bounds.maxX.toFloat(), bounds.minY.toFloat(), bounds.maxX.toFloat(), bounds.maxY.toFloat(), 3f)
+                shapes.rectLine(bounds.maxX.toFloat(), bounds.maxY.toFloat(), bounds.minX.toFloat(), bounds.maxY.toFloat(), 3f)
+                shapes.rectLine(bounds.minX.toFloat(), bounds.maxY.toFloat(), bounds.minX.toFloat(), bounds.minY.toFloat(), 3f)
             }
         }
-        if (chunkBoundaries) {
-            shapes.color = Color(1f, 1f, 1f, .55f)
-            val minX = floor((x - camera.viewportWidth * camera.zoom / 2) / 250).toInt() - 1
-            val maxX = floor((x + camera.viewportWidth * camera.zoom / 2) / 250).toInt() + 1
-            val minY = floor((y - camera.viewportHeight * camera.zoom / 2) / 250).toInt() - 1
-            val maxY = floor((y + camera.viewportHeight * camera.zoom / 2) / 250).toInt() + 1
-            for (ix in minX..maxX) shapes.rectLine(ix * 250f, minY * 250f, ix * 250f, maxY * 250f, 1f)
-            for (iy in minY..maxY) shapes.rectLine(minX * 250f, iy * 250f, maxX * 250f, iy * 250f, 1f)
-        }
-        if (regionBoundaries) {
-            shapes.color = Color.CYAN
-            for (line in 0..22) {
-                shapes.rectLine(line * 16_000f, 0f, line * 16_000f, 350_000f, 2f)
-                shapes.rectLine(0f, line * 16_000f, 350_000f, line * 16_000f, 2f)
-            }
-            shapes.rectLine(350_000f, 0f, 350_000f, 350_000f, 3f)
-            shapes.rectLine(0f, 350_000f, 350_000f, 350_000f, 3f)
-        }
+    }
+
+    private fun drawBoundaryOverlays() {
+        if (chunkBoundaries) drawChunkBoundaries()
+        if (regionBoundaries) drawRegionBoundaries()
         val centerChunkX = floor(x / 250).toInt(); val centerChunkY = floor(y / 250).toInt()
-        val activeMinX = ((centerChunkX - activeRadius) * 250f).coerceAtLeast(0f); val activeMinY = ((centerChunkY - activeRadius) * 250f).coerceAtLeast(0f)
-        val activeMaxX = ((centerChunkX + activeRadius + 1) * 250f).coerceAtMost(350_000f); val activeMaxY = ((centerChunkY + activeRadius + 1) * 250f).coerceAtMost(350_000f)
-        shapes.color = Color.YELLOW
-        shapes.rectLine(activeMinX, activeMinY, activeMaxX, activeMinY, 3f)
-        shapes.rectLine(activeMaxX, activeMinY, activeMaxX, activeMaxY, 3f)
-        shapes.rectLine(activeMaxX, activeMaxY, activeMinX, activeMaxY, 3f)
-        shapes.rectLine(activeMinX, activeMaxY, activeMinX, activeMinY, 3f)
-        if (prefetch) {
-            val radius = max(activeRadius, 3)
-            val prefetchMinX = ((centerChunkX - radius) * 250f).coerceAtLeast(0f); val prefetchMinY = ((centerChunkY - radius) * 250f).coerceAtLeast(0f)
-            val prefetchMaxX = ((centerChunkX + radius + 1) * 250f).coerceAtMost(350_000f); val prefetchMaxY = ((centerChunkY + radius + 1) * 250f).coerceAtMost(350_000f)
-            shapes.color = Color.BLUE
-            shapes.rectLine(prefetchMinX, prefetchMinY, prefetchMaxX, prefetchMinY, 2f)
-            shapes.rectLine(prefetchMaxX, prefetchMinY, prefetchMaxX, prefetchMaxY, 2f)
-            shapes.rectLine(prefetchMaxX, prefetchMaxY, prefetchMinX, prefetchMaxY, 2f)
-            shapes.rectLine(prefetchMinX, prefetchMaxY, prefetchMinX, prefetchMinY, 2f)
+        drawInterestBounds(centerChunkX, centerChunkY, activeRadius, Color.YELLOW, 3f)
+        if (prefetch) drawInterestBounds(centerChunkX, centerChunkY, max(activeRadius, 3), Color.BLUE, 2f)
+    }
+
+    private fun drawChunkBoundaries() {
+        shapes.color = Color(1f, 1f, 1f, .55f)
+        val minX = floor((x - camera.viewportWidth * camera.zoom / 2) / 250).toInt() - 1
+        val maxX = floor((x + camera.viewportWidth * camera.zoom / 2) / 250).toInt() + 1
+        val minY = floor((y - camera.viewportHeight * camera.zoom / 2) / 250).toInt() - 1
+        val maxY = floor((y + camera.viewportHeight * camera.zoom / 2) / 250).toInt() + 1
+        for (ix in minX..maxX) shapes.rectLine(ix * 250f, minY * 250f, ix * 250f, maxY * 250f, 1f)
+        for (iy in minY..maxY) shapes.rectLine(minX * 250f, iy * 250f, maxX * 250f, iy * 250f, 1f)
+    }
+
+    private fun drawRegionBoundaries() {
+        shapes.color = Color.CYAN
+        for (line in 0..22) {
+            shapes.rectLine(line * 16_000f, 0f, line * 16_000f, 350_000f, 2f)
+            shapes.rectLine(0f, line * 16_000f, 350_000f, line * 16_000f, 2f)
         }
-        shapes.color = Color(1f, .92f, .15f, 1f)
-        shapes.circle(x.toFloat(), y.toFloat(), 12f)
-        shapes.end()
+        shapes.rectLine(350_000f, 0f, 350_000f, 350_000f, 3f)
+        shapes.rectLine(0f, 350_000f, 350_000f, 350_000f, 3f)
+    }
+
+    private fun drawInterestBounds(centerChunkX: Int, centerChunkY: Int, radius: Int, color: Color, width: Float) {
+        val minX = ((centerChunkX - radius) * 250f).coerceAtLeast(0f); val minY = ((centerChunkY - radius) * 250f).coerceAtLeast(0f)
+        val maxX = ((centerChunkX + radius + 1) * 250f).coerceAtMost(350_000f); val maxY = ((centerChunkY + radius + 1) * 250f).coerceAtMost(350_000f)
+        shapes.color = color
+        shapes.rectLine(minX, minY, maxX, minY, width)
+        shapes.rectLine(maxX, minY, maxX, maxY, width)
+        shapes.rectLine(maxX, maxY, minX, maxY, width)
+        shapes.rectLine(minX, maxY, minX, minY, width)
+    }
+
+    private fun drawHud(streaming: ChunkStreamingManager?) {
         hudCamera.setToOrtho(false, Gdx.graphics.width.toFloat(), Gdx.graphics.height.toFloat())
         hudCamera.update()
         batch.projectionMatrix = hudCamera.combined

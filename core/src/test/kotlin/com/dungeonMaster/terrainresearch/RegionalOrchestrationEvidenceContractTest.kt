@@ -3,6 +3,7 @@ package com.dungeonMaster.terrainresearch
 import com.dungeonMaster.geography.*
 import com.dungeonMaster.geography.regionalstage.*
 import com.dungeonMaster.generation.*
+import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
@@ -99,10 +100,18 @@ class RegionalOrchestrationEvidenceContractTest {
         val routing = routingResult(3, crossingChild = linkedMapOf("c0" to 0))
         val flatProfile = doubleArrayOf(10.0, 10.0, 10.0)
 
+        // RD22: conditioning a shared boundary must not mutate an earlier published drainage profile.
+        val retained = drainage(conditionedElevation = flatProfile.copyOf())
+        val retainedProfile = retained.conditionedElevationM.copyOf()
+        val retainedDownstream = retained.downstream.copyOf()
+
         val applied = RegionalSharedBoundaryConditioning.apply(
-            drainage(conditionedElevation = flatProfile.copyOf()), listOf(port("c0", 1.0)),
+            retained, listOf(port("c0", 1.0)),
             mapOf("c0" to 5.0), routing, flatProfile, region, 100.0
         )
+        assertArrayEquals(retainedProfile, retained.conditionedElevationM, 0.0)
+        assertArrayEquals(retainedDownstream, retained.downstream)
+        assertEquals(listOf(10.0, 10.0, 10.0), flatProfile.toList())
         assertEquals("PASS", applied.status)
         assertEquals(4.99, applied.conditionedElevationM[0], 1e-12)
         assertEquals(4.98, applied.conditionedElevationM[1], 1e-12)

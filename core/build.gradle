@@ -27,6 +27,11 @@ sourceSets {
     compileClasspath += sourceSets.main.output + sourceSets.research.output + sourceSets.test.output
     runtimeClasspath += output + compileClasspath
   }
+  headlessTest {
+    kotlin.srcDir 'src/headlessTest/kotlin'
+    compileClasspath += sourceSets.main.output
+    runtimeClasspath += output + compileClasspath
+  }
 }
 
 configurations {
@@ -34,9 +39,15 @@ configurations {
   researchRuntimeOnly.extendsFrom runtimeOnly
   researchTestImplementation.extendsFrom testImplementation, researchImplementation
   researchTestRuntimeOnly.extendsFrom testRuntimeOnly, researchRuntimeOnly
+  headlessTestImplementation.extendsFrom implementation
+  headlessTestRuntimeOnly.extendsFrom runtimeOnly
 }
 
 tasks.named('compileResearchKotlin') {
+  compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+  compilerOptions.freeCompilerArgs.add("-Xfriend-paths=${layout.buildDirectory.dir('classes/kotlin/main').get().asFile.absolutePath}")
+}
+tasks.named('compileHeadlessTestKotlin') {
   compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
   compilerOptions.freeCompilerArgs.add("-Xfriend-paths=${layout.buildDirectory.dir('classes/kotlin/main').get().asFile.absolutePath}")
 }
@@ -276,6 +287,125 @@ public final class ForbiddenResearchDependencyFixture {
   }
 }
 check.dependsOn tasks.named('spatialStreamingArchitectureCheck')
+
+// ARCH-015: deterministic numerical kernels may not consume wall-clock time, unseeded randomness
+// or random identities. Timing instrumentation via System.nanoTime stays permitted; runtime
+// scheduling and research diagnostics are separate scopes.
+tasks.register('deterministicKernelArchitectureCheck') {
+  group = 'verification'
+  description = 'ARCH-015: scans compiled numerical kernel bytecode for nondeterministic inputs.'
+  dependsOn tasks.named('classes')
+  doLast {
+    def javap = new File(System.getProperty('java.home'), 'bin/javap').absolutePath
+    def kernelPackages = ['com/dungeonMaster/generation', 'com/dungeonMaster/geography', 'com/dungeonMaster/terrain',
+                          'com/dungeonMaster/spatial', 'com/dungeonMaster/runtime/terrain',
+                          'com/dungeonMaster/runtime/streaming', 'com/dungeonMaster/terrainresearch']
+    def kernelFiles = sourceSets.main.output.classesDirs.files.collectMany { outputDir ->
+      fileTree(outputDir) { include kernelPackages.collect { "${it}/**/*.class" } }.files
+    }.unique().sort { it.absolutePath }
+    if (kernelFiles.isEmpty()) throw new GradleException('ARCH-015 analysis scope is empty')
+    def forbidden = [
+      'java/lang/Math.random'                          : 'unseeded Math.random',
+      'java/util/concurrent/ThreadLocalRandom'         : 'thread-local randomness',
+      'java/util/UUID.randomUUID'                      : 'random UUID identity',
+      'java/util/Random."<init>":()V'                  : 'unseeded java.util.Random constructor',
+      'java/lang/System.currentTimeMillis'             : 'wall-clock time',
+      'java/time/Instant.now'                          : 'wall-clock time',
+      'java/time/Clock.systemDefaultZone'              : 'system default clock',
+      'java/time/Clock.systemUTC'                      : 'system UTC clock'
+    ]
+    def scan = { List<File> classFiles ->
+      def hits = []
+      classFiles.collate(150).each { batch ->
+        def command = [javap, '-p', '-c'] + batch.collect { it.absolutePath }
+        def process = new ProcessBuilder(command).redirectErrorStream(true).start()
+        def output = process.inputStream.getText('UTF-8')
+        if (process.waitFor() != 0) throw new GradleException("ARCH-015 javap failed: ${output}")
+        output.readLines().each { line ->
+          int marker = line.indexOf('// Method ')
+          if (marker >= 0) {
+            def reference = line.substring(marker + '// Method '.length()).trim()
+            forbidden.each { symbol, description ->
+              if (reference.startsWith(symbol)) hits << "${description}: ${reference}"
+            }
+          }
+        }
+      }
+      hits
+    }
+    def productionHits = scan(kernelFiles)
+    if (productionHits) throw new GradleException('ARCH-015 nondeterministic kernel inputs:\n' + productionHits.unique().join('\n'))
+
+    // Negative fixtures and an accepted deterministic control are compiled and analyzed by the
+    // same scanner; the control must never be reported.
+    def fixtureRoot = layout.buildDirectory.dir('tmp/deterministic-architecture-negative').get().asFile
+    def fixtureSource = new File(fixtureRoot, 'src/com/dungeonMaster/generation/fixture')
+    def fixtureClasses = new File(fixtureRoot, 'classes')
+    fixtureSource.mkdirs()
+    fixtureClasses.mkdirs()
+    def fixtures = [
+      'ForbiddenClockFixture.java': '''package com.dungeonMaster.generation.fixture;
+public final class ForbiddenClockFixture {
+  public long read() { return System.currentTimeMillis(); }
+}
+''',
+      'ForbiddenRandomFixture.java': '''package com.dungeonMaster.generation.fixture;
+public final class ForbiddenRandomFixture {
+  public double mathRandom() { return Math.random(); }
+  public java.util.UUID uuid() { return java.util.UUID.randomUUID(); }
+  public int unseeded() { return new java.util.Random().nextInt(); }
+  public int threadLocal() { return java.util.concurrent.ThreadLocalRandom.current().nextInt(); }
+}
+''',
+      'AllowedDeterministicFixture.java': '''package com.dungeonMaster.generation.fixture;
+public final class AllowedDeterministicFixture {
+  private final long injectedNanos;
+  public AllowedDeterministicFixture(long injectedNanos) { this.injectedNanos = injectedNanos; }
+  public int seeded() { return new java.util.Random(42L).nextInt(); }
+  public long elapsedInstrumentation() { return System.nanoTime(); }
+  public long supplied() { return injectedNanos; }
+}
+'''
+    ]
+    fixtures.each { name, text -> new File(fixtureSource, name).text = text }
+    def compiler = javax.tools.ToolProvider.systemJavaCompiler
+    if (compiler == null) throw new GradleException('ARCH-015 negative fixtures require a JDK compiler')
+    def fixtureSources = fixtures.keySet().collect { new File(fixtureSource, it).absolutePath }
+    def compileResult = compiler.run(null, null, null, '-classpath', sourceSets.main.runtimeClasspath.asPath,
+        '-d', fixtureClasses.absolutePath, *fixtureSources)
+    if (compileResult != 0) throw new GradleException("ARCH-015 fixtures did not compile: ${compileResult}")
+    def fixtureClassFiles = fileTree(fixtureClasses) { include '**/*.class' }.files.sort { it.absolutePath }
+    if (fixtureClassFiles.isEmpty()) throw new GradleException('ARCH-015 fixture scope is empty')
+    def fixtureHits = scan(fixtureClassFiles)
+    def requiredDescriptions = ['unseeded Math.random', 'random UUID identity', 'unseeded java.util.Random constructor',
+                                'thread-local randomness', 'wall-clock time']
+    requiredDescriptions.each { description ->
+      if (!fixtureHits.any { it.startsWith(description + ':') })
+        throw new GradleException("ARCH-015 negative fixture was not detected for ${description}: ${fixtureHits}")
+    }
+    def allowedClass = fixtureClassFiles.findAll { it.name.startsWith('AllowedDeterministicFixture') }
+    if (allowedClass.isEmpty()) throw new GradleException('ARCH-015 accepted control fixture is missing')
+    def allowedHits = scan(allowedClass)
+    if (allowedHits) throw new GradleException('ARCH-015 accepted deterministic control was reported: ' + allowedHits)
+    println "ARCH-015: analyzed ${kernelFiles.size()} compiled kernel classes; no wall-clock, unseeded randomness or random identity references."
+    println 'ARCH-015: negative fixtures detected and seeded/injected/nanoTime control accepted.'
+  }
+}
+check.dependsOn tasks.named('deterministicKernelArchitectureCheck')
+
+// ARCH-024: actual graphics-free headless execution. The verification launcher runs real
+// production generation entrypoints in a separate JVM whose runtime classpath contains no
+// LibGDX, LWJGL or Android artifacts; the launcher itself re-checks that classpath.
+tasks.register('headlessRuntimeQualification', JavaExec) {
+  group = 'verification'
+  description = 'ARCH-024: executes production generation in a separate graphics-free JVM.'
+  dependsOn tasks.named('headlessTestClasses')
+  classpath = sourceSets.headlessTest.runtimeClasspath
+  mainClass = 'com.dungeonMaster.headless.HeadlessRuntimeQualification'
+  workingDir = rootProject.projectDir
+  maxHeapSize = '2g'
+}
+check.dependsOn tasks.named('headlessRuntimeQualification')
 
 def researchRunners = [
   terrainResearch: 'com.dungeonMaster.terrainresearch.TerrainResearch',

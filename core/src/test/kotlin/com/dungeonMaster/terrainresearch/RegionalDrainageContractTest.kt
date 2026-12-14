@@ -192,4 +192,36 @@ class RegionalDrainageContractTest {
         assertEquals(10.0, retained.accumulationM3PerYear[2])
         assertTrue(2 in retained.riverCells)
     }
+
+    @Test
+    fun `partial failure publication retains diagnostics arrays and residual measurements`() {
+        val elevation = doubleArrayOf(1.0, 2.0, 3.0)
+        val runoff = doubleArrayOf(2.0, 3.0, 5.0)
+        val retained = RegionalDrainageResolver.resolve(
+            3, 1, elevation, runoff, setOf(2), maxConditioningM = 0.5, riverThresholdM3PerYear = 0.0
+        )
+        assertEquals("UNSATISFIED_CONSTRAINTS", retained.status)
+        assertTrue(retained.message != null && retained.message!!.isNotBlank())
+        val downstream = retained.downstream.copyOf()
+        val conditioned = retained.conditionedElevationM.copyOf()
+        val accumulation = retained.accumulationM3PerYear.copyOf()
+        val nodeResidual = retained.nodeResidualM3PerYear.copyOf()
+        val residual = retained.regionalResidualM3PerYear
+        val maximumConditioning = retained.maximumConditioningM
+        val before = fingerprint(retained)
+
+        elevation[0] = 99.0
+        runoff[0] = 0.0
+        RegionalDrainageResolver.resolve(2, 2, DoubleArray(4), DoubleArray(4), setOf(3))
+        RegionalDrainageResolver.resolve(3, 1, doubleArrayOf(3.0, 2.0, 1.0), DoubleArray(3), setOf(2))
+
+        assertEquals(before, fingerprint(retained))
+        assertArrayEquals(downstream, retained.downstream)
+        assertArrayEquals(conditioned, retained.conditionedElevationM, 0.0)
+        assertArrayEquals(accumulation, retained.accumulationM3PerYear, 0.0)
+        assertArrayEquals(nodeResidual, retained.nodeResidualM3PerYear, 0.0)
+        assertEquals(residual, retained.regionalResidualM3PerYear)
+        assertEquals(maximumConditioning, retained.maximumConditioningM)
+        assertEquals(setOf(2), retained.terminalCells)
+    }
 }
