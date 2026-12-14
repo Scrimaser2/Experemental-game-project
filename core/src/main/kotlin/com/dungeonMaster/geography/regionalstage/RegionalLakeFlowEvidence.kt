@@ -42,15 +42,6 @@ private data class RegionalLakeCascadeFlowEvidence(
     val additionalOutflowByChild: Map<Int, Double>
 )
 
-private data class RegionalLakeTerminalFlowEvidence(val discrepancy: Double, val detail: String)
-
-private data class RegionalLakePortFlowEvidence(
-    val actualByPort: Map<String, Double>,
-    val expectedByPort: Map<String, Double>,
-    val discrepancy: Double,
-    val detail: String
-)
-
 internal class RegionalLakeFlowEvidenceBuilder {
     fun attributeLakeInflows(
         lakeIdByTerminalChild: Map<Int, String>,
@@ -65,14 +56,28 @@ internal class RegionalLakeFlowEvidenceBuilder {
     }
 
     fun measure(input: RegionalLakeFlowMeasurementInput): RegionalLakeFlowEvidence {
-        val flowMeasured = input.drainage.regionalResidualM3PerYear.isFinite() && input.drainage.downstream.all { it >= -1 }
         val cascadeFlows = cascadeFlows(input)
-        val terminalFlows = terminalFlows(input, cascadeFlows, flowMeasured)
-        val portFlows = portFlows(input, cascadeFlows)
+        val flowMeasured = input.drainage.regionalResidualM3PerYear.isFinite() &&
+            input.drainage.downstream.all { it >= -1 }
+        val measuredOutflowByCrossing = if (flowMeasured || input.drainage.status == "PASS") {
+            input.outgoingSpatialPorts.associate { port ->
+                port.crossingId to measuredPortOutflow(input, cascadeFlows, port)
+            }
+        } else {
+            emptyMap()
+        }
+        val flowEvidence = RegionalFlowEvidenceBuilder().measure(
+            RegionalFlowMeasurementInput(
+                input.drainage, input.routing, input.outgoingSpatialPorts, input.importedByPort,
+                measuredOutflowByCrossing, cascadeFlows.additionalOutflowByChild
+            )
+        )
         return RegionalLakeFlowEvidence(
-            flowMeasured, cascadeFlows.lakeIds, cascadeFlows.inflowCells, cascadeFlows.additionalOutflowByCrossing,
-            cascadeFlows.additionalOutflowByChild, terminalFlows.discrepancy, terminalFlows.detail,
-            portFlows.actualByPort, portFlows.expectedByPort, portFlows.discrepancy, portFlows.detail
+            flowEvidence.flowMeasured, cascadeFlows.lakeIds, cascadeFlows.inflowCells,
+            cascadeFlows.additionalOutflowByCrossing, cascadeFlows.additionalOutflowByChild,
+            flowEvidence.terminalDiscrepancyM3PerYear, flowEvidence.terminalDiscrepancyDetail,
+            flowEvidence.actualByPort, flowEvidence.expectedByPort,
+            flowEvidence.portDiscrepancyM3PerYear, flowEvidence.portDiscrepancyDetail
         )
     }
 
@@ -96,29 +101,6 @@ internal class RegionalLakeFlowEvidenceBuilder {
         return RegionalLakeCascadeFlowEvidence(lakeIds, inflowCells, additionalByCrossing, additionalByChild)
     }
 
-    private fun terminalFlows(
-        input: RegionalLakeFlowMeasurementInput,
-        cascades: RegionalLakeCascadeFlowEvidence,
-        flowMeasured: Boolean
-    ): RegionalLakeTerminalFlowEvidence {
-        if (!flowMeasured) return RegionalLakeTerminalFlowEvidence(Double.NaN, "")
-        var discrepancy = 0.0
-        val details = mutableListOf<String>()
-        input.routing.expectedByTerminal.forEach { (cell, expected) ->
-            val portsAtCell = input.outgoingSpatialPorts.filter { input.routing.crossingChild[it.crossingId] == cell }
-            val actual = if (portsAtCell.isEmpty()) {
-                input.drainage.accumulationM3PerYear.getOrElse(cell) { 0.0 } +
-                    (cascades.additionalOutflowByChild[cell] ?: 0.0)
-            } else portsAtCell.sumOf { measuredPortOutflow(input, cascades, it) }
-            val difference = kotlin.math.abs(actual - expected)
-            discrepancy += difference
-            if (difference > 1.0 && details.size < 5) {
-                details += "cell:$cell expected=$expected actual=$actual discrepancy=$difference"
-            }
-        }
-        return RegionalLakeTerminalFlowEvidence(discrepancy, details.joinToString("|"))
-    }
-
     private fun measuredPortOutflow(
         input: RegionalLakeFlowMeasurementInput,
         cascades: RegionalLakeCascadeFlowEvidence,
@@ -137,39 +119,5 @@ internal class RegionalLakeFlowEvidenceBuilder {
             else cascades.additionalOutflowByCrossing[port.crossingId] ?: 0.0,
             sourceLakeOutflowAtLakeTerminal
         )
-    }
-
-    private fun portFlows(
-        input: RegionalLakeFlowMeasurementInput,
-        cascades: RegionalLakeCascadeFlowEvidence
-    ): RegionalLakePortFlowEvidence {
-        val actualByPort = buildMap {
-            if (input.drainage.status == "PASS") input.outgoingSpatialPorts.forEach { port ->
-                put(port.crossingId, measuredPortOutflow(input, cascades, port))
-            }
-            input.importedByPort.forEach { (portId, volume) -> put(portId, volume) }
-        }
-        val expectedByPort = buildMap {
-            input.outgoingSpatialPorts.forEach { put(it.crossingId, it.annualVolumeM3PerYear) }
-            input.importedByPort.forEach { (portId, volume) -> put(portId, volume) }
-        }
-        if (input.drainage.status != "PASS") {
-            return RegionalLakePortFlowEvidence(actualByPort, expectedByPort, Double.NaN, "")
-        }
-        var discrepancy = 0.0
-        val details = mutableListOf<String>()
-        expectedByPort.forEach { (id, expected) ->
-            val actual = actualByPort[id]
-            if (actual == null) {
-                if (details.size < 5) details += "$id expected=$expected actual=MISSING"
-            } else {
-                val difference = kotlin.math.abs(actual - expected)
-                discrepancy = maxOf(discrepancy, difference)
-                if (difference > 1.0 && details.size < 5) {
-                    details += "$id expected=$expected actual=$actual discrepancy=$difference"
-                }
-            }
-        }
-        return RegionalLakePortFlowEvidence(actualByPort, expectedByPort, discrepancy, details.joinToString("|"))
     }
 }

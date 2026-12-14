@@ -394,15 +394,10 @@ object ConservativeRegionPartitioner {
         val ownershipPlan = RegionalOwnershipPreparation.prepare(size, spacing, worldExtentM, regionSizeM, regionEnumeration)
         val regionIds = ownershipPlan.regionIds
         val ownership = ownershipPlan.ownership
-        val precip = regionIds.associateWith { 0.0 }.toMutableMap()
-        val losses = regionIds.associateWith { 0.0 }.toMutableMap()
-        val lakeNet = mutableMapOf<Pair<String, RegionId>, Double>()
-        physicalInventory.sortedBy { it.cell }.forEach { item ->
-            val region = ownership.owner(item.cell)
-            precip[region] = precip.getValue(region) + item.precipitationM3PerYear
-            losses[region] = losses.getValue(region) + item.lossesM3PerYear
-            item.lakeId?.let { lake -> lakeNet[lake to region] = (lakeNet[lake to region] ?: 0.0) + item.lakePrecipitationM3PerYear - item.lakeLossesM3PerYear }
-        }
+        val inventoryTotals = aggregatePhysicalInventory(physicalInventory, regionIds, ownership)
+        val precip = inventoryTotals.precipitation
+        val losses = inventoryTotals.losses
+        val lakeNet = inventoryTotals.lakeNet
         val graphMeasurements = RegionalGraphPathMeasurement.measure(
             graph, ownership, regionIds, lakeNet, size, count
         )
@@ -434,6 +429,32 @@ object ConservativeRegionPartitioner {
             Collections.unmodifiableList(ArrayList(ledgers.sortedBy { it.region })),
             Collections.unmodifiableMap(LinkedHashMap(lakeResiduals)), (System.nanoTime() - started) / 1e6, hash,
             Collections.unmodifiableSet(LinkedHashSet(riverTransferIds)))
+    }
+
+    private data class RegionalInventoryTotals(
+        val precipitation: MutableMap<RegionId, Double>,
+        val losses: MutableMap<RegionId, Double>,
+        val lakeNet: MutableMap<Pair<String, RegionId>, Double>
+    )
+
+    private fun aggregatePhysicalInventory(
+        physicalInventory: List<PhysicalCellInventory>,
+        regionIds: List<RegionId>,
+        ownership: RegionOwnership
+    ): RegionalInventoryTotals {
+        val precipitation = regionIds.associateWith { 0.0 }.toMutableMap()
+        val losses = regionIds.associateWith { 0.0 }.toMutableMap()
+        val lakeNet = mutableMapOf<Pair<String, RegionId>, Double>()
+        physicalInventory.sortedBy { it.cell }.forEach { item ->
+            val region = ownership.owner(item.cell)
+            precipitation[region] = precipitation.getValue(region) + item.precipitationM3PerYear
+            losses[region] = losses.getValue(region) + item.lossesM3PerYear
+            item.lakeId?.let { lake ->
+                lakeNet[lake to region] = (lakeNet[lake to region] ?: 0.0) +
+                    item.lakePrecipitationM3PerYear - item.lakeLossesM3PerYear
+            }
+        }
+        return RegionalInventoryTotals(precipitation, losses, lakeNet)
     }
 
     private fun inferRasterSize(graph: EffectiveHydrologyGraphV1): Int {

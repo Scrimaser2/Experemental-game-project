@@ -56,7 +56,7 @@ check.dependsOn researchTest
 
 tasks.register('spatialStreamingArchitectureCheck') {
   group = 'verification'
-  description = 'Automatically analyzes compiled spatial and streaming production scopes with jdeps.'
+  description = 'Automatically analyzes compiled spatial, geography, hydrology, and streaming production scopes with jdeps.'
   dependsOn tasks.named('classes'), tasks.named('researchClasses')
   doLast {
     def jdeps = new File(System.getProperty('java.home'), 'bin/jdeps').absolutePath
@@ -66,6 +66,8 @@ tasks.register('spatialStreamingArchitectureCheck') {
       streaming: 'com/dungeonMaster/runtime/streaming',
       regionalProvider: 'com/dungeonMaster/runtime/terrain',
       canonicalTerrain: 'com/dungeonMaster/terrain',
+      globalHydrology: 'com/dungeonMaster/generation',
+      geography: 'com/dungeonMaster/geography',
       regionalGeneration: 'com/dungeonMaster/geography/regionalstage'
     ]
     def analyzed = [:]
@@ -81,6 +83,8 @@ tasks.register('spatialStreamingArchitectureCheck') {
       streaming: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
       regionalProvider: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
       canonicalTerrain: ~/^(com\.dungeonMaster\.(rendering|lwjgl3)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
+      globalHydrology: ~/^(com\.dungeonMaster\.(geography|rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
+      geography: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.badlogic\.gdx\.|org\.lwjgl\.)/,
       regionalGeneration: ~/^(com\.dungeonMaster\.(rendering|lwjgl3|terrainresearch)\.|com\.dungeonMaster\.geography\.RegionalTerrainGenerator$|com\.badlogic\.gdx\.|org\.lwjgl\.)/
     ]
     def violations = []
@@ -218,6 +222,55 @@ public final class CycleOrchestratorFixture {
     if (!stageToOrchestrator || !orchestratorToStage)
       throw new GradleException("ARCH-SPATIAL dependency-cycle negative fixture was not detected: ${cycleOutput}")
     println 'ARCH-SPATIAL regionalGeneration: forbidden logical cycle negative fixture detected.'
+
+    // Global generation math owns basin routing and must not reach upward into geography graph contracts.
+    def globalHydrologyFixtureSource = new File(fixtureRoot,
+        'src/com/dungeonMaster/generation/fixture/ForbiddenGeographyDependencyFixture.java')
+    globalHydrologyFixtureSource.parentFile.mkdirs()
+    globalHydrologyFixtureSource.text = '''package com.dungeonMaster.generation.fixture;
+public final class ForbiddenGeographyDependencyFixture {
+  public com.dungeonMaster.geography.EffectiveHydrologyGraphV1 graph;
+}
+'''
+    def globalHydrologyCompileResult = compiler.run(null, null, null, '-classpath', sourceSets.main.runtimeClasspath.asPath,
+        '-d', fixtureClasses.absolutePath, globalHydrologyFixtureSource.absolutePath)
+    if (globalHydrologyCompileResult != 0)
+      throw new GradleException("ARCH-SPATIAL globalHydrology dependency fixture did not compile: ${globalHydrologyCompileResult}")
+    def globalHydrologyFixtureClass = new File(fixtureClasses,
+        'com/dungeonMaster/generation/fixture/ForbiddenGeographyDependencyFixture.class')
+    def globalHydrologyFixtureProcess = new ProcessBuilder([jdeps, '--multi-release', 'base', '-verbose:class', '-filter:none',
+        '--class-path', sourceSets.main.runtimeClasspath.asPath, globalHydrologyFixtureClass.absolutePath]).redirectErrorStream(true).start()
+    def globalHydrologyFixtureOutput = globalHydrologyFixtureProcess.inputStream.getText('UTF-8')
+    if (globalHydrologyFixtureProcess.waitFor() != 0)
+      throw new GradleException("ARCH-SPATIAL globalHydrology fixture analysis failed: ${globalHydrologyFixtureOutput}")
+    if (!globalHydrologyFixtureOutput.readLines().any { it.contains(' -> com.dungeonMaster.geography.EffectiveHydrologyGraphV1 ') })
+      throw new GradleException("ARCH-SPATIAL globalHydrology forbidden geography edge was not detected: ${globalHydrologyFixtureOutput}")
+    println 'ARCH-SPATIAL globalHydrology: forbidden geography dependency negative fixture detected.'
+
+    // Geography validation and publication stages may not depend on research-only evidence code.
+    def geographyFixtureSource = new File(fixtureRoot,
+        'src/com/dungeonMaster/geography/fixture/ForbiddenResearchDependencyFixture.java')
+    geographyFixtureSource.parentFile.mkdirs()
+    geographyFixtureSource.text = '''package com.dungeonMaster.geography.fixture;
+public final class ForbiddenResearchDependencyFixture {
+  public com.dungeonMaster.terrainresearch.ResearchArtifactPolicy policy;
+}
+'''
+    def geographyCompileResult = compiler.run(null, null, null, '-classpath', sourceSets.research.runtimeClasspath.asPath,
+        '-d', fixtureClasses.absolutePath, geographyFixtureSource.absolutePath)
+    if (geographyCompileResult != 0)
+      throw new GradleException("ARCH-SPATIAL geography dependency fixture did not compile: ${geographyCompileResult}")
+    def geographyFixtureClass = new File(fixtureClasses,
+        'com/dungeonMaster/geography/fixture/ForbiddenResearchDependencyFixture.class')
+    def geographyFixtureProcess = new ProcessBuilder([jdeps, '--multi-release', 'base', '-verbose:class', '-filter:none',
+        '--class-path', sourceSets.research.runtimeClasspath.asPath, geographyFixtureClass.absolutePath]).redirectErrorStream(true).start()
+    def geographyFixtureOutput = geographyFixtureProcess.inputStream.getText('UTF-8')
+    if (geographyFixtureProcess.waitFor() != 0)
+      throw new GradleException("ARCH-SPATIAL geography fixture analysis failed: ${geographyFixtureOutput}")
+    if (!geographyFixtureOutput.readLines().any { it.contains(' -> com.dungeonMaster.terrainresearch.ResearchArtifactPolicy ') })
+      throw new GradleException("ARCH-SPATIAL geography forbidden research edge was not detected: ${geographyFixtureOutput}")
+    println 'ARCH-SPATIAL geography: forbidden research dependency negative fixture detected.'
+
     analyzed.each { label, files -> println "ARCH-SPATIAL ${label}: analyzed ${files.size()} fully qualified production JVM classes." }
     println 'ARCH-SPATIAL: framework, renderer, and research dependency rules passed for discovered production scopes.'
   }

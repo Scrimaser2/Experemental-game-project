@@ -17,30 +17,64 @@ internal object RegionalLakeAccountingAllocation {
             val involved = lakeResiduals.keys.filter { it.first == lake }.map { it.second }.distinct()
                 .sortedWith(compareBy<RegionId>({ it.x }, { it.y }))
             if (involved.size <= 1) return@forEach
-            val parent = linkedMapOf(involved.first() to null as RegionId?)
-            val queue = ArrayDeque<RegionId>(); queue.add(involved.first()); val treeOrder = mutableListOf<RegionId>()
-            while (queue.isNotEmpty()) {
-                val at = queue.removeFirst()
-                treeOrder += at
-                val neighbors = involved.filter { it !in parent && max(abs(it.x-at.x), abs(it.y-at.y)) == 1 }
-                    .sortedWith(compareBy<RegionId>({ it.x }, { it.y }))
-                neighbors.forEach { parent[it] = at; queue.add(it) }
-            }
-            require(parent.size == involved.size) { "Lake $lake attribution spans disconnected regions" }
-            val subtree = net.toMutableMap()
-            treeOrder.drop(1).asReversed().forEach { child ->
-                val amount = subtree.getValue(child); val par = parent.getValue(child)!!
-                if (abs(amount) > 1e-9) {
-                    val src = if (amount > 0) child else par; val dst = if (amount > 0) par else child
-                    // The Python oracle canonicalizes the textual region identities lexicographically.
-                    val ends = listOf(src.toString(), dst.toString()).sorted()
-                    lakeTransfers += LakeAccountingTransfer("lake-internal:$lake:${ends[0]}:${ends[1]}", lake, src, dst, abs(amount))
-                }
-                subtree[par] = subtree.getValue(par) + amount
-            }
+            val tree = attributionTree(lake, involved)
+            appendSubtreeTransfers(lake, net, tree, lakeTransfers)
         }
         return lakeTransfers
     }
+
+    private fun attributionTree(lake: String, involved: List<RegionId>): LakeAttributionTree {
+        val parent = linkedMapOf(involved.first() to null as RegionId?)
+        val queue = ArrayDeque<RegionId>()
+        queue.add(involved.first())
+        val treeOrder = mutableListOf<RegionId>()
+        while (queue.isNotEmpty()) {
+            val at = queue.removeFirst()
+            treeOrder += at
+            val neighbors = involved.filter { it !in parent && max(abs(it.x - at.x), abs(it.y - at.y)) == 1 }
+                .sortedWith(compareBy<RegionId>({ it.x }, { it.y }))
+            neighbors.forEach { parent[it] = at; queue.add(it) }
+        }
+        require(parent.size == involved.size) { "Lake $lake attribution spans disconnected regions" }
+        return LakeAttributionTree(parent, treeOrder)
+    }
+
+    private fun appendSubtreeTransfers(
+        lake: String,
+        net: Map<RegionId, Double>,
+        tree: LakeAttributionTree,
+        lakeTransfers: MutableList<LakeAccountingTransfer>
+    ) {
+        val subtree = net.toMutableMap()
+        tree.order.drop(1).asReversed().forEach { child ->
+            val amount = subtree.getValue(child)
+            val parent = tree.parent.getValue(child)!!
+            appendTransfer(lake, child, parent, amount, lakeTransfers)
+            subtree[parent] = subtree.getValue(parent) + amount
+        }
+    }
+
+    private fun appendTransfer(
+        lake: String,
+        child: RegionId,
+        parent: RegionId,
+        amount: Double,
+        lakeTransfers: MutableList<LakeAccountingTransfer>
+    ) {
+        if (abs(amount) <= 1e-9) return
+        val source = if (amount > 0) child else parent
+        val destination = if (amount > 0) parent else child
+        // The Python oracle canonicalizes the textual region identities lexicographically.
+        val ends = listOf(source.toString(), destination.toString()).sorted()
+        lakeTransfers += LakeAccountingTransfer(
+            "lake-internal:$lake:${ends[0]}:${ends[1]}", lake, source, destination, abs(amount)
+        )
+    }
+
+    private data class LakeAttributionTree(
+        val parent: Map<RegionId, RegionId?>,
+        val order: List<RegionId>
+    )
 }
 
 /** Assembles independently owned regional ledgers and checks the established balance tolerance. */

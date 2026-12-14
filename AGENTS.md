@@ -65,3 +65,17 @@
 - Preserve ordered first-failure lake diagnostics and unsupported-geometry outcomes during structural changes.
 - Publish completed lake values without retaining mutable preparation or routing workspaces; transfer large arrays only with explicit ownership.
 - Structural lake orchestration changes require deterministic baseline-versus-candidate evidence; owner-approved historical performance deferral remains a deferral, not a pass.
+
+## Global and regional hydrology decomposition
+
+- Global basin preparation, terrestrial runoff accumulation, basin cascade orchestration, effective-graph construction, and graph flow propagation are distinct responsibilities with explicit input/output contracts.
+- Conservative and legacy effective-graph policies remain separate where their source, loss, terminal, endorheic, overflow, or lake-volume behavior differs.
+- Independent graph identity, quantity, topology, node/world balance, spatial path, and world source-ownership validation reconstructs evidence from graph/world inputs; it does not trust a solver's residual as proof.
+- Regional ownership and physical transfer reconstruction preserve canonical parent-cell, transfer and crossing identities. Logical lake accounting remains nonspatial and does not become a physical boundary port.
+- Regional partition/contract materialization, drainage topology, terrain conditioning, flow accumulation, generic regional flow evidence, and lake-specific flow corrections retain explicit boundaries.
+- Preserve existing iteration order, priority queue ordering, arithmetic and summation order, thresholds, failure text, result statuses and partial failure arrays during structural extraction.
+- A published graph, partition, contract, drainage or regional snapshot must not retain an active mutable preparation or routing workspace. Large primitive buffers keep a named owner and explicit publication/transfer boundary.
+- RegionalTerrainGenerator coordinates specialized stages and interleaved feedback. Do not hide its remaining complexity by relocating the full coordinator or creating a universal hydrology context.
+- Characterize global results, partitions and regional outputs on the exact baseline before refactoring. Keep global differential equality, cache-mode equality, request-order independence, repeated-run determinism and retained-result stability as separate claims.
+- Architecture checks automatically discover new hydrology production classes and execute representative compiled forbidden-dependency fixtures. Documentation does not replace those checks.
+- Preserve historical routing performance `BLOCKED_REPEATABILITY`, lake performance `NOT_PROVEN` and the owner-approved deferral to Phase 3B.4a.6. A deferral is not measured success and does not cover a newly demonstrated regression.

@@ -192,8 +192,10 @@ object RegionalTerrainGenerator {
         val transitDestinationByPort = boundary.transitDestinationByPort
         var regionalTransitPorts = boundary.transitPorts
         val childOwnership = RegionalParentChildOwnershipPreparation.prepare(
-            partition, graph, bounds, width, height, cellSizeM, parentSpacing,
-            outgoingTransfers, incomingTransfers, portChildByTransferId
+            RegionalParentChildOwnershipInput(
+                partition, graph, bounds, width, height, cellSizeM, parentSpacing,
+                outgoingTransfers, incomingTransfers, portChildByTransferId
+            )
         )
         val parentToChild = childOwnership.parentToChild
         val parentCellByAnchor = childOwnership.parentCellByAnchor
@@ -246,9 +248,10 @@ object RegionalTerrainGenerator {
         }
         val receiver = graph.routingReceivers.takeIf { it.size == size * size }?.toIntArray() ?: world.hydrology.downstream
         val boundaryFlowInputs = RegionalBoundaryFlowPreparation.prepare(
-            graph, partition, bounds.id, parentToChild,
-            lakeTerminalCells, outgoingTransfers, incomingTransfers, transitSegments,
-            crossingChild, portChildByTransferId
+            RegionalBoundaryFlowRequest(
+                graph, partition, bounds.id, parentToChild, lakeTerminalCells, outgoingTransfers,
+                incomingTransfers, transitSegments, crossingChild, portChildByTransferId
+            )
         )
         val terminals = boundaryFlowInputs.terminals
         val expectedByTerminal = boundaryFlowInputs.expectedByTerminalM3PerYear
@@ -276,13 +279,17 @@ object RegionalTerrainGenerator {
             lakeSpillwayOutflowM3PerYear, lakeSpillwayOutletNodeByLake
         )
         RegionalParentTerminalPreparation.append(
-            terminals, regionParentCells, receiver, parentToChild, world.fields.landMask,
-            size, partition, bounds.id, outgoingTransfers
+            RegionalParentTerminalRequest(
+                terminals, regionParentCells, receiver, parentToChild, world.fields.landMask,
+                size, partition, bounds.id, outgoingTransfers
+            )
         )
 
         val expectedTerminalByAnchor = RegionalParentDestinationPreparation.prepare(
-            zoneAnchorByChild, parentCellByAnchor, regionParentCells, receiver, partition, bounds.id,
-            parentToChild, terminals, outgoingTransfers, portChildByTransferId, graph, world.fields.landMask, size
+            RegionalParentDestinationRequest(
+                zoneAnchorByChild, parentCellByAnchor, regionParentCells, receiver, partition, bounds.id,
+                parentToChild, terminals, outgoingTransfers, portChildByTransferId, graph, world.fields.landMask, size
+            )
         )
         val lakeRoutingDestinations = RegionalLakeRoutingDestinationIntegration().apply(
             RegionalLakeRoutingDestinationInput(
@@ -470,9 +477,11 @@ object RegionalTerrainGenerator {
             graph, partition, physicalInventory, bounds.id
         )
         val destinationDiagnostic = RegionalDestinationMismatchDiagnostics.describe(
-            drainage, routingResult, count, physicalInventory, partition.ownership, parentToChild,
-            graph, world, size, receiver, lakeIdByTerminalChild, spatialPorts, incomingTransfers,
-            outgoingTransfers, bounds.id
+            RegionalDestinationMismatchInput(
+                drainage, routingResult, count, physicalInventory, partition.ownership, parentToChild,
+                graph, world, size, receiver, lakeIdByTerminalChild, spatialPorts, incomingTransfers,
+                outgoingTransfers, bounds.id
+            )
         )
         val actualByPort = flowEvidence.actualByPort
         val waterAccountingStarted = metrics?.let { System.nanoTime() }
@@ -552,14 +561,16 @@ object RegionalTerrainGenerator {
         val accepted = qualification.accepted
         val status = qualification.status
         val message = if (status == "PASS") null else RegionalFailureMessageAssembly.assemble(
-            status, conflict, drainage.message, destinationDiagnostic, lakeGraphValidation.issues,
-            fractionalFootprintsValid, shorelineFailure, duplicateOutputCell?.crossingIds,
-            duplicateOutputCell?.rasterCell, connectorElevationValid, discrepancy,
-            terminalDiscrepancyDetail, portDiscrepancy, portDiscrepancyDetail, residual,
-            routingResult.localRunoff.sum(), routingResult.imported.values.sum() - actualLakeSpillImports.values.sum(),
-            lakeNetPhysicalInput, lakeAccountingIn, lakeAccountingOut, totalOut,
-            spillwayLakeTerminalCells.sumOf { drainage.accumulationM3PerYear.getOrElse(it) { 0.0 } },
-            actualLakeSpillImports.values.sum(), sourceDiscrepancy
+            RegionalFailureMessageInput(
+                status, conflict, drainage.message, destinationDiagnostic, lakeGraphValidation.issues,
+                fractionalFootprintsValid, shorelineFailure, duplicateOutputCell?.crossingIds,
+                duplicateOutputCell?.rasterCell, connectorElevationValid, discrepancy,
+                terminalDiscrepancyDetail, portDiscrepancy, portDiscrepancyDetail, residual,
+                routingResult.localRunoff.sum(), routingResult.imported.values.sum() - actualLakeSpillImports.values.sum(),
+                lakeNetPhysicalInput, lakeAccountingIn, lakeAccountingOut, totalOut,
+                spillwayLakeTerminalCells.sumOf { drainage.accumulationM3PerYear.getOrElse(it) { 0.0 } },
+                actualLakeSpillImports.values.sum(), sourceDiscrepancy
+            )
         )
         validationStarted?.let { metrics?.record("runtime_validation", System.nanoTime() - it) }
         val regionalPhysicalPorts = RegionalPhysicalPortPublication.publish(

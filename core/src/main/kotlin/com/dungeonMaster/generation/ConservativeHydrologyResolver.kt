@@ -40,21 +40,22 @@ internal object ConservativeHydrologyResolver {
         val basins = legacy.basins
         if (basins.isEmpty()) return ConservativeHydrologyResultV1(emptyMap(), emptyMap(), emptyMap(), emptyList(), 0.0, legacy.downstream.copyOf(), legacy.filledHeight.copyOf())
         val basinRouting = ConservativeBasinRoutingPreparation.prepare(basins, size, total, legacy.downstream)
-        val basinById = basinRouting.basinById
         val candidateBasinAt = basinRouting.candidateBasinAt
         val routingReceivers = basinRouting.routingReceivers
         val basinTerms = ConservativeBasinPhysicalTermPreparation.prepare(basins, fields, config, size)
-        val termsByBasin = basinTerms.termsByBasin
-        val termCellsByBasin = basinTerms.termCellsByBasin
         val terrestrialRouting = ConservativeTerrestrialRunoffRouting.prepare(fields, size, total, area, routingReceivers)
-        val runoffByCell = terrestrialRouting.runoffByCell
-        val landCells = terrestrialRouting.landCells
         val basinCascade = ConservativeBasinCascadeTopologyPreparation.prepare(basins, candidateBasinAt, routingReceivers)
-        val receiverByBasin = basinCascade.receiverByBasin
-        val order = basinCascade.order
         val cascadeResult = ConservativeBasinCascadeSolver.solve(
-            basins, basinById, candidateBasinAt, routingReceivers, termsByBasin, termCellsByBasin,
-            runoffByCell, landCells, receiverByBasin, order, fields, size, total, config.minimumLakeAreaCells
+            ConservativeBasinCascadeInput(
+                basins = basins,
+                basinRouting = basinRouting,
+                basinTerms = basinTerms,
+                terrestrialRouting = terrestrialRouting,
+                basinCascade = basinCascade,
+                fields = fields,
+                size = size,
+                minimumLakeAreaCells = config.minimumLakeAreaCells
+            )
         )
         return ConservativeHydrologyResultV1(
             cascadeResult.solutions, cascadeResult.ownership, cascadeResult.inputs, cascadeResult.nodes,

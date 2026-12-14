@@ -4,127 +4,164 @@ import com.dungeonMaster.generation.GeneratedWorld
 
 /** Independently checks graph paths against D8 geometry and published lake spillways. */
 internal object EffectiveHydrologySpatialPathAuditor {
-    fun audit(graph: EffectiveHydrologyGraphV1, world: GeneratedWorld): SpatialPathAudit {
-        val issues = mutableListOf<String>()
-        val unsupported = mutableListOf<String>()
-        val size = world.size
-        val total = size * size
-        var uphillOriginal = 0
-        var uphillConditioned = 0
-        var maxOriginalRise = 0.0
-        var maxConditionedRise = 0.0
-        var conditionedToleranceViolations = 0
-        val lakeNodes = graph.lakeEquilibria.map { it.lakeNodeId }.toSet()
-        graph.edges.forEach { edge ->
-            if (edge.spatialStatus != "RECONSTRUCTED") {
-                unsupported += edge.id
-                issues += "UNSUPPORTED_SPATIAL_PATH:${edge.id}:${edge.spatialStatus}"
-            }
-            if (edge.parentRasterPath.isEmpty()) {
-                if (edge.annualVolumeM3 > 0.0) {
-                    unsupported += edge.id
-                    issues += "POSITIVE_FLOW_WITHOUT_SPATIAL_PATH:${edge.id}:${edge.type}:${edge.annualVolumeM3}"
-                }
-                return@forEach
-            }
-            if (edge.type == "LAKE_OVERFLOW" && edge.parentRasterPath.size < 2) {
-                unsupported += edge.id
-                issues += "LAKE_OVERFLOW_SPILLWAY_PATH_INCOMPLETE:${edge.id}:${edge.parentRasterPath.size}"
-            }
-            val sourceCell = edge.from.removePrefix("cell:").toIntOrNull()
-                ?: edge.parentCell
-            if (sourceCell == null || edge.parentRasterPath.firstOrNull() != sourceCell ||
-                (edge.from.startsWith("cell:") && edge.parentCell != sourceCell))
-                issues += "SPATIAL_SOURCE_ENDPOINT_MISMATCH:${edge.id}:${edge.parentCell}:${edge.parentRasterPath.firstOrNull()}"
-            edge.parentRasterPath.forEach { cell ->
-                if (cell !in 0 until total) issues += "SPATIAL_PATH_CELL_OUT_OF_RANGE:${edge.id}:$cell"
-            }
-            edge.parentRasterPath.zipWithNext().forEachIndexed { transitionIndex, (from, to) ->
-                val receivers = graph.routingReceivers.takeIf { it.size == total } ?: world.hydrology.downstream.asList()
-                val dx = kotlin.math.abs(from % size - to % size)
-                val dy = kotlin.math.abs(from / size - to / size)
-                if (dx > 1 || dy > 1 || (dx == 0 && dy == 0))
-                    issues += "SPATIAL_NON_ADJACENT_D8:${edge.id}:$from:$to"
-                val declaredSpillwayStep = edge.type == "LAKE_OVERFLOW" && transitionIndex == 0 &&
-                    graph.spillwayByLakeNode[edge.from] == (from to to)
-                if (from in 0 until total && receivers[from] != to && !declaredSpillwayStep)
-                    issues += "SPATIAL_PATH_NOT_D8:${edge.id}:$from:$to"
-                if (from in 0 until total && to in 0 until total) {
-                    val originalDelta = world.fields.height[to / size][to % size].toDouble() -
-                        world.fields.height[from / size][from % size].toDouble()
-                    if (originalDelta > 1e-8) {
-                        uphillOriginal++
-                        maxOriginalRise = maxOf(maxOriginalRise, originalDelta)
-                    }
-                    val surface = graph.conditionedElevationByCell.takeIf { it.size == total }
-                    if (surface != null) {
-                        val delta = surface[to] - surface[from]
-                        if (delta > 1e-8) {
-                            uphillConditioned++
-                            maxConditionedRise = maxOf(maxConditionedRise, delta)
-                        }
-                        if (delta > EffectiveHydrologyValidator.FLAT_ROUTING_TOLERANCE) {
-                            conditionedToleranceViolations++
-                            issues += "UPHILL_CONDITIONED_TRANSITION:${edge.id}:$from:$to:$delta"
-                        }
-                    }
-                }
-            }
-            if (edge.type == "LAKE_OVERFLOW") {
-                val transition = graph.spillwayByLakeNode[edge.from]
-                val first = edge.parentRasterPath.take(2)
-                if (transition == null || first != listOf(transition.first, transition.second) || edge.parentCell != transition.first)
-                    issues += "SPILLWAY_SOURCE_OR_TRANSITION_MISMATCH:${edge.id}:${first.joinToString(":")}"
-                if (transition != null) {
-                    val (spill, outlet) = transition
-                    val dx = kotlin.math.abs(spill % size - outlet % size)
-                    val dy = kotlin.math.abs(spill / size - outlet / size)
-                    if (dx > 1 || dy > 1 || (dx == 0 && dy == 0)) issues += "SPILLWAY_NOT_ADJACENT:${edge.id}:$spill:$outlet"
-                    val lake = graph.lakeEquilibria.firstOrNull { it.lakeNodeId == edge.from }
-                    if (lake == null || kotlin.math.abs(lake.surfaceElevationM - lake.spillwayElevationM) > 1e-8)
-                        issues += "SPILLWAY_EQUILIBRIUM_THRESHOLD_MISMATCH:${edge.id}"
-                    val lakeId = edge.from.substringAfterLast(':').toIntOrNull()
-                    val basin = lakeId?.let { id -> world.hydrology.basins.firstOrNull { it.id == id } }
-                    if (basin == null || basin.spillCell != spill || basin.outletCell != outlet ||
-                        kotlin.math.abs(basin.spillElevationMeters.toDouble() - (lake?.spillwayElevationM ?: Double.NaN)) > 1e-6)
-                        issues += "SPILLWAY_DOES_NOT_MATCH_SOURCE_BASIN:${edge.id}:$spill:$outlet"
-                }
-            }
-            val expected = when {
-                edge.to.startsWith("cell:") -> edge.to.substringAfter(':').toIntOrNull()
-                edge.to.startsWith("ocean:") -> edge.to.substringAfter(':').toIntOrNull()
-                edge.to.startsWith("boundary:") -> edge.to.substringAfter(':').toIntOrNull()
-                else -> null
-            }
-            if (expected != null) {
-                if (edge.parentRasterPath.lastOrNull() != expected)
-                    issues += "SPATIAL_DESTINATION_ENDPOINT_MISMATCH:${edge.id}:${edge.parentRasterPath.lastOrNull()}:$expected"
-                if (edge.to.startsWith("ocean:") && expected in 0 until total && world.fields.landMask[expected / size][expected % size])
-                    issues += "OCEAN_ENDPOINT_IS_LAND:${edge.id}:$expected"
-                if (edge.to.startsWith("boundary:")) {
-                    val x = expected % size; val y = expected / size
-                    if (x != 0 && y != 0 && x != size - 1 && y != size - 1)
-                        issues += "WORLD_BOUNDARY_ENDPOINT_IS_INTERIOR:${edge.id}:$expected"
-                    val source = edge.parentRasterPath.firstOrNull()
-                    val receivers = graph.routingReceivers.takeIf { it.size == total } ?: world.hydrology.downstream.asList()
-                    if (source == null || source !in 0 until total || receivers[source] != -1)
-                        issues += "WORLD_BOUNDARY_ENDPOINT_HAS_RASTER_RECEIVER:${edge.id}:$source"
-                }
-            }
-            if (edge.entryCoordinate != edge.parentRasterPath.firstOrNull()?.let { RasterCoordinate(it % size, it / size) })
-                issues += "SPATIAL_ENTRY_COORDINATE_MISMATCH:${edge.id}"
-            if (edge.exitCoordinate != edge.parentRasterPath.lastOrNull()?.let { RasterCoordinate(it % size, it / size) })
-                issues += "SPATIAL_EXIT_COORDINATE_MISMATCH:${edge.id}"
-            if (edge.to in lakeNodes && edge.lakeSemantics == null)
-                issues += "MISSING_LAKE_TRANSFER_SEMANTICS:${edge.id}"
-            if (edge.to in lakeNodes) {
-                val actualLake = edge.parentRasterPath.lastOrNull()?.let { graph.floodedLakeByCell[it] }
-                if (actualLake != edge.to)
-                    issues += "SPATIAL_PATH_WRONG_LAKE_DESTINATION:${edge.id}:${actualLake ?: "NONE"}:${edge.to}"
-            }
-        }
+    fun audit(graph: EffectiveHydrologyGraphV1, world: GeneratedWorld): SpatialPathAudit =
+        EffectiveHydrologySpatialAuditWorkspace(graph, world).audit()
+}
+
+/** Reconstructs independent spatial evidence while retaining edge and diagnostic order. */
+private class EffectiveHydrologySpatialAuditWorkspace(
+    private val graph: EffectiveHydrologyGraphV1,
+    private val world: GeneratedWorld
+) {
+    private val size = world.size
+    private val total = size * size
+    private val receivers = graph.routingReceivers.takeIf { it.size == total } ?: world.hydrology.downstream.asList()
+    private val lakeNodes = graph.lakeEquilibria.map { it.lakeNodeId }.toSet()
+    private val issues = mutableListOf<String>()
+    private val unsupported = mutableListOf<String>()
+    private var uphillOriginal = 0
+    private var uphillConditioned = 0
+    private var maxOriginalRise = 0.0
+    private var maxConditionedRise = 0.0
+    private var conditionedToleranceViolations = 0
+
+    fun audit(): SpatialPathAudit {
+        graph.edges.forEach(::auditEdge)
         return SpatialPathAudit(issues.isEmpty(), issues.distinct(), unsupported.distinct(),
             uphillOriginal, uphillConditioned, maxOriginalRise, maxConditionedRise, conditionedToleranceViolations)
+    }
+
+    private fun auditEdge(edge: EffectiveFlowEdge) {
+        if (edge.spatialStatus != "RECONSTRUCTED") {
+            unsupported += edge.id
+            issues += "UNSUPPORTED_SPATIAL_PATH:${edge.id}:${edge.spatialStatus}"
+        }
+        if (edge.parentRasterPath.isEmpty()) {
+            auditMissingPath(edge)
+            return
+        }
+        if (edge.type == "LAKE_OVERFLOW" && edge.parentRasterPath.size < 2) {
+            unsupported += edge.id
+            issues += "LAKE_OVERFLOW_SPILLWAY_PATH_INCOMPLETE:${edge.id}:${edge.parentRasterPath.size}"
+        }
+        auditSourceAndCells(edge)
+        edge.parentRasterPath.zipWithNext().forEachIndexed { index, (from, to) -> auditTransition(edge, index, from, to) }
+        auditSpillway(edge)
+        auditDestination(edge)
+        auditCoordinates(edge)
+        auditLakeTransfer(edge)
+    }
+
+    private fun auditMissingPath(edge: EffectiveFlowEdge) {
+        if (edge.annualVolumeM3 > 0.0) {
+            unsupported += edge.id
+            issues += "POSITIVE_FLOW_WITHOUT_SPATIAL_PATH:${edge.id}:${edge.type}:${edge.annualVolumeM3}"
+        }
+    }
+
+    private fun auditSourceAndCells(edge: EffectiveFlowEdge) {
+        val sourceCell = edge.from.removePrefix("cell:").toIntOrNull() ?: edge.parentCell
+        if (sourceCell == null || edge.parentRasterPath.firstOrNull() != sourceCell ||
+            (edge.from.startsWith("cell:") && edge.parentCell != sourceCell))
+            issues += "SPATIAL_SOURCE_ENDPOINT_MISMATCH:${edge.id}:${edge.parentCell}:${edge.parentRasterPath.firstOrNull()}"
+        edge.parentRasterPath.forEach { cell ->
+            if (cell !in 0 until total) issues += "SPATIAL_PATH_CELL_OUT_OF_RANGE:${edge.id}:$cell"
+        }
+    }
+
+    private fun auditTransition(edge: EffectiveFlowEdge, index: Int, from: Int, to: Int) {
+        val dx = kotlin.math.abs(from % size - to % size)
+        val dy = kotlin.math.abs(from / size - to / size)
+        if (dx > 1 || dy > 1 || (dx == 0 && dy == 0)) issues += "SPATIAL_NON_ADJACENT_D8:${edge.id}:$from:$to"
+        val declaredSpillwayStep = edge.type == "LAKE_OVERFLOW" && index == 0 &&
+            graph.spillwayByLakeNode[edge.from] == (from to to)
+        if (from in 0 until total && receivers[from] != to && !declaredSpillwayStep)
+            issues += "SPATIAL_PATH_NOT_D8:${edge.id}:$from:$to"
+        if (from in 0 until total && to in 0 until total) auditElevationTransition(edge, from, to)
+    }
+
+    private fun auditElevationTransition(edge: EffectiveFlowEdge, from: Int, to: Int) {
+        val originalDelta = world.fields.height[to / size][to % size].toDouble() -
+            world.fields.height[from / size][from % size].toDouble()
+        if (originalDelta > 1e-8) {
+            uphillOriginal++
+            maxOriginalRise = maxOf(maxOriginalRise, originalDelta)
+        }
+        val surface = graph.conditionedElevationByCell.takeIf { it.size == total } ?: return
+        val delta = surface[to] - surface[from]
+        if (delta > 1e-8) {
+            uphillConditioned++
+            maxConditionedRise = maxOf(maxConditionedRise, delta)
+        }
+        if (delta > EffectiveHydrologyValidator.FLAT_ROUTING_TOLERANCE) {
+            conditionedToleranceViolations++
+            issues += "UPHILL_CONDITIONED_TRANSITION:${edge.id}:$from:$to:$delta"
+        }
+    }
+
+    private fun auditSpillway(edge: EffectiveFlowEdge) {
+        if (edge.type != "LAKE_OVERFLOW") return
+        val transition = graph.spillwayByLakeNode[edge.from]
+        val first = edge.parentRasterPath.take(2)
+        if (transition == null || first != listOf(transition.first, transition.second) || edge.parentCell != transition.first)
+            issues += "SPILLWAY_SOURCE_OR_TRANSITION_MISMATCH:${edge.id}:${first.joinToString(":")}"
+        if (transition != null) auditDeclaredSpillway(edge, transition.first, transition.second)
+    }
+
+    private fun auditDeclaredSpillway(edge: EffectiveFlowEdge, spill: Int, outlet: Int) {
+        val dx = kotlin.math.abs(spill % size - outlet % size)
+        val dy = kotlin.math.abs(spill / size - outlet / size)
+        if (dx > 1 || dy > 1 || (dx == 0 && dy == 0)) issues += "SPILLWAY_NOT_ADJACENT:${edge.id}:$spill:$outlet"
+        val lake = graph.lakeEquilibria.firstOrNull { it.lakeNodeId == edge.from }
+        if (lake == null || kotlin.math.abs(lake.surfaceElevationM - lake.spillwayElevationM) > 1e-8)
+            issues += "SPILLWAY_EQUILIBRIUM_THRESHOLD_MISMATCH:${edge.id}"
+        val lakeId = edge.from.substringAfterLast(':').toIntOrNull()
+        val basin = lakeId?.let { id -> world.hydrology.basins.firstOrNull { it.id == id } }
+        if (basin == null || basin.spillCell != spill || basin.outletCell != outlet ||
+            kotlin.math.abs(basin.spillElevationMeters.toDouble() - (lake?.spillwayElevationM ?: Double.NaN)) > 1e-6)
+            issues += "SPILLWAY_DOES_NOT_MATCH_SOURCE_BASIN:${edge.id}:$spill:$outlet"
+    }
+
+    private fun auditDestination(edge: EffectiveFlowEdge) {
+        val expected = when {
+            edge.to.startsWith("cell:") -> edge.to.substringAfter(':').toIntOrNull()
+            edge.to.startsWith("ocean:") -> edge.to.substringAfter(':').toIntOrNull()
+            edge.to.startsWith("boundary:") -> edge.to.substringAfter(':').toIntOrNull()
+            else -> null
+        } ?: return
+        if (edge.parentRasterPath.lastOrNull() != expected)
+            issues += "SPATIAL_DESTINATION_ENDPOINT_MISMATCH:${edge.id}:${edge.parentRasterPath.lastOrNull()}:$expected"
+        if (edge.to.startsWith("ocean:") && expected in 0 until total &&
+            world.fields.landMask[expected / size][expected % size]) issues += "OCEAN_ENDPOINT_IS_LAND:${edge.id}:$expected"
+        if (edge.to.startsWith("boundary:")) auditBoundaryDestination(edge, expected)
+    }
+
+    private fun auditBoundaryDestination(edge: EffectiveFlowEdge, expected: Int) {
+        val x = expected % size
+        val y = expected / size
+        if (x != 0 && y != 0 && x != size - 1 && y != size - 1)
+            issues += "WORLD_BOUNDARY_ENDPOINT_IS_INTERIOR:${edge.id}:$expected"
+        val source = edge.parentRasterPath.firstOrNull()
+        if (source == null || source !in 0 until total || receivers[source] != -1)
+            issues += "WORLD_BOUNDARY_ENDPOINT_HAS_RASTER_RECEIVER:${edge.id}:$source"
+    }
+
+    private fun auditCoordinates(edge: EffectiveFlowEdge) {
+        if (edge.entryCoordinate != coordinate(edge.parentRasterPath.firstOrNull()))
+            issues += "SPATIAL_ENTRY_COORDINATE_MISMATCH:${edge.id}"
+        if (edge.exitCoordinate != coordinate(edge.parentRasterPath.lastOrNull()))
+            issues += "SPATIAL_EXIT_COORDINATE_MISMATCH:${edge.id}"
+    }
+
+    private fun coordinate(cell: Int?): RasterCoordinate? =
+        cell?.let { RasterCoordinate(it % size, it / size) }
+
+    private fun auditLakeTransfer(edge: EffectiveFlowEdge) {
+        if (edge.to in lakeNodes && edge.lakeSemantics == null) issues += "MISSING_LAKE_TRANSFER_SEMANTICS:${edge.id}"
+        if (edge.to !in lakeNodes) return
+        val actualLake = edge.parentRasterPath.lastOrNull()?.let { graph.floodedLakeByCell[it] }
+        if (actualLake != edge.to)
+            issues += "SPATIAL_PATH_WRONG_LAKE_DESTINATION:${edge.id}:${actualLake ?: "NONE"}:${edge.to}"
     }
 }
 
@@ -192,21 +229,38 @@ internal object EffectiveHydrologyLakeEquilibriumChecks {
         val equilibriumLakeIds = graph.lakeEquilibria.map { it.lakeNodeId }
         if (equilibriumLakeIds.toSet().size != equilibriumLakeIds.size) issues += "DUPLICATE_LAKE_EQUILIBRIUM_RECORD"
         val lakeNodeIds = graph.nodes.filter { it.kind == "LAKE" || it.kind == "ENDORHEIC_LAKE" }.map { it.id }.toSet()
+        appendLakeNodeIssues(equilibriumLakeIds, lakeNodeIds, issues)
+        graph.lakeEquilibria.forEach { lake -> appendLakeRecordIssues(graph, lake, absoluteToleranceM3, issues) }
+    }
+
+    private fun appendLakeNodeIssues(
+        equilibriumLakeIds: List<String>,
+        lakeNodeIds: Set<String>,
+        issues: MutableList<String>
+    ) {
         (lakeNodeIds - equilibriumLakeIds.toSet()).forEach { issues += "MISSING_LAKE_EQUILIBRIUM:$it" }
         (equilibriumLakeIds.toSet() - lakeNodeIds).forEach { issues += "INVALID_LAKE_EQUILIBRIUM_NODE:$it" }
-        graph.lakeEquilibria.forEach { lake ->
-            if (!lake.surfaceElevationM.isFinite() || !lake.spillwayElevationM.isFinite() ||
-                !lake.overflowM3PerYear.isFinite() || lake.overflowM3PerYear < 0.0) {
-                issues += "INVALID_LAKE_EQUILIBRIUM:${lake.lakeNodeId}"
-            }
-            if (lake.surfaceElevationM > lake.spillwayElevationM + 1e-8) issues += "LAKE_ABOVE_SPILLWAY:${lake.lakeNodeId}"
-            if (lake.spills && kotlin.math.abs(lake.surfaceElevationM - lake.spillwayElevationM) > 1e-8)
-                issues += "SPILLING_LAKE_BELOW_SPILLWAY:${lake.lakeNodeId}"
-            if (!lake.spills && lake.overflowM3PerYear > absoluteToleranceM3) issues += "NONSPILLING_LAKE_HAS_OVERFLOW:${lake.lakeNodeId}"
-            val edgeOverflow = graph.edges.filter { it.from == lake.lakeNodeId && it.type == "LAKE_OVERFLOW" }.sumOf { it.annualVolumeM3 }
-            if (kotlin.math.abs(edgeOverflow - lake.overflowM3PerYear) > absoluteToleranceM3)
-                issues += "LAKE_OVERFLOW_EDGE_MISMATCH:${lake.lakeNodeId}"
+    }
+
+    private fun appendLakeRecordIssues(
+        graph: EffectiveHydrologyGraphV1,
+        lake: LakeEquilibriumRecord,
+        absoluteToleranceM3: Double,
+        issues: MutableList<String>
+    ) {
+        if (!lake.surfaceElevationM.isFinite() || !lake.spillwayElevationM.isFinite() ||
+            !lake.overflowM3PerYear.isFinite() || lake.overflowM3PerYear < 0.0) {
+            issues += "INVALID_LAKE_EQUILIBRIUM:${lake.lakeNodeId}"
         }
+        if (lake.surfaceElevationM > lake.spillwayElevationM + 1e-8) issues += "LAKE_ABOVE_SPILLWAY:${lake.lakeNodeId}"
+        if (lake.spills && kotlin.math.abs(lake.surfaceElevationM - lake.spillwayElevationM) > 1e-8)
+            issues += "SPILLING_LAKE_BELOW_SPILLWAY:${lake.lakeNodeId}"
+        if (!lake.spills && lake.overflowM3PerYear > absoluteToleranceM3)
+            issues += "NONSPILLING_LAKE_HAS_OVERFLOW:${lake.lakeNodeId}"
+        val edgeOverflow = graph.edges.filter { it.from == lake.lakeNodeId && it.type == "LAKE_OVERFLOW" }
+            .sumOf { it.annualVolumeM3 }
+        if (kotlin.math.abs(edgeOverflow - lake.overflowM3PerYear) > absoluteToleranceM3)
+            issues += "LAKE_OVERFLOW_EDGE_MISMATCH:${lake.lakeNodeId}"
     }
 }
 
@@ -240,7 +294,15 @@ internal object EffectiveHydrologyNodeBalanceAudit {
         ledger: EffectiveHydrologyNodeLedger,
         absoluteToleranceM3: Double,
         issues: MutableList<String>
-    ): List<EffectiveWaterBalance> = graph.nodes.map { node ->
+    ): List<EffectiveWaterBalance> = graph.nodes.map { node -> auditNode(graph, ledger, absoluteToleranceM3, issues, node) }
+
+    private fun auditNode(
+        graph: EffectiveHydrologyGraphV1,
+        ledger: EffectiveHydrologyNodeLedger,
+        absoluteToleranceM3: Double,
+        issues: MutableList<String>,
+        node: EffectiveHydrologyNode
+    ): EffectiveWaterBalance {
         val terminalDischarge = if (node.id in graph.terminals) ledger.incoming.getValue(node.id) else 0.0
         val residual = ledger.incoming.getValue(node.id) + ledger.sourceTotals.getValue(node.id) - ledger.outgoing.getValue(node.id) -
             ledger.lossTotals.getValue(node.id) - node.storageChangeM3PerYear - terminalDischarge
@@ -248,7 +310,7 @@ internal object EffectiveHydrologyNodeBalanceAudit {
         if (kotlin.math.abs(residual) <= absoluteToleranceM3 && ledger.outgoing.getValue(node.id) == 0.0 &&
             ledger.lossTotals.getValue(node.id) == 0.0 && node.storageChangeM3PerYear == 0.0 && node.id !in graph.terminals &&
             ledger.incoming.getValue(node.id) + ledger.sourceTotals.getValue(node.id) > absoluteToleranceM3) issues += "UNEXPLAINED_TERMINAL:${node.id}"
-        EffectiveWaterBalance(node.id, ledger.incoming.getValue(node.id), ledger.sourceTotals.getValue(node.id),
+        return EffectiveWaterBalance(node.id, ledger.incoming.getValue(node.id), ledger.sourceTotals.getValue(node.id),
             ledger.outgoing.getValue(node.id), ledger.lossTotals.getValue(node.id), node.storageChangeM3PerYear, residual)
     }
 }

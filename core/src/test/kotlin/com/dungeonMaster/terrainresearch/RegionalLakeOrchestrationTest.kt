@@ -196,6 +196,34 @@ class RegionalLakeOrchestrationTest {
     }
 
     @Test
+    fun `generic regional flow evidence reconstructs terminal discrepancy independently`() {
+        val routing = RegionalRoutingWorkspace(
+            RegionalRouteOwnershipState(
+                intArrayOf(0), intArrayOf(0), linkedMapOf(0 to 0), linkedSetOf(0)
+            ),
+            RegionalRoutingSourceState(
+                doubleArrayOf(3.0), arrayOf(linkedSetOf(0)), linkedMapOf(0 to 5.0), linkedMapOf()
+            ),
+            RegionalRoutingPortState(linkedMapOf(), linkedMapOf())
+        ).publish(emptyMap(), null)
+        val drainage = RegionalDrainageResult(
+            "PASS", intArrayOf(-1), doubleArrayOf(0.0), doubleArrayOf(3.0),
+            setOf(0), emptySet(), 0.0, doubleArrayOf(0.0), 0.0
+        )
+
+        val evidence = RegionalFlowEvidenceBuilder().measure(
+            RegionalFlowMeasurementInput(drainage, routing, emptyList(), emptyMap(), emptyMap(), emptyMap())
+        )
+
+        assertTrue(evidence.flowMeasured)
+        assertEquals(2.0, evidence.terminalDiscrepancyM3PerYear)
+        assertEquals("cell:0 expected=5.0 actual=3.0 discrepancy=2.0", evidence.terminalDiscrepancyDetail)
+        assertTrue(evidence.actualByPort.isEmpty())
+        assertTrue(evidence.expectedByPort.isEmpty())
+        assertEquals(0.0, evidence.portDiscrepancyM3PerYear)
+    }
+
+    @Test
     fun `lake water balance removes imported spillway duplication and excludes lake terminals`() {
         val region = RegionId(0, 0)
         val outside = RegionId(1, 0)

@@ -15,18 +15,8 @@ internal object RegionalSharedBoundaryConditioning {
     ): RegionalDrainageResult {
         val sharedProfileElevation = resolvedDrainage.conditionedElevationM.copyOf()
         spatialPorts.filter { it.destinationRegion == region }.sortedBy { it.crossingId }.forEach { port ->
-            val shared = sharedBoundaryElevationByCrossing[port.crossingId] ?: return@forEach
-            if (routingResult.typedAdaptiveConnectorRoutes.any { it.crossingId == port.crossingId }) return@forEach
-            var at = routingResult.adaptiveRoutingEntryByPort[port.crossingId] ?: routingResult.crossingChild[port.crossingId] ?: return@forEach
-            if (at !in sharedProfileElevation.indices) return@forEach
-            sharedProfileElevation[at] = minOf(sharedProfileElevation[at], shared - .01)
-            val seen = hashSetOf<Int>()
-            while (at in resolvedDrainage.downstream.indices && seen.add(at)) {
-                val next = resolvedDrainage.downstream[at]
-                if (next !in sharedProfileElevation.indices) break
-                sharedProfileElevation[next] = minOf(sharedProfileElevation[next], sharedProfileElevation[at] - .01)
-                at = next
-            }
+            applyPortConstraint(port, sharedProfileElevation, sharedBoundaryElevationByCrossing,
+                routingResult, region, resolvedDrainage.downstream)
         }
         val actualMaximumConditioning = maxOf(
             resolvedDrainage.maximumConditioningM,
@@ -40,5 +30,28 @@ internal object RegionalSharedBoundaryConditioning {
             message = if (actualMaximumConditioning > maxConditioningM + 1e-9)
                 "Shared-boundary conditioning exceeds $maxConditioningM m" else resolvedDrainage.message
         )
+    }
+
+    private fun applyPortConstraint(
+        port: SpatialBoundaryPort,
+        profile: DoubleArray,
+        sharedByCrossing: Map<String, Double>,
+        routingResult: RegionalRoutingResult,
+        region: RegionId,
+        downstream: IntArray
+    ) {
+        val shared = sharedByCrossing[port.crossingId] ?: return
+        if (routingResult.typedAdaptiveConnectorRoutes.any { it.crossingId == port.crossingId }) return
+        var at = routingResult.adaptiveRoutingEntryByPort[port.crossingId]
+            ?: routingResult.crossingChild[port.crossingId] ?: return
+        if (at !in profile.indices) return
+        profile[at] = minOf(profile[at], shared - .01)
+        val seen = hashSetOf<Int>()
+        while (at in downstream.indices && seen.add(at)) {
+            val next = downstream[at]
+            if (next !in profile.indices) break
+            profile[next] = minOf(profile[next], profile[at] - .01)
+            at = next
+        }
     }
 }
