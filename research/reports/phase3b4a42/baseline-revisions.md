@@ -63,4 +63,4 @@ Fresh baseline facts are separate from historical phase 3B.4a.4.1c.1 evidence. T
 - Final architecture check: exit 0. Renderer architecture check and Android Kotlin compile: exit 0.
 - Core Detekt main: 92 findings; full Core Detekt: 238 findings. Root `check`: exit 1 due Detekt in Core/LWJGL/Rendering/Research.
 - Benchmark infrastructure unit tests: 26/26 passed.
-- Final report/evidence commit is recorded in Git history after the production source revision. `manifest.json` ties packaged source files and XML outputs to their SHA-256 values.
+- Evidence payload commit: `32458ba` (`Publish Phase 3B.4a.4.2 evidence`). This finalization commit records the payload commit in `manifest.json`; the detached manifest digest is in `manifest.sha256`. `manifest.json` ties packaged source files and XML outputs to their SHA-256 values.

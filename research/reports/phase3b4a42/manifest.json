@@ -191,8 +191,8 @@
     },
     {
       "path": "baseline-revisions.md",
-      "size_bytes": 5433,
-      "sha256": "e9436485268c9705247b4c9ad92ea092143b7aae49fd681ffcf325642c786825"
+      "size_bytes": 5538,
+      "sha256": "866322927506ea0d052ac9d0ebe99f7b9845b2ad43ddb546fbe04ef315986116"
     },
     {
       "path": "benchmark-infrastructure-tests.txt",
@@ -2009,5 +2009,6 @@
       "size_bytes": 7560,
       "sha256": "f34bbd610495621d2599a90b502ce02e9fe88552663609a165b2b9575f4048e4"
     }
-  ]
+  ],
+  "evidence_payload_commit": "32458ba"
 }
