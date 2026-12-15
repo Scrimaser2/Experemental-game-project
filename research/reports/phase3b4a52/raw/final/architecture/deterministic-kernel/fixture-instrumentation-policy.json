@@ -1,0 +1,186 @@
+{
+    "forbidden_refs": [
+        {
+            "owner": "java/lang/Math",
+            "name": "random",
+            "reason": "unseeded Math.random"
+        },
+        {
+            "owner": "java/util/Random",
+            "name": "<init>",
+            "descriptor": "()V",
+            "reason": "unseeded java.util.Random constructor"
+        },
+        {
+            "owner": "java/util/SplittableRandom",
+            "name": "<init>",
+            "descriptor": "()V",
+            "reason": "unseeded SplittableRandom constructor"
+        },
+        {
+            "owner": "java/util/concurrent/ThreadLocalRandom",
+            "name": "*",
+            "reason": "thread-local randomness"
+        },
+        {
+            "owner": "java/util/UUID",
+            "name": "randomUUID",
+            "reason": "random UUID identity"
+        },
+        {
+            "owner": "java/security/SecureRandom",
+            "name": "*",
+            "reason": "entropy-backed SecureRandom"
+        },
+        {
+            "owner": "java/util/RandomGeneratorFactory",
+            "name": "*",
+            "reason": "random generator factory"
+        },
+        {
+            "owner": "java/lang/System",
+            "name": "currentTimeMillis",
+            "reason": "wall-clock time"
+        },
+        {
+            "owner": "java/lang/System",
+            "name": "getenv",
+            "reason": "environment input"
+        },
+        {
+            "owner": "java/lang/System",
+            "name": "getProperty",
+            "reason": "system property input"
+        },
+        {
+            "owner": "java/lang/System",
+            "name": "getProperties",
+            "reason": "system properties input"
+        },
+        {
+            "owner": "java/lang/System",
+            "name": "nanoTime",
+            "kind": "nanoTime",
+            "reason": "nanoTime outside a declared instrumentation owner"
+        },
+        {
+            "owner": "java/time/Instant",
+            "name": "now",
+            "reason": "wall-clock time"
+        },
+        {
+            "owner": "java/time/LocalDate",
+            "name": "now",
+            "reason": "wall-clock time"
+        },
+        {
+            "owner": "java/time/LocalTime",
+            "name": "now",
+            "reason": "wall-clock time"
+        },
+        {
+            "owner": "java/time/LocalDateTime",
+            "name": "now",
+            "reason": "wall-clock time"
+        },
+        {
+            "owner": "java/time/ZonedDateTime",
+            "name": "now",
+            "reason": "wall-clock time"
+        },
+        {
+            "owner": "java/time/OffsetDateTime",
+            "name": "now",
+            "reason": "wall-clock time"
+        },
+        {
+            "owner": "java/time/Clock",
+            "name": "systemUTC",
+            "reason": "system default clock"
+        },
+        {
+            "owner": "java/time/Clock",
+            "name": "systemDefaultZone",
+            "reason": "system default clock"
+        },
+        {
+            "owner": "java/time/Clock",
+            "name": "system",
+            "reason": "system default clock"
+        },
+        {
+            "owner": "java/util/TimeZone",
+            "name": "getDefault",
+            "reason": "default time zone"
+        },
+        {
+            "owner": "java/util/Locale",
+            "name": "getDefault",
+            "reason": "default locale"
+        },
+        {
+            "owner": "kotlin/random/Random",
+            "name": "Default",
+            "reason": "Kotlin default random source"
+        },
+        {
+            "owner": "kotlin/random/Random$Default",
+            "name": "*",
+            "reason": "Kotlin default random source"
+        },
+        {
+            "owner": "kotlin/collections/CollectionsKt",
+            "name": "shuffled",
+            "descriptor": "(Ljava/lang/Iterable;)Ljava/util/List;",
+            "reason": "implicit default random shuffle"
+        },
+        {
+            "owner": "kotlin/collections/CollectionsKt",
+            "name": "shuffled",
+            "descriptor": "(Ljava/util/List;)Ljava/util/List;",
+            "reason": "implicit default random shuffle"
+        },
+        {
+            "owner": "kotlin/collections/CollectionsKt",
+            "name": "random",
+            "descriptor": "(Ljava/util/Collection;)Ljava/lang/Object;",
+            "reason": "implicit default random selection"
+        },
+        {
+            "owner": "kotlin/collections/CollectionsKt",
+            "name": "random",
+            "descriptor": "(Ljava/util/List;)Ljava/lang/Object;",
+            "reason": "implicit default random selection"
+        },
+        {
+            "owner": "java/util/Collections",
+            "name": "shuffle",
+            "descriptor": "(Ljava/util/List;)V",
+            "reason": "unseeded Collections.shuffle"
+        }
+    ],
+    "nano_time_allowed_classes": [
+        "com.dungeonMaster.generation.HydrologyResolver",
+        "com.dungeonMaster.geography.ConservativeRegionPartitioner",
+        "com.dungeonMaster.geography.regionalstage.RegionalLakeGeometryPreparation",
+        "com.dungeonMaster.geography.regionalstage.RegionalLakeShorelineConstruction",
+        "com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator",
+        "com.dungeonMaster.runtime.streaming.ChunkCandidateSelector",
+        "com.dungeonMaster.runtime.streaming.ChunkStreamingManager",
+        "com.dungeonMaster.runtime.terrain.CachedRegionalTerrainProvider",
+        "com.dungeonMaster.generation.fixture.DeclaredInstrumentationFixture"
+    ],
+    "mutable_globals": {
+        "reject_static_final_mutable": true,
+        "mutable_type_prefixes": [
+            "java/util/"
+        ]
+    },
+    "mutable_global_allowlist": [
+        "com.dungeonMaster.generation.HydrologyResolver",
+        "com.dungeonMaster.geography.ConstrainedRegionalRouter",
+        "com.dungeonMaster.spatial.ChunkDependencyResolver",
+        "com.dungeonMaster.spatial.RuntimeSessionId",
+        "com.dungeonMaster.terrain.TerrainResolutionProfile"
+    ]
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "rule": "ARCH-003",
+    "kind": "platform-signature-leakage",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenGraphicsSignatureFixture",
+    "target": "com.badlogic.gdx.graphics.Mesh",
+    "member": "mesh:Lcom/badlogic/gdx/graphics/Mesh;",
+    "reference_kind": "field",
+    "message": "[ARCH-003] public field com.dungeonMaster.generation.fixture.ForbiddenGraphicsSignatureFixture.mesh exposes forbidden type com.badlogic.gdx.graphics.Mesh (authoritative domain/runtime contracts must not expose graphics or platform adapter types)"
+  },
+  {
+    "rule": "ARCH-003",
+    "kind": "platform-signature-leakage",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenGenericGraphicsFixture",
+    "target": "com.badlogic.gdx.graphics.Mesh",
+    "member": "meshes:Ljava/util/Map;",
+    "reference_kind": "field",
+    "message": "[ARCH-003] public field com.dungeonMaster.generation.fixture.ForbiddenGenericGraphicsFixture.meshes exposes forbidden type com.badlogic.gdx.graphics.Mesh (authoritative domain/runtime contracts must not expose graphics or platform adapter types)"
+  },
+  {
+    "rule": "ARCH-003",
+    "kind": "platform-superclass-leakage",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenInheritedGraphicsFixture",
+    "target": "com.badlogic.gdx.graphics.Mesh",
+    "member": "<superclass>",
+    "message": "[ARCH-025] com.dungeonMaster.generation.fixture.ForbiddenInheritedGraphicsFixture extends forbidden platform/adapter type com.badlogic.gdx.graphics.Mesh"
+  }
+]

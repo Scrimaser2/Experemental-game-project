@@ -1,0 +1,20 @@
+[
+  {
+    "rule": "ARCH-003",
+    "kind": "platform-signature-leakage",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenAndroidLeakFixture",
+    "target": "android.os.Bundle",
+    "member": "bundle:Landroid/os/Bundle;",
+    "reference_kind": "field",
+    "message": "[ARCH-003] public field com.dungeonMaster.generation.fixture.ForbiddenAndroidLeakFixture.bundle exposes forbidden type android.os.Bundle (authoritative domain/runtime contracts must not expose graphics or platform adapter types)"
+  },
+  {
+    "rule": "ARCH-003",
+    "kind": "platform-signature-leakage",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenAndroidLeakFixture",
+    "target": "com.dungeonMaster.android.AndroidLauncher",
+    "member": "launcher:Lcom/dungeonMaster/android/AndroidLauncher;",
+    "reference_kind": "field",
+    "message": "[ARCH-003] public field com.dungeonMaster.generation.fixture.ForbiddenAndroidLeakFixture.launcher exposes forbidden type com.dungeonMaster.android.AndroidLauncher (authoritative domain/runtime contracts must not expose graphics or platform adapter types)"
+  }
+]

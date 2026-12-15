@@ -1,0 +1,2 @@
+source_class,source_package,target_class,target_package
+com.dungeonMaster.android.AndroidLauncher,com.dungeonMaster.android,com.dungeonMaster.Main,com.dungeonMaster

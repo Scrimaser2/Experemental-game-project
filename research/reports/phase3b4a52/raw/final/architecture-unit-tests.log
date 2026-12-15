@@ -1,0 +1,35 @@
+test_allowed_direction_and_clean_classpath_accepted (test_module_resolution.ModuleResolutionTest.test_allowed_direction_and_clean_classpath_accepted) ... ok
+test_forbidden_research_project_rejected (test_module_resolution.ModuleResolutionTest.test_forbidden_research_project_rejected) ... ok
+test_graphics_artifact_only_rejected_when_graphics_free (test_module_resolution.ModuleResolutionTest.test_graphics_artifact_only_rejected_when_graphics_free) ... ok
+test_root_layout (test_module_resolution.ModuleResolutionTest.test_root_layout) ... ok
+test_transitive_test_artifact_rejected (test_module_resolution.ModuleResolutionTest.test_transitive_test_artifact_rejected) ... ok
+test_coverage_manifest_missing_and_ghost_rejected_isolated_accepted (test_package_graph.AuditHardeningTest.test_coverage_manifest_missing_and_ghost_rejected_isolated_accepted) ... ok
+test_coverage_module_scopes_analyzed_requirement (test_package_graph.AuditHardeningTest.test_coverage_module_scopes_analyzed_requirement) ... ok
+test_invalid_policy_unknown_logical_node (test_package_graph.AuditHardeningTest.test_invalid_policy_unknown_logical_node) ... ok
+test_inventory_duplicates_and_malformed_records (test_package_graph.AuditHardeningTest.test_inventory_duplicates_and_malformed_records) ... ok
+test_logical_scc_same_exact_package_distinct_layers (test_package_graph.AuditHardeningTest.test_logical_scc_same_exact_package_distinct_layers) ... ok
+test_logical_three_layer_cycle_and_acyclic_counterpart (test_package_graph.AuditHardeningTest.test_logical_three_layer_cycle_and_acyclic_counterpart) ... ok
+test_mixed_override_does_not_classify_siblings (test_package_graph.AuditHardeningTest.test_mixed_override_does_not_classify_siblings) ... ok
+test_parse_jdeps_archive_headers_and_not_found (test_package_graph.AuditHardeningTest.test_parse_jdeps_archive_headers_and_not_found) ... ok
+test_source_not_in_inventory_fails_closed (test_package_graph.AuditHardeningTest.test_source_not_in_inventory_fails_closed) ... ok
+test_unresolved_external_preserved_and_classified (test_package_graph.AuditHardeningTest.test_unresolved_external_preserved_and_classified) ... ok
+test_acyclic_chain_accepted (test_package_graph.PackageGraphTest.test_acyclic_chain_accepted) ... ok
+test_class_override_routes_to_logical_node (test_package_graph.PackageGraphTest.test_class_override_routes_to_logical_node) ... ok
+test_class_prefix_override_covers_nested_classes (test_package_graph.PackageGraphTest.test_class_prefix_override_covers_nested_classes) ... ok
+test_cycle_with_tails_only_scc_is_cyclic (test_package_graph.PackageGraphTest.test_cycle_with_tails_only_scc_is_cyclic) ... ok
+test_diamond_and_disconnected_accepted (test_package_graph.PackageGraphTest.test_diamond_and_disconnected_accepted) ... ok
+test_empty_scope_fails (test_package_graph.PackageGraphTest.test_empty_scope_fails) ... ok
+test_forbidden_one_way_dependency_without_cycle (test_package_graph.PackageGraphTest.test_forbidden_one_way_dependency_without_cycle) ... ok
+test_lower_contract_consumed_by_multiple_higher_accepted (test_package_graph.PackageGraphTest.test_lower_contract_consumed_by_multiple_higher_accepted) ... ok
+test_multiple_sccs_stable_order (test_package_graph.PackageGraphTest.test_multiple_sccs_stable_order) ... ok
+test_nested_class_edge_crossing_detected (test_package_graph.PackageGraphTest.test_nested_class_edge_crossing_detected) ... ok
+test_same_package_collaboration_accepted (test_package_graph.PackageGraphTest.test_same_package_collaboration_accepted) ... ok
+test_three_package_cycle_complete_path (test_package_graph.PackageGraphTest.test_three_package_cycle_complete_path) ... ok
+test_two_package_cycle_rejected_with_real_path (test_package_graph.PackageGraphTest.test_two_package_cycle_rejected_with_real_path) ... ok
+test_unclassified_package_rejected (test_package_graph.PackageGraphTest.test_unclassified_package_rejected) ... ok
+test_unresolved_internal_class_fails (test_package_graph.PackageGraphTest.test_unresolved_internal_class_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.017s
+
+OK

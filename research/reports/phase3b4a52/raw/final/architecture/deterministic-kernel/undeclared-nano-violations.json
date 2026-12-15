@@ -1,0 +1,10 @@
+[
+  {
+    "rule": "ARCH-015",
+    "kind": "nondeterministic-input",
+    "source_class": "com.dungeonMaster.generation.fixture.UndeclaredNanoFixture",
+    "target": "java.lang.System.nanoTime()J",
+    "reference_kind": "method",
+    "message": "ARCH-015 deterministic kernel com.dungeonMaster.generation.fixture.UndeclaredNanoFixture references nanoTime outside a declared instrumentation owner java.lang.System.nanoTime()J"
+  }
+]

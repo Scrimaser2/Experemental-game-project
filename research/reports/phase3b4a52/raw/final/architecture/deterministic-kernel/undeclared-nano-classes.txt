@@ -1,0 +1,1 @@
+/Users/redcollar/Desktop/rpg/core/build/tmp/deterministic-architecture-negative/allowed-java/classes/com/dungeonMaster/generation/fixture/UndeclaredNanoFixture.class

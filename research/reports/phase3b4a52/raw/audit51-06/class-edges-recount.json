@@ -1,0 +1,34 @@
+[
+  {
+    "file": "research/reports/phase3b4a51/raw/baseline/analyzer/class-edges.csv",
+    "total_lines_including_header": 2380,
+    "header": [
+      "source_class",
+      "source_package",
+      "target_class",
+      "target_package"
+    ],
+    "data_records": 2379,
+    "distinct_ordered_source_target_pairs": 2379,
+    "duplicate_pairs": 0,
+    "self_edges": 0,
+    "sha256": "92915c51d1eb4000a4d19301128ac679e1fc1ac5a8d563a9d203bb3635697ec0",
+    "bytes": 431644
+  },
+  {
+    "file": "research/reports/phase3b4a51/raw/after/analyzer/class-edges.csv",
+    "total_lines_including_header": 2380,
+    "header": [
+      "source_class",
+      "source_package",
+      "target_class",
+      "target_package"
+    ],
+    "data_records": 2379,
+    "distinct_ordered_source_target_pairs": 2379,
+    "duplicate_pairs": 0,
+    "self_edges": 0,
+    "sha256": "9c582d6ecd673c8962bc3a8e9628042893362b09da452b72a61cea26e2451187",
+    "bytes": 438504
+  }
+]

@@ -1,0 +1,53 @@
+{
+    "module": "core",
+    "resolved_projects": [
+
+    ],
+    "resolved_modules": [
+        {
+            "group": "org.jetbrains.kotlin",
+            "name": "kotlin-stdlib"
+        },
+        {
+            "group": "org.jetbrains",
+            "name": "annotations"
+        },
+        {
+            "group": "com.squidpony",
+            "name": "squidgrid"
+        },
+        {
+            "group": "com.squidpony",
+            "name": "squidcore"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "digital"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "jdkgdxds"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "funderby"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "regexodus"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "juniper"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "crux"
+        },
+        {
+            "group": "org.projectlombok",
+            "name": "lombok"
+        }
+    ],
+    "graphics_free": true
+}

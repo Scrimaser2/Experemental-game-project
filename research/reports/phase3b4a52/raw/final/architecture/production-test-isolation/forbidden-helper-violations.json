@@ -1,0 +1,11 @@
+[
+  {
+    "rule": "ARCH-012",
+    "kind": "test-helper-reference",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenTestHelperFixture",
+    "target": "com.dungeonMaster.terrainresearch.ChunkStreamingTest",
+    "member": "helper:Lcom/dungeonMaster/terrainresearch/ChunkStreamingTest;",
+    "reference_kind": "type",
+    "message": "ARCH-012 production class com.dungeonMaster.generation.fixture.ForbiddenTestHelperFixture references test/verification-only class com.dungeonMaster.terrainresearch.ChunkStreamingTest.helper:Lcom/dungeonMaster/terrainresearch/ChunkStreamingTest;"
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "rule": "ARCH-009",
+    "kind": "internal-boundary-access",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenSpatialInternalFixture",
+    "target": "com.dungeonMaster.spatial.SpatialSnapshotFingerprintBuilder",
+    "member": "builder:Lcom/dungeonMaster/spatial/SpatialSnapshotFingerprintBuilder;",
+    "reference_kind": "type",
+    "message": "[ARCH-009] com.dungeonMaster.generation.fixture.ForbiddenSpatialInternalFixture accesses protected implementation com.dungeonMaster.spatial.SpatialSnapshotFingerprintBuilder.builder:Lcom/dungeonMaster/spatial/SpatialSnapshotFingerprintBuilder; outside its owning scope (com.dungeonMaster.spatial internal families are owned by [com.dungeonMaster.spatial]; other production packages must use public contracts)"
+  },
+  {
+    "rule": "ARCH-009",
+    "kind": "internal-boundary-access",
+    "source_class": "com.dungeonMaster.geography.fixture.ForbiddenSignatureLeakFixture",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace",
+    "member": "getWorkspace:()Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace;",
+    "reference_kind": "type",
+    "message": "[ARCH-009] com.dungeonMaster.geography.fixture.ForbiddenSignatureLeakFixture accesses protected implementation com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace.getWorkspace:()Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace; outside its owning scope (regional stage implementation classes are internal collaborators of the regional orchestration owner; external production consumers must use the documented RegionalTerrainGenerator entrypoint and published contracts)"
+  },
+  {
+    "rule": "ARCH-009",
+    "kind": "internal-boundary-access",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenGeographyInternalFixture",
+    "target": "com.dungeonMaster.geography.RegionalParentChildOwnership",
+    "member": "ownership:Lcom/dungeonMaster/geography/RegionalParentChildOwnership;",
+    "reference_kind": "type",
+    "message": "[ARCH-009] com.dungeonMaster.generation.fixture.ForbiddenGeographyInternalFixture accesses protected implementation com.dungeonMaster.geography.RegionalParentChildOwnership.ownership:Lcom/dungeonMaster/geography/RegionalParentChildOwnership; outside its owning scope (com.dungeonMaster.geography internal families are owned by [com.dungeonMaster.geography, com.dungeonMaster.geography.regionalstage, com.dungeonMaster.runtime.terrain]; other production packages must use public contracts)"
+  },
+  {
+    "rule": "ARCH-009",
+    "kind": "internal-boundary-access",
+    "source_class": "com.dungeonMaster.geography.fixture.ForbiddenNewStageConsumerFixture",
+    "target": "com.dungeonMaster.geography.regionalstage.NewStageFixture",
+    "member": "stage:Lcom/dungeonMaster/geography/regionalstage/NewStageFixture;",
+    "reference_kind": "type",
+    "message": "[ARCH-009] com.dungeonMaster.geography.fixture.ForbiddenNewStageConsumerFixture accesses protected implementation com.dungeonMaster.geography.regionalstage.NewStageFixture.stage:Lcom/dungeonMaster/geography/regionalstage/NewStageFixture; outside its owning scope (regional stage implementation classes are internal collaborators of the regional orchestration owner; external production consumers must use the documented RegionalTerrainGenerator entrypoint and published contracts)"
+  },
+  {
+    "rule": "ARCH-009",
+    "kind": "internal-boundary-access",
+    "source_class": "com.dungeonMaster.geography.fixture.ForbiddenExternalWorkspaceFixture",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace",
+    "member": "workspace:Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace;",
+    "reference_kind": "type",
+    "message": "[ARCH-009] com.dungeonMaster.geography.fixture.ForbiddenExternalWorkspaceFixture accesses protected implementation com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace.workspace:Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace; outside its owning scope (regional stage implementation classes are internal collaborators of the regional orchestration owner; external production consumers must use the documented RegionalTerrainGenerator entrypoint and published contracts)"
+  },
+  {
+    "rule": "ARCH-009",
+    "kind": "internal-boundary-access",
+    "source_class": "com.dungeonMaster.geography.fixture.ForbiddenNestedLeakFixture$Nested",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace",
+    "member": "workspace:Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace;",
+    "reference_kind": "type",
+    "message": "[ARCH-009] com.dungeonMaster.geography.fixture.ForbiddenNestedLeakFixture$Nested accesses protected implementation com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace.workspace:Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace; outside its owning scope (regional stage implementation classes are internal collaborators of the regional orchestration owner; external production consumers must use the documented RegionalTerrainGenerator entrypoint and published contracts)"
+  },
+  {
+    "rule": "ARCH-009",
+    "kind": "internal-boundary-access",
+    "source_class": "com.dungeonMaster.geography.fixture.ForbiddenSignatureLeakFixture",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace",
+    "member": "workspace:Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace;",
+    "reference_kind": "type",
+    "message": "[ARCH-009] com.dungeonMaster.geography.fixture.ForbiddenSignatureLeakFixture accesses protected implementation com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace.workspace:Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace; outside its owning scope (regional stage implementation classes are internal collaborators of the regional orchestration owner; external production consumers must use the documented RegionalTerrainGenerator entrypoint and published contracts)"
+  },
+  {
+    "rule": "ARCH-009",
+    "kind": "internal-boundary-access",
+    "source_class": "com.dungeonMaster.geography.regionalstage.RegionalRoutingResult",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace",
+    "member": "workspace:Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace;",
+    "reference_kind": "type",
+    "message": "[ARCH-009] com.dungeonMaster.geography.regionalstage.RegionalRoutingResult accesses protected implementation com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace.workspace:Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace; (published routing results and snapshot assembly must not retain or depend on the mutable routing workspace)"
+  },
+  {
+    "rule": "ARCH-009",
+    "kind": "internal-signature-leakage",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenSpatialInternalFixture",
+    "target": "com.dungeonMaster.spatial.SpatialSnapshotFingerprintBuilder",
+    "member": "builder:Lcom/dungeonMaster/spatial/SpatialSnapshotFingerprintBuilder;",
+    "message": "[ARCH-009] public member com.dungeonMaster.generation.fixture.ForbiddenSpatialInternalFixture.builder exposes protected implementation type com.dungeonMaster.spatial.SpatialSnapshotFingerprintBuilder"
+  },
+  {
+    "rule": "ARCH-009",
+    "kind": "internal-signature-leakage",
+    "source_class": "com.dungeonMaster.geography.fixture.ForbiddenSignatureLeakFixture",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace",
+    "member": "getWorkspace:()Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace;",
+    "message": "[ARCH-009] public member com.dungeonMaster.geography.fixture.ForbiddenSignatureLeakFixture.getWorkspace exposes protected implementation type com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace"
+  },
+  {
+    "rule": "ARCH-009",
+    "kind": "internal-signature-leakage",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenGeographyInternalFixture",
+    "target": "com.dungeonMaster.geography.RegionalParentChildOwnership",
+    "member": "ownership:Lcom/dungeonMaster/geography/RegionalParentChildOwnership;",
+    "message": "[ARCH-009] public member com.dungeonMaster.generation.fixture.ForbiddenGeographyInternalFixture.ownership exposes protected implementation type com.dungeonMaster.geography.RegionalParentChildOwnership"
+  },
+  {
+    "rule": "ARCH-009",
+    "kind": "internal-signature-leakage",
+    "source_class": "com.dungeonMaster.geography.fixture.ForbiddenNewStageConsumerFixture",
+    "target": "com.dungeonMaster.geography.regionalstage.NewStageFixture",
+    "member": "stage:Lcom/dungeonMaster/geography/regionalstage/NewStageFixture;",
+    "message": "[ARCH-009] public member com.dungeonMaster.geography.fixture.ForbiddenNewStageConsumerFixture.stage exposes protected implementation type com.dungeonMaster.geography.regionalstage.NewStageFixture"
+  },
+  {
+    "rule": "ARCH-009",
+    "kind": "internal-signature-leakage",
+    "source_class": "com.dungeonMaster.geography.fixture.ForbiddenExternalWorkspaceFixture",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace",
+    "member": "workspace:Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace;",
+    "message": "[ARCH-009] public member com.dungeonMaster.geography.fixture.ForbiddenExternalWorkspaceFixture.workspace exposes protected implementation type com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace"
+  },
+  {
+    "rule": "ARCH-009",
+    "kind": "internal-signature-leakage",
+    "source_class": "com.dungeonMaster.geography.fixture.ForbiddenNestedLeakFixture$Nested",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace",
+    "member": "workspace:Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace;",
+    "message": "[ARCH-009] public member com.dungeonMaster.geography.fixture.ForbiddenNestedLeakFixture$Nested.workspace exposes protected implementation type com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace"
+  },
+  {
+    "rule": "ARCH-009",
+    "kind": "internal-signature-leakage",
+    "source_class": "com.dungeonMaster.geography.fixture.ForbiddenSignatureLeakFixture",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace",
+    "member": "workspace:Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace;",
+    "message": "[ARCH-009] public member com.dungeonMaster.geography.fixture.ForbiddenSignatureLeakFixture.workspace exposes protected implementation type com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace"
+  },
+  {
+    "rule": "ARCH-009",
+    "kind": "internal-signature-leakage",
+    "source_class": "com.dungeonMaster.geography.regionalstage.RegionalRoutingResult",
+    "target": "com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace",
+    "member": "workspace:Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace;",
+    "message": "[ARCH-009] public member com.dungeonMaster.geography.regionalstage.RegionalRoutingResult.workspace exposes protected implementation type com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "rule": "ARCH-015",
+    "kind": "nondeterministic-input",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenKotlinRandomFixture",
+    "target": "kotlin.random.Random$Default.nextInt()I",
+    "reference_kind": "method",
+    "message": "ARCH-015 deterministic kernel com.dungeonMaster.generation.fixture.ForbiddenKotlinRandomFixture references Kotlin default random source kotlin.random.Random$Default.nextInt()I"
+  },
+  {
+    "rule": "ARCH-015",
+    "kind": "nondeterministic-input",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenKotlinRandomFixture",
+    "target": "kotlin.random.Random.DefaultLkotlin/random/Random$Default;",
+    "reference_kind": "field",
+    "message": "ARCH-015 deterministic kernel com.dungeonMaster.generation.fixture.ForbiddenKotlinRandomFixture references Kotlin default random source kotlin.random.Random.DefaultLkotlin/random/Random$Default;"
+  },
+  {
+    "rule": "ARCH-015",
+    "kind": "nondeterministic-input",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenKotlinRandomFixture",
+    "target": "kotlin.collections.CollectionsKt.shuffled(Ljava/lang/Iterable;)Ljava/util/List;",
+    "reference_kind": "method",
+    "message": "ARCH-015 deterministic kernel com.dungeonMaster.generation.fixture.ForbiddenKotlinRandomFixture references implicit default random shuffle kotlin.collections.CollectionsKt.shuffled(Ljava/lang/Iterable;)Ljava/util/List;"
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "suites": {
+    "core": {
+      "tests": 287,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": 46
+    },
+    "core-researchTest": {
+      "tests": 86,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": 7
+    },
+    "rendering": {
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": 6
+    },
+    "lwjgl3": {
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": 8
+    }
+  },
+  "total": {
+    "tests": 432,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "files": 67
+  }
+}

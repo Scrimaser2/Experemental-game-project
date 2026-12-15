@@ -1,0 +1,3 @@
+/Users/redcollar/Desktop/rpg/core/build/tmp/internal-api-fixtures/kotlin-internal/classes/com/dungeonMaster/geography/KotlinExternalConsumerFixture.class
+/Users/redcollar/Desktop/rpg/core/build/tmp/internal-api-fixtures/kotlin-internal/classes/com/dungeonMaster/geography/regionalstage/KotlinInternalCollaboratorFixture.class
+/Users/redcollar/Desktop/rpg/core/build/tmp/internal-api-fixtures/kotlin-internal/classes/com/dungeonMaster/geography/regionalstage/KotlinInternalStageFixture.class

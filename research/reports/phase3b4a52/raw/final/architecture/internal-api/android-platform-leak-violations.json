@@ -1,0 +1,11 @@
+[
+  {
+    "rule": "ARCH-025",
+    "kind": "internal-boundary-access",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenAndroidLeakFixture",
+    "target": "com.dungeonMaster.android.AndroidLauncher",
+    "member": "launcher:Lcom/dungeonMaster/android/AndroidLauncher;",
+    "reference_kind": "type",
+    "message": "[ARCH-025] com.dungeonMaster.generation.fixture.ForbiddenAndroidLeakFixture accesses protected implementation com.dungeonMaster.android.AndroidLauncher.launcher:Lcom/dungeonMaster/android/AndroidLauncher; outside its owning scope (reusable Core runtime code must not depend on desktop/Android/rendering adapter packages)"
+  }
+]

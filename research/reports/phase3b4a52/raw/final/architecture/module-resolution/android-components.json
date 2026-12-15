@@ -1,0 +1,202 @@
+{
+    "module": "android",
+    "resolved_projects": [
+        ":core",
+        ":rendering"
+    ],
+    "resolved_modules": [
+        {
+            "group": "org.jetbrains.kotlin",
+            "name": "kotlin-stdlib"
+        },
+        {
+            "group": "org.jetbrains",
+            "name": "annotations"
+        },
+        {
+            "group": "com.badlogicgames.gdx-controllers",
+            "name": "gdx-controllers-android"
+        },
+        {
+            "group": "com.badlogicgames.gdx-controllers",
+            "name": "gdx-controllers-core"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx-backend-android"
+        },
+        {
+            "group": "com.crashinvaders.lml",
+            "name": "gdx-autumn-android"
+        },
+        {
+            "group": "com.crashinvaders.lml",
+            "name": "gdx-autumn"
+        },
+        {
+            "group": "com.crashinvaders.lml",
+            "name": "gdx-kiwi"
+        },
+        {
+            "group": "com.github.MrStahlfelge.gdx-websockets",
+            "name": "common"
+        },
+        {
+            "group": "com.github.MrStahlfelge.gdx-websockets",
+            "name": "core"
+        },
+        {
+            "group": "com.neovisionaries",
+            "name": "nv-websocket-client"
+        },
+        {
+            "group": "de.golfgl.gdxcontrollerutils",
+            "name": "gdx-controllers-android"
+        },
+        {
+            "group": "de.golfgl.gdxcontrollerutils",
+            "name": "gdx-controllers-advanced"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx-controllers"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx-jnigen-loader"
+        },
+        {
+            "group": "androidx.core",
+            "name": "core"
+        },
+        {
+            "group": "androidx.annotation",
+            "name": "annotation"
+        },
+        {
+            "group": "androidx.annotation",
+            "name": "annotation-jvm"
+        },
+        {
+            "group": "androidx.annotation",
+            "name": "annotation-experimental"
+        },
+        {
+            "group": "androidx.collection",
+            "name": "collection"
+        },
+        {
+            "group": "androidx.collection",
+            "name": "collection-jvm"
+        },
+        {
+            "group": "androidx.concurrent",
+            "name": "concurrent-futures"
+        },
+        {
+            "group": "com.google.guava",
+            "name": "listenablefuture"
+        },
+        {
+            "group": "androidx.core",
+            "name": "core-viewtree"
+        },
+        {
+            "group": "androidx.interpolator",
+            "name": "interpolator"
+        },
+        {
+            "group": "androidx.lifecycle",
+            "name": "lifecycle-common"
+        },
+        {
+            "group": "org.jetbrains.kotlinx",
+            "name": "kotlinx-coroutines-android"
+        },
+        {
+            "group": "org.jetbrains.kotlinx",
+            "name": "kotlinx-coroutines-core"
+        },
+        {
+            "group": "org.jetbrains.kotlinx",
+            "name": "kotlinx-coroutines-core-jvm"
+        },
+        {
+            "group": "org.jetbrains.kotlinx",
+            "name": "kotlinx-coroutines-bom"
+        },
+        {
+            "group": "androidx.lifecycle",
+            "name": "lifecycle-runtime"
+        },
+        {
+            "group": "androidx.arch.core",
+            "name": "core-common"
+        },
+        {
+            "group": "androidx.arch.core",
+            "name": "core-runtime"
+        },
+        {
+            "group": "androidx.profileinstaller",
+            "name": "profileinstaller"
+        },
+        {
+            "group": "androidx.startup",
+            "name": "startup-runtime"
+        },
+        {
+            "group": "androidx.tracing",
+            "name": "tracing"
+        },
+        {
+            "group": "androidx.versionedparcelable",
+            "name": "versionedparcelable"
+        },
+        {
+            "group": "org.jspecify",
+            "name": "jspecify"
+        },
+        {
+            "group": "com.squidpony",
+            "name": "squidgrid"
+        },
+        {
+            "group": "com.squidpony",
+            "name": "squidcore"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "digital"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "jdkgdxds"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "funderby"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "regexodus"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "juniper"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "crux"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx-freetype"
+        }
+    ],
+    "graphics_free": false
+}

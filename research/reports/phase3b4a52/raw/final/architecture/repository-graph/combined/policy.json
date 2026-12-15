@@ -1,0 +1,30 @@
+{
+    "packages": {
+        "com.dungeonMaster": "com.dungeonMaster",
+        "com.dungeonMaster.android": "com.dungeonMaster.android",
+        "com.dungeonMaster.generation": "com.dungeonMaster.generation",
+        "com.dungeonMaster.geography": "com.dungeonMaster.geography",
+        "com.dungeonMaster.geography.regionalstage": "com.dungeonMaster.geography.regionalstage",
+        "com.dungeonMaster.lwjgl3": "com.dungeonMaster.lwjgl3",
+        "com.dungeonMaster.rendering.terrain": "com.dungeonMaster.rendering.terrain",
+        "com.dungeonMaster.runtime.streaming": "com.dungeonMaster.runtime.streaming",
+        "com.dungeonMaster.runtime.terrain": "com.dungeonMaster.runtime.terrain",
+        "com.dungeonMaster.spatial": "com.dungeonMaster.spatial",
+        "com.dungeonMaster.terrain": "com.dungeonMaster.terrain",
+        "com.dungeonMaster.terrainresearch": "com.dungeonMaster.terrainresearch"
+    },
+    "required_packages": [
+        "com.dungeonMaster",
+        "com.dungeonMaster.android",
+        "com.dungeonMaster.generation",
+        "com.dungeonMaster.geography",
+        "com.dungeonMaster.geography.regionalstage",
+        "com.dungeonMaster.lwjgl3",
+        "com.dungeonMaster.rendering.terrain",
+        "com.dungeonMaster.runtime.streaming",
+        "com.dungeonMaster.runtime.terrain",
+        "com.dungeonMaster.spatial",
+        "com.dungeonMaster.terrain",
+        "com.dungeonMaster.terrainresearch"
+    ]
+}

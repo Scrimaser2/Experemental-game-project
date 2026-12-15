@@ -1,0 +1,66 @@
+{
+    "module": "research",
+    "resolved_projects": [
+        ":core",
+        ":rendering"
+    ],
+    "resolved_modules": [
+        {
+            "group": "org.jetbrains.kotlin",
+            "name": "kotlin-stdlib"
+        },
+        {
+            "group": "org.jetbrains",
+            "name": "annotations"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx-jnigen-loader"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx-freetype"
+        },
+        {
+            "group": "org.projectlombok",
+            "name": "lombok"
+        },
+        {
+            "group": "com.squidpony",
+            "name": "squidgrid"
+        },
+        {
+            "group": "com.squidpony",
+            "name": "squidcore"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "digital"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "jdkgdxds"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "funderby"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "regexodus"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "juniper"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "crux"
+        }
+    ],
+    "graphics_free": false
+}

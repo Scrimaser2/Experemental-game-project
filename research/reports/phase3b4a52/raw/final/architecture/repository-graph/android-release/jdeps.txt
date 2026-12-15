@@ -1,0 +1,80 @@
+Warning: split package: java.awt.font jrt:/java.desktop /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.beans jrt:/java.desktop /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.io jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.lang jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.lang.annotation jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.lang.invoke jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.lang.ref jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.lang.reflect jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.lang.runtime jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.math jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.net jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.nio jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.nio.channels jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.nio.channels.spi jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.nio.charset jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.nio.charset.spi jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.nio.file jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.nio.file.attribute jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.nio.file.spi jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.security jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.security.cert jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.security.interfaces jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.security.spec jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.sql jrt:/java.sql /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.text jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.time jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.time.chrono jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.time.format jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.time.temporal jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.time.zone jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.util jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.util.concurrent jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.util.concurrent.atomic jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.util.concurrent.locks jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.util.function jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.util.jar jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.util.logging jrt:/java.logging /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.util.prefs jrt:/java.prefs /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.util.random jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.util.regex jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.util.stream jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: java.util.zip jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.annotation.processing jrt:/java.compiler /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.crypto jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.crypto.interfaces jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.crypto.spec jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.net jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.net.ssl jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.security.auth jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.security.auth.callback jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.security.auth.login jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.security.auth.x500 jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.security.cert jrt:/java.base /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.sql jrt:/java.sql /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.xml jrt:/java.xml /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.xml.datatype jrt:/java.xml /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.xml.namespace jrt:/java.xml /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.xml.parsers jrt:/java.xml /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.xml.transform jrt:/java.xml /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.xml.transform.dom jrt:/java.xml /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.xml.transform.sax jrt:/java.xml /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.xml.transform.stream jrt:/java.xml /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.xml.validation jrt:/java.xml /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: javax.xml.xpath jrt:/java.xml /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: org.w3c.dom jrt:/java.xml /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: org.w3c.dom.ls jrt:/java.xml /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: org.xml.sax jrt:/java.xml /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: org.xml.sax.ext jrt:/java.xml /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+Warning: split package: org.xml.sax.helpers jrt:/java.xml /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+AndroidLauncher.class -> /Users/redcollar/Library/Android/sdk/platforms/android-36/android.jar
+AndroidLauncher.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+AndroidLauncher.class -> /Users/redcollar/Desktop/rpg/build/reports/repository-graph/gdx-backend-android-classes.jar
+AndroidLauncher.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+AndroidLauncher.class -> /Users/redcollar/Desktop/rpg/rendering/build/classes/kotlin/main
+   com.dungeonMaster.android.AndroidLauncher          -> android.os.Bundle                                  android.jar
+   com.dungeonMaster.android.AndroidLauncher          -> com.badlogic.gdx.ApplicationListener               gdx-1.14.2.jar
+   com.dungeonMaster.android.AndroidLauncher          -> com.badlogic.gdx.backends.android.AndroidApplication gdx-backend-android-classes.jar
+   com.dungeonMaster.android.AndroidLauncher          -> com.badlogic.gdx.backends.android.AndroidApplicationConfiguration gdx-backend-android-classes.jar
+   com.dungeonMaster.android.AndroidLauncher          -> com.dungeonMaster.Main                             main
+   com.dungeonMaster.android.AndroidLauncher          -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar

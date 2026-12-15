@@ -1,0 +1,1 @@
+/Users/redcollar/Desktop/rpg/core/build/tmp/production-test-isolation-fixtures/classes/com/dungeonMaster/generation/fixture/ForbiddenTestHelperFixture.class

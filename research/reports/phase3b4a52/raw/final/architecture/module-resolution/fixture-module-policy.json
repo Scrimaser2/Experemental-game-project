@@ -1,0 +1,47 @@
+{
+    "modules": {
+        "app": [
+            "core",
+            "testhelpers"
+        ]
+    },
+    "test_only_groups": [
+        "org.junit.jupiter",
+        "org.junit.platform",
+        "org.opentest4j",
+        "org.apiguardian"
+    ],
+    "graphics_groups": [
+        "com.badlogicgames.gdx",
+        "com.badlogicgames.gdx-controllers",
+        "org.lwjgl"
+    ],
+    "root_entries": [
+        ".git",
+        ".gradle",
+        ".idea",
+        ".kotlin",
+        ".editorconfig",
+        ".gitattributes",
+        ".gitignore",
+        "AGENTS.md",
+        "README.md",
+        "android",
+        "assets",
+        "benchmarks",
+        "build",
+        "build.gradle",
+        "core",
+        "docs",
+        "gradle",
+        "gradle.properties",
+        "gradlew",
+        "gradlew.bat",
+        "local.properties",
+        "lwjgl3",
+        "rendering",
+        "research",
+        "settings.gradle",
+        "tools"
+    ]
+}

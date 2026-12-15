@@ -1,0 +1,222 @@
+{
+    "module": "lwjgl3",
+    "resolved_projects": [
+        ":core",
+        ":rendering"
+    ],
+    "resolved_modules": [
+        {
+            "group": "org.jetbrains.kotlin",
+            "name": "kotlin-stdlib"
+        },
+        {
+            "group": "org.jetbrains",
+            "name": "annotations"
+        },
+        {
+            "group": "com.badlogicgames.gdx-controllers",
+            "name": "gdx-controllers-desktop"
+        },
+        {
+            "group": "com.badlogicgames.gdx-controllers",
+            "name": "gdx-controllers-core"
+        },
+        {
+            "group": "com.badlogicgames.jamepad",
+            "name": "jamepad"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx-backend-lwjgl3"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx-jnigen-loader"
+        },
+        {
+            "group": "org.lwjgl",
+            "name": "lwjgl"
+        },
+        {
+            "group": "org.lwjgl",
+            "name": "lwjgl-glfw"
+        },
+        {
+            "group": "org.lwjgl",
+            "name": "lwjgl-jemalloc"
+        },
+        {
+            "group": "org.lwjgl",
+            "name": "lwjgl-openal"
+        },
+        {
+            "group": "org.lwjgl",
+            "name": "lwjgl-opengl"
+        },
+        {
+            "group": "org.lwjgl",
+            "name": "lwjgl-stb"
+        },
+        {
+            "group": "com.badlogicgames.jlayer",
+            "name": "jlayer"
+        },
+        {
+            "group": "org.jcraft",
+            "name": "jorbis"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx-box2d-platform"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx-freetype-platform"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx-platform"
+        },
+        {
+            "group": "com.crashinvaders.lml",
+            "name": "gdx-autumn-fcs"
+        },
+        {
+            "group": "com.crashinvaders.lml",
+            "name": "gdx-autumn-desktop-classgraph"
+        },
+        {
+            "group": "com.crashinvaders.lml",
+            "name": "gdx-autumn"
+        },
+        {
+            "group": "com.crashinvaders.lml",
+            "name": "gdx-kiwi"
+        },
+        {
+            "group": "io.github.classgraph",
+            "name": "classgraph"
+        },
+        {
+            "group": "com.github.MrStahlfelge.gdx-websockets",
+            "name": "common"
+        },
+        {
+            "group": "com.github.MrStahlfelge.gdx-websockets",
+            "name": "core"
+        },
+        {
+            "group": "com.neovisionaries",
+            "name": "nv-websocket-client"
+        },
+        {
+            "group": "com.github.crykn.guacamole",
+            "name": "gdx-desktop"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "formic"
+        },
+        {
+            "group": "com.google.jsinterop",
+            "name": "base"
+        },
+        {
+            "group": "com.google.jsinterop",
+            "name": "jsinterop-annotations"
+        },
+        {
+            "group": "com.google.elemental2",
+            "name": "elemental2-core"
+        },
+        {
+            "group": "com.google.elemental2",
+            "name": "elemental2-promise"
+        },
+        {
+            "group": "com.google.elemental2",
+            "name": "elemental2-dom"
+        },
+        {
+            "group": "de.golfgl.gdxcontrollerutils",
+            "name": "gdx-controllers-jamepad"
+        },
+        {
+            "group": "de.golfgl.gdxcontrollerutils",
+            "name": "gdx-controllers-advanced"
+        },
+        {
+            "group": "com.github.MrStahlfelge",
+            "name": "Jamepad"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx-tools"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx-freetype"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx-backend-headless"
+        },
+        {
+            "group": "org.projectlombok",
+            "name": "lombok"
+        },
+        {
+            "group": "com.github.crykn.guacamole",
+            "name": "gdx"
+        },
+        {
+            "group": "com.github.crykn.guacamole",
+            "name": "core"
+        },
+        {
+            "group": "org.jspecify",
+            "name": "jspecify"
+        },
+        {
+            "group": "com.badlogicgames.gdx",
+            "name": "gdx-controllers"
+        },
+        {
+            "group": "com.squidpony",
+            "name": "squidgrid"
+        },
+        {
+            "group": "com.squidpony",
+            "name": "squidcore"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "digital"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "jdkgdxds"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "funderby"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "regexodus"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "juniper"
+        },
+        {
+            "group": "com.github.tommyettinger",
+            "name": "crux"
+        }
+    ],
+    "graphics_free": false
+}

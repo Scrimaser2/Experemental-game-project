@@ -1,0 +1,1 @@
+/Users/redcollar/Desktop/rpg/core/build/tmp/internal-api-fixtures/internal-boundary/classes/com/dungeonMaster/geography/regionalstage/AllowedInternalCollaboratorFixture.class

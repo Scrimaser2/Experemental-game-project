@@ -1,0 +1,1106 @@
+GpuTerrain.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+GpuTerrain.class -> java.base
+GpuTerrain.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+GpuTerrain.class -> /Users/redcollar/Desktop/rpg/rendering/build/libs/rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.GpuTerrain                -> com.badlogic.gdx.graphics.Mesh                     gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.GpuTerrain                -> com.badlogic.gdx.math.Vector3                      gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.GpuTerrain                -> com.dungeonMaster.rendering.terrain.TerrainMeshData rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.GpuTerrain                -> java.lang.AutoCloseable                            java.base
+   com.dungeonMaster.lwjgl3.GpuTerrain                -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.GpuTerrain                -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.GpuTerrain                -> java.lang.System                                   java.base
+   com.dungeonMaster.lwjgl3.GpuTerrain                -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.GpuTerrain                -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.GpuTerrain                -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+InterestPublicationTracker.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+InterestPublicationTracker.class -> java.base
+InterestPublicationTracker.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.InterestPublicationTracker -> com.dungeonMaster.spatial.ChunkKey                 core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.InterestPublicationTracker -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.InterestPublicationTracker -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.InterestPublicationTracker -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.InterestPublicationTracker -> kotlin.Unit                                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.InterestPublicationTracker -> kotlin.jvm.functions.Function0                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.InterestPublicationTracker -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+LibGdxTerrainGpuDevice$upload$1.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/GpuTerrain.class
+LibGdxTerrainGpuDevice$upload$1.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/LibGdxTerrainGpuDevice.class
+LibGdxTerrainGpuDevice$upload$1.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainBufferUploadTarget.class
+LibGdxTerrainGpuDevice$upload$1.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+LibGdxTerrainGpuDevice$upload$1.class -> java.base
+LibGdxTerrainGpuDevice$upload$1.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+LibGdxTerrainGpuDevice$upload$1.class -> /Users/redcollar/Desktop/rpg/rendering/build/libs/rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice$upload$1 -> com.badlogic.gdx.graphics.Mesh                     gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice$upload$1 -> com.dungeonMaster.lwjgl3.GpuTerrain                GpuTerrain.class
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice$upload$1 -> com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    LibGdxTerrainGpuDevice.class
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice$upload$1 -> com.dungeonMaster.lwjgl3.TerrainBufferUploadTarget TerrainBufferUploadTarget.class
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice$upload$1 -> com.dungeonMaster.rendering.terrain.TerrainMeshData rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice$upload$1 -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice$upload$1 -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice$upload$1 -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice$upload$1 -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+LibGdxTerrainGpuDevice.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/GpuTerrain.class
+LibGdxTerrainGpuDevice.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/LibGdxTerrainGpuDevice$upload$1.class
+LibGdxTerrainGpuDevice.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/LibGdxTerrainGpuDeviceKt.class
+LibGdxTerrainGpuDevice.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainBufferUploadTarget.class
+LibGdxTerrainGpuDevice.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+LibGdxTerrainGpuDevice.class -> java.base
+LibGdxTerrainGpuDevice.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+LibGdxTerrainGpuDevice.class -> /Users/redcollar/Desktop/rpg/rendering/build/libs/rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> com.badlogic.gdx.Gdx                               gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> com.badlogic.gdx.graphics.GL20                     gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> com.badlogic.gdx.graphics.Mesh                     gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> com.badlogic.gdx.graphics.VertexAttribute          gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> com.badlogic.gdx.math.Vector3                      gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> com.dungeonMaster.lwjgl3.GpuTerrain                GpuTerrain.class
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice$upload$1 LibGdxTerrainGpuDevice$upload$1.class
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDeviceKt  LibGdxTerrainGpuDeviceKt.class
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> com.dungeonMaster.lwjgl3.TerrainBufferUploadTarget TerrainBufferUploadTarget.class
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> com.dungeonMaster.rendering.terrain.TerrainGpuDevice rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> com.dungeonMaster.rendering.terrain.TerrainGpuFailureKind rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> com.dungeonMaster.rendering.terrain.TerrainGpuUploadException rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> com.dungeonMaster.rendering.terrain.TerrainMeshData rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> java.lang.AutoCloseable                            java.base
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> java.lang.Exception                                java.base
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> java.lang.Math                                     java.base
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> java.lang.Throwable                                java.base
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+LibGdxTerrainGpuDeviceKt.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainBufferUploadTarget.class
+LibGdxTerrainGpuDeviceKt.class -> java.base
+LibGdxTerrainGpuDeviceKt.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+LibGdxTerrainGpuDeviceKt.class -> /Users/redcollar/Desktop/rpg/rendering/build/libs/rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDeviceKt  -> com.dungeonMaster.lwjgl3.TerrainBufferUploadTarget TerrainBufferUploadTarget.class
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDeviceKt  -> com.dungeonMaster.rendering.terrain.TerrainMeshData rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDeviceKt  -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDeviceKt  -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDeviceKt  -> java.lang.Throwable                                java.base
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDeviceKt  -> kotlin.ExceptionsKt                                kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDeviceKt  -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDeviceKt  -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+Lwjgl3Launcher.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/java/main/com/dungeonMaster/lwjgl3/StartupHelper.class
+Lwjgl3Launcher.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+Lwjgl3Launcher.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx-backend-lwjgl3/1.14.2/b92aa68b24236fcd63d2158439ce8362ef45c05e/gdx-backend-lwjgl3-1.14.2.jar
+Lwjgl3Launcher.class -> java.base
+Lwjgl3Launcher.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+Lwjgl3Launcher.class -> /Users/redcollar/Desktop/rpg/rendering/build/libs/rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.Lwjgl3Launcher            -> com.badlogic.gdx.ApplicationListener               gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.Lwjgl3Launcher            -> com.badlogic.gdx.Graphics                          gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.Lwjgl3Launcher            -> com.badlogic.gdx.Graphics$DisplayMode              gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.Lwjgl3Launcher            -> com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application gdx-backend-lwjgl3-1.14.2.jar
+   com.dungeonMaster.lwjgl3.Lwjgl3Launcher            -> com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration gdx-backend-lwjgl3-1.14.2.jar
+   com.dungeonMaster.lwjgl3.Lwjgl3Launcher            -> com.dungeonMaster.Main                             rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.Lwjgl3Launcher            -> com.dungeonMaster.lwjgl3.StartupHelper             StartupHelper.class
+   com.dungeonMaster.lwjgl3.Lwjgl3Launcher            -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.Lwjgl3Launcher            -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.Lwjgl3Launcher            -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.Lwjgl3Launcher            -> kotlin.jvm.JvmStatic                               kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.Lwjgl3Launcher            -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+SpatialInterestController.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/InterestPublicationTracker.class
+SpatialInterestController.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+SpatialInterestController.class -> java.base
+SpatialInterestController.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> com.dungeonMaster.lwjgl3.InterestPublicationTracker InterestPublicationTracker.class
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> com.dungeonMaster.runtime.streaming.InterestPriority core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> com.dungeonMaster.runtime.streaming.InterestSourceId core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> com.dungeonMaster.runtime.streaming.SpatialInterest core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> com.dungeonMaster.spatial.ChunkKey                 core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> com.dungeonMaster.spatial.WorldCoordinateSystem    core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> com.dungeonMaster.spatial.WorldPosition            core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> com.dungeonMaster.spatial.WorldSpatialConfig       core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> java.lang.IllegalArgumentException                 java.base
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> java.lang.invoke.LambdaMetafactory                 java.base
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> java.lang.invoke.MethodHandle                      java.base
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> kotlin.Unit                                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> kotlin.jvm.functions.Function0                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> kotlin.jvm.functions.Function2                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.SpatialInterestController -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+StartupHelper.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+StartupHelper.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx-backend-lwjgl3/1.14.2/b92aa68b24236fcd63d2158439ce8362ef45c05e/gdx-backend-lwjgl3-1.14.2.jar
+StartupHelper.class -> java.base
+StartupHelper.class -> java.management
+StartupHelper.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.4.1/6105690714874b995aa7812e4f7732a21109276c/lwjgl-3.4.1.jar
+   com.dungeonMaster.lwjgl3.StartupHelper             -> com.badlogic.gdx.Version                           gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StartupHelper             -> com.badlogic.gdx.backends.lwjgl3.Lwjgl3NativesLoader gdx-backend-lwjgl3-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.io.File                                       java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.io.FilenameFilter                             java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.io.PrintStream                                java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.CharSequence                             java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.Exception                                java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.Process                                  java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.ProcessBuilder                           java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.StackTraceElement                        java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.System                                   java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.Thread                                   java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.invoke.LambdaMetafactory                 java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.invoke.MethodHandle                      java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.invoke.MethodHandles                     java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.management.ManagementFactory             java.management
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.lang.management.RuntimeMXBean                 java.management
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.util.ArrayList                                java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.util.Collection                               java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.util.List                                     java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.util.Locale                                   java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> java.util.Map                                      java.base
+   com.dungeonMaster.lwjgl3.StartupHelper             -> org.lwjgl.system.JNI                               lwjgl-3.4.1.jar
+   com.dungeonMaster.lwjgl3.StartupHelper             -> org.lwjgl.system.SharedLibrary                     lwjgl-3.4.1.jar
+   com.dungeonMaster.lwjgl3.StartupHelper             -> org.lwjgl.system.linux.UNISTD                      lwjgl-3.4.1.jar
+   com.dungeonMaster.lwjgl3.StartupHelper             -> org.lwjgl.system.macosx.LibC                       lwjgl-3.4.1.jar
+   com.dungeonMaster.lwjgl3.StartupHelper             -> org.lwjgl.system.macosx.ObjCRuntime                lwjgl-3.4.1.jar
+StreamingDiagnosticGame.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/StreamingDiagnosticScreen.class
+StreamingDiagnosticGame.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+StreamingDiagnosticGame.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticGame   -> com.badlogic.gdx.Game                              gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticGame   -> com.badlogic.gdx.Screen                            gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticGame   -> com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen StreamingDiagnosticScreen.class
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticGame   -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+StreamingDiagnosticLauncher.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/java/main/com/dungeonMaster/lwjgl3/StartupHelper.class
+StreamingDiagnosticLauncher.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/StreamingDiagnosticGame.class
+StreamingDiagnosticLauncher.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+StreamingDiagnosticLauncher.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx-backend-lwjgl3/1.14.2/b92aa68b24236fcd63d2158439ce8362ef45c05e/gdx-backend-lwjgl3-1.14.2.jar
+StreamingDiagnosticLauncher.class -> java.base
+StreamingDiagnosticLauncher.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticLauncher -> com.badlogic.gdx.ApplicationListener               gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticLauncher -> com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application gdx-backend-lwjgl3-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticLauncher -> com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration gdx-backend-lwjgl3-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticLauncher -> com.dungeonMaster.lwjgl3.StartupHelper             StartupHelper.class
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticLauncher -> com.dungeonMaster.lwjgl3.StreamingDiagnosticGame   StreamingDiagnosticGame.class
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticLauncher -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticLauncher -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticLauncher -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticLauncher -> kotlin.jvm.JvmStatic                               kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticLauncher -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+StreamingDiagnosticScreen$show$1.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/StreamingDiagnosticScreen.class
+StreamingDiagnosticScreen$show$1.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+StreamingDiagnosticScreen$show$1.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+StreamingDiagnosticScreen$show$1.class -> java.base
+StreamingDiagnosticScreen$show$1.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen$show$1 -> com.badlogic.gdx.InputAdapter                      gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen$show$1 -> com.badlogic.gdx.graphics.OrthographicCamera       gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen$show$1 -> com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen StreamingDiagnosticScreen.class
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen$show$1 -> com.dungeonMaster.runtime.streaming.ChunkStreamingManager core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen$show$1 -> java.lang.Math                                     java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen$show$1 -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen$show$1 -> kotlin.ranges.RangesKt                             kotlin-stdlib-2.3.21.jar
+StreamingDiagnosticScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/StreamingDiagnosticScreen$show$1.class
+StreamingDiagnosticScreen.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+StreamingDiagnosticScreen.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+StreamingDiagnosticScreen.class -> java.base
+StreamingDiagnosticScreen.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.Application                       gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.Gdx                               gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.Graphics                          gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.Input                             gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.InputProcessor                    gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.ScreenAdapter                     gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.graphics.Color                    gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.graphics.GL20                     gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.graphics.OrthographicCamera       gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.graphics.g2d.Batch                gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.graphics.g2d.BitmapFont           gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.graphics.g2d.GlyphLayout          gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.graphics.g2d.SpriteBatch          gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.graphics.glutils.ShapeRenderer    gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.graphics.glutils.ShapeRenderer$ShapeType gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.math.Matrix4                      gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.badlogic.gdx.math.Vector3                      gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.generation.HydrologyConfig       core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.geography.RegionalTerrainConfig  core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen$show$1 StreamingDiagnosticScreen$show$1.class
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.runtime.streaming.ChunkLifecycleView core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.runtime.streaming.ChunkMaterializationState core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.runtime.streaming.ChunkStreamingConfig core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.runtime.streaming.ChunkStreamingManager core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.runtime.streaming.ChunkStreamingStatistics core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.runtime.streaming.InterestPriority core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.runtime.streaming.InterestSourceId core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.runtime.streaming.MaterializationRequestKey core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.runtime.streaming.SpatialInterest core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.runtime.terrain.CachedRegionalTerrainProvider core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.spatial.CanonicalWaterFeature    core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.spatial.ChunkConfig              core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.spatial.ChunkKey                 core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.spatial.ChunkMaterializer        core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.spatial.ExperimentalChunkGenerator core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.spatial.ExperimentalChunkSnapshot core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.spatial.L1SpatialContract        core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.spatial.RegionCacheStatistics    core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.spatial.RegionalTerrainProvider  core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.spatial.SpatialBounds            core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.spatial.SpatialGameplaySuitability core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.spatial.WorldPosition            core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> com.dungeonMaster.spatial.WorldSpatialConfig       core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.Boolean                                  java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.CharSequence                             java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.Class                                    java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.Double                                   java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.Float                                    java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.Iterable                                 java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.Math                                     java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.Runnable                                 java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.Thread                                   java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.Throwable                                java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.invoke.LambdaMetafactory                 java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.invoke.MethodHandle                      java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.util.Arrays                                   java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.util.Iterator                                 java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> java.util.List                                     java.base
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> kotlin.collections.CollectionsKt                   kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> kotlin.jvm.functions.Function1                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> kotlin.jvm.internal.Ref                            kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> kotlin.jvm.internal.Ref$FloatRef                   kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> kotlin.jvm.internal.Reflection                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> kotlin.ranges.IntProgression                       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> kotlin.ranges.IntRange                             kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> kotlin.ranges.RangesKt                             kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.StreamingDiagnosticScreen -> kotlin.reflect.KClass                              kotlin-stdlib-2.3.21.jar
+TerrainBufferUploadTarget.class -> java.base
+TerrainBufferUploadTarget.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainBufferUploadTarget -> java.lang.AutoCloseable                            java.base
+   com.dungeonMaster.lwjgl3.TerrainBufferUploadTarget -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainBufferUploadTarget -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+TerrainCameraPolicyKt.class -> java.base
+TerrainCameraPolicyKt.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainCameraPolicyKt     -> java.lang.Double                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainCameraPolicyKt     -> java.lang.IllegalArgumentException                 java.base
+   com.dungeonMaster.lwjgl3.TerrainCameraPolicyKt     -> java.lang.Math                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainCameraPolicyKt     -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainCameraPolicyKt     -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainCameraPolicyKt     -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+TerrainDebugHud.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainHudFormatter.class
+TerrainDebugHud.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerHudSnapshot.class
+TerrainDebugHud.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerPerformanceSnapshot.class
+TerrainDebugHud.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainDebugHud.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+TerrainDebugHud.class -> java.base
+TerrainDebugHud.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> com.badlogic.gdx.Gdx                               gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> com.badlogic.gdx.Graphics                          gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> com.badlogic.gdx.graphics.Color                    gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> com.badlogic.gdx.graphics.g2d.Batch                gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> com.badlogic.gdx.graphics.g2d.BitmapFont           gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> com.badlogic.gdx.graphics.g2d.GlyphLayout          gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> com.badlogic.gdx.graphics.g2d.SpriteBatch          gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> com.badlogic.gdx.math.Matrix4                      gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> com.dungeonMaster.lwjgl3.TerrainHudFormatter       TerrainHudFormatter.class
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  TerrainViewerHudSnapshot.class
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> com.dungeonMaster.lwjgl3.TerrainViewerPerformanceSnapshot TerrainViewerPerformanceSnapshot.class
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> com.dungeonMaster.runtime.streaming.ChunkStreamingStatistics core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> java.lang.AutoCloseable                            java.base
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> java.lang.CharSequence                             java.base
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> java.lang.Double                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> java.lang.Iterable                                 java.base
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> java.lang.Throwable                                java.base
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> java.util.Iterator                                 java.base
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> java.util.List                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> kotlin.collections.CollectionsKt                   kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> kotlin.jvm.internal.Ref                            kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainDebugHud           -> kotlin.jvm.internal.Ref$FloatRef                   kotlin-stdlib-2.3.21.jar
+TerrainHudFormatter.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainHudFormatter.class -> java.base
+TerrainHudFormatter.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainHudFormatter       -> com.dungeonMaster.runtime.streaming.ChunkStreamingStatistics core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainHudFormatter       -> com.dungeonMaster.spatial.RegionCacheStatistics    core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainHudFormatter       -> java.lang.Double                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainHudFormatter       -> java.lang.Float                                    java.base
+   com.dungeonMaster.lwjgl3.TerrainHudFormatter       -> java.lang.Math                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainHudFormatter       -> java.lang.Number                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainHudFormatter       -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainHudFormatter       -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainHudFormatter       -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.lwjgl3.TerrainHudFormatter       -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.lwjgl3.TerrainHudFormatter       -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.lwjgl3.TerrainHudFormatter       -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.lwjgl3.TerrainHudFormatter       -> java.util.Arrays                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainHudFormatter       -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainHudFormatter       -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainMeshLifecycle$Companion.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainMeshLifecycle.class
+TerrainMeshLifecycle$Companion.class -> java.base
+TerrainMeshLifecycle$Companion.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$Companion -> com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      TerrainMeshLifecycle.class
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$Companion -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$Companion -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$Companion -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+TerrainMeshLifecycle$WhenMappings.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainMeshLifecycle.class
+TerrainMeshLifecycle$WhenMappings.class -> java.base
+TerrainMeshLifecycle$WhenMappings.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+TerrainMeshLifecycle$WhenMappings.class -> /Users/redcollar/Desktop/rpg/rendering/build/libs/rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$WhenMappings -> com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      TerrainMeshLifecycle.class
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$WhenMappings -> com.dungeonMaster.rendering.terrain.TerrainGpuAdmission rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$WhenMappings -> java.lang.NoSuchFieldError                         java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$WhenMappings -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$WhenMappings -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainMeshLifecycle.class
+TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1.class -> java.base
+TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 -> com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      TerrainMeshLifecycle.class
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 -> com.dungeonMaster.spatial.ExperimentalChunkSnapshot core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 -> com.dungeonMaster.spatial.SpatialBounds            core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 -> com.dungeonMaster.spatial.WorldPosition            core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 -> com.dungeonMaster.terrain.TerrainSurfaceConfig     core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 -> java.lang.Comparable                               java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 -> java.lang.Double                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 -> java.lang.Math                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 -> java.util.Comparator                               java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 -> java.util.List                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 -> java.util.Set                                      java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 -> kotlin.comparisons.ComparisonsKt                   kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 -> kotlin.comparisons.ComparisonsKt__ComparisonsKt    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 -> kotlin.jvm.functions.Function1                     kotlin-stdlib-2.3.21.jar
+TerrainMeshLifecycle.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainMeshLifecycle$Companion.class
+TerrainMeshLifecycle.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainMeshLifecycle$WhenMappings.class
+TerrainMeshLifecycle.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1.class
+TerrainMeshLifecycle.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainSurfaceRegistry.class
+TerrainMeshLifecycle.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerConfig.class
+TerrainMeshLifecycle.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainMeshLifecycle.class -> java.base
+TerrainMeshLifecycle.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+TerrainMeshLifecycle.class -> /Users/redcollar/Desktop/rpg/rendering/build/libs/rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$Companion TerrainMeshLifecycle$Companion.class
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$WhenMappings TerrainMeshLifecycle$WhenMappings.class
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.lwjgl3.TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1 TerrainMeshLifecycle$buildDesired$$inlined$sortedBy$1.class
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    TerrainSurfaceRegistry.class
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.lwjgl3.TerrainViewerConfig       TerrainViewerConfig.class
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.rendering.terrain.CpuTerrainMeshScheduler rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.rendering.terrain.FairTerrainUploadQueue rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.rendering.terrain.RenderLod      rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.rendering.terrain.RenderLodSelector rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.rendering.terrain.TerrainGpuAdmission rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.rendering.terrain.TerrainGpuResourceAccess rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.rendering.terrain.TerrainGpuResourceView rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.rendering.terrain.TerrainMeshBuildResult rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.rendering.terrain.TerrainMeshData rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.rendering.terrain.TerrainMeshRequestKey rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.spatial.ChunkContentRevision     core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.spatial.ChunkKey                 core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.spatial.ChunkSpatialIdentity     core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.spatial.ExperimentalChunkSnapshot core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.spatial.SpatialBounds            core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.spatial.WorldPosition            core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.terrain.GameplayTerrainSurface   core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> com.dungeonMaster.terrain.TerrainSurfaceConfig     core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.AutoCloseable                            java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.Boolean                                  java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.CharSequence                             java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.IllegalStateException                    java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.Integer                                  java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.Iterable                                 java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.Long                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.Math                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.Number                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.System                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.Throwable                                java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.invoke.LambdaMetafactory                 java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.invoke.MethodHandle                      java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.util.Collection                               java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.util.Comparator                               java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.util.HashMap                                  java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.util.HashSet                                  java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.util.Iterator                                 java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.util.LinkedHashMap                            java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.util.LinkedHashSet                            java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.util.List                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.util.Map                                      java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> java.util.Set                                      java.base
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> kotlin.NoWhenBranchMatchedException                kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> kotlin.collections.CollectionsKt                   kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> kotlin.collections.MapsKt                          kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> kotlin.collections.SetsKt                          kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> kotlin.enums.EnumEntries                           kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> kotlin.jvm.functions.Function0                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> kotlin.jvm.functions.Function1                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      -> kotlin.ranges.RangesKt                             kotlin-stdlib-2.3.21.jar
+TerrainOverlayRenderer$Companion.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainOverlayRenderer.class
+TerrainOverlayRenderer$Companion.class -> java.base
+TerrainOverlayRenderer$Companion.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer$Companion -> com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    TerrainOverlayRenderer.class
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer$Companion -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer$Companion -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer$Companion -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+TerrainOverlayRenderer.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/GpuTerrain.class
+TerrainOverlayRenderer.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainOverlayRenderer$Companion.class
+TerrainOverlayRenderer.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainOverlayRenderer.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+TerrainOverlayRenderer.class -> java.base
+TerrainOverlayRenderer.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+TerrainOverlayRenderer.class -> /Users/redcollar/Desktop/rpg/rendering/build/libs/rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> com.badlogic.gdx.graphics.Color                    gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> com.badlogic.gdx.graphics.PerspectiveCamera        gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> com.badlogic.gdx.graphics.glutils.ShapeRenderer    gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> com.badlogic.gdx.graphics.glutils.ShapeRenderer$ShapeType gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> com.badlogic.gdx.math.Matrix4                      gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> com.dungeonMaster.lwjgl3.GpuTerrain                GpuTerrain.class
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> com.dungeonMaster.lwjgl3.TerrainOverlayRenderer$Companion TerrainOverlayRenderer$Companion.class
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> com.dungeonMaster.rendering.terrain.TerrainGpuResourceView rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> com.dungeonMaster.rendering.terrain.TerrainMeshData rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> com.dungeonMaster.spatial.CanonicalWaterFeature    core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> com.dungeonMaster.spatial.ExperimentalChunkSnapshot core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> com.dungeonMaster.spatial.SpatialBounds            core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> com.dungeonMaster.spatial.WorldPosition            core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> com.dungeonMaster.spatial.WorldSpatialConfig       core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> com.dungeonMaster.terrain.TerrainHeightResult      core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> com.dungeonMaster.terrain.TerrainQueryStatus       core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> java.lang.AutoCloseable                            java.base
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> java.lang.Deprecated                               java.base
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> java.lang.Double                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> java.lang.Iterable                                 java.base
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> java.lang.Math                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> java.util.Iterator                                 java.base
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> java.util.List                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> kotlin.jvm.functions.Function2                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainRenderStats.class -> java.base
+TerrainRenderStats.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderStats        -> java.lang.Integer                                  java.base
+   com.dungeonMaster.lwjgl3.TerrainRenderStats        -> java.lang.Long                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainRenderStats        -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainRenderStats        -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainRenderStats        -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.lwjgl3.TerrainRenderStats        -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.lwjgl3.TerrainRenderStats        -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.lwjgl3.TerrainRenderStats        -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.lwjgl3.TerrainRenderStats        -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+TerrainRenderer.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/GpuTerrain.class
+TerrainRenderer.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainRenderStats.class
+TerrainRenderer.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainRenderer.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+TerrainRenderer.class -> java.base
+TerrainRenderer.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+TerrainRenderer.class -> /Users/redcollar/Desktop/rpg/rendering/build/libs/rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.badlogic.gdx.Gdx                               gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.badlogic.gdx.graphics.GL20                     gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.badlogic.gdx.graphics.Mesh                     gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.badlogic.gdx.graphics.PerspectiveCamera        gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.badlogic.gdx.graphics.glutils.ShaderProgram    gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.badlogic.gdx.math.Frustum                      gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.badlogic.gdx.math.Matrix4                      gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.badlogic.gdx.math.Vector3                      gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.badlogic.gdx.math.collision.BoundingBox        gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.dungeonMaster.lwjgl3.GpuTerrain                GpuTerrain.class
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.dungeonMaster.lwjgl3.TerrainRenderStats        TerrainRenderStats.class
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.dungeonMaster.rendering.terrain.TerrainGpuResourceAccess rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.dungeonMaster.rendering.terrain.TerrainGpuResourceView rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.dungeonMaster.rendering.terrain.TerrainMeshData rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.dungeonMaster.rendering.terrain.TerrainMeshRequestKey rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.dungeonMaster.spatial.ChunkKey                 core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> com.dungeonMaster.spatial.SpatialBounds            core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> java.lang.AutoCloseable                            java.base
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> java.lang.Iterable                                 java.base
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> java.lang.System                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> java.util.Iterator                                 java.base
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> java.util.List                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> java.util.Map                                      java.base
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> kotlin.jvm.internal.Ref                            kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> kotlin.jvm.internal.Ref$IntRef                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainRenderer           -> kotlin.jvm.internal.Ref$LongRef                    kotlin-stdlib-2.3.21.jar
+TerrainSurfaceRegistry$SurfaceKey.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainSurfaceRegistry.class
+TerrainSurfaceRegistry$SurfaceKey.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainSurfaceRegistry$SurfaceKey.class -> java.base
+TerrainSurfaceRegistry$SurfaceKey.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry$SurfaceKey -> com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    TerrainSurfaceRegistry.class
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry$SurfaceKey -> com.dungeonMaster.spatial.CanonicalSurfaceId       core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry$SurfaceKey -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry$SurfaceKey -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry$SurfaceKey -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry$SurfaceKey -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry$SurfaceKey -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry$SurfaceKey -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry$SurfaceKey -> java.util.List                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry$SurfaceKey -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry$SurfaceKey -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainSurfaceRegistry.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainSurfaceRegistry$SurfaceKey.class
+TerrainSurfaceRegistry.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainSurfaceRegistry.class -> java.base
+TerrainSurfaceRegistry.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry$SurfaceKey TerrainSurfaceRegistry$SurfaceKey.class
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> com.dungeonMaster.spatial.CanonicalSurfaceId       core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> com.dungeonMaster.spatial.ChunkContentRevision     core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> com.dungeonMaster.spatial.ChunkKey                 core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> com.dungeonMaster.spatial.ChunkSpatialIdentity     core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> com.dungeonMaster.spatial.ExperimentalChunkSnapshot core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> com.dungeonMaster.spatial.SpatialChunkId           core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> com.dungeonMaster.terrain.GameplayTerrainSurface   core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> com.dungeonMaster.terrain.ReconstructedGameplayTerrainSurface core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> com.dungeonMaster.terrain.TerrainSurfaceConfig     core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> java.lang.Boolean                                  java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> java.lang.invoke.LambdaMetafactory                 java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> java.lang.invoke.MethodHandle                      java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> java.util.Collection                               java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> java.util.HashMap                                  java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> java.util.List                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> java.util.Map                                      java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> java.util.Set                                      java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> java.util.function.Predicate                       java.base
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> kotlin.jvm.functions.Function1                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainViewerBootstrap$1.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerBootstrap$Companion.class
+TerrainViewerBootstrap$1.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerBootstrap.class
+TerrainViewerBootstrap$1.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerConfig.class
+TerrainViewerBootstrap$1.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerRuntime.class
+TerrainViewerBootstrap$1.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainViewerBootstrap$1.class -> java.base
+TerrainViewerBootstrap$1.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$1  -> com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    TerrainViewerBootstrap.class
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$1  -> com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion TerrainViewerBootstrap$Companion.class
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$1  -> com.dungeonMaster.lwjgl3.TerrainViewerConfig       TerrainViewerConfig.class
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$1  -> com.dungeonMaster.lwjgl3.TerrainViewerRuntime      TerrainViewerRuntime.class
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$1  -> com.dungeonMaster.terrain.TerrainSurfaceConfig     core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$1  -> java.lang.Class                                    java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$1  -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$1  -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$1  -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$1  -> kotlin.jvm.functions.Function2                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$1  -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$1  -> kotlin.jvm.internal.FunctionReferenceImpl          kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$1  -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainViewerBootstrap$Companion.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerBootstrap.class
+TerrainViewerBootstrap$Companion.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerConfig.class
+TerrainViewerBootstrap$Companion.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerRuntime.class
+TerrainViewerBootstrap$Companion.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainViewerBootstrap$Companion.class -> java.base
+TerrainViewerBootstrap$Companion.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+TerrainViewerBootstrap$Companion.class -> /Users/redcollar/Desktop/rpg/rendering/build/libs/rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> com.dungeonMaster.generation.HydrologyConfig       core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> com.dungeonMaster.geography.RegionalTerrainConfig  core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    TerrainViewerBootstrap.class
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> com.dungeonMaster.lwjgl3.TerrainViewerConfig       TerrainViewerConfig.class
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> com.dungeonMaster.lwjgl3.TerrainViewerRuntime      TerrainViewerRuntime.class
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> com.dungeonMaster.rendering.terrain.CpuTerrainMeshScheduler rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> com.dungeonMaster.runtime.streaming.ChunkStreamingConfig core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> com.dungeonMaster.runtime.streaming.ChunkStreamingManager core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> com.dungeonMaster.runtime.terrain.CachedRegionalTerrainProvider core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> com.dungeonMaster.spatial.ChunkConfig              core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> com.dungeonMaster.spatial.ChunkMaterializer        core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> com.dungeonMaster.spatial.ExperimentalChunkGenerator core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> com.dungeonMaster.spatial.L1SpatialContract        core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> com.dungeonMaster.spatial.RegionalTerrainProvider  core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> com.dungeonMaster.spatial.WorldSpatialConfig       core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> com.dungeonMaster.terrain.TerrainSurfaceConfig     core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> kotlin.jvm.functions.Function1                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> kotlin.jvm.functions.Function3                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainViewerBootstrap.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerBootstrap$1.class
+TerrainViewerBootstrap.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerBootstrap$Companion.class
+TerrainViewerBootstrap.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerConfig.class
+TerrainViewerBootstrap.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerRuntime.class
+TerrainViewerBootstrap.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainViewerBootstrap.class -> java.base
+TerrainViewerBootstrap.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$1  TerrainViewerBootstrap$1.class
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> com.dungeonMaster.lwjgl3.TerrainViewerBootstrap$Companion TerrainViewerBootstrap$Companion.class
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> com.dungeonMaster.lwjgl3.TerrainViewerConfig       TerrainViewerConfig.class
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> com.dungeonMaster.lwjgl3.TerrainViewerRuntime      TerrainViewerRuntime.class
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> com.dungeonMaster.spatial.WorldSpatialConfig       core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> com.dungeonMaster.terrain.TerrainSurfaceConfig     core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> com.dungeonMaster.terrain.TerrainSurfaceConfig$Companion core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> java.lang.AutoCloseable                            java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> java.lang.IllegalStateException                    java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> java.lang.Runnable                                 java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> java.lang.Thread                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> java.lang.Throwable                                java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> java.lang.invoke.LambdaMetafactory                 java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> java.lang.invoke.MethodHandle                      java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> kotlin.Unit                                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> kotlin.jvm.functions.Function1                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> kotlin.jvm.functions.Function2                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainViewerCameraController$Companion.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerCameraController.class
+TerrainViewerCameraController$Companion.class -> java.base
+TerrainViewerCameraController$Companion.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController$Companion -> com.dungeonMaster.lwjgl3.TerrainViewerCameraController TerrainViewerCameraController.class
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController$Companion -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController$Companion -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController$Companion -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+TerrainViewerCameraController.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainCameraPolicyKt.class
+TerrainViewerCameraController.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerCameraController$Companion.class
+TerrainViewerCameraController.class -> java.base
+TerrainViewerCameraController.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController -> com.dungeonMaster.lwjgl3.TerrainCameraPolicyKt     TerrainCameraPolicyKt.class
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController -> com.dungeonMaster.lwjgl3.TerrainViewerCameraController$Companion TerrainViewerCameraController$Companion.class
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController -> java.lang.Boolean                                  java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController -> java.lang.Deprecated                               java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController -> java.lang.Double                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController -> java.lang.Integer                                  java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController -> java.lang.Math                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController -> kotlin.Unit                                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController -> kotlin.jvm.functions.Function0                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController -> kotlin.jvm.functions.Function1                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraController -> kotlin.ranges.RangesKt                             kotlin-stdlib-2.3.21.jar
+TerrainViewerCameraProjection.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerCameraController.class
+TerrainViewerCameraProjection.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+TerrainViewerCameraProjection.class -> java.base
+TerrainViewerCameraProjection.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraProjection -> com.badlogic.gdx.graphics.PerspectiveCamera        gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraProjection -> com.badlogic.gdx.math.Vector3                      gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraProjection -> com.dungeonMaster.lwjgl3.TerrainViewerCameraController TerrainViewerCameraController.class
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraProjection -> java.lang.Math                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraProjection -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraProjection -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraProjection -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCameraProjection -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainViewerCompositionRoot.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/LibGdxTerrainGpuDevice.class
+TerrainViewerCompositionRoot.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/SpatialInterestController.class
+TerrainViewerCompositionRoot.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainMeshLifecycle.class
+TerrainViewerCompositionRoot.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainRenderer.class
+TerrainViewerCompositionRoot.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainSurfaceRegistry.class
+TerrainViewerCompositionRoot.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerCameraController.class
+TerrainViewerCompositionRoot.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerConfig.class
+TerrainViewerCompositionRoot.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerSession.class
+TerrainViewerCompositionRoot.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainViewerCompositionRoot.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+TerrainViewerCompositionRoot.class -> java.base
+TerrainViewerCompositionRoot.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+TerrainViewerCompositionRoot.class -> /Users/redcollar/Desktop/rpg/rendering/build/libs/rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.badlogic.gdx.Gdx                               gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.badlogic.gdx.Graphics                          gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.badlogic.gdx.graphics.PerspectiveCamera        gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.dungeonMaster.lwjgl3.LibGdxTerrainGpuDevice    LibGdxTerrainGpuDevice.class
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.dungeonMaster.lwjgl3.SpatialInterestController SpatialInterestController.class
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      TerrainMeshLifecycle.class
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.dungeonMaster.lwjgl3.TerrainRenderer           TerrainRenderer.class
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    TerrainSurfaceRegistry.class
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.dungeonMaster.lwjgl3.TerrainViewerCameraController TerrainViewerCameraController.class
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.dungeonMaster.lwjgl3.TerrainViewerConfig       TerrainViewerConfig.class
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.dungeonMaster.lwjgl3.TerrainViewerSession      TerrainViewerSession.class
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.dungeonMaster.rendering.terrain.TerrainGpuBudget rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.dungeonMaster.rendering.terrain.TerrainGpuDevice rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.dungeonMaster.rendering.terrain.TerrainGpuResidentStore rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.dungeonMaster.rendering.terrain.TerrainGpuResourceAccess rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.dungeonMaster.rendering.terrain.TerrainGpuResourceManager rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.dungeonMaster.spatial.WorldPosition            core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> com.dungeonMaster.spatial.WorldSpatialConfig       core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> java.lang.IllegalStateException                    java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> java.lang.Thread                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> java.lang.invoke.LambdaMetafactory                 java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> java.lang.invoke.MethodHandle                      java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> kotlin.Unit                                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> kotlin.jvm.functions.Function0                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainViewerConfig.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainViewerConfig.class -> java.base
+TerrainViewerConfig.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerConfig       -> com.dungeonMaster.spatial.WorldSpatialConfig       core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerConfig       -> com.dungeonMaster.spatial.WorldSpatialConfig$Companion core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerConfig       -> java.lang.Double                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerConfig       -> java.lang.IllegalArgumentException                 java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerConfig       -> java.lang.Integer                                  java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerConfig       -> java.lang.Long                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerConfig       -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerConfig       -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerConfig       -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerConfig       -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerConfig       -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerConfig       -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerConfig       -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerConfig       -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerConfig       -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainViewerGame.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerCompositionRoot.class
+TerrainViewerGame.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerConfig.class
+TerrainViewerGame.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerScreen.class
+TerrainViewerGame.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerSession.class
+TerrainViewerGame.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainViewerGame.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+TerrainViewerGame.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerGame         -> com.badlogic.gdx.Game                              gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerGame         -> com.badlogic.gdx.Screen                            gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerGame         -> com.dungeonMaster.lwjgl3.TerrainViewerCompositionRoot TerrainViewerCompositionRoot.class
+   com.dungeonMaster.lwjgl3.TerrainViewerGame         -> com.dungeonMaster.lwjgl3.TerrainViewerConfig       TerrainViewerConfig.class
+   com.dungeonMaster.lwjgl3.TerrainViewerGame         -> com.dungeonMaster.lwjgl3.TerrainViewerScreen       TerrainViewerScreen.class
+   com.dungeonMaster.lwjgl3.TerrainViewerGame         -> com.dungeonMaster.lwjgl3.TerrainViewerSession      TerrainViewerSession.class
+   com.dungeonMaster.lwjgl3.TerrainViewerGame         -> com.dungeonMaster.spatial.WorldSpatialConfig       core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerGame         -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerGame         -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+TerrainViewerHudSnapshot.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerPerformanceSnapshot.class
+TerrainViewerHudSnapshot.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainViewerHudSnapshot.class -> java.base
+TerrainViewerHudSnapshot.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  -> com.dungeonMaster.lwjgl3.TerrainViewerPerformanceSnapshot TerrainViewerPerformanceSnapshot.class
+   com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  -> com.dungeonMaster.runtime.streaming.ChunkStreamingStatistics core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  -> java.lang.Boolean                                  java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  -> java.lang.Double                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  -> java.lang.Float                                    java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  -> java.lang.Integer                                  java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  -> java.lang.Long                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainViewerInputController.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerCameraController.class
+TerrainViewerInputController.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+TerrainViewerInputController.class -> java.base
+TerrainViewerInputController.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerInputController -> com.badlogic.gdx.InputAdapter                      gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerInputController -> com.dungeonMaster.lwjgl3.TerrainViewerCameraController TerrainViewerCameraController.class
+   com.dungeonMaster.lwjgl3.TerrainViewerInputController -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerInputController -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerInputController -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerInputController -> kotlin.Unit                                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerInputController -> kotlin.jvm.functions.Function0                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerInputController -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainViewerLauncher.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/java/main/com/dungeonMaster/lwjgl3/StartupHelper.class
+TerrainViewerLauncher.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerGame.class
+TerrainViewerLauncher.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+TerrainViewerLauncher.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx-backend-lwjgl3/1.14.2/b92aa68b24236fcd63d2158439ce8362ef45c05e/gdx-backend-lwjgl3-1.14.2.jar
+TerrainViewerLauncher.class -> java.base
+TerrainViewerLauncher.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerLauncher     -> com.badlogic.gdx.ApplicationListener               gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerLauncher     -> com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application gdx-backend-lwjgl3-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerLauncher     -> com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration gdx-backend-lwjgl3-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerLauncher     -> com.dungeonMaster.lwjgl3.StartupHelper             StartupHelper.class
+   com.dungeonMaster.lwjgl3.TerrainViewerLauncher     -> com.dungeonMaster.lwjgl3.TerrainViewerGame         TerrainViewerGame.class
+   com.dungeonMaster.lwjgl3.TerrainViewerLauncher     -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerLauncher     -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerLauncher     -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerLauncher     -> kotlin.jvm.JvmStatic                               kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerLauncher     -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainViewerPerformanceMonitor.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerPerformanceSnapshot.class
+TerrainViewerPerformanceMonitor.class -> java.base
+TerrainViewerPerformanceMonitor.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitor -> com.dungeonMaster.lwjgl3.TerrainViewerPerformanceSnapshot TerrainViewerPerformanceSnapshot.class
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitor -> java.lang.Double                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitor -> java.lang.IllegalArgumentException                 java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitor -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitor -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitor -> java.util.Arrays                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitor -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitor -> kotlin.collections.ArraysKt                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitor -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitor -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitor -> kotlin.ranges.RangesKt                             kotlin-stdlib-2.3.21.jar
+TerrainViewerPerformanceSnapshot.class -> java.base
+TerrainViewerPerformanceSnapshot.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceSnapshot -> java.lang.Double                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceSnapshot -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceSnapshot -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceSnapshot -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceSnapshot -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceSnapshot -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceSnapshot -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceSnapshot -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerPerformanceSnapshot -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainViewerRuntime.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerConfig.class
+TerrainViewerRuntime.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainViewerRuntime.class -> java.base
+TerrainViewerRuntime.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+TerrainViewerRuntime.class -> /Users/redcollar/Desktop/rpg/rendering/build/libs/rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntime      -> com.dungeonMaster.lwjgl3.TerrainViewerConfig       TerrainViewerConfig.class
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntime      -> com.dungeonMaster.rendering.terrain.CpuTerrainMeshScheduler rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntime      -> com.dungeonMaster.runtime.streaming.ChunkStreamingManager core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntime      -> com.dungeonMaster.terrain.TerrainSurfaceConfig     core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntime      -> java.lang.AutoCloseable                            java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntime      -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntime      -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntime      -> java.util.concurrent.atomic.AtomicBoolean          java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntime      -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntime      -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainViewerRuntimeActivation.class -> java.base
+TerrainViewerRuntimeActivation.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntimeActivation -> java.lang.AutoCloseable                            java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntimeActivation -> java.lang.IllegalStateException                    java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntimeActivation -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntimeActivation -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntimeActivation -> java.lang.Throwable                                java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntimeActivation -> kotlin.ExceptionsKt                                kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntimeActivation -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntimeActivation -> kotlin.Unit                                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntimeActivation -> kotlin.jvm.functions.Function0                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntimeActivation -> kotlin.jvm.functions.Function1                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerRuntimeActivation -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainViewerScreen$Companion.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerScreen.class
+TerrainViewerScreen$Companion.class -> java.base
+TerrainViewerScreen$Companion.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$Companion -> com.dungeonMaster.lwjgl3.TerrainViewerScreen       TerrainViewerScreen.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$Companion -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$Companion -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$Companion -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+TerrainViewerScreen$moveCamera$1.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerScreen.class
+TerrainViewerScreen$moveCamera$1.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+TerrainViewerScreen$moveCamera$1.class -> java.base
+TerrainViewerScreen$moveCamera$1.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$moveCamera$1 -> com.badlogic.gdx.Input                             gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$moveCamera$1 -> com.dungeonMaster.lwjgl3.TerrainViewerScreen       TerrainViewerScreen.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$moveCamera$1 -> java.lang.Boolean                                  java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$moveCamera$1 -> java.lang.Class                                    java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$moveCamera$1 -> java.lang.Integer                                  java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$moveCamera$1 -> java.lang.Number                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$moveCamera$1 -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$moveCamera$1 -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$moveCamera$1 -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$moveCamera$1 -> kotlin.jvm.functions.Function1                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$moveCamera$1 -> kotlin.jvm.internal.FunctionReferenceImpl          kotlin-stdlib-2.3.21.jar
+TerrainViewerScreen$runtimeActivation$2.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerRuntime.class
+TerrainViewerScreen$runtimeActivation$2.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerScreen.class
+TerrainViewerScreen$runtimeActivation$2.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerSession.class
+TerrainViewerScreen$runtimeActivation$2.class -> java.base
+TerrainViewerScreen$runtimeActivation$2.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$runtimeActivation$2 -> com.dungeonMaster.lwjgl3.TerrainViewerRuntime      TerrainViewerRuntime.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$runtimeActivation$2 -> com.dungeonMaster.lwjgl3.TerrainViewerScreen       TerrainViewerScreen.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$runtimeActivation$2 -> com.dungeonMaster.lwjgl3.TerrainViewerSession      TerrainViewerSession.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$runtimeActivation$2 -> java.lang.Class                                    java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$runtimeActivation$2 -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$runtimeActivation$2 -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$runtimeActivation$2 -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$runtimeActivation$2 -> kotlin.Unit                                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$runtimeActivation$2 -> kotlin.jvm.functions.Function1                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$runtimeActivation$2 -> kotlin.jvm.internal.FunctionReferenceImpl          kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$runtimeActivation$2 -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainViewerScreen$show$4.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerScreen.class
+TerrainViewerScreen$show$4.class -> java.base
+TerrainViewerScreen$show$4.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$show$4 -> com.dungeonMaster.lwjgl3.TerrainViewerScreen       TerrainViewerScreen.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$show$4 -> java.lang.Class                                    java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$show$4 -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$show$4 -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$show$4 -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$show$4 -> kotlin.Unit                                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$show$4 -> kotlin.jvm.functions.Function0                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$show$4 -> kotlin.jvm.internal.FunctionReferenceImpl          kotlin-stdlib-2.3.21.jar
+TerrainViewerScreen$updateInterest$published$1.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerScreen.class
+TerrainViewerScreen$updateInterest$published$1.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainViewerScreen$updateInterest$published$1.class -> java.base
+TerrainViewerScreen$updateInterest$published$1.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$updateInterest$published$1 -> com.dungeonMaster.lwjgl3.TerrainViewerScreen       TerrainViewerScreen.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$updateInterest$published$1 -> com.dungeonMaster.runtime.streaming.ChunkStreamingManager core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$updateInterest$published$1 -> com.dungeonMaster.runtime.streaming.InterestSourceId core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$updateInterest$published$1 -> com.dungeonMaster.runtime.streaming.SpatialInterest core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$updateInterest$published$1 -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$updateInterest$published$1 -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$updateInterest$published$1 -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$updateInterest$published$1 -> kotlin.Unit                                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$updateInterest$published$1 -> kotlin.jvm.functions.Function2                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen$updateInterest$published$1 -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/GpuTerrain.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/SpatialInterestController.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainDebugHud.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainMeshLifecycle.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainOverlayRenderer.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainRenderStats.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainRenderer.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainSurfaceRegistry.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerBootstrap.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerCameraController.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerCameraProjection.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerConfig.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerHudSnapshot.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerInputController.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerPerformanceMonitor.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerPerformanceSnapshot.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerRuntime.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerRuntimeActivation.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerScreen$Companion.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerScreen$moveCamera$1.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerScreen$runtimeActivation$2.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerScreen$show$4.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerScreen$updateInterest$published$1.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerSession.class
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainViewerScreen.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+TerrainViewerScreen.class -> java.base
+TerrainViewerScreen.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+TerrainViewerScreen.class -> /Users/redcollar/Desktop/rpg/rendering/build/libs/rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.badlogic.gdx.Application                       gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.badlogic.gdx.Gdx                               gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.badlogic.gdx.Graphics                          gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.badlogic.gdx.Input                             gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.badlogic.gdx.InputProcessor                    gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.badlogic.gdx.ScreenAdapter                     gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.badlogic.gdx.graphics.GL20                     gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.badlogic.gdx.graphics.PerspectiveCamera        gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.badlogic.gdx.graphics.glutils.ShaderProgram    gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.badlogic.gdx.graphics.glutils.ShapeRenderer    gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.badlogic.gdx.math.Frustum                      gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.badlogic.gdx.math.Vector3                      gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.badlogic.gdx.math.collision.BoundingBox        gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.GpuTerrain                GpuTerrain.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.SpatialInterestController SpatialInterestController.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainDebugHud           TerrainDebugHud.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      TerrainMeshLifecycle.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainOverlayRenderer    TerrainOverlayRenderer.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainRenderStats        TerrainRenderStats.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainRenderer           TerrainRenderer.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    TerrainSurfaceRegistry.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainViewerBootstrap    TerrainViewerBootstrap.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainViewerCameraController TerrainViewerCameraController.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainViewerCameraProjection TerrainViewerCameraProjection.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainViewerConfig       TerrainViewerConfig.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainViewerHudSnapshot  TerrainViewerHudSnapshot.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainViewerInputController TerrainViewerInputController.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitor TerrainViewerPerformanceMonitor.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainViewerPerformanceSnapshot TerrainViewerPerformanceSnapshot.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainViewerRuntime      TerrainViewerRuntime.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainViewerRuntimeActivation TerrainViewerRuntimeActivation.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainViewerScreen$Companion TerrainViewerScreen$Companion.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainViewerScreen$moveCamera$1 TerrainViewerScreen$moveCamera$1.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainViewerScreen$runtimeActivation$2 TerrainViewerScreen$runtimeActivation$2.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainViewerScreen$show$4 TerrainViewerScreen$show$4.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainViewerScreen$updateInterest$published$1 TerrainViewerScreen$updateInterest$published$1.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.lwjgl3.TerrainViewerSession      TerrainViewerSession.class
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.rendering.terrain.CpuTerrainMeshScheduler rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.rendering.terrain.RenderLod      rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.rendering.terrain.TerrainGpuResourceAccess rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.rendering.terrain.TerrainMeshData rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.rendering.terrain.TerrainShaderSources rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.runtime.streaming.ChunkLifecycleView core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.runtime.streaming.ChunkMaterializationState core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.runtime.streaming.ChunkStreamingManager core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.runtime.streaming.ChunkStreamingStatistics core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.spatial.ChunkKey                 core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.spatial.ChunkSpatialIdentity     core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.spatial.ExperimentalChunkSnapshot core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.spatial.SpatialBounds            core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.spatial.WorldCoordinateSystem    core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.spatial.WorldPosition            core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.spatial.WorldSpatialConfig       core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.terrain.GameplayTerrainSurface   core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.terrain.TerrainHeightResult      core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.terrain.TerrainQueryStatus       core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> com.dungeonMaster.terrain.TerrainSurfaceConfig     core-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.AutoCloseable                            java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.Class                                    java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.Double                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.Exception                                java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.IllegalStateException                    java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.Iterable                                 java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.Number                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.Runnable                                 java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.System                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.Throwable                                java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.invoke.LambdaMetafactory                 java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.invoke.MethodHandle                      java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.util.ArrayList                                java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.util.Collection                               java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.util.Iterator                                 java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.util.List                                     java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.util.Map                                      java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> java.util.Set                                      java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> kotlin.ExceptionsKt                                kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> kotlin.Unit                                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> kotlin.collections.CollectionsKt                   kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> kotlin.collections.MapsKt                          kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> kotlin.jvm.functions.Function0                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> kotlin.jvm.functions.Function1                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> kotlin.jvm.functions.Function2                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> kotlin.jvm.internal.Reflection                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerScreen       -> kotlin.reflect.KClass                              kotlin-stdlib-2.3.21.jar
+TerrainViewerSession.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/GpuTerrain.class
+TerrainViewerSession.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/SpatialInterestController.class
+TerrainViewerSession.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainMeshLifecycle.class
+TerrainViewerSession.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainRenderer.class
+TerrainViewerSession.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainSurfaceRegistry.class
+TerrainViewerSession.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerCameraController.class
+TerrainViewerSession.class -> /Users/redcollar/Desktop/rpg/lwjgl3/build/classes/kotlin/main/com/dungeonMaster/lwjgl3/TerrainViewerConfig.class
+TerrainViewerSession.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+TerrainViewerSession.class -> java.base
+TerrainViewerSession.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+TerrainViewerSession.class -> /Users/redcollar/Desktop/rpg/rendering/build/libs/rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> com.badlogic.gdx.graphics.PerspectiveCamera        gdx-1.14.2.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> com.dungeonMaster.lwjgl3.GpuTerrain                GpuTerrain.class
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> com.dungeonMaster.lwjgl3.SpatialInterestController SpatialInterestController.class
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> com.dungeonMaster.lwjgl3.TerrainMeshLifecycle      TerrainMeshLifecycle.class
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> com.dungeonMaster.lwjgl3.TerrainRenderer           TerrainRenderer.class
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> com.dungeonMaster.lwjgl3.TerrainSurfaceRegistry    TerrainSurfaceRegistry.class
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> com.dungeonMaster.lwjgl3.TerrainViewerCameraController TerrainViewerCameraController.class
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> com.dungeonMaster.lwjgl3.TerrainViewerConfig       TerrainViewerConfig.class
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> com.dungeonMaster.rendering.terrain.TerrainGpuResourceAccess rendering-1.0.0.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> java.lang.Object                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> java.lang.String                                   java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.lwjgl3.TerrainViewerSession      -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar

@@ -1,0 +1,119 @@
+[
+  {
+    "rule": "ARCH-015",
+    "kind": "mutable-static-field",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture",
+    "target": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture.mutableCounter:I",
+    "message": "ARCH-015 kernel class com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture declares mutable static field mutableCounter:I"
+  },
+  {
+    "rule": "ARCH-015",
+    "kind": "nondeterministic-input",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture",
+    "target": "java.security.SecureRandom.<init>()V",
+    "reference_kind": "method",
+    "message": "ARCH-015 deterministic kernel com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture references entropy-backed SecureRandom java.security.SecureRandom.<init>()V"
+  },
+  {
+    "rule": "ARCH-015",
+    "kind": "nondeterministic-input",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture",
+    "target": "java.lang.System.getenv(Ljava/lang/String;)Ljava/lang/String;",
+    "reference_kind": "method",
+    "message": "ARCH-015 deterministic kernel com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture references environment input java.lang.System.getenv(Ljava/lang/String;)Ljava/lang/String;"
+  },
+  {
+    "rule": "ARCH-015",
+    "kind": "nondeterministic-input",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture",
+    "target": "java.lang.System.nanoTime()J",
+    "reference_kind": "method",
+    "message": "ARCH-015 deterministic kernel com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture references nanoTime outside a declared instrumentation owner java.lang.System.nanoTime()J"
+  },
+  {
+    "rule": "ARCH-015",
+    "kind": "nondeterministic-input",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture",
+    "target": "java.util.UUID.randomUUID()Ljava/util/UUID;",
+    "reference_kind": "method",
+    "message": "ARCH-015 deterministic kernel com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture references random UUID identity java.util.UUID.randomUUID()Ljava/util/UUID;"
+  },
+  {
+    "rule": "ARCH-015",
+    "kind": "nondeterministic-input",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture",
+    "target": "java.lang.System.getProperty(Ljava/lang/String;)Ljava/lang/String;",
+    "reference_kind": "method",
+    "message": "ARCH-015 deterministic kernel com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture references system property input java.lang.System.getProperty(Ljava/lang/String;)Ljava/lang/String;"
+  },
+  {
+    "rule": "ARCH-015",
+    "kind": "nondeterministic-input",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture",
+    "target": "java.util.concurrent.ThreadLocalRandom.current()Ljava/util/concurrent/ThreadLocalRandom;",
+    "reference_kind": "method",
+    "message": "ARCH-015 deterministic kernel com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture references thread-local randomness java.util.concurrent.ThreadLocalRandom.current()Ljava/util/concurrent/ThreadLocalRandom;"
+  },
+  {
+    "rule": "ARCH-015",
+    "kind": "nondeterministic-input",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture",
+    "target": "java.util.concurrent.ThreadLocalRandom.nextInt()I",
+    "reference_kind": "method",
+    "message": "ARCH-015 deterministic kernel com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture references thread-local randomness java.util.concurrent.ThreadLocalRandom.nextInt()I"
+  },
+  {
+    "rule": "ARCH-015",
+    "kind": "nondeterministic-input",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture",
+    "target": "java.util.Collections.shuffle(Ljava/util/List;)V",
+    "reference_kind": "method",
+    "message": "ARCH-015 deterministic kernel com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture references unseeded Collections.shuffle java.util.Collections.shuffle(Ljava/util/List;)V"
+  },
+  {
+    "rule": "ARCH-015",
+    "kind": "nondeterministic-input",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture",
+    "target": "java.lang.Math.random()D",
+    "reference_kind": "method",
+    "message": "ARCH-015 deterministic kernel com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture references unseeded Math.random java.lang.Math.random()D"
+  },
+  {
+    "rule": "ARCH-015",
+    "kind": "nondeterministic-input",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture",
+    "target": "java.util.Random.<init>()V",
+    "reference_kind": "method",
+    "message": "ARCH-015 deterministic kernel com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture references unseeded java.util.Random constructor java.util.Random.<init>()V"
+  },
+  {
+    "rule": "ARCH-015",
+    "kind": "nondeterministic-input",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture",
+    "target": "java.lang.System.currentTimeMillis()J",
+    "reference_kind": "method",
+    "message": "ARCH-015 deterministic kernel com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture references wall-clock time java.lang.System.currentTimeMillis()J"
+  },
+  {
+    "rule": "ARCH-015",
+    "kind": "nondeterministic-input",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture",
+    "target": "java.time.Instant.now()Ljava/time/Instant;",
+    "reference_kind": "method",
+    "message": "ARCH-015 deterministic kernel com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture references wall-clock time java.time.Instant.now()Ljava/time/Instant;"
+  },
+  {
+    "rule": "ARCH-015",
+    "kind": "static-final-mutable-global",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture",
+    "target": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture.GLOBAL:Ljava/util/List;",
+    "message": "ARCH-015 kernel class com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture declares static final mutable global GLOBAL:Ljava/util/List; without documented ownership"
+  },
+  {
+    "rule": "ARCH-015",
+    "kind": "static-final-mutable-global",
+    "source_class": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture",
+    "target": "com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture.TABLE:[I",
+    "message": "ARCH-015 kernel class com.dungeonMaster.generation.fixture.ForbiddenDeterministicFixture declares static final mutable global TABLE:[I without documented ownership"
+  }
+]

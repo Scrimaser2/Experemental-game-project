@@ -1,0 +1,255 @@
+TerrainAssetDiagnostics$WhenMappings.class -> /Users/redcollar/Desktop/rpg/research/build/classes/kotlin/main/com/dungeonMaster/generation/TerrainAssetDiagnostics.class
+TerrainAssetDiagnostics$WhenMappings.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainAssetDiagnostics$WhenMappings.class -> java.base
+TerrainAssetDiagnostics$WhenMappings.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics$WhenMappings -> com.dungeonMaster.generation.Biome                 core-1.0.0.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics$WhenMappings -> com.dungeonMaster.generation.TerrainAssetDiagnostics TerrainAssetDiagnostics.class
+   com.dungeonMaster.generation.TerrainAssetDiagnostics$WhenMappings -> java.lang.NoSuchFieldError                         java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics$WhenMappings -> java.lang.Object                                   java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics$WhenMappings -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+TerrainAssetDiagnostics.class -> /Users/redcollar/Desktop/rpg/research/build/classes/kotlin/main/com/dungeonMaster/generation/TerrainAssetDiagnostics$WhenMappings.class
+TerrainAssetDiagnostics.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainAssetDiagnostics.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+TerrainAssetDiagnostics.class -> java.base
+TerrainAssetDiagnostics.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+TerrainAssetDiagnostics.class -> /Users/redcollar/Desktop/rpg/rendering/build/libs/rendering-1.0.0.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> com.badlogic.gdx.files.FileHandle                  gdx-1.14.2.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> com.badlogic.gdx.graphics.Pixmap                   gdx-1.14.2.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> com.badlogic.gdx.graphics.Pixmap$Format            gdx-1.14.2.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> com.badlogic.gdx.graphics.PixmapIO                 gdx-1.14.2.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> com.badlogic.gdx.utils.GdxNativesLoader            gdx-1.14.2.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> com.dungeonMaster.generation.Biome                 core-1.0.0.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> com.dungeonMaster.generation.GeneratedWorld        core-1.0.0.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> com.dungeonMaster.generation.Hydrology             core-1.0.0.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> com.dungeonMaster.generation.NoiseFields           core-1.0.0.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> com.dungeonMaster.generation.TerrainAssetDiagnostics$WhenMappings TerrainAssetDiagnostics$WhenMappings.class
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> com.dungeonMaster.generation.TerrainMaterialResolver core-1.0.0.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> com.dungeonMaster.generation.TerrainMaterialResolver$Weights core-1.0.0.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> com.dungeonMaster.generation.WorldGenerationPipeline rendering-1.0.0.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> com.dungeonMaster.generation.WorldSeed             core-1.0.0.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.io.File                                       java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.io.PrintStream                                java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.lang.Double                                   java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.lang.IllegalStateException                    java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.lang.Integer                                  java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.lang.Iterable                                 java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.lang.Number                                   java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.lang.Object                                   java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.lang.String                                   java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.lang.System                                   java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.lang.Throwable                                java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.nio.file.CopyOption                           java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.nio.file.Files                                java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.nio.file.Path                                 java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.nio.file.StandardCopyOption                   java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.util.Arrays                                   java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> java.util.Iterator                                 java.base
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> kotlin.Pair                                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> kotlin.TuplesKt                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> kotlin.Unit                                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> kotlin.collections.ArraysKt                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> kotlin.collections.IntIterator                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> kotlin.jvm.JvmStatic                               kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> kotlin.jvm.internal.Ref                            kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> kotlin.jvm.internal.Ref$IntRef                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> kotlin.jvm.internal.Ref$ObjectRef                  kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> kotlin.ranges.IntRange                             kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.generation.TerrainAssetDiagnostics -> kotlin.ranges.RangesKt                             kotlin-stdlib-2.3.21.jar
+TerrainAtlasGenerator$Rgb.class -> /Users/redcollar/Desktop/rpg/research/build/classes/kotlin/main/com/dungeonMaster/TerrainAtlasGenerator.class
+TerrainAtlasGenerator$Rgb.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+TerrainAtlasGenerator$Rgb.class -> java.base
+TerrainAtlasGenerator$Rgb.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator$Rgb        -> com.badlogic.gdx.graphics.Color                    gdx-1.14.2.jar
+   com.dungeonMaster.TerrainAtlasGenerator$Rgb        -> com.dungeonMaster.TerrainAtlasGenerator            TerrainAtlasGenerator.class
+   com.dungeonMaster.TerrainAtlasGenerator$Rgb        -> java.lang.Integer                                  java.base
+   com.dungeonMaster.TerrainAtlasGenerator$Rgb        -> java.lang.Object                                   java.base
+   com.dungeonMaster.TerrainAtlasGenerator$Rgb        -> java.lang.String                                   java.base
+   com.dungeonMaster.TerrainAtlasGenerator$Rgb        -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.TerrainAtlasGenerator$Rgb        -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.TerrainAtlasGenerator$Rgb        -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.TerrainAtlasGenerator$Rgb        -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.TerrainAtlasGenerator$Rgb        -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator$Rgb        -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+TerrainAtlasGenerator$RiverEdge.class -> /Users/redcollar/Desktop/rpg/research/build/classes/kotlin/main/com/dungeonMaster/TerrainAtlasGenerator.class
+TerrainAtlasGenerator$RiverEdge.class -> java.base
+TerrainAtlasGenerator$RiverEdge.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator$RiverEdge  -> com.dungeonMaster.TerrainAtlasGenerator            TerrainAtlasGenerator.class
+   com.dungeonMaster.TerrainAtlasGenerator$RiverEdge  -> java.lang.Integer                                  java.base
+   com.dungeonMaster.TerrainAtlasGenerator$RiverEdge  -> java.lang.Object                                   java.base
+   com.dungeonMaster.TerrainAtlasGenerator$RiverEdge  -> java.lang.String                                   java.base
+   com.dungeonMaster.TerrainAtlasGenerator$RiverEdge  -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.TerrainAtlasGenerator$RiverEdge  -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.TerrainAtlasGenerator$RiverEdge  -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.TerrainAtlasGenerator$RiverEdge  -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.TerrainAtlasGenerator$RiverEdge  -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+TerrainAtlasGenerator.class -> /Users/redcollar/Desktop/rpg/research/build/classes/kotlin/main/com/dungeonMaster/TerrainAtlasGenerator$Rgb.class
+TerrainAtlasGenerator.class -> /Users/redcollar/Desktop/rpg/research/build/classes/kotlin/main/com/dungeonMaster/TerrainAtlasGenerator$RiverEdge.class
+TerrainAtlasGenerator.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2/919153aed4ce12001e86c38ac3dc5cdfe1954898/gdx-1.14.2.jar
+TerrainAtlasGenerator.class -> java.base
+TerrainAtlasGenerator.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> com.badlogic.gdx.files.FileHandle                  gdx-1.14.2.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> com.badlogic.gdx.graphics.Pixmap                   gdx-1.14.2.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> com.badlogic.gdx.graphics.Pixmap$Format            gdx-1.14.2.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> com.badlogic.gdx.graphics.PixmapIO                 gdx-1.14.2.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> com.badlogic.gdx.utils.GdxNativesLoader            gdx-1.14.2.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> com.dungeonMaster.TerrainAtlasGenerator$Rgb        TerrainAtlasGenerator$Rgb.class
+   com.dungeonMaster.TerrainAtlasGenerator            -> com.dungeonMaster.TerrainAtlasGenerator$RiverEdge  TerrainAtlasGenerator$RiverEdge.class
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.io.File                                       java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.io.PrintStream                                java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.lang.IllegalArgumentException                 java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.lang.Integer                                  java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.lang.Iterable                                 java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.lang.Math                                     java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.lang.Number                                   java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.lang.Object                                   java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.lang.String                                   java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.lang.System                                   java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.lang.Throwable                                java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.util.ArrayList                                java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.util.Collection                               java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.util.Iterator                                 java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.util.LinkedHashMap                            java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.util.List                                     java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.util.Map                                      java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.util.Map$Entry                                java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.util.Random                                   java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> java.util.Set                                      java.base
+   com.dungeonMaster.TerrainAtlasGenerator            -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> kotlin.Pair                                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> kotlin.Triple                                      kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> kotlin.TuplesKt                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> kotlin.collections.ArraysKt                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> kotlin.collections.CollectionsKt                   kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> kotlin.collections.IntIterator                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> kotlin.collections.MapsKt                          kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> kotlin.collections.SetsKt                          kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> kotlin.jvm.JvmStatic                               kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> kotlin.ranges.IntRange                             kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.TerrainAtlasGenerator            -> kotlin.ranges.RangesKt                             kotlin-stdlib-2.3.21.jar
+TerrainRendererMicrobenchmark$BenchmarkGpuHandle.class -> /Users/redcollar/Desktop/rpg/research/build/classes/kotlin/main/com/dungeonMaster/terrainresearch/TerrainRendererMicrobenchmark.class
+TerrainRendererMicrobenchmark$BenchmarkGpuHandle.class -> java.base
+TerrainRendererMicrobenchmark$BenchmarkGpuHandle.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$BenchmarkGpuHandle -> com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark TerrainRendererMicrobenchmark.class
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$BenchmarkGpuHandle -> java.lang.AutoCloseable                            java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$BenchmarkGpuHandle -> java.lang.Object                                   java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$BenchmarkGpuHandle -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+TerrainRendererMicrobenchmark$Measurement.class -> /Users/redcollar/Desktop/rpg/research/build/classes/kotlin/main/com/dungeonMaster/terrainresearch/TerrainRendererMicrobenchmark.class
+TerrainRendererMicrobenchmark$Measurement.class -> java.base
+TerrainRendererMicrobenchmark$Measurement.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$Measurement -> com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark TerrainRendererMicrobenchmark.class
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$Measurement -> java.lang.Integer                                  java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$Measurement -> java.lang.Long                                     java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$Measurement -> java.lang.Object                                   java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$Measurement -> java.lang.String                                   java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$Measurement -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$Measurement -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$Measurement -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$Measurement -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$Measurement -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$Measurement -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+TerrainRendererMicrobenchmark.class -> /Users/redcollar/Desktop/rpg/research/build/classes/kotlin/main/com/dungeonMaster/terrainresearch/TerrainRendererMicrobenchmark$BenchmarkGpuHandle.class
+TerrainRendererMicrobenchmark.class -> /Users/redcollar/Desktop/rpg/research/build/classes/kotlin/main/com/dungeonMaster/terrainresearch/TerrainRendererMicrobenchmark$Measurement.class
+TerrainRendererMicrobenchmark.class -> /Users/redcollar/Desktop/rpg/core/build/libs/core-1.0.0.jar
+TerrainRendererMicrobenchmark.class -> java.base
+TerrainRendererMicrobenchmark.class -> java.management
+TerrainRendererMicrobenchmark.class -> jdk.management
+TerrainRendererMicrobenchmark.class -> /Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar
+TerrainRendererMicrobenchmark.class -> /Users/redcollar/Desktop/rpg/rendering/build/libs/rendering-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.generation.HydrologyConfig       core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.geography.RegionalTerrainConfig  core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.rendering.terrain.CpuTerrainMeshScheduler rendering-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.rendering.terrain.RenderLod      rendering-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.rendering.terrain.RenderLodSelector rendering-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.rendering.terrain.TerrainGpuAdmission rendering-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.rendering.terrain.TerrainGpuBudget rendering-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.rendering.terrain.TerrainGpuDevice rendering-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.rendering.terrain.TerrainGpuResidentStore rendering-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.rendering.terrain.TerrainGpuResourceAccess rendering-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.rendering.terrain.TerrainGpuResourceManager rendering-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.rendering.terrain.TerrainMeshBuildResult rendering-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.rendering.terrain.TerrainMeshBuilder rendering-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.rendering.terrain.TerrainMeshBuilderKt rendering-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.rendering.terrain.TerrainMeshData rendering-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.rendering.terrain.TerrainMeshRequestKey rendering-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.runtime.terrain.CachedRegionalTerrainProvider core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.spatial.ChunkConfig              core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.spatial.ChunkContentRevision     core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.spatial.ChunkKey                 core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.spatial.ChunkSpatialIdentity     core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.spatial.ExperimentalChunkGenerator core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.spatial.ExperimentalChunkSnapshot core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.spatial.L1SpatialContract        core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.spatial.RegionalTerrainProvider  core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.spatial.SpatialBounds            core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.spatial.WorldPosition            core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.terrain.GameplayTerrainSurface   core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.terrain.ReconstructedGameplayTerrainSurface core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.terrain.TerrainHeightResult      core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.terrain.TerrainSurfaceConfig     core-1.0.0.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$BenchmarkGpuHandle TerrainRendererMicrobenchmark$BenchmarkGpuHandle.class
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark$Measurement TerrainRendererMicrobenchmark$Measurement.class
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> com.sun.management.ThreadMXBean                    jdk.management
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.io.PrintStream                                java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.AutoCloseable                            java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.CharSequence                             java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.Double                                   java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.IllegalArgumentException                 java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.IllegalStateException                    java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.Integer                                  java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.Iterable                                 java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.Math                                     java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.Object                                   java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.String                                   java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.System                                   java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.Thread                                   java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.Throwable                                java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.invoke.CallSite                          java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.invoke.LambdaMetafactory                 java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.invoke.MethodHandle                      java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.invoke.MethodHandles$Lookup              java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.invoke.MethodType                        java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.invoke.StringConcatFactory               java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.management.ManagementFactory             java.management
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.lang.management.ThreadMXBean                  java.management
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.nio.charset.Charset                           java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.nio.file.Files                                java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.nio.file.OpenOption                           java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.nio.file.Path                                 java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.nio.file.Paths                                java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.nio.file.attribute.FileAttribute              java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.util.ArrayList                                java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.util.Collection                               java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.util.Iterator                                 java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.util.List                                     java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.util.Locale                                   java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> java.util.concurrent.TimeUnit                      java.base
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.Metadata                                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.Unit                                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.collections.ArraysKt                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.collections.CollectionsKt                   kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.enums.EnumEntries                           kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.jdk7.AutoCloseableKt                        kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.jvm.JvmStatic                               kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.jvm.functions.Function0                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.jvm.functions.Function1                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.jvm.functions.Function3                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.jvm.internal.DefaultConstructorMarker       kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.jvm.internal.Intrinsics                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.jvm.internal.Ref                            kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.jvm.internal.Ref$IntRef                     kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.jvm.internal.Ref$LongRef                    kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.jvm.internal.Ref$ObjectRef                  kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.ranges.RangesKt                             kotlin-stdlib-2.3.21.jar
+   com.dungeonMaster.terrainresearch.TerrainRendererMicrobenchmark -> kotlin.text.Charsets                               kotlin-stdlib-2.3.21.jar

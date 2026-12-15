@@ -1,0 +1,2 @@
+/Users/redcollar/Desktop/rpg/core/build/tmp/internal-api-fixtures/signature-platform/classes/com/dungeonMaster/generation/fixture/ForbiddenDesktopLeakFixture.class
+/Users/redcollar/Desktop/rpg/core/build/tmp/internal-api-fixtures/signature-platform/classes/com/dungeonMaster/runtime/streaming/fixture/ForbiddenStreamingPlatformFixture.class

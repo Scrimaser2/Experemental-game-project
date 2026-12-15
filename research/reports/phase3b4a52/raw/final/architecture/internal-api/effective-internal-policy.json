@@ -1,0 +1,200 @@
+{
+    "protected_rules": [
+        {
+            "rule": "ARCH-009",
+            "target_package_prefixes": [
+                "com.dungeonMaster.geography.regionalstage."
+            ],
+            "exclude_target_classes": [
+                "com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator"
+            ],
+            "allowed_source_packages": [
+                "com.dungeonMaster.geography.regionalstage"
+            ],
+            "check_public_signatures": true,
+            "reason": "regional stage implementation classes are internal collaborators of the regional orchestration owner; external production consumers must use the documented RegionalTerrainGenerator entrypoint and published contracts"
+        },
+        {
+            "rule": "ARCH-009",
+            "target_classes": [
+                "com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace"
+            ],
+            "forbidden_source_classes": [
+                "com.dungeonMaster.geography.regionalstage.RegionalRoutingResult",
+                "com.dungeonMaster.geography.regionalstage.RegionalSnapshotAssembler"
+            ],
+            "allowed_source_packages": [
+                "com.dungeonMaster.geography.regionalstage"
+            ],
+            "check_public_signatures": true,
+            "reason": "published routing results and snapshot assembly must not retain or depend on the mutable routing workspace"
+        },
+        {
+            "rule": "ARCH-009",
+            "target_classes": [
+                "com.dungeonMaster.geography.CanonicalBoundaryCrossingGeometry",
+                "com.dungeonMaster.geography.ConservativeEffectiveHydrologyTopology",
+                "com.dungeonMaster.geography.ConservativeEffectiveHydrologyTopologyPreparation",
+                "com.dungeonMaster.geography.ConservativePhysicalInventoryBuilder",
+                "com.dungeonMaster.geography.ConservativeSpatialPathReconstruction",
+                "com.dungeonMaster.geography.ConstrainedRegionalRouter",
+                "com.dungeonMaster.geography.ConstrainedRouteSolution",
+                "com.dungeonMaster.geography.EffectiveHydrologyFlowPolicy",
+                "com.dungeonMaster.geography.EffectiveHydrologyFlowPropagation",
+                "com.dungeonMaster.geography.EffectiveHydrologyFlowResult",
+                "com.dungeonMaster.geography.EffectiveHydrologyGraphAuditor",
+                "com.dungeonMaster.geography.EffectiveHydrologyGraphBuilder",
+                "com.dungeonMaster.geography.EffectiveHydrologyGraphIdentity",
+                "com.dungeonMaster.geography.EffectiveHydrologyIdentityChecks",
+                "com.dungeonMaster.geography.EffectiveHydrologyLakeEquilibriumChecks",
+                "com.dungeonMaster.geography.EffectiveHydrologyLedgerReconstruction",
+                "com.dungeonMaster.geography.EffectiveHydrologyNodeBalanceAudit",
+                "com.dungeonMaster.geography.EffectiveHydrologyNodeContractChecks",
+                "com.dungeonMaster.geography.EffectiveHydrologyNodeLedger",
+                "com.dungeonMaster.geography.EffectiveHydrologyReferenceQuantityChecks",
+                "com.dungeonMaster.geography.EffectiveHydrologySpatialPathAuditor",
+                "com.dungeonMaster.geography.EffectiveHydrologyTopologyAudit",
+                "com.dungeonMaster.geography.EffectiveHydrologyWorldBalanceAudit",
+                "com.dungeonMaster.geography.EffectiveHydrologyWorldSourceAuditor",
+                "com.dungeonMaster.geography.GlobalHydrologyGraphAdapter",
+                "com.dungeonMaster.geography.LegacyEffectiveHydrologyTopology",
+                "com.dungeonMaster.geography.LegacyEffectiveHydrologyTopologyPreparation",
+                "com.dungeonMaster.geography.RegionalBoundaryFlowInputs",
+                "com.dungeonMaster.geography.RegionalBoundaryFlowPreparation",
+                "com.dungeonMaster.geography.RegionalBoundaryFlowRequest",
+                "com.dungeonMaster.geography.RegionalConnectorElevationQualification",
+                "com.dungeonMaster.geography.RegionalConstrainedPathSearch",
+                "com.dungeonMaster.geography.RegionalContractPhysicalTerms",
+                "com.dungeonMaster.geography.RegionalDrainageAccumulation",
+                "com.dungeonMaster.geography.RegionalDrainageConditioning",
+                "com.dungeonMaster.geography.RegionalDrainageConstraints",
+                "com.dungeonMaster.geography.RegionalDrainageFlowAccumulation",
+                "com.dungeonMaster.geography.RegionalDrainageFlowSources",
+                "com.dungeonMaster.geography.RegionalDrainageResolution",
+                "com.dungeonMaster.geography.RegionalDrainageResolutionInput",
+                "com.dungeonMaster.geography.RegionalDrainageTerrainInput",
+                "com.dungeonMaster.geography.RegionalDrainageTopology",
+                "com.dungeonMaster.geography.RegionalElevationField",
+                "com.dungeonMaster.geography.RegionalElevationFieldBuilder",
+                "com.dungeonMaster.geography.RegionalFailureMessageAssembly",
+                "com.dungeonMaster.geography.RegionalFailureMessageInput",
+                "com.dungeonMaster.geography.RegionalGraphPathMeasurement",
+                "com.dungeonMaster.geography.RegionalGraphPathMeasurements",
+                "com.dungeonMaster.geography.RegionalLakeAccountingAllocation",
+                "com.dungeonMaster.geography.RegionalLakeContractMaterializationInput",
+                "com.dungeonMaster.geography.RegionalLakeContractMaterializer",
+                "com.dungeonMaster.geography.RegionalOwnershipPlan",
+                "com.dungeonMaster.geography.RegionalOwnershipPreparation",
+                "com.dungeonMaster.geography.RegionalParentChildOwnership",
+                "com.dungeonMaster.geography.RegionalParentChildOwnershipInput",
+                "com.dungeonMaster.geography.RegionalParentChildOwnershipPreparation",
+                "com.dungeonMaster.geography.RegionalParentDestinationPreparation",
+                "com.dungeonMaster.geography.RegionalParentDestinationRequest",
+                "com.dungeonMaster.geography.RegionalParentTerminalPreparation",
+                "com.dungeonMaster.geography.RegionalParentTerminalRequest",
+                "com.dungeonMaster.geography.RegionalPartitionContractMaterializer",
+                "com.dungeonMaster.geography.RegionalPartitionIdentity",
+                "com.dungeonMaster.geography.RegionalPhysicalBoundaryTransferReconstruction",
+                "com.dungeonMaster.geography.RegionalPhysicalEdgeContribution",
+                "com.dungeonMaster.geography.RegionalPhysicalInventoryValidation",
+                "com.dungeonMaster.geography.RegionalSourceBudgetEvidence",
+                "com.dungeonMaster.geography.RegionalWaterLedgerAssembly",
+                "com.dungeonMaster.geography.RequiredRegionalConnection"
+            ],
+            "allowed_source_packages": [
+                "com.dungeonMaster.geography",
+                "com.dungeonMaster.geography.regionalstage",
+                "com.dungeonMaster.runtime.terrain"
+            ],
+            "check_public_signatures": true,
+            "reason": "com.dungeonMaster.geography internal families are owned by [com.dungeonMaster.geography, com.dungeonMaster.geography.regionalstage, com.dungeonMaster.runtime.terrain]; other production packages must use public contracts"
+        },
+        {
+            "rule": "ARCH-009",
+            "target_classes": [
+                "com.dungeonMaster.generation.CascadeFlowRouter",
+                "com.dungeonMaster.generation.CascadeTopology",
+                "com.dungeonMaster.generation.ConservativeBasinCascadeInput",
+                "com.dungeonMaster.generation.ConservativeBasinCascadeResult",
+                "com.dungeonMaster.generation.ConservativeBasinCascadeSolver",
+                "com.dungeonMaster.generation.ConservativeBasinCascadeTopology",
+                "com.dungeonMaster.generation.ConservativeBasinCascadeTopologyPreparation",
+                "com.dungeonMaster.generation.ConservativeBasinPhysicalTermPreparation",
+                "com.dungeonMaster.generation.ConservativeBasinRouting",
+                "com.dungeonMaster.generation.ConservativeBasinRoutingPreparation",
+                "com.dungeonMaster.generation.ConservativeBasinTerms",
+                "com.dungeonMaster.generation.ConservativeCascadeResult",
+                "com.dungeonMaster.generation.ConservativeCascadeRouter",
+                "com.dungeonMaster.generation.ConservativeHydrologyResolver",
+                "com.dungeonMaster.generation.ConservativeHydrologyResultV1",
+                "com.dungeonMaster.generation.ConservativeLakeCascadeNode",
+                "com.dungeonMaster.generation.ConservativeLakeEquilibriumCandidate",
+                "com.dungeonMaster.generation.ConservativeLakeInput",
+                "com.dungeonMaster.generation.ConservativeLakeSolution",
+                "com.dungeonMaster.generation.ConservativeLakeSolver",
+                "com.dungeonMaster.generation.ConservativeRunoffMath",
+                "com.dungeonMaster.generation.ConservativeTerrestrialRouting",
+                "com.dungeonMaster.generation.ConservativeTerrestrialRunoffRouting",
+                "com.dungeonMaster.generation.DomainWarping",
+                "com.dungeonMaster.generation.HydrologyResolver",
+                "com.dungeonMaster.generation.LakeCellTerms",
+                "com.dungeonMaster.generation.LakeHypsometry",
+                "com.dungeonMaster.generation.LakeNotFormed",
+                "com.dungeonMaster.generation.RiverWidthResolver"
+            ],
+            "allowed_source_packages": [
+                "com.dungeonMaster.generation",
+                "com.dungeonMaster.geography",
+                "com.dungeonMaster.runtime.terrain"
+            ],
+            "check_public_signatures": true,
+            "reason": "com.dungeonMaster.generation internal families are owned by [com.dungeonMaster.generation, com.dungeonMaster.geography, com.dungeonMaster.runtime.terrain]; other production packages must use public contracts"
+        },
+        {
+            "rule": "ARCH-009",
+            "target_classes": [
+                "com.dungeonMaster.spatial.ChunkSpatialFeatures",
+                "com.dungeonMaster.spatial.ChunkSpatialSamples",
+                "com.dungeonMaster.spatial.RegionalElevationSampler",
+                "com.dungeonMaster.spatial.SourceQualificationPolicy",
+                "com.dungeonMaster.spatial.SpatialFeatureExtractor",
+                "com.dungeonMaster.spatial.SpatialFingerprintInput",
+                "com.dungeonMaster.spatial.SpatialSnapshotFingerprintBuilder"
+            ],
+            "allowed_source_packages": [
+                "com.dungeonMaster.spatial"
+            ],
+            "check_public_signatures": true,
+            "reason": "com.dungeonMaster.spatial internal families are owned by [com.dungeonMaster.spatial]; other production packages must use public contracts"
+        },
+        {
+            "rule": "ARCH-009",
+            "target_classes": [
+                "com.dungeonMaster.runtime.streaming.ChunkCandidateSelection",
+                "com.dungeonMaster.runtime.streaming.ChunkCandidateSelector",
+                "com.dungeonMaster.runtime.streaming.ChunkInterestCounters",
+                "com.dungeonMaster.runtime.streaming.ChunkInterestReconciler",
+                "com.dungeonMaster.runtime.streaming.ChunkInterestReconciliationContext",
+                "com.dungeonMaster.runtime.streaming.ChunkRequestCandidate",
+                "com.dungeonMaster.runtime.streaming.ChunkStreamingEntry",
+                "com.dungeonMaster.runtime.streaming.LinkedHashMapLru"
+            ],
+            "allowed_source_packages": [
+                "com.dungeonMaster.runtime.streaming"
+            ],
+            "check_public_signatures": true,
+            "reason": "com.dungeonMaster.runtime.streaming internal families are owned by [com.dungeonMaster.runtime.streaming]; other production packages must use public contracts"
+        },
+        {
+            "rule": "ARCH-009",
+            "target_classes": [
+                "com.dungeonMaster.runtime.terrain.RegionCacheKey"
+            ],
+            "allowed_source_packages": [
+                "com.dungeonMaster.runtime.terrain"
+            ],
+            "check_public_signatures": true,
+            "reason": "com.dungeonMaster.runtime.terrain internal families are owned by [com.dungeonMaster.runtime.terrain]; other production packages must use public contracts"
+        }
+    ]
+}

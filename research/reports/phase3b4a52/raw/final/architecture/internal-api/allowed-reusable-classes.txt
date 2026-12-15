@@ -1,0 +1,1 @@
+/Users/redcollar/Desktop/rpg/core/build/tmp/internal-api-fixtures/signature-platform/classes/com/dungeonMaster/generation/fixture/AllowedReusableRuntimeFixture.class
