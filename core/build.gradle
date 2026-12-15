@@ -300,10 +300,11 @@ check.dependsOn tasks.named('spatialStreamingArchitectureCheck')
 // process-global mutable state. The enforcement is the member-aware classfile analyzer in
 // tools/architecture/bytecode_checks.py driven by tools/architecture/deterministic-policy.json;
 // the same tool and policy machinery evaluate production classes and compiled fixtures.
-// System.nanoTime is permitted only in declared instrumentation-owner classes (metrics and
-// diagnostic timing that never feeds authoritative numerical decisions); runtime scheduling
-// owners are declared separately in the policy. Scheduling/measurement code outside the
-// declared kernel packages is out of this scope.
+// System.nanoTime is permitted only in declared instrumentation method sites (exact
+// owner+method+descriptor records in the policy; metrics and diagnostic timing that never
+// feeds authoritative numerical decisions). Runtime scheduling sites are declared
+// separately in the same site list. Scheduling/measurement code outside the declared
+// kernel packages is out of this scope; any new Core main package fails closed here.
 tasks.register('deterministicKernelArchitectureCheck') {
   group = 'verification'
   description = 'ARCH-015: scans compiled numerical kernel bytecode for nondeterministic inputs and mutable globals.'
@@ -319,13 +320,14 @@ tasks.register('deterministicKernelArchitectureCheck') {
       def output = process.inputStream.getText('UTF-8')
       return [exit: process.waitFor(), output: output]
     }
-    def runChecker = { File pol, List<File> classFiles, String label ->
+    def runChecker = { File pol, List<File> classFiles, String label, List<String> extraArgs = [] ->
       if (classFiles.isEmpty()) throw new GradleException("ARCH-015 ${label}: fixture/production scope is empty")
       def classesFile = new File(reportDir, "${label}-classes.txt")
       classesFile.text = classFiles.collect { it.absolutePath }.join('\n') + '\n'
       def outFile = new File(reportDir, "${label}-violations.json")
       runProcess(['python3', checker, '--check', 'deterministic', '--policy', pol.absolutePath,
-          '--classes', classesFile.absolutePath, '--out', outFile.absolutePath])
+          '--classes', classesFile.absolutePath, '--out', outFile.absolutePath] +
+          extraArgs.collect { it.toString() })
     }
     def expect = { String label, boolean condition, String detail ->
       if (!condition) throw new GradleException("ARCH-015 fixture ${label} failed: ${detail}")
@@ -387,7 +389,22 @@ tasks.register('deterministicKernelArchitectureCheck') {
       fileTree(outputDir) { include kernelPackages.collect { "${it}/**/*.class" } }.files
     }.unique().sort { it.absolutePath }
     if (kernelFiles.isEmpty()) throw new GradleException('ARCH-015 analysis scope is empty')
-    def production = runChecker(policyFile, kernelFiles, 'production')
+    // Fail closed on kernel-scope drift: every compiled Core main class must live under a
+    // declared kernel package prefix, so a new numerical package cannot escape ARCH-015.
+    def allMainFiles = sourceSets.main.output.classesDirs.files.collectMany { outputDir ->
+      fileTree(outputDir) { include '**/*.class' }.files
+    }.unique().sort { it.absolutePath }
+    def unclassifiedMain = allMainFiles.findAll { File f ->
+      def pathText = f.absolutePath.replace('\\', '/')
+      def marker = '/com/dungeonMaster/'
+      def idx = pathText.indexOf(marker)
+      def pkgPath = idx < 0 ? null : pathText.substring(idx + 1, pathText.lastIndexOf('/'))
+      pkgPath == null || !kernelPackages.any { pkgPath == it || pkgPath.startsWith(it + '/') }
+    }
+    if (!unclassifiedMain.isEmpty()) throw new GradleException(
+        "ARCH-015 kernel scope: unclassified Core main classes outside declared kernel packages: " +
+        unclassifiedMain.collect { it.absolutePath }.join(', '))
+    def production = runChecker(policyFile, kernelFiles, 'production', ['--require-allowlist-consumed'])
     expect('production-kernel-scope', production.exit == 0, production.output)
     println "ARCH-015: analyzed ${kernelFiles.size()} compiled kernel classes; no nondeterministic inputs or unclassified mutable globals."
 
@@ -416,7 +433,7 @@ public final class ForbiddenDeterministicFixture {
     def requiredSubstrings = ['ForbiddenDeterministicFixture', 'unseeded Math.random', 'random UUID identity',
       'unseeded java.util.Random constructor', 'thread-local randomness', 'wall-clock time', 'environment input',
       'system property input', 'entropy-backed SecureRandom', 'unseeded Collections.shuffle',
-      'nanoTime outside a declared instrumentation owner', 'mutable static field', 'static final mutable']
+      'nanoTime outside a declared instrumentation owner', 'mutable static field', 'static final reference']
     expect('forbidden-java-detected', forbiddenResult.exit != 0 &&
         requiredSubstrings.every { forbiddenResult.output.contains(it) }, forbiddenResult.output)
 
@@ -446,13 +463,15 @@ public final class UndeclaredNanoFixture {
     def allowedOnly = allowedJava.findAll { it.name.startsWith('AllowedDeterministicFixture') }
     expect('allowed-java-accepted', runChecker(policyFile, allowedOnly, 'allowed-java').exit == 0,
         'seeded/injected/instance-state control must be accepted')
-    // A measurement-only owner declared in the policy boundary is accepted;
-    // the identical nanoTime call in an undeclared class is rejected. The
-    // production policy declares the real instrumentation owners; the
-    // fixture policy adds only this fixture owner to prove sensitivity.
+    // A measurement-only method site declared in the policy boundary is accepted;
+    // the identical nanoTime call in an undeclared class (or in an undeclared
+    // method of a declared owner class) is rejected. The production policy
+    // declares the real instrumentation sites; the fixture policy adds only
+    // this fixture site to prove sensitivity.
     def policyMap = new groovy.json.JsonSlurper().parse(policyFile)
-    policyMap.nano_time_allowed_classes = (policyMap.nano_time_allowed_classes +
-        ['com.dungeonMaster.generation.fixture.DeclaredInstrumentationFixture']).unique()
+    policyMap.nano_time_allowed_sites = (policyMap.nano_time_allowed_sites + [
+        [owner: 'com.dungeonMaster.generation.fixture.DeclaredInstrumentationFixture',
+         method: 'elapsedSince', descriptor: '(J)J']]).unique { it.owner + '.' + it.method + it.descriptor }
     def fixturePolicy = new File(reportDir, 'fixture-instrumentation-policy.json')
     fixturePolicy.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(policyMap))
     def declaredOnly = allowedJava.findAll { it.name.startsWith('DeclaredInstrumentationFixture') }
@@ -463,6 +482,39 @@ public final class UndeclaredNanoFixture {
     expect('undeclared-nano-rejected', undeclaredResult.exit != 0 &&
         undeclaredResult.output.contains('UndeclaredNanoFixture') &&
         undeclaredResult.output.contains('nanoTime outside a declared instrumentation owner'), undeclaredResult.output)
+
+    // Method-level granularity: a time-dependent branch in an owner class that
+    // declares only a measurement site is rejected (no class-wide exemption).
+    def branchyJava = compileJavaFixtures('nano-branchy', [
+      "${pkg}/DeclaredInstrumentationFixture.java": '''package com.dungeonMaster.generation.fixture;
+public final class DeclaredInstrumentationFixture {
+  public long branchy() { return System.nanoTime() > 0L ? 1L : 2L; }
+}
+'''], fixtureClasses('nano-branchy'), sourceSets.main.runtimeClasspath.asPath)
+    def branchyResult = runChecker(fixturePolicy, branchyJava, 'nano-branchy')
+    expect('undeclared-nano-method-rejected', branchyResult.exit != 0 &&
+        branchyResult.output.contains('branchy') &&
+        branchyResult.output.contains('nanoTime outside a declared instrumentation owner'), branchyResult.output)
+
+    // Field-level granularity: a class holding one exact allowlisted field
+    // (RuntimeSessionId.next) still rejects a second collection field, a
+    // custom mutable holder field, and a mutable field on a nested class.
+    def secondFieldJava = compileJavaFixtures('allowlisted-second-field', [
+      "com/dungeonMaster/spatial/RuntimeSessionId.java": '''package com.dungeonMaster.spatial;
+public final class RuntimeSessionId {
+  private static final java.util.concurrent.atomic.AtomicLong next = new java.util.concurrent.atomic.AtomicLong(1L);
+  public static final java.util.List<String> EXTRA = new java.util.ArrayList<String>();
+  public static final StringBuilder CUSTOM = new StringBuilder();
+  public static final class Nested {
+    public static final int[] TABLE = new int[] { 1 };
+  }
+}
+'''], fixtureClasses('allowlisted-second-field'), sourceSets.main.runtimeClasspath.asPath)
+    def secondFieldResult = runChecker(policyFile, secondFieldJava, 'allowlisted-second-field')
+    expect('allowlisted-owner-second-field-rejected', secondFieldResult.exit != 0 &&
+        secondFieldResult.output.contains('EXTRA') && secondFieldResult.output.contains('CUSTOM') &&
+        secondFieldResult.output.contains('TABLE') && !secondFieldResult.output.contains('.next:'),
+        secondFieldResult.output)
 
     def forbiddenKotlin = compileKotlinFixtures('forbidden-kotlin', [
       "${pkg}/ForbiddenKotlinRandomFixture.kt": '''package com.dungeonMaster.generation.fixture
@@ -604,21 +656,36 @@ tasks.register('internalApiArchitectureCheck') {
         'com/dungeonMaster/runtime/streaming': ['com.dungeonMaster.runtime.streaming'],
         'com/dungeonMaster/runtime/terrain': ['com.dungeonMaster.runtime.terrain']
     ]
+    // Source-derived inventory (tools/architecture/internal_inventory.py):
+    // a token/brace parser over comment/string-stripped Kotlin sources that
+    // recognizes internal type declarations in any modifier order, nested
+    // types, and subpackage files, deriving each family package from the
+    // file's own `package` declaration. A forward-scan cross-check inside
+    // the tool fails closed if any internal type declaration is missed.
+    def inventoryTool = rootProject.file('tools/architecture/internal_inventory.py').absolutePath
+    def inventoryFile = new File(reportDir, 'internal-inventory.json')
+    def inventoryCommand = ['python3', inventoryTool, '--out', inventoryFile.absolutePath]
+    internalFamilies.each { dirPath, allowedPkgs ->
+      inventoryCommand += ['--root', new File(projectDir, "src/main/kotlin/${dirPath}").absolutePath]
+    }
+    def inventoryRun = runProcess(inventoryCommand)
+    if (inventoryRun.exit != 0) throw new GradleException(
+        "ARCH-009 internal inventory failed:\n${inventoryRun.output}")
+    println inventoryRun.output
+    def inventory = new groovy.json.JsonSlurper().parse(inventoryFile)
     def derivedFamilies = [:]
     internalFamilies.each { dirPath, allowedPkgs ->
       def fqPackage = dirPath.replace('/', '.')
-      def names = new TreeSet()
-      fileTree("src/main/kotlin/${dirPath}") { include '*.kt' }.each { sourceFile ->
-        sourceFile.readLines().each { line ->
-          def matcher = line =~ /^internal\s+(?:data\s+class|class|object|enum\s+class|value\s+class|fun\s+interface|sealed\s+(?:class|interface))\s+(\w+)/
-          if (matcher.find()) names << "${fqPackage}.${matcher.group(1)}"
-        }
+      def discovered = inventory.families.findAll { pkg, fam ->
+        (pkg == fqPackage || pkg.startsWith(fqPackage + '.')) && !fam.internal_types.isEmpty()
       }
-      if (names.isEmpty()) throw new GradleException("ARCH-009 internal family derivation is empty for ${fqPackage}")
-      derivedFamilies[fqPackage] = [classes: names.toList(), allowed: allowedPkgs]
-      println "ARCH-009 ${fqPackage}: derived ${names.size()} internal families owned by ${allowedPkgs}."
+      if (discovered.isEmpty()) throw new GradleException("ARCH-009 internal family derivation is empty for ${fqPackage}")
+      discovered.each { pkg, fam ->
+        derivedFamilies[pkg] = [classes: fam.internal_types, allowed: allowedPkgs]
+        println "ARCH-009 ${pkg}: derived ${fam.internal_types.size()} internal types owned by ${allowedPkgs}."
+      }
     }
-    def geoInternal = derivedFamilies['com.dungeonMaster.geography'].classes
+    def geoInternal = derivedFamilies.values().collectMany { it.classes }
     def basePolicy = new groovy.json.JsonSlurper().parse(rootProject.file('tools/architecture/internal-boundary-policy.json'))
     derivedFamilies.each { fqPackage, family ->
       basePolicy.protected_rules << [
@@ -634,7 +701,7 @@ tasks.register('internalApiArchitectureCheck') {
 
     def productionScan = runChecker('internal-boundary', effectivePolicy, mainFiles, 'production')
     expect('production-internal-boundaries', productionScan.exit == 0, productionScan.output)
-    println "internalApiArchitectureCheck: ${mainFiles.size()} production classes, ${geoInternal.size()} geography internal families enforced."
+    println "internalApiArchitectureCheck: ${mainFiles.size()} production classes, ${geoInternal.size()} derived internal types enforced."
 
     def signaturePolicy = rootProject.file('tools/architecture/signature-policy.json')
     expect('production-signatures',
@@ -670,12 +737,17 @@ tasks.register('internalApiArchitectureCheck') {
       'com/dungeonMaster/generation/fixture/ForbiddenSpatialInternalFixture.java':
         'package com.dungeonMaster.generation.fixture;\npublic final class ForbiddenSpatialInternalFixture { public com.dungeonMaster.spatial.SpatialSnapshotFingerprintBuilder builder; }\n',
       'com/dungeonMaster/generation/fixture/AllowedPublicContractFixture.java':
-        'package com.dungeonMaster.generation.fixture;\npublic final class AllowedPublicContractFixture { public com.dungeonMaster.geography.EffectiveHydrologyGraphV1 graph; }\n'
+        'package com.dungeonMaster.generation.fixture;\npublic final class AllowedPublicContractFixture { public com.dungeonMaster.geography.EffectiveHydrologyGraphV1 graph; }\n',
+      'com/dungeonMaster/geography/fixture/ForbiddenClassLiteralFixture.java':
+        'package com.dungeonMaster.geography.fixture;\npublic final class ForbiddenClassLiteralFixture { public Class<?> workspaceType() { return com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace.class; } public boolean isWorkspace(Object value) { return value instanceof com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace; } public Object castWorkspace(Object value) { return (com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace) value; } public Object workspaceArray() { return new com.dungeonMaster.geography.regionalstage.RegionalRoutingWorkspace[0]; } }\n',
+      'com/dungeonMaster/spatial/fixture/ForbiddenOpenInternalFixture.java':
+        'package com.dungeonMaster.spatial.fixture;\npublic final class ForbiddenOpenInternalFixture { public com.dungeonMaster.generation.LakeEquilibriumFailure failure; }\n'
     ], fixtureDir('internal-boundary'), mainCp)
     def internalResult = runChecker('internal-boundary', effectivePolicy, internalFixtures, 'internal-boundary-fixtures')
     def requiredInternal = ['ForbiddenExternalWorkspaceFixture', 'ForbiddenNewStageConsumerFixture',
       'ForbiddenSignatureLeakFixture', 'ForbiddenNestedLeakFixture', 'ForbiddenGeographyInternalFixture',
-      'ForbiddenSpatialInternalFixture',
+      'ForbiddenSpatialInternalFixture', 'ForbiddenClassLiteralFixture', '<class-reference>',
+      'ForbiddenOpenInternalFixture', 'LakeEquilibriumFailure',
       'com.dungeonMaster.geography.regionalstage.RegionalRoutingResult', 'internal-signature-leakage']
     expect('internal-boundary-forbidden-detected', internalResult.exit != 0 &&
         requiredInternal.every { internalResult.output.contains(it) }, internalResult.output)
@@ -777,20 +849,25 @@ tasks.register('internalApiArchitectureCheck') {
 check.dependsOn tasks.named('internalApiArchitectureCheck')
 
 // ARCH-012: production code must not reference test/verification-only classes. The
-// forbidden inventory is derived from the actual compiled outputs of the test,
-// researchTest and headlessTest source sets (plus rendering/lwjgl3 test outputs),
-// minus any binary name that also exists in production main (provenance, not package
-// names: legitimate Core production classes in historically named packages stay allowed).
-// The same scanner evaluates production classes and compiled production-like fixtures.
+// forbidden inventory is derived from the actual compiled outputs of every test
+// source set (core test/researchTest/headlessTest, rendering/lwjgl3/research test),
+// with module/source-set/variant/path/SHA-256 provenance per binary identity. A
+// binary name present in both a test scope and a production scope is a collision
+// and fails closed (no silent subtraction). Production scopes (every module main,
+// core research, Android debug and release as separate variants) are scanned
+// separately; absent required outputs are blockers, never empty coverage.
+// Legitimate Core production classes in historically named packages stay allowed
+// because identity is provenance-based, not package-name-based. The same scanner
+// evaluates production classes and compiled production-like fixtures.
 tasks.register('productionTestIsolationArchitectureCheck') {
   group = 'verification'
   description = 'ARCH-012: production classes must not reference test or verification helpers.'
   dependsOn tasks.named('classes'), tasks.named('testClasses'), tasks.named('researchClasses'),
       tasks.named('researchTestClasses'), tasks.named('headlessTestClasses')
-  dependsOn project(':rendering').tasks.named('classes')
-  dependsOn project(':lwjgl3').tasks.named('classes')
-  dependsOn project(':research').tasks.named('classes')
-  dependsOn project(':android').tasks.named('compileDebugKotlin')
+  dependsOn project(':rendering').tasks.named('classes'), project(':rendering').tasks.named('testClasses')
+  dependsOn project(':lwjgl3').tasks.named('classes'), project(':lwjgl3').tasks.named('testClasses')
+  dependsOn project(':research').tasks.named('classes'), project(':research').tasks.named('testClasses')
+  dependsOn project(':android').tasks.named('compileDebugKotlin'), project(':android').tasks.named('compileReleaseKotlin')
   doLast {
     def checker = rootProject.file('tools/architecture/bytecode_checks.py').absolutePath
     def reportDir = layout.buildDirectory.dir('reports/production-test-isolation').get().asFile
@@ -806,7 +883,7 @@ tasks.register('productionTestIsolationArchitectureCheck') {
       def classesFile = new File(reportDir, "${label}-classes.txt")
       classesFile.text = classFiles.collect { it.absolutePath }.join('\n') + '\n'
       def outFile = new File(reportDir, "${label}-violations.json")
-      runProcess(['python3', checker, '--check', 'test-isolation', '--policy', '{}',
+      runProcess(['python3', checker, '--check', 'test-isolation',
           '--forbidden-targets', forbidden.absolutePath,
           '--classes', classesFile.absolutePath, '--out', outFile.absolutePath])
     }
@@ -818,43 +895,106 @@ tasks.register('productionTestIsolationArchitectureCheck') {
       root.toPath().relativize(classFile.toPath()).toString().replace(File.separatorChar, '.' as char)
           .replaceFirst(/\.class$/, '')
     }
-    def inventoryOf = { List<File> roots ->
-      def names = new TreeSet()
-      roots.each { root ->
-        if (root.isDirectory()) fileTree(root) { include '**/*.class' }.files.each { names << fqcnOf(root, it) }
+    def sha256Of = { File f ->
+      def digest = java.security.MessageDigest.getInstance('SHA-256')
+      digest.update(f.bytes)
+      digest.digest().collect { String.format('%02x', it) }.join()
+    }
+    // One provenance-aware inventory entry per compiled class file. Required
+    // roots must exist and contribute at least one class (fail closed).
+    def inventoryScope = { String label, List<File> roots ->
+      def entries = []
+      def presentRoots = roots.findAll { it.isDirectory() }
+      if (presentRoots.isEmpty()) throw new GradleException(
+          "ARCH-012 ${label}: required compiled output directories are all missing: " +
+          roots.collect { it.absolutePath }.join(', '))
+      roots.findAll { !it.isDirectory() }.each { root ->
+        println "ARCH-012 ${label}: absent sibling output directory recorded (no classes expected): ${root}"
       }
-      names
+      presentRoots.each { root ->
+        fileTree(root) { include '**/*.class' }.files.each { classFile ->
+          entries << [fqcn: fqcnOf(root, classFile), scope: label,
+                      path: classFile.absolutePath, sha256: sha256Of(classFile)]
+        }
+      }
+      if (entries.isEmpty()) throw new GradleException(
+          "ARCH-012 ${label}: required scope produced no compiled classes")
+      entries
     }
-    def mainRoots = sourceSets.main.output.classesDirs.files as List
-    def productionNames = inventoryOf(mainRoots)
-    def testRoots = []
-    testRoots += sourceSets.test.output.classesDirs.files
-    testRoots += sourceSets.researchTest.output.classesDirs.files
-    testRoots += sourceSets.headlessTest.output.classesDirs.files
-    [project(':rendering'), project(':lwjgl3')].each { other ->
-      testRoots += other.sourceSets.test.output.classesDirs.files
+    def checkScopeDuplicates = { String kind, List entries ->
+      entries.groupBy { [it.scope, it.fqcn] }.each { key, group ->
+        if (group.size() > 1 && group.collect { it.sha256 }.unique().size() > 1) {
+          throw new GradleException(
+              "ARCH-012 ${kind} duplicate binary identity ${key[1]} in scope ${key[0]}: " +
+              group.collect { "${it.path}#${it.sha256}" }.join(', '))
+        }
+      }
     }
-    def helperNames = inventoryOf(testRoots)
-    def forbiddenNames = (helperNames - productionNames).toList()
+    def testScopes = [
+        'core:test': sourceSets.test.output.classesDirs.files as List,
+        'core:researchTest': sourceSets.researchTest.output.classesDirs.files as List,
+        'core:headlessTest': sourceSets.headlessTest.output.classesDirs.files as List,
+        'rendering:test': project(':rendering').sourceSets.test.output.classesDirs.files as List,
+        'lwjgl3:test': project(':lwjgl3').sourceSets.test.output.classesDirs.files as List,
+    ]
+    def researchTestSourceFiles = fileTree(new File(rootProject.projectDir, 'research/src/test')) {
+      include '**/*.kt'; include '**/*.java'
+    }.files
+    if (researchTestSourceFiles.isEmpty()) {
+      println 'ARCH-012 research:test: no test sources discovered (absence recorded; scope not invented)'
+    } else {
+      testScopes['research:test'] = project(':research').sourceSets.test.output.classesDirs.files as List
+    }
+    def androidDebugDir = new File(rootProject.projectDir, 'android/build/tmp/kotlin-classes/debug')
+    def androidReleaseDir = new File(rootProject.projectDir, 'android/build/tmp/kotlin-classes/release')
+    def productionScopes = [
+        'core:main': sourceSets.main.output.classesDirs.files as List,
+        'core:research': sourceSets.research.output.classesDirs.files as List,
+        'rendering:main': project(':rendering').sourceSets.main.output.classesDirs.files as List,
+        'lwjgl3:main': project(':lwjgl3').sourceSets.main.output.classesDirs.files as List,
+        'research:main': project(':research').sourceSets.main.output.classesDirs.files as List,
+        'android:debug': [androidDebugDir],
+        'android:release': [androidReleaseDir],
+    ]
+    def testEntries = testScopes.collectMany { label, roots -> inventoryScope(label, roots) }
+    def productionEntries = productionScopes.collectMany { label, roots -> inventoryScope(label, roots) }
+    checkScopeDuplicates('test', testEntries)
+    checkScopeDuplicates('production', productionEntries)
+    // Test/production binary-identity collisions fail closed with provenance;
+    // identical names in mutually exclusive Android variants remain separate
+    // production scopes and are not collisions.
+    def productionByFqcn = productionEntries.groupBy { it.fqcn }
+    def collisions = testEntries.findAll { productionByFqcn.containsKey(it.fqcn) }
+    if (!collisions.isEmpty()) {
+      throw new GradleException('ARCH-012 test/production binary identity collisions; ' +
+          'resolve ownership explicitly: ' + collisions.collect { e ->
+            "${e.fqcn} test[${e.scope} ${e.path}#${e.sha256}] production[" +
+            productionByFqcn[e.fqcn].collect { "${it.scope} ${it.path}#${it.sha256}" }.join(', ') + ']'
+          }.join('\n'))
+    }
+    def provenanceFile = new File(reportDir, 'binary-identity-provenance.tsv')
+    provenanceFile.text = (testEntries + productionEntries)
+        .collect { "${it.fqcn}\t${it.scope}\t${it.path}\t${it.sha256}" }
+        .sort().join('\n') + '\n'
+    def forbiddenNames = testEntries.collect { it.fqcn }.unique().sort()
     if (forbiddenNames.isEmpty()) throw new GradleException('ARCH-012 test-helper inventory is empty')
     def forbiddenFile = new File(reportDir, 'forbidden-test-classes.txt')
     forbiddenFile.text = forbiddenNames.join('\n') + '\n'
-    def productionFiles = mainRoots.collectMany { root ->
-      fileTree(root) { include '**/*.class' }.files
-    }.unique().sort { it.absolutePath }
-    [project(':rendering'), project(':lwjgl3'), project(':research')].each { other ->
-      productionFiles += other.sourceSets.main.output.classesDirs.files.collectMany { root ->
+    def androidTestSrc = new File(rootProject.projectDir, 'android/src/test')
+    println "ARCH-012 android test source set: " +
+        (androidTestSrc.isDirectory() ? 'present' : 'absent (discovered; Android contributes no test helpers)')
+    def productionClassCount = 0
+    productionScopes.each { label, roots ->
+      def scopeFiles = roots.collectMany { root ->
         fileTree(root) { include '**/*.class' }.files
-      }
+      }.unique().sort { it.absolutePath }
+      def scopeScan = runChecker(scopeFiles, forbiddenFile, "production-${label.replace(':', '-')}")
+      expect("production-no-test-helpers-${label}", scopeScan.exit == 0, scopeScan.output)
+      productionClassCount += scopeFiles.size()
+      println "ARCH-012 ${label}: ${scopeFiles.size()} production classes scanned."
     }
-    def androidDebugDir = new File(rootProject.projectDir, 'android/build/tmp/kotlin-classes/debug')
-    if (androidDebugDir.isDirectory()) {
-      productionFiles += fileTree(androidDebugDir) { include '**/*.class' }.files
-    }
-    productionFiles = productionFiles.unique().sort { it.absolutePath }
-    def productionScan = runChecker(productionFiles, forbiddenFile, 'production')
-    expect('production-no-test-helpers', productionScan.exit == 0, productionScan.output)
-    println "ARCH-012: ${productionFiles.size()} production classes scanned against ${forbiddenNames.size()} test/verification-only classes."
+    println "ARCH-012: ${productionClassCount} production classes across ${productionScopes.size()} scopes " +
+        "scanned against ${forbiddenNames.size()} test/verification-only classes from ${testScopes.size()} test scopes."
 
     def testCp = sourceSets.test.runtimeClasspath.asPath
     def fixtureRoot = layout.buildDirectory.dir('tmp/production-test-isolation-fixtures').get().asFile
@@ -867,6 +1007,8 @@ tasks.register('productionTestIsolationArchitectureCheck') {
       throw new GradleException("ARCH-012 fixture helper ${knownHelper} is not in the derived test-only inventory")
     new File(srcDir, 'ForbiddenTestHelperFixture.java').text =
         'package com.dungeonMaster.generation.fixture;\npublic final class ForbiddenTestHelperFixture { public com.dungeonMaster.terrainresearch.ChunkStreamingTest helper; }\n'
+    new File(srcDir, 'ForbiddenClassLiteralHelperFixture.java').text =
+        'package com.dungeonMaster.generation.fixture;\npublic final class ForbiddenClassLiteralHelperFixture { public Class<?> helperType() { return com.dungeonMaster.terrainresearch.ChunkStreamingTest.class; } public boolean isHelper(Object value) { return value instanceof com.dungeonMaster.terrainresearch.ChunkStreamingTest; } }\n'
     new File(srcDir, 'AllowedProductionConsumerFixture.java').text =
         'package com.dungeonMaster.generation.fixture;\npublic final class AllowedProductionConsumerFixture { public com.dungeonMaster.geography.EffectiveHydrologyGraphV1 graph; }\n'
     new File(srcDir, 'AllowedHistoricallyNamedProductionFixture.java').text =
@@ -882,6 +1024,12 @@ tasks.register('productionTestIsolationArchitectureCheck') {
         forbiddenResult.output.contains('ARCH-012') &&
         forbiddenResult.output.contains('ForbiddenTestHelperFixture') &&
         forbiddenResult.output.contains(knownHelper), forbiddenResult.output)
+    def classLiteralResult = runChecker(
+        fixtureFiles.findAll { it.name.startsWith('ForbiddenClassLiteralHelperFixture') },
+        forbiddenFile, 'forbidden-class-literal-helper')
+    expect('class-literal-test-helper-reference-detected', classLiteralResult.exit != 0 &&
+        classLiteralResult.output.contains('ForbiddenClassLiteralHelperFixture') &&
+        classLiteralResult.output.contains(knownHelper), classLiteralResult.output)
     // The same fixture class bytes are scanned without the test classpath present:
     // a missing test-only symbol is still rejected by name/provenance identity.
     expect('missing-test-symbol-detected', forbiddenResult.exit != 0 &&

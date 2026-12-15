@@ -1,55 +1,269 @@
 {
   "forbidden_refs": [
-    {"owner": "java/lang/Math", "name": "random", "reason": "unseeded Math.random"},
-    {"owner": "java/util/Random", "name": "<init>", "descriptor": "()V", "reason": "unseeded java.util.Random constructor"},
-    {"owner": "java/util/SplittableRandom", "name": "<init>", "descriptor": "()V", "reason": "unseeded SplittableRandom constructor"},
-    {"owner": "java/util/concurrent/ThreadLocalRandom", "name": "*", "reason": "thread-local randomness"},
-    {"owner": "java/util/UUID", "name": "randomUUID", "reason": "random UUID identity"},
-    {"owner": "java/security/SecureRandom", "name": "*", "reason": "entropy-backed SecureRandom"},
-    {"owner": "java/util/RandomGeneratorFactory", "name": "*", "reason": "random generator factory"},
-    {"owner": "java/lang/System", "name": "currentTimeMillis", "reason": "wall-clock time"},
-    {"owner": "java/lang/System", "name": "getenv", "reason": "environment input"},
-    {"owner": "java/lang/System", "name": "getProperty", "reason": "system property input"},
-    {"owner": "java/lang/System", "name": "getProperties", "reason": "system properties input"},
-    {"owner": "java/lang/System", "name": "nanoTime", "kind": "nanoTime", "reason": "nanoTime outside a declared instrumentation owner"},
-    {"owner": "java/time/Instant", "name": "now", "reason": "wall-clock time"},
-    {"owner": "java/time/LocalDate", "name": "now", "reason": "wall-clock time"},
-    {"owner": "java/time/LocalTime", "name": "now", "reason": "wall-clock time"},
-    {"owner": "java/time/LocalDateTime", "name": "now", "reason": "wall-clock time"},
-    {"owner": "java/time/ZonedDateTime", "name": "now", "reason": "wall-clock time"},
-    {"owner": "java/time/OffsetDateTime", "name": "now", "reason": "wall-clock time"},
-    {"owner": "java/time/Clock", "name": "systemUTC", "reason": "system default clock"},
-    {"owner": "java/time/Clock", "name": "systemDefaultZone", "reason": "system default clock"},
-    {"owner": "java/time/Clock", "name": "system", "reason": "system default clock"},
-    {"owner": "java/util/TimeZone", "name": "getDefault", "reason": "default time zone"},
-    {"owner": "java/util/Locale", "name": "getDefault", "reason": "default locale"},
-    {"owner": "kotlin/random/Random", "name": "Default", "reason": "Kotlin default random source"},
-    {"owner": "kotlin/random/Random$Default", "name": "*", "reason": "Kotlin default random source"},
-    {"owner": "kotlin/collections/CollectionsKt", "name": "shuffled", "descriptor": "(Ljava/lang/Iterable;)Ljava/util/List;", "reason": "implicit default random shuffle"},
-    {"owner": "kotlin/collections/CollectionsKt", "name": "shuffled", "descriptor": "(Ljava/util/List;)Ljava/util/List;", "reason": "implicit default random shuffle"},
-    {"owner": "kotlin/collections/CollectionsKt", "name": "random", "descriptor": "(Ljava/util/Collection;)Ljava/lang/Object;", "reason": "implicit default random selection"},
-    {"owner": "kotlin/collections/CollectionsKt", "name": "random", "descriptor": "(Ljava/util/List;)Ljava/lang/Object;", "reason": "implicit default random selection"},
-    {"owner": "java/util/Collections", "name": "shuffle", "descriptor": "(Ljava/util/List;)V", "reason": "unseeded Collections.shuffle"}
-  ],
-  "nano_time_allowed_classes": [
-    "com.dungeonMaster.generation.HydrologyResolver",
-    "com.dungeonMaster.geography.ConservativeRegionPartitioner",
-    "com.dungeonMaster.geography.regionalstage.RegionalLakeGeometryPreparation",
-    "com.dungeonMaster.geography.regionalstage.RegionalLakeShorelineConstruction",
-    "com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator",
-    "com.dungeonMaster.runtime.streaming.ChunkCandidateSelector",
-    "com.dungeonMaster.runtime.streaming.ChunkStreamingManager",
-    "com.dungeonMaster.runtime.terrain.CachedRegionalTerrainProvider"
+    {
+      "owner": "java/lang/Math",
+      "name": "random",
+      "reason": "unseeded Math.random"
+    },
+    {
+      "owner": "java/util/Random",
+      "name": "<init>",
+      "descriptor": "()V",
+      "reason": "unseeded java.util.Random constructor"
+    },
+    {
+      "owner": "java/util/SplittableRandom",
+      "name": "<init>",
+      "descriptor": "()V",
+      "reason": "unseeded SplittableRandom constructor"
+    },
+    {
+      "owner": "java/util/concurrent/ThreadLocalRandom",
+      "name": "*",
+      "reason": "thread-local randomness"
+    },
+    {
+      "owner": "java/util/UUID",
+      "name": "randomUUID",
+      "reason": "random UUID identity"
+    },
+    {
+      "owner": "java/security/SecureRandom",
+      "name": "*",
+      "reason": "entropy-backed SecureRandom"
+    },
+    {
+      "owner": "java/util/RandomGeneratorFactory",
+      "name": "*",
+      "reason": "random generator factory"
+    },
+    {
+      "owner": "java/lang/System",
+      "name": "currentTimeMillis",
+      "reason": "wall-clock time"
+    },
+    {
+      "owner": "java/lang/System",
+      "name": "getenv",
+      "reason": "environment input"
+    },
+    {
+      "owner": "java/lang/System",
+      "name": "getProperty",
+      "reason": "system property input"
+    },
+    {
+      "owner": "java/lang/System",
+      "name": "getProperties",
+      "reason": "system properties input"
+    },
+    {
+      "owner": "java/lang/System",
+      "name": "nanoTime",
+      "kind": "nanoTime",
+      "reason": "nanoTime outside a declared instrumentation owner"
+    },
+    {
+      "owner": "java/time/Instant",
+      "name": "now",
+      "reason": "wall-clock time"
+    },
+    {
+      "owner": "java/time/LocalDate",
+      "name": "now",
+      "reason": "wall-clock time"
+    },
+    {
+      "owner": "java/time/LocalTime",
+      "name": "now",
+      "reason": "wall-clock time"
+    },
+    {
+      "owner": "java/time/LocalDateTime",
+      "name": "now",
+      "reason": "wall-clock time"
+    },
+    {
+      "owner": "java/time/ZonedDateTime",
+      "name": "now",
+      "reason": "wall-clock time"
+    },
+    {
+      "owner": "java/time/OffsetDateTime",
+      "name": "now",
+      "reason": "wall-clock time"
+    },
+    {
+      "owner": "java/time/Clock",
+      "name": "systemUTC",
+      "reason": "system default clock"
+    },
+    {
+      "owner": "java/time/Clock",
+      "name": "systemDefaultZone",
+      "reason": "system default clock"
+    },
+    {
+      "owner": "java/time/Clock",
+      "name": "system",
+      "reason": "system default clock"
+    },
+    {
+      "owner": "java/util/TimeZone",
+      "name": "getDefault",
+      "reason": "default time zone"
+    },
+    {
+      "owner": "java/util/Locale",
+      "name": "getDefault",
+      "reason": "default locale"
+    },
+    {
+      "owner": "kotlin/random/Random",
+      "name": "Default",
+      "reason": "Kotlin default random source"
+    },
+    {
+      "owner": "kotlin/random/Random$Default",
+      "name": "*",
+      "reason": "Kotlin default random source"
+    },
+    {
+      "owner": "kotlin/collections/CollectionsKt",
+      "name": "shuffled",
+      "descriptor": "(Ljava/lang/Iterable;)Ljava/util/List;",
+      "reason": "implicit default random shuffle"
+    },
+    {
+      "owner": "kotlin/collections/CollectionsKt",
+      "name": "shuffled",
+      "descriptor": "(Ljava/util/List;)Ljava/util/List;",
+      "reason": "implicit default random shuffle"
+    },
+    {
+      "owner": "kotlin/collections/CollectionsKt",
+      "name": "random",
+      "descriptor": "(Ljava/util/Collection;)Ljava/lang/Object;",
+      "reason": "implicit default random selection"
+    },
+    {
+      "owner": "kotlin/collections/CollectionsKt",
+      "name": "random",
+      "descriptor": "(Ljava/util/List;)Ljava/lang/Object;",
+      "reason": "implicit default random selection"
+    },
+    {
+      "owner": "java/util/Collections",
+      "name": "shuffle",
+      "descriptor": "(Ljava/util/List;)V",
+      "reason": "unseeded Collections.shuffle"
+    }
   ],
   "mutable_globals": {
-    "reject_static_final_mutable": true,
-    "mutable_type_prefixes": ["java/util/"]
+    "reject_static_final_reference_fields": true,
+    "field_allowlist": [
+      {
+        "owner": "com.dungeonMaster.generation.HydrologyResolver",
+        "field": "neighbors",
+        "descriptor": "[Lcom/dungeonMaster/generation/HydrologyResolver$Neighbor;",
+        "purpose": "Fixed D8 neighbor offsets in deterministic traversal order for priority-flood and label propagation.",
+        "ownership": "Private lookup table owned by the HydrologyResolver object; populated once at class initialization and never mutated; elements are immutable Neighbor values."
+      },
+      {
+        "owner": "com.dungeonMaster.geography.ConstrainedRegionalRouter",
+        "field": "dirs",
+        "descriptor": "[Lkotlin/Pair;",
+        "purpose": "Fixed 8-direction neighbor order for constrained regional path search.",
+        "ownership": "Private lookup table owned by ConstrainedRegionalRouter; populated once at class initialization and never mutated; elements are immutable Pairs."
+      },
+      {
+        "owner": "com.dungeonMaster.spatial.ChunkDependencyResolver",
+        "field": "regionOrder",
+        "descriptor": "Ljava/util/Comparator;",
+        "purpose": "Deterministic total ordering of RegionId values for dependency resolution.",
+        "ownership": "Stateless comparator created once at class initialization; compare operations do not mutate it."
+      },
+      {
+        "owner": "com.dungeonMaster.spatial.RuntimeSessionId",
+        "field": "next",
+        "descriptor": "Ljava/util/concurrent/atomic/AtomicLong;",
+        "purpose": "Process-unique runtime session identity source. Runtime identity only; never a numerical/kernel input.",
+        "ownership": "Single AtomicLong owned by the RuntimeSessionId companion; only create() increments it via getAndIncrement."
+      },
+      {
+        "owner": "com.dungeonMaster.terrain.TerrainResolutionProfile",
+        "field": "PROFILES",
+        "descriptor": "Ljava/util/Map;",
+        "purpose": "Published terrain resolution profiles keyed by spacing label.",
+        "ownership": "Created once at class initialization as Collections.unmodifiableMap over an associate-built map; external mutation through the map is rejected, values are immutable profiles."
+      }
+    ]
   },
-  "mutable_global_allowlist": [
-    "com.dungeonMaster.generation.HydrologyResolver",
-    "com.dungeonMaster.geography.ConstrainedRegionalRouter",
-    "com.dungeonMaster.spatial.ChunkDependencyResolver",
-    "com.dungeonMaster.spatial.RuntimeSessionId",
-    "com.dungeonMaster.terrain.TerrainResolutionProfile"
+  "nano_time_allowed_sites": [
+    {
+      "owner": "com.dungeonMaster.generation.HydrologyResolver",
+      "method": "resolve",
+      "descriptor": "(Lcom/dungeonMaster/generation/NoiseFields;Lcom/dungeonMaster/generation/HydrologyConfig;Ljava/util/Map;)Lcom/dungeonMaster/generation/Hydrology;"
+    },
+    {
+      "owner": "com.dungeonMaster.geography.ConservativeRegionPartitioner",
+      "method": "partition",
+      "descriptor": "(Lcom/dungeonMaster/geography/EffectiveHydrologyGraphV1;Ljava/util/List;DDLjava/lang/Double;JLjava/util/List;Ljava/util/Set;)Lcom/dungeonMaster/geography/RegionalPartitionResult;"
+    },
+    {
+      "owner": "com.dungeonMaster.geography.regionalstage.RegionalLakeGeometryPreparation",
+      "method": "prepare",
+      "descriptor": "(Lcom/dungeonMaster/geography/regionalstage/RegionalLakeGeometryPreparationInput;Lcom/dungeonMaster/geography/RegionalGenerationMetrics;)Lcom/dungeonMaster/geography/regionalstage/RegionalPreparedLakeGeometry;"
+    },
+    {
+      "owner": "com.dungeonMaster.geography.regionalstage.RegionalLakeShorelineConstruction",
+      "method": "construct",
+      "descriptor": "(Lcom/dungeonMaster/geography/regionalstage/RegionalLakeShorelineConstructionInput;Lcom/dungeonMaster/geography/RegionalGenerationMetrics;)Ljava/util/Map;"
+    },
+    {
+      "owner": "com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator",
+      "method": "generate$core",
+      "descriptor": "(Lcom/dungeonMaster/generation/GeneratedWorld;Lcom/dungeonMaster/geography/OwnedRegionBounds;DILcom/dungeonMaster/geography/EffectiveHydrologyGraphV1;Lcom/dungeonMaster/geography/RegionalPartitionResult;Ljava/util/List;Lcom/dungeonMaster/geography/RegionalTerrainConfig;Ljava/util/Map;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Lcom/dungeonMaster/geography/RegionalGenerationMetrics;)Lcom/dungeonMaster/geography/RegionalTerrainResult;"
+    },
+    {
+      "owner": "com.dungeonMaster.runtime.streaming.ChunkCandidateSelector",
+      "method": "candidateAt",
+      "descriptor": "(Lcom/dungeonMaster/runtime/streaming/SpatialInterest;JJIILkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;)Lcom/dungeonMaster/runtime/streaming/ChunkRequestCandidate;"
+    },
+    {
+      "owner": "com.dungeonMaster.runtime.streaming.ChunkStreamingManager",
+      "method": "<init>",
+      "descriptor": "(Lcom/dungeonMaster/spatial/ChunkMaterializer;Lcom/dungeonMaster/runtime/streaming/ChunkStreamingConfig;ILkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V"
+    },
+    {
+      "owner": "com.dungeonMaster.runtime.streaming.ChunkStreamingManager",
+      "method": "statistics",
+      "descriptor": "()Lcom/dungeonMaster/runtime/streaming/ChunkStreamingStatistics;"
+    },
+    {
+      "owner": "com.dungeonMaster.runtime.streaming.ChunkStreamingManager",
+      "method": "update",
+      "descriptor": "()V"
+    },
+    {
+      "owner": "com.dungeonMaster.runtime.streaming.ChunkStreamingManager$BoundedRequestScheduler",
+      "method": "materializeAndPublish",
+      "descriptor": "(Lcom/dungeonMaster/runtime/streaming/ChunkRequestCandidate;Lcom/dungeonMaster/spatial/ChunkRequestId;)V"
+    },
+    {
+      "owner": "com.dungeonMaster.runtime.streaming.ChunkStreamingManager$BoundedRequestScheduler",
+      "method": "reprioritizeQueue",
+      "descriptor": "()V"
+    },
+    {
+      "owner": "com.dungeonMaster.runtime.streaming.ChunkStreamingManager$CompletionPublisher",
+      "method": "recordCompletionTiming",
+      "descriptor": "(Lcom/dungeonMaster/runtime/streaming/ChunkStreamingEntry;Lcom/dungeonMaster/runtime/streaming/ChunkStreamingManager$Completion;)V"
+    },
+    {
+      "owner": "com.dungeonMaster.runtime.terrain.CachedRegionalTerrainProvider",
+      "method": "<init>",
+      "descriptor": "(JILcom/dungeonMaster/generation/HydrologyConfig;DILcom/dungeonMaster/geography/RegionalTerrainConfig;I)V"
+    }
   ]
 }

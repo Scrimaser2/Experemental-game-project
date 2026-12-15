@@ -64,6 +64,35 @@ class GameplayTerrainSurfaceTest {
         assertEquals(10, TerrainResolutionProfile.PROFILES.getValue("10m").chunkConfig().sampleSpacingM)
     }
 
+    @Test fun `published resolution profiles reject external mutation`() {
+        // Direct regression test for the field-level mutable-global contract:
+        // PROFILES is a process-global lookup table whose ownership record
+        // requires that external mutation through any mutable view is rejected
+        // and leaves the published profiles (and DEFAULT) unchanged.
+        val expectedKeys = listOf("1m", "2m", "5m", "10m", "25m")
+        val defaultBefore = TerrainResolutionProfile.DEFAULT
+        repeat(2) {
+            @Suppress("UNCHECKED_CAST")
+            val mutableView = TerrainResolutionProfile.PROFILES as MutableMap<String, TerrainResolutionProfile>
+            assertThrows(UnsupportedOperationException::class.java) {
+                mutableView.put("99m", TerrainResolutionProfile("99m", 99))
+            }
+            assertThrows(UnsupportedOperationException::class.java) {
+                mutableView.remove("5m")
+            }
+            assertThrows(UnsupportedOperationException::class.java) {
+                mutableView.clear()
+            }
+            assertEquals(expectedKeys, TerrainResolutionProfile.PROFILES.keys.toList())
+            assertEquals(5, TerrainResolutionProfile.PROFILES.size)
+            assertSame(defaultBefore, TerrainResolutionProfile.DEFAULT)
+            assertSame(defaultBefore, TerrainResolutionProfile.PROFILES.getValue("5m"))
+            assertEquals(5, TerrainResolutionProfile.DEFAULT.sampleSpacingM)
+            assertEquals(2_601, TerrainResolutionProfile.DEFAULT.maximumSamples)
+            assertEquals(10, TerrainResolutionProfile.PROFILES.getValue("10m").sampleSpacingM)
+        }
+    }
+
     @Test fun `canonical normal query is independent of materialization spacing`() {
         val point = WorldPosition(125.0, 125.0)
         val config = TerrainSurfaceConfig(seed = 42)

@@ -179,7 +179,7 @@ tasks.register('architectureCheck') {
 tasks.register('repositoryGraphArchitectureCheck') {
   group = 'verification'
   description = 'ARCH-001/010: exact/logical package graphs for all compiled production modules.'
-  dependsOn ':core:classes', ':rendering:classes', ':lwjgl3:classes', ':research:classes', ':android:compileDebugKotlin'
+  dependsOn ':core:classes', ':rendering:classes', ':lwjgl3:classes', ':research:classes', ':android:compileDebugKotlin', ':android:compileReleaseKotlin'
   doLast {
     def analyzerScript = rootProject.file('tools/architecture/package_graph.py').absolutePath
     def modulePolicy = new groovy.json.JsonSlurper().parse(rootProject.file('tools/architecture/module-policy.json'))
@@ -203,7 +203,7 @@ tasks.register('repositoryGraphArchitectureCheck') {
       androidClassesDirs.release = [releaseDir]
       println 'repositoryGraphArchitectureCheck: Android release compiled output present; analyzing android-release scope.'
     } else {
-      println 'repositoryGraphArchitectureCheck: Android release compiled output unavailable; release scope explicitly NOT analyzed (debug scope only).'
+      throw new GradleException('ARCH-001/010 android-release: required release compiled output is missing (compileReleaseKotlin is a declared dependency)')
     }
     def scopes = [
         core: [roots: [file('core/build/classes/kotlin/main'), file('core/build/classes/java/main')], module: 'core', variant: 'main'],
@@ -213,18 +213,36 @@ tasks.register('repositoryGraphArchitectureCheck') {
         'android-debug': [roots: androidClassesDirs.debug, module: 'android', variant: 'debug']
     ]
     if (androidClassesDirs.release) scopes['android-release'] = [roots: androidClassesDirs.release, module: 'android', variant: 'release']
-    def classFilesOf = { List<File> roots ->
-      roots.findAll { it.isDirectory() }.collectMany { root ->
+    // Duplicate binary identities fail closed with provenance (module/variant/
+    // path/hash). Identical duplicates (same bytes via overlapping roots) are
+    // deduplicated; conflicting duplicates are never silently dropped.
+    def dedupeChecked = { List entries, String label ->
+      entries.groupBy { it.fqcn }.each { fqcn, group ->
+        if (group.size() > 1) {
+          def hashes = group.collect { sha256Of(it.file as File) }.unique()
+          def modules = group.collect { it.module ?: label }.unique()
+          if (hashes.size() > 1 || modules.size() > 1) {
+            throw new GradleException("ARCH-001/010 ${label}: duplicate binary identity ${fqcn} " +
+                'with conflicting provenance: ' + group.collect {
+                  "${it.module ?: label}:${it.variant ?: ''} ${it.file} #${sha256Of(it.file as File)}"
+                }.join(', '))
+          }
+        }
+      }
+      entries.unique { it.fqcn }
+    }
+    def classFilesOf = { List<File> roots, String label ->
+      dedupeChecked(roots.findAll { it.isDirectory() }.collectMany { root ->
         fileTree(root) { include '**/*.class' }.files.collect { classFile ->
           def relative = root.toPath().relativize(classFile.toPath()).toString().replace(File.separatorChar, '/' as char)
           def fqcn = relative.substring(0, relative.length() - '.class'.length()).replace('/', '.')
           [file: classFile, fqcn: fqcn, pkg: fqcn.contains('.') ? fqcn.substring(0, fqcn.lastIndexOf('.')) : '']
         }
-      }.unique { it.fqcn }
+      }, label)
     }
     def scopeClasses = [:]
     scopes.each { name, scope ->
-      scopeClasses[name] = classFilesOf(scope.roots as List<File>)
+      scopeClasses[name] = classFilesOf(scope.roots as List<File>, name as String)
       if (scopeClasses[name].isEmpty()) throw new GradleException("ARCH-001/010 ${name}: compiled scope is empty")
     }
     def sdkJar = null
@@ -340,14 +358,21 @@ tasks.register('repositoryGraphArchitectureCheck') {
           }
         }
       }
-      inventoryEntries = inventoryEntries.unique { it.fqcn }
+      inventoryEntries = dedupeChecked(inventoryEntries, name as String)
       runScope(name, inventoryEntries, ownEntries, scope.module as String, classpathFor(name))
     }
     def allEntries = []
     scopes.each { name, scope ->
+      // Mutually exclusive Android variants are separate scopes (analyzed above);
+      // the combined union graph uses android:debug as the Android representative
+      // so variant-duplicate identities are never merged by FQCN silently.
+      if (name == 'android-release') {
+        println 'repositoryGraphArchitectureCheck combined: android-release excluded from union (analyzed as separate scope; android:debug is the union representative).'
+        return
+      }
       allEntries += withModule(scopeClasses[name] as List, scope.module as String, scope.variant as String)
     }
-    allEntries = allEntries.unique { it.fqcn }
+    allEntries = dedupeChecked(allEntries, 'combined')
     def combinedCp = scopes.keySet().collect { classpathFor(it) }.join(File.pathSeparator)
     runScope('combined', allEntries, allEntries, null, combinedCp)
     println 'repositoryGraphArchitectureCheck: per-module and combined exact/logical graphs passed.'
