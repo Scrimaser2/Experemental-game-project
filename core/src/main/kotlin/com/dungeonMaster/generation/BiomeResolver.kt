@@ -25,19 +25,56 @@ object BiomeResolver {
                 else -> climateBiome(fields, x, y)
             }
         } }
+        applyShoreline(result, fields)
+        if (hydrology != null) {
+            applyAquaticProximity(result, fields, hydrology)
+        }
+        return result
+    }
+
+    private fun applyShoreline(result: Array<Array<Biome>>, fields: NoiseFields) {
+        val size = fields.size
+        // Cardinal neighbor order: north, east, south, west.
         val directions = arrayOf(0 to -1, 1 to 0, 0 to 1, -1 to 0)
         for (y in 0 until size) for (x in 0 until size) {
             if (!fields.landMask[y][x]) {
-                if (directions.any { (dx, dy) -> x + dx in 0 until size && y + dy in 0 until size && fields.landMask[y + dy][x + dx] }) {
+                if (hasCardinalNeighbor(fields, directions, x, y, wantLand = true)) {
                     result[y][x] = Biome.SHALLOW_WATER
                 }
-            } else if (directions.any { (dx, dy) -> x + dx in 0 until size && y + dy in 0 until size && !fields.landMask[y + dy][x + dx] }) {
+            } else if (hasCardinalNeighbor(fields, directions, x, y, wantLand = false)) {
                 result[y][x] = Biome.COAST
             }
         }
-        if (hydrology != null) {
-            val distance = IntArray(size * size) { Int.MAX_VALUE }
-            val queue = java.util.ArrayDeque<Int>()
+    }
+
+    private fun hasCardinalNeighbor(fields: NoiseFields, directions: Array<Pair<Int, Int>>, x: Int, y: Int, wantLand: Boolean): Boolean {
+        val size = fields.size
+        return directions.any { (dx, dy) ->
+            val nx = x + dx; val ny = y + dy
+            nx in 0 until size && ny in 0 until size && fields.landMask[ny][nx] == wantLand
+        }
+    }
+
+    private fun applyAquaticProximity(result: Array<Array<Biome>>, fields: NoiseFields, hydrology: Hydrology) {
+        val distance = IntArray(fields.size * fields.size) { Int.MAX_VALUE }
+        val search = AquaticProximitySearch(result, fields, distance, java.util.ArrayDeque())
+        search.seedFrom(hydrology)
+        search.propagate()
+    }
+
+    /**
+     * Single-use BFS workspace for the aquatic proximity pass. Owns the
+     * distance field and queue for one [applyAquaticProximity] call and
+     * publishes nothing beyond the cell mutations it applies to `result`.
+     */
+    private class AquaticProximitySearch(
+        private val result: Array<Array<Biome>>,
+        private val fields: NoiseFields,
+        private val distance: IntArray,
+        private val queue: java.util.ArrayDeque<Int>,
+    ) {
+        fun seedFrom(hydrology: Hydrology) {
+            val size = fields.size
             for (index in hydrology.lakeIds.indices) if (hydrology.lakeIds[index] >= 0) {
                 distance[index] = 0
                 result[index / size][index % size] = Biome.LAKE
@@ -47,23 +84,30 @@ object BiomeResolver {
                 distance[index] = 0
                 queue.addLast(index)
             } }
+        }
+
+        fun propagate() {
+            val size = fields.size
+            val directions = arrayOf(0 to -1, 1 to 0, 0 to 1, -1 to 0)
             while (queue.isNotEmpty()) {
                 val index = queue.removeFirst()
                 val d = distance[index]
                 if (d >= 2) continue
                 val x = index % size; val y = index / size
-                for ((dx, dy) in arrayOf(0 to -1, 1 to 0, 0 to 1, -1 to 0)) {
-                    val nx = x + dx; val ny = y + dy
-                    if (nx !in 0 until size || ny !in 0 until size || !fields.landMask[ny][nx]) continue
-                    val next = ny * size + nx
-                    if (distance[next] > d + 1) {
-                        distance[next] = d + 1
-                        queue.addLast(next)
-                        if (d == 0 && result[ny][nx] == Biome.PLAINS) result[ny][nx] = Biome.MARSH
-                    }
-                }
+                for ((dx, dy) in directions) relaxNeighbor(x, y, dx, dy, d)
             }
         }
-        return result
+
+        private fun relaxNeighbor(x: Int, y: Int, dx: Int, dy: Int, d: Int) {
+            val size = fields.size
+            val nx = x + dx; val ny = y + dy
+            if (nx !in 0 until size || ny !in 0 until size || !fields.landMask[ny][nx]) return
+            val next = ny * size + nx
+            if (distance[next] > d + 1) {
+                distance[next] = d + 1
+                queue.addLast(next)
+                if (d == 0 && result[ny][nx] == Biome.PLAINS) result[ny][nx] = Biome.MARSH
+            }
+        }
     }
 }

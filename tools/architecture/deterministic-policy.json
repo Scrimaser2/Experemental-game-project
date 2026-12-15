@@ -165,7 +165,7 @@
       {
         "owner": "com.dungeonMaster.generation.HydrologyResolver",
         "field": "neighbors",
-        "descriptor": "[Lcom/dungeonMaster/generation/HydrologyResolver$Neighbor;",
+        "descriptor": "[Lcom/dungeonMaster/generation/HydrologyNeighbor;",
         "purpose": "Fixed D8 neighbor offsets in deterministic traversal order for priority-flood and label propagation.",
         "ownership": "Private lookup table owned by the HydrologyResolver object; populated once at class initialization and never mutated; elements are immutable Neighbor values."
       },

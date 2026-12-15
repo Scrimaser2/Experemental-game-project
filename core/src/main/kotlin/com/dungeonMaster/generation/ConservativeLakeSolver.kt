@@ -53,6 +53,19 @@ internal object ConservativeLakeSolver {
 
     fun solve(input: ConservativeLakeInput): ConservativeLakeSolution {
         validate(input)
+        val (events, initialBalance) = buildSweepEvents(input)
+        val levels = events.map { it.elevation }.distinct()
+        val sweep = LakeBalanceSweep(events, levels).integrate(initialBalance, input.toleranceM3PerYear)
+        collectKnotRoots(input.toleranceM3PerYear, levels, sweep)
+        return selectSolution(input, sweep)
+    }
+
+    /**
+     * Builds the sorted slope-change events and the balance below the lowest
+     * level. The per-cell accumulation order (external, local dry, then each
+     * cell's dry runoff in input order) is observable floating-point behavior.
+     */
+    private fun buildSweepEvents(input: ConservativeLakeInput): Pair<List<SweepEvent>, Double> {
         val events = ArrayList<SweepEvent>(input.cells.size * 2)
         var balance = input.externalInflowM3PerYear + input.localDryCatchmentInflowM3PerYear
         input.cells.forEach { cell ->
@@ -65,57 +78,94 @@ internal object ConservativeLakeSolver {
         }
         events += SweepEvent(input.spillwayElevationM, 0.0, 0.0)
         events.sortBy { it.elevation }
-        val levels = events.map { it.elevation }.distinct()
-        val balances = DoubleArray(levels.size)
-        val areas = DoubleArray(levels.size)
-        val roots = mutableListOf<RootCandidate>()
-        var balanceSlope = 0.0
-        var areaSlope = 0.0
-        var eventIndex = 0
-        var previousLevel = levels.firstOrNull() ?: throw LakeEquilibriumFailure("No terrain below spillway")
-        var maximumBalance = Double.NEGATIVE_INFINITY
-        for (index in levels.indices) {
-            val level = levels[index]
-            if (index > 0) {
-                val delta = level - previousLevel
-                val previousBalance = balance
-                val previousArea = areas[index - 1]
-                val nextBalance = balance + balanceSlope * delta
-                val nextArea = previousArea + areaSlope * delta
-                if (previousBalance > input.toleranceM3PerYear && nextBalance < -input.toleranceM3PerYear) {
-                    val root = previousLevel + delta * (-previousBalance / (nextBalance - previousBalance))
-                    val rootArea = previousArea + areaSlope * (root - previousLevel)
-                    roots += RootCandidate(root, rootArea)
+        return events to balance
+    }
+
+    private data class SweepResult(
+        val balances: DoubleArray,
+        val areas: DoubleArray,
+        val roots: MutableList<RootCandidate>,
+        val maximumBalance: Double
+    )
+
+    /**
+     * Single-use level-sweep workspace: integrates balance/area between
+     * distinct event levels in ascending order and records crossing roots.
+     * Slope events at a level are applied only after the balance at that
+     * level has been recorded, exactly as the piecewise-linear model requires.
+     */
+    private class LakeBalanceSweep(
+        private val events: List<SweepEvent>,
+        private val levels: List<Double>
+    ) {
+        private var balanceSlope = 0.0
+        private var areaSlope = 0.0
+        private var eventIndex = 0
+
+        fun integrate(initialBalance: Double, tolerance: Double): SweepResult {
+            var balance = initialBalance
+            val balances = DoubleArray(levels.size)
+            val areas = DoubleArray(levels.size)
+            val roots = mutableListOf<RootCandidate>()
+            var previousLevel = levels.firstOrNull() ?: throw LakeEquilibriumFailure("No terrain below spillway")
+            var maximumBalance = Double.NEGATIVE_INFINITY
+            for (index in levels.indices) {
+                val level = levels[index]
+                if (index > 0) {
+                    val delta = level - previousLevel
+                    val previousBalance = balance
+                    val previousArea = areas[index - 1]
+                    val nextBalance = balance + balanceSlope * delta
+                    val nextArea = previousArea + areaSlope * delta
+                    if (previousBalance > tolerance && nextBalance < -tolerance) {
+                        val root = previousLevel + delta * (-previousBalance / (nextBalance - previousBalance))
+                        val rootArea = previousArea + areaSlope * (root - previousLevel)
+                        roots += RootCandidate(root, rootArea)
+                    }
+                    balance = nextBalance
+                    areas[index] = nextArea
                 }
-                balance = nextBalance
-                areas[index] = nextArea
+                balances[index] = balance
+                maximumBalance = maxOf(maximumBalance, balance)
+                applyEventsAt(level)
+                previousLevel = level
             }
-            balances[index] = balance
-            maximumBalance = maxOf(maximumBalance, balance)
+            return SweepResult(balances, areas, roots, maximumBalance)
+        }
+
+        private fun applyEventsAt(level: Double) {
             while (eventIndex < events.size && events[eventIndex].elevation == level) {
                 balanceSlope += events[eventIndex].balanceSlopeChange
                 areaSlope += events[eventIndex].areaSlopeChange
                 eventIndex++
             }
-            previousLevel = level
         }
+    }
+
+    /** Appends knot roots (balance exactly at a level within tolerance). */
+    private fun collectKnotRoots(tolerance: Double, levels: List<Double>, sweep: SweepResult) {
         for (index in 1 until levels.lastIndex) {
-            if (kotlin.math.abs(balances[index]) <= input.toleranceM3PerYear &&
-                balances[index - 1] > input.toleranceM3PerYear && balances[index + 1] < -input.toleranceM3PerYear) {
-                roots += RootCandidate(levels[index], areas[index])
+            if (kotlin.math.abs(sweep.balances[index]) <= tolerance &&
+                sweep.balances[index - 1] > tolerance && sweep.balances[index + 1] < -tolerance) {
+                sweep.roots += RootCandidate(levels[index], sweep.areas[index])
             }
         }
-        val spillBalance = balances.last()
-        if (kotlin.math.abs(spillBalance) <= input.toleranceM3PerYear) roots += RootCandidate(input.spillwayElevationM, areas.last())
-        val selectedRoot = roots.sortedBy { it.elevation }.firstOrNull { it.area >= input.minimumLakeAreaCells }
+    }
+
+    private fun selectSolution(input: ConservativeLakeInput, sweep: SweepResult): ConservativeLakeSolution {
+        val spillBalance = sweep.balances.last()
+        if (kotlin.math.abs(spillBalance) <= input.toleranceM3PerYear) {
+            sweep.roots += RootCandidate(input.spillwayElevationM, sweep.areas.last())
+        }
+        val selectedRoot = sweep.roots.sortedBy { it.elevation }.firstOrNull { it.area >= input.minimumLakeAreaCells }
         if (selectedRoot != null) return solution(input, selectedRoot.elevation, false, 0.0)
 
-        if (spillBalance >= -input.toleranceM3PerYear && areas.last() >= input.minimumLakeAreaCells) {
+        if (spillBalance >= -input.toleranceM3PerYear && sweep.areas.last() >= input.minimumLakeAreaCells) {
             return solution(input, input.spillwayElevationM, true, spillBalance.coerceAtLeast(0.0))
         }
-        if (maximumBalance <= input.toleranceM3PerYear || areas.last() < input.minimumLakeAreaCells ||
-            roots.any { it.area < input.minimumLakeAreaCells }) {
-            throw LakeNotFormed("Depression does not sustain the configured minimum lake: maxBalance=$maximumBalance, spillBalance=$spillBalance")
+        if (sweep.maximumBalance <= input.toleranceM3PerYear || sweep.areas.last() < input.minimumLakeAreaCells ||
+            sweep.roots.any { it.area < input.minimumLakeAreaCells }) {
+            throw LakeNotFormed("Depression does not sustain the configured minimum lake: maxBalance=${sweep.maximumBalance}, spillBalance=$spillBalance")
         }
         throw LakeEquilibriumFailure("No valid steady-state equilibrium or nonnegative spill at spillway; balance=$spillBalance")
     }
