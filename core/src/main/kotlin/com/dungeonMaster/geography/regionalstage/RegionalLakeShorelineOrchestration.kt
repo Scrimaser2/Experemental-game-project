@@ -38,9 +38,9 @@ internal class RegionalLakeShorelineConstruction {
             }
             val candidateCells = input.sampledTerrainM.indices.filter { parentAtChild[it] >= 0 }
             val wetSubcellCoverage = RegionalLakeWetSubcellSelector.selectDeepInterior(
-                input.sampledTerrainM, input.width, input.height, input.refinement,
-                footprint.floodedCoverageByL1Cell, surface, input.hydrologyCorrectionByL1CellM,
-                input.maximumTerrainDisplacementM
+                DeepInteriorGrid(input.sampledTerrainM, input.width, input.height, input.refinement),
+                footprint.floodedCoverageByL1Cell,
+                DeepInteriorConditioning(surface, input.hydrologyCorrectionByL1CellM, input.maximumTerrainDisplacementM)
             )
             val wet = wetSubcellCoverage.keys
             val contour = RegionalLakeShorelineRasterizer.rasterize(

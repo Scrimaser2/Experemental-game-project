@@ -219,7 +219,7 @@ class RegionalLakeContractTest {
         val coverage = (0 until 9).associateWith { if (it == 4) .125 else 1.0 }
         val terrain = DoubleArray(fineWidth * fineWidth)
         val selected = RegionalLakeWetSubcellSelector.selectDeepInterior(
-            terrain, width, width, refinement, coverage
+            DeepInteriorGrid(terrain, width, width, refinement), coverage
         )
 
         assertEquals(130.0, selected.values.sum(), 1e-12)
@@ -236,10 +236,12 @@ class RegionalLakeContractTest {
             if ((x == 1 && y == 1) || (x == 1 && y == 2)) 20.0 else 0.0
         }
         val selected = RegionalLakeWetSubcellSelector.selectDeepInterior(
-            terrain, 1, 1, refinement, mapOf(0 to .125),
-            waterSurfaceElevationM = 10.0,
-            hydrologyCorrectionByL1CellM = doubleArrayOf(0.0),
-            maximumTerrainModificationM = 5.0
+            DeepInteriorGrid(terrain, 1, 1, refinement), mapOf(0 to .125),
+            DeepInteriorConditioning(
+                waterSurfaceElevationM = 10.0,
+                hydrologyCorrectionByL1CellM = doubleArrayOf(0.0),
+                maximumTerrainModificationM = 5.0
+            )
         )
         assertEquals(2.0, selected.values.sum(), 1e-12)
         assertTrue(selected.keys.all { terrain[it] < 10.0 },
@@ -386,7 +388,7 @@ class RegionalLakeContractTest {
                 floodedCells = setOf(3 * 16), floodedAreaM2 = 100.0, shorelineLengthM = 4.0, seedCellCount = 1))
 
         val validation = RegionalLakeBoundaryValidator.validate(
-            westBounds, west, eastBounds, east, 4, 4, 250.0, refinement = 4)
+            BoundarySide(westBounds, west), BoundarySide(eastBounds, east), SharedEdgeGrid(4, 4, 250.0, refinement = 4))
 
         assertFalse(validation.valid)
         assertEquals(2, validation.terrainThresholdEdgeSymmetricDifferenceCount)
@@ -670,11 +672,13 @@ class RegionalLakeContractTest {
         val eastCracked = RegionalLakeShorelineRasterizer.rasterize("lake-4", 72.0, setOf(8), eastBounds, 4, 4, 250.0)
         val wrongIdentity = RegionalLakeShorelineRasterizer.rasterize("lake-5", 72.0, setOf(4), eastBounds, 4, 4, 250.0)
 
-        val aligned = RegionalLakeBoundaryValidator.validate(westBounds, west, eastBounds, eastAligned, 4, 4, 250.0)
+        val aligned = RegionalLakeBoundaryValidator.validate(
+            BoundarySide(westBounds, west), BoundarySide(eastBounds, eastAligned), SharedEdgeGrid(4, 4, 250.0))
         assertEquals(true, aligned.valid, aligned.issues.toString())
         assertEquals(1, aligned.sharedEdgeWetCellOverlapCount)
         assertEquals(0, aligned.sharedEdgeWetCellSymmetricDifferenceCount)
-        val edgeMaskDifference = RegionalLakeBoundaryValidator.validate(westBounds, west, eastBounds, eastCracked, 4, 4, 250.0)
+        val edgeMaskDifference = RegionalLakeBoundaryValidator.validate(
+            BoundarySide(westBounds, west), BoundarySide(eastBounds, eastCracked), SharedEdgeGrid(4, 4, 250.0))
         assertEquals(false, edgeMaskDifference.valid, edgeMaskDifference.issues.toString())
         assertEquals(2, edgeMaskDifference.sharedEdgeWetCellSymmetricDifferenceCount)
         assertEquals(true, edgeMaskDifference.issues.any { it.startsWith("INCOMPATIBLE_GEOMETRIC_BOUNDARY_WET_INTERVALS_M:") })
@@ -683,10 +687,11 @@ class RegionalLakeContractTest {
         val eastFraction = RegionalLakeShorelineRasterizer.rasterize("lake-4", 72.0, setOf(4),
             eastBounds, 4, 4, 250.0, mapOf(4 to .25))
         val fractionalMismatch = RegionalLakeBoundaryValidator.validate(
-            westBounds, westFraction, eastBounds, eastFraction, 4, 4, 250.0)
+            BoundarySide(westBounds, westFraction), BoundarySide(eastBounds, eastFraction), SharedEdgeGrid(4, 4, 250.0))
         assertEquals(false, fractionalMismatch.valid)
         assertEquals(62.5, fractionalMismatch.sharedEdgeWetSymmetricDifferenceLengthM)
-        val incompatible = RegionalLakeBoundaryValidator.validate(westBounds, west, eastBounds, wrongIdentity, 4, 4, 250.0)
+        val incompatible = RegionalLakeBoundaryValidator.validate(
+            BoundarySide(westBounds, west), BoundarySide(eastBounds, wrongIdentity), SharedEdgeGrid(4, 4, 250.0))
         assertEquals(false, incompatible.valid)
         assertEquals(true, incompatible.issues.any { it.startsWith("INCOMPATIBLE_LAKE_ID:") })
     }

@@ -768,8 +768,9 @@ object TerrainHierarchyPhase3A2bReplay {
                         neighbors.forEach { neighbor ->
                             val other = neighbor.lakeShorelines.getValue(lakeId)
                             val delta = kotlin.math.abs(shoreline.waterSurfaceElevationM - other.waterSurfaceElevationM)
-                            val join = RegionalLakeBoundaryValidator.validate(result.bounds, shoreline,
-                                neighbor.bounds, other, result.width, result.height, result.cellSizeM.toDouble(), refinement = 4)
+                            val join = RegionalLakeBoundaryValidator.validate(
+                                BoundarySide(result.bounds, shoreline), BoundarySide(neighbor.bounds, other),
+                                SharedEdgeGrid(result.width, result.height, result.cellSizeM.toDouble(), refinement = 4))
                             lakeBoundaryRows += listOf(seed, transferId, lakeId, result.region, neighbor.region,
                                 sharedBoundary(result, neighbor), shoreline.waterSurfaceElevationM,
                                 other.waterSurfaceElevationM, delta, join.sharedEdgeWetCellOverlapCount,

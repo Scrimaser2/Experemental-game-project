@@ -89,24 +89,44 @@ object RegionalLakeGraphValidator {
         authoritativeOutletByLake: Map<String, String?> = emptyMap(),
         authoritativeLakeByInflowSource: Map<String, String> = emptyMap()
     ): RegionalLakeGraphValidation {
+        // Issue emission order is the diagnostic contract: duplicates, per-edge
+        // contracts, authoritative outlets, authoritative inflows, then cycles.
         val issues = mutableListOf<String>()
-        graph.edges.groupBy { it.id }.filterValues { it.size != 1 }.forEach { (id, edges) ->
-            issues += "DUPLICATE_EDGE:$id:${edges.size}"
+        issues += duplicateEdgeIssues(graph.edges)
+        issues += edgeContractIssues(graph)
+        issues += authoritativeOutletIssues(graph, authoritativeOutletByLake)
+        issues += authoritativeInflowIssues(graph, authoritativeLakeByInflowSource)
+        issues += cycleIssues(graph)
+        return RegionalLakeGraphValidation(issues.isEmpty(), issues)
+    }
+
+    private fun duplicateEdgeIssues(edges: List<RegionalLakeGraphEdge>): List<String> =
+        edges.groupBy { it.id }.filterValues { it.size != 1 }.map { (id, duplicates) ->
+            "DUPLICATE_EDGE:$id:${duplicates.size}"
         }
-        graph.edges.forEach { edge ->
-            if (edge.fromNode !in graph.nodes) issues += "MISSING_SOURCE_NODE:${edge.id}:${edge.fromNode}"
-            if (edge.toNode !in graph.nodes) issues += "MISSING_DESTINATION_NODE:${edge.id}:${edge.toNode}"
-            if (!edge.annualVolumeM3PerYear.isFinite() || edge.annualVolumeM3PerYear < 0.0)
-                issues += "INVALID_EDGE_VOLUME:${edge.id}:${edge.annualVolumeM3PerYear}"
-            if (edge.fromNode == edge.toNode) issues += "SELF_EDGE:${edge.id}:${edge.fromNode}"
-            if (edge.kind == RegionalLakeEdgeKind.SHORELINE_INFLOW && !edge.toNode.startsWith("lake-node:"))
-                issues += "INVALID_LAKE_INFLOW_DESTINATION:${edge.id}:${edge.toNode}"
-            if (edge.kind == RegionalLakeEdgeKind.SPILLWAY_OUTFLOW && !edge.fromNode.startsWith("lake-node:"))
-                issues += "INVALID_SPILLWAY_SOURCE:${edge.id}:${edge.fromNode}"
-            if (edge.kind == RegionalLakeEdgeKind.LAKE_CASCADE &&
-                (!edge.fromNode.startsWith("lake-node:") || !edge.toNode.startsWith("lake-node:")))
-                issues += "INVALID_LAKE_CASCADE:${edge.id}:${edge.fromNode}->${edge.toNode}"
-        }
+
+    private fun edgeContractIssues(graph: RegionalLakeGraph): List<String> =
+        graph.edges.flatMap { edge -> edgeIssues(edge, graph.nodes) }
+
+    private fun edgeIssues(edge: RegionalLakeGraphEdge, nodes: Set<String>): List<String> {
+        val issues = mutableListOf<String>()
+        if (edge.fromNode !in nodes) issues += "MISSING_SOURCE_NODE:${edge.id}:${edge.fromNode}"
+        if (edge.toNode !in nodes) issues += "MISSING_DESTINATION_NODE:${edge.id}:${edge.toNode}"
+        if (!edge.annualVolumeM3PerYear.isFinite() || edge.annualVolumeM3PerYear < 0.0)
+            issues += "INVALID_EDGE_VOLUME:${edge.id}:${edge.annualVolumeM3PerYear}"
+        if (edge.fromNode == edge.toNode) issues += "SELF_EDGE:${edge.id}:${edge.fromNode}"
+        if (edge.kind == RegionalLakeEdgeKind.SHORELINE_INFLOW && !edge.toNode.startsWith("lake-node:"))
+            issues += "INVALID_LAKE_INFLOW_DESTINATION:${edge.id}:${edge.toNode}"
+        if (edge.kind == RegionalLakeEdgeKind.SPILLWAY_OUTFLOW && !edge.fromNode.startsWith("lake-node:"))
+            issues += "INVALID_SPILLWAY_SOURCE:${edge.id}:${edge.fromNode}"
+        if (edge.kind == RegionalLakeEdgeKind.LAKE_CASCADE &&
+            (!edge.fromNode.startsWith("lake-node:") || !edge.toNode.startsWith("lake-node:")))
+            issues += "INVALID_LAKE_CASCADE:${edge.id}:${edge.fromNode}->${edge.toNode}"
+        return issues
+    }
+
+    private fun authoritativeOutletIssues(graph: RegionalLakeGraph, authoritativeOutletByLake: Map<String, String?>): List<String> {
+        val issues = mutableListOf<String>()
         authoritativeOutletByLake.toSortedMap().forEach { (lakeId, destination) ->
             val lakeNode = "lake-node:$lakeId"
             val outletEdges = graph.edges.filter { it.fromNode == lakeNode &&
@@ -117,12 +137,21 @@ object RegionalLakeGraphValidator {
                 issues += "AUTHORITATIVE_OUTLET_MISMATCH:$lakeId:expected=$destination:actual=${outletEdges.map { it.toNode }.sorted()}"
             if (outletEdges.size > 1) issues += "MULTIPLE_LAKE_OUTLETS:$lakeId:${outletEdges.map { it.id }.sorted()}"
         }
+        return issues
+    }
+
+    private fun authoritativeInflowIssues(graph: RegionalLakeGraph, authoritativeLakeByInflowSource: Map<String, String>): List<String> {
+        val issues = mutableListOf<String>()
         authoritativeLakeByInflowSource.toSortedMap().forEach { (source, lakeId) ->
             val expectedLakeNode = "lake-node:$lakeId"
             if (graph.edges.none { it.fromNode == source && it.toNode == expectedLakeNode &&
                     it.kind == RegionalLakeEdgeKind.SHORELINE_INFLOW })
                 issues += "RIVER_BYPASSES_AUTHORITATIVE_LAKE:$source:$lakeId"
         }
+        return issues
+    }
+
+    private fun cycleIssues(graph: RegionalLakeGraph): List<String> {
         val outgoing = graph.edges.groupBy { it.fromNode }
         val indegree = graph.nodes.associateWith { 0 }.toMutableMap()
         graph.edges.filter { it.fromNode in indegree && it.toNode in indegree }.forEach { edge ->
@@ -139,7 +168,8 @@ object RegionalLakeGraphValidator {
                 if (indegree.getValue(edge.toNode) == 0) ready += edge.toNode
             }
         }
-        if (visited != graph.nodes.size) issues += "EFFECTIVE_DRAINAGE_CYCLE:${graph.nodes.filter { indegree[it]!! > 0 }.sorted()}"
-        return RegionalLakeGraphValidation(issues.isEmpty(), issues)
+        return if (visited != graph.nodes.size)
+            listOf("EFFECTIVE_DRAINAGE_CYCLE:${graph.nodes.filter { indegree[it]!! > 0 }.sorted()}")
+        else emptyList()
     }
 }
