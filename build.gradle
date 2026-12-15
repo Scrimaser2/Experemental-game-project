@@ -90,7 +90,10 @@ eclipse.project.name = 'Dungeon master' + '-parent'
 tasks.register('architectureCheck') {
   group = 'verification'
   description = 'Checks module direction, framework isolation, and repository layout.'
-  dependsOn ':core:classes', ':core:spatialStreamingArchitectureCheck', ':core:logicalDependencyArchitectureCheck'
+  dependsOn ':core:classes', ':core:spatialStreamingArchitectureCheck', ':core:logicalDependencyArchitectureCheck',
+      ':core:deterministicKernelArchitectureCheck', ':core:internalApiArchitectureCheck',
+      ':core:productionTestIsolationArchitectureCheck', ':core:headlessRuntimeQualification',
+      'repositoryGraphArchitectureCheck', 'moduleResolutionArchitectureCheck'
   doLast {
     def allowed = [core: [], rendering: ['core'], research: ['core', 'rendering'], lwjgl3: ['core', 'rendering'], android: ['core', 'rendering']]
     allowed.each { name, targets ->
@@ -134,20 +137,370 @@ tasks.register('architectureCheck') {
     def forbidden = ~/com\.badlogic\.gdx|org\.lwjgl|com\.dungeonMaster\.(lwjgl3|rendering|Main|MenuScreen|WorldMapScreen)/
     def violations = coreSources.findAll { it.text =~ forbidden }
     if (violations) throw new GradleException('ARCH-002/016 forbidden framework or presentation references in core: ' + violations.collect { rootDir.toPath().relativize(it.toPath()) })
-    def coreClasses = fileTree('core/build/classes') { include '**/*.class' }.files
+    // Production scopes only (AUD-51-05): verification outputs under
+    // core/build/classes/{test,researchTest,headlessTest} are separately
+    // classified source sets whose detection strings must not be mistaken
+    // for production contract references. Main and research production
+    // outputs retain full ARCH-017 bytecode coverage.
+    def coreProductionRoots = ['core/build/classes/kotlin/main', 'core/build/classes/java/main',
+        'core/build/classes/kotlin/research', 'core/build/classes/java/research'].collect { file(it) }.findAll { it.isDirectory() }
+    if (coreProductionRoots.isEmpty()) throw new GradleException('ARCH-017 production class scope is empty')
+    def coreClasses = coreProductionRoots.collectMany { rootDir ->
+      fileTree(rootDir) { include '**/*.class' }.files
+    }.unique()
     def bytecodeViolations = coreClasses.findAll { classFile ->
       def constantPoolText = new String(classFile.bytes, java.nio.charset.StandardCharsets.ISO_8859_1)
       constantPoolText.contains('com/badlogic/gdx/') || constantPoolText.contains('org/lwjgl/') ||
           constantPoolText.contains('com/dungeonMaster/lwjgl3/') || constantPoolText.contains('com/dungeonMaster/rendering/')
     }
     if (bytecodeViolations) throw new GradleException('ARCH-017 forbidden framework/presentation symbols in core bytecode: ' + bytecodeViolations.collect { rootDir.toPath().relativize(it.toPath()) })
-    def topAllowed = ['.git', '.gradle', '.idea', '.kotlin', '.editorconfig', '.gitattributes', '.gitignore', 'AGENTS.md', 'README.md', 'android', 'assets', 'benchmarks', 'build', 'build.gradle', 'core', 'docs', 'gradle', 'gradle.properties', 'gradlew', 'gradlew.bat', 'local.properties', 'lwjgl3', 'rendering', 'research', 'settings.gradle', 'tools'] as Set
-    def misplaced = rootDir.listFiles().findAll { !topAllowed.contains(it.name) && it.name != '.DS_Store' }
-    if (misplaced) throw new GradleException('ARCH-022 unclassified repository root entries: ' + misplaced*.name)
+    def layoutProcess = new ProcessBuilder(['python3', file('tools/architecture/module_resolution_check.py').absolutePath,
+        '--policy', file('tools/architecture/module-policy.json').absolutePath,
+        '--layout', rootDir.absolutePath]).redirectErrorStream(true).directory(rootDir).start()
+    def layoutOutput = layoutProcess.inputStream.getText('UTF-8')
+    if (layoutProcess.waitFor() != 0) throw new GradleException('ARCH-022 root layout violations:\n' + layoutOutput)
     println "ARCH-002/016/017: ${coreSources.size()} core main+research source files and ${coreClasses.size()} compiled class files scanned; full resolved compile/runtime classpaths and JAR entries have no graphics dependencies."
     println 'ARCH-019: direct and resolved project components on JVM and Android production compile/runtime classpaths match the declared module direction.'
     println 'ARCH-022: repository root entries match the layout policy.'
     println 'ARCH-001..025: per-rule status, executable evidence, and known gaps are recorded in docs/architecture/rule-matrix.md.'
+  }
+}
+
+
+// ARCH-001/010 repository scope: exact and logical package graphs over the actual compiled
+// outputs of every production module (core main, rendering, lwjgl3, research execution
+// scope, Android debug variant; release is analyzed when its compiled output exists).
+// Per-module runs prove coverage for classes originating in that module while declaring
+// dependency-module classes in the inventory so cross-module targets resolve; the combined
+// run evaluates the union graph with provenance-aware binary identities. Non-Core logical
+// layers are the exact packages (no invented layers); Core logical policy remains owned by
+// :core:logicalDependencyArchitectureCheck. The research module is an isolated executable
+// scope: it is analyzed as a consumer of core/rendering, never as a production dependency.
+tasks.register('repositoryGraphArchitectureCheck') {
+  group = 'verification'
+  description = 'ARCH-001/010: exact/logical package graphs for all compiled production modules.'
+  dependsOn ':core:classes', ':rendering:classes', ':lwjgl3:classes', ':research:classes', ':android:compileDebugKotlin'
+  doLast {
+    def analyzerScript = rootProject.file('tools/architecture/package_graph.py').absolutePath
+    def modulePolicy = new groovy.json.JsonSlurper().parse(rootProject.file('tools/architecture/module-policy.json'))
+    def reportRoot = layout.buildDirectory.dir('reports/repository-graph').get().asFile
+    reportRoot.mkdirs()
+    def jdeps = new File(System.getProperty('java.home'), 'bin/jdeps').absolutePath
+    def runProcess = { List<String> command ->
+      def process = new ProcessBuilder(command.collect { it.toString() }).redirectErrorStream(true)
+          .directory(rootProject.projectDir).start()
+      def output = process.inputStream.getText('UTF-8')
+      return [exit: process.waitFor(), output: output]
+    }
+    def sha256Of = { File file ->
+      java.security.MessageDigest.getInstance('SHA-256').digest(file.bytes).collect { String.format('%02x', it) }.join('')
+    }
+    def androidClassesDirs = [
+        debug: [new File(rootProject.projectDir, 'android/build/tmp/kotlin-classes/debug')]
+    ]
+    def releaseDir = new File(rootProject.projectDir, 'android/build/tmp/kotlin-classes/release')
+    if (releaseDir.isDirectory() && releaseDir.listFiles().length > 0) {
+      androidClassesDirs.release = [releaseDir]
+      println 'repositoryGraphArchitectureCheck: Android release compiled output present; analyzing android-release scope.'
+    } else {
+      println 'repositoryGraphArchitectureCheck: Android release compiled output unavailable; release scope explicitly NOT analyzed (debug scope only).'
+    }
+    def scopes = [
+        core: [roots: [file('core/build/classes/kotlin/main'), file('core/build/classes/java/main')], module: 'core', variant: 'main'],
+        rendering: [roots: [file('rendering/build/classes/kotlin/main'), file('rendering/build/classes/java/main')], module: 'rendering', variant: 'main'],
+        lwjgl3: [roots: [file('lwjgl3/build/classes/kotlin/main'), file('lwjgl3/build/classes/java/main')], module: 'lwjgl3', variant: 'main'],
+        research: [roots: [file('research/build/classes/kotlin/main'), file('research/build/classes/java/main')], module: 'research', variant: 'main'],
+        'android-debug': [roots: androidClassesDirs.debug, module: 'android', variant: 'debug']
+    ]
+    if (androidClassesDirs.release) scopes['android-release'] = [roots: androidClassesDirs.release, module: 'android', variant: 'release']
+    def classFilesOf = { List<File> roots ->
+      roots.findAll { it.isDirectory() }.collectMany { root ->
+        fileTree(root) { include '**/*.class' }.files.collect { classFile ->
+          def relative = root.toPath().relativize(classFile.toPath()).toString().replace(File.separatorChar, '/' as char)
+          def fqcn = relative.substring(0, relative.length() - '.class'.length()).replace('/', '.')
+          [file: classFile, fqcn: fqcn, pkg: fqcn.contains('.') ? fqcn.substring(0, fqcn.lastIndexOf('.')) : '']
+        }
+      }.unique { it.fqcn }
+    }
+    def scopeClasses = [:]
+    scopes.each { name, scope ->
+      scopeClasses[name] = classFilesOf(scope.roots as List<File>)
+      if (scopeClasses[name].isEmpty()) throw new GradleException("ARCH-001/010 ${name}: compiled scope is empty")
+    }
+    def sdkJar = null
+    def localPropsFile = rootProject.file('local.properties')
+    if (localPropsFile.exists()) {
+      def props = new Properties()
+      localPropsFile.withInputStream { props.load(it) }
+      def sdkDir = props.getProperty('sdk.dir')
+      if (sdkDir) {
+        def platforms = new File(sdkDir, 'platforms').listFiles()?.findAll { it.isDirectory() }?.sort { it.name }?.last()
+        if (platforms != null) sdkJar = new File(platforms, 'android.jar')
+      }
+    }
+    def classpathFor = { String name ->
+      switch (name) {
+        case 'core': return project(':core').sourceSets.main.runtimeClasspath.asPath
+        case 'rendering': return project(':rendering').sourceSets.main.runtimeClasspath.asPath
+        case 'lwjgl3': return project(':lwjgl3').sourceSets.main.runtimeClasspath.asPath
+        case 'research': return project(':research').sourceSets.main.runtimeClasspath.asPath
+        default:
+          // Explicit Android classpath: the debugCompileClasspath file set
+          // contains intermediate directories that jdeps cannot scan.
+          def parts = []
+          if (sdkJar != null && sdkJar.exists()) parts << sdkJar.absolutePath
+          parts << file('core/build/classes/kotlin/main').absolutePath
+          parts << file('rendering/build/classes/kotlin/main').absolutePath
+          def stdlibJar = project(':core').sourceSets.main.compileClasspath.files.find {
+            it.name.startsWith('kotlin-stdlib-') && !it.name.contains('sources')
+          }
+          if (stdlibJar != null) parts << stdlibJar.absolutePath
+          def gdxBackendRoot = new File(System.getProperty('user.home'),
+              '.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx-backend-android')
+          def gdxBackendJar = null
+          if (gdxBackendRoot.isDirectory()) {
+            def hits = []
+            gdxBackendRoot.eachFileRecurse { f ->
+              if (f.name.startsWith('gdx-backend-android') && f.name.endsWith('.jar') && !f.name.contains('sources')) hits << f
+            }
+            gdxBackendJar = hits.isEmpty() ? null : hits.sort { it.absolutePath }.last()
+          }
+          if (gdxBackendJar != null) parts << gdxBackendJar.absolutePath
+          if (gdxBackendJar == null && gdxBackendRoot.isDirectory()) {
+            // gdx-backend-android ships as an AAR; jdeps consumes its classes.jar.
+            def aarHits = []
+            gdxBackendRoot.eachFileRecurse { f ->
+              if (f.name.startsWith('gdx-backend-android') && f.name.endsWith('.aar')) aarHits << f
+            }
+            if (!aarHits.isEmpty()) {
+              def classesJar = new File(reportRoot, 'gdx-backend-android-classes.jar')
+              classesJar.parentFile.mkdirs()
+              new java.util.zip.ZipFile(aarHits.sort { it.absolutePath }.last()).withCloseable { aar ->
+                def entry = aar.getEntry('classes.jar')
+                if (entry != null) classesJar.bytes = aar.getInputStream(entry).bytes
+              }
+              if (classesJar.exists()) parts << classesJar.absolutePath
+            }
+          }
+          def gdxCoreRoot = new File(System.getProperty('user.home'),
+              '.gradle/caches/modules-2/files-2.1/com.badlogicgames.gdx/gdx/1.14.2')
+          if (gdxCoreRoot.isDirectory()) {
+            def hits = []
+            gdxCoreRoot.eachFileRecurse { f ->
+              if (f.name == 'gdx-1.14.2.jar') hits << f
+            }
+            if (!hits.isEmpty()) parts << hits.sort { it.absolutePath }.last().absolutePath
+          }
+          if (parts.isEmpty()) throw new GradleException('ARCH-001/010 Android analysis classpath is unavailable')
+          return parts.join(File.pathSeparator)
+      }
+    }
+    def runScope = { String label, List entries, List analyzedEntries, String coverageModule, String classpath ->
+      def scopeDir = new File(reportRoot, label); scopeDir.mkdirs()
+      def invLines = entries.collect { e ->
+        "${e.fqcn} ${e.pkg} ${e.module} ${e.variant} ${sha256Of(e.file as File)}"
+      }
+      def invFile = new File(scopeDir, 'class-inventory.txt')
+      invFile.text = invLines.join('\n') + '\n'
+      def analyzedFile = new File(scopeDir, 'analyzed-classes.txt')
+      analyzedFile.text = analyzedEntries.collect { it.fqcn }.join('\n') + '\n'
+      def packages = entries.collect { it.pkg }.unique().sort()
+      def ownPackages = analyzedEntries.collect { it.pkg }.unique().sort()
+      def policy = [packages: packages.collectEntries { [(it): it] },
+          required_packages: ownPackages]
+      if (coverageModule != null) policy.coverage_module = coverageModule
+      def policyFile = new File(scopeDir, 'policy.json')
+      policyFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(policy))
+      def jdepsFile = new File(scopeDir, 'jdeps.txt')
+      def command = [jdeps, '--multi-release', 'base', '-verbose:class', '-filter:none', '--class-path', classpath] +
+          analyzedEntries.collect { (it.file as File).absolutePath }
+      def jdepsResult = runProcess(command)
+      if (jdepsResult.exit != 0) throw new GradleException("ARCH-001/010 ${label}: jdeps failed:\n${jdepsResult.output}")
+      jdepsFile.text = jdepsResult.output
+      def result = runProcess(['python3', analyzerScript, '--jdeps', jdepsFile.absolutePath,
+          '--inventory', invFile.absolutePath, '--analyzed', analyzedFile.absolutePath,
+          '--policy', policyFile.absolutePath, '--out-dir', scopeDir.absolutePath])
+      if (result.exit != 0)
+        throw new GradleException("ARCH-001/010 ${label} graph violations (full report: ${scopeDir}):\n${result.output.readLines().take(30).join('\n')}")
+      def graph = new groovy.json.JsonSlurper().parse(new File(scopeDir, 'package-graph.json'))
+      println "ARCH-001/010 ${label}: ${analyzedEntries.size()} classes, ${packages.size()} exact packages, ${graph.exact_package_edges.size()} package edges, 0 exact SCCs, 0 logical SCCs."
+      graph
+    }
+    def withModule = { List entries, String module, String variant ->
+      entries.collect { e -> [file: e.file, fqcn: e.fqcn, pkg: e.pkg, module: module, variant: variant] }
+    }
+    scopes.each { name, scope ->
+      def ownEntries = withModule(scopeClasses[name] as List, scope.module as String, scope.variant as String)
+      def inventoryModules = ([scope.module] + (modulePolicy.modules[scope.module] ?: [])).unique()
+      def inventoryEntries = []
+      inventoryModules.each { depModule ->
+        scopes.findAll { (it.value.module == depModule) }.each { depName, depScope ->
+          if (depName == name || depModule != scope.module) {
+            inventoryEntries += withModule(scopeClasses[depName] as List, depScope.module as String, depScope.variant as String)
+          }
+        }
+      }
+      inventoryEntries = inventoryEntries.unique { it.fqcn }
+      runScope(name, inventoryEntries, ownEntries, scope.module as String, classpathFor(name))
+    }
+    def allEntries = []
+    scopes.each { name, scope ->
+      allEntries += withModule(scopeClasses[name] as List, scope.module as String, scope.variant as String)
+    }
+    allEntries = allEntries.unique { it.fqcn }
+    def combinedCp = scopes.keySet().collect { classpathFor(it) }.join(File.pathSeparator)
+    runScope('combined', allEntries, allEntries, null, combinedCp)
+    println 'repositoryGraphArchitectureCheck: per-module and combined exact/logical graphs passed.'
+  }
+}
+
+// ARCH-004/012/016/018/019/022 via the shared module-resolution tool: production
+// resolved component graphs are dumped from actual Gradle resolution and evaluated by
+// tools/architecture/module_resolution_check.py; isolated Gradle fixture projects
+// (separate builds under build/tmp) dump the same JSON shape through the same Gradle
+// resolution API and are rejected/accepted by the same tool. Layout fixtures exercise
+// the same tool against synthetic directories without touching the real repository root.
+tasks.register('moduleResolutionArchitectureCheck') {
+  group = 'verification'
+  description = 'ARCH-004/012/016/018/019/022: resolved module graphs and root layout via shared tool.'
+  doLast {
+    def tool = rootProject.file('tools/architecture/module_resolution_check.py').absolutePath
+    def policyFile = rootProject.file('tools/architecture/module-policy.json')
+    def policy = new groovy.json.JsonSlurper().parse(policyFile)
+    def reportDir = layout.buildDirectory.dir('reports/module-resolution').get().asFile
+    reportDir.mkdirs()
+    def runProcess = { List<String> command, File workDir = rootProject.projectDir ->
+      def process = new ProcessBuilder(command.collect { it.toString() }).redirectErrorStream(true)
+          .directory(workDir).start()
+      def output = process.inputStream.getText('UTF-8')
+      return [exit: process.waitFor(), output: output]
+    }
+    def runTool = { File inputJson, String label ->
+      runProcess(['python3', tool, '--policy', policyFile.absolutePath, '--input', inputJson.absolutePath])
+    }
+    def expectTool = { String label, boolean success, def result ->
+      if (!success) throw new GradleException("moduleResolutionArchitectureCheck ${label} failed:\n${result.output}")
+      println "moduleResolutionArchitectureCheck ${label}: OK"
+    }
+    // Production resolved graphs from actual configuration resolution.
+    (policy.modules as Map).keySet().each { moduleName ->
+      def proj = project(':' + moduleName)
+      def cfgNames = ['compileClasspath', 'runtimeClasspath', 'debugCompileClasspath', 'releaseCompileClasspath',
+                      'debugRuntimeClasspath', 'releaseRuntimeClasspath']
+      def configs = proj.configurations.findAll { it.name in cfgNames }
+      if (configs.isEmpty()) throw new GradleException("ARCH-019 no production classpath found for :${moduleName}")
+      def resolvedProjects = new TreeSet()
+      def resolvedModules = []
+      def seenModules = new HashSet()
+      configs.each { configuration ->
+        configuration.incoming.resolutionResult.allComponents.each { component ->
+          if (component.id instanceof org.gradle.api.artifacts.component.ProjectComponentIdentifier) {
+            if (component.id.projectPath != proj.path) resolvedProjects << component.id.projectPath
+          } else if (component.id instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier) {
+            def key = component.id.group + ':' + component.id.module
+            if (seenModules.add(key)) resolvedModules << [group: component.id.group, name: component.id.module]
+          }
+        }
+      }
+      def doc = [module: moduleName, resolved_projects: resolvedProjects.toList(),
+                 resolved_modules: resolvedModules, graphics_free: (moduleName == 'core')]
+      def inputJson = new File(reportDir, "${moduleName}-components.json")
+      inputJson.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(doc))
+      def result = runTool(inputJson, moduleName)
+      expectTool("production :${moduleName} resolved graph", result.exit == 0, result)
+    }
+
+    // Isolated Gradle fixture projects resolved through the same Gradle API.
+    def fixtureRoot = layout.buildDirectory.dir('tmp/module-resolution-fixtures').get().asFile
+    def writeFixture = { String scenario, String appDeps, String testhelpersDeps, String libDeps ->
+      def dir = new File(fixtureRoot, scenario)
+      dir.mkdirs()
+      new File(dir, 'settings.gradle').text = "rootProject.name = 'fixture-${scenario}'\ninclude 'app', 'core', 'research', 'testhelpers', 'lib'\n"
+      new File(dir, 'build.gradle').text = '''subprojects {
+  apply plugin: 'java-library'
+  repositories { mavenCentral() }
+}
+project(':app') {
+  tasks.register('dumpComponents') {
+    doLast {
+      def resolvedProjects = new TreeSet()
+      def resolvedModules = []
+      def seen = new HashSet()
+      configurations.runtimeClasspath.incoming.resolutionResult.allComponents.each { component ->
+        if (component.id instanceof org.gradle.api.artifacts.component.ProjectComponentIdentifier) {
+          if (component.id.projectPath != project.path) resolvedProjects << component.id.projectPath
+        } else if (component.id instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier) {
+          def key = component.id.group + ':' + component.id.module
+          if (seen.add(key)) resolvedModules << [group: component.id.group, name: component.id.module]
+        }
+      }
+      def doc = [module: 'app', resolved_projects: resolvedProjects.toList(), resolved_modules: resolvedModules]
+      file('components.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(doc))
+    }
+  }
+}
+'''
+      ['core', 'research'].each { sub ->
+        def subDir = new File(dir, sub); subDir.mkdirs()
+        new File(subDir, 'build.gradle').text = ''
+      }
+      def thDir = new File(dir, 'testhelpers'); thDir.mkdirs()
+      new File(thDir, 'build.gradle').text = testhelpersDeps
+      def libDir = new File(dir, 'lib'); libDir.mkdirs()
+      new File(libDir, 'build.gradle').text = libDeps
+      def appDir = new File(dir, 'app'); appDir.mkdirs()
+      new File(appDir, 'build.gradle').text = appDeps
+      dir
+    }
+    def gradlew = rootProject.file('gradlew').absolutePath
+    def dumpFixture = { String scenario ->
+      def dir = new File(fixtureRoot, scenario)
+      def result = runProcess([gradlew, '-p', dir.absolutePath, ':app:dumpComponents', '--offline', '--console', 'plain'], dir)
+      if (result.exit != 0) throw new GradleException("moduleResolutionArchitectureCheck fixture ${scenario} resolution failed:\n${result.output.readLines().take(30).join('\n')}")
+      new File(dir, 'app/components.json')
+    }
+    def fixturePolicyFile = new File(reportDir, 'fixture-module-policy.json')
+    def fixturePolicy = new groovy.json.JsonSlurper().parse(policyFile)
+    fixturePolicy.modules = [app: ['core', 'testhelpers']]
+    fixturePolicyFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(fixturePolicy))
+    def runFixtureTool = { File components, boolean graphicsFree ->
+      def doc = new groovy.json.JsonSlurper().parse(components)
+      doc.graphics_free = graphicsFree
+      def marked = new File(components.parentFile, 'components-marked.json')
+      marked.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(doc))
+      runProcess(['python3', tool, '--policy', fixturePolicyFile.absolutePath, '--input', marked.absolutePath])
+    }
+    writeFixture('forbidden-research', "dependencies { implementation project(':research') }\n", '', '')
+    def forbiddenResearch = runFixtureTool(dumpFixture('forbidden-research'), false)
+    expectTool('isolated forbidden research project rejected', forbiddenResearch.exit != 0 &&
+        forbiddenResearch.output.contains('ARCH-019'), forbiddenResearch)
+    writeFixture('transitive-test', "dependencies { implementation project(':testhelpers') }\n",
+        "dependencies { implementation 'org.junit.jupiter:junit-jupiter-api:5.10.1' }\n", '')
+    def transitiveTest = runFixtureTool(dumpFixture('transitive-test'), false)
+    expectTool('isolated transitive test-only artifact rejected', transitiveTest.exit != 0 &&
+        transitiveTest.output.contains('ARCH-012'), transitiveTest)
+    writeFixture('transitive-graphics', "dependencies { implementation project(':lib') }\n", '',
+        "dependencies { implementation 'com.badlogicgames.gdx:gdx:1.14.2' }\n")
+    def transitiveGraphics = runFixtureTool(dumpFixture('transitive-graphics'), true)
+    expectTool('isolated transitive graphics artifact rejected', transitiveGraphics.exit != 0 &&
+        transitiveGraphics.output.contains('ARCH-016'), transitiveGraphics)
+    writeFixture('accepted', "dependencies { implementation project(':core') }\n", '', '')
+    def accepted = runFixtureTool(dumpFixture('accepted'), true)
+    expectTool('isolated declared direction accepted', accepted.exit == 0, accepted)
+
+    // Layout fixtures against synthetic directories (the real root is untouched).
+    def layoutValid = new File(fixtureRoot, 'layout-valid'); layoutValid.mkdirs()
+    new File(layoutValid, 'core').mkdirs()
+    new File(layoutValid, 'settings.gradle').text = ''
+    def layoutOk = runProcess(['python3', tool, '--policy', policyFile.absolutePath, '--layout', layoutValid.absolutePath])
+    expectTool('valid synthetic layout accepted', layoutOk.exit == 0, layoutOk)
+    def layoutInvalid = new File(fixtureRoot, 'layout-invalid'); layoutInvalid.mkdirs()
+    new File(layoutInvalid, 'core').mkdirs()
+    new File(layoutInvalid, 'rogue-entry.txt').text = ''
+    def layoutBad = runProcess(['python3', tool, '--policy', policyFile.absolutePath, '--layout', layoutInvalid.absolutePath])
+    expectTool('unclassified synthetic root entry rejected', layoutBad.exit != 0 &&
+        layoutBad.output.contains('ARCH-022'), layoutBad)
+    println 'moduleResolutionArchitectureCheck: production graphs, isolated resolution fixtures and layout fixtures passed.'
   }
 }
 

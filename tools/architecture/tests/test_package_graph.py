@@ -141,5 +141,130 @@ class PackageGraphTest(unittest.TestCase):
         self.assertEqual([], violations2)
 
 
+class AuditHardeningTest(unittest.TestCase):
+    """AUD-51-01..04 regressions."""
+
+    def test_logical_scc_same_exact_package_distinct_layers(self):
+        # Two classes in ONE exact package mapped to distinct logical layers
+        # with reciprocal references: exact SCC = 0, logical SCC = 1.
+        inventory = {"fixa.A": "fixa", "fixa.B": "fixa"}
+        policy = {
+            "packages": {"fixa": "fixa"},
+            "class_overrides": {"fixa.A": "layer1", "fixa.B": "layer2"},
+            "required_packages": ["fixa"],
+        }
+        report, violations = pg.analyze(
+            inventory, [("fixa.A", "fixa.B"), ("fixa.B", "fixa.A")], policy)
+        self.assertEqual([], report["sccs"])
+        self.assertEqual(1, len(report["logical_sccs"]))
+        self.assertEqual(["layer1", "layer2"], report["logical_sccs"][0]["nodes"])
+        reps = report["logical_sccs"][0]["representative_edges"]
+        self.assertEqual(2, len(reps))
+        self.assertTrue(any(v["kind"] == "logical-cycle" for v in violations))
+
+    def test_logical_three_layer_cycle_and_acyclic_counterpart(self):
+        inventory = {"fixa.A": "fixa", "fixa.B": "fixa", "fixa.C": "fixa"}
+        policy = {
+            "packages": {"fixa": "fixa"},
+            "class_overrides": {"fixa.A": "l1", "fixa.B": "l2", "fixa.C": "l3"},
+            "required_packages": ["fixa"],
+        }
+        report, violations = pg.analyze(
+            inventory, [("fixa.A", "fixa.B"), ("fixa.B", "fixa.C"), ("fixa.C", "fixa.A")], policy)
+        self.assertEqual(1, len(report["logical_sccs"]))
+        self.assertEqual(["l1", "l2", "l3", "l1"], report["logical_sccs"][0]["cycle_path"])
+        _, violations2 = pg.analyze(
+            inventory, [("fixa.A", "fixa.B"), ("fixa.B", "fixa.C")], policy)
+        self.assertEqual([], violations2)
+
+    def test_mixed_override_does_not_classify_siblings(self):
+        # One overridden class in an otherwise unknown package: the sibling
+        # must still be rejected per-class (AUD-51-04).
+        inventory = {"newpkg.Known": "newpkg", "newpkg.Unknown": "newpkg"}
+        policy = {
+            "packages": {"a": "a"},
+            "class_overrides": {"newpkg.Known": "special"},
+            "required_packages": ["a"],
+        }
+        _, violations = pg.analyze(inventory, [], policy)
+        unclassified = [v for v in violations if v["kind"] == "unclassified-class"]
+        self.assertEqual(["newpkg.Unknown"], [v["source"] for v in unclassified])
+
+    def test_coverage_manifest_missing_and_ghost_rejected_isolated_accepted(self):
+        inventory = {"a.A": "a", "a.Isolated": "a"}
+        policy = {"packages": {"a": "a"}, "required_packages": ["a"]}
+        _, violations = pg.analyze(inventory, [], policy, analyzed={"a.A"})
+        self.assertTrue(any(v["kind"] == "unanalyzed-class" and v["source"] == "a.Isolated"
+                            for v in violations))
+        _, violations2 = pg.analyze(inventory, [], policy, analyzed={"a.A", "a.Isolated", "a.Ghost"})
+        self.assertTrue(any(v["kind"] == "analyzed-not-in-inventory" for v in violations2))
+        _, violations3 = pg.analyze(inventory, [], policy, analyzed={"a.A", "a.Isolated"})
+        self.assertEqual([], violations3)
+
+    def test_source_not_in_inventory_fails_closed(self):
+        inventory = {"a.A": "a"}
+        policy = {"packages": {"a": "a"}, "required_packages": ["a"]}
+        _, violations = pg.analyze(inventory, [("a.Ghost", "a.A")], policy)
+        self.assertTrue(any(v["kind"] == "source-not-in-inventory" for v in violations))
+
+    def test_unresolved_external_preserved_and_classified(self):
+        inventory = {"a.A": "a"}
+        policy = {"packages": {"a": "a"}, "required_packages": ["a"]}
+        report, violations = pg.analyze(inventory, [
+            ("a.A", "kotlin.Metadata", "not found"),
+            ("a.A", "org.example.Missing", "not found"),
+        ], policy)
+        kinds = {(v["kind"], v["target"]) for v in violations}
+        self.assertIn(("unresolved-external", "org.example.Missing"), kinds)
+        self.assertFalse(any(v["target"] == "kotlin.Metadata" for v in violations))
+        expected = [u for u in report["unresolved_references"] if u["kind"] == "unresolved-expected-external"]
+        self.assertEqual(["kotlin.Metadata"], [u["target"] for u in expected])
+
+    def test_parse_jdeps_archive_headers_and_not_found(self):
+        text = (
+            "A.class -> not found\n"
+            "   a.A -> b.B  B.class\n"
+            "   a.A -> kotlin.Metadata  not found\n"
+            "   a.A -> org.example.Missing  not found\n"
+        )
+        edges, headers = pg.parse_jdeps(text)
+        self.assertEqual([("A.class", "not found", "")], headers)
+        self.assertIn(("a.A", "b.B", "B.class"), edges)
+        self.assertIn(("a.A", "kotlin.Metadata", "not found"), edges)
+        self.assertIn(("a.A", "org.example.Missing", "not found"), edges)
+
+    def test_invalid_policy_unknown_logical_node(self):
+        inventory = {"a.A": "a"}
+        policy = {"packages": {"a": "a"}, "required_packages": ["a"],
+                  "forbidden_logical_edges": [{"from": "a", "to": "nowhere", "reason": "x"}]}
+        _, violations = pg.analyze(inventory, [], policy)
+        self.assertTrue(any(v["kind"] == "invalid-policy" for v in violations))
+
+    def test_coverage_module_scopes_analyzed_requirement(self):
+        inventory = {"app.A": "app", "core.C": "core"}
+        provenance = {"app.A": {"module": "app"}, "core.C": {"module": "core"}}
+        policy = {"packages": {"app": "app", "core": "core"},
+                  "required_packages": ["app", "core"], "coverage_module": "app"}
+        _, violations = pg.analyze(inventory, [("app.A", "core.C")], policy,
+                                    analyzed={"app.A"}, provenance=provenance)
+        self.assertEqual([], violations)
+
+    def test_inventory_duplicates_and_malformed_records(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "inv.txt"
+            path.write_text(
+                "a.A a core main abc123\n"
+                "a.A a core test def456\n"
+                "mal formed line\n"
+                "a.B a\n", encoding="utf-8")
+            inventory, provenance, errors = pg.load_inventory(path)
+        self.assertEqual({"a.A": "a", "a.B": "a"}, inventory)
+        self.assertEqual("core", provenance["a.A"]["module"])
+        kinds = {e["kind"] for e in errors}
+        self.assertIn("duplicate-inventory", kinds)
+        self.assertIn("malformed-inventory", kinds)
+
+
 if __name__ == "__main__":
     unittest.main()

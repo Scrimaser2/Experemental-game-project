@@ -97,13 +97,35 @@ object HeadlessRuntimeQualification {
     private fun requireGraphicsFreeClasspath() {
         val entries = System.getProperty("java.class.path").split(java.io.File.pathSeparator)
         // Prefixes are assembled from fragments so this verification launcher's own
-        // bytecode does not embed the forbidden package paths it scans for (ARCH-017
-        // scans every compiled Core class file, including headlessTest output).
+        // bytecode does not embed the forbidden package paths it scans for. The root
+        // ARCH-017 scan is scoped to production outputs (main/research); this launcher
+        // lives in the separately classified headlessTest verification output.
         fun packagePrefix(vararg segments: String): String = segments.joinToString("/") + "/"
         val forbiddenPrefixes = listOf(
             packagePrefix("com", "badlogic", "gdx"), packagePrefix("org", "lwjgl"),
-            packagePrefix("com", "dungeonMaster", "rendering"), packagePrefix("com", "dungeonMaster", "lwjgl3")
+            packagePrefix("com", "dungeonMaster", "rendering"), packagePrefix("com", "dungeonMaster", "lwjgl3"),
+            packagePrefix("com", "dungeonMaster", "android"), packagePrefix("android"), packagePrefix("androidx"),
+            packagePrefix("com", "android")
         )
+        // Research/test-only class identities (internal names, one per line) are
+        // supplied by the Gradle gate from actual compiled source-set outputs minus
+        // production main identities, so a runner class copied into a neutrally
+        // named archive is still recognized by content, while legitimate Core
+        // production classes in the historically named terrainresearch package
+        // (present in main) remain allowed.
+        val forbiddenClassEntries: Set<String> = System.getProperty("headless.forbiddenClassesFile")?.let { path ->
+            java.io.File(path).readLines().map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+        } ?: emptySet()
+        fun normalize(entryName: String): String {
+            // Multi-release layouts nest classes under META-INF/versions/<n>/.
+            val marker = "/versions/"
+            val index = entryName.indexOf(marker)
+            return if (entryName.startsWith("META-INF/versions/") && index >= 0) {
+                entryName.substring(entryName.indexOf('/', index + marker.length) + 1)
+            } else {
+                entryName
+            }
+        }
         val offenders = mutableListOf<String>()
         entries.forEach { entry ->
             val file = java.io.File(entry)
@@ -121,9 +143,14 @@ object HeadlessRuntimeQualification {
                 }
                 file.isFile && (entry.endsWith(".jar") || entry.endsWith(".zip")) -> {
                     kind = "jar"
-                    java.util.jar.JarFile(file).use { jar ->
-                        jar.entries().toList().map { it.name }.filter { it.endsWith(".class") }
-                            .forEach { classEntries += it }
+                    try {
+                        java.util.jar.JarFile(file).use { jar ->
+                            jar.entries().toList().map { normalize(it.name) }.filter { it.endsWith(".class") }
+                                .forEach { classEntries += it }
+                        }
+                    } catch (failure: Exception) {
+                        // An unreadable archive is never treated as empty (AUD-51-05).
+                        offenders += "$entry (unreadable archive: ${failure.message})"
                     }
                 }
                 else -> {
@@ -133,6 +160,8 @@ object HeadlessRuntimeQualification {
             println("HEADLESS_RUNTIME_ENTRY kind=$kind path=$entry classes=${classEntries.size}")
             // Exact artifact recognition is retained as a secondary signal: jdkgdxds is a
             // primitive-collections library, not LibGDX, so it is not matched by "gdx-".
+            // Primary detection is by actual class entries below, so an innocuous file
+            // name or a copy outside its original build directory does not evade it.
             val name = entry.substringAfterLast('/').lowercase()
             val forbiddenArtifact = name.startsWith("gdx-") || name.startsWith("lwjgl") ||
                 name == "android.jar" || name.contains("libgdx") ||
@@ -140,7 +169,8 @@ object HeadlessRuntimeQualification {
                 entry.contains("/research/build/") || entry.contains("/android/build/")
             if (forbiddenArtifact) offenders += "$entry (forbidden artifact/path)"
             val forbiddenClasses = classEntries.filter { classEntry ->
-                forbiddenPrefixes.any { classEntry.startsWith(it) }
+                val internalName = classEntry.removeSuffix(".class")
+                forbiddenPrefixes.any { classEntry.startsWith(it) } || internalName in forbiddenClassEntries
             }
             if (forbiddenClasses.isNotEmpty()) {
                 offenders += "$entry (forbidden class entries: ${forbiddenClasses.take(5)})"

@@ -132,3 +132,29 @@ The logical gate is wired into root `architectureCheck` and Core `check`;
 identical before/after (263 report-level / 284 unique inherited findings);
 root `check` still fails only on those inherited Detekt tasks. The parent
 Phase 3B.4a.5 verdict (`PARTIALLY_ACCEPTED`) is not overwritten.
+
+## Phase 3B.4a.5.2 scoped update (enforcement closure and verification hardening)
+
+At the Phase 3B.4a.5.2 candidate (over starting HEAD `af8a554`), scoped
+verdict `PHASE_3B4A52_ARCHITECTURE_ENFORCEMENT_CLOSURE_COMPLETE`. Evidence:
+`research/reports/phase3b4a52/`. The full-rule distribution moves from
+**9 PASS / 14 PARTIAL / 2 NOT_ENFORCED** to **12 PASS / 13 PARTIAL /
+0 NOT_ENFORCED**; promotions are ARCH-001, ARCH-003 and ARCH-012 only.
+
+| Rule | Full status | Scoped evidence / remaining gap |
+|---|---|---|
+| ARCH-001 | **PASS** | All compiled production outputs analyzed (per-module exact+logical SCC and combined graph, 713 classes, 0 SCCs); module DAG enforced. |
+| ARCH-003 | **PASS** | Public-signature analysis (descriptor + generic signature + superclass) over all Core-main contracts with direct/generic/inherited fixtures. |
+| ARCH-009 | PARTIAL | Scoped PASS for declared Core families (regionalstage, workspace publication, geography/generation/spatial/streaming/runtime.terrain internal families, auto-derived); adapter-module internals unclassified. |
+| ARCH-010 | PARTIAL | Core scoped PASS retained; explicit logical direction declared for Core only. |
+| ARCH-011/025 | PARTIAL | Core-boundary scoped PASS (desktop/Android leakage fixtures); platform-module internal framework usage remains Phase 3B.4a.5.5. |
+| ARCH-012 | **PASS** | Bytecode scan (713 production classes vs derived test-only identities), resolved-classpath rejection, isolated transitive/packaging fixtures. |
+| ARCH-015 | PARTIAL | Core-kernel scoped PASS: member-aware scan (Java/Kotlin default randomness, clocks, env, mutable globals, nanoTime owners) over 617 classes; rendering/dynamic limits documented. |
+| Others | unchanged | ARCH-002/004/005/016/017/018/019/022 PASS with strengthened fixtures; ARCH-024 PASS strengthened (content-based headless inspection); ARCH-006/007/008/013/014/020/021/023 PARTIAL unchanged. |
+
+AUD-51-01..06 are fixed (logical SCC, coverage/provenance, unresolved
+classification, per-class classification, headless content inspection,
+2,379-pair recount). Detekt findings are unchanged with multiplicity
+(92/167/238/18/7/0/0; 0 added, 0 removed, 1 line relocation); root `check`
+still fails only on the three inherited Detekt aggregates. The parent
+Phase 3B.4a.5 verdict (`PARTIALLY_ACCEPTED`) is not overwritten.

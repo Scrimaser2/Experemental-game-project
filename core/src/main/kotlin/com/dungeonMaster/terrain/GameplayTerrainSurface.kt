@@ -3,6 +3,7 @@ package com.dungeonMaster.terrain
 import com.dungeonMaster.spatial.*
 
 import com.dungeonMaster.generation.WorldSeed
+import java.util.Collections
 import kotlin.math.*
 
 /** Sampling density for materialized gameplay surfaces; this never changes physical chunk identity. */
@@ -12,10 +13,13 @@ data class TerrainResolutionProfile(val id: String, val sampleSpacingM: Int, val
                     constraintInfluenceRadiusM: Double = TerrainConstraintDefaults.FEATURE_INFLUENCE_RADIUS_M) =
         ChunkConfig(chunkSizeM, sampleSpacingM, algorithmVersion, maximumSamples, constraintInfluenceRadiusM)
     companion object {
-        val PROFILES = listOf(1, 2, 5, 10, 25).associate { spacing ->
+        // Prepared once at class initialization and never mutated; the
+        // unmodifiable wrapper prevents external mutation of this shared
+        // lookup table through the public companion reference (ARCH-015).
+        val PROFILES = Collections.unmodifiableMap(listOf(1, 2, 5, 10, 25).associate { spacing ->
             val intervals = ceil(250.0 / spacing).toInt()
             "${spacing}m" to TerrainResolutionProfile("${spacing}m", spacing, (intervals + 1) * (intervals + 1))
-        }
+        })
         val DEFAULT = PROFILES.getValue("5m")
     }
 }
