@@ -42,18 +42,7 @@ data class IndependentLakeWaterBalanceResult(
 /** Reconstructs actual logical outflow from independent inputs; never seeds it with expected graph flow. */
 object IndependentLakeWaterBalanceReconstructor {
     fun reconstruct(evidence: IndependentLakeWaterBalanceEvidence, toleranceM3PerYear: Double = 1.0): IndependentLakeWaterBalanceResult {
-        val volumes = listOf(
-            evidence.expectedInflowM3PerYear, evidence.measuredLocalTerrestrialInflowM3PerYear,
-            evidence.measuredPhysicalPortInflowM3PerYear, evidence.expectedUpstreamLakeInflowM3PerYear,
-            evidence.expectedLakePrecipitationM3PerYear, evidence.measuredLakePrecipitationM3PerYear,
-            evidence.expectedLakeLossesM3PerYear, evidence.measuredLakeLossesM3PerYear,
-            evidence.expectedOutflowM3PerYear, toleranceM3PerYear
-        )
-        require(volumes.all { it.isFinite() && it >= 0.0 } &&
-            evidence.supportedStorageChangeM3PerYear.isFinite() && toleranceM3PerYear >= 0.0)
-        require(evidence.measuredUpstreamLakeInflowM3PerYear?.let { it.isFinite() && it >= 0.0 } != false)
-        require(evidence.measuredOutletDischargeM3PerYear?.let { it.isFinite() && it >= 0.0 } != false)
-        require(evidence.outgoingEdgeCount >= 0)
+        validateEvidence(evidence, toleranceM3PerYear)
         val measuredInflow = evidence.measuredUpstreamLakeInflowM3PerYear?.let {
             evidence.measuredLocalTerrestrialInflowM3PerYear + evidence.measuredPhysicalPortInflowM3PerYear + it
         }
@@ -65,13 +54,7 @@ object IndependentLakeWaterBalanceReconstructor {
             )
         }
         val inflowDiscrepancy = measuredInflow - evidence.expectedInflowM3PerYear
-        val measuredOutflow = when {
-            evidence.terminalLake && evidence.outgoingEdgeCount == 0 -> 0.0
-            !evidence.terminalLake && evidence.outgoingEdgeCount == 1 && evidence.outletDestinationResolved ->
-                measuredInflow + evidence.measuredLakePrecipitationM3PerYear -
-                    evidence.measuredLakeLossesM3PerYear - evidence.supportedStorageChangeM3PerYear
-            else -> null
-        }
+        val measuredOutflow = reconstructOutflow(evidence, measuredInflow)
         if (measuredOutflow == null) {
             return IndependentLakeWaterBalanceResult(
                 evidence.expectedInflowM3PerYear, measuredInflow, inflowDiscrepancy,
@@ -97,21 +80,53 @@ object IndependentLakeWaterBalanceReconstructor {
         )
         val outflowDiscrepancy = actualOutlet - evidence.expectedOutflowM3PerYear
         val routeBalanceDiscrepancy = actualOutlet - nonnegativeOutflow
-        val issues = buildList {
-            if (kotlin.math.abs(inflowDiscrepancy) > toleranceM3PerYear) add("MEASURED_INFLOW_DISCREPANCY")
-            if (kotlin.math.abs(evidence.measuredLakePrecipitationM3PerYear - evidence.expectedLakePrecipitationM3PerYear) > toleranceM3PerYear)
-                add("MEASURED_LAKE_PRECIPITATION_DISCREPANCY")
-            if (kotlin.math.abs(evidence.measuredLakeLossesM3PerYear - evidence.expectedLakeLossesM3PerYear) > toleranceM3PerYear)
-                add("MEASURED_LAKE_LOSS_DISCREPANCY")
-            if (kotlin.math.abs(outflowDiscrepancy) > toleranceM3PerYear) add("MEASURED_OUTFLOW_DISCREPANCY")
-            if (kotlin.math.abs(routeBalanceDiscrepancy) > toleranceM3PerYear) add("ACTUAL_OUTLET_BALANCE_DISCREPANCY")
-            if (kotlin.math.abs(residual) > toleranceM3PerYear) add("BALANCE_RESIDUAL")
-        }
+        val issues = collectDiscrepancies(evidence, toleranceM3PerYear, inflowDiscrepancy, outflowDiscrepancy, routeBalanceDiscrepancy, residual)
         return IndependentLakeWaterBalanceResult(
             evidence.expectedInflowM3PerYear, measuredInflow, inflowDiscrepancy,
             evidence.expectedOutflowM3PerYear, actualOutlet, outflowDiscrepancy,
             residual, if (issues.isEmpty()) "PASS_COMPLETE_INDEPENDENT_BALANCE" else "FAIL_${issues.joinToString("_")}",
             issues.isEmpty()
         )
+    }
+
+    private fun validateEvidence(evidence: IndependentLakeWaterBalanceEvidence, toleranceM3PerYear: Double) {
+        val volumes = listOf(
+            evidence.expectedInflowM3PerYear, evidence.measuredLocalTerrestrialInflowM3PerYear,
+            evidence.measuredPhysicalPortInflowM3PerYear, evidence.expectedUpstreamLakeInflowM3PerYear,
+            evidence.expectedLakePrecipitationM3PerYear, evidence.measuredLakePrecipitationM3PerYear,
+            evidence.expectedLakeLossesM3PerYear, evidence.measuredLakeLossesM3PerYear,
+            evidence.expectedOutflowM3PerYear, toleranceM3PerYear
+        )
+        require(volumes.all { it.isFinite() && it >= 0.0 } &&
+            evidence.supportedStorageChangeM3PerYear.isFinite() && toleranceM3PerYear >= 0.0)
+        require(evidence.measuredUpstreamLakeInflowM3PerYear?.let { it.isFinite() && it >= 0.0 } != false)
+        require(evidence.measuredOutletDischargeM3PerYear?.let { it.isFinite() && it >= 0.0 } != false)
+        require(evidence.outgoingEdgeCount >= 0)
+    }
+
+    private fun reconstructOutflow(evidence: IndependentLakeWaterBalanceEvidence, measuredInflow: Double): Double? = when {
+        evidence.terminalLake && evidence.outgoingEdgeCount == 0 -> 0.0
+        !evidence.terminalLake && evidence.outgoingEdgeCount == 1 && evidence.outletDestinationResolved ->
+            measuredInflow + evidence.measuredLakePrecipitationM3PerYear -
+                evidence.measuredLakeLossesM3PerYear - evidence.supportedStorageChangeM3PerYear
+        else -> null
+    }
+
+    private fun collectDiscrepancies(
+        evidence: IndependentLakeWaterBalanceEvidence,
+        toleranceM3PerYear: Double,
+        inflowDiscrepancy: Double,
+        outflowDiscrepancy: Double,
+        routeBalanceDiscrepancy: Double,
+        residual: Double
+    ): List<String> = buildList {
+        if (kotlin.math.abs(inflowDiscrepancy) > toleranceM3PerYear) add("MEASURED_INFLOW_DISCREPANCY")
+        if (kotlin.math.abs(evidence.measuredLakePrecipitationM3PerYear - evidence.expectedLakePrecipitationM3PerYear) > toleranceM3PerYear)
+            add("MEASURED_LAKE_PRECIPITATION_DISCREPANCY")
+        if (kotlin.math.abs(evidence.measuredLakeLossesM3PerYear - evidence.expectedLakeLossesM3PerYear) > toleranceM3PerYear)
+            add("MEASURED_LAKE_LOSS_DISCREPANCY")
+        if (kotlin.math.abs(outflowDiscrepancy) > toleranceM3PerYear) add("MEASURED_OUTFLOW_DISCREPANCY")
+        if (kotlin.math.abs(routeBalanceDiscrepancy) > toleranceM3PerYear) add("ACTUAL_OUTLET_BALANCE_DISCREPANCY")
+        if (kotlin.math.abs(residual) > toleranceM3PerYear) add("BALANCE_RESIDUAL")
     }
 }

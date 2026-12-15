@@ -314,26 +314,33 @@ object ConservativeRegionPartitioner {
     /** Rechecks each transfer against independently reconstructed cell ownership and raster adjacency. */
     fun validatePhysicalTransfers(ownership: RegionOwnership, transfers: List<PhysicalBoundaryTransfer>): GraphValidation {
         val issues = mutableListOf<GraphIssue>()
-        transfers.groupBy { it.id }.filterValues { it.size != 1 }.forEach { (id, values) ->
-            issues += GraphIssue("DUPLICATE_PHYSICAL_TRANSFER", id, "occurrences=${values.size}")
-        }
-        transfers.forEach { transfer ->
-            val fromValid = transfer.fromCell in ownership.byCell.indices && ownership.owner(transfer.fromCell) == transfer.fromRegion
-            val toValid = transfer.toCell in ownership.byCell.indices && ownership.owner(transfer.toCell) == transfer.toRegion
-            if (!fromValid || !toValid) issues += GraphIssue("TRANSFER_OWNERSHIP", transfer.id, "declared ${transfer.fromRegion}->${transfer.toRegion}")
-            if (transfer.fromRegion == transfer.toRegion) issues += GraphIssue("TRANSFER_NOT_CROSSING", transfer.id, transfer.fromRegion.toString())
-            if (transfer.id != "raster:${transfer.fromCell}:${transfer.toCell}") issues += GraphIssue("TRANSFER_IDENTITY", transfer.id, "cells=${transfer.fromCell}->${transfer.toCell}")
-            if (transfer.fromCell !in ownership.byCell.indices || transfer.toCell !in ownership.byCell.indices) {
-                issues += GraphIssue("TRANSFER_CELL_RANGE", transfer.id, "cells=${transfer.fromCell}->${transfer.toCell}")
-            } else {
-                val size = ownership.rasterSize
-                val dx = abs(transfer.fromCell % size - transfer.toCell % size)
-                val dy = abs(transfer.fromCell / size - transfer.toCell / size)
-                if (dx > 1 || dy > 1 || (dx == 0 && dy == 0)) issues += GraphIssue("TRANSFER_NON_ADJACENT", transfer.id, "cells=${transfer.fromCell}->${transfer.toCell}")
-            }
-            if (!transfer.annualVolumeM3.isFinite() || transfer.annualVolumeM3 <= 0.0) issues += GraphIssue("TRANSFER_VOLUME", transfer.id, "${transfer.annualVolumeM3}")
-        }
+        issues += duplicateTransferIssues(transfers)
+        transfers.forEach { transfer -> issues += transferIssues(transfer, ownership) }
         return GraphValidation(issues.isEmpty(), issues)
+    }
+
+    private fun duplicateTransferIssues(transfers: List<PhysicalBoundaryTransfer>): List<GraphIssue> =
+        transfers.groupBy { it.id }.filterValues { it.size != 1 }.map { (id, values) ->
+            GraphIssue("DUPLICATE_PHYSICAL_TRANSFER", id, "occurrences=${values.size}")
+        }
+
+    private fun transferIssues(transfer: PhysicalBoundaryTransfer, ownership: RegionOwnership): List<GraphIssue> {
+        val issues = mutableListOf<GraphIssue>()
+        val fromValid = transfer.fromCell in ownership.byCell.indices && ownership.owner(transfer.fromCell) == transfer.fromRegion
+        val toValid = transfer.toCell in ownership.byCell.indices && ownership.owner(transfer.toCell) == transfer.toRegion
+        if (!fromValid || !toValid) issues += GraphIssue("TRANSFER_OWNERSHIP", transfer.id, "declared ${transfer.fromRegion}->${transfer.toRegion}")
+        if (transfer.fromRegion == transfer.toRegion) issues += GraphIssue("TRANSFER_NOT_CROSSING", transfer.id, transfer.fromRegion.toString())
+        if (transfer.id != "raster:${transfer.fromCell}:${transfer.toCell}") issues += GraphIssue("TRANSFER_IDENTITY", transfer.id, "cells=${transfer.fromCell}->${transfer.toCell}")
+        if (transfer.fromCell !in ownership.byCell.indices || transfer.toCell !in ownership.byCell.indices) {
+            issues += GraphIssue("TRANSFER_CELL_RANGE", transfer.id, "cells=${transfer.fromCell}->${transfer.toCell}")
+        } else {
+            val size = ownership.rasterSize
+            val dx = abs(transfer.fromCell % size - transfer.toCell % size)
+            val dy = abs(transfer.fromCell / size - transfer.toCell / size)
+            if (dx > 1 || dy > 1 || (dx == 0 && dy == 0)) issues += GraphIssue("TRANSFER_NON_ADJACENT", transfer.id, "cells=${transfer.fromCell}->${transfer.toCell}")
+        }
+        if (!transfer.annualVolumeM3.isFinite() || transfer.annualVolumeM3 <= 0.0) issues += GraphIssue("TRANSFER_VOLUME", transfer.id, "${transfer.annualVolumeM3}")
+        return issues
     }
 
     /** Rebuilds crossings from spatial graph paths and compares each direction and volume independently. */
