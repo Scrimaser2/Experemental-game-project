@@ -129,11 +129,15 @@ internal class RegionalTypedTransitResolver(
         endCell: Int,
         grid: TypedTransitGrid
     ): TypedAdaptiveConnectorRoute? = AdaptiveRegionalRefinement.routeTypedConnector(
-        portId, port.xM, port.yM, input.bounds, input.width, input.height, input.cellSizeM, endCell,
-        input.conditioningReferenceElevationM[endCell], segment.annualVolumeM3PerYear,
-        grid.elevations, grid.allowedCells, grid.blockedEdges, input.maxConditioningM,
-        input.sampleTerrainM(port.xM, port.yM),
-        sharedCrossingElevationM = input.sharedBoundaryElevationByCrossing[portId]
+        AdaptiveRegionalRefinement.TypedConnectorCrossing(
+            portId, port.xM, port.yM, input.sampleTerrainM(port.xM, port.yM)),
+        AdaptiveRegionalRefinement.TypedConnectorTarget(
+            endCell, input.conditioningReferenceElevationM[endCell], segment.annualVolumeM3PerYear),
+        AdaptiveRegionalRefinement.TypedConnectorFineGrid(
+            input.bounds, input.width, input.height, input.cellSizeM, grid.elevations, grid.allowedCells),
+        AdaptiveRegionalRefinement.TypedConnectorConditioning(
+            incompatibleTransitions = grid.blockedEdges, maxConditioningM = input.maxConditioningM,
+            sharedCrossingElevationM = input.sharedBoundaryElevationByCrossing[portId])
     )
 
     private fun moveImportedFlow(startCell: Int, endCell: Int, volumeM3PerYear: Double) {

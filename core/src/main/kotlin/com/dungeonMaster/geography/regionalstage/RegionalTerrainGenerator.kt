@@ -278,9 +278,12 @@ object RegionalTerrainGenerator {
         alignedTransitAnchors.copyInto(zoneAnchorByChild)
         val drainageStarted = metrics?.let { System.nanoTime() }
         var resolvedDrainage = RegionalDrainageResolver.resolve(
-            width, height, originalElevation, localRunoff, terminals,
-            fixed, imported, config.riverThresholdM3PerYear, 1.0, config.maxConditioningM,
-            zoneAnchorByChild, expectedTerminalByChild
+            RegionalDrainageResolutionInput(
+                RegionalDrainageTerrainInput(width, height, originalElevation),
+                RegionalDrainageFlowSources(localRunoff, imported),
+                RegionalDrainageConstraints(terminals, fixed, config.riverThresholdM3PerYear, 1.0,
+                    config.maxConditioningM, zoneAnchorByChild, expectedTerminalByChild)
+            )
         )
         drainageStarted?.let { metrics?.record("base_drainage_and_conditioning", System.nanoTime() - it) }
         val spillwayFeedback = RegionalLakeSpillwayFeedback().apply(

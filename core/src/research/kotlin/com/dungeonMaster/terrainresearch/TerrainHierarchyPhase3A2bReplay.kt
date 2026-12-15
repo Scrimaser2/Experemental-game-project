@@ -1468,18 +1468,7 @@ object TerrainHierarchyPhase3A2bReplay {
                     fun ablationConditioning(useMandatory: Boolean, useAnchors: Boolean): Double? {
                         if (result.drainage.fillMaximumConditioningM <= 100.0 ||
                             result.routingAnchorByChild == null || result.expectedTerminalByChild == null) return null
-                        val ablated = RegionalDrainageResolver.resolve(
-                            width = result.width, height = result.height,
-                            elevationM = result.originalElevationM,
-                            localNetRunoffM3PerYear = result.localNetRunoffM3PerYear,
-                            terminalCells = result.drainage.terminalCells,
-                            mandatoryDownstream = if (useMandatory) result.mandatoryDownstream else emptyMap(),
-                            importedFlowM3PerYear = result.importedBoundaryFlowByChild,
-                            riverThresholdM3PerYear = 0.0,
-                            toleranceM3PerYear = 1.0,
-                            maxConditioningM = Double.MAX_VALUE,
-                            routingAnchorByCell = result.routingAnchorByChild.takeIf { useAnchors },
-                            expectedTerminalByCell = result.expectedTerminalByChild.takeIf { useAnchors })
+                        val ablated = RegionalDrainageResolver.resolve(RegionalDrainageResolutionInput(RegionalDrainageTerrainInput(result.width, result.height, result.originalElevationM), RegionalDrainageFlowSources(result.localNetRunoffM3PerYear, result.importedBoundaryFlowByChild), RegionalDrainageConstraints(result.drainage.terminalCells, if (useMandatory) result.mandatoryDownstream else emptyMap(), 0.0, 1.0, Double.MAX_VALUE, result.routingAnchorByChild.takeIf { useAnchors }, result.expectedTerminalByChild.takeIf { useAnchors })))
                         return ablated.maximumConditioningM.takeIf { it > 0.0 && it.isFinite() }
                     }
                     val noMandatoryConditioning = ablationConditioning(useMandatory = false, useAnchors = true)

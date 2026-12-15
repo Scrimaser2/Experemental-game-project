@@ -175,16 +175,18 @@ internal class RegionalAdaptiveTransitResolver(
         val transitOutlet = "transit:${context.segment.parentTransferId}:${context.portId}"
         val base = runCatching {
             AdaptiveRegionalRefinement.refine(
-                context.startCell, context.startCell % input.width, context.startCell / input.width,
-                input.cellSizeM.toDouble(), input.originalElevationM[context.startCell],
-                input.precipitationM3PerYear[context.startCell], input.lossesM3PerYear[context.startCell],
-                sources, level,
+                AdaptiveRegionalRefinement.RefinedPatchGrid(
+                    context.startCell, context.startCell % input.width, context.startCell / input.width,
+                    level, input.cellSizeM.toDouble(), input.originalElevationM[context.startCell],
+                    originX, originY),
+                AdaptiveRegionalRefinement.RefinedPatchBudget(
+                    input.precipitationM3PerYear[context.startCell], input.lossesM3PerYear[context.startCell]),
+                sources,
                 listOf(TypedPhysicalConnector(
                     context.portId, RefinedCellId(context.startCell, level, crossingSubcell),
                     context.port.xM, context.port.yM, context.segment.annualVolumeM3PerYear,
                     "imported-port", transitOutlet
-                )),
-                originX, originY
+                ))
             )
         }.getOrNull() ?: return null
         val sampled = base.copy(nodes = base.nodes.map { node ->

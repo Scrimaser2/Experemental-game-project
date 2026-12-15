@@ -30,12 +30,11 @@ internal class RegionalConflictAwarePathSearch {
         val result = ConflictAwareRegionalRouter.findPath(
             start,
             end,
-            width,
-            height,
-            allowed,
-            input.originalElevationM,
-            fixedEdges,
-            input.conditioningReferenceElevationM
+            ConflictAwareRegionalRouter.PathSearchGrid(width, height, allowed, input.originalElevationM),
+            ConflictAwareRegionalRouter.PathSearchConstraints(
+                existingDownstream = fixedEdges,
+                conditioningReferenceM = input.conditioningReferenceElevationM
+            )
         )
         if (result.status == "SEARCH_BUDGET_EXHAUSTED") workspace.searchBudgetExhausted = true
         workspace.lastPathSearchDiagnostic =

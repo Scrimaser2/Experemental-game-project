@@ -136,11 +136,16 @@ internal class RegionalIncomingPortConnector(
         transfer: PhysicalBoundaryTransfer,
         grid: FineConnectorGrid
     ): TypedAdaptiveConnectorRoute? = AdaptiveRegionalRefinement.routeTypedConnector(
-        portId, port.xM, port.yM, input.bounds, input.width, input.height, input.cellSizeM, end,
-        maxOf(input.conditioningReferenceElevationM[end], input.originalElevationM[end]) + 5.0,
-        transfer.annualVolumeM3, grid.elevationM, grid.allowed, grid.blockedEdges, input.maxConditioningM,
-        input.sampleTerrainM(port.xM, port.yM),
-        sharedCrossingElevationM = input.sharedBoundaryElevationByCrossing[portId]
+        AdaptiveRegionalRefinement.TypedConnectorCrossing(
+            portId, port.xM, port.yM, input.sampleTerrainM(port.xM, port.yM)),
+        AdaptiveRegionalRefinement.TypedConnectorTarget(
+            end, maxOf(input.conditioningReferenceElevationM[end], input.originalElevationM[end]) + 5.0,
+            transfer.annualVolumeM3),
+        AdaptiveRegionalRefinement.TypedConnectorFineGrid(
+            input.bounds, input.width, input.height, input.cellSizeM, grid.elevationM, grid.allowed),
+        AdaptiveRegionalRefinement.TypedConnectorConditioning(
+            incompatibleTransitions = grid.blockedEdges, maxConditioningM = input.maxConditioningM,
+            sharedCrossingElevationM = input.sharedBoundaryElevationByCrossing[portId])
     )
 
     private fun applyTypedIncomingRoute(

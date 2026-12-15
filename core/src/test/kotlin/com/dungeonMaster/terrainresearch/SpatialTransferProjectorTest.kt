@@ -80,12 +80,7 @@ class SpatialTransferProjectorTest {
         assertEquals(hash, SpatialTransferProjector.canonicalHash(shuffled))
 
         val flow = 8.0
-        val routed = RegionalDrainageResolver.resolve(
-            width = 7, height = 1, elevationM = DoubleArray(7) { 10.0 - it },
-            localNetRunoffM3PerYear = doubleArrayOf(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0),
-            terminalCells = setOf(4, 6), mandatoryDownstream = mapOf(0 to 1, 1 to 2, 2 to 3, 3 to 4),
-            importedFlowM3PerYear = mapOf(0 to flow)
-        )
+        val routed = RegionalDrainageResolver.resolve(RegionalDrainageResolutionInput(RegionalDrainageTerrainInput(7, 1, DoubleArray(7) { 10.0 - it }), RegionalDrainageFlowSources(doubleArrayOf(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0), mapOf(0 to flow)), RegionalDrainageConstraints(setOf(4, 6), mapOf(0 to 1, 1 to 2, 2 to 3, 3 to 4))))
         assertEquals("PASS", routed.status, routed.message)
         assertEquals(flow, routed.accumulationM3PerYear[4])
         assertEquals(3.0, routed.accumulationM3PerYear[6])
@@ -102,10 +97,7 @@ class SpatialTransferProjectorTest {
         val middle = SpatialTransferProjector.project(listOf(transfer)).getValue(b)
         assertEquals(2, middle.ports.map { it.crossingId }.distinct().size)
         assertEquals(middle.ports[0].crossingSequenceIndex + 1, middle.ports[1].crossingSequenceIndex)
-        val routed = RegionalDrainageResolver.resolve(
-            width = 1, height = 1, elevationM = doubleArrayOf(0.0), localNetRunoffM3PerYear = doubleArrayOf(0.0),
-            terminalCells = setOf(0), importedFlowM3PerYear = mapOf(0 to transfer.annualVolumeM3)
-        )
+        val routed = RegionalDrainageResolver.resolve(RegionalDrainageResolutionInput(RegionalDrainageTerrainInput(1, 1, doubleArrayOf(0.0)), RegionalDrainageFlowSources(doubleArrayOf(0.0), mapOf(0 to transfer.annualVolumeM3)), RegionalDrainageConstraints(setOf(0))))
         assertEquals("PASS", routed.status)
         assertEquals(transfer.annualVolumeM3, routed.accumulationM3PerYear[0])
     }

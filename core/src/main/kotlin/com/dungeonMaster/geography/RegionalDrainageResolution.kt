@@ -4,28 +4,32 @@ import java.util.PriorityQueue
 import kotlin.math.abs
 import kotlin.math.max
 
-internal data class RegionalDrainageTerrainInput(
+/** Raster geometry and elevation authority for one regional drainage solve (borrowed arrays, never mutated). */
+data class RegionalDrainageTerrainInput(
     val width: Int,
     val height: Int,
     val elevationM: DoubleArray
 )
 
-internal data class RegionalDrainageFlowSources(
+/** Local runoff plus optional imported flow injected once at declared cells. */
+data class RegionalDrainageFlowSources(
     val localNetRunoffM3PerYear: DoubleArray,
-    val importedFlowM3PerYear: Map<Int, Double>
+    val importedFlowM3PerYear: Map<Int, Double> = emptyMap()
 )
 
-internal data class RegionalDrainageConstraints(
+/** Terminal/mandatory constraints, river threshold, tolerance and conditioning budget, with optional routing anchors. */
+data class RegionalDrainageConstraints(
     val terminalCells: Set<Int>,
-    val mandatoryDownstream: Map<Int, Int>,
-    val riverThresholdM3PerYear: Double,
-    val toleranceM3PerYear: Double,
-    val maxConditioningM: Double,
-    val routingAnchorByCell: IntArray?,
-    val expectedTerminalByCell: IntArray?
+    val mandatoryDownstream: Map<Int, Int> = emptyMap(),
+    val riverThresholdM3PerYear: Double = 0.0,
+    val toleranceM3PerYear: Double = 1.0,
+    val maxConditioningM: Double = 100.0,
+    val routingAnchorByCell: IntArray? = null,
+    val expectedTerminalByCell: IntArray? = null
 )
 
-internal data class RegionalDrainageResolutionInput(
+/** Complete input contract for [RegionalDrainageResolver.resolve]. */
+data class RegionalDrainageResolutionInput(
     val terrain: RegionalDrainageTerrainInput,
     val sources: RegionalDrainageFlowSources,
     val constraints: RegionalDrainageConstraints

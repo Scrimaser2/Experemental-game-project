@@ -1,7 +1,11 @@
 package com.dungeonMaster.geography.regionalstage
 
+import com.dungeonMaster.geography.RegionalDrainageConstraints
+import com.dungeonMaster.geography.RegionalDrainageFlowSources
+import com.dungeonMaster.geography.RegionalDrainageResolutionInput
 import com.dungeonMaster.geography.RegionalDrainageResolver
 import com.dungeonMaster.geography.RegionalDrainageResult
+import com.dungeonMaster.geography.RegionalDrainageTerrainInput
 import com.dungeonMaster.geography.RefinedCellId
 import com.dungeonMaster.geography.TypedAdaptiveConnectorRoute
 
@@ -133,20 +137,13 @@ internal class RegionalDrainageRepairCoordinator(
         allowed[targetFine] = true
         val sourceId = "local-source:${repair.sourceCell}:${repair.target}:${repair.parents.joinToString("+")}"
         val route = AdaptiveRegionalRefinement.routeTypedConnector(
-            crossingId = sourceId,
-            crossingX_M = startX,
-            crossingY_M = startY,
-            bounds = bounds,
-            width = width,
-            height = height,
-            cellSizeM = cellSizeM,
-            terminalChildCell = repair.target,
-            terminalElevationM = input.conditioningReferenceElevationM[repair.target],
-            volumeM3PerYear = repair.volumeM3PerYear,
-            fineElevationM = fineElevation,
-            allowedFineCells = allowed,
-            maxConditioningM = input.maxConditioningM,
-            crossingOriginalElevationM = input.sampleTerrainM(startX, startY)
+            AdaptiveRegionalRefinement.TypedConnectorCrossing(
+                sourceId, startX, startY, input.sampleTerrainM(startX, startY)),
+            AdaptiveRegionalRefinement.TypedConnectorTarget(
+                repair.target, input.conditioningReferenceElevationM[repair.target], repair.volumeM3PerYear),
+            AdaptiveRegionalRefinement.TypedConnectorFineGrid(
+                bounds, width, height, cellSizeM, fineElevation, allowed),
+            AdaptiveRegionalRefinement.TypedConnectorConditioning(maxConditioningM = input.maxConditioningM)
         )
         if (route == null) return RouteAttempt(
             null,
@@ -228,18 +225,13 @@ internal class RegionalDrainageRepairCoordinator(
 
     private fun resolveDrainage(fixedDownstream: Map<Int, Int>, attempt: Int): RegionalDrainageResult =
         testHooks?.drainageResolver?.invoke(attempt, fixedDownstream) ?: RegionalDrainageResolver.resolve(
-            input.width,
-            input.height,
-            input.originalElevationM,
-            workspace.localRunoff,
-            workspace.terminals,
-            fixedDownstream,
-            workspace.imported,
-            input.riverThresholdM3PerYear,
-            1.0,
-            input.maxConditioningM,
-            workspace.zoneAnchorByChild,
-            workspace.expectedTerminalByChild
+            RegionalDrainageResolutionInput(
+                RegionalDrainageTerrainInput(input.width, input.height, input.originalElevationM),
+                RegionalDrainageFlowSources(workspace.localRunoff, workspace.imported),
+                RegionalDrainageConstraints(
+                    workspace.terminals, fixedDownstream, input.riverThresholdM3PerYear, 1.0,
+                    input.maxConditioningM, workspace.zoneAnchorByChild, workspace.expectedTerminalByChild)
+            )
         )
 
     private fun reconcileDestinations(drainage: RegionalDrainageResult) {

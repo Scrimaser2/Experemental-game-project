@@ -82,7 +82,8 @@ class RegionalTerrainGeneratorTest {
         val allowed = BooleanArray(width * height) { true }
         val localSource = 7
         allowed[localSource] = false
-        val result = ConflictAwareRegionalRouter.findPath(5, 9, width, height, allowed, DoubleArray(width * height))
+        val result = ConflictAwareRegionalRouter.findPath(5, 9,
+            ConflictAwareRegionalRouter.PathSearchGrid(width, height, allowed, DoubleArray(width * height)))
         assertEquals("PASS", result.status, result.message)
         assertEquals(5, result.path!!.first())
         assertEquals(9, result.path.last())
@@ -95,10 +96,13 @@ class RegionalTerrainGeneratorTest {
     @Test
     fun `conflict aware search distinguishes exhausted budget from impossible corridor`() {
         val allowed = BooleanArray(25) { true }
-        val exhausted = ConflictAwareRegionalRouter.findPath(0, 24, 5, 5, allowed, DoubleArray(25), maxExpandedNodes = 1)
+        val exhausted = ConflictAwareRegionalRouter.findPath(0, 24,
+            ConflictAwareRegionalRouter.PathSearchGrid(5, 5, allowed, DoubleArray(25)),
+            ConflictAwareRegionalRouter.PathSearchConstraints(maxExpandedNodes = 1))
         assertEquals("SEARCH_BUDGET_EXHAUSTED", exhausted.status)
         for (y in 0 until 5) allowed[y * 5 + 2] = false
-        val impossible = ConflictAwareRegionalRouter.findPath(0, 24, 5, 5, allowed, DoubleArray(25))
+        val impossible = ConflictAwareRegionalRouter.findPath(0, 24,
+            ConflictAwareRegionalRouter.PathSearchGrid(5, 5, allowed, DoubleArray(25)))
         assertEquals("NO_VALID_PATH", impossible.status)
     }
 
@@ -106,7 +110,9 @@ class RegionalTerrainGeneratorTest {
     fun `compatible existing corridor is reused without changing its destination`() {
         val allowed = BooleanArray(10) { true }
         val fixed = mapOf(1 to 2, 2 to 3, 3 to 4)
-        val result = ConflictAwareRegionalRouter.findPath(0, 4, 5, 2, allowed, DoubleArray(10), fixed)
+        val result = ConflictAwareRegionalRouter.findPath(0, 4,
+            ConflictAwareRegionalRouter.PathSearchGrid(5, 2, allowed, DoubleArray(10)),
+            ConflictAwareRegionalRouter.PathSearchConstraints(existingDownstream = fixed))
         assertEquals("PASS", result.status, result.message)
         val path = result.path!!.toList()
         assertEquals(0, path.first())
@@ -122,7 +128,8 @@ class RegionalTerrainGeneratorTest {
         val result = ConflictAwareRegionalRouter.findRoutes(listOf(
             ConflictAwareRegionalRouter.RouteRequest("a", 2, 12, firstAllowed),
             ConflictAwareRegionalRouter.RouteRequest("b", 6, 8, secondAllowed)
-        ), 5, 3, DoubleArray(15), maxReroutes = 2)
+        ), ConflictAwareRegionalRouter.RouteSetSurface(5, 3, DoubleArray(15)),
+            ConflictAwareRegionalRouter.RouteSetPolicy(maxReroutes = 2))
         assertEquals("PASS", result.status, result.message)
         assertEquals(1, result.reroutes)
         assertFalse(7 in result.paths.getValue("a").toList())

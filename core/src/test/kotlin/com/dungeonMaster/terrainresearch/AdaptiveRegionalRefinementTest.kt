@@ -20,10 +20,12 @@ class AdaptiveRegionalRefinementTest {
             TypedPhysicalConnector("crossing:transit", RefinedCellId(128, 2, 9), 1093.75, 1156.25, 1000.0, "imported-port", "child-2"),
             TypedPhysicalConnector("crossing:local", RefinedCellId(128, 2, 13), 1093.75, 1218.75, 80.0, "parent-22496", "child-4")
         )
-        val patch = AdaptiveRegionalRefinement.refine(128, 4, 4, 250.0, 30.0,
-            160.0, 30.0, sources, 2, connectors)
-        val reversed = AdaptiveRegionalRefinement.refine(128, 4, 4, 250.0, 30.0,
-            160.0, 30.0, sources.reversed(), 2, connectors.reversed())
+        val patch = AdaptiveRegionalRefinement.refine(
+            AdaptiveRegionalRefinement.RefinedPatchGrid(128, 4, 4, 2, 250.0, 30.0),
+            AdaptiveRegionalRefinement.RefinedPatchBudget(160.0, 30.0), sources, connectors)
+        val reversed = AdaptiveRegionalRefinement.refine(
+            AdaptiveRegionalRefinement.RefinedPatchGrid(128, 4, 4, 2, 250.0, 30.0),
+            AdaptiveRegionalRefinement.RefinedPatchBudget(160.0, 30.0), sources.reversed(), connectors.reversed())
         assertEquals(patch, reversed)
         assertEquals(16, patch.nodes.size)
         assertEquals(160.0, patch.nodes.sumOf { it.precipitationM3PerYear }, 1e-9)
@@ -54,8 +56,10 @@ class AdaptiveRegionalRefinementTest {
 
     @Test fun `invalid coarse source budget is rejected instead of duplicated`() {
         assertThrows(IllegalArgumentException::class.java) {
-            AdaptiveRegionalRefinement.refine(1, 0, 0, 250.0, 1.0, 10.0, 2.0,
-                listOf(RefinedPhysicalSource(5, 11.0, 2.0, 9.0, "outlet", 0)), 1)
+            AdaptiveRegionalRefinement.refine(
+                AdaptiveRegionalRefinement.RefinedPatchGrid(1, 0, 0, 1, 250.0, 1.0),
+                AdaptiveRegionalRefinement.RefinedPatchBudget(10.0, 2.0),
+                listOf(RefinedPhysicalSource(5, 11.0, 2.0, 9.0, "outlet", 0)))
         }
     }
 
@@ -77,8 +81,9 @@ class AdaptiveRegionalRefinementTest {
     }
 
     @Test fun `coarse to fine and fine to coarse transitions use physical adjacency`() {
-        val patch = AdaptiveRegionalRefinement.refine(10, 0, 0, 250.0, 100.0,
-            0.0, 0.0, emptyList(), 1)
+        val patch = AdaptiveRegionalRefinement.refine(
+            AdaptiveRegionalRefinement.RefinedPatchGrid(10, 0, 0, 1, 250.0, 100.0),
+            AdaptiveRegionalRefinement.RefinedPatchBudget(0.0, 0.0), emptyList())
         val coarse = AdaptiveRegionalRefinement.coarseNode(11, 250.0, 125.0, 250.0, 99.0)
         val transitions = AdaptiveRegionalRefinement.transitions(patch.nodes + coarse)
         assertTrue(transitions.isNotEmpty())
@@ -172,8 +177,9 @@ class AdaptiveRegionalRefinementTest {
 
     @Test fun `fine route conditioning stays bounded and rejects an impossible coarse exit`() {
         val source = RefinedPhysicalSource(42, 100.0, 20.0, 80.0, "outlet", 0)
-        val patch = AdaptiveRegionalRefinement.refine(1, 0, 0, 250.0, 10.0,
-            100.0, 20.0, listOf(source), 1)
+        val patch = AdaptiveRegionalRefinement.refine(
+            AdaptiveRegionalRefinement.RefinedPatchGrid(1, 0, 0, 1, 250.0, 10.0),
+            AdaptiveRegionalRefinement.RefinedPatchBudget(100.0, 20.0), listOf(source))
         val flows = AdaptiveRegionalRefinement.route(patch,
             mapOf("outlet" to RefinedCellId(1, 1, 1))).map {
             it.copy(coarseTransitionChildCell = 7)
@@ -191,11 +197,11 @@ class AdaptiveRegionalRefinementTest {
         val bounds = OwnedRegionBounds(RegionId(0, 0), 0.0, 0.0, 500.0, 250.0)
         val fineSize = 8 * 4
         val route = AdaptiveRegionalRefinement.routeTypedConnector(
-            crossingId = "raster:test#crossing:0", crossingX_M = 0.0, crossingY_M = 125.0,
-            bounds = bounds, width = 2, height = 1, cellSizeM = 250,
-            terminalChildCell = 1, terminalElevationM = 0.0, volumeM3PerYear = 1234.5,
-            fineElevationM = DoubleArray(fineSize), allowedFineCells = BooleanArray(fineSize) { true },
-            maxConditioningM = 100.0, crossingOriginalElevationM = 0.0
+            AdaptiveRegionalRefinement.TypedConnectorCrossing("raster:test#crossing:0", 0.0, 125.0, 0.0),
+            AdaptiveRegionalRefinement.TypedConnectorTarget(1, 0.0, 1234.5),
+            AdaptiveRegionalRefinement.TypedConnectorFineGrid(bounds, 2, 1, 250,
+                DoubleArray(fineSize), BooleanArray(fineSize) { true }),
+            AdaptiveRegionalRefinement.TypedConnectorConditioning(maxConditioningM = 100.0)
         )
         assertNotNull(route)
         assertEquals("raster:test#crossing:0", route!!.crossingId)
@@ -208,11 +214,12 @@ class AdaptiveRegionalRefinementTest {
             route.vertices.first().yM - route.crossingY_M)
         assertTrue(startDistance <= kotlin.math.sqrt(2.0) * 250.0 / 8.0 + 1e-9)
         val shared = AdaptiveRegionalRefinement.routeTypedConnector(
-            crossingId = "shared", crossingX_M = 0.0, crossingY_M = 125.0,
-            bounds = bounds, width = 2, height = 1, cellSizeM = 250,
-            terminalChildCell = 1, terminalElevationM = 0.0, volumeM3PerYear = 1.0,
-            fineElevationM = DoubleArray(fineSize), allowedFineCells = BooleanArray(fineSize) { true },
-            sharedCrossingElevationM = 10.0, maxConditioningM = 100.0, crossingOriginalElevationM = 0.0
+            AdaptiveRegionalRefinement.TypedConnectorCrossing("shared", 0.0, 125.0, 0.0),
+            AdaptiveRegionalRefinement.TypedConnectorTarget(1, 0.0, 1.0),
+            AdaptiveRegionalRefinement.TypedConnectorFineGrid(bounds, 2, 1, 250,
+                DoubleArray(fineSize), BooleanArray(fineSize) { true }),
+            AdaptiveRegionalRefinement.TypedConnectorConditioning(
+                maxConditioningM = 100.0, sharedCrossingElevationM = 10.0)
         )
         assertNotNull(shared)
         assertEquals(10.0, shared!!.crossingConditionedElevationM, 0.0)
@@ -230,12 +237,12 @@ class AdaptiveRegionalRefinementTest {
             }
         }
         assertNull(AdaptiveRegionalRefinement.routeTypedConnector(
-            crossingId = "blocked", crossingX_M = 0.0, crossingY_M = 125.0,
-            bounds = bounds, width = 2, height = 1, cellSizeM = 250,
-            terminalChildCell = 1, terminalElevationM = 0.0, volumeM3PerYear = 1.0,
-            fineElevationM = DoubleArray(fineSize), allowedFineCells = BooleanArray(fineSize) { true },
-            incompatibleTransitions = connectorBlocked, maxConditioningM = 100.0,
-            crossingOriginalElevationM = 0.0
+            AdaptiveRegionalRefinement.TypedConnectorCrossing("blocked", 0.0, 125.0, 0.0),
+            AdaptiveRegionalRefinement.TypedConnectorTarget(1, 0.0, 1.0),
+            AdaptiveRegionalRefinement.TypedConnectorFineGrid(bounds, 2, 1, 250,
+                DoubleArray(fineSize), BooleanArray(fineSize) { true }),
+            AdaptiveRegionalRefinement.TypedConnectorConditioning(
+                incompatibleTransitions = connectorBlocked, maxConditioningM = 100.0)
         ))
     }
 }

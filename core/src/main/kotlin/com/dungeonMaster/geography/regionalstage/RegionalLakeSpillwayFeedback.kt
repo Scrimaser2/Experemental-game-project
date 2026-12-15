@@ -50,9 +50,13 @@ internal fun interface RegionalLakeFeedbackDrainageResolver {
 internal object ProductionRegionalLakeFeedbackDrainageResolver : RegionalLakeFeedbackDrainageResolver {
     override fun resolve(input: RegionalLakeSpillwayFeedbackInput): RegionalDrainageResult =
         RegionalDrainageResolver.resolve(
-            input.width, input.height, input.originalElevationM, input.localRunoffM3PerYear, input.terminals,
-            input.fixedDownstream, input.importedByChild, input.config.riverThresholdM3PerYear,
-            1.0, input.config.maxConditioningM, input.zoneAnchorByChild, input.expectedTerminalByChild
+            RegionalDrainageResolutionInput(
+                RegionalDrainageTerrainInput(input.width, input.height, input.originalElevationM),
+                RegionalDrainageFlowSources(input.localRunoffM3PerYear, input.importedByChild),
+                RegionalDrainageConstraints(input.terminals, input.fixedDownstream,
+                    input.config.riverThresholdM3PerYear, 1.0, input.config.maxConditioningM,
+                    input.zoneAnchorByChild, input.expectedTerminalByChild)
+            )
         )
 }
 

@@ -148,8 +148,12 @@ internal class RegionalTransitSegmentRouter(
         val destinations = transitDestinations(endpoints)
         val eligible = BooleanArray(destinations.size) { destinations[it] == endpoints.end }
         val search = ConflictAwareRegionalRouter.findPath(
-            endpoints.start, endpoints.end, input.width, input.height, eligible,
-            input.originalElevationM, workspace.mandatoryDownstream, input.conditioningReferenceElevationM
+            endpoints.start, endpoints.end,
+            ConflictAwareRegionalRouter.PathSearchGrid(input.width, input.height, eligible, input.originalElevationM),
+            ConflictAwareRegionalRouter.PathSearchConstraints(
+                existingDownstream = workspace.mandatoryDownstream,
+                conditioningReferenceM = input.conditioningReferenceElevationM
+            )
         )
         if (search.path != null) return TransitPathResult(search.path, null, eligible)
         if (search.status == "SEARCH_BUDGET_EXHAUSTED") {
@@ -159,8 +163,12 @@ internal class RegionalTransitSegmentRouter(
         val request = ConflictAwareRegionalRouter.RouteRequest(routeId, endpoints.start, endpoints.end, eligible)
         val requestsForPlan = workspace.transitRouteRequests + request
         val reroute = ConflictAwareRegionalRouter.findRoutes(
-            requestsForPlan, input.width, input.height, input.originalElevationM, maxReroutes = 4,
-            conditioningReferenceM = input.conditioningReferenceElevationM
+            requestsForPlan,
+            ConflictAwareRegionalRouter.RouteSetSurface(input.width, input.height, input.originalElevationM),
+            ConflictAwareRegionalRouter.RouteSetPolicy(
+                maxReroutes = 4,
+                conditioningReferenceM = input.conditioningReferenceElevationM
+            )
         )
         if (reroute.status != "PASS") {
             return TransitPathResult(null,

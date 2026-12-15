@@ -26,27 +26,8 @@ data class RegionalDrainageResult(
  */
 object RegionalDrainageResolver {
     /** Resolve a complete D8 forest. Incoming transfer volumes are injected once at their declared cells. */
-    fun resolve(
-        width: Int,
-        height: Int,
-        elevationM: DoubleArray,
-        localNetRunoffM3PerYear: DoubleArray,
-        terminalCells: Set<Int>,
-        mandatoryDownstream: Map<Int, Int> = emptyMap(),
-        importedFlowM3PerYear: Map<Int, Double> = emptyMap(),
-        riverThresholdM3PerYear: Double = 0.0,
-        toleranceM3PerYear: Double = 1.0,
-        maxConditioningM: Double = 100.0,
-        routingAnchorByCell: IntArray? = null,
-        expectedTerminalByCell: IntArray? = null
-    ): RegionalDrainageResult = RegionalDrainageResolution(
-        RegionalDrainageResolutionInput(
-            RegionalDrainageTerrainInput(width, height, elevationM),
-            RegionalDrainageFlowSources(localNetRunoffM3PerYear, importedFlowM3PerYear),
-            RegionalDrainageConstraints(terminalCells, mandatoryDownstream, riverThresholdM3PerYear,
-                toleranceM3PerYear, maxConditioningM, routingAnchorByCell, expectedTerminalByCell)
-        )
-    ).resolve()
+    fun resolve(input: RegionalDrainageResolutionInput): RegionalDrainageResult =
+        RegionalDrainageResolution(input).resolve()
 
     /** Find a minimum-maximum, destination-preserving fill/cut surface on a fixed acyclic D8 forest. */
     internal fun boundedBreachConditioning(original: DoubleArray, downstream: IntArray, maxDeviationM: Double): DoubleArray? {
