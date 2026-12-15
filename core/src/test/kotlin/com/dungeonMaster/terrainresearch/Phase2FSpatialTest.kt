@@ -58,9 +58,9 @@ class Phase2FSpatialTest {
         val land = BooleanArray(9) { true }; val river = BooleanArray(9) { it % 3 == 1 }
         val height = DoubleArray(9); val biome = IntArray(9)
         val profile = Phase2FSpatial.MovementProfile("synthetic", 0.0, 500.0, 45.0)
-        val route = Phase2FSpatial.traverse(3,3,1000.0,height,land,river,biome,3,5,profile)
+        val route = Phase2FSpatial.traverse(MovementGrid(3, 3, 1000.0, height, land, river, biome), MovementEndpoints(3, 5), profile)
         assertTrue(route.reachable); assertEquals(1, route.riverCrossings); assertTrue(route.movementCostMeters >= 2000.0)
         land[5] = false
-        assertFalse(Phase2FSpatial.traverse(3,3,1000.0,height,land,river,biome,3,5,profile).reachable)
+        assertFalse(Phase2FSpatial.traverse(MovementGrid(3, 3, 1000.0, height, land, river, biome), MovementEndpoints(3, 5), profile).reachable)
     }
 }

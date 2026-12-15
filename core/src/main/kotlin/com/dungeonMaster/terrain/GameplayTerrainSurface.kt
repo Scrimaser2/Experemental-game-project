@@ -163,18 +163,21 @@ class ReconstructedGameplayTerrainSurface(
         require(elevationsOutM.size == xCoordinatesM.size * yCoordinatesM.size && statusesOut.size == elevationsOutM.size)
         for (row in yCoordinatesM.indices) for (column in xCoordinatesM.indices) {
             val index = row * xCoordinatesM.size + column
-            val p = WorldPosition(xCoordinatesM[column], yCoordinatesM[row])
-            val inBounds = snapshot.bounds.containsInclusive(p)
-            val value = if (inBounds && sourceStatus == TerrainQueryStatus.AVAILABLE) interpolate(p) else null
-            if (value == null) {
-                elevationsOutM[index] = Double.NaN
-                statusesOut[index] = if (!inBounds) 2 else 1
-            } else {
-                elevationsOutM[index] = value + detail(p)
-                statusesOut[index] = 0
-            }
+            val sample = gridSample(WorldPosition(xCoordinatesM[column], yCoordinatesM[row]))
+            elevationsOutM[index] = sample.elevationM
+            statusesOut[index] = sample.status
         }
     }
+
+    /** Status precedence matches the scalar queries: out of bounds (2) wins over restricted (1). */
+    private fun gridSample(p: WorldPosition): GridCellSample {
+        val inBounds = snapshot.bounds.containsInclusive(p)
+        val value = if (inBounds && sourceStatus == TerrainQueryStatus.AVAILABLE) interpolate(p) else null
+        if (value == null) return GridCellSample(Double.NaN, if (!inBounds) 2 else 1)
+        return GridCellSample(value + detail(p), 0)
+    }
+
+    private data class GridCellSample(val elevationM: Double, val status: Byte)
 
     override fun sampleNormal(position: WorldPosition): TerrainNormalResult {
         val center = sampleHeight(position)

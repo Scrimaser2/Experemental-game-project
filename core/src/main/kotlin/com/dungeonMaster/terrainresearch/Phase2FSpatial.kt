@@ -69,17 +69,26 @@ internal object Phase2FSpatial {
     fun components(mask: Array<BooleanArray>): Components {
         require(mask.isNotEmpty() && mask.all { it.size == mask[0].size })
         val h = mask.size; val w = mask[0].size; val seen = Array(h) { BooleanArray(w) }; val sizes = mutableListOf<Int>()
-        val q = IntArray(w * h); val dx = intArrayOf(1, -1, 0, 0); val dy = intArrayOf(0, 0, 1, -1)
-        for (y in 0 until h) for (x in 0 until w) if (mask[y][x] && !seen[y][x]) {
-            var head = 0; var tail = 0; q[tail++] = y * w + x; seen[y][x] = true
-            while (head < tail) { val id = q[head++]; val cx = id % w; val cy = id / w
-                for (d in 0..3) { val nx = cx + dx[d]; val ny = cy + dy[d]
-                    if (nx in 0 until w && ny in 0 until h && mask[ny][nx] && !seen[ny][nx]) { seen[ny][nx] = true; q[tail++] = ny * w + nx }
-                }
-            }
-            sizes += tail
+        for (y in 0 until h) for (x in 0 until w) if (isUnvisitedLand(mask, seen, x, y)) {
+            sizes += floodLandComponent(mask, seen, x, y)
         }
         return Components(sizes.size, sizes.sortedDescending())
+    }
+
+    private fun isUnvisitedLand(mask: Array<BooleanArray>, seen: Array<BooleanArray>, x: Int, y: Int): Boolean =
+        mask[y][x] && !seen[y][x]
+
+    /** Marks one four-neighbour land component and returns its cell count. */
+    private fun floodLandComponent(mask: Array<BooleanArray>, seen: Array<BooleanArray>, startX: Int, startY: Int): Int {
+        val h = mask.size; val w = mask[0].size
+        val q = IntArray(w * h); val dx = intArrayOf(1, -1, 0, 0); val dy = intArrayOf(0, 0, 1, -1)
+        var head = 0; var tail = 0; q[tail++] = startY * w + startX; seen[startY][startX] = true
+        while (head < tail) { val id = q[head++]; val cx = id % w; val cy = id / w
+            for (d in 0..3) { val nx = cx + dx[d]; val ny = cy + dy[d]
+                if (nx in 0 until w && ny in 0 until h && mask[ny][nx] && !seen[ny][nx]) { seen[ny][nx] = true; q[tail++] = ny * w + nx }
+            }
+        }
+        return tail
     }
 
     /** True when two straight feature segments intersect or touch (including endpoints). */
@@ -131,41 +140,113 @@ internal object Phase2FSpatial {
         require(costs.isNotEmpty() && start in costs.indices && goal in costs.indices && costs.all { it.size == costs.size })
         val d = DoubleArray(costs.size) { Double.POSITIVE_INFINITY }; val done = BooleanArray(costs.size); d[start] = 0.0
         repeat(costs.size) {
-            var u = -1; for (i in d.indices) if (!done[i] && (u < 0 || d[i] < d[u])) u = i
+            val u = selectUnfinished(d, done)
             if (u < 0 || !d[u].isFinite()) return null
             if (u == goal) return d[u]
             done[u] = true
-            for (v in d.indices) if (!done[v] && costs[u][v].isFinite() && costs[u][v] >= 0 && d[u] + costs[u][v] < d[v]) d[v] = d[u] + costs[u][v]
+            relaxFrom(costs, u, d, done)
         }
         return null
     }
 
+    /** Lowest-cost unfinished node; strict comparison keeps the lowest index on ties. */
+    private fun selectUnfinished(d: DoubleArray, done: BooleanArray): Int {
+        var u = -1
+        for (i in d.indices) if (!done[i] && (u < 0 || d[i] < d[u])) u = i
+        return u
+    }
+
+    private fun relaxFrom(costs: Array<DoubleArray>, u: Int, d: DoubleArray, done: BooleanArray) {
+        for (v in d.indices) if (!done[v] && costs[u][v].isFinite() && costs[u][v] >= 0 && d[u] + costs[u][v] < d[v])
+            d[v] = d[u] + costs[u][v]
+    }
+
     /** Dijkstra over an 8-neighbour physical raster. Oceans/lakes are barriers; rivers are
      * traversable with an explicit crossing penalty. The returned path uses row-major cell IDs. */
-    fun traverse(width:Int,height:Int,cellSizeMeters:Double,elevationMeters:DoubleArray,land:BooleanArray,river:BooleanArray,biome:IntArray,
-                 start:Int,goal:Int,profile:MovementProfile):RouteResult {
-        val n=width*height;require(width>0&&height>0&&cellSizeMeters>0&&elevationMeters.size==n&&land.size==n&&river.size==n&&biome.size==n)
-        require(start in 0 until n&&goal in 0 until n)
-        if(!land[start]||!land[goal])return RouteResult(false,emptyList(),Double.NaN,Double.NaN,0)
-        data class Node(val id:Int,val cost:Double)
-        val dist=DoubleArray(n){Double.POSITIVE_INFINITY};val length=DoubleArray(n);val parent=IntArray(n){-1};val crossings=IntArray(n)
-        val queue=PriorityQueue<Node>(compareBy{it.cost});dist[start]=0.0;queue+=Node(start,0.0)
-        val dx=intArrayOf(-1,0,1,-1,1,-1,0,1);val dy=intArrayOf(-1,-1,-1,0,0,1,1,1)
-        while(queue.isNotEmpty()){
-            val current=queue.remove();val u=current.id;if(current.cost!=dist[u])continue;if(u==goal)break
-            val ux=u%width;val uy=u/width
-            for(k in 0..7){val vx=ux+dx[k];val vy=uy+dy[k];if(vx !in 0 until width||vy !in 0 until height)continue
-                val v=vy*width+vx;if(!land[v])continue
-                val edgeLength=cellSizeMeters*hypot(dx[k].toDouble(),dy[k].toDouble());val grade=abs(elevationMeters[v]-elevationMeters[u])/edgeLength
-                val slopeDegrees=atan(grade)*180/Math.PI;if(slopeDegrees>profile.maximumSlopeDegrees)continue
-                val biomePenalty=profile.biomePenalties[biome[v]]?:0.0
-                val riverPenalty=if(!river[u]&&river[v])profile.riverCrossingCostMeters else 0.0
-                val edge=edgeLength*(1+profile.slopeWeight*grade+biomePenalty)+riverPenalty
-                if(current.cost+edge<dist[v]){dist[v]=current.cost+edge;length[v]=length[u]+edgeLength;parent[v]=u;crossings[v]=crossings[u]+if(!river[u]&&river[v])1 else 0;queue+=Node(v,dist[v])}
-            }
+    fun traverse(grid: MovementGrid, endpoints: MovementEndpoints, profile: MovementProfile): RouteResult {
+        val n = grid.width * grid.height
+        require(grid.width > 0 && grid.height > 0 && grid.cellSizeMeters > 0 && grid.elevationMeters.size == n &&
+            grid.land.size == n && grid.river.size == n && grid.biome.size == n)
+        require(endpoints.start in 0 until n && endpoints.goal in 0 until n)
+        if (!grid.land[endpoints.start] || !grid.land[endpoints.goal]) return RouteResult(false, emptyList(), Double.NaN, Double.NaN, 0)
+        return MovementSearch(grid, profile).run(endpoints.start, endpoints.goal)
+    }
+}
+
+/** Physical raster and movement layers for one traverse call (borrowed, never mutated). */
+data class MovementGrid(
+    val width: Int, val height: Int, val cellSizeMeters: Double,
+    val elevationMeters: DoubleArray, val land: BooleanArray, val river: BooleanArray, val biome: IntArray
+)
+
+/** Query endpoints as row-major cell IDs. */
+data class MovementEndpoints(val start: Int, val goal: Int)
+
+/**
+ * Single-use Dijkstra workspace for one traverse call: owns the distance,
+ * physical-length, predecessor and crossing arrays plus the priority queue.
+ * The queue comparator is cost-only, so equal-cost ties follow heap order
+ * exactly as in the established implementation.
+ */
+private class MovementSearch(private val grid: MovementGrid, private val profile: Phase2FSpatial.MovementProfile) {
+    private data class Node(val id: Int, val cost: Double)
+
+    private val n = grid.width * grid.height
+    private val dist = DoubleArray(n) { Double.POSITIVE_INFINITY }
+    private val length = DoubleArray(n)
+    private val parent = IntArray(n) { -1 }
+    private val crossings = IntArray(n)
+    private val queue = PriorityQueue<Node>(compareBy { it.cost })
+    private val dx = intArrayOf(-1, 0, 1, -1, 1, -1, 0, 1)
+    private val dy = intArrayOf(-1, -1, -1, 0, 0, 1, 1, 1)
+
+    fun run(start: Int, goal: Int): Phase2FSpatial.RouteResult {
+        dist[start] = 0.0
+        queue += Node(start, 0.0)
+        while (queue.isNotEmpty()) {
+            val current = queue.remove()
+            val u = current.id
+            if (current.cost != dist[u]) continue
+            if (u == goal) break
+            expand(u)
         }
-        if(!dist[goal].isFinite())return RouteResult(false,emptyList(),Double.NaN,Double.NaN,0)
-        val path=ArrayList<Int>();var at=goal;while(at>=0){path+=at;if(at==start)break;at=parent[at]};path.reverse()
-        return RouteResult(true,path,length[goal],dist[goal],crossings[goal])
+        if (!dist[goal].isFinite()) return Phase2FSpatial.RouteResult(false, emptyList(), Double.NaN, Double.NaN, 0)
+        return Phase2FSpatial.RouteResult(true, reconstructPath(start, goal), length[goal], dist[goal], crossings[goal])
+    }
+
+    private fun expand(u: Int) {
+        val ux = u % grid.width; val uy = u / grid.width
+        for (k in 0..7) {
+            val vx = ux + dx[k]; val vy = uy + dy[k]
+            if (vx !in 0 until grid.width || vy !in 0 until grid.height) continue
+            val v = vy * grid.width + vx
+            if (!grid.land[v]) continue
+            val edgeLength = grid.cellSizeMeters * hypot(dx[k].toDouble(), dy[k].toDouble())
+            val grade = abs(grid.elevationMeters[v] - grid.elevationMeters[u]) / edgeLength
+            val slopeDegrees = atan(grade) * 180 / Math.PI
+            if (slopeDegrees > profile.maximumSlopeDegrees) continue
+            val biomePenalty = profile.biomePenalties[grid.biome[v]] ?: 0.0
+            val riverPenalty = if (!grid.river[u] && grid.river[v]) profile.riverCrossingCostMeters else 0.0
+            val edge = edgeLength * (1 + profile.slopeWeight * grade + biomePenalty) + riverPenalty
+            relax(u, v, edgeLength, edge)
+        }
+    }
+
+    private fun relax(u: Int, v: Int, edgeLength: Double, edge: Double) {
+        if (dist[u] + edge < dist[v]) {
+            dist[v] = dist[u] + edge
+            length[v] = length[u] + edgeLength
+            parent[v] = u
+            crossings[v] = crossings[u] + if (!grid.river[u] && grid.river[v]) 1 else 0
+            queue += Node(v, dist[v])
+        }
+    }
+
+    private fun reconstructPath(start: Int, goal: Int): List<Int> {
+        val path = ArrayList<Int>()
+        var at = goal
+        while (at >= 0) { path += at; if (at == start) break; at = parent[at] }
+        path.reverse()
+        return path
     }
 }

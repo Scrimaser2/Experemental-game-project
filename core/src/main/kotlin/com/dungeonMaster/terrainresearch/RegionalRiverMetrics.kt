@@ -38,6 +38,23 @@ object RegionalRiverMetricsResolver {
         require(inheritedRiverCells.all { it in downstream.indices })
 
         val river = BooleanArray(downstream.size) { accumulationM3PerYear[it] > 0.0 && accumulationM3PerYear[it] >= thresholdM3PerYear }
+        val graph = buildRiverGraph(width, cellSizeM, downstream, river)
+        val components = componentCount(river, graph.adjacency)
+        val tributaries = collectNewTributaries(width, cellSizeM, graph, river, inheritedRiverCells)
+        return RegionalRiverMetrics(thresholdM3PerYear, river.count { it }, graph.riverEdges.size, graph.totalLengthM,
+            components, graph.indegree.count { it >= 2 }, tributaries.components, tributaries.cells, tributaries.lengthM,
+            tributaries.cellIds)
+    }
+
+    /** River-only graph data: bidirectional adjacency (edge insertion order), indegree, directed edges and total length. */
+    private data class RiverGraphData(
+        val adjacency: Array<MutableList<Int>>,
+        val indegree: IntArray,
+        val riverEdges: List<Pair<Int, Int>>,
+        val totalLengthM: Double
+    )
+
+    private fun buildRiverGraph(width: Int, cellSizeM: Double, downstream: IntArray, river: BooleanArray): RiverGraphData {
         val adjacency = Array(downstream.size) { mutableListOf<Int>() }
         val indegree = IntArray(downstream.size)
         val riverEdges = mutableListOf<Pair<Int, Int>>()
@@ -55,38 +72,32 @@ object RegionalRiverMetricsResolver {
                 adjacency[from] += to
                 adjacency[to] += from
                 indegree[to]++
-                val dx = kotlin.math.abs(from % width - to % width)
-                val dy = kotlin.math.abs(from / width - to / width)
-                totalLength += cellSizeM * if (dx != 0 && dy != 0) sqrt(2.0) else 1.0
+                totalLength += riverEdgeLengthM(from, to, width, cellSizeM)
             }
         }
-        val components = componentCount(river, adjacency)
+        return RiverGraphData(adjacency, indegree, riverEdges, totalLength)
+    }
+
+    private fun riverEdgeLengthM(from: Int, to: Int, width: Int, cellSizeM: Double): Double {
+        val dx = kotlin.math.abs(from % width - to % width)
+        val dy = kotlin.math.abs(from / width - to / width)
+        return cellSizeM * if (dx != 0 && dy != 0) sqrt(2.0) else 1.0
+    }
+
+    private data class NewTributaryStats(val components: Int, val cells: Int, val lengthM: Double, val cellIds: Set<Int>)
+
+    private fun collectNewTributaries(width: Int, cellSizeM: Double, graph: RiverGraphData, river: BooleanArray,
+                                      inheritedRiverCells: Set<Int>): NewTributaryStats {
         var newComponentCount = 0
         var newCellCount = 0
         var newLength = 0.0
         val newTributaryCellIds = linkedSetOf<Int>()
-        val seenNew = BooleanArray(downstream.size)
-        for (start in downstream.indices) {
+        val seenNew = BooleanArray(river.size)
+        for (start in river.indices) {
             if (!river[start] || start in inheritedRiverCells || seenNew[start]) continue
-            val queue = ArrayDeque<Int>()
-            val component = linkedSetOf<Int>()
-            queue.add(start); seenNew[start] = true
-            while (queue.isNotEmpty()) {
-                val cell = queue.removeFirst(); component += cell
-                adjacency[cell].forEach { next ->
-                    if (river[next] && next !in inheritedRiverCells && !seenNew[next]) {
-                        seenNew[next] = true; queue.add(next)
-                    }
-                }
-            }
-            val touchesInherited = component.any { cell -> adjacency[cell].any { it in inheritedRiverCells && river[it] } }
-            val componentLength = riverEdges.asSequence()
-                .filter { (a, b) -> a in component || b in component }
-                .sumOf { (a, b) ->
-                    val dx = kotlin.math.abs(a % width - b % width)
-                    val dy = kotlin.math.abs(a / width - b / width)
-                    cellSizeM * if (dx != 0 && dy != 0) sqrt(2.0) else 1.0
-                }
+            val component = newTributaryComponent(start, graph.adjacency, river, inheritedRiverCells, seenNew)
+            val touchesInherited = component.any { cell -> graph.adjacency[cell].any { it in inheritedRiverCells && river[it] } }
+            val componentLength = componentRiverLengthM(component, graph.riverEdges, width, cellSizeM)
             // A lone high-flow terminal has no river edge and cannot be a tributary.
             if (touchesInherited && componentLength > 0.0) {
                 newComponentCount++
@@ -95,9 +106,31 @@ object RegionalRiverMetricsResolver {
                 newTributaryCellIds += component
             }
         }
-        return RegionalRiverMetrics(thresholdM3PerYear, river.count { it }, riverEdges.size, totalLength,
-            components, indegree.count { it >= 2 }, newComponentCount, newCellCount, newLength, newTributaryCellIds)
+        return NewTributaryStats(newComponentCount, newCellCount, newLength, newTributaryCellIds)
     }
+
+    /** BFS over river cells outside the inherited set; returned component keeps BFS discovery order. */
+    private fun newTributaryComponent(start: Int, adjacency: Array<MutableList<Int>>, river: BooleanArray,
+                                      inheritedRiverCells: Set<Int>, seenNew: BooleanArray): Set<Int> {
+        val queue = ArrayDeque<Int>()
+        val component = linkedSetOf<Int>()
+        queue.add(start); seenNew[start] = true
+        while (queue.isNotEmpty()) {
+            val cell = queue.removeFirst(); component += cell
+            adjacency[cell].forEach { next ->
+                if (river[next] && next !in inheritedRiverCells && !seenNew[next]) {
+                    seenNew[next] = true; queue.add(next)
+                }
+            }
+        }
+        return component
+    }
+
+    /** Length over the full directed edge list in edge order (summation order is observable). */
+    private fun componentRiverLengthM(component: Set<Int>, riverEdges: List<Pair<Int, Int>>, width: Int, cellSizeM: Double): Double =
+        riverEdges.asSequence()
+            .filter { (a, b) -> a in component || b in component }
+            .sumOf { (a, b) -> riverEdgeLengthM(a, b, width, cellSizeM) }
 
     private fun componentCount(river: BooleanArray, adjacency: Array<MutableList<Int>>): Int {
         val seen = BooleanArray(river.size)
