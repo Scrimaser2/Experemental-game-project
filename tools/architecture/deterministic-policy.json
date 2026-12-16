@@ -211,6 +211,16 @@
       "descriptor": "(Lcom/dungeonMaster/geography/EffectiveHydrologyGraphV1;Ljava/util/List;DDLjava/lang/Double;JLjava/util/List;Ljava/util/Set;)Lcom/dungeonMaster/geography/RegionalPartitionResult;"
     },
     {
+      "owner": "com.dungeonMaster.geography.regionalstage.RegionalDrainageFeedbackStage",
+      "method": "resolveBaseDrainage",
+      "descriptor": "(Ljava/util/Map;)Lcom/dungeonMaster/geography/RegionalDrainageResult;"
+    },
+    {
+      "owner": "com.dungeonMaster.geography.regionalstage.RegionalFlowEvidenceStage",
+      "method": "accountWater",
+      "descriptor": "(Lcom/dungeonMaster/geography/regionalstage/RegionalFlowEvidenceStage$FlowMeasurement;)Lcom/dungeonMaster/geography/RegionalResolvedWaterLedger;"
+    },
+    {
       "owner": "com.dungeonMaster.geography.regionalstage.RegionalLakeGeometryPreparation",
       "method": "prepare",
       "descriptor": "(Lcom/dungeonMaster/geography/regionalstage/RegionalLakeGeometryPreparationInput;Lcom/dungeonMaster/geography/RegionalGenerationMetrics;)Lcom/dungeonMaster/geography/regionalstage/RegionalPreparedLakeGeometry;"
@@ -221,9 +231,24 @@
       "descriptor": "(Lcom/dungeonMaster/geography/regionalstage/RegionalLakeShorelineConstructionInput;Lcom/dungeonMaster/geography/RegionalGenerationMetrics;)Ljava/util/Map;"
     },
     {
-      "owner": "com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator",
-      "method": "generate$core",
-      "descriptor": "(Lcom/dungeonMaster/generation/GeneratedWorld;Lcom/dungeonMaster/geography/OwnedRegionBounds;DILcom/dungeonMaster/geography/EffectiveHydrologyGraphV1;Lcom/dungeonMaster/geography/RegionalPartitionResult;Ljava/util/List;Lcom/dungeonMaster/geography/RegionalTerrainConfig;Ljava/util/Map;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Lcom/dungeonMaster/geography/RegionalGenerationMetrics;)Lcom/dungeonMaster/geography/RegionalTerrainResult;"
+      "owner": "com.dungeonMaster.geography.regionalstage.RegionalQualificationAssembly",
+      "method": "evaluate",
+      "descriptor": "()Lcom/dungeonMaster/geography/regionalstage/RegionalQualificationOutcome;"
+    },
+    {
+      "owner": "com.dungeonMaster.geography.regionalstage.RegionalRegionPreparation",
+      "method": "buildElevationField",
+      "descriptor": "(Lcom/dungeonMaster/geography/RegionalTerrainGenerationRequest;)Lcom/dungeonMaster/geography/RegionalElevationField;"
+    },
+    {
+      "owner": "com.dungeonMaster.geography.regionalstage.RegionalRegionPreparation",
+      "method": "prepareBoundary",
+      "descriptor": "(Lcom/dungeonMaster/geography/RegionalTerrainGenerationRequest;II)Lcom/dungeonMaster/geography/regionalstage/RegionalPreparedBoundary;"
+    },
+    {
+      "owner": "com.dungeonMaster.geography.regionalstage.RegionalRoutingEmbeddingStage",
+      "method": "embedRoutes",
+      "descriptor": "(Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace;Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingInput;)Lcom/dungeonMaster/geography/regionalstage/RegionalRoutingEmbedding;"
     },
     {
       "owner": "com.dungeonMaster.runtime.streaming.ChunkCandidateSelector",
