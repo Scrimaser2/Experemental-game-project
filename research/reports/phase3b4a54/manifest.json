@@ -1,0 +1,117 @@
+{
+  "entries": [
+    {
+      "path": "acceptance-matrix.md",
+      "sha256": "8ce8ece22668f7bbec5b7f0b1433582cbbb00cb75de0a7210bb744b4300e25e2",
+      "size": 2181
+    },
+    {
+      "path": "artifact-schema-inventory.csv",
+      "sha256": "b61b6f3b2a25d9934dd2d2bfc06474a4b5cdc9472e6facff082666fb5f2c7eb3",
+      "size": 2007
+    },
+    {
+      "path": "audit-53-remediation.md",
+      "sha256": "70bfca23bf3e62ec79f74d875205be8f62353a7e36d4c825c0cebdb8e80cfaca",
+      "size": 1330
+    },
+    {
+      "path": "baseline-revisions.md",
+      "sha256": "5c7033f7b66bbc106e1daf48451bba6a1b30b58dc5dd9b08ee58551b844c26f3",
+      "size": 1996
+    },
+    {
+      "path": "final-report.md",
+      "sha256": "a53b4d899243ba883dc08e623f7d0096b2715f4cd202ed71e47e8f79226e020e",
+      "size": 2245
+    },
+    {
+      "path": "finding-ledger.csv",
+      "sha256": "3044f334776898d81160281851c084ca23d3e1031e01ca53681478f71457ab1d",
+      "size": 47202
+    },
+    {
+      "path": "raw/baseline/core-detektMain-final-partial.xml",
+      "sha256": "f491e274f0d208f81c3edbc7c1097c30db590a3822fcf579468ac814d9ccc62b",
+      "size": 79
+    },
+    {
+      "path": "raw/baseline/core-detektResearch-final-partial.xml",
+      "sha256": "a82586716cdf7d2c6c38d48d7e9d8656301b101e2cb4b10459205aa190eabe66",
+      "size": 10289
+    },
+    {
+      "path": "raw/baseline/core_build_reports_detekt_detekt.xml",
+      "sha256": "7de32cf45b7318ec54c1148cdfd8d78c860ddd4e5f0cf5d12b50e7c9e1995754",
+      "size": 37650
+    },
+    {
+      "path": "raw/baseline/core_build_reports_detekt_main.xml",
+      "sha256": "f491e274f0d208f81c3edbc7c1097c30db590a3822fcf579468ac814d9ccc62b",
+      "size": 79
+    },
+    {
+      "path": "raw/baseline/core_build_reports_detekt_research.xml",
+      "sha256": "b1db00e5e0e05b2bc8700bf1b384f8a7c9a84e16f44e179e8d8be3fe21f38cb4",
+      "size": 41692
+    },
+    {
+      "path": "raw/baseline/detekt-baseline.log",
+      "sha256": "ddb9a36cff29fbd783b15bc21931b54eef45a7112c14d8eaf1a7ce9e62f0e73c",
+      "size": 56123
+    },
+    {
+      "path": "raw/baseline/rendering-detekt-final.xml",
+      "sha256": "a3e41f45bf51d72104b2e73edbb30361ba396f0227a01b6344d2dd249d84c983",
+      "size": 2020
+    },
+    {
+      "path": "raw/baseline/rendering_build_reports_detekt_detekt.xml",
+      "sha256": "a3e41f45bf51d72104b2e73edbb30361ba396f0227a01b6344d2dd249d84c983",
+      "size": 2020
+    },
+    {
+      "path": "raw/baseline/research-detekt-final-zero.xml",
+      "sha256": "f491e274f0d208f81c3edbc7c1097c30db590a3822fcf579468ac814d9ccc62b",
+      "size": 79
+    },
+    {
+      "path": "raw/baseline/research_build_reports_detekt_detekt.xml",
+      "sha256": "bb386350ce8a770e9cff59126d305e5985bb6556357f9d7037ee1eda1282705b",
+      "size": 4424
+    },
+    {
+      "path": "refactoring-checkpoint-ledger.md",
+      "sha256": "3f8a0010d35a00c3fe112016257f3ea7207b13452ea07755d5ec0c8092bca1ac",
+      "size": 1725
+    },
+    {
+      "path": "remaining-debt.md",
+      "sha256": "8b6c66c4fda56f20caba3cad2dd9f314178ef029131490d6bc717d5304b59cb5",
+      "size": 1115
+    },
+    {
+      "path": "research-comparison-contract.md",
+      "sha256": "f6abbbc9f96e24524f96c257e1fe242d1975d06f5e8412fc15843648300014bd",
+      "size": 1680
+    },
+    {
+      "path": "research-entrypoint-inventory.md",
+      "sha256": "09fcd2597c3c29f135c9a1315a15127a8aa8582d275ca5e9655c7442ff6b856c",
+      "size": 2827
+    },
+    {
+      "path": "source-metrics.md",
+      "sha256": "7dbc6fbf4e86ee7e07cc2e08e0efa51601ab302ea547cfdc0b2fde8d3d943ff2",
+      "size": 645
+    }
+  ],
+  "externalArtifactInventory": [],
+  "payloadBytes": 219408,
+  "payloadCount": 21,
+  "phase": "3B.4a.5.4",
+  "revisionWorktreeCorrespondence": "manifest generated from committed tree at 551c6b7 in the owner working copy",
+  "sourceImplementationCommit": "551c6b7",
+  "sourceParent": "1790b300858d51d7b436705a968cd926c2b4e78c",
+  "status": "PARTIALLY_ACCEPTED"
+}
