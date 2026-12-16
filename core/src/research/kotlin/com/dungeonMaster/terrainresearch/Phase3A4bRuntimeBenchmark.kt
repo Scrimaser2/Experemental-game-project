@@ -156,13 +156,7 @@ object Phase3A4bRuntimeBenchmark {
             fun generate(precomputed: Boolean, metrics: RegionalGenerationMetrics? = null): RegionalTerrainResult {
                 val mode = if (precomputed) "shared-contracts" else "uncached"
                 generationInvocations[case.name to mode] = (generationInvocations[case.name to mode] ?: 0) + 1
-                return RegionalTerrainGenerator.generate(
-                    prepared.world, bounds, REGION_SIZE_M, CELL_SIZE_M, prepared.graph, prepared.partition,
-                    prepared.inventory, regionalConfig,
-                    precomputedSpatialContracts = if (precomputed) prepared.spatial else null,
-                    precomputedGraphIdentity = if (precomputed) prepared.graphIdentity else null,
-                    metrics = metrics
-                )
+                return RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(prepared.world, bounds, REGION_SIZE_M, CELL_SIZE_M, prepared.graph, prepared.partition, prepared.inventory, regionalConfig, precomputedSpatialContracts = if (precomputed) prepared.spatial else null, precomputedGraphIdentity = if (precomputed) prepared.graphIdentity else null, metrics = metrics))
             }
             val modes = listOf("uncached", "shared-contracts")
             val warmupResults = mutableMapOf<String, RegionalTerrainResult>()

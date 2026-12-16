@@ -6,6 +6,7 @@ import com.dungeonMaster.generation.WorldModelGenerator
 import com.dungeonMaster.generation.WorldSeed
 import com.dungeonMaster.geography.ConservativeRegionPartitioner
 import com.dungeonMaster.geography.EffectiveHydrologyGraphBuilder
+import com.dungeonMaster.geography.RegionalTerrainGenerationRequest
 import com.dungeonMaster.geography.regionalstage.RegionalTerrainGenerator
 import java.security.MessageDigest
 
@@ -36,7 +37,7 @@ object HeadlessRuntimeQualification {
             conditionedParentElevationM = graph.conditionedElevationByCell.toDoubleArray(),
             physicalInventory = inventory
         )
-        val region = RegionalTerrainGenerator.generate(world, bounds, 16_000.0, 250, graph, partition, inventory)
+        val region = RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, bounds, 16_000.0, 250, graph, partition, inventory))
 
         val payload = buildString {
             append("seed=").append(seed).append('|')

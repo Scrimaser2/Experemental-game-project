@@ -286,10 +286,7 @@ class RegionalPartitionContractTest {
 
         // Representative regional generation consuming retained shared contracts.
         val bounds = partitionA.ownership.bounds.first()
-        val generated = RegionalTerrainGenerator.generate(
-            worldA, bounds, 16_000.0, 250, graphA, partitionA, inventoryA,
-            precomputedSpatialContracts = retainedShared
-        )
+        val generated = RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(worldA, bounds, 16_000.0, 250, graphA, partitionA, inventoryA, precomputedSpatialContracts = retainedShared))
         assertEquals(bounds.id, generated.region)
 
         // Independent partition B from a meaningfully different world.

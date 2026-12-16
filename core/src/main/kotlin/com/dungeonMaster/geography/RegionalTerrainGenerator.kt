@@ -1,5 +1,7 @@
 package com.dungeonMaster.geography
 
+import com.dungeonMaster.generation.GeneratedWorld
+
 data class RegionalTerrainConfig(
     val detail2KmPeakAmplitudeM: Double = 12.0,
     val detail1KmPeakAmplitudeM: Double = 4.0,
@@ -11,6 +13,28 @@ data class RegionalTerrainConfig(
         require(maxConditioningM >= 0.0 && riverThresholdM3PerYear >= 0.0)
     }
 }
+
+/**
+ * Complete input contract for one regional generation. Authoritative world/graph/partition
+ * authorities and region geometry are required; configuration, boundary overrides, lake
+ * feedback and precomputed identities/metrics retain their established defaults and reuse.
+ */
+internal data class RegionalTerrainGenerationRequest(
+    val world: GeneratedWorld,
+    val bounds: OwnedRegionBounds,
+    val regionSizeM: Double,
+    val cellSizeM: Int,
+    val graph: EffectiveHydrologyGraphV1,
+    val partition: RegionalPartitionResult,
+    val physicalInventory: List<PhysicalCellInventory>,
+    val config: RegionalTerrainConfig = RegionalTerrainConfig(),
+    val sharedBoundaryElevationByCrossing: Map<String, Double> = emptyMap(),
+    val lakeSpillwayImports: List<RegionalLakeSpillwayImport> = emptyList(),
+    val lakeCascadeTransfers: List<RegionalLakeCascadeTransfer> = emptyList(),
+    val precomputedSpatialContracts: Map<RegionId, RegionalSpatialFlowContract>? = null,
+    val precomputedGraphIdentity: String? = null,
+    val metrics: RegionalGenerationMetrics? = null
+)
 
 /** Source-reconstructed logical lake outflow routed into its authoritative outlet-owner region. */
 data class RegionalLakeSpillwayImport(

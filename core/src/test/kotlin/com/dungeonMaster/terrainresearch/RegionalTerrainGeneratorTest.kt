@@ -33,7 +33,7 @@ class RegionalTerrainGeneratorTest {
         val routesIntoLake = graph.routingReceivers.indices.filter { graph.routingReceivers[it] in lakeCells }
             .map { partition.ownership.owner(it) }.toSet()
         val region = partition.ownership.bounds.first { it.id !in lakeRegions && it.id !in routesIntoLake }
-        val result = RegionalTerrainGenerator.generate(world, region, 16_000.0, 250, graph, partition, inventory)
+        val result = RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, region, 16_000.0, 250, graph, partition, inventory))
         val fields = buildString {
             append("seed=24301|region=${region.id}|status=${result.status}|graph=${result.graphIdentity}|")
             append("parent="); result.parentElevationM.forEach { append(java.lang.Double.doubleToRawLongBits(it)).append(',') }
@@ -67,7 +67,7 @@ class RegionalTerrainGeneratorTest {
             .minWithOrNull(compareBy({ it.id.y }, { it.id.x }))
             ?: error("World configuration has no partial edge region")
 
-        val result = RegionalTerrainGenerator.generate(world, bounds, regionSizeM, 250, graph, partition, inventory)
+        val result = RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, bounds, regionSizeM, 250, graph, partition, inventory))
 
         assertEquals(bounds.id, result.region)
         assertTrue(bounds.maxX - bounds.minX < regionSizeM || bounds.maxY - bounds.minY < regionSizeM)
@@ -171,9 +171,7 @@ class RegionalTerrainGeneratorTest {
             .map { partition.ownership.owner(it) }.toSet()
         val region = partition.ownership.bounds.first { it.id !in lakeRegions && it.id !in routesIntoLake }
 
-        val result = RegionalTerrainGenerator.generate(
-            world, region, 16_000.0, 250, graph, partition, inventory
-        )
+        val result = RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, region, 16_000.0, 250, graph, partition, inventory))
 
         assertEquals(region.id, result.region)
         assertEquals(64, result.width)
@@ -246,14 +244,12 @@ class RegionalTerrainGeneratorTest {
         assertEquals(320747.1264367816, projected.getValue(RegionId(10, 20)).ports[1].yM)
         assertEquals(transit.annualVolumeM3, projected.getValue(RegionId(10, 20)).transitSegments.single().annualVolumeM3PerYear)
         assertTrue(projected.getValue(RegionId(10, 20)).ownershipTransfers.isEmpty())
-        val sourceResult = RegionalTerrainGenerator.generate(world,
-            partition.ownership.bounds.single { it.id == RegionId(10, 19) }, 16_000.0, 250, graph, partition, inventory)
-        val destinationResult = RegionalTerrainGenerator.generate(world,
-            partition.ownership.bounds.single { it.id == RegionId(9, 20) }, 16_000.0, 250, graph, partition, inventory)
+        val sourceResult = RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, partition.ownership.bounds.single { it.id == RegionId(10, 19) }, 16_000.0, 250, graph, partition, inventory))
+        val destinationResult = RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, partition.ownership.bounds.single { it.id == RegionId(9, 20) }, 16_000.0, 250, graph, partition, inventory))
         assertEquals(projectedPartition.getValue(RegionId(10, 19)), sourceResult.spatialFlowContract)
         assertEquals(projectedPartition.getValue(RegionId(9, 20)), destinationResult.spatialFlowContract)
         val transitRegion = partition.ownership.bounds.single { it.id == RegionId(10, 20) }
-        val transitResult = RegionalTerrainGenerator.generate(world, transitRegion, 16_000.0, 250, graph, partition, inventory)
+        val transitResult = RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, transitRegion, 16_000.0, 250, graph, partition, inventory))
         assertEquals(projectedPartition.getValue(RegionId(10, 20)), transitResult.spatialFlowContract)
         assertFalse(transitResult.status == "UNSUPPORTED_TOPOLOGY_EMBEDDING")
         val crossingPorts = transitResult.physicalBoundaryPorts.distinctBy { it.crossingId }
@@ -276,7 +272,7 @@ class RegionalTerrainGeneratorTest {
 
         val lakeCell = (graph.floodedLakeByCell.keys + graph.lakeOwnershipByCell.keys).first()
         val lakeRegion = partition.ownership.bounds.single { it.id == partition.ownership.owner(lakeCell) }
-        val lakeResult = RegionalTerrainGenerator.generate(world, lakeRegion, 16_000.0, 250, graph, partition, inventory)
+        val lakeResult = RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, lakeRegion, 16_000.0, 250, graph, partition, inventory))
         assertEquals("PASS", lakeResult.status, lakeResult.message)
         assertTrue(lakeResult.lakeShorelines.isNotEmpty())
         assertTrue(lakeResult.lakeShorelines.all { (_, shoreline) ->
@@ -305,7 +301,7 @@ class RegionalTerrainGeneratorTest {
         val targetTransfer = partition.physicalTransfers.single { it.id == "raster:22567:22393" }
         assertTrue(targetTransfer.id.isNotBlank())
         val bounds = partition.ownership.bounds.single { it.id == RegionId(20, 13) }
-        val result = RegionalTerrainGenerator.generate(world, bounds, 16_000.0, 250, graph, partition, inventory)
+        val result = RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, bounds, 16_000.0, 250, graph, partition, inventory))
         val lakeId = "114"
         val footprint = result.refinedLakeFootprints.getValue(lakeId)
         val surface = result.lakeShorelines.getValue(lakeId).waterSurfaceElevationM
@@ -461,7 +457,7 @@ class RegionalTerrainGeneratorTest {
         val regions = projected.keys.sorted()
         val preliminary = regions.associateWith { id ->
             val bounds = partition.ownership.bounds.single { it.id == id }
-            RegionalTerrainGenerator.generate(world, bounds, 16_000.0, 250, graph, partition, inventory)
+            RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, bounds, 16_000.0, 250, graph, partition, inventory))
         }
 
         fun sample(result: RegionalTerrainResult, values: DoubleArray, x: Double, y: Double): Double {
@@ -498,9 +494,7 @@ class RegionalTerrainGeneratorTest {
         }
 
         val transitRegion = RegionId(12, 16)
-        val result = RegionalTerrainGenerator.generate(world,
-            partition.ownership.bounds.single { it.id == transitRegion }, 16_000.0, 250, graph,
-            partition, inventory, sharedBoundaryElevationByCrossing = constraints[transitRegion].orEmpty())
+        val result = RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, partition.ownership.bounds.single { it.id == transitRegion }, 16_000.0, 250, graph, partition, inventory, sharedBoundaryElevationByCrossing = constraints[transitRegion].orEmpty()))
         val sharedCanonicalIds = projected.values.flatMap { it.ports }.map { it.crossingId }.distinct().sorted()
         assertTrue(sharedCanonicalIds.isNotEmpty())
         println("RG07_SHARED_CANONICAL_IDS=${sharedCanonicalIds.joinToString(",")}")

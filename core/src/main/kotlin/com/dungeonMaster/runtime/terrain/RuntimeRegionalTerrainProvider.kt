@@ -95,11 +95,7 @@ class CachedRegionalTerrainProvider(
         }
         misses++
         val bounds = boundsByRegion[key] ?: throw IllegalArgumentException("Unknown region $key")
-        val result = RegionalTerrainGenerator.generate(
-            world, bounds, regionSizeM, cellSizeM, graph, partition, inventory, regionalConfig,
-            precomputedSpatialContracts = spatialContracts,
-            precomputedGraphIdentity = graphIdentity
-        )
+        val result = RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, bounds, regionSizeM, cellSizeM, graph, partition, inventory, regionalConfig, precomputedSpatialContracts = spatialContracts, precomputedGraphIdentity = graphIdentity))
         generations++
         cache[cacheKey] = result
         if (cache.size > cacheCapacity) {

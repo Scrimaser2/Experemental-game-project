@@ -59,10 +59,7 @@ object TerrainHierarchyPhase3A4aOriginalStageCReplay {
 
             fun generate(order: List<RegionId>, constraints: Map<RegionId, Map<String, Double>> = emptyMap()) =
                 order.associateWith { id ->
-                    RegionalTerrainGenerator.generate(
-                        world, boundsById.getValue(id), 16_000.0, 250, graph, partition, inventory,
-                        regionalConfig, constraints[id].orEmpty()
-                    )
+                    RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, boundsById.getValue(id), 16_000.0, 250, graph, partition, inventory, regionalConfig, constraints[id].orEmpty()))
                 }
 
             fun sample(result: RegionalTerrainResult, values: DoubleArray, x: Double, y: Double): Double {

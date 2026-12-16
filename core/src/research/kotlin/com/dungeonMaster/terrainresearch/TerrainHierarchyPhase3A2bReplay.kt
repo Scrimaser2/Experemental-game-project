@@ -374,11 +374,7 @@ object TerrainHierarchyPhase3A2bReplay {
                     order.forEach { region ->
                         val bounds = partition.ownership.bounds.single { it.id == region }
                         val started = System.nanoTime()
-                        put(region, RegionalTerrainGenerator.generate(world, bounds, 16_000.0, 250, graph, partition, inventory,
-                            config = regionalConfig,
-                            sharedBoundaryElevationByCrossing = constraints[region].orEmpty(),
-                            lakeSpillwayImports = spillwayImportsByRegion[region].orEmpty(),
-                            lakeCascadeTransfers = measuredLakeCascades))
+                        put(region, RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, bounds, 16_000.0, 250, graph, partition, inventory, regionalConfig, constraints[region].orEmpty(), spillwayImportsByRegion[region].orEmpty(), measuredLakeCascades)))
                         generatedRegionInstances++
                         val generationNumber = generationCountByRegion.merge(region, 1, Int::plus)!!
                         phasePerformanceRows.add(listOf(seed, transferId, "regional_terrain_generation",

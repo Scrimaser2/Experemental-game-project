@@ -93,8 +93,7 @@ object TerrainHierarchyPhase3A2 {
             var firstRiverThreshold: Double = world.hydrology.riverThreshold / 10.0
             if (adjacent == null) failures.append("$seed,\"${region.id}\",ADJACENT_PAIR_UNAVAILABLE,no adjacent eligible region,UNSUPPORTED\n")
             val preliminary = chosenRegions.associate { candidate ->
-                candidate.id to RegionalTerrainGenerator.generate(world, candidate, regionSizeM, cellSizeM,
-                    graph, partition, inventory, regionalConfig)
+                candidate.id to RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, candidate, regionSizeM, cellSizeM, graph, partition, inventory, regionalConfig))
             }
             fun sampleForConstraint(result: RegionalTerrainResult, values: DoubleArray, x: Double, y: Double): Double {
                 val gx = ((x - result.bounds.minX) / result.cellSizeM - .5).coerceIn(0.0, result.width - 1.0)
@@ -132,8 +131,7 @@ object TerrainHierarchyPhase3A2 {
             for (chosen in chosenRegions) {
             val started = System.nanoTime()
             val sharedConstraints = sharedByRegion[chosen.id].orEmpty().toMap()
-            val result = RegionalTerrainGenerator.generate(world, chosen, regionSizeM, cellSizeM, graph, partition,
-                inventory, regionalConfig, sharedConstraints)
+            val result = RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, chosen, regionSizeM, cellSizeM, graph, partition, inventory, regionalConfig, sharedConstraints))
             val elapsed = (System.nanoTime() - started) / 1e6
             val contract = partition.contract(chosen.id, graph,
                 DoubleArray(world.size * world.size) { i -> world.fields.height[i / world.size][i % world.size] * 3500.0 },
@@ -350,8 +348,7 @@ object TerrainHierarchyPhase3A2 {
                     at = next
                 }
             }
-            val repeat = RegionalTerrainGenerator.generate(world, chosen, regionSizeM, cellSizeM, graph, partition,
-                inventory, regionalConfig, sharedConstraints)
+            val repeat = RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, chosen, regionSizeM, cellSizeM, graph, partition, inventory, regionalConfig, sharedConstraints))
             val hashA = result.drainage.downstream.contentHashCode().toString() + result.drainage.accumulationM3PerYear.contentHashCode()
             val hashB = repeat.drainage.downstream.contentHashCode().toString() + repeat.drainage.accumulationM3PerYear.contentHashCode()
             determinism.append("$seed,\"${chosen.id}\",$hashA,$hashB,${hashA == hashB}\n")

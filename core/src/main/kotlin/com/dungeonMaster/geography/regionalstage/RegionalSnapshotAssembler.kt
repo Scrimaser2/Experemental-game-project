@@ -64,6 +64,17 @@ internal data class RegionalSnapshotLakes(
     val waterLedger: RegionalResolvedWaterLedger
 )
 
+/** Completed generation bundles consumed by final snapshot assembly. */
+internal data class RegionalSnapshotAssemblyInput(
+    val request: RegionalTerrainGenerationRequest,
+    val prepared: RegionalPreparedRegion,
+    val destinations: RegionalPreparedDestinations,
+    val embedding: RegionalRoutingEmbedding,
+    val feedback: RegionalDrainageFeedback,
+    val evidence: RegionalFlowEvidenceBundle,
+    val qualification: RegionalQualificationOutcome
+)
+
 /** Publishes generated values under the unchanged result contract; performs no physical computation. */
 internal class RegionalSnapshotAssembler {
     fun assemble(
@@ -119,5 +130,75 @@ internal class RegionalSnapshotAssembler {
         lakeSpillwayOutletChildByLake = lakes.spillwayOutletChildByLake,
         lakeSpillwayOutletNodeByLake = lakes.spillwayOutletNodeByLake,
         resolvedWaterLedger = lakes.waterLedger
+    )
+
+    /** Builds the four publication groups from completed generation bundles and delegates to [assemble]. */
+    fun assembleFrom(input: RegionalSnapshotAssemblyInput): RegionalTerrainResult = assemble(
+        buildCore(input), buildFlows(input), buildAdaptive(input), buildLakes(input)
+    )
+
+    private fun buildCore(input: RegionalSnapshotAssemblyInput): RegionalSnapshotCore {
+        val prepared = input.prepared
+        val drainage = input.feedback.drainage
+        return RegionalSnapshotCore(
+            input.qualification.status, input.request.bounds, input.request.cellSizeM,
+            prepared.width, prepared.height, prepared.parentElevationM, prepared.originalElevationM,
+            drainage.conditionedElevationM, prepared.sources.precipitationM3PerYear,
+            prepared.sources.lossesM3PerYear, input.feedback.routingResult.localRunoff, drainage,
+            input.feedback.routingResult.mandatoryDownstream.size,
+            input.evidence.terminalDiscrepancyM3PerYear,
+            input.request.precomputedGraphIdentity
+                ?: EffectiveHydrologyGraphIdentity.compute(input.request.graph),
+            input.qualification.message
+        )
+    }
+
+    private fun buildFlows(input: RegionalSnapshotAssemblyInput): RegionalSnapshotFlows {
+        val routingResult = input.feedback.routingResult
+        val drainage = input.feedback.drainage
+        val boundary = input.prepared.boundary
+        val childOwnership = input.prepared.childOwnership
+        return RegionalSnapshotFlows(
+            routingResult.inheritedRiverCells,
+            routingResult.expectedByTerminal.keys.associateWith { cell ->
+                drainage.accumulationM3PerYear.getOrElse(cell) { 0.0 }
+            },
+            routingResult.expectedByTerminal.toMap(),
+            childOwnership.regionParentCells.associateWith { childOwnership.parentToChild[it] },
+            routingResult.imported.toMap(),
+            boundary.incomingTransfers.associate { it.id to it.annualVolumeM3 } +
+                boundary.transitSegments.associate { it.fromPortId to it.annualVolumeM3PerYear } +
+                input.destinations.importedByPortM3PerYear,
+            routingResult.expectedTerminalByAnchor.toMap(),
+            routingResult.fixedDownstream.toMap(),
+            routingResult.physicalSourceParentsByChild.indices
+                .filter { routingResult.physicalSourceParentsByChild[it].isNotEmpty() }
+                .associateWith { routingResult.physicalSourceParentsByChild[it].toSet() },
+            input.qualification.regionalPhysicalPorts,
+            input.evidence.actualFlowByPort,
+            input.evidence.expectedFlowByPort,
+            boundary.spatialContract,
+            routingResult.transitPathCells.toSet(),
+            input.request.sharedBoundaryElevationByCrossing.toMap()
+        )
+    }
+
+    private fun buildAdaptive(input: RegionalSnapshotAssemblyInput): RegionalSnapshotAdaptive {
+        val routingResult = input.feedback.routingResult
+        return RegionalSnapshotAdaptive(
+            routingResult.zoneAnchorByChild.copyOf(), routingResult.expectedTerminalByChild.copyOf(),
+            routingResult.adaptivePatches.toList(), routingResult.adaptiveFlowPaths.toList(),
+            routingResult.typedAdaptiveConnectorRoutes.toList()
+        )
+    }
+
+    private fun buildLakes(input: RegionalSnapshotAssemblyInput): RegionalSnapshotLakes = RegionalSnapshotLakes(
+        input.evidence.lakeInflowByTerminalCellM3PerYear, input.evidence.lakeInflowByLakeM3PerYear,
+        input.qualification.regionalLakeGraph, input.prepared.lakeGeometry.footprints,
+        input.evidence.lakeShorelines, input.destinations.logicalDestinationByAnchor,
+        input.destinations.lakeSpillwayOutflowM3PerYear.toMap(),
+        input.destinations.lakeSpillwayOutletChildByLake.toMap(),
+        input.destinations.lakeSpillwayOutletNodeByLake.toMap(),
+        input.evidence.resolvedWaterLedger
     )
 }

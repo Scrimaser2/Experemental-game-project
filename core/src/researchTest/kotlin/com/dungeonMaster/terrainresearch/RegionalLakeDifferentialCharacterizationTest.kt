@@ -37,12 +37,7 @@ class RegionalLakeDifferentialCharacterizationTest {
                 val observations = case.regions.associateWith { region ->
                     val bounds = context.partition.ownership.bounds.single { it.id == region }
                     val precomputed = mode == "shared-contracts"
-                    val result = RegionalTerrainGenerator.generate(
-                        context.world, bounds, 16_000.0, 250, context.graph, context.partition,
-                        context.inventory, regionalConfig,
-                        precomputedSpatialContracts = if (precomputed) context.spatialContracts else null,
-                        precomputedGraphIdentity = if (precomputed) context.graphIdentity else null
-                    )
+                    val result = RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(context.world, bounds, 16_000.0, 250, context.graph, context.partition, context.inventory, regionalConfig, precomputedSpatialContracts = if (precomputed) context.spatialContracts else null, precomputedGraphIdentity = if (precomputed) context.graphIdentity else null))
                     val fingerprint = TerrainHierarchyPhase3A2bReplay.regionalStateFingerprint(
                         result, case.seed, configs, regionalConfig
                     )

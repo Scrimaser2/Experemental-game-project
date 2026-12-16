@@ -58,9 +58,7 @@ class GlobalHydrologyRetainedContractTest {
         partition: RegionalPartitionResult
     ): RegionalTerrainResult {
         val bounds = partition.ownership.bounds.first()
-        return RegionalTerrainGenerator.generate(
-            world, bounds, 16_000.0, 250, graph, partition, inventory
-        )
+        return RegionalTerrainGenerator.generate(RegionalTerrainGenerationRequest(world, bounds, 16_000.0, 250, graph, partition, inventory))
     }
 
     private fun digest(payload: String): String =
