@@ -67,35 +67,76 @@ object TerrainFlowScalingResearch {
         println("FLOW_ONLY scaling experiment completed: $out")
     }
 
-    private fun flatRank(size: Int, height: FloatArray, land: BooleanArray): IntArray {
+    private class FlatRankWorkspace(val size: Int, val height: FloatArray, val land: BooleanArray) {
         val rank = IntArray(height.size) { -1 }; val seen = BooleanArray(height.size); val q = IntArray(height.size)
         val dx = intArrayOf(-1, 0, 1, -1, 1, -1, 0, 1); val dy = intArrayOf(-1, -1, -1, 0, 0, 1, 1, 1)
+        var head = 0; var tail = 0
+    }
+
+    private fun flatRank(size: Int, height: FloatArray, land: BooleanArray): IntArray {
+        val workspace = FlatRankWorkspace(size, height, land)
         for (start in height.indices) {
-            if (!land[start] || seen[start]) continue
-            var head = 0; var tail = 0; val outlets = ArrayList<Int>(); q[tail++] = start; seen[start] = true
-            while (head < tail) {
-                val i = q[head++]; val x = i % size; val y = i / size
-                var outlet = x == 0 || y == 0 || x == size - 1 || y == size - 1
-                for (d in 0..7) {
-                    val nx = x + dx[d]; val ny = y + dy[d]; if (nx !in 0 until size || ny !in 0 until size) continue
-                    val j = ny * size + nx
-                    if (!land[j] || height[j] < height[i]) outlet = true
-                    if (land[j] && !seen[j] && height[j] == height[start]) { seen[j] = true; q[tail++] = j }
-                }
-                if (outlet) outlets += i
+            processComponent(workspace, start)
+        }
+        return workspace.rank
+    }
+
+    private fun processComponent(workspace: FlatRankWorkspace, start: Int) {
+        if (!workspace.land[start] || workspace.seen[start]) return
+        val outlets = collectOutlets(workspace, start)
+        if (outlets.isEmpty()) return
+        assignRanks(workspace, outlets)
+    }
+
+    private fun collectOutlets(workspace: FlatRankWorkspace, start: Int): ArrayList<Int> {
+        val outlets = ArrayList<Int>()
+        workspace.head = 0; workspace.tail = 0
+        workspace.q[workspace.tail++] = start; workspace.seen[start] = true
+        while (workspace.head < workspace.tail) {
+            val i = workspace.q[workspace.head++]; val x = i % workspace.size; val y = i / workspace.size
+            var outlet = isBorderCell(x, y, workspace.size)
+            for (d in 0..7) {
+                val nx = x + workspace.dx[d]; val ny = y + workspace.dy[d]
+                if (nx !in 0 until workspace.size || ny !in 0 until workspace.size) continue
+                val j = ny * workspace.size + nx
+                if (visitOutletNeighbor(workspace, i, j, start)) outlet = true
             }
-            head = 0; tail = 0
-            for (i in outlets) { rank[i] = 0; q[tail++] = i }
-            while (head < tail) {
-                val i = q[head++]; val x = i % size; val y = i / size
-                for (d in 0..7) {
-                    val nx = x + dx[d]; val ny = y + dy[d]; if (nx !in 0 until size || ny !in 0 until size) continue
-                    val j = ny * size + nx
-                    if (land[j] && height[j] == height[i] && rank[j] < 0) { rank[j] = rank[i] + 1; q[tail++] = j }
-                }
+            if (outlet) outlets += i
+        }
+        return outlets
+    }
+
+    private fun visitOutletNeighbor(workspace: FlatRankWorkspace, i: Int, j: Int, start: Int): Boolean {
+        var outlet = false
+        if (!workspace.land[j] || workspace.height[j] < workspace.height[i]) outlet = true
+        if (workspace.land[j] && !workspace.seen[j] && workspace.height[j] == workspace.height[start]) {
+            workspace.seen[j] = true; workspace.q[workspace.tail++] = j
+        }
+        return outlet
+    }
+
+    private fun assignRanks(workspace: FlatRankWorkspace, outlets: ArrayList<Int>) {
+        workspace.head = 0; workspace.tail = 0
+        for (i in outlets) { workspace.rank[i] = 0; workspace.q[workspace.tail++] = i }
+        while (workspace.head < workspace.tail) {
+            val i = workspace.q[workspace.head++]; val x = i % workspace.size; val y = i / workspace.size
+            for (d in 0..7) {
+                val nx = x + workspace.dx[d]; val ny = y + workspace.dy[d]
+                if (nx !in 0 until workspace.size || ny !in 0 until workspace.size) continue
+                val j = ny * workspace.size + nx
+                visitRankNeighbor(workspace, i, j)
             }
         }
-        return rank
+    }
+
+    private fun visitRankNeighbor(workspace: FlatRankWorkspace, i: Int, j: Int) {
+        if (workspace.land[j] && workspace.height[j] == workspace.height[i] && workspace.rank[j] < 0) {
+            workspace.rank[j] = workspace.rank[i] + 1; workspace.q[workspace.tail++] = j
+        }
+    }
+
+    private fun isBorderCell(x: Int, y: Int, size: Int): Boolean {
+        return x == 0 || y == 0 || x == size - 1 || y == size - 1
     }
     private fun allocatedBytes(bean: com.sun.management.ThreadMXBean?, enabled: Boolean) = if (enabled && bean != null) bean.getThreadAllocatedBytes(Thread.currentThread().id) else 0L
     private fun heapMb() = (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / 1048576.0

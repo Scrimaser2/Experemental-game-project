@@ -1,0 +1,12 @@
+relative_path_or_pattern,runner,schema_or_format,deterministic,volatile_fields,comparison_method
+seeds.csv,TerrainResearch,CSV RESULT_SCHEMA=5,all rows/tokens,experiment provenance reported separately,raw bytes (decompressed if gz)
+directions/metrics/summary CSVs,TerrainResearch,CSV,all,-,raw bytes
+*.md reports,TerrainResearch/TerrainResolutionResearch/TerrainPhase2FResearch,Markdown,sections/labels/metrics/rounding,revision/dirty/timing if present,exact text by section schema
+diagnostic PNGs,TerrainResearch/TerrainResolutionResearch/TerrainTopologyAudit/TerrainPhase2FResearch,PNG,pixels/dimensions,-,decoded pixel digest + raw hash
+flow/direction/edge/accumulation/validation CSVs,TerrainFlowResearch,CSV,all tokens/order,-,raw bytes
+performance CSV rows,TerrainFlowPerformanceResearch/TerrainFlowScalingResearch,CSV,columns/grouping/sentinels/structure,timings,structure exact; timings volatile-validated
+transit-replay/failure/validation/lake-*/regional-*/qualification-checkpoints CSVs (+ .gz streamed),TerrainHierarchyPhase3A2bReplay,"CSV/streamed, optional gzip",headers/row order/IDs/statuses/conservation,phase-performance timings,raw + decompressed payload compare
+stitched PNGs,TerrainHierarchyPhase3A2bReplay,PNG,pixels/dimensions/colors,-,pixel digest
+"runtime-evidence.csv.gz, setup-stages.csv, protocol-stages.csv, field-hashes.csv, benchmark-summary.csv, runtime-environment.properties, gc-notifications.csv, research-export-summary.json, phase3a4b-runtime-report.md",Phase3A4bRuntimeBenchmark,CSV/gz/JSON/properties/Markdown,row keys/cardinality/field meanings/field hashes (production),timings/CPU/RSS/GC/JIT/PID/revision/harness hash truthfully reported,structure exact; summary recomputed from raw samples
+terrain_atlas.png/json + previews,TerrainAtlasGenerator,PNG/JSON,pixels/layout/metadata,-,pixel digest + metadata compare
+terrain-before/after/final.png + crops,TerrainAssetDiagnostics,PNG,pixels/dimensions/labels,stage timings (presence/units only),pixel digest

@@ -88,6 +88,22 @@ object DInfinityFlowRouter {
         Dir(1, 1, 7 * PI / 4, kotlin.math.cos(7 * PI / 4), kotlin.math.sin(7 * PI / 4))
     )
 
+    private class RouteWorkspace(
+        val size: Int,
+        val normalizedHeight: FloatArray,
+        val land: BooleanArray,
+        val flatRank: IntArray,
+        val cellSizeMeters: Double,
+        val elevationRangeMeters: Double
+    ) {
+        var bestSlope = 0.0
+        var bestA = -1
+        var bestB = -1
+        var bestWa = 0.0
+        var bestWb = 0.0
+        var bestAngle = 0.0
+    }
+
     /** Builds at most two receiver edges per cell; sea cells are excluded as sources. */
     fun route(
         size: Int, normalizedHeight: FloatArray, land: BooleanArray, flatRank: IntArray,
@@ -96,101 +112,141 @@ object DInfinityFlowRouter {
         require(size >= 3 && normalizedHeight.size == size * size && land.size == size * size && flatRank.size == size * size)
         require(cellSizeMeters > 0 && elevationRangeMeters > 0)
         val out = ArrayList<FractionalFlow>(size * size)
+        val workspace = RouteWorkspace(size, normalizedHeight, land, flatRank, cellSizeMeters, elevationRangeMeters)
         for (i in 0 until size * size) {
-            if (!land[i]) { out += terminal(i, FractionalFlow.Terminal.MAP_EXIT); continue }
-            val x = i % size; val y = i / size
-            if (x == 0 || y == 0 || x == size - 1 || y == size - 1) {
-                out += terminal(i, FractionalFlow.Terminal.MAP_EXIT); continue
-            }
-            val z0 = normalizedHeight[i].toDouble() * elevationRangeMeters
-            var bestSlope = 0.0
-            var bestA = -1; var bestB = -1; var bestWa = 0.0; var bestWb = 0.0; var bestAngle = 0.0
-            // Eight triangular facets, each bounded by adjacent D8 rays.
-            for (k in dirs.indices) {
-                val a = dirs[k]; val b = dirs[(k + 1) % dirs.size]
-                val ia = (y + a.dy) * size + x + a.dx
-                val ib = (y + b.dy) * size + x + b.dx
-                val ax = a.dx * cellSizeMeters; val ay = -a.dy * cellSizeMeters
-                val bx = b.dx * cellSizeMeters; val by = -b.dy * cellSizeMeters
-                val za = normalizedHeight[ia].toDouble() * elevationRangeMeters - z0
-                val zb = normalizedHeight[ib].toDouble() * elevationRangeMeters - z0
-                val det = ax * by - ay * bx
-                if (kotlin.math.abs(det) < 1e-9) continue
-                val gx = (za * by - ay * zb) / det
-                val gy = (ax * zb - za * bx) / det
-                val angle = normalize(atan2(-gy, -gx))
-                val sectorStart = a.angle
-                val relative = normalize(angle - sectorStart)
-                val facetWidth = PI / 4.0
-                val facetAngle = relative.coerceIn(0.0, facetWidth)
-                val vx = cos(sectorStart + facetAngle); val vy = kotlin.math.sin(sectorStart + facetAngle)
-                val slope = max(0.0, -(gx * vx + gy * vy))
-                val usedAngle = normalize(sectorStart + facetAngle)
-                var candidateAngle = usedAngle
-                var candidateSlope = slope
-                // Preserve the original strict comparison/tie behavior: only consider the
-                // interior direction when it can already beat the best facet. Otherwise
-                // evaluate the two valid boundary rays, as the reference implementation did.
-                val interiorWins = relative <= facetWidth && slope > bestSlope
-                if (!interiorWins) {
-                    // Tarboton facet boundary candidates: steepest allowable downslope ray.
-                    val sa = max(0.0, -(gx * a.cos + gy * a.sin))
-                    val sb = max(0.0, -(gx * b.cos + gy * b.sin))
-                    if (sa >= sb) { candidateAngle = a.angle; candidateSlope = sa }
-                    else { candidateAngle = b.angle; candidateSlope = sb }
-                }
-                if (candidateSlope > bestSlope) {
-                    bestSlope = candidateSlope
-                    bestAngle = normalize(candidateAngle)
-                    if (!interiorWins) {
-                        val boundary = if (candidateAngle == b.angle) b else a
-                        bestA = (y + boundary.dy) * size + x + boundary.dx; bestB = -1; bestWa = 1.0; bestWb = 0.0
-                    } else {
-                        val t = (normalize(candidateAngle - sectorStart) / facetWidth).coerceIn(0.0, 1.0)
-                        val wa = 1.0 - t
-                        if (wa <= 1e-12) {
-                            bestA = (y + b.dy) * size + x + b.dx; bestB = -1; bestWa = 1.0; bestWb = 0.0
-                        } else if (1.0 - wa <= 1e-12) {
-                            bestA = (y + a.dy) * size + x + a.dx; bestB = -1; bestWa = 1.0; bestWb = 0.0
-                        } else {
-                            bestA = (y + a.dy) * size + x + a.dx
-                            bestB = (y + b.dy) * size + x + b.dx
-                            bestWa = wa; bestWb = 1.0 - wa
-                        }
-                    }
-                }
-            }
-            if (bestA >= 0 && bestSlope > 1e-12) out += FractionalFlow(i, bestA, if (bestB >= 0) bestB else null, bestWa, bestWb, bestAngle, bestSlope)
-            else {
-                // Deterministic flat routing only follows the supplied Priority-Flood rank.
-                var lowerCell = -1; var lowerRank = Int.MAX_VALUE
-                for (d in dirs) {
-                    val nx = x + d.dx; val ny = y + d.dy
-                    if (nx !in 0 until size || ny !in 0 until size) continue
-                    val j = ny * size + nx
-                    if (land[j] && normalizedHeight[j] == normalizedHeight[i] && flatRank[j] < flatRank[i] && flatRank[j] < lowerRank) {
-                        lowerCell = j; lowerRank = flatRank[j]
-                    }
-                }
-                out += if (lowerCell >= 0) FractionalFlow(i, lowerCell, null, 1.0, 0.0, null, 0.0)
-                else if (dirs.any { d -> !land[(y + d.dy) * size + x + d.dx] }) terminal(i, FractionalFlow.Terminal.MAP_EXIT)
-                else terminal(i, FractionalFlow.Terminal.CLOSED_SINK)
-            }
+            out += routeCell(workspace, i)
         }
         return FractionalFlowGraph(size, out)
+    }
+
+    private fun routeCell(workspace: RouteWorkspace, i: Int): FractionalFlow {
+        if (!workspace.land[i]) return terminal(i, FractionalFlow.Terminal.MAP_EXIT)
+        val x = i % workspace.size; val y = i / workspace.size
+        if (isBorderCell(x, y, workspace.size)) return terminal(i, FractionalFlow.Terminal.MAP_EXIT)
+        val z0 = workspace.normalizedHeight[i].toDouble() * workspace.elevationRangeMeters
+        evaluateFacets(workspace, i, x, y, z0)
+        if (workspace.bestA >= 0 && workspace.bestSlope > 1e-12) {
+            val receiverB = if (workspace.bestB >= 0) workspace.bestB else null
+            return FractionalFlow(i, workspace.bestA, receiverB, workspace.bestWa, workspace.bestWb, workspace.bestAngle, workspace.bestSlope)
+        }
+        return flatFlow(workspace, i, x, y)
+    }
+
+    private fun evaluateFacets(workspace: RouteWorkspace, i: Int, x: Int, y: Int, z0: Double) {
+        workspace.bestSlope = 0.0
+        workspace.bestA = -1; workspace.bestB = -1
+        workspace.bestWa = 0.0; workspace.bestWb = 0.0; workspace.bestAngle = 0.0
+        // Eight triangular facets, each bounded by adjacent D8 rays.
+        for (k in dirs.indices) {
+            evaluateFacet(workspace, i, x, y, z0, k)
+        }
+    }
+
+    private fun evaluateFacet(workspace: RouteWorkspace, i: Int, x: Int, y: Int, z0: Double, k: Int) {
+        val a = dirs[k]; val b = dirs[(k + 1) % dirs.size]
+        val ia = (y + a.dy) * workspace.size + x + a.dx
+        val ib = (y + b.dy) * workspace.size + x + b.dx
+        val ax = a.dx * workspace.cellSizeMeters; val ay = -a.dy * workspace.cellSizeMeters
+        val bx = b.dx * workspace.cellSizeMeters; val by = -b.dy * workspace.cellSizeMeters
+        val za = workspace.normalizedHeight[ia].toDouble() * workspace.elevationRangeMeters - z0
+        val zb = workspace.normalizedHeight[ib].toDouble() * workspace.elevationRangeMeters - z0
+        val det = ax * by - ay * bx
+        if (kotlin.math.abs(det) < 1e-9) return
+        val gx = (za * by - ay * zb) / det
+        val gy = (ax * zb - za * bx) / det
+        val angle = normalize(atan2(-gy, -gx))
+        val sectorStart = a.angle
+        val relative = normalize(angle - sectorStart)
+        val facetWidth = PI / 4.0
+        val facetAngle = relative.coerceIn(0.0, facetWidth)
+        val vx = cos(sectorStart + facetAngle); val vy = kotlin.math.sin(sectorStart + facetAngle)
+        val slope = max(0.0, -(gx * vx + gy * vy))
+        val usedAngle = normalize(sectorStart + facetAngle)
+        var candidateAngle = usedAngle
+        var candidateSlope = slope
+        // Preserve the original strict comparison/tie behavior: only consider the
+        // interior direction when it can already beat the best facet. Otherwise
+        // evaluate the two valid boundary rays, as the reference implementation did.
+        val interiorWins = relative <= facetWidth && slope > workspace.bestSlope
+        if (!interiorWins) {
+            // Tarboton facet boundary candidates: steepest allowable downslope ray.
+            val sa = max(0.0, -(gx * a.cos + gy * a.sin))
+            val sb = max(0.0, -(gx * b.cos + gy * b.sin))
+            if (sa >= sb) { candidateAngle = a.angle; candidateSlope = sa }
+            else { candidateAngle = b.angle; candidateSlope = sb }
+        }
+        if (candidateSlope > workspace.bestSlope) {
+            workspace.bestSlope = candidateSlope
+            workspace.bestAngle = normalize(candidateAngle)
+            if (!interiorWins) {
+                applyBoundaryCandidate(workspace, x, y, a, b, candidateAngle)
+            } else {
+                applyInteriorCandidate(workspace, x, y, a, b, candidateAngle, sectorStart)
+            }
+        }
+    }
+
+    private fun applyBoundaryCandidate(workspace: RouteWorkspace, x: Int, y: Int, a: Dir, b: Dir, candidateAngle: Double) {
+        val boundary = if (candidateAngle == b.angle) b else a
+        workspace.bestA = (y + boundary.dy) * workspace.size + x + boundary.dx
+        workspace.bestB = -1; workspace.bestWa = 1.0; workspace.bestWb = 0.0
+    }
+
+    private fun applyInteriorCandidate(
+        workspace: RouteWorkspace, x: Int, y: Int, a: Dir, b: Dir, candidateAngle: Double, sectorStart: Double
+    ) {
+        val facetWidth = PI / 4.0
+        val t = (normalize(candidateAngle - sectorStart) / facetWidth).coerceIn(0.0, 1.0)
+        val wa = 1.0 - t
+        if (wa <= 1e-12) {
+            workspace.bestA = (y + b.dy) * workspace.size + x + b.dx; workspace.bestB = -1; workspace.bestWa = 1.0; workspace.bestWb = 0.0
+        } else if (1.0 - wa <= 1e-12) {
+            workspace.bestA = (y + a.dy) * workspace.size + x + a.dx; workspace.bestB = -1; workspace.bestWa = 1.0; workspace.bestWb = 0.0
+        } else {
+            workspace.bestA = (y + a.dy) * workspace.size + x + a.dx
+            workspace.bestB = (y + b.dy) * workspace.size + x + b.dx
+            workspace.bestWa = wa; workspace.bestWb = 1.0 - wa
+        }
+    }
+
+    private fun flatFlow(workspace: RouteWorkspace, i: Int, x: Int, y: Int): FractionalFlow {
+        // Deterministic flat routing only follows the supplied Priority-Flood rank.
+        var lowerCell = -1; var lowerRank = Int.MAX_VALUE
+        for (d in dirs) {
+            val nx = x + d.dx; val ny = y + d.dy
+            if (nx !in 0 until workspace.size || ny !in 0 until workspace.size) continue
+            val j = ny * workspace.size + nx
+            if (isLowerFlatNeighbor(workspace, i, j, lowerRank)) {
+                lowerCell = j; lowerRank = workspace.flatRank[j]
+            }
+        }
+        if (lowerCell >= 0) return FractionalFlow(i, lowerCell, null, 1.0, 0.0, null, 0.0)
+        if (hasNonLandNeighbor(workspace, x, y)) return terminal(i, FractionalFlow.Terminal.MAP_EXIT)
+        return terminal(i, FractionalFlow.Terminal.CLOSED_SINK)
+    }
+
+    private fun isLowerFlatNeighbor(workspace: RouteWorkspace, i: Int, j: Int, lowerRank: Int): Boolean {
+        return workspace.land[j] && workspace.normalizedHeight[j] == workspace.normalizedHeight[i] &&
+            workspace.flatRank[j] < workspace.flatRank[i] && workspace.flatRank[j] < lowerRank
+    }
+
+    private fun hasNonLandNeighbor(workspace: RouteWorkspace, x: Int, y: Int): Boolean {
+        return dirs.any { d -> !workspace.land[(y + d.dy) * workspace.size + x + d.dx] }
+    }
+
+    private fun isBorderCell(x: Int, y: Int, size: Int): Boolean {
+        return x == 0 || y == 0 || x == size - 1 || y == size - 1
     }
 
     /** Routes runoff through the graph using Kahn's algorithm and fails with cycle diagnostics. */
     fun accumulate(graph: FractionalFlowGraph, localRunoffM3PerYear: DoubleArray): FractionalAccumulation {
         val n = graph.size * graph.size
         require(localRunoffM3PerYear.size == n && localRunoffM3PerYear.all { it.isFinite() && it >= 0.0 })
-        val indegree = IntArray(n); val outgoing = graph.byCell
-        for (f in graph.flows) {
-            val a = f.receiverA; if (a != null) indegree[a]++
-            val b = f.receiverB; if (b != null) indegree[b]++
-        }
-        val q = java.util.ArrayDeque<Int>(); for (i in 0 until n) if (outgoing[i] != null && indegree[i] == 0) q.add(i)
-        val accum = localRunoffM3PerYear.copyOf(); val order = IntArray(graph.flows.size); var count = 0; var outlet = 0.0; var closedSink = 0.0
+        val indegree = computeIndegrees(graph, n)
+        val outgoing = graph.byCell
+        val q = initialQueue(graph, indegree)
+        val accum = localRunoffM3PerYear.copyOf()
+        val order = IntArray(graph.flows.size); var count = 0; var outlet = 0.0; var closedSink = 0.0
         while (q.isNotEmpty()) {
             val i = q.removeFirst(); order[count++] = i; val f = outgoing[i] ?: continue
             val amount = accum[i]
@@ -198,24 +254,45 @@ object DInfinityFlowRouter {
                 if (f.terminal == FractionalFlow.Terminal.MAP_EXIT) outlet += amount else closedSink += amount
                 continue
             }
-            val receiverA = f.receiverA
-            if (receiverA != null && f.weightA > 0.0) {
-                accum[receiverA] += amount * f.weightA
-                if (--indegree[receiverA] == 0) q.add(receiverA)
-            }
-            val receiverB = f.receiverB
-            if (receiverB != null && f.weightB > 0.0) {
-                accum[receiverB] += amount * f.weightB
-                if (--indegree[receiverB] == 0) q.add(receiverB)
-            }
+            propagateTo(f.receiverA, f.weightA, amount, accum, indegree, q)
+            propagateTo(f.receiverB, f.weightB, amount, accum, indegree, q)
         }
+        failOnCycle(graph, indegree, count)
+        val input = localRunoffM3PerYear.sum()
+        return FractionalAccumulation(accum, order, outlet,
+            FlowBalance(input, outlet, closedSink, input - outlet - closedSink))
+    }
+
+    private fun computeIndegrees(graph: FractionalFlowGraph, n: Int): IntArray {
+        val indegree = IntArray(n)
+        for (f in graph.flows) {
+            val a = f.receiverA; if (a != null) indegree[a]++
+            val b = f.receiverB; if (b != null) indegree[b]++
+        }
+        return indegree
+    }
+
+    private fun initialQueue(graph: FractionalFlowGraph, indegree: IntArray): java.util.ArrayDeque<Int> {
+        val q = java.util.ArrayDeque<Int>()
+        val outgoing = graph.byCell
+        for (i in 0 until graph.size * graph.size) if (outgoing[i] != null && indegree[i] == 0) q.add(i)
+        return q
+    }
+
+    private fun propagateTo(
+        receiver: Int?, weight: Double, amount: Double, accum: DoubleArray, indegree: IntArray, q: java.util.ArrayDeque<Int>
+    ) {
+        if (receiver != null && weight > 0.0) {
+            accum[receiver] += amount * weight
+            if (--indegree[receiver] == 0) q.add(receiver)
+        }
+    }
+
+    private fun failOnCycle(graph: FractionalFlowGraph, indegree: IntArray, count: Int) {
         if (count != graph.flows.size) {
             val cycleCells = graph.flows.map { it.fromCell }.filter { indegree[it] > 0 }.take(32)
             error("D-infinity flow graph contains a cycle; cells=$cycleCells")
         }
-        val input = localRunoffM3PerYear.sum()
-        return FractionalAccumulation(accum, order, outlet,
-            FlowBalance(input, outlet, closedSink, input - outlet - closedSink))
     }
 
     private fun split(i: Int, size: Int, x: Int, y: Int, a: Dir, b: Dir, angle: Double, slope: Double): FractionalFlow? {

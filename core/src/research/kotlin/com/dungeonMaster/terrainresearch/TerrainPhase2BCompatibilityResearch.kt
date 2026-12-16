@@ -77,21 +77,30 @@ object TerrainPhase2BCompatibilityResearch {
         val oldById = old.associateBy { it[3] }
         check(byId.keys == oldById.keys) { "$category ID set changed for seed=$seed" }
         for ((id, oldRow) in oldById) {
-            val newRow = byId.getValue(id)
-            for (column in columns) {
-                val index = columns.indexOf(column)
-                val idField = when (category) { "basins" -> "basin_id"; "depressions" -> "depression_id"; else -> "lake_id" }
-                val oldValue = if (column == idField)
-                    id.toDouble()
-                    else if (column == "endorheic") if (oldRow[3 + index] == "true") 1.0 else 0.0
-                    else oldRow[3 + index].toDouble()
-                val newValue = when {
-                    column == "endorheic" -> if (newRow[columns.indexOf(column)] == "true") 1.0 else 0.0
-                    else -> newRow[columns.indexOf(column)].toDouble()
-                }
-                checkValue(checks, seed, category, id, column, oldValue, newValue)
-            }
+            compareRow(checks, seed, category, id, oldRow, byId.getValue(id), columns)
         }
+    }
+    private fun compareRow(checks: MutableList<Check>, seed: Long, category: String, id: String, oldRow: List<String>, newRow: List<String>, columns: List<String>) {
+        for (column in columns) {
+            compareCell(checks, seed, category, id, oldRow, newRow, columns, column)
+        }
+    }
+    private fun compareCell(checks: MutableList<Check>, seed: Long, category: String, id: String, oldRow: List<String>, newRow: List<String>, columns: List<String>, column: String) {
+        val index = columns.indexOf(column)
+        val oldValue = oldValue(column, idFieldFor(category), id, index, oldRow)
+        val newValue = newValue(column, columns, newRow)
+        checkValue(checks, seed, category, id, column, oldValue, newValue)
+    }
+    private fun idFieldFor(category: String): String =
+        when (category) { "basins" -> "basin_id"; "depressions" -> "depression_id"; else -> "lake_id" }
+    private fun oldValue(column: String, idField: String, id: String, index: Int, oldRow: List<String>): Double {
+        if (column == idField) return id.toDouble()
+        if (column == "endorheic") return if (oldRow[3 + index] == "true") 1.0 else 0.0
+        return oldRow[3 + index].toDouble()
+    }
+    private fun newValue(column: String, columns: List<String>, newRow: List<String>): Double = when {
+        column == "endorheic" -> if (newRow[columns.indexOf(column)] == "true") 1.0 else 0.0
+        else -> newRow[columns.indexOf(column)].toDouble()
     }
     private fun compareSingle(checks: MutableList<Check>, seed: Long, category: String, old: List<String>, columns: List<String>, current: List<String>, start: Int) {
         columns.forEachIndexed { i, field -> checkValue(checks, seed, category, "", field, old[start + i].toDouble(), current[i].toDouble()) }
