@@ -1,0 +1,721 @@
+{
+  "detekt_main_final": 0,
+  "detekt_unique_residual": 192,
+  "files": [
+    {
+      "path": "acceptance-matrix.md",
+      "sha256": "fac39ede57ef45fd0ff080867a1d83ee32fb1eeb94773efdab975c8e7810011b",
+      "size": 4042
+    },
+    {
+      "path": "api-signature-migration-ledger.md",
+      "sha256": "089cd520af06cad386618be9acc03fe6309f4154afd4d20af0d5f115c37780c6",
+      "size": 7037
+    },
+    {
+      "path": "architecture-dependency-before-after.md",
+      "sha256": "1c582b7b2188b597020f7d5dcf60a5a9978a909b2809c9fdd231411d5ed9268f",
+      "size": 2551
+    },
+    {
+      "path": "architecture-negative-fixtures.md",
+      "sha256": "ae10ae547dde8be825c790cdf9fcf8884b3ac83ea7dd23db30578464f27eb1c8",
+      "size": 3345
+    },
+    {
+      "path": "architecture-qualification-matrix.md",
+      "sha256": "850ddf77261e8fa6298ee30ebfe8203623e5a4117ed8573ce663fde19f3907bf",
+      "size": 3530
+    },
+    {
+      "path": "architecture-scope-and-provenance-inventory.md",
+      "sha256": "50ac61aed46a2da5d6116bd284cf8d234b66d46aa0baca0a2e7d445dc2584ac7",
+      "size": 2390
+    },
+    {
+      "path": "audit-52-remediation.md",
+      "sha256": "b2c1325b81fba2712117d9e00737402233af367fe5f0d86da02286860103558d",
+      "size": 12295
+    },
+    {
+      "path": "baseline-revisions.md",
+      "sha256": "094f76312feb3125753e321b6d594d2268542eb979a854791f86947633144313",
+      "size": 3234
+    },
+    {
+      "path": "clean-standalone-gate-verification.md",
+      "sha256": "c6da7ad4093b34a378853627b40cbd9d6a95cf1dfa7254de13f67f950e719d3f",
+      "size": 1688
+    },
+    {
+      "path": "complete-test-suite-inventory.md",
+      "sha256": "182287e1774c89d80e08307aaf934e0af1020829c4d6969a72041208297d3c8e",
+      "size": 1834
+    },
+    {
+      "path": "deterministic-kernel-boundaries.md",
+      "sha256": "2644ce78d6cfd836f940f82ac3d2de461668973153c9737c913ad949d499e125",
+      "size": 2183
+    },
+    {
+      "path": "final-report.md",
+      "sha256": "6862ec3004881edf1660a355f8be11ebc094b39eaa2d055472493cca36db712e",
+      "size": 4644
+    },
+    {
+      "path": "finding-ledger.csv",
+      "sha256": "180d796ff2ccabfeb356857019824189432e4283b6f04e38ee74e386e5cb1389",
+      "size": 30784
+    },
+    {
+      "path": "global-differential-characterization.md",
+      "sha256": "46f5d9a9e708f6beb52005fd5db2021b7e0ed7a44aa217de3f68fee101deb733",
+      "size": 1017
+    },
+    {
+      "path": "headless-runtime-verification.md",
+      "sha256": "8e535f922b6d7acd72244249c2cac0ac607128c7fbfd4b69c605b4a6d8e69c13",
+      "size": 1084
+    },
+    {
+      "path": "internal-package-api-boundaries.md",
+      "sha256": "a6f30acc0c43c28bc8cd96a888db6bf815bfd10369d9a335cc177ffb43296e4c",
+      "size": 2096
+    },
+    {
+      "path": "legacy-flow-cross-revision.md",
+      "sha256": "5bf7c6cd8d2b8ac6afeaedc1c4bca05f20e37abe417eadec1684b2171ecc3c4c",
+      "size": 1985
+    },
+    {
+      "path": "mutable-global-and-instrumentation-policy.md",
+      "sha256": "d9ddb82cd06a2dbf878897824e782948d4b35d6b8d0ff9559e4ed20b6d7c5e8c",
+      "size": 3196
+    },
+    {
+      "path": "numerical-contract-characterization.md",
+      "sha256": "d52736a2cc64d37b01ff560b7cece61ef44491b73b5a5ddfc385319570741b54",
+      "size": 3040
+    },
+    {
+      "path": "ownership-and-publication-verification.md",
+      "sha256": "5518ae5eea12d3aef8bdabcd91d4ca6cc337eb196ccc7a7b7db40d982ffcf25a",
+      "size": 3045
+    },
+    {
+      "path": "performance-observations.md",
+      "sha256": "3419835ee0c47b7b00da7c3d5314803eb0f82b925a36c791dda6feebf70d9259",
+      "size": 1976
+    },
+    {
+      "path": "production-test-helper-isolation.md",
+      "sha256": "f7e36dfffe2dba087cf959d534c9f2ebbe51b7207b74f4aae6a7b44df950f709",
+      "size": 1906
+    },
+    {
+      "path": "raw/a0/architecture-check.log",
+      "sha256": "b3dd6b4c5214338a4ed944b99285659e33ee00452dd8eda98c39b97006cd0221",
+      "size": 19680
+    },
+    {
+      "path": "raw/a0/production-violations.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3
+    },
+    {
+      "path": "raw/baseline/detekt/android-detekt.xml",
+      "sha256": "f491e274f0d208f81c3edbc7c1097c30db590a3822fcf579468ac814d9ccc62b",
+      "size": 79
+    },
+    {
+      "path": "raw/baseline/detekt/core-detekt.xml",
+      "sha256": "0453eca86b4f2f9acc93b9eddafb1037de44862d34fb7fed1930b72f90a36316",
+      "size": 58783
+    },
+    {
+      "path": "raw/baseline/detekt/core-detektMain.xml",
+      "sha256": "c350cb7e9b588ba3c9714abb661b33072b323414566ff638d996a0ed796c8310",
+      "size": 26507
+    },
+    {
+      "path": "raw/baseline/detekt/core-detektResearch.xml",
+      "sha256": "2ef257e9bdf0d6b76475f28106ed29b5f88641806ed23c1db68c097a2ff3ce23",
+      "size": 41692
+    },
+    {
+      "path": "raw/baseline/detekt/lwjgl3-detekt.xml",
+      "sha256": "f491e274f0d208f81c3edbc7c1097c30db590a3822fcf579468ac814d9ccc62b",
+      "size": 79
+    },
+    {
+      "path": "raw/baseline/detekt/rendering-detekt.xml",
+      "sha256": "a3e41f45bf51d72104b2e73edbb30361ba396f0227a01b6344d2dd249d84c983",
+      "size": 2020
+    },
+    {
+      "path": "raw/baseline/detekt/research-detekt.xml",
+      "sha256": "bb386350ce8a770e9cff59126d305e5985bb6556357f9d7037ee1eda1282705b",
+      "size": 4424
+    },
+    {
+      "path": "raw/baseline/global.txt",
+      "sha256": "3f66bda915e8df6a8b4b0d8ae16c4b3827c1a8163596eaf0af0e02d86ad2bf41",
+      "size": 2649
+    },
+    {
+      "path": "raw/baseline/regional.txt",
+      "sha256": "0305a74f99a806a19fcad621a798c85533a89cc7344e00d402cef3059c0c88af",
+      "size": 53891
+    },
+    {
+      "path": "raw/checkpoint-b/baseline-detektMain.xml",
+      "sha256": "c350cb7e9b588ba3c9714abb661b33072b323414566ff638d996a0ed796c8310",
+      "size": 26507
+    },
+    {
+      "path": "raw/checkpoint-b/detekt-main-69.xml",
+      "sha256": "d48098ebdaca0c494011856448c420ac453b959d9dbc4a4d164be776c49e734d",
+      "size": 20920
+    },
+    {
+      "path": "raw/checkpoint-b/legacy/legacy-candidate-observations.txt.xz",
+      "sha256": "c7dc587159fcb000b402e6a6f9ca46cefb728ad38812f1fee95d664f8f43a14f",
+      "size": 3292592
+    },
+    {
+      "path": "raw/checkpoint-b/legacy/provenance.txt",
+      "sha256": "9e627cc1f2c4c2ce4595c6cd30275f606fe619204c458707f0617b1ced776bd7",
+      "size": 578
+    },
+    {
+      "path": "raw/checkpoint-c/detekt-main-61.xml",
+      "sha256": "57f472ecbba8e8ade35375eb638737ecb7f5ae4d7bb06d3a0e06744c22120f11",
+      "size": 18683
+    },
+    {
+      "path": "raw/checkpoint-e/detekt-main-24.xml",
+      "sha256": "bfa087751102a573d7e196e55e8a70c3941a09cf95cb98cac7151abf7233eb16",
+      "size": 7430
+    },
+    {
+      "path": "raw/checkpoint-f/detekt-main-5.xml",
+      "sha256": "69ca8a7294829a46397fcca30a7bc196cec59f5fcb51405046ce70436b0f0b4a",
+      "size": 1804
+    },
+    {
+      "path": "raw/checkpoint-g/detekt-main-0.xml",
+      "sha256": "f491e274f0d208f81c3edbc7c1097c30db590a3822fcf579468ac814d9ccc62b",
+      "size": 79
+    },
+    {
+      "path": "raw/final/architecture/binary-identity-provenance.tsv",
+      "sha256": "a12625d7ee77260503bd90aae10d6b50be9d38f72df3b9fedb3b9c0d5941f069",
+      "size": 300022
+    },
+    {
+      "path": "raw/final/architecture/effective-internal-policy.json",
+      "sha256": "9b174e0b7b8622b1f59bdb8d2b509f0d9d891438f7694e9e3466fa59687c5e34",
+      "size": 23465
+    },
+    {
+      "path": "raw/final/architecture/forbidden-test-classes.txt",
+      "sha256": "bb029add1bb77d24d8e6527e0ed8610165d4cafd6ce1b4f8c22190905b509fd6",
+      "size": 10450
+    },
+    {
+      "path": "raw/final/architecture/internal-inventory.json",
+      "sha256": "1c79809e51224c827bd68de525c445e59a1e53c898266f82d1cfd959eb252116",
+      "size": 19840
+    },
+    {
+      "path": "raw/final/architecture/package-graph.json",
+      "sha256": "88479513246f9a54e762107f634063fe2579fbe077016b13c2436f45aac82242",
+      "size": 182592
+    },
+    {
+      "path": "raw/final/architecture/production-violations.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3
+    },
+    {
+      "path": "raw/final/architecture-gates.log",
+      "sha256": "2c0ac8318428c2991f770ba446ee95feee3f1ff3a16627cb50c4ef882945f60f",
+      "size": 19963
+    },
+    {
+      "path": "raw/final/benchmark-unit-tests.log",
+      "sha256": "96d2ef1271e04773a795f8642a241261fca16fe8799163b0c9fdc1cb13a63d4c",
+      "size": 4553
+    },
+    {
+      "path": "raw/final/clean-standalone-arch012.log",
+      "sha256": "8f0f6c9513ed692b519ed14f8eda7420a52186c7f9970d1e9af982a7b7a30bef",
+      "size": 3180
+    },
+    {
+      "path": "raw/final/detekt/android-detekt.xml",
+      "sha256": "f491e274f0d208f81c3edbc7c1097c30db590a3822fcf579468ac814d9ccc62b",
+      "size": 79
+    },
+    {
+      "path": "raw/final/detekt/core-detekt.sarif",
+      "sha256": "169d093ef7f55ae6ece9d12adb4a9094fc79a687dc440361774228e53c2f1544",
+      "size": 262847
+    },
+    {
+      "path": "raw/final/detekt/core-detekt.xml",
+      "sha256": "bea80b45efc42224dc3d80f08b857b12e5dfa9ca3838b32c8e12da6423927368",
+      "size": 37650
+    },
+    {
+      "path": "raw/final/detekt/core-detektMain.xml",
+      "sha256": "f491e274f0d208f81c3edbc7c1097c30db590a3822fcf579468ac814d9ccc62b",
+      "size": 79
+    },
+    {
+      "path": "raw/final/detekt/core-detektResearch.xml",
+      "sha256": "8c4a48794888d02ab694946cd41f25bf036b19fe04a8731844081d82fbb2f1dd",
+      "size": 41692
+    },
+    {
+      "path": "raw/final/detekt/lwjgl3-detekt.xml",
+      "sha256": "f491e274f0d208f81c3edbc7c1097c30db590a3822fcf579468ac814d9ccc62b",
+      "size": 79
+    },
+    {
+      "path": "raw/final/detekt/rendering-detekt.xml",
+      "sha256": "a3e41f45bf51d72104b2e73edbb30361ba396f0227a01b6344d2dd249d84c983",
+      "size": 2020
+    },
+    {
+      "path": "raw/final/detekt/research-detekt.xml",
+      "sha256": "bb386350ce8a770e9cff59126d305e5985bb6556357f9d7037ee1eda1282705b",
+      "size": 4424
+    },
+    {
+      "path": "raw/final/detekt-all.log",
+      "sha256": "5f167bb8d86d0775cc0def76cb0fdcce4b23c84946bfada20787dd24e6f5ec59",
+      "size": 99297
+    },
+    {
+      "path": "raw/final/functional-suites.log",
+      "sha256": "2a3a810d659a94b184bbb856cb8bdf1c924973e55a1512a22c1d61f2878c4339",
+      "size": 257
+    },
+    {
+      "path": "raw/final/global-differential.txt",
+      "sha256": "3f66bda915e8df6a8b4b0d8ae16c4b3827c1a8163596eaf0af0e02d86ad2bf41",
+      "size": 2649
+    },
+    {
+      "path": "raw/final/junit/core-researchTest/TEST-com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest.xml",
+      "sha256": "728edc836f260198202547c1a08e5decf5e01f9a7904b6d03a1506ba9ea5e9af",
+      "size": 2552
+    },
+    {
+      "path": "raw/final/junit/core-researchTest/TEST-com.dungeonMaster.terrainresearch.HydrologyStateDifferentialCharacterizationTest.xml",
+      "sha256": "b856a74a2ecf1df21bcd2d843d9b4bfda8fc8dcb42b2314c204ae94ff72f8473",
+      "size": 3220
+    },
+    {
+      "path": "raw/final/junit/core-researchTest/TEST-com.dungeonMaster.terrainresearch.RegionalLakeContractTest.xml",
+      "sha256": "96b4b53895e69fadcf1e43fbd7716aab6d10bb324f15ba402036f866fece746e",
+      "size": 9805
+    },
+    {
+      "path": "raw/final/junit/core-researchTest/TEST-com.dungeonMaster.terrainresearch.RegionalLakeDifferentialCharacterizationTest.xml",
+      "sha256": "894551c67eea1a2ae1c92029139f45f39134ef3c27e9bf9dab37c8366b80ec99",
+      "size": 54477
+    },
+    {
+      "path": "raw/final/junit/core-researchTest/TEST-com.dungeonMaster.terrainresearch.ResearchArtifactExportTest.xml",
+      "sha256": "d28e2741d39272a86feb59d77c7685c2f3a17bc133bea8d4f6bae07349197ce9",
+      "size": 726
+    },
+    {
+      "path": "raw/final/junit/core-researchTest/TEST-com.dungeonMaster.terrainresearch.TerrainNoiseResearchTest.xml",
+      "sha256": "75420da6432b57f3ae636312b1f072b95c52e34036cba59730a7fde23602c192",
+      "size": 1054
+    },
+    {
+      "path": "raw/final/junit/core-researchTest/TEST-com.dungeonMaster.terrainresearch.TerrainResearchTest.xml",
+      "sha256": "0432bdf3d4746682ee0cc18549efcad0a3d9017388bb325d19b417bc11edb5bf",
+      "size": 2779
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.generation.ConservativeHydrologyTest.xml",
+      "sha256": "85b62d8c1ec281e8289499fb122cdbca05227a1935a3e84810fe8cdf7240f8b2",
+      "size": 1205
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.generation.ConservativeLakeSolverTest.xml",
+      "sha256": "80e24042a36e25e6942f2ef95fb22ef73202e4897ce48aed1f18ea98b6ce7ed2",
+      "size": 2487
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.generation.GenerationBaselineTest.xml",
+      "sha256": "5c6b33134d7950b7c4cc49295be4e0b71ef710882c444e7f4072677f5fe46361",
+      "size": 1388
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.generation.TerrainMaterialResolverTest.xml",
+      "sha256": "b1cf49262cec2b37483f51d01b6abf8724a427456f73d3af17df73248a3697d4",
+      "size": 693
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.generation.WorldHydrologyTest.xml",
+      "sha256": "a1eb968bd1234b800b23700b37c9faa79940f720aa33987a46d7818de2fab7d1",
+      "size": 2506
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest.xml",
+      "sha256": "501e9d5cf7c291f3a550cc1e4e8533aa6cb904a4b005f55d04f08e88cd98ff50",
+      "size": 2231
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.ChunkStreamingTest.xml",
+      "sha256": "b02c78829abe8ba5b0bb24f209b7cd667bf69b0f3bec49f41d41368b0ce794f3",
+      "size": 4829
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest.xml",
+      "sha256": "0dc49f2aca78505550efc64ecc6a98213b8495e81063d8b157591a00d746e54e",
+      "size": 1844
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.EffectiveHydrologyOrderingAndSpatialTest.xml",
+      "sha256": "61a1b10b66a770385ebce6bed3db95dd229c9b3d1f5859d533ac113e5d2ece5b",
+      "size": 1215
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.EffectiveHydrologyTest.xml",
+      "sha256": "18ebd7435d2ca3a82ef308c40c4b4fa24f9fa4943c14b5c4214e397851c027d9",
+      "size": 2940
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest.xml",
+      "sha256": "15740c589c4332fc94a6b6e68cd930c7361ace9f929ee2111f13126dd793a21b",
+      "size": 2820
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.GlobalBasinCascadeContractTest.xml",
+      "sha256": "40a30301f78cacc32779a08736df637ad3deef673b4db20515365c0dcae194db",
+      "size": 1484
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.GlobalHydrologyGraphTest.xml",
+      "sha256": "abff0f2a82d8c2d4943c20898107be515f45d6d3d53676fcaf813b0a1befbfd7",
+      "size": 1332
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.GlobalHydrologyRetainedContractTest.xml",
+      "sha256": "a06d53e4007c45ddd2e40312b87f90d9875517e8ef38d903e197aacf0e3eb465",
+      "size": 1156
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.HierarchyPhase3ATest.xml",
+      "sha256": "aa6fc66b6a6a5a850423a6c674dd5a6493599078e4f95e9bd64753a762a618c8",
+      "size": 1780
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.LegacyFlowCompatibilityTest.xml",
+      "sha256": "b1b119e31b517c7a5ea5c1f5322a07f3389df5f98cdbc554b7840b8af10a074a",
+      "size": 1168
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.Phase2FSpatialTest.xml",
+      "sha256": "89656435d80552d753569fcedbd91e01142d4e2aebe2da488c319aa1a0aa2bdc",
+      "size": 1489
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.Phase3A4d1AcceptanceTest.xml",
+      "sha256": "45b83ae47015ef9b9645e819d04f1b76455df57e0f3bcd409cfbdf783e80b6e1",
+      "size": 1497
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalConflictAwarePathSearchTest.xml",
+      "sha256": "b7a42e1994d8a5bab7588903c3acd6fb3202e4702f847c7f3a64988c7190f7c2",
+      "size": 900
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalDrainageContractTest.xml",
+      "sha256": "568a985a9cf70fadb30c07973cffee5ee24ae8006c7b1ed448378c23de8896ff",
+      "size": 2066
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest.xml",
+      "sha256": "ce46c2939a4e92219f5acc8f9ac1e61f9b1b476aff03405e20c23e46b1bd9fcf",
+      "size": 2323
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest.xml",
+      "sha256": "a6948a1631edda12ea919fe82c1b9d4a048f42fcf9258925dc25357a429589ad",
+      "size": 3437
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeBathymetryReconciliationTest.xml",
+      "sha256": "3fb8b6803f3ec338885fbaaa9c32bcfe1120f70b3b66d10ac777a5310247cd80",
+      "size": 978
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeGeometryPreparationTest.xml",
+      "sha256": "1a25e8a2f9446b0e38376a7e2f4f0c4ca81c2c366d62f249d0b2cbf45abd22b9",
+      "size": 990
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeGraphAssemblyTest.xml",
+      "sha256": "a75f95885c705e8e57417fcaf8a69b748b6d191e7df519a1eda73b168f7f1d00",
+      "size": 550
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeGraphIntegrationTest.xml",
+      "sha256": "41ec2e3ead8c61ce583512673c1cd1994a213cb03e5aedcfa42d67649c5b3c71",
+      "size": 754
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeOrchestrationTest.xml",
+      "sha256": "8a827fbd33e5adf234722bb3f454180680819086f189f500d452725db229fffa",
+      "size": 2300
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeShorelineQualificationEvidenceTest.xml",
+      "sha256": "10cae254714c5a493f5b43ac20cbfa92460e707a3691c7c3e495bfb85dd5da26",
+      "size": 1020
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalLakeSpillwayFeedbackContractTest.xml",
+      "sha256": "990050a349d8397d90bea57bbe5a7ab2d1dd56c2e55a42db255ef021977d27e3",
+      "size": 1626
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalOrchestrationEvidenceContractTest.xml",
+      "sha256": "a976134a09b6ade38df35a606ce4b3f2b9314ab5926d5c377d978958276b75be",
+      "size": 1596
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalPartitionContractTest.xml",
+      "sha256": "ce0bc299260f67ace8090e244a6accafbca20e62dd7573068372d6adfb72dff2",
+      "size": 1734
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalQualificationTest.xml",
+      "sha256": "e8365b5ccfd3783e6529bd08e4aa1f26840df25c878fe2863a6a7087253ce00b",
+      "size": 712
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalRequestOrderVerificationTest.xml",
+      "sha256": "57d994f9c28c46c9a83eab8aed54b6e664ed19c799208c44c200a85221685dba",
+      "size": 3768
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalRiverMetricsTest.xml",
+      "sha256": "bbbcbc0324ecdea3e0ae851b0021cd241b2bb26d91a7d674b648adaed871f003",
+      "size": 900
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalRouteEmbeddingTest.xml",
+      "sha256": "f0472c1a82c80528aaaa54269a70ad684165fb352863e91192f37e04c22023a7",
+      "size": 1264
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalRoutingWorkspaceTest.xml",
+      "sha256": "601e2f4e444326a5b25d26a951bfc360668446955b57a01d96c7bea097708427",
+      "size": 906
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalSnapshotAssemblerTest.xml",
+      "sha256": "d97a9d8cb5517b3b283b2aa22168600a46875d4bc82ac59b25394e71a1a5b3ab",
+      "size": 537
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalSourceAllocationTest.xml",
+      "sha256": "337c2c6a6320ed424be1a5835ced6983d9e893cc798bbf03c25d0d4b28f9f4a0",
+      "size": 544
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest.xml",
+      "sha256": "4d220a16c4dcd93f97c22e7fa7e4e946a281e86f785b87335fe963691e216752",
+      "size": 3364
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalTransitPortRelocatorTest.xml",
+      "sha256": "baeddee90531874f32ff470419607e6e072956758556b7751390693f21284b46",
+      "size": 748
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RegionalWaterAccountingTest.xml",
+      "sha256": "5d6ad29f062fc4e211296efe59ee50f388989a8bf1b2a4502714e514aab3115f",
+      "size": 520
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.ResolutionHydrologySyntheticTest.xml",
+      "sha256": "d74f0a02835045878208ef611698b76f893ca5b0fe1422e5b1be233fb16d1825",
+      "size": 1105
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.ResolutionResearchMathTest.xml",
+      "sha256": "8f6fe1ef97bee611373dc272fb578be7ca7c3cfde81f7924af555359ccf5f4f3",
+      "size": 1585
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.RuntimeRegionalTerrainProviderTest.xml",
+      "sha256": "eb72719ecd2418885c0525e6f1cbe0293193f965ff2ba07c1781918914e283d6",
+      "size": 956
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.SpatialTerrainContractTest.xml",
+      "sha256": "b003e1d1a8c9f26a044bac987f8741a6ef8ddf0e25d47113722a2447cdfb7dc9",
+      "size": 3392
+    },
+    {
+      "path": "raw/final/junit/core-test/TEST-com.dungeonMaster.terrainresearch.SpatialTransferProjectorTest.xml",
+      "sha256": "229d513cac5c644e5f7030be78fac7763664b71e2c6a524b089b3d289330163d",
+      "size": 1670
+    },
+    {
+      "path": "raw/final/junit/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.InterestPublicationTrackerTest.xml",
+      "sha256": "ca900daec727a615710b886673d01950d0e2b85dfba023ef837530084b92112c",
+      "size": 706
+    },
+    {
+      "path": "raw/final/junit/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.SpatialInterestControllerTest.xml",
+      "sha256": "11f7dea907bc5a08769339808eafbb3cbcfe23ae6634e2973f40ac308d71e721",
+      "size": 1037
+    },
+    {
+      "path": "raw/final/junit/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainBufferUploadTest.xml",
+      "sha256": "85627db91371a82e2914943ac491ae93bd29ba78c306576f74b463e089fb9bdb",
+      "size": 1337
+    },
+    {
+      "path": "raw/final/junit/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainCameraPolicyTest.xml",
+      "sha256": "5a7f4db158f99e1c817aded517b3703dcdc5bafc0fe509cf2bbd66ff6e4fbbb6",
+      "size": 499
+    },
+    {
+      "path": "raw/final/junit/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainMeshLifecycleTest.xml",
+      "sha256": "6a1b32be1c2fe33b7387eaa45edc115a91d1a6b6bfdc256110c112fc77214574",
+      "size": 1510
+    },
+    {
+      "path": "raw/final/junit/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainViewerBootstrapTest.xml",
+      "sha256": "79972cac65fa263957f6cc3e09e49f6899edc4e8f267fc4f5dfd895e3f0cadbc",
+      "size": 1386
+    },
+    {
+      "path": "raw/final/junit/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainViewerCameraControllerTest.xml",
+      "sha256": "31a6af722784d065063f9d9331bf4a97ff5630f3d698a78a0017e38fb82a0391",
+      "size": 684
+    },
+    {
+      "path": "raw/final/junit/lwjgl3-test/TEST-com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitorTest.xml",
+      "sha256": "8b1601ca5d4d3bd03bbfa5905b65f62c4674b656119cd61c2485d607d51d06d1",
+      "size": 674
+    },
+    {
+      "path": "raw/final/junit/rendering-test/TEST-com.dungeonMaster.generation.WorldDiagnosticsTest.xml",
+      "sha256": "120996c09bdeed481904df74ac5a56c49b94c96a6327e1564be3d9a778aa3cc4",
+      "size": 800
+    },
+    {
+      "path": "raw/final/junit/rendering-test/TEST-com.dungeonMaster.terrainresearch.CpuTerrainMeshSchedulerTest.xml",
+      "sha256": "be60c707636e46e23c2ccb680d37d5091ae6cc9deb4cd5f35b63a11df6d8de48",
+      "size": 1242
+    },
+    {
+      "path": "raw/final/junit/rendering-test/TEST-com.dungeonMaster.terrainresearch.FairTerrainUploadQueueTest.xml",
+      "sha256": "2f5744a61d3529246ebe2fb7766a4bab7f8cc3fff783f19b811bee89f0774c54",
+      "size": 710
+    },
+    {
+      "path": "raw/final/junit/rendering-test/TEST-com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest.xml",
+      "sha256": "444eea619c646eacfeb8dc290c01701fbbcbc9ea4fa75b4762dcaa2e839c3ef0",
+      "size": 3008
+    },
+    {
+      "path": "raw/final/junit/rendering-test/TEST-com.dungeonMaster.terrainresearch.TerrainMeshBuilderTest.xml",
+      "sha256": "ec86d2e630ff2429caaae6a95a78be761674dedffc77ab2049de4e68bff07eac",
+      "size": 1383
+    },
+    {
+      "path": "raw/final/junit/rendering-test/TEST-com.dungeonMaster.terrainresearch.TerrainShaderSourcesTest.xml",
+      "sha256": "d16f965879eb866614871387ae4ec0faaedd8fd09c7de162810509d3183d2b94",
+      "size": 529
+    },
+    {
+      "path": "raw/final/legacy/legacy-final-candidate-observations.txt.xz",
+      "sha256": "c7dc587159fcb000b402e6a6f9ca46cefb728ad38812f1fee95d664f8f43a14f",
+      "size": 3292592
+    },
+    {
+      "path": "raw/final/regional-differential.txt",
+      "sha256": "0305a74f99a806a19fcad621a798c85533a89cc7344e00d402cef3059c0c88af",
+      "size": 53891
+    },
+    {
+      "path": "raw/final/root-check.log",
+      "sha256": "fc881cff3db531a95bc74d23b55a67d60e030ad37bbfe1b263af2bbc05fa4c7c",
+      "size": 71609
+    },
+    {
+      "path": "refactoring-checkpoint-ledger.md",
+      "sha256": "63b03f39f7585340420a6730297fc91aedc3ce140335c38c4e4f646230c73c27",
+      "size": 4134
+    },
+    {
+      "path": "refactoring-responsibility-map.md",
+      "sha256": "047c8861ec9f6a95e79908ad472e4c599e7b243c1ef6730294b876c657e070b2",
+      "size": 6274
+    },
+    {
+      "path": "regional-differential-characterization.md",
+      "sha256": "bfd4137ce352538071bdf1048ba058791aae3bcdc1583537e10ac3f924859651",
+      "size": 1737
+    },
+    {
+      "path": "remaining-debt.md",
+      "sha256": "b3962256541d707001569383613a780ba2561b5cd90c69e417c50383b7b210a0",
+      "size": 2538
+    },
+    {
+      "path": "reproduction.md",
+      "sha256": "0b523e64caca622e872dc57699051923fb9e5dcf440f4e087e4a49a79ed6a678",
+      "size": 3390
+    },
+    {
+      "path": "source-metrics.md",
+      "sha256": "37203c90791bc587ab83c2e2eb2b15233770a4b039c2663dd7fb33084cdd07d9",
+      "size": 4163
+    },
+    {
+      "path": "static-analysis-before-after.md",
+      "sha256": "e8957c4d4eebf1d8f8894d92f5371c900a3616a8a5d69fc42f0f3168c8023f5e",
+      "size": 2859
+    },
+    {
+      "path": "static-analysis-finding-lineage.md",
+      "sha256": "89c8d40ae41269bd07d594d3db8e0a5ffd7bc7659d2b77462410ea3f9177d6b5",
+      "size": 3364
+    }
+  ],
+  "global_differential_sha256": "3f66bda915e8df6a8b4b0d8ae16c4b3827c1a8163596eaf0af0e02d86ad2bf41",
+  "headless_fingerprint": "7d4dcedbc90b5e9fb93fc73d9a5e648178438aead4ca159631f0ded1d49367b1",
+  "implementation_commits": [
+    "cb0d59d",
+    "881e5d6",
+    "728d255",
+    "783ebf4",
+    "1982aa0",
+    "c50cae5",
+    "3e65efc",
+    "d1dab3b"
+  ],
+  "legacy_candidate_bytes": 32003590,
+  "legacy_candidate_sha256": "aadaa5d111449fb66513bb8d30816add3a177922ef0de3c75afccd1b81b7c121",
+  "parent_verdict": "PHASE_3B4A5_ARCHITECTURE_AND_STATIC_ANALYSIS_PARTIALLY_ACCEPTED",
+  "phase": "3B.4a.5.3",
+  "regional_differential_sha256": "0305a74f99a806a19fcad621a798c85533a89cc7344e00d402cef3059c0c88af",
+  "scoped_verdict": "PHASE_3B4A53_CORE_PRODUCTION_COMPLEXITY_REDUCTION_COMPLETE",
+  "starting_revision": "b16fdeb72e9c53bf800bb3f123fd1069336c1613",
+  "tested_code_revision": "d1dab3b"
+}

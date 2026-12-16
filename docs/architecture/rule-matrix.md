@@ -158,3 +158,31 @@ classification, per-class classification, headless content inspection,
 (92/167/238/18/7/0/0; 0 added, 0 removed, 1 line relocation); root `check`
 still fails only on the three inherited Detekt aggregates. The parent
 Phase 3B.4a.5 verdict (`PARTIALLY_ACCEPTED`) is not overwritten.
+
+## Phase 3B.4a.5.3 scoped update (core production complexity reduction)
+
+Evidence: `research/reports/phase3b4a53/`. Scoped verdict
+`PHASE_3B4A53_CORE_PRODUCTION_COMPLEXITY_REDUCTION_COMPLETE` (subject to the
+final evidence in that directory). The full-rule distribution remains
+**12 PASS / 13 PARTIAL / 0 NOT_ENFORCED**; ARCH-012 is re-earned only through
+the clean standalone proof (945 production classes, 7 scopes, provenance
+collisions asserted empty), restoring the agent-reported 5.2 distribution
+over the independent audit's downgrade.
+
+| Rule | Full status | Scoped evidence / remaining gap |
+|---|---|---|
+| ARCH-001 | **PASS** | Retained; duplicate binary identities fail closed with provenance; Android release is a required separate scope (combined union uses debug as logged representative). |
+| ARCH-003 | **PASS** | Retained; annotation types also consumed by signature checks. |
+| ARCH-009 | PARTIAL | Core scoped PASS strengthened: source-derived internal inventory (token/brace parser, cross-checked) incl. formerly missed `internal open`/nested declarations and the regionalstage family; CONSTANT_Class-only references enforced. Internal functions/properties and adapter internals remain unqualified. |
+| ARCH-010 | PARTIAL | Core scoped PASS retained. |
+| ARCH-011/025 | PARTIAL | Core-boundary scoped PASS retained; platform internals remain Phase 3B.4a.5.5. |
+| ARCH-012 | **PASS** | Clean standalone worktree proof over all production variants and test scopes (945 vs 123 identities), collision/duplicate asserts, class-literal fixtures. Minified/packaged artifacts and dynamic code unqualified. |
+| ARCH-015 | PARTIAL | Core-kernel scoped PASS strengthened: Code-attributed method-site nanoTime policy (18 sites), inverted static-final reference rejection with exact field records, kernel-scope completeness assert. No data-flow taint proof; rendering/dynamic inputs unqualified. |
+| ARCH-006/014 | PARTIAL | Scoped evidence only in changed terrain code (grid sampling extraction, PROFILES immutability test); not promoted. |
+| Others | unchanged | ARCH-002/004/005/016/017/018/019/022 PASS; ARCH-024 PASS (headless pin re-verified); ARCH-007/008/013/020/021/023 PARTIAL unchanged. |
+
+Detekt: `:core:detektMain` 92 -> **0** under the unchanged configuration; residual
+unique findings 192 (167 Core research + 18 Research + 7 Rendering), all declared
+Phase 3B.4a.5.4/.5.5 debt. Root `check` failures remain limited to those inherited
+non-main Detekt tasks. The parent Phase 3B.4a.5 verdict
+(`PARTIALLY_ACCEPTED`) is not overwritten.

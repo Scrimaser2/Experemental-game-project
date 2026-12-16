@@ -1,0 +1,34 @@
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+ARCH-012 research:test: no test sources discovered (absence recorded; scope not invented)
+ARCH-012 core:test: absent sibling output directory recorded (no classes expected): /private/tmp/rpg-arch012-clean/core/build/classes/java/test
+ARCH-012 core:researchTest: absent sibling output directory recorded (no classes expected): /private/tmp/rpg-arch012-clean/core/build/classes/java/researchTest
+ARCH-012 core:headlessTest: absent sibling output directory recorded (no classes expected): /private/tmp/rpg-arch012-clean/core/build/classes/java/headlessTest
+ARCH-012 rendering:test: absent sibling output directory recorded (no classes expected): /private/tmp/rpg-arch012-clean/rendering/build/classes/java/test
+ARCH-012 lwjgl3:test: absent sibling output directory recorded (no classes expected): /private/tmp/rpg-arch012-clean/lwjgl3/build/classes/java/test
+ARCH-012 core:main: absent sibling output directory recorded (no classes expected): /private/tmp/rpg-arch012-clean/core/build/classes/java/main
+ARCH-012 core:research: absent sibling output directory recorded (no classes expected): /private/tmp/rpg-arch012-clean/core/build/classes/java/research
+ARCH-012 rendering:main: absent sibling output directory recorded (no classes expected): /private/tmp/rpg-arch012-clean/rendering/build/classes/java/main
+ARCH-012 research:main: absent sibling output directory recorded (no classes expected): /private/tmp/rpg-arch012-clean/research/build/classes/java/main
+ARCH-012 android test source set: absent (discovered; Android contributes no test helpers)
+ARCH-012 fixture production-no-test-helpers-core:main: OK
+ARCH-012 core:main: 708 production classes scanned.
+ARCH-012 fixture production-no-test-helpers-core:research: OK
+ARCH-012 core:research: 140 production classes scanned.
+ARCH-012 fixture production-no-test-helpers-rendering:main: OK
+ARCH-012 rendering:main: 38 production classes scanned.
+ARCH-012 fixture production-no-test-helpers-lwjgl3:main: OK
+ARCH-012 lwjgl3:main: 49 production classes scanned.
+ARCH-012 fixture production-no-test-helpers-research:main: OK
+ARCH-012 research:main: 8 production classes scanned.
+ARCH-012 fixture production-no-test-helpers-android:debug: OK
+ARCH-012 android:debug: 1 production classes scanned.
+ARCH-012 fixture production-no-test-helpers-android:release: OK
+ARCH-012 android:release: 1 production classes scanned.
+ARCH-012: 945 production classes across 7 scopes scanned against 123 test/verification-only classes from 5 test scopes.
+ARCH-012 fixture production-like-test-helper-reference-detected: OK
+ARCH-012 fixture class-literal-test-helper-reference-detected: OK
+ARCH-012 fixture missing-test-symbol-detected: OK
+ARCH-012 fixture production-contract-and-historical-name-accepted: OK
+ARCH-012 fixture neutral-archive-test-helper-detected: OK
+ARCH-012: production scan passed; forbidden, missing-symbol and neutral-archive fixtures detected; legitimate consumers accepted.
+EXIT:0
