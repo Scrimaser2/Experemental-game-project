@@ -46,7 +46,7 @@ internal object Phase2FRoutes {
         )
         val deviation = if (pathA.reachable && pathB.reachable) Phase2FRouteMath.routeDeviation(pathA.path, pathB.path)
         else listOf(Double.NaN, Double.NaN)
-        ctx.collectors.traversal += "$ctx.seed,${ctx.detail.name},R${ctx.a},R${ctx.b},${profile.name},${anchorPair.first.x},${anchorPair.first.y},${anchorPair.second.x},${anchorPair.second.y},${pathA.reachable},${pathB.reachable},${pathA.physicalLengthMeters},${pathB.physicalLengthMeters},${pathA.movementCostMeters},${pathB.movementCostMeters},${deviation[0]},${deviation[1]},${pathA.riverCrossings},${pathB.riverCrossings}"
+        ctx.collectors.traversal += "${ctx.seed},${ctx.detail.name},R${ctx.a},R${ctx.b},${profile.name},${anchorPair.first.x},${anchorPair.first.y},${anchorPair.second.x},${anchorPair.second.y},${pathA.reachable},${pathB.reachable},${pathA.physicalLengthMeters},${pathB.physicalLengthMeters},${pathA.movementCostMeters},${pathB.movementCostMeters},${deviation[0]},${deviation[1]},${pathA.riverCrossings},${pathB.riverCrossings}"
         appendCrossingCandidates(ctx, pathA.path, routeA.river, "R${ctx.a}", profile.name, pathA.reachable)
         appendCrossingCandidates(ctx, pathB.path, routeB.river, "R${ctx.b}", profile.name, pathB.reachable)
         if ((ctx.seed == 24301L || (24301L !in ctx.selected && ctx.seed == ctx.selected.first())) && profile.name == "foot") {
@@ -65,7 +65,7 @@ internal object Phase2FRoutes {
         if (!reachable) return
         for (id in path) if (river[id]) {
             val p = Phase2FSpatial.Point(((id % 70) + .5) * 5_000.0, ((id / 70) + .5) * 5_000.0)
-            ctx.collectors.crossingCandidates += "$ctx.seed,${ctx.detail.name},$resolutionLabel,$profileName,${p.x},${p.y}"
+            ctx.collectors.crossingCandidates += "${ctx.seed},${ctx.detail.name},$resolutionLabel,$profileName,${p.x},${p.y}"
         }
     }
 }

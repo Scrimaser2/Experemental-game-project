@@ -1,0 +1,27 @@
+{
+  "files": [
+    {"pattern": "runtime-evidence.csv.gz", "type": "gzip", "inner": "csv"},
+    {"pattern": "runtime-environment.properties", "type": "properties"},
+    {"pattern": "research-export-summary.json", "type": "json"},
+    {"pattern": "phase3a4b-runtime-report.md", "type": "text"},
+    {"pattern": "**/*.csv", "type": "csv"}
+  ],
+  "volatile_json_paths": [
+    "revision",
+    "harness_sha256",
+    "harnessSha256"
+  ],
+  "volatile_text_patterns": [
+    "\\| [0-9.]+ \\| [0-9.]+ \\| [0-9.]+ \\|$"
+  ],
+  "volatile_property_keys": [
+    "benchmark_revision",
+    "benchmark_pid",
+    "jvm_start_epoch_ms",
+    "jvm_uptime_at_benchmark_start_ms",
+    "benchmark_class_location",
+    "harness_sha256",
+    "harness_sha256_source",
+    "harness_identity_scope"
+  ]
+}

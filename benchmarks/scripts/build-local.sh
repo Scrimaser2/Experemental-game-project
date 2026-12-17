@@ -27,7 +27,24 @@ version=$(java -version 2>&1)
 [[ $version == *'23.0.2'* && $version == *'Corretto'* ]] || { echo "Expected Amazon Corretto 23.0.2; got: $version" >&2; exit 1; }
 created_utc=$(date -u +%Y%m%dT%H%M%SZ)
 harness="$root/core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bRuntimeBenchmark.kt"
-harness_sha=$(shasum -a 256 "$harness" | awk '{print $1}')
+# Benchmark harness identity scope v2: SHA-256 over "<path>\0<len>\0<file-sha256>\n" lines
+# for the sorted protocol source closure (see Phase3A4bBenchmarkSupport.kt HARNESS_FILES).
+harness_sha=$(python3 - "$root" <<'PY'
+import hashlib, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+files = sorted([
+    "core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bBenchmarkEvidence.kt",
+    "core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bBenchmarkSupport.kt",
+    "core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bRuntimeBenchmark.kt",
+    "core/src/research/kotlin/com/dungeonMaster/terrainresearch/ResearchArtifactExport.kt",
+])
+lines = []
+for rel in files:
+    data = (root / rel).read_bytes()
+    lines.append(f"{rel}\0{len(data)}\0{hashlib.sha256(data).hexdigest()}\n")
+print(hashlib.sha256("".join(lines).encode("utf-8")).hexdigest())
+PY
+)
 release_id="rpg-benchmark-phase3b4a41b3-${created_utc}-${harness_sha:0:12}"
 stage="$artifacts_root/$release_id"
 [[ ! -e $stage ]] || { echo "release stage already exists: $stage" >&2; exit 1; }

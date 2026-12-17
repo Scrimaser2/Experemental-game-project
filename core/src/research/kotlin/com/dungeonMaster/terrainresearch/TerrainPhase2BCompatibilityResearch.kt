@@ -67,7 +67,7 @@ object TerrainPhase2BCompatibilityResearch {
         val failures = checks.filter { !isPass(it) }
         File(out, "phase-2b-e-d8-compatibility.csv").writeText("schema_version,seed,category,id,field,phase2b_value,current_value,delta,tolerance,status\n" + checks.joinToString("\n") { row(it) })
         File(out, "input-hashes.csv").writeText("schema_version,seed,fields_sha256\n" + inputHashes.joinToString("\n") { "1,$it" })
-        File(out, "manifest.json").writeText("""{"schemaVersion":1,"status":"${if (failures.isEmpty()) "PASS" else "FAIL"}","terrain":"$VARIANT","routing":"PRODUCTION_D8","seedCount":${seeds.size},"calibrationCoefficient":0.77466691,"sourceManifest":"noise-phase-2b/manifest.json","checkCount":${checks.size},"failureCount":${failures.size},"implementationHash":"${hashText(File(root,"core/src/main/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2BCompatibilityResearch.kt").readText())}"}""")
+        File(out, "manifest.json").writeText("""{"schemaVersion":1,"status":"${if (failures.isEmpty()) "PASS" else "FAIL"}","terrain":"$VARIANT","routing":"PRODUCTION_D8","seedCount":${seeds.size},"calibrationCoefficient":0.77466691,"sourceManifest":"noise-phase-2b/manifest.json","checkCount":${checks.size},"failureCount":${failures.size},"implementationHash":"${hashText(File(root,"core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2BCompatibilityResearch.kt").readText())}"}""")
         check(failures.isEmpty()) { "E-D8 Phase 2B compatibility failed: ${failures.take(8)}" }
         println("E-D8 Phase 2B compatibility passed: ${checks.size} per-seed checks across ${seeds.size} seeds")
     }

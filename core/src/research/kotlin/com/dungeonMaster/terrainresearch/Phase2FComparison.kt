@@ -211,7 +211,7 @@ internal object Phase2FComparison {
         val spillA = lakeA?.outletCell?.let { Phase2FGridOps.cellPoint(it, a) }
         val spillB = lakeB?.outletCell?.let { Phase2FGridOps.cellPoint(it, b) }
         val kind = lakeEventKind(degreeA.getValue(u), degreeB.getValue(v))
-        return "$ctx.seed,${ctx.detail.name},R$a,R$b,$kind,${lA.ids[u]},${lB.ids[v]},$iou,${hypot(centerA.x - centerB.x, centerA.y - centerB.y)},${lakeA?.surfaceElevationMeters?.let { lakeB?.surfaceElevationMeters?.minus(it) } ?: ""},${(lB.cells[v].size - lA.cells[u].size) * 1_000_000.0},${lakeA?.let { lakeB?.volumeM3?.minus(it.volumeM3) } ?: ""},${if (spillA != null && spillB != null) hypot(spillA.x - spillB.x, spillA.y - spillB.y) else ""},${if (lakeA != null && lakeB != null) lakeA.endorheic == lakeB.endorheic else ""},${lakeA?.volumeM3 ?: ""},${lakeB?.volumeM3 ?: ""},${Phase2FGridOps.lakeAreaClass(lA.cells[u].size)},${Phase2FGridOps.lakeAreaClass(lB.cells[v].size)}"
+        return "${ctx.seed},${ctx.detail.name},R$a,R$b,$kind,${lA.ids[u]},${lB.ids[v]},$iou,${hypot(centerA.x - centerB.x, centerA.y - centerB.y)},${lakeA?.surfaceElevationMeters?.let { lakeB?.surfaceElevationMeters?.minus(it) } ?: ""},${(lB.cells[v].size - lA.cells[u].size) * 1_000_000.0},${lakeA?.let { lakeB?.volumeM3?.minus(it.volumeM3) } ?: ""},${if (spillA != null && spillB != null) hypot(spillA.x - spillB.x, spillA.y - spillB.y) else ""},${if (lakeA != null && lakeB != null) lakeA.endorheic == lakeB.endorheic else ""},${lakeA?.volumeM3 ?: ""},${lakeB?.volumeM3 ?: ""},${Phase2FGridOps.lakeAreaClass(lA.cells[u].size)},${Phase2FGridOps.lakeAreaClass(lB.cells[v].size)}"
     }
 
     private fun appendDisappearedLakes(ctx: Phase2FPairContext, common: Phase2FCommonComparison, degreeA: Map<Int, Int>) {

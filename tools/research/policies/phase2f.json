@@ -1,0 +1,24 @@
+{
+  "files": [
+    {"pattern": "performance-raw.csv", "type": "csv", "volatile_columns": ["pipeline_nanos", "thread_allocated_bytes", "used_heap_delta_bytes"]},
+    {"pattern": "performance-summary.csv", "type": "csv", "volatile_columns": ["median_pipeline_nanos", "p95_seed_pipeline_nanos", "median_thread_allocated_bytes", "p95_thread_allocated_bytes", "median_heap_delta_bytes", "p95_heap_delta_bytes"]},
+    {"pattern": "manifest.json", "type": "json"},
+    {"pattern": "report.md", "type": "text"},
+    {"pattern": "qualification-phase-2f-report.md", "type": "text"},
+    {"pattern": "diagnostics/**/*.png", "type": "png"},
+    {"pattern": "**/*.png", "type": "png"},
+    {"pattern": "**/*.csv", "type": "csv"},
+    {"pattern": "**/*.txt", "type": "text"}
+  ],
+  "volatile_json_paths": [
+    "sourceSha256",
+    "seedFile",
+    "jvm",
+    "maxHeapBytes"
+  ],
+  "volatile_text_patterns": [
+    "pipeline time ratio [0-9.]+\\u00d7",
+    "^- (PASS|FAIL): median pipeline time ratio R2/R1 <= 2\\.0$"
+  ],
+  "volatile_property_keys": []
+}

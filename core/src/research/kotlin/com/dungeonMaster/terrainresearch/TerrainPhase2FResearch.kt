@@ -24,17 +24,18 @@ object TerrainPhase2FResearch {
         require(selected.isNotEmpty() && selected.distinct().size == selected.size)
         val detailModes = PHASE2F_DETAIL_MODES
         val collectors = Phase2FCollectors()
-        val anchors = Phase2FAnchorState()
         // A fixed-spectrum R1 untimed JVM warm-up, excluded from reported observations.
         Phase2FGridOps.generateLayer(selected.first(), 175, TerrainDetailMode.FIXED_TERRAIN_SPECTRUM)
-        runSeedLoop(out, selected, detailModes, collectors, anchors)
+        runSeedLoop(out, selected, detailModes, collectors)
         Phase2FReport.writeManifestAndReport(out, selected, seeds, detailModes, sourceSeeds, collectors)
         println("Wrote Phase 2F spatial export for ${selected.size} seeds to $out")
     }
 
-    private fun runSeedLoop(out: File, selected: List<Long>, detailModes: List<TerrainDetailMode>, collectors: Phase2FCollectors, anchors: Phase2FAnchorState) {
+    private fun runSeedLoop(out: File, selected: List<Long>, detailModes: List<TerrainDetailMode>, collectors: Phase2FCollectors) {
         var completedModes = 0
         for (seed in selected) for (detail in detailModes) {
+            // Fresh anchor state per (seed, detail): shared only across this seed/mode's resolution pairs.
+            val anchors = Phase2FAnchorState()
             val worlds = generateWorlds(seed, detail, collectors)
             for ((a, b) in PHASE2F_PAIRS) {
                 val ctx = Phase2FPairContext(

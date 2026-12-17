@@ -201,9 +201,9 @@ internal fun writeRuntimeEnvironment(output: File) {
         "benchmark_class_location" to (Phase3A4bRuntimeBenchmark::class.java.protectionDomain.codeSource?.location?.toString() ?: "unavailable"),
         "regional_generator_class_sha256" to classSha256("com/dungeonMaster/geography/regionalstage/RegionalTerrainGenerator.class"),
         "routing_workspace_class_sha256" to classSha256("com/dungeonMaster/geography/regionalstage/RegionalRoutingWorkspace.class"),
-        "harness_sha256" to (System.getProperty("terrain.benchmark.harnessSha256")
-            ?: File("core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bRuntimeBenchmark.kt")
-                .takeIf { it.isFile }?.let(::sha256) ?: "UNAVAILABLE"),
+        "harness_sha256" to harnessIdentity().first,
+        "harness_sha256_source" to harnessIdentity().second,
+        "harness_identity_scope" to "v2:" + HARNESS_FILES.joinToString(";"),
         "thread_allocated_bytes_supported" to ((ManagementFactory.getThreadMXBean() as? com.sun.management.ThreadMXBean)?.isThreadAllocatedMemorySupported ?: false).toString()
     )
     File(output, "runtime-environment.properties").writeText(

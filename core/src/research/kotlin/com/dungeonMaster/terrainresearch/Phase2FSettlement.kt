@@ -26,7 +26,7 @@ internal object Phase2FSettlement {
             val setA = Phase2FRouteMath.settlementMask(landMask.first, slopeA, elevations.first, freshDistA, maxSlope, maxRelief, maxWater)
             val setB = Phase2FRouteMath.settlementMask(landMask.second, slopeB, elevations.second, freshDistB, maxSlope, maxRelief, maxWater)
             val ov = Phase2FSpatial.maskOverlap(setA, setB)
-            ctx.collectors.settlement += "$ctx.seed,${ctx.detail.name},R${ctx.a},R${ctx.b},$maxSlope,$maxRelief,$maxWater,${Phase2FGridOps.count(setA)},${Phase2FGridOps.count(setB)},${ov.iou},${Phase2FGridOps.count(setA) * 1_000_000.0},${Phase2FGridOps.count(setB) * 1_000_000.0}"
+            ctx.collectors.settlement += "${ctx.seed},${ctx.detail.name},R${ctx.a},R${ctx.b},$maxSlope,$maxRelief,$maxWater,${Phase2FGridOps.count(setA)},${Phase2FGridOps.count(setB)},${ov.iou},${Phase2FGridOps.count(setA) * 1_000_000.0},${Phase2FGridOps.count(setB) * 1_000_000.0}"
         }
         if (ctx.seed == 24301L || (24301L !in ctx.selected && ctx.seed == ctx.selected.first())) {
             val inputs = DiagnosticInputs(
