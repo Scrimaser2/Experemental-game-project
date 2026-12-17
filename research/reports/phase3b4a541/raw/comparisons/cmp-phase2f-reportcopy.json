@@ -1,0 +1,792 @@
+{
+  "candidate_files": {
+    "catchment-correspondence.csv": {
+      "sha256": "60b95dc25a06e74b9e1bf445713ef8d31727ed80ab25e2b9539804a2a962b433",
+      "size": 1388546
+    },
+    "crossing-candidates.csv": {
+      "sha256": "06fa9a74fc0d70d86706839a741b2983587952fcc4dbcf93398a817e7444a929",
+      "size": 6219
+    },
+    "diagnostics/representative-map-cases.csv": {
+      "sha256": "b9b6b0d109501c41cab4b17f970647ef4694a6f627040f227e1c34a4b5856a62",
+      "size": 90
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/biome-agreement.png": {
+      "sha256": "332eb1d6b81ba764e36bf7f112d53e8f5497ef89c95821016ab0c78c483905de",
+      "size": 11484
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/catchments-a.png": {
+      "sha256": "1f8b922031c97dfe2fa29d6f30d6367fdbbf849bb1a35e3b87a07ef1226abde5",
+      "size": 6411
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/catchments-b.png": {
+      "sha256": "0cd5776bc31725c0e7fe27a2594c82a8a8371ac898a24987e06bc8a207f650b3",
+      "size": 9479
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/coastline-overlay.png": {
+      "sha256": "222d2ac7387f5309bc57ca216bdfbef6abbf270b6cfcb96d7338258d2a7adefb",
+      "size": 2730
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/elevation-a.png": {
+      "sha256": "7aa0248002e67eb562eea22dc80c0db69a64cdf75c8c19b717739ff820530a3d",
+      "size": 115137
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/elevation-b.png": {
+      "sha256": "b6a5cd9259ba6d35eee539a72a2d143264f650719cef840a311a426c7d1dadd7",
+      "size": 118218
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/elevation-difference.png": {
+      "sha256": "141e9aec8d2e4d58a5e9f408cf7557bd8a3142e5485c0a174e678f6da4c24095",
+      "size": 188463
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/lakes-overlay.png": {
+      "sha256": "8e5302a1cafda4dd8e8e51e8b994e36834d764852a4807d708456921cc2e3e86",
+      "size": 4262
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/land-mask-overlay.png": {
+      "sha256": "2472794c564cd82060559f5bb23bf91daebed99400389c095c9f4915e3285b26",
+      "size": 2561
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/local-elevation-difference.png": {
+      "sha256": "1b12ef0393eeaaec83a090703d82b019c5d3229ccaab70fc44b73f7d5bb7ca1f",
+      "size": 10414
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/local-rivers-overlay.png": {
+      "sha256": "0d03400aeed468d32aa1b5a76dc025fca80a0992b98f4e17b40ac9d21f4985a9",
+      "size": 177
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/potential-river-crossings.png": {
+      "sha256": "8089a81ad985655393704896403e3a773e29bfa77aec15582bdce07696bfdbe6",
+      "size": 1190
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/river-network-displacement.png": {
+      "sha256": "526f1d60a1a49b18cffe79440d128d0847a2dc071a312241dc485f839b65e877",
+      "size": 20510
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/rivers-overlay.png": {
+      "sha256": "89e4072af65da095e4b1b219e984b6ea7e6c4df134baedc08ca62fb6d8f4bd98",
+      "size": 3401
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/settlement-candidates.png": {
+      "sha256": "0a9cec976fca45d27bb48810306730688ff70908af1d4eb74f2b2c332966ec74",
+      "size": 3718
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/traversal-routes.png": {
+      "sha256": "e2b9d0d3fd7f1f871337ab452117d77f8c78b5d2120aeab771cc72eb6e55d099",
+      "size": 1761
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/walkability.png": {
+      "sha256": "a67620cfaa7537ddaf67792c41e9c9efd2ec17bc3439b65e52de114bcb2e1561",
+      "size": 2424
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/biome-agreement.png": {
+      "sha256": "9c05b0cb560c262578efb6e16f962f1ea0923d8ffba766e16de6eddb1a093d99",
+      "size": 10491
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/catchments-a.png": {
+      "sha256": "0cd5776bc31725c0e7fe27a2594c82a8a8371ac898a24987e06bc8a207f650b3",
+      "size": 9479
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/catchments-b.png": {
+      "sha256": "3ca02b1f10854749c14a353bd177a6b73eb4376a90ee8f0f11909b6706d53181",
+      "size": 9219
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/coastline-overlay.png": {
+      "sha256": "0324ff3a694a59c38cc279ee247723a94a6caf789f3d42850a9d0277e2e6c26d",
+      "size": 2487
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/elevation-a.png": {
+      "sha256": "b6a5cd9259ba6d35eee539a72a2d143264f650719cef840a311a426c7d1dadd7",
+      "size": 118218
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/elevation-b.png": {
+      "sha256": "3a5478180c6b9b5242c852844079b76a1dd181ef16ecf9786b06a78e4241ff34",
+      "size": 119712
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/elevation-difference.png": {
+      "sha256": "5dd728e087819c4a7c2f80da1fb4af886164cbeb0a100bf0cc7b35b876e6cb48",
+      "size": 133614
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/lakes-overlay.png": {
+      "sha256": "9c228df7b1590f0d2615c1ab460d7714a7d3d8bc577f0e39d0a60c44e175ac7f",
+      "size": 4203
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/land-mask-overlay.png": {
+      "sha256": "1d89d57dc695f1a3c460c95ae099d654696aaba215e0a6ad826e90c154b2b43d",
+      "size": 2522
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/local-elevation-difference.png": {
+      "sha256": "986ff685091887e72a213089ead3b0c434914602716361703b1a31152ad7f0b0",
+      "size": 5382
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/local-rivers-overlay.png": {
+      "sha256": "0d03400aeed468d32aa1b5a76dc025fca80a0992b98f4e17b40ac9d21f4985a9",
+      "size": 177
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/potential-river-crossings.png": {
+      "sha256": "478122531b7e1884078d294b9d13d0bea80090026e31a9c85cc87e65e0bc9a6c",
+      "size": 1199
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/river-network-displacement.png": {
+      "sha256": "78c77777ccd9af164595c673458403a157ea877888ff988291fc9b61f470e1e5",
+      "size": 18937
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/rivers-overlay.png": {
+      "sha256": "30a9962b9a8446f7ecf22f9f96c8d05816bb67d8f9d26c439668806586a0c941",
+      "size": 3389
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/settlement-candidates.png": {
+      "sha256": "bafa0a37af4665b7f8053f2f7e977e84ed9c18a2b34a07c596cdb41f721925dd",
+      "size": 3329
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/traversal-routes.png": {
+      "sha256": "335636c74eea46936a393a7b4a88bf86e66e032ff849610d16190df944fc9cab",
+      "size": 1721
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/walkability.png": {
+      "sha256": "36f5e163c43b142efb019b081ec9fda887dcb7bafee3f84e1a364110951081c1",
+      "size": 2377
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/biome-agreement.png": {
+      "sha256": "a7b9cddc74e7255ef76756dff32f2a7fa75fb8498072ff9abbd5af7e23fa65bb",
+      "size": 11481
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/catchments-a.png": {
+      "sha256": "1f8b922031c97dfe2fa29d6f30d6367fdbbf849bb1a35e3b87a07ef1226abde5",
+      "size": 6411
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/catchments-b.png": {
+      "sha256": "9f35c233f1ecedd0d31090aabfae472f849df65f32b16ceb6f0a1a2ba589ebf0",
+      "size": 9418
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/coastline-overlay.png": {
+      "sha256": "222d2ac7387f5309bc57ca216bdfbef6abbf270b6cfcb96d7338258d2a7adefb",
+      "size": 2730
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/elevation-a.png": {
+      "sha256": "7aa0248002e67eb562eea22dc80c0db69a64cdf75c8c19b717739ff820530a3d",
+      "size": 115137
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/elevation-b.png": {
+      "sha256": "ca398fe000a9d0fe6a51ef6013dac474b035f0e9dcf2281aaafc32dd55097cef",
+      "size": 118609
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/elevation-difference.png": {
+      "sha256": "c4dbe968b293e0c18aceb7d187e3b35c18d1bdea99c286390e5c7b78feb84451",
+      "size": 200110
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/lakes-overlay.png": {
+      "sha256": "6999bc2cb6815496f1ca90ef415d2e58d73d0e51a7a4c35276008a92002117e3",
+      "size": 4300
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/land-mask-overlay.png": {
+      "sha256": "2472794c564cd82060559f5bb23bf91daebed99400389c095c9f4915e3285b26",
+      "size": 2561
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/local-elevation-difference.png": {
+      "sha256": "b32a66ab66a4fa50f74225857469762ccc188c15347ab50fbfb414c5d4dc74ce",
+      "size": 10534
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/local-rivers-overlay.png": {
+      "sha256": "0d03400aeed468d32aa1b5a76dc025fca80a0992b98f4e17b40ac9d21f4985a9",
+      "size": 177
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/potential-river-crossings.png": {
+      "sha256": "8089a81ad985655393704896403e3a773e29bfa77aec15582bdce07696bfdbe6",
+      "size": 1190
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/river-network-displacement.png": {
+      "sha256": "b69d50e34513f76778d1e983993895067d9a449beedf8d38c5004c77745692f8",
+      "size": 22090
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/rivers-overlay.png": {
+      "sha256": "2ee2a8f166d04f4819594671c0a9850dfab0b4719ae42d5a616322be4bd97112",
+      "size": 3521
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/settlement-candidates.png": {
+      "sha256": "6798bf64c8d3cf5827263a0127aa9108e5e1a717611f29058b1dcb128eabdbc3",
+      "size": 3716
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/traversal-routes.png": {
+      "sha256": "e1abf03e8150655a2f64b899e4a858ee1ceadbbb149ca1cd903d1dbff14b2b6a",
+      "size": 1726
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/walkability.png": {
+      "sha256": "a67620cfaa7537ddaf67792c41e9c9efd2ec17bc3439b65e52de114bcb2e1561",
+      "size": 2424
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/biome-agreement.png": {
+      "sha256": "5fa6fa430ec1933424fe0c1e71d7acb027393c3325b3f4ee4975713058b86bbb",
+      "size": 10617
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/catchments-a.png": {
+      "sha256": "9f35c233f1ecedd0d31090aabfae472f849df65f32b16ceb6f0a1a2ba589ebf0",
+      "size": 9418
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/catchments-b.png": {
+      "sha256": "2a35010a8d41d82b7699b24b5311c04ac7856f08825b6e399d1fc5d202880924",
+      "size": 9327
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/coastline-overlay.png": {
+      "sha256": "0324ff3a694a59c38cc279ee247723a94a6caf789f3d42850a9d0277e2e6c26d",
+      "size": 2487
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/elevation-a.png": {
+      "sha256": "ca398fe000a9d0fe6a51ef6013dac474b035f0e9dcf2281aaafc32dd55097cef",
+      "size": 118609
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/elevation-b.png": {
+      "sha256": "7a044d6555045f87045b2eb615f74afae1cdb794b519d3ce4bb4bc37568c915c",
+      "size": 119802
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/elevation-difference.png": {
+      "sha256": "2ab3b18464f0eb282daaa58ba9a9dde7a4db4e49e35e78ee0e54a89ce4f9de4c",
+      "size": 182293
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/lakes-overlay.png": {
+      "sha256": "dcea8167a3c768e108a747c59e359bc1c56c1bc023e93ace893a42ac37d26281",
+      "size": 4330
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/land-mask-overlay.png": {
+      "sha256": "1d89d57dc695f1a3c460c95ae099d654696aaba215e0a6ad826e90c154b2b43d",
+      "size": 2522
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/local-elevation-difference.png": {
+      "sha256": "81b18a0373710f9b7e421b409090a8b7b62ef71df700f9af3bf35b5e46960a47",
+      "size": 9493
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/local-rivers-overlay.png": {
+      "sha256": "0d03400aeed468d32aa1b5a76dc025fca80a0992b98f4e17b40ac9d21f4985a9",
+      "size": 177
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/potential-river-crossings.png": {
+      "sha256": "73329dbb55d4a25e29a932f90a12218e0c9886dfbfdade9db846edd48b387a6d",
+      "size": 1188
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/river-network-displacement.png": {
+      "sha256": "4fe26e4ee24af9b63675571cdaedb79d217fca0a25b9389392fe55ee56ae2102",
+      "size": 20406
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/rivers-overlay.png": {
+      "sha256": "c9ed24af9bd5a06e04c9bc970a86eb422364c92cfb30c2a78a24737da82418b8",
+      "size": 3635
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/settlement-candidates.png": {
+      "sha256": "4b2ab9cb58be947dd1a165a21790c88a7ec4ebb9fb1e0d80250a565b5ac77683",
+      "size": 3466
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/traversal-routes.png": {
+      "sha256": "777e870d669d77c6445882af1b4e18c55b094dcf20082b7012d7d11f6160c4d8",
+      "size": 1704
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/walkability.png": {
+      "sha256": "36f5e163c43b142efb019b081ec9fda887dcb7bafee3f84e1a364110951081c1",
+      "size": 2377
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/biome-agreement.png": {
+      "sha256": "87e636c03079d2d91bad9c803e31c408e66cc957b1a959b9b374f07a615c795d",
+      "size": 6669
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/catchments-a.png": {
+      "sha256": "277f9d219efbc142a610ad531e80fc66777b3a2097b6eede8c328f872cba5e6b",
+      "size": 5865
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/catchments-b.png": {
+      "sha256": "bfe963c2e5bfaffbe83a2127303bdec2980e78e9ccf1cd053e0b684abaf54a25",
+      "size": 9624
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/coastline-overlay.png": {
+      "sha256": "02df6bb4414653c57b44d62db69689ddff90f414b236d8dda0a0520dda598524",
+      "size": 3682
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/elevation-a.png": {
+      "sha256": "291e6529e7576fd5bc0a0e52ef8665aa7736d8b5a3677f5b8a53200a5a2e9773",
+      "size": 117813
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/elevation-b.png": {
+      "sha256": "5d7b8034e47f0f8cbe3b7301b078374bdf07f027cfbbaf4112e2e809a9de856f",
+      "size": 121126
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/elevation-difference.png": {
+      "sha256": "35734f7e0c8f79ce5ac7f9168bfe1a924e57332395161a8a88edede4d208f342",
+      "size": 189261
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/lakes-overlay.png": {
+      "sha256": "69c689be30db0c36a438d51949e0b77078e7b7d6c596815b87542720e3884902",
+      "size": 1357
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/land-mask-overlay.png": {
+      "sha256": "7d02faef946e1a7d38bfd2a94ffac7d0beb90f3b9b5d4c5881f9590a09fcc26a",
+      "size": 3299
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/local-elevation-difference.png": {
+      "sha256": "a77e15047b338e9387128ced33db7469bbb395b5ed0046f8c87bf3de364a77d0",
+      "size": 9565
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/local-rivers-overlay.png": {
+      "sha256": "0d03400aeed468d32aa1b5a76dc025fca80a0992b98f4e17b40ac9d21f4985a9",
+      "size": 177
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/potential-river-crossings.png": {
+      "sha256": "ed00152aa16fba98547d9df895b17b86b16676751c0d3a8d269b7de6aaee0abb",
+      "size": 1117
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/river-network-displacement.png": {
+      "sha256": "440f9f0d12281a1084a1b5d838bc91c8ad6714255a37c9ef151273a068527012",
+      "size": 12615
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/rivers-overlay.png": {
+      "sha256": "0ec9d893ea89c4030638b23817599ad11268431a1958706ab33f7bea36e393ac",
+      "size": 1892
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/settlement-candidates.png": {
+      "sha256": "1c5dc0643b3a2ed4f8d973271db097142fceb9277eee06ac37f32ee60b39b0b4",
+      "size": 1323
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/traversal-routes.png": {
+      "sha256": "b806bba1797599d8ed26d32deb2a8e29e863483754f518e003b995a50a8db66f",
+      "size": 1280
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/walkability.png": {
+      "sha256": "136d894a7429148c3108ee61dd28d1254a8beec707aef558482f6ab558c20b41",
+      "size": 3190
+    },
+    "lake-correspondence.csv": {
+      "sha256": "3610961c120b7be1161ea9beb26affbc4c0994a0f75bbad03ea88202fa46ee6b",
+      "size": 54385
+    },
+    "manifest.json": {
+      "sha256": "10aae92253bd5ffbb519ac97ce72da8d186acd4e51a670250f6c41de90f3cfe8",
+      "size": 2268
+    },
+    "paired-comparisons.csv": {
+      "sha256": "2ccf20011a6e94a8bd7e432b9b4c85786763c44db957759830f6ba2442cfeaf1",
+      "size": 3002
+    },
+    "performance-raw.csv": {
+      "sha256": "4abc7f691a1c81bc93f4baee73e57f974c6e76305ca7f1268f11d807256281e7",
+      "size": 802
+    },
+    "performance-summary.csv": {
+      "sha256": "941ab61b51d3fe1fdb0ae5bb44a4836a9fa9f4bb1b4d834be245f4857c22c249",
+      "size": 680
+    },
+    "qualification-phase-2f-report.md": {
+      "sha256": "120fd3d4e22d34bf8827fcdb30601e128fbe01f280293cfa106f94dccc188af9",
+      "size": 4971
+    },
+    "river-spatial-stability.csv": {
+      "sha256": "36bc1d63035efe72b0f42abc658795611f0aa9034ab550f08fb622d60dd1751d",
+      "size": 1308
+    },
+    "settlement-suitability.csv": {
+      "sha256": "9a1906e4549ecbd283af1d6e57e25bac33efce71326115f0cec0f51d197be8ce",
+      "size": 6522
+    },
+    "terrain-spatial-stability.csv": {
+      "sha256": "f975cb7c4c334ab314c4a4d6229c89a738b1ec62166bad9045382923e62e7be0",
+      "size": 4246
+    },
+    "traversal-comparison.csv": {
+      "sha256": "5e336c0db25dd84c043dc52da85abe9127c34caf1131fe623336ed2311bf281e",
+      "size": 4823
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "reference_files": {
+    "catchment-correspondence.csv": {
+      "sha256": "60b95dc25a06e74b9e1bf445713ef8d31727ed80ab25e2b9539804a2a962b433",
+      "size": 1388546
+    },
+    "crossing-candidates.csv": {
+      "sha256": "06fa9a74fc0d70d86706839a741b2983587952fcc4dbcf93398a817e7444a929",
+      "size": 6219
+    },
+    "diagnostics/representative-map-cases.csv": {
+      "sha256": "b9b6b0d109501c41cab4b17f970647ef4694a6f627040f227e1c34a4b5856a62",
+      "size": 90
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/biome-agreement.png": {
+      "sha256": "332eb1d6b81ba764e36bf7f112d53e8f5497ef89c95821016ab0c78c483905de",
+      "size": 11484
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/catchments-a.png": {
+      "sha256": "1f8b922031c97dfe2fa29d6f30d6367fdbbf849bb1a35e3b87a07ef1226abde5",
+      "size": 6411
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/catchments-b.png": {
+      "sha256": "0cd5776bc31725c0e7fe27a2594c82a8a8371ac898a24987e06bc8a207f650b3",
+      "size": 9479
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/coastline-overlay.png": {
+      "sha256": "222d2ac7387f5309bc57ca216bdfbef6abbf270b6cfcb96d7338258d2a7adefb",
+      "size": 2730
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/elevation-a.png": {
+      "sha256": "7aa0248002e67eb562eea22dc80c0db69a64cdf75c8c19b717739ff820530a3d",
+      "size": 115137
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/elevation-b.png": {
+      "sha256": "b6a5cd9259ba6d35eee539a72a2d143264f650719cef840a311a426c7d1dadd7",
+      "size": 118218
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/elevation-difference.png": {
+      "sha256": "141e9aec8d2e4d58a5e9f408cf7557bd8a3142e5485c0a174e678f6da4c24095",
+      "size": 188463
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/lakes-overlay.png": {
+      "sha256": "8e5302a1cafda4dd8e8e51e8b994e36834d764852a4807d708456921cc2e3e86",
+      "size": 4262
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/land-mask-overlay.png": {
+      "sha256": "2472794c564cd82060559f5bb23bf91daebed99400389c095c9f4915e3285b26",
+      "size": 2561
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/local-elevation-difference.png": {
+      "sha256": "1b12ef0393eeaaec83a090703d82b019c5d3229ccaab70fc44b73f7d5bb7ca1f",
+      "size": 10414
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/local-rivers-overlay.png": {
+      "sha256": "0d03400aeed468d32aa1b5a76dc025fca80a0992b98f4e17b40ac9d21f4985a9",
+      "size": 177
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/potential-river-crossings.png": {
+      "sha256": "8089a81ad985655393704896403e3a773e29bfa77aec15582bdce07696bfdbe6",
+      "size": 1190
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/river-network-displacement.png": {
+      "sha256": "526f1d60a1a49b18cffe79440d128d0847a2dc071a312241dc485f839b65e877",
+      "size": 20510
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/rivers-overlay.png": {
+      "sha256": "89e4072af65da095e4b1b219e984b6ea7e6c4df134baedc08ca62fb6d8f4bd98",
+      "size": 3401
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/settlement-candidates.png": {
+      "sha256": "0a9cec976fca45d27bb48810306730688ff70908af1d4eb74f2b2c332966ec74",
+      "size": 3718
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/traversal-routes.png": {
+      "sha256": "e2b9d0d3fd7f1f871337ab452117d77f8c78b5d2120aeab771cc72eb6e55d099",
+      "size": 1761
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r175-r350/walkability.png": {
+      "sha256": "a67620cfaa7537ddaf67792c41e9c9efd2ec17bc3439b65e52de114bcb2e1561",
+      "size": 2424
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/biome-agreement.png": {
+      "sha256": "9c05b0cb560c262578efb6e16f962f1ea0923d8ffba766e16de6eddb1a093d99",
+      "size": 10491
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/catchments-a.png": {
+      "sha256": "0cd5776bc31725c0e7fe27a2594c82a8a8371ac898a24987e06bc8a207f650b3",
+      "size": 9479
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/catchments-b.png": {
+      "sha256": "3ca02b1f10854749c14a353bd177a6b73eb4376a90ee8f0f11909b6706d53181",
+      "size": 9219
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/coastline-overlay.png": {
+      "sha256": "0324ff3a694a59c38cc279ee247723a94a6caf789f3d42850a9d0277e2e6c26d",
+      "size": 2487
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/elevation-a.png": {
+      "sha256": "b6a5cd9259ba6d35eee539a72a2d143264f650719cef840a311a426c7d1dadd7",
+      "size": 118218
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/elevation-b.png": {
+      "sha256": "3a5478180c6b9b5242c852844079b76a1dd181ef16ecf9786b06a78e4241ff34",
+      "size": 119712
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/elevation-difference.png": {
+      "sha256": "5dd728e087819c4a7c2f80da1fb4af886164cbeb0a100bf0cc7b35b876e6cb48",
+      "size": 133614
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/lakes-overlay.png": {
+      "sha256": "9c228df7b1590f0d2615c1ab460d7714a7d3d8bc577f0e39d0a60c44e175ac7f",
+      "size": 4203
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/land-mask-overlay.png": {
+      "sha256": "1d89d57dc695f1a3c460c95ae099d654696aaba215e0a6ad826e90c154b2b43d",
+      "size": 2522
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/local-elevation-difference.png": {
+      "sha256": "986ff685091887e72a213089ead3b0c434914602716361703b1a31152ad7f0b0",
+      "size": 5382
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/local-rivers-overlay.png": {
+      "sha256": "0d03400aeed468d32aa1b5a76dc025fca80a0992b98f4e17b40ac9d21f4985a9",
+      "size": 177
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/potential-river-crossings.png": {
+      "sha256": "478122531b7e1884078d294b9d13d0bea80090026e31a9c85cc87e65e0bc9a6c",
+      "size": 1199
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/river-network-displacement.png": {
+      "sha256": "78c77777ccd9af164595c673458403a157ea877888ff988291fc9b61f470e1e5",
+      "size": 18937
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/rivers-overlay.png": {
+      "sha256": "30a9962b9a8446f7ecf22f9f96c8d05816bb67d8f9d26c439668806586a0c941",
+      "size": 3389
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/settlement-candidates.png": {
+      "sha256": "bafa0a37af4665b7f8053f2f7e977e84ed9c18a2b34a07c596cdb41f721925dd",
+      "size": 3329
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/traversal-routes.png": {
+      "sha256": "335636c74eea46936a393a7b4a88bf86e66e032ff849610d16190df944fc9cab",
+      "size": 1721
+    },
+    "diagnostics/seed-24301/fixed_terrain_spectrum/r350-r700/walkability.png": {
+      "sha256": "36f5e163c43b142efb019b081ec9fda887dcb7bafee3f84e1a364110951081c1",
+      "size": 2377
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/biome-agreement.png": {
+      "sha256": "a7b9cddc74e7255ef76756dff32f2a7fa75fb8498072ff9abbd5af7e23fa65bb",
+      "size": 11481
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/catchments-a.png": {
+      "sha256": "1f8b922031c97dfe2fa29d6f30d6367fdbbf849bb1a35e3b87a07ef1226abde5",
+      "size": 6411
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/catchments-b.png": {
+      "sha256": "9f35c233f1ecedd0d31090aabfae472f849df65f32b16ceb6f0a1a2ba589ebf0",
+      "size": 9418
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/coastline-overlay.png": {
+      "sha256": "222d2ac7387f5309bc57ca216bdfbef6abbf270b6cfcb96d7338258d2a7adefb",
+      "size": 2730
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/elevation-a.png": {
+      "sha256": "7aa0248002e67eb562eea22dc80c0db69a64cdf75c8c19b717739ff820530a3d",
+      "size": 115137
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/elevation-b.png": {
+      "sha256": "ca398fe000a9d0fe6a51ef6013dac474b035f0e9dcf2281aaafc32dd55097cef",
+      "size": 118609
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/elevation-difference.png": {
+      "sha256": "c4dbe968b293e0c18aceb7d187e3b35c18d1bdea99c286390e5c7b78feb84451",
+      "size": 200110
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/lakes-overlay.png": {
+      "sha256": "6999bc2cb6815496f1ca90ef415d2e58d73d0e51a7a4c35276008a92002117e3",
+      "size": 4300
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/land-mask-overlay.png": {
+      "sha256": "2472794c564cd82060559f5bb23bf91daebed99400389c095c9f4915e3285b26",
+      "size": 2561
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/local-elevation-difference.png": {
+      "sha256": "b32a66ab66a4fa50f74225857469762ccc188c15347ab50fbfb414c5d4dc74ce",
+      "size": 10534
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/local-rivers-overlay.png": {
+      "sha256": "0d03400aeed468d32aa1b5a76dc025fca80a0992b98f4e17b40ac9d21f4985a9",
+      "size": 177
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/potential-river-crossings.png": {
+      "sha256": "8089a81ad985655393704896403e3a773e29bfa77aec15582bdce07696bfdbe6",
+      "size": 1190
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/river-network-displacement.png": {
+      "sha256": "b69d50e34513f76778d1e983993895067d9a449beedf8d38c5004c77745692f8",
+      "size": 22090
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/rivers-overlay.png": {
+      "sha256": "2ee2a8f166d04f4819594671c0a9850dfab0b4719ae42d5a616322be4bd97112",
+      "size": 3521
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/settlement-candidates.png": {
+      "sha256": "6798bf64c8d3cf5827263a0127aa9108e5e1a717611f29058b1dcb128eabdbc3",
+      "size": 3716
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/traversal-routes.png": {
+      "sha256": "e1abf03e8150655a2f64b899e4a858ee1ceadbbb149ca1cd903d1dbff14b2b6a",
+      "size": 1726
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r175-r350/walkability.png": {
+      "sha256": "a67620cfaa7537ddaf67792c41e9c9efd2ec17bc3439b65e52de114bcb2e1561",
+      "size": 2424
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/biome-agreement.png": {
+      "sha256": "5fa6fa430ec1933424fe0c1e71d7acb027393c3325b3f4ee4975713058b86bbb",
+      "size": 10617
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/catchments-a.png": {
+      "sha256": "9f35c233f1ecedd0d31090aabfae472f849df65f32b16ceb6f0a1a2ba589ebf0",
+      "size": 9418
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/catchments-b.png": {
+      "sha256": "2a35010a8d41d82b7699b24b5311c04ac7856f08825b6e399d1fc5d202880924",
+      "size": 9327
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/coastline-overlay.png": {
+      "sha256": "0324ff3a694a59c38cc279ee247723a94a6caf789f3d42850a9d0277e2e6c26d",
+      "size": 2487
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/elevation-a.png": {
+      "sha256": "ca398fe000a9d0fe6a51ef6013dac474b035f0e9dcf2281aaafc32dd55097cef",
+      "size": 118609
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/elevation-b.png": {
+      "sha256": "7a044d6555045f87045b2eb615f74afae1cdb794b519d3ce4bb4bc37568c915c",
+      "size": 119802
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/elevation-difference.png": {
+      "sha256": "2ab3b18464f0eb282daaa58ba9a9dde7a4db4e49e35e78ee0e54a89ce4f9de4c",
+      "size": 182293
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/lakes-overlay.png": {
+      "sha256": "dcea8167a3c768e108a747c59e359bc1c56c1bc023e93ace893a42ac37d26281",
+      "size": 4330
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/land-mask-overlay.png": {
+      "sha256": "1d89d57dc695f1a3c460c95ae099d654696aaba215e0a6ad826e90c154b2b43d",
+      "size": 2522
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/local-elevation-difference.png": {
+      "sha256": "81b18a0373710f9b7e421b409090a8b7b62ef71df700f9af3bf35b5e46960a47",
+      "size": 9493
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/local-rivers-overlay.png": {
+      "sha256": "0d03400aeed468d32aa1b5a76dc025fca80a0992b98f4e17b40ac9d21f4985a9",
+      "size": 177
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/potential-river-crossings.png": {
+      "sha256": "73329dbb55d4a25e29a932f90a12218e0c9886dfbfdade9db846edd48b387a6d",
+      "size": 1188
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/river-network-displacement.png": {
+      "sha256": "4fe26e4ee24af9b63675571cdaedb79d217fca0a25b9389392fe55ee56ae2102",
+      "size": 20406
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/rivers-overlay.png": {
+      "sha256": "c9ed24af9bd5a06e04c9bc970a86eb422364c92cfb30c2a78a24737da82418b8",
+      "size": 3635
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/settlement-candidates.png": {
+      "sha256": "4b2ab9cb58be947dd1a165a21790c88a7ec4ebb9fb1e0d80250a565b5ac77683",
+      "size": 3466
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/traversal-routes.png": {
+      "sha256": "777e870d669d77c6445882af1b4e18c55b094dcf20082b7012d7d11f6160c4d8",
+      "size": 1704
+    },
+    "diagnostics/seed-24301/scale_aware_detail/r350-r700/walkability.png": {
+      "sha256": "36f5e163c43b142efb019b081ec9fda887dcb7bafee3f84e1a364110951081c1",
+      "size": 2377
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/biome-agreement.png": {
+      "sha256": "87e636c03079d2d91bad9c803e31c408e66cc957b1a959b9b374f07a615c795d",
+      "size": 6669
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/catchments-a.png": {
+      "sha256": "277f9d219efbc142a610ad531e80fc66777b3a2097b6eede8c328f872cba5e6b",
+      "size": 5865
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/catchments-b.png": {
+      "sha256": "bfe963c2e5bfaffbe83a2127303bdec2980e78e9ccf1cd053e0b684abaf54a25",
+      "size": 9624
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/coastline-overlay.png": {
+      "sha256": "02df6bb4414653c57b44d62db69689ddff90f414b236d8dda0a0520dda598524",
+      "size": 3682
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/elevation-a.png": {
+      "sha256": "291e6529e7576fd5bc0a0e52ef8665aa7736d8b5a3677f5b8a53200a5a2e9773",
+      "size": 117813
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/elevation-b.png": {
+      "sha256": "5d7b8034e47f0f8cbe3b7301b078374bdf07f027cfbbaf4112e2e809a9de856f",
+      "size": 121126
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/elevation-difference.png": {
+      "sha256": "35734f7e0c8f79ce5ac7f9168bfe1a924e57332395161a8a88edede4d208f342",
+      "size": 189261
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/lakes-overlay.png": {
+      "sha256": "69c689be30db0c36a438d51949e0b77078e7b7d6c596815b87542720e3884902",
+      "size": 1357
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/land-mask-overlay.png": {
+      "sha256": "7d02faef946e1a7d38bfd2a94ffac7d0beb90f3b9b5d4c5881f9590a09fcc26a",
+      "size": 3299
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/local-elevation-difference.png": {
+      "sha256": "a77e15047b338e9387128ced33db7469bbb395b5ed0046f8c87bf3de364a77d0",
+      "size": 9565
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/local-rivers-overlay.png": {
+      "sha256": "0d03400aeed468d32aa1b5a76dc025fca80a0992b98f4e17b40ac9d21f4985a9",
+      "size": 177
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/potential-river-crossings.png": {
+      "sha256": "ed00152aa16fba98547d9df895b17b86b16676751c0d3a8d269b7de6aaee0abb",
+      "size": 1117
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/river-network-displacement.png": {
+      "sha256": "440f9f0d12281a1084a1b5d838bc91c8ad6714255a37c9ef151273a068527012",
+      "size": 12615
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/rivers-overlay.png": {
+      "sha256": "0ec9d893ea89c4030638b23817599ad11268431a1958706ab33f7bea36e393ac",
+      "size": 1892
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/settlement-candidates.png": {
+      "sha256": "1c5dc0643b3a2ed4f8d973271db097142fceb9277eee06ac37f32ee60b39b0b4",
+      "size": 1323
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/traversal-routes.png": {
+      "sha256": "b806bba1797599d8ed26d32deb2a8e29e863483754f518e003b995a50a8db66f",
+      "size": 1280
+    },
+    "diagnostics/seed-285101/fixed_terrain_spectrum/r175-r350/walkability.png": {
+      "sha256": "136d894a7429148c3108ee61dd28d1254a8beec707aef558482f6ab558c20b41",
+      "size": 3190
+    },
+    "lake-correspondence.csv": {
+      "sha256": "3610961c120b7be1161ea9beb26affbc4c0994a0f75bbad03ea88202fa46ee6b",
+      "size": 54385
+    },
+    "manifest.json": {
+      "sha256": "202fe4f7c82245f7ccd1ec995c219f495d2503b0b3aace8450e97442cbef244d",
+      "size": 2268
+    },
+    "paired-comparisons.csv": {
+      "sha256": "2ccf20011a6e94a8bd7e432b9b4c85786763c44db957759830f6ba2442cfeaf1",
+      "size": 3002
+    },
+    "performance-raw.csv": {
+      "sha256": "4abc7f691a1c81bc93f4baee73e57f974c6e76305ca7f1268f11d807256281e7",
+      "size": 802
+    },
+    "performance-summary.csv": {
+      "sha256": "941ab61b51d3fe1fdb0ae5bb44a4836a9fa9f4bb1b4d834be245f4857c22c249",
+      "size": 680
+    },
+    "qualification-phase-2f-report.md": {
+      "sha256": "120fd3d4e22d34bf8827fcdb30601e128fbe01f280293cfa106f94dccc188af9",
+      "size": 4971
+    },
+    "river-spatial-stability.csv": {
+      "sha256": "36bc1d63035efe72b0f42abc658795611f0aa9034ab550f08fb622d60dd1751d",
+      "size": 1308
+    },
+    "settlement-suitability.csv": {
+      "sha256": "9a1906e4549ecbd283af1d6e57e25bac33efce71326115f0cec0f51d197be8ce",
+      "size": 6522
+    },
+    "terrain-spatial-stability.csv": {
+      "sha256": "f975cb7c4c334ab314c4a4d6229c89a738b1ec62166bad9045382923e62e7be0",
+      "size": 4246
+    },
+    "traversal-comparison.csv": {
+      "sha256": "5e336c0db25dd84c043dc52da85abe9127c34caf1131fe623336ed2311bf281e",
+      "size": 4823
+    }
+  }
+}

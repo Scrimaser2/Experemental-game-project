@@ -1,0 +1,344 @@
+{
+  "candidate_files": {
+    "cascade-transfers.csv": {
+      "sha256": "193185c2120785f5b4279dcf8219af31c58663136853b2b74d56128a29140016",
+      "size": 9210
+    },
+    "depressions.csv": {
+      "sha256": "45d875058837303fe7763731f5ff71f920c370d637138c70a7b32a8528452155",
+      "size": 25648
+    },
+    "diagnostics/seed-229668/heightmap.png": {
+      "sha256": "15e2408515e5a7f997b6147132b90baa4f6a2a2f3f09620ed68d43bab9724424",
+      "size": 2720841
+    },
+    "diagnostics/seed-229668/river-direction-histogram.png": {
+      "sha256": "affe83871270917c55c75ab540dae5e67d8a65a240ca6f2597d3976808b9274c",
+      "size": 15852
+    },
+    "diagnostics/seed-229668/river-self-intersections.png": {
+      "sha256": "4e06a575d2fe82e4a431cce93f2a3aec93b075d326f14ae5fd8519a0e3c20e5b",
+      "size": 6386
+    },
+    "diagnostics/seed-229668/river-sinuosity-comparison.png": {
+      "sha256": "0c3539f2a3aa0b38c0fe0432c97ae6df751a4ae0ed2251960f8cc8e31f2d140a",
+      "size": 8816
+    },
+    "diagnostics/seed-229668/river-sinuosity-windows.png": {
+      "sha256": "cdb85619caa05bc77d11a9ac5b01205f9821a5980c0a790bfe28a6d7e9fd76ad",
+      "size": 16892
+    },
+    "diagnostics/seed-229668/rivers-raw.png": {
+      "sha256": "0ee71e50844bb6667907186ad5da43208bfbac8a67f3c8baaa6e945ab20c5659",
+      "size": 2775642
+    },
+    "diagnostics/seed-229668/rivers-side-by-side.png": {
+      "sha256": "7f261ecc32f201ee070ad9d2ef432379b9e554e229b42a114b755080cc9aa10d",
+      "size": 2390073
+    },
+    "diagnostics/seed-229668/rivers-smoothed.png": {
+      "sha256": "f4b66188dbd9d7ca3f9ff42dd6c6fa33adc81b7a38536a007eeb60614a8bc37e",
+      "size": 2777601
+    },
+    "diagnostics/seed-24301/heightmap.png": {
+      "sha256": "df9f46b8371036669d6a118a0688b8662627a2e8c18c9fcb9d57208a62ae022e",
+      "size": 1289266
+    },
+    "diagnostics/seed-24301/river-direction-histogram.png": {
+      "sha256": "d1b1d36edbe73893d814551ac8421861256e88fc0e46a797dda0f6ab20080fbc",
+      "size": 16384
+    },
+    "diagnostics/seed-24301/river-self-intersections.png": {
+      "sha256": "4e06a575d2fe82e4a431cce93f2a3aec93b075d326f14ae5fd8519a0e3c20e5b",
+      "size": 6386
+    },
+    "diagnostics/seed-24301/river-sinuosity-comparison.png": {
+      "sha256": "617797729438b386474802e9205a428d9dc87424a7f427f742f5ff2737909d1b",
+      "size": 8864
+    },
+    "diagnostics/seed-24301/river-sinuosity-windows.png": {
+      "sha256": "b26d9f67ee729b8e4be700a96d38cb459471fa252a937bf6c041f00318d51bc7",
+      "size": 17162
+    },
+    "diagnostics/seed-24301/rivers-raw.png": {
+      "sha256": "3ea8f183f94715ecd18f940e6a9d35a555d479b35d492c8982eb848988b89d72",
+      "size": 1339383
+    },
+    "diagnostics/seed-24301/rivers-side-by-side.png": {
+      "sha256": "63690b175dc17c9e8d443e664fe3ffbb6ac14e497ca8a4cae0807777d011a000",
+      "size": 1109246
+    },
+    "diagnostics/seed-24301/rivers-smoothed.png": {
+      "sha256": "70b2e01ae9c9588dd28338eb4eb2faf5773c5605119623d816164c252c892954",
+      "size": 1340797
+    },
+    "diagnostics/seed-285101/heightmap.png": {
+      "sha256": "04e75943513d5d52b09762d0d230cb2bb7c67709ad4ee652318c84a6afa1cfb8",
+      "size": 678755
+    },
+    "diagnostics/seed-285101/river-direction-histogram.png": {
+      "sha256": "222e15c72bb3d8df475817dca97a4fb968a7706509f18b916c4a3abb32884048",
+      "size": 17895
+    },
+    "diagnostics/seed-285101/river-self-intersections.png": {
+      "sha256": "4e06a575d2fe82e4a431cce93f2a3aec93b075d326f14ae5fd8519a0e3c20e5b",
+      "size": 6386
+    },
+    "diagnostics/seed-285101/river-sinuosity-comparison.png": {
+      "sha256": "fa8c2604abe812685dfadb44c658727ac3189d8f00b3b26253a31dd9e901a193",
+      "size": 9017
+    },
+    "diagnostics/seed-285101/river-sinuosity-windows.png": {
+      "sha256": "0a72a4ee11b222e4863f59d66516f259114700297506e0ed7e7b3740166d3d2d",
+      "size": 16955
+    },
+    "diagnostics/seed-285101/rivers-raw.png": {
+      "sha256": "95ecf1d47c1c1237073c7644a543081bf53fd0c5dd2324ad5bbad505d73452fb",
+      "size": 682022
+    },
+    "diagnostics/seed-285101/rivers-side-by-side.png": {
+      "sha256": "d7e90dc705b888ee90fe82c5ecec00c62d6fa9c4d5cbff65270a342f2dd93f76",
+      "size": 543089
+    },
+    "diagnostics/seed-285101/rivers-smoothed.png": {
+      "sha256": "f32eba073a3fb5a40437e41153159250ae066830f2f125d5eef3f7f7e5878394",
+      "size": 683259
+    },
+    "directional-metrics.csv": {
+      "sha256": "188639e0f1643e58a6ff6f0a5d85a42548dc2f073731e459f5695406561e4f6b",
+      "size": 15437
+    },
+    "hydrology-metrics.csv": {
+      "sha256": "6b0e32fee364efab7c307d680e05dc2d98a3eeceac76338180b414e99d76305b",
+      "size": 309
+    },
+    "lakes.csv": {
+      "sha256": "7eaa2e24eb05e19ddca793a94dec316c4eedc1100cdd4412bbb074b9cb3d196c",
+      "size": 27705
+    },
+    "manifest.json": {
+      "sha256": "d3b8b5df4274f8495bad036258bf2325b5fd8031a0a9e32eb511273ecdadfec6",
+      "size": 2543
+    },
+    "performance.csv": {
+      "sha256": "265f5ce8100b401811283c134a2f90635cad8d8d74375173e755c243cb3d4440",
+      "size": 5303
+    },
+    "potential-basins.csv": {
+      "sha256": "0b9132977b7c26ca4adb85ad78e77fc21470fa69933978b274e982dff9ff9483",
+      "size": 16444
+    },
+    "raw-smoothed-bootstrap.csv": {
+      "sha256": "5bd4927f7fa62882fd35ab9c246980d5e3ab012d6a87295ed9b718e27363102d",
+      "size": 630
+    },
+    "raw-smoothed-paired.csv": {
+      "sha256": "c319f2a98dd5df68d4a9c12a89461f2768f169236119573d3596be7bc21e7d49",
+      "size": 619
+    },
+    "report.md": {
+      "sha256": "90e08b2624469047948ad4c446d0b2254e7d545bd46ada88e69d44157bf3fa32",
+      "size": 8769
+    },
+    "river-geometry.csv": {
+      "sha256": "2cce310d4610ffd80c9816627db8643fa8b3cc79641405ba2d496ed90d49a880",
+      "size": 794388
+    },
+    "river-segments.csv": {
+      "sha256": "eeb5f15fd34c52be701a9c10e930d14e2a30f3f71af4453ba0d9cd884bab3ec7",
+      "size": 88521
+    },
+    "river-sinuosity.csv": {
+      "sha256": "f17dfa15b1aa64d47545a9073e1b0e05ac1f9c254dcc1372b37adc56976a7796",
+      "size": 229270
+    },
+    "seeds.csv": {
+      "sha256": "2b18d80795a36b9acc2c15f07b0d8aa3d8f60872fa0151b140c7524b02841eb0",
+      "size": 46
+    },
+    "summary.json": {
+      "sha256": "fb24023861c1a468d68c58fffe00317f29e3de2db4c9aef34c5c9f04dc41fb78",
+      "size": 3779
+    },
+    "terrain-distributions.csv": {
+      "sha256": "9fb984492188046f33bb93f1db757771058fa37d6f19ba8c21cca9e47be24c0c",
+      "size": 1210
+    },
+    "terrain-metrics.csv": {
+      "sha256": "3af43a9758377fdb31110930d495044830e99379bdf1aaf7fa1f35f892b4dc0f",
+      "size": 1265
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "reference_files": {
+    "cascade-transfers.csv": {
+      "sha256": "193185c2120785f5b4279dcf8219af31c58663136853b2b74d56128a29140016",
+      "size": 9210
+    },
+    "depressions.csv": {
+      "sha256": "45d875058837303fe7763731f5ff71f920c370d637138c70a7b32a8528452155",
+      "size": 25648
+    },
+    "diagnostics/seed-229668/heightmap.png": {
+      "sha256": "15e2408515e5a7f997b6147132b90baa4f6a2a2f3f09620ed68d43bab9724424",
+      "size": 2720841
+    },
+    "diagnostics/seed-229668/river-direction-histogram.png": {
+      "sha256": "affe83871270917c55c75ab540dae5e67d8a65a240ca6f2597d3976808b9274c",
+      "size": 15852
+    },
+    "diagnostics/seed-229668/river-self-intersections.png": {
+      "sha256": "4e06a575d2fe82e4a431cce93f2a3aec93b075d326f14ae5fd8519a0e3c20e5b",
+      "size": 6386
+    },
+    "diagnostics/seed-229668/river-sinuosity-comparison.png": {
+      "sha256": "0c3539f2a3aa0b38c0fe0432c97ae6df751a4ae0ed2251960f8cc8e31f2d140a",
+      "size": 8816
+    },
+    "diagnostics/seed-229668/river-sinuosity-windows.png": {
+      "sha256": "cdb85619caa05bc77d11a9ac5b01205f9821a5980c0a790bfe28a6d7e9fd76ad",
+      "size": 16892
+    },
+    "diagnostics/seed-229668/rivers-raw.png": {
+      "sha256": "0ee71e50844bb6667907186ad5da43208bfbac8a67f3c8baaa6e945ab20c5659",
+      "size": 2775642
+    },
+    "diagnostics/seed-229668/rivers-side-by-side.png": {
+      "sha256": "7f261ecc32f201ee070ad9d2ef432379b9e554e229b42a114b755080cc9aa10d",
+      "size": 2390073
+    },
+    "diagnostics/seed-229668/rivers-smoothed.png": {
+      "sha256": "f4b66188dbd9d7ca3f9ff42dd6c6fa33adc81b7a38536a007eeb60614a8bc37e",
+      "size": 2777601
+    },
+    "diagnostics/seed-24301/heightmap.png": {
+      "sha256": "df9f46b8371036669d6a118a0688b8662627a2e8c18c9fcb9d57208a62ae022e",
+      "size": 1289266
+    },
+    "diagnostics/seed-24301/river-direction-histogram.png": {
+      "sha256": "d1b1d36edbe73893d814551ac8421861256e88fc0e46a797dda0f6ab20080fbc",
+      "size": 16384
+    },
+    "diagnostics/seed-24301/river-self-intersections.png": {
+      "sha256": "4e06a575d2fe82e4a431cce93f2a3aec93b075d326f14ae5fd8519a0e3c20e5b",
+      "size": 6386
+    },
+    "diagnostics/seed-24301/river-sinuosity-comparison.png": {
+      "sha256": "617797729438b386474802e9205a428d9dc87424a7f427f742f5ff2737909d1b",
+      "size": 8864
+    },
+    "diagnostics/seed-24301/river-sinuosity-windows.png": {
+      "sha256": "b26d9f67ee729b8e4be700a96d38cb459471fa252a937bf6c041f00318d51bc7",
+      "size": 17162
+    },
+    "diagnostics/seed-24301/rivers-raw.png": {
+      "sha256": "3ea8f183f94715ecd18f940e6a9d35a555d479b35d492c8982eb848988b89d72",
+      "size": 1339383
+    },
+    "diagnostics/seed-24301/rivers-side-by-side.png": {
+      "sha256": "63690b175dc17c9e8d443e664fe3ffbb6ac14e497ca8a4cae0807777d011a000",
+      "size": 1109246
+    },
+    "diagnostics/seed-24301/rivers-smoothed.png": {
+      "sha256": "70b2e01ae9c9588dd28338eb4eb2faf5773c5605119623d816164c252c892954",
+      "size": 1340797
+    },
+    "diagnostics/seed-285101/heightmap.png": {
+      "sha256": "04e75943513d5d52b09762d0d230cb2bb7c67709ad4ee652318c84a6afa1cfb8",
+      "size": 678755
+    },
+    "diagnostics/seed-285101/river-direction-histogram.png": {
+      "sha256": "222e15c72bb3d8df475817dca97a4fb968a7706509f18b916c4a3abb32884048",
+      "size": 17895
+    },
+    "diagnostics/seed-285101/river-self-intersections.png": {
+      "sha256": "4e06a575d2fe82e4a431cce93f2a3aec93b075d326f14ae5fd8519a0e3c20e5b",
+      "size": 6386
+    },
+    "diagnostics/seed-285101/river-sinuosity-comparison.png": {
+      "sha256": "fa8c2604abe812685dfadb44c658727ac3189d8f00b3b26253a31dd9e901a193",
+      "size": 9017
+    },
+    "diagnostics/seed-285101/river-sinuosity-windows.png": {
+      "sha256": "0a72a4ee11b222e4863f59d66516f259114700297506e0ed7e7b3740166d3d2d",
+      "size": 16955
+    },
+    "diagnostics/seed-285101/rivers-raw.png": {
+      "sha256": "95ecf1d47c1c1237073c7644a543081bf53fd0c5dd2324ad5bbad505d73452fb",
+      "size": 682022
+    },
+    "diagnostics/seed-285101/rivers-side-by-side.png": {
+      "sha256": "d7e90dc705b888ee90fe82c5ecec00c62d6fa9c4d5cbff65270a342f2dd93f76",
+      "size": 543089
+    },
+    "diagnostics/seed-285101/rivers-smoothed.png": {
+      "sha256": "f32eba073a3fb5a40437e41153159250ae066830f2f125d5eef3f7f7e5878394",
+      "size": 683259
+    },
+    "directional-metrics.csv": {
+      "sha256": "188639e0f1643e58a6ff6f0a5d85a42548dc2f073731e459f5695406561e4f6b",
+      "size": 15437
+    },
+    "hydrology-metrics.csv": {
+      "sha256": "6b0e32fee364efab7c307d680e05dc2d98a3eeceac76338180b414e99d76305b",
+      "size": 309
+    },
+    "lakes.csv": {
+      "sha256": "7eaa2e24eb05e19ddca793a94dec316c4eedc1100cdd4412bbb074b9cb3d196c",
+      "size": 27705
+    },
+    "manifest.json": {
+      "sha256": "08c9bac172b8f28b599d36b1001090e325c63ecd3543c58d9ad00336a465f60d",
+      "size": 2544
+    },
+    "performance.csv": {
+      "sha256": "d2fb896a468e49bd64df82733987f9dadafe9cde1053b3032eadaedb7eaf1639",
+      "size": 5290
+    },
+    "potential-basins.csv": {
+      "sha256": "0b9132977b7c26ca4adb85ad78e77fc21470fa69933978b274e982dff9ff9483",
+      "size": 16444
+    },
+    "raw-smoothed-bootstrap.csv": {
+      "sha256": "5bd4927f7fa62882fd35ab9c246980d5e3ab012d6a87295ed9b718e27363102d",
+      "size": 630
+    },
+    "raw-smoothed-paired.csv": {
+      "sha256": "c319f2a98dd5df68d4a9c12a89461f2768f169236119573d3596be7bc21e7d49",
+      "size": 619
+    },
+    "report.md": {
+      "sha256": "1bff74f0154f4d8bcdd606f51938f7a3350ba19dc2f1d92ae7579ff719df5c4e",
+      "size": 8766
+    },
+    "river-geometry.csv": {
+      "sha256": "2cce310d4610ffd80c9816627db8643fa8b3cc79641405ba2d496ed90d49a880",
+      "size": 794388
+    },
+    "river-segments.csv": {
+      "sha256": "eeb5f15fd34c52be701a9c10e930d14e2a30f3f71af4453ba0d9cd884bab3ec7",
+      "size": 88521
+    },
+    "river-sinuosity.csv": {
+      "sha256": "f17dfa15b1aa64d47545a9073e1b0e05ac1f9c254dcc1372b37adc56976a7796",
+      "size": 229270
+    },
+    "seeds.csv": {
+      "sha256": "2b18d80795a36b9acc2c15f07b0d8aa3d8f60872fa0151b140c7524b02841eb0",
+      "size": 46
+    },
+    "summary.json": {
+      "sha256": "e8e38ff91765926fc6fb28c296690420bfc4004fadfa61e52752fcf69f94c1f2",
+      "size": 3784
+    },
+    "terrain-distributions.csv": {
+      "sha256": "9fb984492188046f33bb93f1db757771058fa37d6f19ba8c21cca9e47be24c0c",
+      "size": 1210
+    },
+    "terrain-metrics.csv": {
+      "sha256": "8962aa91b944cb408cddf3e550404b3d339748d7d45edf09780f07720920a50e",
+      "size": 1265
+    }
+  }
+}

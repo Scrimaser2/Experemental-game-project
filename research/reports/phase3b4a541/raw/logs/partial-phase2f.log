@@ -1,0 +1,46 @@
+Exception in thread "main" java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3541)
+	at java.base/java.lang.AbstractStringBuilder.ensureCapacityInternal(AbstractStringBuilder.java:242)
+	at java.base/java.lang.AbstractStringBuilder.append(AbstractStringBuilder.java:762)
+	at java.base/java.lang.StringBuilder.append(StringBuilder.java:239)
+	at java.base/java.util.Arrays.toString(Arrays.java:4932)
+	at com.dungeonMaster.generation.Hydrology.toString(HydrologyResolver.kt)
+	at java.base/java.lang.StringConcatHelper.stringOf(StringConcatHelper.java:467)
+	at java.base/java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(DirectMethodHandle$Holder)
+	at java.base/java.lang.invoke.LambdaForm$MH/0x00000008000bb400.invoke(LambdaForm$MH)
+	at java.base/java.lang.invoke.Invokers$Holder.linkToTargetMethod(Invokers$Holder)
+	at com.dungeonMaster.generation.GeneratedWorld.toString(GeneratedWorld.kt)
+	at java.base/java.lang.StringConcatHelper.stringOf(StringConcatHelper.java:467)
+	at java.base/java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(DirectMethodHandle$Holder)
+	at java.base/java.lang.invoke.LambdaForm$MH/0x00000008000b8800.invoke(LambdaForm$MH)
+	at java.base/java.lang.invoke.Invokers$Holder.linkToTargetMethod(Invokers$Holder)
+	at com.dungeonMaster.terrainresearch.Phase2FLayer.toString(Phase2FData.kt)
+	at java.base/java.lang.StringConcatHelper.stringOf(StringConcatHelper.java:467)
+	at java.base/java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(DirectMethodHandle$Holder)
+	at java.base/java.lang.invoke.LambdaForm$MH/0x00000008000b6c00.invoke(LambdaForm$MH)
+	at java.base/java.lang.invoke.LambdaForm$MH/0x00000008000b7400.linkToTargetMethod(LambdaForm$MH)
+	at com.dungeonMaster.terrainresearch.Phase2FPairContext.toString(Phase2FData.kt)
+	at java.base/java.lang.StringConcatHelper.stringOf(StringConcatHelper.java:467)
+	at java.base/java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(DirectMethodHandle$Holder)
+	at java.base/java.lang.invoke.LambdaForm$MH/0x0000000800130400.invoke(LambdaForm$MH)
+	at java.base/java.lang.invoke.LambdaForm$MH/0x0000000800130c00.linkToTargetMethod(LambdaForm$MH)
+	at com.dungeonMaster.terrainresearch.Phase2FRoutes.appendCrossingCandidates(Phase2FRoutes.kt:68)
+	at com.dungeonMaster.terrainresearch.Phase2FRoutes.compareProfile(Phase2FRoutes.kt:51)
+	at com.dungeonMaster.terrainresearch.Phase2FRoutes.processRoutes(Phase2FRoutes.kt:24)
+	at com.dungeonMaster.terrainresearch.Phase2FComparison.processPair(Phase2FComparison.kt:19)
+	at com.dungeonMaster.terrainresearch.TerrainPhase2FResearch.runSeedLoop(TerrainPhase2FResearch.kt:52)
+	at com.dungeonMaster.terrainresearch.TerrainPhase2FResearch.main(TerrainPhase2FResearch.kt:30)
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':core:terrainPhase2FResearch' (registered in build file 'core/build.gradle').
+> Process 'command '/Users/redcollar/.gradle/jdks/eclipse_adoptium-21-x86_64-os_x.2/jdk-21.0.6+7/Contents/Home/bin/java'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 2m 51s

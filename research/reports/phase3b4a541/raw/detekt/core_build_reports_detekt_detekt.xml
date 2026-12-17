@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="4.3">
+<file name="core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt">
+	<error line="106" column="20" severity="error" message="The function main appears to be too complex based on Cyclomatic Complexity (complexity: 533). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="1667" column="17" severity="error" message="The function stitchLakeShoreline appears to be too complex based on Cyclomatic Complexity (complexity: 19). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="1720" column="18" severity="error" message="The function hashResult appears to be too complex based on Cyclomatic Complexity (complexity: 46). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="1834" column="18" severity="error" message="The function hashResultComponents appears to be too complex based on Cyclomatic Complexity (complexity: 56). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="2018" column="17" severity="error" message="The function hashContract appears to be too complex based on Cyclomatic Complexity (complexity: 24). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="2124" column="17" severity="error" message="The function writeL1LayerArtifacts appears to be too complex based on Cyclomatic Complexity (complexity: 44). The maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="106" column="20" severity="error" message="The function main appears to be too complex based on Cognitive Complexity (complexity: 526). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="1667" column="17" severity="error" message="The function stitchLakeShoreline appears to be too complex based on Cognitive Complexity (complexity: 17). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="2124" column="17" severity="error" message="The function writeL1LayerArtifacts appears to be too complex based on Cognitive Complexity (complexity: 54). Defined maximum allowed complexity for methods is set to &apos;15&apos;" source="detekt.CognitiveComplexMethod" />
+	<error line="538" column="21" severity="error" message="The function independentlyMeasureLake is too long (73). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="480" column="21" severity="error" message="The function lakeScope is too long (53). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="1720" column="18" severity="error" message="The function hashResult is too long (111). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="2124" column="17" severity="error" message="The function writeL1LayerArtifacts is too long (170). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="2018" column="17" severity="error" message="The function hashContract is too long (51). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="1834" column="18" severity="error" message="The function hashResultComponents is too long (139). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="106" column="20" severity="error" message="The function main is too long (1221). The maximum length is 50." source="detekt.LongMethod" />
+	<error line="33" column="8" severity="error" message="Class TerrainHierarchyPhase3A2bReplay is too large. Consider splitting it into smaller pieces." source="detekt.LargeClass" />
+	<error line="106" column="20" severity="error" message="Function main is nested too deeply." source="detekt.NestedBlockDepth" />
+	<error line="2124" column="17" severity="error" message="Function writeL1LayerArtifacts is nested too deeply." source="detekt.NestedBlockDepth" />
+</file>
+</checkstyle>

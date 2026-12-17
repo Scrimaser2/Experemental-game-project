@@ -1,0 +1,368 @@
+{
+  "candidate_files": {
+    "baseline-compatibility.csv": {
+      "sha256": "ebdc5b1fc76b072cf278aca8ddbbf8236244b48d49f0cf8981ee51daacccd109",
+      "size": 890
+    },
+    "diagnostics/seed-24301/terrain-a/accumulation-difference-before-after.png": {
+      "sha256": "4e493e125bc8405ee46f02e1f3de0146d832ad287f04f3fb44e541c5746f48fa",
+      "size": 4965
+    },
+    "diagnostics/seed-24301/terrain-a/accumulation-difference.png": {
+      "sha256": "f6451ba661f814c7cb00c17f968c9f1c50bb2884358a2e6bb3a6c1518c64a26b",
+      "size": 12519
+    },
+    "diagnostics/seed-24301/terrain-a/accumulation.png": {
+      "sha256": "56a56222957a2948ef76c1bfd148fb87a83e1c25c40684043a64daba75403599",
+      "size": 23240
+    },
+    "diagnostics/seed-24301/terrain-a/closed-sink-contributions.png": {
+      "sha256": "8f588cbe5e86ef215f9d74bebbe03b9ef800e11ebb8c6ab7273d7e6b5cf689ec",
+      "size": 6340
+    },
+    "diagnostics/seed-24301/terrain-a/d8-accumulation.png": {
+      "sha256": "76cffced50137802bb68a05670ea44a6adce4580b6a6572643e2d05719ce7481",
+      "size": 16395
+    },
+    "diagnostics/seed-24301/terrain-a/d8-directions.png": {
+      "sha256": "b6962d8782d7c22ca97bd3bf6debdf9cf2ddcee22e15e3d3f1dcf5e40c0f5811",
+      "size": 7085
+    },
+    "diagnostics/seed-24301/terrain-a/dinf-accumulation.png": {
+      "sha256": "85ecd46e66457aad22ad291b0453df6663c86adfc3d9eac53200544b87783cd2",
+      "size": 17134
+    },
+    "diagnostics/seed-24301/terrain-a/dinf-directions.png": {
+      "sha256": "65bfc6e8d5c59b975eb59b38ed7970581da84d3d19279504b463f3302c02d4ee",
+      "size": 19473
+    },
+    "diagnostics/seed-24301/terrain-a/direction-angles.png": {
+      "sha256": "1160a837e2d1d836e9fa035537265258fb46f3a4cfc1242fe3f1ebd4ac0067a9",
+      "size": 24835
+    },
+    "diagnostics/seed-24301/terrain-a/flat-routing.png": {
+      "sha256": "d24c519f152fce84bd2df6a964f7c7cb7545cf95d7589ce958dc10f5e8bb02a4",
+      "size": 6121
+    },
+    "diagnostics/seed-24301/terrain-a/fractional-split-mask.png": {
+      "sha256": "f35a29c657a2be2b2ac02bc8793ddc6c5a7a0d11d654c6f7eda6eb3a1a8e2e8f",
+      "size": 8883
+    },
+    "diagnostics/seed-24301/terrain-a/fractional-splits.png": {
+      "sha256": "8865ae79827cdf3df51004751499ff5d8069e0d22c3130e5bd0e70f577e23647",
+      "size": 3785
+    },
+    "diagnostics/seed-24301/terrain-a/fractional-weights.png": {
+      "sha256": "7dd7ae9fb821159ae23d071fd8942221349eef834e82a44660565c4173cf3f78",
+      "size": 25397
+    },
+    "diagnostics/seed-24301/terrain-a/heightmap.png": {
+      "sha256": "9fa693279f0e2f4d12d85b65f2970ae5f10af6a39f524edee616a5962fcb377a",
+      "size": 39516
+    },
+    "diagnostics/seed-24301/terrain-a/terminal-types.png": {
+      "sha256": "bc02d84f0a069e79f7acceb5baa067494dd5d3d6da514e997f8ec4c2d2cb4ed6",
+      "size": 6453
+    },
+    "diagnostics/seed-24301/terrain-e/accumulation-difference-before-after.png": {
+      "sha256": "4e493e125bc8405ee46f02e1f3de0146d832ad287f04f3fb44e541c5746f48fa",
+      "size": 4965
+    },
+    "diagnostics/seed-24301/terrain-e/accumulation-difference.png": {
+      "sha256": "bc69c2382dcba8059c79d20241c7dd571cbf8b44c373f5fc79c5d8bb9a4f56d7",
+      "size": 12792
+    },
+    "diagnostics/seed-24301/terrain-e/accumulation.png": {
+      "sha256": "12ab73856e223040576d85f8961a4d6e17c79275a7902bf51b48befddcad8856",
+      "size": 23863
+    },
+    "diagnostics/seed-24301/terrain-e/closed-sink-contributions.png": {
+      "sha256": "8b4cf98f0cdb8ca8adc1034ea072d9738edb6caa175c742b67411b3ccc4c174f",
+      "size": 6405
+    },
+    "diagnostics/seed-24301/terrain-e/d8-accumulation.png": {
+      "sha256": "3bf8612f5ce1117352169c53b138e6d7419a64518bfdf3542c33a6954b794783",
+      "size": 16534
+    },
+    "diagnostics/seed-24301/terrain-e/d8-directions.png": {
+      "sha256": "c169a8e89f3b793143cd6a242b67a454009a16c8699e73fd53a9d36020ac44d8",
+      "size": 6852
+    },
+    "diagnostics/seed-24301/terrain-e/dinf-accumulation.png": {
+      "sha256": "73cb45f836834097a84fa22af2502a1b9db06f49e80027ed35a5c18c77edeb1b",
+      "size": 17544
+    },
+    "diagnostics/seed-24301/terrain-e/dinf-directions.png": {
+      "sha256": "c91a8ebfd9c509ad069744f9dfea35acbdb3681d8108585ef5cca2bc726e7217",
+      "size": 19673
+    },
+    "diagnostics/seed-24301/terrain-e/direction-angles.png": {
+      "sha256": "08416b6238f9b6a78510695c28d4fd0e204d66372e398ae5af8a19f3d27e245b",
+      "size": 25083
+    },
+    "diagnostics/seed-24301/terrain-e/flat-routing.png": {
+      "sha256": "9691c395f470f7722d629e21a3d0f71fcd923d048d2d030aa2d162eb173c7a82",
+      "size": 6016
+    },
+    "diagnostics/seed-24301/terrain-e/fractional-split-mask.png": {
+      "sha256": "53b03e586576bc4933e911aa33e8f3e9c29465106b8d5316b5cbbfa5bd201b2e",
+      "size": 8767
+    },
+    "diagnostics/seed-24301/terrain-e/fractional-splits.png": {
+      "sha256": "62a93b52f232f1634d718d97ae432a69c47ef340396daf2e8ea992910c97bf2f",
+      "size": 3693
+    },
+    "diagnostics/seed-24301/terrain-e/fractional-weights.png": {
+      "sha256": "ffa29b9f364d1fcdcfb567d697a674ad4f76c69732cd169c149b9250a11e3a63",
+      "size": 25919
+    },
+    "diagnostics/seed-24301/terrain-e/heightmap.png": {
+      "sha256": "b16adfd43e77050f0bd06e6bc5cc684cc5865ef01f8b54fa026a83fd5f0acee7",
+      "size": 39344
+    },
+    "diagnostics/seed-24301/terrain-e/terminal-types.png": {
+      "sha256": "fb9ccb7f7811b0b7851fdf8db2d00beb04b9ff5374d030ca68b2dd9c9cda1c1c",
+      "size": 6344
+    },
+    "flow-accumulation.csv.gz": {
+      "sha256": "15caa3f35568bb2e68eae0517f7f105644c0ffc91e31d0b04f21292726606833",
+      "size": 1015028
+    },
+    "flow-directions.csv.gz": {
+      "sha256": "73f312c2903ac17058b9c5f0b6de4da7dc13a5f79aa703cfe4e03141ea4c8ea0",
+      "size": 1378072
+    },
+    "flow-phase-2c-report.md": {
+      "sha256": "ee57544ec5b46e8b901c2218a811d9558c52e44353bda7891e16ec014ce75c95",
+      "size": 7153
+    },
+    "fractional-edges.csv.gz": {
+      "sha256": "013ded8ac1e8f23ebe4d79e11c7f93f0e2eaa6797498b4e44f7e8746b20326b3",
+      "size": 982090
+    },
+    "hydrology-validation.csv": {
+      "sha256": "bf957d789dba238f0be2d7ecd653bb9310900dd2903dc7f5bddf0b5eefe27ece",
+      "size": 1214
+    },
+    "input-hashes.csv": {
+      "sha256": "df8241ddb4ebfb28fe4272406d824e3401907b3956e17ae26a79ac14421d3e23",
+      "size": 426
+    },
+    "manifest.json": {
+      "sha256": "c92a2962a782003a68361994c22ace9df434b33896efce69f9dba0d73d93bd25",
+      "size": 956
+    },
+    "metrics.csv": {
+      "sha256": "7903863ced8212847e23da52babc3b073ca3938e75907f0418845896df3c79f8",
+      "size": 2567
+    },
+    "paired-comparisons.csv": {
+      "sha256": "8c1c6650d22c9f379cbc56aa6c40ee52fc957f4daa312de407b72ea8cf75301f",
+      "size": 2731
+    },
+    "performance-summary.csv": {
+      "sha256": "08532d21848f140bad4ee243a5e0c0cd30126d36cb306381351935a5b426908f",
+      "size": 1702
+    },
+    "performance.csv": {
+      "sha256": "f1c85b64cd42063bde0b33269aa1f0f4916ee88147bf006ab678ef22e7215c06",
+      "size": 806
+    },
+    "routing-configurations.csv": {
+      "sha256": "90e099bc32b94252d726a608df32cb06f478a647c42ccb2f108b8972ba4b98ff",
+      "size": 342
+    },
+    "seeds.csv": {
+      "sha256": "db70249cbc0347ac30c00f365316734f11a4e78d4ab18e80652f1a957f00514f",
+      "size": 36
+    },
+    "statistical-results.csv": {
+      "sha256": "ea03539f552a560cc6575d32c2ac6342d33ce6d88e91c3aaf37d01515be904c2",
+      "size": 1729
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "reference_files": {
+    "baseline-compatibility.csv": {
+      "sha256": "ebdc5b1fc76b072cf278aca8ddbbf8236244b48d49f0cf8981ee51daacccd109",
+      "size": 890
+    },
+    "diagnostics/seed-24301/terrain-a/accumulation-difference-before-after.png": {
+      "sha256": "4e493e125bc8405ee46f02e1f3de0146d832ad287f04f3fb44e541c5746f48fa",
+      "size": 4965
+    },
+    "diagnostics/seed-24301/terrain-a/accumulation-difference.png": {
+      "sha256": "f6451ba661f814c7cb00c17f968c9f1c50bb2884358a2e6bb3a6c1518c64a26b",
+      "size": 12519
+    },
+    "diagnostics/seed-24301/terrain-a/accumulation.png": {
+      "sha256": "56a56222957a2948ef76c1bfd148fb87a83e1c25c40684043a64daba75403599",
+      "size": 23240
+    },
+    "diagnostics/seed-24301/terrain-a/closed-sink-contributions.png": {
+      "sha256": "8f588cbe5e86ef215f9d74bebbe03b9ef800e11ebb8c6ab7273d7e6b5cf689ec",
+      "size": 6340
+    },
+    "diagnostics/seed-24301/terrain-a/d8-accumulation.png": {
+      "sha256": "76cffced50137802bb68a05670ea44a6adce4580b6a6572643e2d05719ce7481",
+      "size": 16395
+    },
+    "diagnostics/seed-24301/terrain-a/d8-directions.png": {
+      "sha256": "b6962d8782d7c22ca97bd3bf6debdf9cf2ddcee22e15e3d3f1dcf5e40c0f5811",
+      "size": 7085
+    },
+    "diagnostics/seed-24301/terrain-a/dinf-accumulation.png": {
+      "sha256": "85ecd46e66457aad22ad291b0453df6663c86adfc3d9eac53200544b87783cd2",
+      "size": 17134
+    },
+    "diagnostics/seed-24301/terrain-a/dinf-directions.png": {
+      "sha256": "65bfc6e8d5c59b975eb59b38ed7970581da84d3d19279504b463f3302c02d4ee",
+      "size": 19473
+    },
+    "diagnostics/seed-24301/terrain-a/direction-angles.png": {
+      "sha256": "1160a837e2d1d836e9fa035537265258fb46f3a4cfc1242fe3f1ebd4ac0067a9",
+      "size": 24835
+    },
+    "diagnostics/seed-24301/terrain-a/flat-routing.png": {
+      "sha256": "d24c519f152fce84bd2df6a964f7c7cb7545cf95d7589ce958dc10f5e8bb02a4",
+      "size": 6121
+    },
+    "diagnostics/seed-24301/terrain-a/fractional-split-mask.png": {
+      "sha256": "f35a29c657a2be2b2ac02bc8793ddc6c5a7a0d11d654c6f7eda6eb3a1a8e2e8f",
+      "size": 8883
+    },
+    "diagnostics/seed-24301/terrain-a/fractional-splits.png": {
+      "sha256": "8865ae79827cdf3df51004751499ff5d8069e0d22c3130e5bd0e70f577e23647",
+      "size": 3785
+    },
+    "diagnostics/seed-24301/terrain-a/fractional-weights.png": {
+      "sha256": "7dd7ae9fb821159ae23d071fd8942221349eef834e82a44660565c4173cf3f78",
+      "size": 25397
+    },
+    "diagnostics/seed-24301/terrain-a/heightmap.png": {
+      "sha256": "9fa693279f0e2f4d12d85b65f2970ae5f10af6a39f524edee616a5962fcb377a",
+      "size": 39516
+    },
+    "diagnostics/seed-24301/terrain-a/terminal-types.png": {
+      "sha256": "bc02d84f0a069e79f7acceb5baa067494dd5d3d6da514e997f8ec4c2d2cb4ed6",
+      "size": 6453
+    },
+    "diagnostics/seed-24301/terrain-e/accumulation-difference-before-after.png": {
+      "sha256": "4e493e125bc8405ee46f02e1f3de0146d832ad287f04f3fb44e541c5746f48fa",
+      "size": 4965
+    },
+    "diagnostics/seed-24301/terrain-e/accumulation-difference.png": {
+      "sha256": "bc69c2382dcba8059c79d20241c7dd571cbf8b44c373f5fc79c5d8bb9a4f56d7",
+      "size": 12792
+    },
+    "diagnostics/seed-24301/terrain-e/accumulation.png": {
+      "sha256": "12ab73856e223040576d85f8961a4d6e17c79275a7902bf51b48befddcad8856",
+      "size": 23863
+    },
+    "diagnostics/seed-24301/terrain-e/closed-sink-contributions.png": {
+      "sha256": "8b4cf98f0cdb8ca8adc1034ea072d9738edb6caa175c742b67411b3ccc4c174f",
+      "size": 6405
+    },
+    "diagnostics/seed-24301/terrain-e/d8-accumulation.png": {
+      "sha256": "3bf8612f5ce1117352169c53b138e6d7419a64518bfdf3542c33a6954b794783",
+      "size": 16534
+    },
+    "diagnostics/seed-24301/terrain-e/d8-directions.png": {
+      "sha256": "c169a8e89f3b793143cd6a242b67a454009a16c8699e73fd53a9d36020ac44d8",
+      "size": 6852
+    },
+    "diagnostics/seed-24301/terrain-e/dinf-accumulation.png": {
+      "sha256": "73cb45f836834097a84fa22af2502a1b9db06f49e80027ed35a5c18c77edeb1b",
+      "size": 17544
+    },
+    "diagnostics/seed-24301/terrain-e/dinf-directions.png": {
+      "sha256": "c91a8ebfd9c509ad069744f9dfea35acbdb3681d8108585ef5cca2bc726e7217",
+      "size": 19673
+    },
+    "diagnostics/seed-24301/terrain-e/direction-angles.png": {
+      "sha256": "08416b6238f9b6a78510695c28d4fd0e204d66372e398ae5af8a19f3d27e245b",
+      "size": 25083
+    },
+    "diagnostics/seed-24301/terrain-e/flat-routing.png": {
+      "sha256": "9691c395f470f7722d629e21a3d0f71fcd923d048d2d030aa2d162eb173c7a82",
+      "size": 6016
+    },
+    "diagnostics/seed-24301/terrain-e/fractional-split-mask.png": {
+      "sha256": "53b03e586576bc4933e911aa33e8f3e9c29465106b8d5316b5cbbfa5bd201b2e",
+      "size": 8767
+    },
+    "diagnostics/seed-24301/terrain-e/fractional-splits.png": {
+      "sha256": "62a93b52f232f1634d718d97ae432a69c47ef340396daf2e8ea992910c97bf2f",
+      "size": 3693
+    },
+    "diagnostics/seed-24301/terrain-e/fractional-weights.png": {
+      "sha256": "ffa29b9f364d1fcdcfb567d697a674ad4f76c69732cd169c149b9250a11e3a63",
+      "size": 25919
+    },
+    "diagnostics/seed-24301/terrain-e/heightmap.png": {
+      "sha256": "b16adfd43e77050f0bd06e6bc5cc684cc5865ef01f8b54fa026a83fd5f0acee7",
+      "size": 39344
+    },
+    "diagnostics/seed-24301/terrain-e/terminal-types.png": {
+      "sha256": "fb9ccb7f7811b0b7851fdf8db2d00beb04b9ff5374d030ca68b2dd9c9cda1c1c",
+      "size": 6344
+    },
+    "flow-accumulation.csv.gz": {
+      "sha256": "15caa3f35568bb2e68eae0517f7f105644c0ffc91e31d0b04f21292726606833",
+      "size": 1015028
+    },
+    "flow-directions.csv.gz": {
+      "sha256": "73f312c2903ac17058b9c5f0b6de4da7dc13a5f79aa703cfe4e03141ea4c8ea0",
+      "size": 1378072
+    },
+    "flow-phase-2c-report.md": {
+      "sha256": "3986abff7f88fa9ff5b375096cb126194fcff3819d2068a906bc1305b2b18105",
+      "size": 7152
+    },
+    "fractional-edges.csv.gz": {
+      "sha256": "013ded8ac1e8f23ebe4d79e11c7f93f0e2eaa6797498b4e44f7e8746b20326b3",
+      "size": 982090
+    },
+    "hydrology-validation.csv": {
+      "sha256": "bf957d789dba238f0be2d7ecd653bb9310900dd2903dc7f5bddf0b5eefe27ece",
+      "size": 1214
+    },
+    "input-hashes.csv": {
+      "sha256": "df8241ddb4ebfb28fe4272406d824e3401907b3956e17ae26a79ac14421d3e23",
+      "size": 426
+    },
+    "manifest.json": {
+      "sha256": "566663dc51835a95563657f6cbb34243badf15947f351f7a253b48918e89926b",
+      "size": 956
+    },
+    "metrics.csv": {
+      "sha256": "3c597b1a0b75552620a25c99e274110f681be5e4455eb2ba0923cc615fcfbfbd",
+      "size": 2568
+    },
+    "paired-comparisons.csv": {
+      "sha256": "9adb5ec2c61ac83fbaabb64045f8d925a18433a5cd60b240b7e07a5e0d0b316b",
+      "size": 2734
+    },
+    "performance-summary.csv": {
+      "sha256": "88be2ac6617981cc5783e2f48bf3e01e684dcbcc40f10d8aa1a03d84e59543e3",
+      "size": 1704
+    },
+    "performance.csv": {
+      "sha256": "7fc805fd24efc216708e5e13bf6901dc82aba138f31692bb177d089f4b5cf5f5",
+      "size": 807
+    },
+    "routing-configurations.csv": {
+      "sha256": "90e099bc32b94252d726a608df32cb06f478a647c42ccb2f108b8972ba4b98ff",
+      "size": 342
+    },
+    "seeds.csv": {
+      "sha256": "db70249cbc0347ac30c00f365316734f11a4e78d4ab18e80652f1a957f00514f",
+      "size": 36
+    },
+    "statistical-results.csv": {
+      "sha256": "6d8a760dfe579aca6d6b666e752d3fa2eede57f0e406ca59b873b9c30dc56024",
+      "size": 1728
+    }
+  }
+}

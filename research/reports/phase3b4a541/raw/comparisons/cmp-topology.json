@@ -1,0 +1,64 @@
+{
+  "candidate_files": {
+    "diagnostics/seed-24301-r350-fixed_terrain_spectrum-before-after.png": {
+      "sha256": "0621182a166dbf9d384e1d3edb60412a5ff8dcad4bb36965cec0ab48069224b1",
+      "size": 55577
+    },
+    "diagnostics/seed-24301-r350-fixed_terrain_spectrum-topology.png": {
+      "sha256": "955607d2a82007b52b0f6abebeb8d969259ffdb94796cdea4a9cb4fb03192abb",
+      "size": 194741
+    },
+    "downstream-traces.csv": {
+      "sha256": "b82256ab925eb6be0b35da1d1a4f2a1bfe8f70159442b5c837ae38b29c2891e7",
+      "size": 3520
+    },
+    "endpoint-classification.csv": {
+      "sha256": "5d233f6e1310c4c529993431787af4fe343a2df568d78d2045880b79e3c32a6d",
+      "size": 204
+    },
+    "endpoint-inventory.csv": {
+      "sha256": "77b3a82aa1a0deb43f8f6bd46b822090c8132b2f7b4b01a72e2fade163ce12c9",
+      "size": 630
+    },
+    "manifest.json": {
+      "sha256": "4ce246f44e963fc18d96a330f748d073ea055af60dfda8e94070958651522038",
+      "size": 294
+    },
+    "topology-invariants.csv": {
+      "sha256": "519b4251517c691f7c2696cf403e98ec4332c03007da3020f5dfbbcf70dcc3d8",
+      "size": 1230
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "reference_files": {
+    "diagnostics/seed-24301-r350-fixed_terrain_spectrum-before-after.png": {
+      "sha256": "0621182a166dbf9d384e1d3edb60412a5ff8dcad4bb36965cec0ab48069224b1",
+      "size": 55577
+    },
+    "diagnostics/seed-24301-r350-fixed_terrain_spectrum-topology.png": {
+      "sha256": "955607d2a82007b52b0f6abebeb8d969259ffdb94796cdea4a9cb4fb03192abb",
+      "size": 194741
+    },
+    "downstream-traces.csv": {
+      "sha256": "b82256ab925eb6be0b35da1d1a4f2a1bfe8f70159442b5c837ae38b29c2891e7",
+      "size": 3520
+    },
+    "endpoint-classification.csv": {
+      "sha256": "5d233f6e1310c4c529993431787af4fe343a2df568d78d2045880b79e3c32a6d",
+      "size": 204
+    },
+    "endpoint-inventory.csv": {
+      "sha256": "77b3a82aa1a0deb43f8f6bd46b822090c8132b2f7b4b01a72e2fade163ce12c9",
+      "size": 630
+    },
+    "manifest.json": {
+      "sha256": "4ce246f44e963fc18d96a330f748d073ea055af60dfda8e94070958651522038",
+      "size": 294
+    },
+    "topology-invariants.csv": {
+      "sha256": "519b4251517c691f7c2696cf403e98ec4332c03007da3020f5dfbbcf70dcc3d8",
+      "size": 1230
+    }
+  }
+}

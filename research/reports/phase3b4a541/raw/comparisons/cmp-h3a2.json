@@ -1,0 +1,608 @@
+{
+  "candidate_files": {
+    "boundary-port-validation.csv": {
+      "sha256": "fe99bc7ae274a30eebcd3a007233ddf0405d8dfe4c023037ae8ec3cf08158f6d",
+      "size": 13688
+    },
+    "cross-region-elevation.csv": {
+      "sha256": "e08ceb364808ccd92bd6e0e260d13b251c561bf5cf3baef0ac20d1dd7ce65356",
+      "size": 4023
+    },
+    "determinism.csv": {
+      "sha256": "abfd2a3447ce2fa2b90df8e4c06ac1e43182995bb9fd8ab43bd4fc4bedc40289",
+      "size": 295
+    },
+    "diagnostics/final/seed-24301-adjacent-regions-connected-rivers.png": {
+      "sha256": "214420c36641b8734b5390666744059308aea4cdc660e421fd942cbe70fce65a",
+      "size": 7930
+    },
+    "diagnostics/final/seed-24301-region-10,18/adaptive-refinement-patches.png": {
+      "sha256": "40d521fe1c91aefc9d1e16b61e8c220e4e936b5af379386a6f9e16a84fbce62d",
+      "size": 7848
+    },
+    "diagnostics/final/seed-24301-region-10,18/boundary-ports.png": {
+      "sha256": "d0e871a2cc7f685064e513d9781f2ce801409df5de7fc01dad396c6ec7e5cc80",
+      "size": 4509
+    },
+    "diagnostics/final/seed-24301-region-10,18/conditioned-height.png": {
+      "sha256": "fbd51a7a8878dd0d07c7c7560966866e161512e718cc1b55518b7f6a45c9f305",
+      "size": 4428
+    },
+    "diagnostics/final/seed-24301-region-10,18/connected-river-geometry-1800000.png": {
+      "sha256": "a0597a11f063e74022bf82b2abf602c60fd1010bd0bf84366157b7e5976e92a5",
+      "size": 4751
+    },
+    "diagnostics/final/seed-24301-region-10,18/drainage-catchments.png": {
+      "sha256": "90ac30498f08f59e79f91ddf00080ba71627736356457b67043c938030de556a",
+      "size": 278
+    },
+    "diagnostics/final/seed-24301-region-10,18/effective-drainage-graph.png": {
+      "sha256": "fa55c294868e0c69ab92bca5924c654adf80c301b0dd30fb4ca4e8943b05a20f",
+      "size": 28433
+    },
+    "diagnostics/final/seed-24301-region-10,18/inherited-rivers.png": {
+      "sha256": "b9894044e9a812b7ad903ba3c6ab648393927445079b2498e079b3935ea49cb7",
+      "size": 342
+    },
+    "diagnostics/final/seed-24301-region-10,18/new-tributaries.png": {
+      "sha256": "d0375efb8c3bff6770426346da4fab46ba558417fc2f7a74becf88fd41e37a6c",
+      "size": 567
+    },
+    "diagnostics/final/seed-24301-region-10,18/parent-drainage-structure.png": {
+      "sha256": "25efbaa5718a10331989c95cf86e18ef132332091fb9b3be03bb791f23102f9b",
+      "size": 1702
+    },
+    "diagnostics/final/seed-24301-region-10,18/parent-terrain.png": {
+      "sha256": "b707a214ecdc9ff78424845cdb5ad3652e1260925cc36611826b2c89aeb6d9b4",
+      "size": 4075
+    },
+    "diagnostics/final/seed-24301-region-10,18/physical-connector-geometry.png": {
+      "sha256": "82869f9c86b7a82a3b566bc2d760193ed446e6e6417d6a9154ce39268a9f4060",
+      "size": 8172
+    },
+    "diagnostics/final/seed-24301-region-10,18/refined-height.png": {
+      "sha256": "7f312b1062c54a50bffe0f9130f86c691751501e9939b43eedbd427e1c87e858",
+      "size": 4471
+    },
+    "diagnostics/final/seed-24301-region-10,18/regional-flow-accumulation.png": {
+      "sha256": "9f2bc95ed3b82c26be2b79681aaa62d3ca9079b811d774e44ece38854b0bba9f",
+      "size": 986
+    },
+    "diagnostics/final/seed-24301-region-10,18/terrain-conditioning.png": {
+      "sha256": "622544df2f6d74e83b7d096454ad9529637902f85c7b88e44cd87d39e9573e61",
+      "size": 615
+    },
+    "diagnostics/final/seed-24301-region-10,19/adaptive-refinement-patches.png": {
+      "sha256": "3490fe0a072724980ccef1b708c778a2108b103cbfa3b79c7a292b94bfe7fe51",
+      "size": 8226
+    },
+    "diagnostics/final/seed-24301-region-10,19/boundary-ports.png": {
+      "sha256": "2059876661fe20197bc48caeab2657f1006994a044cc2b449a4b8f170e6ba5ee",
+      "size": 4665
+    },
+    "diagnostics/final/seed-24301-region-10,19/conditioned-height.png": {
+      "sha256": "47f5972056ae17fbb7d68ff98c0ce5fe051acdabb8fd43d393a970b967c2aafb",
+      "size": 4602
+    },
+    "diagnostics/final/seed-24301-region-10,19/connected-river-geometry-1800000.png": {
+      "sha256": "d96678dcbb077a4b447e94b3c34bc5812acf5e74eff50554952f7dd29e776837",
+      "size": 4829
+    },
+    "diagnostics/final/seed-24301-region-10,19/drainage-catchments.png": {
+      "sha256": "20c29088e5c9d21033b048d2ca9ecb4b06ad295d36d9ce5165bebde77df73550",
+      "size": 256
+    },
+    "diagnostics/final/seed-24301-region-10,19/effective-drainage-graph.png": {
+      "sha256": "460ecced71666c6961b8825b76d7c7e28376b9ab5ebe5f933d3781c8ed5f34fc",
+      "size": 28052
+    },
+    "diagnostics/final/seed-24301-region-10,19/inherited-rivers.png": {
+      "sha256": "d1bccfc4ea99ce50f2576a293e9eb3b60a43d1bb93a8e015793412e1f257a90b",
+      "size": 285
+    },
+    "diagnostics/final/seed-24301-region-10,19/new-tributaries.png": {
+      "sha256": "e0ae68ecb7cae3b87de23189bce36c837ff7094156e91a3831eecea606931051",
+      "size": 506
+    },
+    "diagnostics/final/seed-24301-region-10,19/parent-drainage-structure.png": {
+      "sha256": "9300a39463ad90fc89e5781cb13fe3127187d51ce9dde1c529d481c2d34d3763",
+      "size": 1821
+    },
+    "diagnostics/final/seed-24301-region-10,19/parent-terrain.png": {
+      "sha256": "959e633772aef4f5d86e70c3b6115e748e150eecd9e2128bec9b7b4ce129eb06",
+      "size": 4179
+    },
+    "diagnostics/final/seed-24301-region-10,19/physical-connector-geometry.png": {
+      "sha256": "9f11b9195fa709f58b96960a83e7a843136daa5452834d61798cd9dce05293b6",
+      "size": 8471
+    },
+    "diagnostics/final/seed-24301-region-10,19/refined-height.png": {
+      "sha256": "33d3edfc1c304ca6ca8da16e05d202f86214810cb48c8c7e9a38ba961dbb47df",
+      "size": 4628
+    },
+    "diagnostics/final/seed-24301-region-10,19/regional-flow-accumulation.png": {
+      "sha256": "dd672f4b32c8d81dbe4298125fff330f350f72bc7248ba447152aa2a6420ea48",
+      "size": 923
+    },
+    "diagnostics/final/seed-24301-region-10,19/terrain-conditioning.png": {
+      "sha256": "14adcf8172464d79a717e0dda505c0eedaf492ebfa43238a256e175eb8543e68",
+      "size": 569
+    },
+    "diagnostics/final/seed-285101-adjacent-regions-connected-rivers.png": {
+      "sha256": "bd709deeaf3ed6ad45ca98b58ced43f5e86a257e2be49a143ee0cc51ff9eaf17",
+      "size": 8654
+    },
+    "diagnostics/final/seed-285101-region-11,16/adaptive-refinement-patches.png": {
+      "sha256": "ec0f3768489366950a6ec6161b0f379ca739f2d050dc873e68b466f658a068e2",
+      "size": 9358
+    },
+    "diagnostics/final/seed-285101-region-11,16/boundary-ports.png": {
+      "sha256": "37605fe2ede27a3bf86bab2edddbd44a759ec7287f353ca5afb37c13dd116526",
+      "size": 5558
+    },
+    "diagnostics/final/seed-285101-region-11,16/conditioned-height.png": {
+      "sha256": "f9bf5f2714cfd6de6fcd3662611863087b89bfc4424aa14f1dcb7c662ffcb40e",
+      "size": 5641
+    },
+    "diagnostics/final/seed-285101-region-11,16/connected-river-geometry-1800000.png": {
+      "sha256": "fd380197551d93b6f761882db8c2acd8b8cf22ccabc0c1bfd96bbaf24e7104f9",
+      "size": 5626
+    },
+    "diagnostics/final/seed-285101-region-11,16/drainage-catchments.png": {
+      "sha256": "fb82ada34c2a8d37a41fec615d0e74f3c27d4ed94c1fcadd17b0f1a5133c402b",
+      "size": 288
+    },
+    "diagnostics/final/seed-285101-region-11,16/effective-drainage-graph.png": {
+      "sha256": "11882b1d8c5993d885721d248f5698256f89a55baa46727f817b20db677b0352",
+      "size": 31991
+    },
+    "diagnostics/final/seed-285101-region-11,16/inherited-rivers.png": {
+      "sha256": "fa55c2e76379f3f257ef6384530d98c0cb01bb40656fb25a9c75a2e455bd906a",
+      "size": 261
+    },
+    "diagnostics/final/seed-285101-region-11,16/new-tributaries.png": {
+      "sha256": "2dd297a1e284fda825bfc597c3b0122cd9a8e08cf4e124ee3d6e2dced54dff14",
+      "size": 474
+    },
+    "diagnostics/final/seed-285101-region-11,16/parent-drainage-structure.png": {
+      "sha256": "6bed0d6640e22d45de599bcf4d764cdb929ec24e51120135327b1555ceeedef3",
+      "size": 1951
+    },
+    "diagnostics/final/seed-285101-region-11,16/parent-terrain.png": {
+      "sha256": "4cb0634dc288e5fba3cb38675c00c8b31ab224fe2f7a1f32efafae66af9cac2c",
+      "size": 5238
+    },
+    "diagnostics/final/seed-285101-region-11,16/physical-connector-geometry.png": {
+      "sha256": "a48abaf4f2d301026abd9a0e7db96f691c2874430fe40680577e586ce0f566b1",
+      "size": 9633
+    },
+    "diagnostics/final/seed-285101-region-11,16/refined-height.png": {
+      "sha256": "0f521c09fbfba6128e56ed10f86ad299f9215c59007f7a5e90c1488dadfe6ad1",
+      "size": 5554
+    },
+    "diagnostics/final/seed-285101-region-11,16/regional-flow-accumulation.png": {
+      "sha256": "ac22bee5d505f6bdb855b5fef33d630e639a45816f34185c38014a5571c2eeb4",
+      "size": 1203
+    },
+    "diagnostics/final/seed-285101-region-11,16/terrain-conditioning.png": {
+      "sha256": "4df948d7c4b010f7469d3e184650c25d54c2faa92b5db6fbab1d575f16ec71e7",
+      "size": 962
+    },
+    "diagnostics/final/seed-285101-region-11,17/adaptive-refinement-patches.png": {
+      "sha256": "5fefb1ae84771ef7c592d8f9b00da9650d9201e0145772950f5c8db56ed59b99",
+      "size": 9139
+    },
+    "diagnostics/final/seed-285101-region-11,17/boundary-ports.png": {
+      "sha256": "f0bc4b2c5e99fc58563d439b8b4e9a5da642cb6ea3badeaba170d17301699f3f",
+      "size": 5102
+    },
+    "diagnostics/final/seed-285101-region-11,17/conditioned-height.png": {
+      "sha256": "c668756b816f6124e84a982764b6ba687fde2f4cac8f3f7df165541ebb1758d2",
+      "size": 5039
+    },
+    "diagnostics/final/seed-285101-region-11,17/connected-river-geometry-1800000.png": {
+      "sha256": "af53a67e40698e9279807abaa277b76b24a7b0acca85df7109097a81c93c5555",
+      "size": 5110
+    },
+    "diagnostics/final/seed-285101-region-11,17/drainage-catchments.png": {
+      "sha256": "4dc540a8f3a6ffb4a962ec4318d9c4129c75d7895ef8abcd736618c388f72bba",
+      "size": 279
+    },
+    "diagnostics/final/seed-285101-region-11,17/effective-drainage-graph.png": {
+      "sha256": "1aa39cc03578f578982bee3d42f9b1b7b7dab51a0fe3a7feecf321aebc4ba837",
+      "size": 31638
+    },
+    "diagnostics/final/seed-285101-region-11,17/inherited-rivers.png": {
+      "sha256": "b7e7d39383b133709e6fb9e94c8164cc3657bfb07d805e5e800b85e60984144b",
+      "size": 363
+    },
+    "diagnostics/final/seed-285101-region-11,17/new-tributaries.png": {
+      "sha256": "d5cf492d3a7517533c33ca707b4c9794f2823dc759283cffc34f7a1cd3e88e73",
+      "size": 508
+    },
+    "diagnostics/final/seed-285101-region-11,17/parent-drainage-structure.png": {
+      "sha256": "ee843ce57908268d1ffdca62315ae74e08965957d52c7110b172ba4737c63ae9",
+      "size": 1848
+    },
+    "diagnostics/final/seed-285101-region-11,17/parent-terrain.png": {
+      "sha256": "c36c8d6ae5ca81c42f45ded6e0666b1be89230cdd3b5ad3f616db66d886d3735",
+      "size": 4904
+    },
+    "diagnostics/final/seed-285101-region-11,17/physical-connector-geometry.png": {
+      "sha256": "780ed585041bd32990d498eb3900c94c1312a6e9327ced0cd8f6003e6aee092f",
+      "size": 9408
+    },
+    "diagnostics/final/seed-285101-region-11,17/refined-height.png": {
+      "sha256": "bd7ffe3f2189230adc8dc780849aba1e9e16f80f0acde0ce02325507af41bdac",
+      "size": 5083
+    },
+    "diagnostics/final/seed-285101-region-11,17/regional-flow-accumulation.png": {
+      "sha256": "4a994298e97590c61fa8c8e8ba411bc395b4ccf46bf7a1b5c1cd892896daec13",
+      "size": 1003
+    },
+    "diagnostics/final/seed-285101-region-11,17/terrain-conditioning.png": {
+      "sha256": "52f16126e76e5d573522b39bafe40e04ba0cf663be0829967f84751233f3b7cd",
+      "size": 835
+    },
+    "diagonal-transit-audit.csv": {
+      "sha256": "067e698ccb7f58d90bda984431597540c3a01b55a17879703c05ce06738fad67",
+      "size": 11177
+    },
+    "failure-inventory.csv": {
+      "sha256": "d4c4d74725f6d812c5f83c688e75813e384df7ae75a8fe0b8d27dfd54a72ae37",
+      "size": 35
+    },
+    "incoming-port-group-validation.csv": {
+      "sha256": "d9cac9999d19b8b33fed0c0dab8316b5ca5a41c86947a0f4364a73ca668e3aa8",
+      "size": 3428
+    },
+    "outgoing-source-provenance.csv": {
+      "sha256": "867bfa6e770d2cd7c4b7dcd577c572820a5277bb6806f5a15cf02d305cd821c7",
+      "size": 17530
+    },
+    "performance.csv": {
+      "sha256": "73b61390ec9c37557bcd2617884fcab235bb508321b291055e7f2bec72c9fc24",
+      "size": 230
+    },
+    "qualification-report.md": {
+      "sha256": "90e5cbbb811e331cc1acf40a4c5ca3cba9c9a76a067761be19fa66e01ed782bf",
+      "size": 1010
+    },
+    "regional-contract-spec.md": {
+      "sha256": "7dd2ebe2673948a996ab6e63a555dc6697e337fdfc51b3850b17e13e2c28d9d6",
+      "size": 874
+    },
+    "regional-scope.csv": {
+      "sha256": "4c057a9c6c1dc796b1be1a856135afbe14d38d26cce4f1ba55ea0ea0ecf4bc56",
+      "size": 28599
+    },
+    "regional-water-ledger.csv": {
+      "sha256": "def60e8674835deef7f0854bd7c6aea06e3f822bd7d674f80511ac8a17b408d7",
+      "size": 1738
+    },
+    "river-connectivity.csv": {
+      "sha256": "fbcc2bbdb6f56c87dfeea67e95fe376bfbe2d331088b4933bd1205945bd2a00c",
+      "size": 1261
+    },
+    "spatial-port-ledger.csv": {
+      "sha256": "bd29a1688730b67d80989ec7f44a921dd9acbedf4b4deb6800ee0afac9e3ff56",
+      "size": 33686
+    },
+    "terrain-conditioning-path.csv": {
+      "sha256": "290a206f0e5dc3b99fb7053248140eed43353b0ee6b9e1883f22ae62c636edc8",
+      "size": 6501
+    },
+    "terrain-conditioning.csv": {
+      "sha256": "460ddd201cf3d99bafc50ab911aefed1d5709e11103c456c1570e4cdc5bb53e8",
+      "size": 403
+    },
+    "tributary-metrics.csv": {
+      "sha256": "a930c854c71db52d2efb7bedbf05bd475eda64296177d827bce3e48e6e786d5b",
+      "size": 884
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "reference_files": {
+    "boundary-port-validation.csv": {
+      "sha256": "fe99bc7ae274a30eebcd3a007233ddf0405d8dfe4c023037ae8ec3cf08158f6d",
+      "size": 13688
+    },
+    "cross-region-elevation.csv": {
+      "sha256": "e08ceb364808ccd92bd6e0e260d13b251c561bf5cf3baef0ac20d1dd7ce65356",
+      "size": 4023
+    },
+    "determinism.csv": {
+      "sha256": "abfd2a3447ce2fa2b90df8e4c06ac1e43182995bb9fd8ab43bd4fc4bedc40289",
+      "size": 295
+    },
+    "diagnostics/final/seed-24301-adjacent-regions-connected-rivers.png": {
+      "sha256": "214420c36641b8734b5390666744059308aea4cdc660e421fd942cbe70fce65a",
+      "size": 7930
+    },
+    "diagnostics/final/seed-24301-region-10,18/adaptive-refinement-patches.png": {
+      "sha256": "40d521fe1c91aefc9d1e16b61e8c220e4e936b5af379386a6f9e16a84fbce62d",
+      "size": 7848
+    },
+    "diagnostics/final/seed-24301-region-10,18/boundary-ports.png": {
+      "sha256": "d0e871a2cc7f685064e513d9781f2ce801409df5de7fc01dad396c6ec7e5cc80",
+      "size": 4509
+    },
+    "diagnostics/final/seed-24301-region-10,18/conditioned-height.png": {
+      "sha256": "fbd51a7a8878dd0d07c7c7560966866e161512e718cc1b55518b7f6a45c9f305",
+      "size": 4428
+    },
+    "diagnostics/final/seed-24301-region-10,18/connected-river-geometry-1800000.png": {
+      "sha256": "a0597a11f063e74022bf82b2abf602c60fd1010bd0bf84366157b7e5976e92a5",
+      "size": 4751
+    },
+    "diagnostics/final/seed-24301-region-10,18/drainage-catchments.png": {
+      "sha256": "90ac30498f08f59e79f91ddf00080ba71627736356457b67043c938030de556a",
+      "size": 278
+    },
+    "diagnostics/final/seed-24301-region-10,18/effective-drainage-graph.png": {
+      "sha256": "fa55c294868e0c69ab92bca5924c654adf80c301b0dd30fb4ca4e8943b05a20f",
+      "size": 28433
+    },
+    "diagnostics/final/seed-24301-region-10,18/inherited-rivers.png": {
+      "sha256": "b9894044e9a812b7ad903ba3c6ab648393927445079b2498e079b3935ea49cb7",
+      "size": 342
+    },
+    "diagnostics/final/seed-24301-region-10,18/new-tributaries.png": {
+      "sha256": "d0375efb8c3bff6770426346da4fab46ba558417fc2f7a74becf88fd41e37a6c",
+      "size": 567
+    },
+    "diagnostics/final/seed-24301-region-10,18/parent-drainage-structure.png": {
+      "sha256": "25efbaa5718a10331989c95cf86e18ef132332091fb9b3be03bb791f23102f9b",
+      "size": 1702
+    },
+    "diagnostics/final/seed-24301-region-10,18/parent-terrain.png": {
+      "sha256": "b707a214ecdc9ff78424845cdb5ad3652e1260925cc36611826b2c89aeb6d9b4",
+      "size": 4075
+    },
+    "diagnostics/final/seed-24301-region-10,18/physical-connector-geometry.png": {
+      "sha256": "82869f9c86b7a82a3b566bc2d760193ed446e6e6417d6a9154ce39268a9f4060",
+      "size": 8172
+    },
+    "diagnostics/final/seed-24301-region-10,18/refined-height.png": {
+      "sha256": "7f312b1062c54a50bffe0f9130f86c691751501e9939b43eedbd427e1c87e858",
+      "size": 4471
+    },
+    "diagnostics/final/seed-24301-region-10,18/regional-flow-accumulation.png": {
+      "sha256": "9f2bc95ed3b82c26be2b79681aaa62d3ca9079b811d774e44ece38854b0bba9f",
+      "size": 986
+    },
+    "diagnostics/final/seed-24301-region-10,18/terrain-conditioning.png": {
+      "sha256": "622544df2f6d74e83b7d096454ad9529637902f85c7b88e44cd87d39e9573e61",
+      "size": 615
+    },
+    "diagnostics/final/seed-24301-region-10,19/adaptive-refinement-patches.png": {
+      "sha256": "3490fe0a072724980ccef1b708c778a2108b103cbfa3b79c7a292b94bfe7fe51",
+      "size": 8226
+    },
+    "diagnostics/final/seed-24301-region-10,19/boundary-ports.png": {
+      "sha256": "2059876661fe20197bc48caeab2657f1006994a044cc2b449a4b8f170e6ba5ee",
+      "size": 4665
+    },
+    "diagnostics/final/seed-24301-region-10,19/conditioned-height.png": {
+      "sha256": "47f5972056ae17fbb7d68ff98c0ce5fe051acdabb8fd43d393a970b967c2aafb",
+      "size": 4602
+    },
+    "diagnostics/final/seed-24301-region-10,19/connected-river-geometry-1800000.png": {
+      "sha256": "d96678dcbb077a4b447e94b3c34bc5812acf5e74eff50554952f7dd29e776837",
+      "size": 4829
+    },
+    "diagnostics/final/seed-24301-region-10,19/drainage-catchments.png": {
+      "sha256": "20c29088e5c9d21033b048d2ca9ecb4b06ad295d36d9ce5165bebde77df73550",
+      "size": 256
+    },
+    "diagnostics/final/seed-24301-region-10,19/effective-drainage-graph.png": {
+      "sha256": "460ecced71666c6961b8825b76d7c7e28376b9ab5ebe5f933d3781c8ed5f34fc",
+      "size": 28052
+    },
+    "diagnostics/final/seed-24301-region-10,19/inherited-rivers.png": {
+      "sha256": "d1bccfc4ea99ce50f2576a293e9eb3b60a43d1bb93a8e015793412e1f257a90b",
+      "size": 285
+    },
+    "diagnostics/final/seed-24301-region-10,19/new-tributaries.png": {
+      "sha256": "e0ae68ecb7cae3b87de23189bce36c837ff7094156e91a3831eecea606931051",
+      "size": 506
+    },
+    "diagnostics/final/seed-24301-region-10,19/parent-drainage-structure.png": {
+      "sha256": "9300a39463ad90fc89e5781cb13fe3127187d51ce9dde1c529d481c2d34d3763",
+      "size": 1821
+    },
+    "diagnostics/final/seed-24301-region-10,19/parent-terrain.png": {
+      "sha256": "959e633772aef4f5d86e70c3b6115e748e150eecd9e2128bec9b7b4ce129eb06",
+      "size": 4179
+    },
+    "diagnostics/final/seed-24301-region-10,19/physical-connector-geometry.png": {
+      "sha256": "9f11b9195fa709f58b96960a83e7a843136daa5452834d61798cd9dce05293b6",
+      "size": 8471
+    },
+    "diagnostics/final/seed-24301-region-10,19/refined-height.png": {
+      "sha256": "33d3edfc1c304ca6ca8da16e05d202f86214810cb48c8c7e9a38ba961dbb47df",
+      "size": 4628
+    },
+    "diagnostics/final/seed-24301-region-10,19/regional-flow-accumulation.png": {
+      "sha256": "dd672f4b32c8d81dbe4298125fff330f350f72bc7248ba447152aa2a6420ea48",
+      "size": 923
+    },
+    "diagnostics/final/seed-24301-region-10,19/terrain-conditioning.png": {
+      "sha256": "14adcf8172464d79a717e0dda505c0eedaf492ebfa43238a256e175eb8543e68",
+      "size": 569
+    },
+    "diagnostics/final/seed-285101-adjacent-regions-connected-rivers.png": {
+      "sha256": "bd709deeaf3ed6ad45ca98b58ced43f5e86a257e2be49a143ee0cc51ff9eaf17",
+      "size": 8654
+    },
+    "diagnostics/final/seed-285101-region-11,16/adaptive-refinement-patches.png": {
+      "sha256": "ec0f3768489366950a6ec6161b0f379ca739f2d050dc873e68b466f658a068e2",
+      "size": 9358
+    },
+    "diagnostics/final/seed-285101-region-11,16/boundary-ports.png": {
+      "sha256": "37605fe2ede27a3bf86bab2edddbd44a759ec7287f353ca5afb37c13dd116526",
+      "size": 5558
+    },
+    "diagnostics/final/seed-285101-region-11,16/conditioned-height.png": {
+      "sha256": "f9bf5f2714cfd6de6fcd3662611863087b89bfc4424aa14f1dcb7c662ffcb40e",
+      "size": 5641
+    },
+    "diagnostics/final/seed-285101-region-11,16/connected-river-geometry-1800000.png": {
+      "sha256": "fd380197551d93b6f761882db8c2acd8b8cf22ccabc0c1bfd96bbaf24e7104f9",
+      "size": 5626
+    },
+    "diagnostics/final/seed-285101-region-11,16/drainage-catchments.png": {
+      "sha256": "fb82ada34c2a8d37a41fec615d0e74f3c27d4ed94c1fcadd17b0f1a5133c402b",
+      "size": 288
+    },
+    "diagnostics/final/seed-285101-region-11,16/effective-drainage-graph.png": {
+      "sha256": "11882b1d8c5993d885721d248f5698256f89a55baa46727f817b20db677b0352",
+      "size": 31991
+    },
+    "diagnostics/final/seed-285101-region-11,16/inherited-rivers.png": {
+      "sha256": "fa55c2e76379f3f257ef6384530d98c0cb01bb40656fb25a9c75a2e455bd906a",
+      "size": 261
+    },
+    "diagnostics/final/seed-285101-region-11,16/new-tributaries.png": {
+      "sha256": "2dd297a1e284fda825bfc597c3b0122cd9a8e08cf4e124ee3d6e2dced54dff14",
+      "size": 474
+    },
+    "diagnostics/final/seed-285101-region-11,16/parent-drainage-structure.png": {
+      "sha256": "6bed0d6640e22d45de599bcf4d764cdb929ec24e51120135327b1555ceeedef3",
+      "size": 1951
+    },
+    "diagnostics/final/seed-285101-region-11,16/parent-terrain.png": {
+      "sha256": "4cb0634dc288e5fba3cb38675c00c8b31ab224fe2f7a1f32efafae66af9cac2c",
+      "size": 5238
+    },
+    "diagnostics/final/seed-285101-region-11,16/physical-connector-geometry.png": {
+      "sha256": "a48abaf4f2d301026abd9a0e7db96f691c2874430fe40680577e586ce0f566b1",
+      "size": 9633
+    },
+    "diagnostics/final/seed-285101-region-11,16/refined-height.png": {
+      "sha256": "0f521c09fbfba6128e56ed10f86ad299f9215c59007f7a5e90c1488dadfe6ad1",
+      "size": 5554
+    },
+    "diagnostics/final/seed-285101-region-11,16/regional-flow-accumulation.png": {
+      "sha256": "ac22bee5d505f6bdb855b5fef33d630e639a45816f34185c38014a5571c2eeb4",
+      "size": 1203
+    },
+    "diagnostics/final/seed-285101-region-11,16/terrain-conditioning.png": {
+      "sha256": "4df948d7c4b010f7469d3e184650c25d54c2faa92b5db6fbab1d575f16ec71e7",
+      "size": 962
+    },
+    "diagnostics/final/seed-285101-region-11,17/adaptive-refinement-patches.png": {
+      "sha256": "5fefb1ae84771ef7c592d8f9b00da9650d9201e0145772950f5c8db56ed59b99",
+      "size": 9139
+    },
+    "diagnostics/final/seed-285101-region-11,17/boundary-ports.png": {
+      "sha256": "f0bc4b2c5e99fc58563d439b8b4e9a5da642cb6ea3badeaba170d17301699f3f",
+      "size": 5102
+    },
+    "diagnostics/final/seed-285101-region-11,17/conditioned-height.png": {
+      "sha256": "c668756b816f6124e84a982764b6ba687fde2f4cac8f3f7df165541ebb1758d2",
+      "size": 5039
+    },
+    "diagnostics/final/seed-285101-region-11,17/connected-river-geometry-1800000.png": {
+      "sha256": "af53a67e40698e9279807abaa277b76b24a7b0acca85df7109097a81c93c5555",
+      "size": 5110
+    },
+    "diagnostics/final/seed-285101-region-11,17/drainage-catchments.png": {
+      "sha256": "4dc540a8f3a6ffb4a962ec4318d9c4129c75d7895ef8abcd736618c388f72bba",
+      "size": 279
+    },
+    "diagnostics/final/seed-285101-region-11,17/effective-drainage-graph.png": {
+      "sha256": "1aa39cc03578f578982bee3d42f9b1b7b7dab51a0fe3a7feecf321aebc4ba837",
+      "size": 31638
+    },
+    "diagnostics/final/seed-285101-region-11,17/inherited-rivers.png": {
+      "sha256": "b7e7d39383b133709e6fb9e94c8164cc3657bfb07d805e5e800b85e60984144b",
+      "size": 363
+    },
+    "diagnostics/final/seed-285101-region-11,17/new-tributaries.png": {
+      "sha256": "d5cf492d3a7517533c33ca707b4c9794f2823dc759283cffc34f7a1cd3e88e73",
+      "size": 508
+    },
+    "diagnostics/final/seed-285101-region-11,17/parent-drainage-structure.png": {
+      "sha256": "ee843ce57908268d1ffdca62315ae74e08965957d52c7110b172ba4737c63ae9",
+      "size": 1848
+    },
+    "diagnostics/final/seed-285101-region-11,17/parent-terrain.png": {
+      "sha256": "c36c8d6ae5ca81c42f45ded6e0666b1be89230cdd3b5ad3f616db66d886d3735",
+      "size": 4904
+    },
+    "diagnostics/final/seed-285101-region-11,17/physical-connector-geometry.png": {
+      "sha256": "780ed585041bd32990d498eb3900c94c1312a6e9327ced0cd8f6003e6aee092f",
+      "size": 9408
+    },
+    "diagnostics/final/seed-285101-region-11,17/refined-height.png": {
+      "sha256": "bd7ffe3f2189230adc8dc780849aba1e9e16f80f0acde0ce02325507af41bdac",
+      "size": 5083
+    },
+    "diagnostics/final/seed-285101-region-11,17/regional-flow-accumulation.png": {
+      "sha256": "4a994298e97590c61fa8c8e8ba411bc395b4ccf46bf7a1b5c1cd892896daec13",
+      "size": 1003
+    },
+    "diagnostics/final/seed-285101-region-11,17/terrain-conditioning.png": {
+      "sha256": "52f16126e76e5d573522b39bafe40e04ba0cf663be0829967f84751233f3b7cd",
+      "size": 835
+    },
+    "diagonal-transit-audit.csv": {
+      "sha256": "067e698ccb7f58d90bda984431597540c3a01b55a17879703c05ce06738fad67",
+      "size": 11177
+    },
+    "failure-inventory.csv": {
+      "sha256": "d4c4d74725f6d812c5f83c688e75813e384df7ae75a8fe0b8d27dfd54a72ae37",
+      "size": 35
+    },
+    "incoming-port-group-validation.csv": {
+      "sha256": "d9cac9999d19b8b33fed0c0dab8316b5ca5a41c86947a0f4364a73ca668e3aa8",
+      "size": 3428
+    },
+    "outgoing-source-provenance.csv": {
+      "sha256": "867bfa6e770d2cd7c4b7dcd577c572820a5277bb6806f5a15cf02d305cd821c7",
+      "size": 17530
+    },
+    "performance.csv": {
+      "sha256": "48fb679589bda6a752ce0da4307922ebdbed0a2831d8b9371dc0440b3603c51f",
+      "size": 231
+    },
+    "qualification-report.md": {
+      "sha256": "90e5cbbb811e331cc1acf40a4c5ca3cba9c9a76a067761be19fa66e01ed782bf",
+      "size": 1010
+    },
+    "regional-contract-spec.md": {
+      "sha256": "7dd2ebe2673948a996ab6e63a555dc6697e337fdfc51b3850b17e13e2c28d9d6",
+      "size": 874
+    },
+    "regional-scope.csv": {
+      "sha256": "4c057a9c6c1dc796b1be1a856135afbe14d38d26cce4f1ba55ea0ea0ecf4bc56",
+      "size": 28599
+    },
+    "regional-water-ledger.csv": {
+      "sha256": "def60e8674835deef7f0854bd7c6aea06e3f822bd7d674f80511ac8a17b408d7",
+      "size": 1738
+    },
+    "river-connectivity.csv": {
+      "sha256": "fbcc2bbdb6f56c87dfeea67e95fe376bfbe2d331088b4933bd1205945bd2a00c",
+      "size": 1261
+    },
+    "spatial-port-ledger.csv": {
+      "sha256": "bd29a1688730b67d80989ec7f44a921dd9acbedf4b4deb6800ee0afac9e3ff56",
+      "size": 33686
+    },
+    "terrain-conditioning-path.csv": {
+      "sha256": "290a206f0e5dc3b99fb7053248140eed43353b0ee6b9e1883f22ae62c636edc8",
+      "size": 6501
+    },
+    "terrain-conditioning.csv": {
+      "sha256": "460ddd201cf3d99bafc50ab911aefed1d5709e11103c456c1570e4cdc5bb53e8",
+      "size": 403
+    },
+    "tributary-metrics.csv": {
+      "sha256": "a930c854c71db52d2efb7bedbf05bd475eda64296177d827bce3e48e6e786d5b",
+      "size": 884
+    }
+  }
+}

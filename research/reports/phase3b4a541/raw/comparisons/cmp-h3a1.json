@@ -1,0 +1,96 @@
+{
+  "candidate_files": {
+    "boundary-transfers.csv": {
+      "sha256": "74f2069a8a3a57878722c8b766084176622b93bd1a80384139672f0af27e9174",
+      "size": 1951326
+    },
+    "determinism.csv": {
+      "sha256": "e71c75d0826f61dc484bba25971e4ddd5069345283ab0a262668928300ad56c4",
+      "size": 1664
+    },
+    "failure-inventory.csv": {
+      "sha256": "14fea58c54490abaa198bc59c4b1de19d372f9166984be2f36be48326fdeeecc",
+      "size": 34
+    },
+    "global-graph-validation.csv": {
+      "sha256": "706dbdf19812430f58eefb461780e140e6c84ef568a49024790ae4b8259dc479",
+      "size": 266
+    },
+    "global-partition-conservation.csv": {
+      "sha256": "a72ad862f9fe717eeb34887e769b5094160cff8acd49de060248a86174465e36",
+      "size": 1008
+    },
+    "lake-accounting-audit.csv": {
+      "sha256": "a214ff8d8555c20f21012c1b45339733cdf8e53b0e31a85fbeb6120f9e9a24f1",
+      "size": 43258
+    },
+    "legacy-failure-reconciliation.csv": {
+      "sha256": "a437cda4534b0504346d6dbac10b66aa0f6be2855735cf075befc7b22b336075",
+      "size": 1241
+    },
+    "performance.csv": {
+      "sha256": "e961e1d7a9b41991a8b1e3e6322d7c2cf20e2af9f5b2d55f200ea4cebb9d0021",
+      "size": 873
+    },
+    "region-contracts.jsonl": {
+      "sha256": "1f1d1ef092ec2daf1f8a91ac29bc01b4268640b00c8e30a2921abe473ac2a115",
+      "size": 699260
+    },
+    "region-graph-connectivity.csv": {
+      "sha256": "35d0840bf30e82950ad5f225ea3816887d65e5f4fc4aeb9bb6f66b83515a91b7",
+      "size": 189357
+    },
+    "region-water-ledger.csv": {
+      "sha256": "7b5745aa6e408db8731f5328a1bf805b1413ac59a0e5c414d777e7a4b189a26b",
+      "size": 225653
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "reference_files": {
+    "boundary-transfers.csv": {
+      "sha256": "74f2069a8a3a57878722c8b766084176622b93bd1a80384139672f0af27e9174",
+      "size": 1951326
+    },
+    "determinism.csv": {
+      "sha256": "e71c75d0826f61dc484bba25971e4ddd5069345283ab0a262668928300ad56c4",
+      "size": 1664
+    },
+    "failure-inventory.csv": {
+      "sha256": "14fea58c54490abaa198bc59c4b1de19d372f9166984be2f36be48326fdeeecc",
+      "size": 34
+    },
+    "global-graph-validation.csv": {
+      "sha256": "706dbdf19812430f58eefb461780e140e6c84ef568a49024790ae4b8259dc479",
+      "size": 266
+    },
+    "global-partition-conservation.csv": {
+      "sha256": "a72ad862f9fe717eeb34887e769b5094160cff8acd49de060248a86174465e36",
+      "size": 1008
+    },
+    "lake-accounting-audit.csv": {
+      "sha256": "a214ff8d8555c20f21012c1b45339733cdf8e53b0e31a85fbeb6120f9e9a24f1",
+      "size": 43258
+    },
+    "legacy-failure-reconciliation.csv": {
+      "sha256": "a437cda4534b0504346d6dbac10b66aa0f6be2855735cf075befc7b22b336075",
+      "size": 1241
+    },
+    "performance.csv": {
+      "sha256": "b4b2eefac34bcc81106fcc014e5a23326ef09170ffcb0357d8f1d44baf50e31a",
+      "size": 869
+    },
+    "region-contracts.jsonl": {
+      "sha256": "1f1d1ef092ec2daf1f8a91ac29bc01b4268640b00c8e30a2921abe473ac2a115",
+      "size": 699260
+    },
+    "region-graph-connectivity.csv": {
+      "sha256": "35d0840bf30e82950ad5f225ea3816887d65e5f4fc4aeb9bb6f66b83515a91b7",
+      "size": 189357
+    },
+    "region-water-ledger.csv": {
+      "sha256": "7b5745aa6e408db8731f5328a1bf805b1413ac59a0e5c414d777e7a4b189a26b",
+      "size": 225653
+    }
+  }
+}

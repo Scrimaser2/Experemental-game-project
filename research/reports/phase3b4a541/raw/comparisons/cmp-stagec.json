@@ -1,0 +1,40 @@
+{
+  "candidate_files": {
+    "README.md": {
+      "sha256": "8e65a5811e7b146376a6edd5508672f03671069c123135c0d914751a820dfb9b",
+      "size": 580
+    },
+    "original-stagec-port-results.csv": {
+      "sha256": "8d69287019c68a577cf2c5d79c33c01e84c3c4b50787b09a03e2b7766183d9fd",
+      "size": 6558
+    },
+    "original-stagec-region-results.csv": {
+      "sha256": "367b345b937abd0fd41b130960574c18791e2190544afff3be00c96ec6a5c125",
+      "size": 2485
+    },
+    "original-stagec-seed-summary.csv": {
+      "sha256": "f170d66182736b1d06a2bc4422b315ee6744971b00f23c3a40b3afab1bd16a87",
+      "size": 855
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "reference_files": {
+    "README.md": {
+      "sha256": "8e65a5811e7b146376a6edd5508672f03671069c123135c0d914751a820dfb9b",
+      "size": 580
+    },
+    "original-stagec-port-results.csv": {
+      "sha256": "8d69287019c68a577cf2c5d79c33c01e84c3c4b50787b09a03e2b7766183d9fd",
+      "size": 6558
+    },
+    "original-stagec-region-results.csv": {
+      "sha256": "367b345b937abd0fd41b130960574c18791e2190544afff3be00c96ec6a5c125",
+      "size": 2485
+    },
+    "original-stagec-seed-summary.csv": {
+      "sha256": "f170d66182736b1d06a2bc4422b315ee6744971b00f23c3a40b3afab1bd16a87",
+      "size": 855
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "candidate_files": {
+    "lake-internal-accounting-transfers.csv": {
+      "sha256": "63a2203efa301d41ba2527447b4624ec0e3690916be4c80e5c37d965b1ef04d8",
+      "size": 9723
+    },
+    "lake-regional-accounting-reconciliation.csv": {
+      "sha256": "8fc347a03ca8c76afccf5b9ff60d820fc38b51add1615f9af0c7a48614017138",
+      "size": 26588
+    },
+    "lake-regional-balance-validation.csv": {
+      "sha256": "6cac19820e4e2bb8a563bc4134c8863a82b21c62dcc611dccca8d1a87b3cc2fb",
+      "size": 2769
+    },
+    "manifest.json": {
+      "sha256": "4e096a4985ca36f3db34ca15ed8ea190c0f585a80871f2e5b0c3f715026edf3c",
+      "size": 491
+    },
+    "partition-determinism-validation.csv": {
+      "sha256": "a4047c99beff1173c8cfa29215ad751fb79024dfbe3bf3fc9b7afd246a873eed",
+      "size": 495
+    },
+    "physical-source-and-loss-audit.csv": {
+      "sha256": "6d9cd2fb91a4a34e42c1dff2787fa3690d89b7dbb6cd147e15d51a51d4f2f535",
+      "size": 1821839
+    },
+    "qualification-report.md": {
+      "sha256": "af7946c68ba471dce9626c609a048ffef220701288aaa2d549d47f2f8959ad80",
+      "size": 364
+    },
+    "regional-boundary-transfer-validation.csv": {
+      "sha256": "251fbec7f6d7e8ea2de9582c701557d9bf19ed528f92c08010a05b3695cebb3b",
+      "size": 170916
+    },
+    "regional-ownership-validation.csv": {
+      "sha256": "c0af34af219d97c0ac5a242d8396b21e50accaba12ba580e54074df88d50ac63",
+      "size": 185
+    },
+    "regional-partition-performance.csv": {
+      "sha256": "d9b3b0fe9522511fc572f7d5c20a16533c012220f5ec9dd59ee086962587018c",
+      "size": 226
+    },
+    "regional-water-ledger.csv": {
+      "sha256": "7e5a8aa75c358524d873e5f539d3406849b10895b817bf3e8141f6f4e63d9e4c",
+      "size": 57481
+    },
+    "seed-status.csv": {
+      "sha256": "1d15d5f1f6b67a16efb56f9dbde34aa780b0fa73fa12d5ad267894440832f3ac",
+      "size": 76
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "reference_files": {
+    "lake-internal-accounting-transfers.csv": {
+      "sha256": "63a2203efa301d41ba2527447b4624ec0e3690916be4c80e5c37d965b1ef04d8",
+      "size": 9723
+    },
+    "lake-regional-accounting-reconciliation.csv": {
+      "sha256": "8fc347a03ca8c76afccf5b9ff60d820fc38b51add1615f9af0c7a48614017138",
+      "size": 26588
+    },
+    "lake-regional-balance-validation.csv": {
+      "sha256": "6cac19820e4e2bb8a563bc4134c8863a82b21c62dcc611dccca8d1a87b3cc2fb",
+      "size": 2769
+    },
+    "manifest.json": {
+      "sha256": "4e096a4985ca36f3db34ca15ed8ea190c0f585a80871f2e5b0c3f715026edf3c",
+      "size": 491
+    },
+    "partition-determinism-validation.csv": {
+      "sha256": "a4047c99beff1173c8cfa29215ad751fb79024dfbe3bf3fc9b7afd246a873eed",
+      "size": 495
+    },
+    "physical-source-and-loss-audit.csv": {
+      "sha256": "6d9cd2fb91a4a34e42c1dff2787fa3690d89b7dbb6cd147e15d51a51d4f2f535",
+      "size": 1821839
+    },
+    "qualification-report.md": {
+      "sha256": "af7946c68ba471dce9626c609a048ffef220701288aaa2d549d47f2f8959ad80",
+      "size": 364
+    },
+    "regional-boundary-transfer-validation.csv": {
+      "sha256": "251fbec7f6d7e8ea2de9582c701557d9bf19ed528f92c08010a05b3695cebb3b",
+      "size": 170916
+    },
+    "regional-ownership-validation.csv": {
+      "sha256": "c0af34af219d97c0ac5a242d8396b21e50accaba12ba580e54074df88d50ac63",
+      "size": 185
+    },
+    "regional-partition-performance.csv": {
+      "sha256": "ba95a4669535c92ddf9d0721d0cf1e3f1bd99d80b0f30e41d13a3b7738bda0b0",
+      "size": 226
+    },
+    "regional-water-ledger.csv": {
+      "sha256": "7e5a8aa75c358524d873e5f539d3406849b10895b817bf3e8141f6f4e63d9e4c",
+      "size": 57481
+    },
+    "seed-status.csv": {
+      "sha256": "1d15d5f1f6b67a16efb56f9dbde34aa780b0fa73fa12d5ad267894440832f3ac",
+      "size": 76
+    }
+  }
+}

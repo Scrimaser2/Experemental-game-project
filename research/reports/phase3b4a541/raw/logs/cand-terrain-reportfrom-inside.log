@@ -1,0 +1,17 @@
+Exception in thread "main" java.lang.IllegalArgumentException: Report output must be outside the experiment directory
+	at com.dungeonMaster.terrainresearch.TerrainResearchOptions.reportRequest(TerrainResearchOptions.kt:85)
+	at com.dungeonMaster.terrainresearch.TerrainResearch.main(TerrainResearch.kt:28)
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':core:terrainResearch' (registered in build file 'core/build.gradle').
+> Process 'command '/Users/redcollar/.gradle/jdks/eclipse_adoptium-21-x86_64-os_x.2/jdk-21.0.6+7/Contents/Home/bin/java'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 12s

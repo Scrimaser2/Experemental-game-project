@@ -1,0 +1,20 @@
+Exception in thread "main" java.lang.IllegalArgumentException: Externally supplied terrain.benchmark.harnessSha256 does not match the local v2 harness identity
+	at com.dungeonMaster.terrainresearch.Phase3A4bHarnessIdentityKt.harnessIdentity(Phase3A4bHarnessIdentity.kt:42)
+	at com.dungeonMaster.terrainresearch.Phase3A4bBenchmarkSupportKt.writeRuntimeEnvironment(Phase3A4bBenchmarkSupport.kt:204)
+	at com.dungeonMaster.terrainresearch.Phase3A4bRuntimeBenchmarkKt.persist(Phase3A4bRuntimeBenchmark.kt:184)
+	at com.dungeonMaster.terrainresearch.Phase3A4bRuntimeBenchmarkKt.access$persist(Phase3A4bRuntimeBenchmark.kt:1)
+	at com.dungeonMaster.terrainresearch.Phase3A4bRuntimeBenchmark.main(Phase3A4bRuntimeBenchmark.kt:72)
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':core:terrainPhase3A4bRuntimeBenchmark' (registered in build file 'core/build.gradle').
+> Process 'command '/Users/redcollar/.gradle/jdks/eclipse_adoptium-21-x86_64-os_x.2/jdk-21.0.6+7/Contents/Home/bin/java'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 33s

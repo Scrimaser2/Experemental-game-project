@@ -1,0 +1,77 @@
+runner,artifact,format,header,notes
+terrainResearch,terrain-metrics.csv,csv,yes,"30 columns; total_nanos volatile"
+terrainResearch,hydrology-metrics.csv,csv,yes,
+terrainResearch,depressions.csv,csv,yes,
+terrainResearch,potential-basins.csv,csv,yes,
+terrainResearch,lakes.csv,csv,yes,
+terrainResearch,river-segments.csv,csv,yes,
+terrainResearch,river-geometry.csv,csv,yes,
+terrainResearch,river-sinuosity.csv,csv,yes,
+terrainResearch,directional-metrics.csv,csv,yes,
+terrainResearch,raw-smoothed-paired.csv,csv,yes,PAIRED_HEADER
+terrainResearch,raw-smoothed-bootstrap.csv,csv,yes,
+terrainResearch,terrain-distributions.csv,csv,yes,
+terrainResearch,cascade-transfers.csv,csv,yes,
+terrainResearch,performance.csv,csv,yes,timing columns volatile
+terrainResearch,summary.json,json,n/a,
+terrainResearch,report.md,markdown,n/a,timing summary lines volatile
+terrainResearch,manifest.json,json,n/a,
+terrainResearch,seeds.csv,csv,yes,
+terrainResearch,diagnostics/seed-*/ *.png,png,n/a,decoded RGBA comparison
+terrainPhase2FResearch,terrain-spatial-stability.csv,csv,yes,
+terrainPhase2FResearch,lake-correspondence.csv,csv,yes,
+terrainPhase2FResearch,catchment-correspondence.csv,csv,yes,
+terrainPhase2FResearch,river-spatial-stability.csv,csv,yes,
+terrainPhase2FResearch,traversal-comparison.csv,csv,yes,
+terrainPhase2FResearch,crossing-candidates.csv,csv,yes,
+terrainPhase2FResearch,settlement-suitability.csv,csv,yes,
+terrainPhase2FResearch,performance-raw.csv,csv,yes,timing columns volatile
+terrainPhase2FResearch,performance-summary.csv,csv,yes,timing columns volatile
+terrainPhase2FResearch,paired-comparisons.csv,csv,yes,
+terrainPhase2FResearch,manifest.json,json,n/a,
+terrainPhase2FResearch,qualification-phase-2f-report.md,markdown,n/a,pipeline time ratio line volatile
+terrainPhase3A4bRuntimeBenchmark,runtime-evidence.csv.gz,gzip csv,no,"22-field schema; fingerprint contains unquoted commas; telemetry columns volatile"
+terrainPhase3A4bRuntimeBenchmark,setup-stages.csv,csv,yes,nanos volatile
+terrainPhase3A4bRuntimeBenchmark,protocol-stages.csv,csv,yes,cpu/allocation/rss volatile
+terrainPhase3A4bRuntimeBenchmark,regional-generation-stages.csv,csv,yes,timings volatile
+terrainPhase3A4bRuntimeBenchmark,benchmark-summary.csv,csv,yes,summary values volatile
+terrainPhase3A4bRuntimeBenchmark,cache-statistics.csv,csv,yes,
+terrainPhase3A4bRuntimeBenchmark,field-hashes.csv,csv,yes,
+terrainPhase3A4bRuntimeBenchmark,regional-generation-invocations.csv,csv,yes,
+terrainPhase3A4bRuntimeBenchmark,gc-notifications.csv,csv,yes,row count and ids volatile
+terrainPhase3A4bRuntimeBenchmark,runtime-environment.properties,properties,n/a,new harness provenance fields optional
+terrainPhase3A4bRuntimeBenchmark,research-export-summary.json,json,n/a,bytesWritten volatile
+terrainPhase3A4bRuntimeBenchmark,phase3a4b-runtime-report.md,markdown,n/a,revision and timing values volatile
+terrainNoiseResearch,noise-comparison-paired.csv,csv,yes,timing columns volatile
+terrainNoiseResearch,noise-performance.csv,csv,yes,timing columns volatile
+terrainNoiseResearch,noise-comparison-summary.csv,csv,yes,timing-derived rows volatile
+terrainNoiseResearch,factor-interactions.csv,csv,yes,timing-derived rows volatile
+terrainNoiseResearch,noise-*.md,markdown,n/a,timing tables volatile
+terrainFlowResearch,metrics.csv,csv,yes,timing/heap volatile
+terrainFlowResearch,paired-comparisons.csv,csv,yes,timing rows volatile
+terrainFlowResearch,performance-summary.csv,csv,yes,timing values volatile
+terrainFlowResearch,statistical-results.csv,csv,yes,timing rows volatile
+terrainFlowResearch,flow-phase-2c-report.md,markdown,n/a,timing lines volatile
+terrainFlowResearch,flow-directions.csv.gz,gzip csv,yes,
+terrainFlowPerformanceResearch,performance-detailed.csv,csv,yes,timings/heap/alloc volatile
+terrainFlowPerformanceResearch,performance-summary.csv,csv,yes,timings volatile
+terrainFlowScalingResearch,benchmark-scaling.csv,csv,yes,timings/alloc/heap volatile
+terrainResolutionResearch,resolution-metrics.csv,csv,yes,heap/alloc/gc volatile
+terrainResolutionResearch,resolution-interactions.csv,csv,yes,telemetry rows volatile
+terrainResolutionResearch,performance.csv,csv,yes,timings/heap/alloc/gc volatile
+terrainResolutionResearch,manifest.json,json,n/a,implementationHash/environment volatile
+terrainResolutionResearch,resolution-phase-2d-report.md,markdown,n/a,timing-derived lines volatile
+terrainTopologyAudit,inventory/traces/invariants,csv,yes,
+terrainHierarchyPhase3A,region-contracts.jsonl,jsonl,n/a,one JSON contract per line
+terrainHierarchyPhase3A,README.md,markdown,n/a,restored after 5.4 regression
+terrainHierarchyPhase3A,diagnostics/*.png,png,n/a,
+terrainHierarchyPhase3A1,hierarchy outputs,csv,yes,
+terrainHierarchyPhase3A1bImplementation,stage-performance.csv,csv,yes,stage timings volatile
+terrainHierarchyPhase3A2,region outputs,csv,yes,
+terrainPhase3A4aOriginalStageCReplay,original-stagec-*.csv,csv,yes,
+terrainRegionalPartitionQualification,regional-partition-*.csv,csv,yes,timings volatile
+generateTerrainAtlas,assets/sprites/terrain_atlas.png,png,n/a,
+generateTerrainAtlas,assets/sprites/terrain_atlas.json,json,n/a,
+generateTerrainAtlas,assets/sprites/*-preview.png,png,n/a,
+generateTerrainAtlas,assets/terrain/atlas/*.png,png,n/a,
+terrainAssetDiagnostics,research/build/artifacts/diagnostic/terrain-assets/*.png,png,n/a,

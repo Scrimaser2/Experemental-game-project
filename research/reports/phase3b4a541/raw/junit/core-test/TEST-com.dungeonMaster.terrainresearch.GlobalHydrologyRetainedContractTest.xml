@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.GlobalHydrologyRetainedContractTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-17T09:14:06.803Z" hostname="MacBook-Pro.local" time="25.88">
+  <properties/>
+  <testcase name="physical inventory reconciles land lake and expected precipitation terms()" classname="com.dungeonMaster.terrainresearch.GlobalHydrologyRetainedContractTest" time="15.571"/>
+  <testcase name="retained global and partition publication survives later world graph and contract generation()" classname="com.dungeonMaster.terrainresearch.GlobalHydrologyRetainedContractTest" time="8.942"/>
+  <testcase name="published hydrology buffers own their storage and never alias world state()" classname="com.dungeonMaster.terrainresearch.GlobalHydrologyRetainedContractTest" time="0.066"/>
+  <testcase name="legacy topology duplicate identities are structurally uniform before first wins()" classname="com.dungeonMaster.terrainresearch.GlobalHydrologyRetainedContractTest" time="1.205"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

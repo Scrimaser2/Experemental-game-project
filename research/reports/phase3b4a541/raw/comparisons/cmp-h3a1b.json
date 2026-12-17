@@ -1,0 +1,112 @@
+{
+  "candidate_files": {
+    "effective-spatial-flow-paths.csv.gz": {
+      "sha256": "5cf5e720dc7aa651d383e776a5f52e8cc2dca5bb151101160009b6a98021a65f",
+      "size": 1767137
+    },
+    "equilibrium-validation.csv": {
+      "sha256": "7680d00c1499898ab5ca4e7b311d803e9e52ab19627b7d72aca17a5bdca1f8fc",
+      "size": 28581
+    },
+    "failure-inventory.csv": {
+      "sha256": "dbd4acbc83c6c8983617da927dcda992eb66cf9642fb5cf8f2e4955268df73c1",
+      "size": 48
+    },
+    "global-water-balance.csv": {
+      "sha256": "f7c9f440295dbcf71eca938f91ca2af4a18d81c6a208a0cfb6b2c898df0c146f",
+      "size": 775
+    },
+    "implementation-report.md": {
+      "sha256": "44157e5d38d89093a40f955166982253e0e86aa06a7172ddc58cc94f8d5b85f3",
+      "size": 496
+    },
+    "lake-accounting-reconciliation.csv": {
+      "sha256": "71a91ade267009d3f07ab40788f2eb9b61c15a93ad1e6aecafc318a8e42e6136",
+      "size": 49460
+    },
+    "manifest.json": {
+      "sha256": "e8ea28264bc6894f5d456aef799c4ad09e680391257b514e6a4de795db72e396",
+      "size": 429
+    },
+    "physical-lake-inventory-audit.csv": {
+      "sha256": "065cdd53c34ccdf637c2f9289c158e4600491ce7688ddd3f7aa2acdfe5642a5b",
+      "size": 45675
+    },
+    "physical-source-and-loss-audit.csv": {
+      "sha256": "58b12ca0a90086866a788d9f380cfa69f60e17c9d278a573d3324aa516dd178b",
+      "size": 10247634
+    },
+    "representative-basin.csv": {
+      "sha256": "860f6c4bdfc98e74b7e5204a1b7ca10addf85f9f8bd2a428a2e9801358e06b6e",
+      "size": 414
+    },
+    "seed-summary.csv": {
+      "sha256": "6bd71027e3763e81b50445f05902f94846ddccca8ccad78c20d5cfc7547a3238",
+      "size": 1372
+    },
+    "spatial-path-validation.csv": {
+      "sha256": "bf049f3d184e480e260ad3f0b100c063976069b2e288e7d9de756f6813c305be",
+      "size": 768
+    },
+    "stage-performance.csv": {
+      "sha256": "61ae2345b6711fc0a01069df2f7201aa8fb529565132d8619a16ba49a7da1156",
+      "size": 332
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "reference_files": {
+    "effective-spatial-flow-paths.csv.gz": {
+      "sha256": "5cf5e720dc7aa651d383e776a5f52e8cc2dca5bb151101160009b6a98021a65f",
+      "size": 1767137
+    },
+    "equilibrium-validation.csv": {
+      "sha256": "7680d00c1499898ab5ca4e7b311d803e9e52ab19627b7d72aca17a5bdca1f8fc",
+      "size": 28581
+    },
+    "failure-inventory.csv": {
+      "sha256": "dbd4acbc83c6c8983617da927dcda992eb66cf9642fb5cf8f2e4955268df73c1",
+      "size": 48
+    },
+    "global-water-balance.csv": {
+      "sha256": "f7c9f440295dbcf71eca938f91ca2af4a18d81c6a208a0cfb6b2c898df0c146f",
+      "size": 775
+    },
+    "implementation-report.md": {
+      "sha256": "44157e5d38d89093a40f955166982253e0e86aa06a7172ddc58cc94f8d5b85f3",
+      "size": 496
+    },
+    "lake-accounting-reconciliation.csv": {
+      "sha256": "71a91ade267009d3f07ab40788f2eb9b61c15a93ad1e6aecafc318a8e42e6136",
+      "size": 49460
+    },
+    "manifest.json": {
+      "sha256": "e8ea28264bc6894f5d456aef799c4ad09e680391257b514e6a4de795db72e396",
+      "size": 429
+    },
+    "physical-lake-inventory-audit.csv": {
+      "sha256": "065cdd53c34ccdf637c2f9289c158e4600491ce7688ddd3f7aa2acdfe5642a5b",
+      "size": 45675
+    },
+    "physical-source-and-loss-audit.csv": {
+      "sha256": "58b12ca0a90086866a788d9f380cfa69f60e17c9d278a573d3324aa516dd178b",
+      "size": 10247634
+    },
+    "representative-basin.csv": {
+      "sha256": "860f6c4bdfc98e74b7e5204a1b7ca10addf85f9f8bd2a428a2e9801358e06b6e",
+      "size": 414
+    },
+    "seed-summary.csv": {
+      "sha256": "2be54e853813dad065ea9cd16c20f4c51599e3877ff5429436a6d4e3effbc887",
+      "size": 1369
+    },
+    "spatial-path-validation.csv": {
+      "sha256": "bf049f3d184e480e260ad3f0b100c063976069b2e288e7d9de756f6813c305be",
+      "size": 768
+    },
+    "stage-performance.csv": {
+      "sha256": "3e7e1a6294a576da786283d10c0b66c30df06317c01fab1c73faa0c8fe4ca799",
+      "size": 334
+    }
+  }
+}

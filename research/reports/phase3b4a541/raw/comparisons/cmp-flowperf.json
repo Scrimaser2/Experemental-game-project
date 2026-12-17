@@ -1,0 +1,32 @@
+{
+  "candidate_files": {
+    "manifest.json": {
+      "sha256": "4fb96123f451f1b4d9a0d5eade956f8b90658914a244c67efe331a59f84e6b78",
+      "size": 454
+    },
+    "performance-detailed.csv": {
+      "sha256": "0c9a76396d575c0cd25c132c785485ec4c24f8865c74844ef374856cd0012708",
+      "size": 7448
+    },
+    "performance-summary.csv": {
+      "sha256": "bf585bc1ea1cf9e0b39eb6f1f96b5b640f2670d1021d80b2a6efdb2e0e242848",
+      "size": 3975
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "reference_files": {
+    "manifest.json": {
+      "sha256": "4fb96123f451f1b4d9a0d5eade956f8b90658914a244c67efe331a59f84e6b78",
+      "size": 454
+    },
+    "performance-detailed.csv": {
+      "sha256": "ff28872ac7f0147772e5866a5ac0ec6d62e0ed3e175b33c1534a398b4f02cdf7",
+      "size": 7465
+    },
+    "performance-summary.csv": {
+      "sha256": "ee23199db62b6d898b920af9ecf8ba5520ae693c568865379e5799f0605a6d38",
+      "size": 3981
+    }
+  }
+}

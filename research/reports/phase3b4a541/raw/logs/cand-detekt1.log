@@ -1,0 +1,42 @@
+Successfully generated markdown at file:///Users/redcollar/Desktop/rpg/core/build/reports/detekt/research.md
+Successfully generated html at file:///Users/redcollar/Desktop/rpg/core/build/reports/detekt/research.html
+Successfully generated sarif at file:///Users/redcollar/Desktop/rpg/core/build/reports/detekt/research.sarif
+Successfully generated checkstyle at file:///Users/redcollar/Desktop/rpg/core/build/reports/detekt/research.xml
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bBenchmarkSupport.kt:1:1 File 'Phase3A4bBenchmarkSupport.kt' with '26' functions detected. The maximum allowed functions per file is set to '25' [TooManyFunctions]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:106:20 The function main appears to be too complex based on Cyclomatic Complexity (complexity: 533). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:1667:17 The function stitchLakeShoreline appears to be too complex based on Cyclomatic Complexity (complexity: 19). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:1720:18 The function hashResult appears to be too complex based on Cyclomatic Complexity (complexity: 46). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:1834:18 The function hashResultComponents appears to be too complex based on Cyclomatic Complexity (complexity: 56). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:2018:17 The function hashContract appears to be too complex based on Cyclomatic Complexity (complexity: 24). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:2124:17 The function writeL1LayerArtifacts appears to be too complex based on Cyclomatic Complexity (complexity: 44). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:106:20 The function main appears to be too complex based on Cognitive Complexity (complexity: 526). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:1667:17 The function stitchLakeShoreline appears to be too complex based on Cognitive Complexity (complexity: 17). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:2124:17 The function writeL1LayerArtifacts appears to be too complex based on Cognitive Complexity (complexity: 54). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:106:20 The function main is too long (1221). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:2124:17 The function writeL1LayerArtifacts is too long (170). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:2018:17 The function hashContract is too long (51). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:538:21 The function independentlyMeasureLake is too long (73). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:1834:18 The function hashResultComponents is too long (139). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:480:21 The function lakeScope is too long (53). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:1720:18 The function hashResult is too long (111). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:33:8 Class TerrainHierarchyPhase3A2bReplay is too large. Consider splitting it into smaller pieces. [LargeClass]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:106:20 Function main is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:2124:17 Function writeL1LayerArtifacts is nested too deeply. [NestedBlockDepth]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt:1569:60 Used in this way a spread operator causes a full copy of the array to be created before calling a method. This may result in a performance penalty. [SpreadOperator]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearchReport.kt:153:9 The function report is too long (84). The maximum length is 50. [LongMethod]
+e: /Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearchSeedRun.kt:161:9 The function writeArtifacts is too long (51). The maximum length is 50. [LongMethod]
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':core:detektResearch'.
+> Analysis failed with 23 issues.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 2m 38s

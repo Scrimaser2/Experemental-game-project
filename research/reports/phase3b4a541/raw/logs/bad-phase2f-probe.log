@@ -1,0 +1,11 @@
+ANCHOR_PROBE seed=24301 detail=FIXED_TERRAIN_SPECTRUM pair=175-350 stateId=1256728724 chosen=77500.0,172500.0
+ANCHOR_PROBE seed=24301 detail=FIXED_TERRAIN_SPECTRUM pair=350-700 stateId=1256728724 chosen=77500.0,172500.0
+ANCHOR_PROBE seed=24301 detail=SCALE_AWARE_DETAIL pair=175-350 stateId=1256728724 chosen=77500.0,172500.0
+ANCHOR_PROBE seed=24301 detail=SCALE_AWARE_DETAIL pair=350-700 stateId=1256728724 chosen=77500.0,172500.0
+ANCHOR_PROBE seed=285101 detail=FIXED_TERRAIN_SPECTRUM pair=175-350 stateId=1256728724 chosen=77500.0,172500.0
+ANCHOR_PROBE seed=285101 detail=FIXED_TERRAIN_SPECTRUM pair=350-700 stateId=1256728724 chosen=77500.0,172500.0
+ANCHOR_PROBE seed=285101 detail=SCALE_AWARE_DETAIL pair=175-350 stateId=1256728724 chosen=77500.0,172500.0
+ANCHOR_PROBE seed=285101 detail=SCALE_AWARE_DETAIL pair=350-700 stateId=1256728724 chosen=77500.0,172500.0
+Wrote 16 paired bootstrap summaries to /private/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/opencode/541/bad-phase2f-probe/paired-comparisons.csv
+Phase 2F decision: KEEP_R1; failed gates: 3/9
+Wrote Phase 2F spatial export for 2 seeds to /private/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/opencode/541/bad-phase2f-probe

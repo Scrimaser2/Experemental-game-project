@@ -1,0 +1,152 @@
+{
+  "candidate_files": {
+    "cascade-transfers.csv": {
+      "sha256": "193185c2120785f5b4279dcf8219af31c58663136853b2b74d56128a29140016",
+      "size": 9210
+    },
+    "depressions.csv": {
+      "sha256": "45d875058837303fe7763731f5ff71f920c370d637138c70a7b32a8528452155",
+      "size": 25648
+    },
+    "directional-metrics.csv": {
+      "sha256": "188639e0f1643e58a6ff6f0a5d85a42548dc2f073731e459f5695406561e4f6b",
+      "size": 15437
+    },
+    "hydrology-metrics.csv": {
+      "sha256": "6b0e32fee364efab7c307d680e05dc2d98a3eeceac76338180b414e99d76305b",
+      "size": 309
+    },
+    "lakes.csv": {
+      "sha256": "7eaa2e24eb05e19ddca793a94dec316c4eedc1100cdd4412bbb074b9cb3d196c",
+      "size": 27705
+    },
+    "manifest.json": {
+      "sha256": "1091adac36883498b59628324d34c0a7592f9c0205f170395abb20bfe81e2982",
+      "size": 2655
+    },
+    "performance.csv": {
+      "sha256": "12918d1efbb1c1b6d8a8b221741e5376117a74e34251fd4a99b9d5eea2bdd734",
+      "size": 5281
+    },
+    "potential-basins.csv": {
+      "sha256": "0b9132977b7c26ca4adb85ad78e77fc21470fa69933978b274e982dff9ff9483",
+      "size": 16444
+    },
+    "raw-smoothed-bootstrap.csv": {
+      "sha256": "cf645fea0d3b3ce3dfac44ef21cf5d343c5743c0470d404295f46d111f3ccb7c",
+      "size": 646
+    },
+    "raw-smoothed-paired.csv": {
+      "sha256": "c319f2a98dd5df68d4a9c12a89461f2768f169236119573d3596be7bc21e7d49",
+      "size": 619
+    },
+    "report.md": {
+      "sha256": "7e8131d307ce7eb3d6a212c84a7dddf5b58cf7b224e8a7b9676ad31fa02858a1",
+      "size": 8767
+    },
+    "river-geometry.csv": {
+      "sha256": "2cce310d4610ffd80c9816627db8643fa8b3cc79641405ba2d496ed90d49a880",
+      "size": 794388
+    },
+    "river-segments.csv": {
+      "sha256": "eeb5f15fd34c52be701a9c10e930d14e2a30f3f71af4453ba0d9cd884bab3ec7",
+      "size": 88521
+    },
+    "river-sinuosity.csv": {
+      "sha256": "f17dfa15b1aa64d47545a9073e1b0e05ac1f9c254dcc1372b37adc56976a7796",
+      "size": 229270
+    },
+    "seeds.csv": {
+      "sha256": "2b18d80795a36b9acc2c15f07b0d8aa3d8f60872fa0151b140c7524b02841eb0",
+      "size": 46
+    },
+    "summary.json": {
+      "sha256": "792705843c0edea92ce8f0a8c6b80f44bf99964ad4995e4ba0cea69162cc86b8",
+      "size": 3787
+    },
+    "terrain-distributions.csv": {
+      "sha256": "9fb984492188046f33bb93f1db757771058fa37d6f19ba8c21cca9e47be24c0c",
+      "size": 1210
+    },
+    "terrain-metrics.csv": {
+      "sha256": "a1e1463ddb81617d799cea00a5ba98e720f11ee1041a139e660ae882f696efd9",
+      "size": 1265
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "reference_files": {
+    "cascade-transfers.csv": {
+      "sha256": "193185c2120785f5b4279dcf8219af31c58663136853b2b74d56128a29140016",
+      "size": 9210
+    },
+    "depressions.csv": {
+      "sha256": "45d875058837303fe7763731f5ff71f920c370d637138c70a7b32a8528452155",
+      "size": 25648
+    },
+    "directional-metrics.csv": {
+      "sha256": "188639e0f1643e58a6ff6f0a5d85a42548dc2f073731e459f5695406561e4f6b",
+      "size": 15437
+    },
+    "hydrology-metrics.csv": {
+      "sha256": "6b0e32fee364efab7c307d680e05dc2d98a3eeceac76338180b414e99d76305b",
+      "size": 309
+    },
+    "lakes.csv": {
+      "sha256": "7eaa2e24eb05e19ddca793a94dec316c4eedc1100cdd4412bbb074b9cb3d196c",
+      "size": 27705
+    },
+    "manifest.json": {
+      "sha256": "f7d83cfcbb1286f8bed6566d678e053892e85fa5571c13b40290b574690bfc42",
+      "size": 2656
+    },
+    "performance.csv": {
+      "sha256": "d79fd62042584edee05413e817c0655b3170448eb82fc88fdd6b0591eb56f17c",
+      "size": 5286
+    },
+    "potential-basins.csv": {
+      "sha256": "0b9132977b7c26ca4adb85ad78e77fc21470fa69933978b274e982dff9ff9483",
+      "size": 16444
+    },
+    "raw-smoothed-bootstrap.csv": {
+      "sha256": "cf645fea0d3b3ce3dfac44ef21cf5d343c5743c0470d404295f46d111f3ccb7c",
+      "size": 646
+    },
+    "raw-smoothed-paired.csv": {
+      "sha256": "c319f2a98dd5df68d4a9c12a89461f2768f169236119573d3596be7bc21e7d49",
+      "size": 619
+    },
+    "report.md": {
+      "sha256": "b3ba2ddc3455d263e4c978be1f399b0b2f262731e9dd7939c7bc84c12b2f1345",
+      "size": 8768
+    },
+    "river-geometry.csv": {
+      "sha256": "2cce310d4610ffd80c9816627db8643fa8b3cc79641405ba2d496ed90d49a880",
+      "size": 794388
+    },
+    "river-segments.csv": {
+      "sha256": "eeb5f15fd34c52be701a9c10e930d14e2a30f3f71af4453ba0d9cd884bab3ec7",
+      "size": 88521
+    },
+    "river-sinuosity.csv": {
+      "sha256": "f17dfa15b1aa64d47545a9073e1b0e05ac1f9c254dcc1372b37adc56976a7796",
+      "size": 229270
+    },
+    "seeds.csv": {
+      "sha256": "2b18d80795a36b9acc2c15f07b0d8aa3d8f60872fa0151b140c7524b02841eb0",
+      "size": 46
+    },
+    "summary.json": {
+      "sha256": "ffecfd7e4ac43a435c6426283e545c375a24de63bfe1f87f4885b6acda8e92a7",
+      "size": 3774
+    },
+    "terrain-distributions.csv": {
+      "sha256": "9fb984492188046f33bb93f1db757771058fa37d6f19ba8c21cca9e47be24c0c",
+      "size": 1210
+    },
+    "terrain-metrics.csv": {
+      "sha256": "097c72671c6fd9f30d7c5ab9bb1b70f02a792cfdf96129db2050f1bb4106287e",
+      "size": 1265
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "candidate_files": {
+    "README.md": {
+      "sha256": "be44ef504d7e76d1bd2e47ef290676e6acea8fa18b8436e0b4dc675c65d1e1be",
+      "size": 135
+    },
+    "architecture.md": {
+      "sha256": "c184f56d77d074e5d462bbc764c013eb4cbb3b76a616f8141e95f05b58be6d21",
+      "size": 940
+    },
+    "boundary-consistency.csv": {
+      "sha256": "1273df8c7ddc9fbc2c749f2a3c8c007c00a401417c0b81c31ce66b1dfdf46b3b",
+      "size": 593
+    },
+    "determinism.csv": {
+      "sha256": "6a7126c70a19dcf4b958e28080c09127c97a2a64d7861bd9625a64f915e4ef4e",
+      "size": 1613
+    },
+    "diagnostics/added-detail.png": {
+      "sha256": "7437084f14bd964368bb5cb27d850cb0fb2db32730c8120650fb8313c3145692",
+      "size": 6696
+    },
+    "diagnostics/conditioning-difference.png": {
+      "sha256": "c49587e42d6f81e43588e4a12e5eebe37aa358766b3f4567bebb5dbbe70c699f",
+      "size": 157
+    },
+    "diagnostics/global-parent-rivers-and-region.png": {
+      "sha256": "0d9192762654ede2a11cd9a5e5abcdbee71744a0df8e624d99bf172bdb0781b8",
+      "size": 40444
+    },
+    "diagnostics/parent-interpolated-elevation.png": {
+      "sha256": "eff32fe3147735c0232509a27b2ffa730ae197cde5917ac960e7b8ede1004b1d",
+      "size": 5085
+    },
+    "diagnostics/regional-river-ports-and-routed-corridors.png": {
+      "sha256": "fcd27e3b96ca27386b0aa95e486c24f6f63423951d5014573fc8d21b0f50ddc9",
+      "size": 4261
+    },
+    "diagnostics/regional-terrain.png": {
+      "sha256": "71b2483a979e2023087d3bedf353d55f67a7ecdae60faa88e0992c39d452333b",
+      "size": 5304
+    },
+    "diagnostics/stitched-adjacent-regions.png": {
+      "sha256": "e2bc281c4434e2c1cb12d3ba567be8cceeb311d7c8dd0a53f5acfdfffe11c8aa",
+      "size": 9336
+    },
+    "failure-inventory.csv": {
+      "sha256": "30e50f4f578393b947bd054cb41f1bc52fa2684a8084f91803e500ac4855b3b6",
+      "size": 1200
+    },
+    "hierarchy-phase-3a-report.md": {
+      "sha256": "cfcbf1602a1950f7127f3138073b53aa48e46e03ac20cc33a313e175214670bf",
+      "size": 1956
+    },
+    "lake-continuity.csv": {
+      "sha256": "d43026a5e4682b1bf5231f63a82b2f94339ad310ad6d9df5288a378c8c5252fe",
+      "size": 507
+    },
+    "manifest.json": {
+      "sha256": "4da99faf09fae6ed61b5593a3891e117e00ead16c41408cbe323d9fe472eb059",
+      "size": 389
+    },
+    "performance.csv": {
+      "sha256": "bf1ef58cd6a3a129307ec8f05f688c1340c91bf7ca9a721b9d486b48d55ad9c3",
+      "size": 521
+    },
+    "region-contracts.jsonl": {
+      "sha256": "dfd8fa8ccf80d40d402b0736702308bc84dabae24f0a0fd8d8615a3ff96f029a",
+      "size": 120798
+    },
+    "river-connectivity.csv": {
+      "sha256": "de1b19f048508d4d98d3e5841c9793f37605d927a6bf2cd9aa017817d6401dec",
+      "size": 1847
+    },
+    "synthetic-fixtures.csv": {
+      "sha256": "a8a00700f9a8750756ef215b123fa8c05a149088f88a0554fd95979d1675199b",
+      "size": 964
+    },
+    "terrain-conditioning.csv": {
+      "sha256": "c6750fc414f0329a36d0d5050353039f8aa74101e83db848d87ad405f962d97d",
+      "size": 976
+    },
+    "water-balance.csv": {
+      "sha256": "7af7832365e8e6334481f6b93fb9663652be69eb4d7ca068f533c0dbe574a275",
+      "size": 1064
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "reference_files": {
+    "README.md": {
+      "sha256": "be44ef504d7e76d1bd2e47ef290676e6acea8fa18b8436e0b4dc675c65d1e1be",
+      "size": 135
+    },
+    "architecture.md": {
+      "sha256": "c184f56d77d074e5d462bbc764c013eb4cbb3b76a616f8141e95f05b58be6d21",
+      "size": 940
+    },
+    "boundary-consistency.csv": {
+      "sha256": "1273df8c7ddc9fbc2c749f2a3c8c007c00a401417c0b81c31ce66b1dfdf46b3b",
+      "size": 593
+    },
+    "determinism.csv": {
+      "sha256": "6a7126c70a19dcf4b958e28080c09127c97a2a64d7861bd9625a64f915e4ef4e",
+      "size": 1613
+    },
+    "diagnostics/added-detail.png": {
+      "sha256": "7437084f14bd964368bb5cb27d850cb0fb2db32730c8120650fb8313c3145692",
+      "size": 6696
+    },
+    "diagnostics/conditioning-difference.png": {
+      "sha256": "c49587e42d6f81e43588e4a12e5eebe37aa358766b3f4567bebb5dbbe70c699f",
+      "size": 157
+    },
+    "diagnostics/global-parent-rivers-and-region.png": {
+      "sha256": "0d9192762654ede2a11cd9a5e5abcdbee71744a0df8e624d99bf172bdb0781b8",
+      "size": 40444
+    },
+    "diagnostics/parent-interpolated-elevation.png": {
+      "sha256": "eff32fe3147735c0232509a27b2ffa730ae197cde5917ac960e7b8ede1004b1d",
+      "size": 5085
+    },
+    "diagnostics/regional-river-ports-and-routed-corridors.png": {
+      "sha256": "fcd27e3b96ca27386b0aa95e486c24f6f63423951d5014573fc8d21b0f50ddc9",
+      "size": 4261
+    },
+    "diagnostics/regional-terrain.png": {
+      "sha256": "71b2483a979e2023087d3bedf353d55f67a7ecdae60faa88e0992c39d452333b",
+      "size": 5304
+    },
+    "diagnostics/stitched-adjacent-regions.png": {
+      "sha256": "e2bc281c4434e2c1cb12d3ba567be8cceeb311d7c8dd0a53f5acfdfffe11c8aa",
+      "size": 9336
+    },
+    "failure-inventory.csv": {
+      "sha256": "30e50f4f578393b947bd054cb41f1bc52fa2684a8084f91803e500ac4855b3b6",
+      "size": 1200
+    },
+    "hierarchy-phase-3a-report.md": {
+      "sha256": "cfcbf1602a1950f7127f3138073b53aa48e46e03ac20cc33a313e175214670bf",
+      "size": 1956
+    },
+    "lake-continuity.csv": {
+      "sha256": "d43026a5e4682b1bf5231f63a82b2f94339ad310ad6d9df5288a378c8c5252fe",
+      "size": 507
+    },
+    "manifest.json": {
+      "sha256": "4da99faf09fae6ed61b5593a3891e117e00ead16c41408cbe323d9fe472eb059",
+      "size": 389
+    },
+    "performance.csv": {
+      "sha256": "5084b5fb1b4af0efd5fb1aa9f678d3f2748dede58c4d8f62d56460e50955ff0e",
+      "size": 515
+    },
+    "region-contracts.jsonl": {
+      "sha256": "dfd8fa8ccf80d40d402b0736702308bc84dabae24f0a0fd8d8615a3ff96f029a",
+      "size": 120798
+    },
+    "river-connectivity.csv": {
+      "sha256": "de1b19f048508d4d98d3e5841c9793f37605d927a6bf2cd9aa017817d6401dec",
+      "size": 1847
+    },
+    "synthetic-fixtures.csv": {
+      "sha256": "a8a00700f9a8750756ef215b123fa8c05a149088f88a0554fd95979d1675199b",
+      "size": 964
+    },
+    "terrain-conditioning.csv": {
+      "sha256": "c6750fc414f0329a36d0d5050353039f8aa74101e83db848d87ad405f962d97d",
+      "size": 976
+    },
+    "water-balance.csv": {
+      "sha256": "7af7832365e8e6334481f6b93fb9663652be69eb4d7ca068f533c0dbe574a275",
+      "size": 1064
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.Phase3A4bHarnessIdentityTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-17T09:47:27.968Z" hostname="MacBook-Pro.local" time="0.189">
+  <properties/>
+  <testcase name="digest is stable across directories and enumeration order()" classname="com.dungeonMaster.terrainresearch.Phase3A4bHarnessIdentityTest" time="0.119"/>
+  <testcase name="changing only support or only evidence changes the digest()" classname="com.dungeonMaster.terrainresearch.Phase3A4bHarnessIdentityTest" time="0.02"/>
+  <testcase name="missing scoped file yields no digest()" classname="com.dungeonMaster.terrainresearch.Phase3A4bHarnessIdentityTest" time="0.008"/>
+  <testcase name="repo root harness files exist and digest is computed()" classname="com.dungeonMaster.terrainresearch.Phase3A4bHarnessIdentityTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

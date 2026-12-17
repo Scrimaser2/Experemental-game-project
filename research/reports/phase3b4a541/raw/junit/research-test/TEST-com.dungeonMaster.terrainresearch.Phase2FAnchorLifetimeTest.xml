@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.Phase2FAnchorLifetimeTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-17T09:47:27.898Z" hostname="MacBook-Pro.local" time="0.062">
+  <properties/>
+  <testcase name="per seed mode ownership keeps independent anchors and shares within a group()" classname="com.dungeonMaster.terrainresearch.Phase2FAnchorLifetimeTest" time="0.027"/>
+  <testcase name="shared experiment lifetime reuses the first group's anchors everywhere()" classname="com.dungeonMaster.terrainresearch.Phase2FAnchorLifetimeTest" time="0.007"/>
+  <testcase name="compatibility provenance reads the actual research source path()" classname="com.dungeonMaster.terrainresearch.Phase2FAnchorLifetimeTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

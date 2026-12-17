@@ -1,0 +1,18 @@
+e: file:///Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearchSeedRun.kt:215:71 Unresolved reference 'id'.
+e: file:///Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearchSeedRun.kt:215:75 Unresolved reference 'hash'.
+e: file:///Users/redcollar/Desktop/rpg/core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainResearchSeedRun.kt:215:81 Unresolved reference 'seeds'.
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':core:compileResearchKotlin' (registered by plugin 'kotlin').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 2m 29s

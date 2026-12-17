@@ -1,0 +1,24 @@
+{
+  "candidate_files": {
+    "benchmark-scaling.csv": {
+      "sha256": "a83c11dd19ac8d4039d165561808ca0ca8e6e445a0ce1b0b1b3bffe1af41c4d4",
+      "size": 465
+    },
+    "manifest.json": {
+      "sha256": "e756a822bc49dfceabb23298bacd16b6795ac399d498fed3d936df159e1b33e6",
+      "size": 416
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "reference_files": {
+    "benchmark-scaling.csv": {
+      "sha256": "d4b47f47852b09b076a479f55cdd60d44dc5087b3820e927b480ffec35a8c7ab",
+      "size": 465
+    },
+    "manifest.json": {
+      "sha256": "e756a822bc49dfceabb23298bacd16b6795ac399d498fed3d936df159e1b33e6",
+      "size": 416
+    }
+  }
+}

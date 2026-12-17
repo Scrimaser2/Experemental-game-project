@@ -1,0 +1,824 @@
+{
+  "candidate_files": {
+    "basin-metrics.csv": {
+      "sha256": "4f14eb7dc12bc28c04dadd8bd8d95f9ffbb4c44298a0a0a3d457c8a1dd4ff221",
+      "size": 75135
+    },
+    "calibration-coefficients.csv": {
+      "sha256": "0037de430fe018cbcf2abfd5541216c700bd77d59fbf441dcd0e24e511e90838",
+      "size": 210
+    },
+    "calibration-seeds.csv": {
+      "sha256": "0735addbb5793cb5a2e3c786898ba6c82d0b25a2388c156a662f8a78fe886fdc",
+      "size": 259
+    },
+    "depression-metrics.csv": {
+      "sha256": "522b11efc6cbf93d8efb31620f89569c8e2965e3e07b2105136680ad27cfdca9",
+      "size": 35731
+    },
+    "diagnostics/seed-24301/comparison/heightmaps-side-by-side.png": {
+      "sha256": "fe17e98736a2a2dc2eabb98e9a29165847df4c3918a03402a21cbc956b803cb1",
+      "size": 279314
+    },
+    "diagnostics/seed-24301/comparison/lake-distribution.png": {
+      "sha256": "2a1a1c6036de24a231a39f34f3a104fe94ae820462aad6e355934c635d005fba",
+      "size": 4908
+    },
+    "diagnostics/seed-24301/comparison/rivers-side-by-side.png": {
+      "sha256": "c8e436887b80d7bfefe6fec12608fb36328d9e0b2ec6fe1d9af97eb9e14b2e7c",
+      "size": 4638
+    },
+    "diagnostics/seed-24301/comparison/slopes-side-by-side.png": {
+      "sha256": "5cfbc6a4f7b13eca3b71a42ab1674fd71c8b56db6808ea54e57039e94bc0aa68",
+      "size": 306748
+    },
+    "diagnostics/seed-24301/comparison/terrain-difference.png": {
+      "sha256": "ce8330790a841575919628a5bae3e07953e01b3b7dd4597d074cd850ceea022c",
+      "size": 244665
+    },
+    "diagnostics/seed-24301/simplex-fbm5-calibrated/basin-map.png": {
+      "sha256": "e94867742d90e20dfd4e3f1d56d8d95a8ded2dc7944fd511adb680157b40b2c3",
+      "size": 3962
+    },
+    "diagnostics/seed-24301/simplex-fbm5-calibrated/depression-map.png": {
+      "sha256": "61dd7fe7a4d25c775864c7a65d0dc2e73913bf3eda3cbb8ecdf23892f73f3529",
+      "size": 2655
+    },
+    "diagnostics/seed-24301/simplex-fbm5-calibrated/heightmap.png": {
+      "sha256": "37d9fb3e90687c6711e6008d136eefb82e9459e946e9620851e82f4658f8ddbb",
+      "size": 45431
+    },
+    "diagnostics/seed-24301/simplex-fbm5-calibrated/lakes.png": {
+      "sha256": "f15ac33cc2ffd335a938690ae751d492f56b907ca2ddcfc4fefe3def80b909d1",
+      "size": 913
+    },
+    "diagnostics/seed-24301/simplex-fbm5-calibrated/rivers.png": {
+      "sha256": "15b9adaba7178a730ad4382b8ba96c739196472b688a7734060f8beffca62eb4",
+      "size": 974
+    },
+    "diagnostics/seed-24301/simplex-fbm5-calibrated/slope-map.png": {
+      "sha256": "3c1e4d7f8828f5284542484dc3bc71c395c0b9b785df818912387bc8c887e9ff",
+      "size": 47009
+    },
+    "diagnostics/seed-24301/simplex-fbm5/basin-map.png": {
+      "sha256": "7e664a33e0dd43731c9ef973b56b515c1baf99dc64500fb9bc804b2820f9595d",
+      "size": 3994
+    },
+    "diagnostics/seed-24301/simplex-fbm5/depression-map.png": {
+      "sha256": "6d1e5240e562a108d77a0609fee9e4cff5274b4509266961915d8fa2e41f491a",
+      "size": 3639
+    },
+    "diagnostics/seed-24301/simplex-fbm5/heightmap.png": {
+      "sha256": "181e172694102c47eb79d0debae371f6d8d154732bb552f959417885280711ef",
+      "size": 49171
+    },
+    "diagnostics/seed-24301/simplex-fbm5/lakes.png": {
+      "sha256": "ea60af9d9b83ce8ddd24cdc92ef4732fa818430689f054cceb8f537f7dcb363b",
+      "size": 1000
+    },
+    "diagnostics/seed-24301/simplex-fbm5/rivers.png": {
+      "sha256": "9540aa8e233792332685301f3986288106d59e6592bbc16afd69035a8a0b0092",
+      "size": 1190
+    },
+    "diagnostics/seed-24301/simplex-fbm5/slope-map.png": {
+      "sha256": "2e31f4183c43427028325fc4e5fbf5e63fe59f0a661eaa8d17a58f29ce1a377b",
+      "size": 50825
+    },
+    "diagnostics/seed-24301/simplex-production-calibrated/basin-map.png": {
+      "sha256": "01ecb65c8908e13d8d4ab8b0cbaf4682c98cdf26591fdef388446d38036a21da",
+      "size": 3961
+    },
+    "diagnostics/seed-24301/simplex-production-calibrated/depression-map.png": {
+      "sha256": "a0ce78dc08f4b7701b71e7cc576d3a04837bc3e1b0acfbe43d3286020a6eed7b",
+      "size": 2978
+    },
+    "diagnostics/seed-24301/simplex-production-calibrated/heightmap.png": {
+      "sha256": "2adfcb4ebb4b9be724b8cc6e3ec25e28525b84c4d7f0b35847d4baffd0e83fb0",
+      "size": 47004
+    },
+    "diagnostics/seed-24301/simplex-production-calibrated/lakes.png": {
+      "sha256": "8db438675b73f9db801f8447df181f88fc9957aa3a1e6648bf955e912fbba3b2",
+      "size": 969
+    },
+    "diagnostics/seed-24301/simplex-production-calibrated/rivers.png": {
+      "sha256": "22fb77cc304fabe48782f1294fb2d67a459859a132eafc8a56bcd99741e2144f",
+      "size": 1153
+    },
+    "diagnostics/seed-24301/simplex-production-calibrated/slope-map.png": {
+      "sha256": "c0d0244401b69c223a24ad6b0cdc12ca9c185c6b5aeb6491f76d54c953f8e842",
+      "size": 48230
+    },
+    "diagnostics/seed-24301/simplex-production-profile/basin-map.png": {
+      "sha256": "b90755c80af351f840557d94a775991a2ed497eef20fe10d8c37ae92c0c82a8d",
+      "size": 3848
+    },
+    "diagnostics/seed-24301/simplex-production-profile/depression-map.png": {
+      "sha256": "0ee945a694ce12f1c853d8909d814e4435bbf3d3d15233b4d6a43abd472ccc7b",
+      "size": 10602
+    },
+    "diagnostics/seed-24301/simplex-production-profile/heightmap.png": {
+      "sha256": "e1e45d6ee2c85d7044828ae4ca76356076de83839d18c341ddfe23547be153b4",
+      "size": 55616
+    },
+    "diagnostics/seed-24301/simplex-production-profile/lakes.png": {
+      "sha256": "9925123dcc724b1237e807dcdd770f7853872503351cfb70e6881c92c89dc97a",
+      "size": 1979
+    },
+    "diagnostics/seed-24301/simplex-production-profile/rivers.png": {
+      "sha256": "1c1d08e0e6e800b0d4e1db17159acff48165044c62e5669d13b248ac0921be82",
+      "size": 1023
+    },
+    "diagnostics/seed-24301/simplex-production-profile/slope-map.png": {
+      "sha256": "eabc6807d845a8515168bc8040d863286886595444bf036fde592e3dba75dd40",
+      "size": 59270
+    },
+    "diagnostics/seed-24301/value-fbm5/basin-map.png": {
+      "sha256": "ecc4e9f0109bc06ea5e24fd4df1014ee8526974da376907564631dad7d705e41",
+      "size": 4818
+    },
+    "diagnostics/seed-24301/value-fbm5/depression-map.png": {
+      "sha256": "8855bb53eb77577432af6ba82cda02a74015e7c69daec25db96d7699d97cf0cc",
+      "size": 917
+    },
+    "diagnostics/seed-24301/value-fbm5/heightmap.png": {
+      "sha256": "fa2faa768d93d20c285f0dc6b17721d0550c37a7355fa63250f54f6403eaf53c",
+      "size": 35586
+    },
+    "diagnostics/seed-24301/value-fbm5/lakes.png": {
+      "sha256": "bc0c8baf59f58a301c99ccb171a0c127f393b37dfd2c97f5969dde89fb8a8ed8",
+      "size": 567
+    },
+    "diagnostics/seed-24301/value-fbm5/rivers.png": {
+      "sha256": "a4e8465117b5ec3d34a96366cb555ebcc93aeb3d12a2ee6f5aca861875f5f629",
+      "size": 1172
+    },
+    "diagnostics/seed-24301/value-fbm5/slope-map.png": {
+      "sha256": "90951e2fa5d36001c9b0ceac5473756d7a74e996472eef14fe40f2eefe6fc7d4",
+      "size": 32343
+    },
+    "diagnostics/seed-24301/value-production/basin-map.png": {
+      "sha256": "74a8af7c22d24c3228cd30107355603fa1d5c8772701490583c3f4c6910acf72",
+      "size": 4047
+    },
+    "diagnostics/seed-24301/value-production/depression-map.png": {
+      "sha256": "908e18bf24f440e97a9a11364863052890fa1b91a6582770ea4637cd199c9634",
+      "size": 4772
+    },
+    "diagnostics/seed-24301/value-production/heightmap.png": {
+      "sha256": "57f1141cb3695d2264da5917e21b60afdb17f7e17e086e2ca0de853ba0f9a894",
+      "size": 47209
+    },
+    "diagnostics/seed-24301/value-production/lakes.png": {
+      "sha256": "49fb6f8fd4256343a5da29a550926162b16d0c2ead3af296f59048354ab60f63",
+      "size": 1373
+    },
+    "diagnostics/seed-24301/value-production/rivers.png": {
+      "sha256": "21ef3898599fc76916ac348b1ad55c3c4e78184916a605c3bf77481f107d26b9",
+      "size": 1125
+    },
+    "diagnostics/seed-24301/value-production/slope-map.png": {
+      "sha256": "606916e4f3fadd4bcf54ec97540b3e3c702f2135ea30fb1c2f6b3afa19e192eb",
+      "size": 49500
+    },
+    "diagnostics/seed-285101/comparison/heightmaps-side-by-side.png": {
+      "sha256": "7f52f9349ae60d43d878fc7541c6a6ea09704ee38b2ff25e9dde365f10e4f79a",
+      "size": 278679
+    },
+    "diagnostics/seed-285101/comparison/lake-distribution.png": {
+      "sha256": "913840513a6a74803d9a5d52bb752a7ff7208a74647d594974c9ac426436c477",
+      "size": 2033
+    },
+    "diagnostics/seed-285101/comparison/rivers-side-by-side.png": {
+      "sha256": "37a23b1832afb3e165e107ce42d0afc2a69ab068a86d9be2231ae630436a5c88",
+      "size": 2181
+    },
+    "diagnostics/seed-285101/comparison/slopes-side-by-side.png": {
+      "sha256": "61830982411a056b566b886cf3a85c232ef3510119451fd5536a16b902ed00ad",
+      "size": 309100
+    },
+    "diagnostics/seed-285101/comparison/terrain-difference.png": {
+      "sha256": "658ccf4de43565a438a95f6eb6a4688cfe0e600372b1a1b612a7bdeb2138fe1e",
+      "size": 243688
+    },
+    "diagnostics/seed-285101/simplex-fbm5-calibrated/basin-map.png": {
+      "sha256": "da37152f9ee9787c5e2445a70d4ab7a10566653f66a338750b3097d40c68c8e2",
+      "size": 4170
+    },
+    "diagnostics/seed-285101/simplex-fbm5-calibrated/depression-map.png": {
+      "sha256": "29e8d991f8957d1ca0ffb8fb95e972abced2b53c55a6481a4f8fdeb8819cd994",
+      "size": 949
+    },
+    "diagnostics/seed-285101/simplex-fbm5-calibrated/heightmap.png": {
+      "sha256": "35e1b249dd4d36501a9bd57848ac025d3bc1a3ea109bb9d8f67d11e9548fbf9a",
+      "size": 44980
+    },
+    "diagnostics/seed-285101/simplex-fbm5-calibrated/lakes.png": {
+      "sha256": "4762a134d946e618a6c034d6be1282b8c8b1d5ee8d366289238c29af213e14cb",
+      "size": 548
+    },
+    "diagnostics/seed-285101/simplex-fbm5-calibrated/rivers.png": {
+      "sha256": "93c24b29346a67780c809f9259da8189a70b6cae972b0b6407fe9d2b1272b352",
+      "size": 668
+    },
+    "diagnostics/seed-285101/simplex-fbm5-calibrated/slope-map.png": {
+      "sha256": "b0f33a50dbd5aab65834fb22fe681e914184763ff45b0205024ce655605a161f",
+      "size": 47775
+    },
+    "diagnostics/seed-285101/simplex-fbm5/basin-map.png": {
+      "sha256": "de7522cd56251aade09203bf1e7317c7d690d564d2417c69b6845b33f5eb6f9a",
+      "size": 3802
+    },
+    "diagnostics/seed-285101/simplex-fbm5/depression-map.png": {
+      "sha256": "44e510e712e32e6bca4d0c6172717c196905dc4e35e2c363469cd851a69b3bad",
+      "size": 1289
+    },
+    "diagnostics/seed-285101/simplex-fbm5/heightmap.png": {
+      "sha256": "7ca04b3c2de133f6a7d238e4604ca27f97aa3c445c04365f6716e004ff5b96fb",
+      "size": 49099
+    },
+    "diagnostics/seed-285101/simplex-fbm5/lakes.png": {
+      "sha256": "ed0adb4811716657ac259c8cfd119d0d8822c723fd66180350cea96ef7e60c83",
+      "size": 689
+    },
+    "diagnostics/seed-285101/simplex-fbm5/rivers.png": {
+      "sha256": "b1e18a4bf56237247ae1990cd931e9ed963431d13c1cb4687712f5752464cabe",
+      "size": 696
+    },
+    "diagnostics/seed-285101/simplex-fbm5/slope-map.png": {
+      "sha256": "5e9ae5f8fd13151a86b535e0c33e8cdcbd9ee0e5118c7014d5fb6b67dbeb598c",
+      "size": 51736
+    },
+    "diagnostics/seed-285101/simplex-production-calibrated/basin-map.png": {
+      "sha256": "a5abc5d6939e69526d42a0f98746a4034e5662ed50d242ff793175d86309702f",
+      "size": 4031
+    },
+    "diagnostics/seed-285101/simplex-production-calibrated/depression-map.png": {
+      "sha256": "14665470bdf85f2ce8e4d038aac8c909f3eb307b898bd9f4d62599096ead3144",
+      "size": 1037
+    },
+    "diagnostics/seed-285101/simplex-production-calibrated/heightmap.png": {
+      "sha256": "eecc80e6b19f186dfbc6e2196cd9cbf28c5cf04aacbac32d9f1d2ff4fe59ce7a",
+      "size": 46505
+    },
+    "diagnostics/seed-285101/simplex-production-calibrated/lakes.png": {
+      "sha256": "6180ce9ec386a5508e3521b8d8cafd108971b5a686fbb56dcd5b7cbbb587ca69",
+      "size": 572
+    },
+    "diagnostics/seed-285101/simplex-production-calibrated/rivers.png": {
+      "sha256": "b0684ee242d33a2fc83f658a91882afccb88750b2c8c5702b4e1cd7f1171956a",
+      "size": 697
+    },
+    "diagnostics/seed-285101/simplex-production-calibrated/slope-map.png": {
+      "sha256": "73e0761090d32ff4c887bd899ad4455b6d407b7ed15463901df89850ca6e4725",
+      "size": 49055
+    },
+    "diagnostics/seed-285101/simplex-production-profile/basin-map.png": {
+      "sha256": "d9b810af49c27db669305de67d9a103838470750a08d276c4a27b8046b89d3ce",
+      "size": 3494
+    },
+    "diagnostics/seed-285101/simplex-production-profile/depression-map.png": {
+      "sha256": "af7bdd747cafe582f911787eb38de7acd2fa7e62befd0ee36b0c8cc495ab87f6",
+      "size": 3768
+    },
+    "diagnostics/seed-285101/simplex-production-profile/heightmap.png": {
+      "sha256": "979ed47238b18affe8d40b23f1895e13b6f31045fcfdf32f21fb1e5a2de6fd18",
+      "size": 55430
+    },
+    "diagnostics/seed-285101/simplex-production-profile/lakes.png": {
+      "sha256": "96ee4b3ef5bc8123525d033cc6b786e18cfaecc88eb99a00030cfcea2b3b1de6",
+      "size": 1115
+    },
+    "diagnostics/seed-285101/simplex-production-profile/rivers.png": {
+      "sha256": "f9dfdc4be270984e90fbfe2acc35a4ab04efd6bbaf0edc3381839484b61fc670",
+      "size": 737
+    },
+    "diagnostics/seed-285101/simplex-production-profile/slope-map.png": {
+      "sha256": "84cd1e804f24d56e840737f26b5d8665636a0c84a431baef1b5094a2465f770b",
+      "size": 59011
+    },
+    "diagnostics/seed-285101/value-fbm5/basin-map.png": {
+      "sha256": "8c9a6d1d732ba936c49c9f6135a493ec89e0e5a8d53bf3c40cbdf7cecb1ab945",
+      "size": 4346
+    },
+    "diagnostics/seed-285101/value-fbm5/depression-map.png": {
+      "sha256": "ea8d9202e4e1d3099bc2134e98529d39f1c901a8a295d02ade3c04600f6dc333",
+      "size": 440
+    },
+    "diagnostics/seed-285101/value-fbm5/heightmap.png": {
+      "sha256": "691cc5a0c533a32c8b571ac97fcc7b394710f6f6a5f516f317a5b2c69b4bf247",
+      "size": 37383
+    },
+    "diagnostics/seed-285101/value-fbm5/lakes.png": {
+      "sha256": "ea8d9202e4e1d3099bc2134e98529d39f1c901a8a295d02ade3c04600f6dc333",
+      "size": 440
+    },
+    "diagnostics/seed-285101/value-fbm5/rivers.png": {
+      "sha256": "7df7eb909a7739611c36c1e5c8f1786aacee65bb853305153f22a39d199d4168",
+      "size": 646
+    },
+    "diagnostics/seed-285101/value-fbm5/slope-map.png": {
+      "sha256": "511bd428400e906e4f99aee2da4489e26075f91d8ae49533ca1adec611555c66",
+      "size": 34443
+    },
+    "diagnostics/seed-285101/value-production/basin-map.png": {
+      "sha256": "c7cd1e72a79a39b1ccaa3e2729d286aace0601e61f579e191e97a53d18d55c61",
+      "size": 4030
+    },
+    "diagnostics/seed-285101/value-production/depression-map.png": {
+      "sha256": "0a1a874725e9ba54d840aecd459780b21ce24531e6e38820356d411a67fa8b88",
+      "size": 862
+    },
+    "diagnostics/seed-285101/value-production/heightmap.png": {
+      "sha256": "77b99e39378344ecb2573cd29e97fe6a32594b1dcd57e42da98c2b3253959af3",
+      "size": 46419
+    },
+    "diagnostics/seed-285101/value-production/lakes.png": {
+      "sha256": "17a492235720b0b5a12edd964504c4965489eb21401a551d728fdb976b05605c",
+      "size": 507
+    },
+    "diagnostics/seed-285101/value-production/rivers.png": {
+      "sha256": "ec8ebc1da3ffd580ede4d225d2c2f7cdbcf89a201f39552ddfdfd9394b6d11fe",
+      "size": 705
+    },
+    "diagnostics/seed-285101/value-production/slope-map.png": {
+      "sha256": "4f4f70a22e69a79ec2310cda67a936de49eb3dde63d3b6cad7ed9d864efd05db",
+      "size": 50267
+    },
+    "evaluation-seeds.csv": {
+      "sha256": "365642a1c72cdbf7aadcdee96d3f987cfd0050e6fa0410f9debe1967d273e846",
+      "size": 37
+    },
+    "factor-interactions.csv": {
+      "sha256": "5637bc4174bec63f38f5342dce8ee57bf82c5a0a8fc044f058891eb813d148c0",
+      "size": 1471
+    },
+    "hydrology-validation.csv": {
+      "sha256": "e088dfc90515186e8ad5ddbc58035ae62974d2660411c34c0cfaebf5961b19a9",
+      "size": 1266
+    },
+    "lake-metrics.csv": {
+      "sha256": "445198b62aa2bb150ac32c6a7c2969998dfcbfb6102e1c1aa7f0f5b07ea2f5c3",
+      "size": 56137
+    },
+    "manifest.json": {
+      "sha256": "6259d299892db62b4aba4013420f8b08a0c4389182bebd26e36c6109b618c1b1",
+      "size": 2446
+    },
+    "noise-baseline-compatibility.csv": {
+      "sha256": "2922a17070df670dee234bf0192d0fb6cc4f36ea462aa9340304fb1f4fe89691",
+      "size": 57
+    },
+    "noise-benchmark-report.md": {
+      "sha256": "bc3287e843c2302cf642d8d1c8cd97f5856d79ea0148dcbbd5c42bf711cc2510",
+      "size": 21362
+    },
+    "noise-comparison-paired.csv": {
+      "sha256": "e47370ccd81171b1be3bf269f3ed9fff56ca7d89b21b31f67e0033cc5abb6fa5",
+      "size": 2145
+    },
+    "noise-comparison-summary.csv": {
+      "sha256": "8f8b979d9aa6be6f7158427f8d389d2ea27b339894991f50f64b0998d374572b",
+      "size": 12197
+    },
+    "noise-configurations.csv": {
+      "sha256": "817989764e82555058e2bb66e33a435632e2463582b2120312c46f4ea0c28d76",
+      "size": 1186
+    },
+    "noise-hydrology-failures.csv": {
+      "sha256": "a94413f83b2f41cfb77836a46a58ce5d65d6ed0b0535851c1548b170653f5629",
+      "size": 34
+    },
+    "noise-performance.csv": {
+      "sha256": "ff87abf944108a07294fcf0deeeaad50f6b4c5bfe4fe15822903fc990e8930d8",
+      "size": 2345
+    },
+    "noise-phase-2b-report.md": {
+      "sha256": "bc3287e843c2302cf642d8d1c8cd97f5856d79ea0148dcbbd5c42bf711cc2510",
+      "size": 21362
+    },
+    "noise-spectral-metrics.csv": {
+      "sha256": "a8db249a9088a9959d79451784e47fc34f38d903e20a931a932e875739aea901",
+      "size": 2035
+    },
+    "river-network-metrics.csv": {
+      "sha256": "4c1f0451389fadf52f00f9ab6b89ff2b3ed59f052b93bcc883567c5596282216",
+      "size": 644
+    },
+    "seeds.csv": {
+      "sha256": "365642a1c72cdbf7aadcdee96d3f987cfd0050e6fa0410f9debe1967d273e846",
+      "size": 37
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "reference_files": {
+    "basin-metrics.csv": {
+      "sha256": "4f14eb7dc12bc28c04dadd8bd8d95f9ffbb4c44298a0a0a3d457c8a1dd4ff221",
+      "size": 75135
+    },
+    "calibration-coefficients.csv": {
+      "sha256": "0037de430fe018cbcf2abfd5541216c700bd77d59fbf441dcd0e24e511e90838",
+      "size": 210
+    },
+    "calibration-seeds.csv": {
+      "sha256": "0735addbb5793cb5a2e3c786898ba6c82d0b25a2388c156a662f8a78fe886fdc",
+      "size": 259
+    },
+    "depression-metrics.csv": {
+      "sha256": "522b11efc6cbf93d8efb31620f89569c8e2965e3e07b2105136680ad27cfdca9",
+      "size": 35731
+    },
+    "diagnostics/seed-24301/comparison/heightmaps-side-by-side.png": {
+      "sha256": "fe17e98736a2a2dc2eabb98e9a29165847df4c3918a03402a21cbc956b803cb1",
+      "size": 279314
+    },
+    "diagnostics/seed-24301/comparison/lake-distribution.png": {
+      "sha256": "2a1a1c6036de24a231a39f34f3a104fe94ae820462aad6e355934c635d005fba",
+      "size": 4908
+    },
+    "diagnostics/seed-24301/comparison/rivers-side-by-side.png": {
+      "sha256": "c8e436887b80d7bfefe6fec12608fb36328d9e0b2ec6fe1d9af97eb9e14b2e7c",
+      "size": 4638
+    },
+    "diagnostics/seed-24301/comparison/slopes-side-by-side.png": {
+      "sha256": "5cfbc6a4f7b13eca3b71a42ab1674fd71c8b56db6808ea54e57039e94bc0aa68",
+      "size": 306748
+    },
+    "diagnostics/seed-24301/comparison/terrain-difference.png": {
+      "sha256": "ce8330790a841575919628a5bae3e07953e01b3b7dd4597d074cd850ceea022c",
+      "size": 244665
+    },
+    "diagnostics/seed-24301/simplex-fbm5-calibrated/basin-map.png": {
+      "sha256": "e94867742d90e20dfd4e3f1d56d8d95a8ded2dc7944fd511adb680157b40b2c3",
+      "size": 3962
+    },
+    "diagnostics/seed-24301/simplex-fbm5-calibrated/depression-map.png": {
+      "sha256": "61dd7fe7a4d25c775864c7a65d0dc2e73913bf3eda3cbb8ecdf23892f73f3529",
+      "size": 2655
+    },
+    "diagnostics/seed-24301/simplex-fbm5-calibrated/heightmap.png": {
+      "sha256": "37d9fb3e90687c6711e6008d136eefb82e9459e946e9620851e82f4658f8ddbb",
+      "size": 45431
+    },
+    "diagnostics/seed-24301/simplex-fbm5-calibrated/lakes.png": {
+      "sha256": "f15ac33cc2ffd335a938690ae751d492f56b907ca2ddcfc4fefe3def80b909d1",
+      "size": 913
+    },
+    "diagnostics/seed-24301/simplex-fbm5-calibrated/rivers.png": {
+      "sha256": "15b9adaba7178a730ad4382b8ba96c739196472b688a7734060f8beffca62eb4",
+      "size": 974
+    },
+    "diagnostics/seed-24301/simplex-fbm5-calibrated/slope-map.png": {
+      "sha256": "3c1e4d7f8828f5284542484dc3bc71c395c0b9b785df818912387bc8c887e9ff",
+      "size": 47009
+    },
+    "diagnostics/seed-24301/simplex-fbm5/basin-map.png": {
+      "sha256": "7e664a33e0dd43731c9ef973b56b515c1baf99dc64500fb9bc804b2820f9595d",
+      "size": 3994
+    },
+    "diagnostics/seed-24301/simplex-fbm5/depression-map.png": {
+      "sha256": "6d1e5240e562a108d77a0609fee9e4cff5274b4509266961915d8fa2e41f491a",
+      "size": 3639
+    },
+    "diagnostics/seed-24301/simplex-fbm5/heightmap.png": {
+      "sha256": "181e172694102c47eb79d0debae371f6d8d154732bb552f959417885280711ef",
+      "size": 49171
+    },
+    "diagnostics/seed-24301/simplex-fbm5/lakes.png": {
+      "sha256": "ea60af9d9b83ce8ddd24cdc92ef4732fa818430689f054cceb8f537f7dcb363b",
+      "size": 1000
+    },
+    "diagnostics/seed-24301/simplex-fbm5/rivers.png": {
+      "sha256": "9540aa8e233792332685301f3986288106d59e6592bbc16afd69035a8a0b0092",
+      "size": 1190
+    },
+    "diagnostics/seed-24301/simplex-fbm5/slope-map.png": {
+      "sha256": "2e31f4183c43427028325fc4e5fbf5e63fe59f0a661eaa8d17a58f29ce1a377b",
+      "size": 50825
+    },
+    "diagnostics/seed-24301/simplex-production-calibrated/basin-map.png": {
+      "sha256": "01ecb65c8908e13d8d4ab8b0cbaf4682c98cdf26591fdef388446d38036a21da",
+      "size": 3961
+    },
+    "diagnostics/seed-24301/simplex-production-calibrated/depression-map.png": {
+      "sha256": "a0ce78dc08f4b7701b71e7cc576d3a04837bc3e1b0acfbe43d3286020a6eed7b",
+      "size": 2978
+    },
+    "diagnostics/seed-24301/simplex-production-calibrated/heightmap.png": {
+      "sha256": "2adfcb4ebb4b9be724b8cc6e3ec25e28525b84c4d7f0b35847d4baffd0e83fb0",
+      "size": 47004
+    },
+    "diagnostics/seed-24301/simplex-production-calibrated/lakes.png": {
+      "sha256": "8db438675b73f9db801f8447df181f88fc9957aa3a1e6648bf955e912fbba3b2",
+      "size": 969
+    },
+    "diagnostics/seed-24301/simplex-production-calibrated/rivers.png": {
+      "sha256": "22fb77cc304fabe48782f1294fb2d67a459859a132eafc8a56bcd99741e2144f",
+      "size": 1153
+    },
+    "diagnostics/seed-24301/simplex-production-calibrated/slope-map.png": {
+      "sha256": "c0d0244401b69c223a24ad6b0cdc12ca9c185c6b5aeb6491f76d54c953f8e842",
+      "size": 48230
+    },
+    "diagnostics/seed-24301/simplex-production-profile/basin-map.png": {
+      "sha256": "b90755c80af351f840557d94a775991a2ed497eef20fe10d8c37ae92c0c82a8d",
+      "size": 3848
+    },
+    "diagnostics/seed-24301/simplex-production-profile/depression-map.png": {
+      "sha256": "0ee945a694ce12f1c853d8909d814e4435bbf3d3d15233b4d6a43abd472ccc7b",
+      "size": 10602
+    },
+    "diagnostics/seed-24301/simplex-production-profile/heightmap.png": {
+      "sha256": "e1e45d6ee2c85d7044828ae4ca76356076de83839d18c341ddfe23547be153b4",
+      "size": 55616
+    },
+    "diagnostics/seed-24301/simplex-production-profile/lakes.png": {
+      "sha256": "9925123dcc724b1237e807dcdd770f7853872503351cfb70e6881c92c89dc97a",
+      "size": 1979
+    },
+    "diagnostics/seed-24301/simplex-production-profile/rivers.png": {
+      "sha256": "1c1d08e0e6e800b0d4e1db17159acff48165044c62e5669d13b248ac0921be82",
+      "size": 1023
+    },
+    "diagnostics/seed-24301/simplex-production-profile/slope-map.png": {
+      "sha256": "eabc6807d845a8515168bc8040d863286886595444bf036fde592e3dba75dd40",
+      "size": 59270
+    },
+    "diagnostics/seed-24301/value-fbm5/basin-map.png": {
+      "sha256": "ecc4e9f0109bc06ea5e24fd4df1014ee8526974da376907564631dad7d705e41",
+      "size": 4818
+    },
+    "diagnostics/seed-24301/value-fbm5/depression-map.png": {
+      "sha256": "8855bb53eb77577432af6ba82cda02a74015e7c69daec25db96d7699d97cf0cc",
+      "size": 917
+    },
+    "diagnostics/seed-24301/value-fbm5/heightmap.png": {
+      "sha256": "fa2faa768d93d20c285f0dc6b17721d0550c37a7355fa63250f54f6403eaf53c",
+      "size": 35586
+    },
+    "diagnostics/seed-24301/value-fbm5/lakes.png": {
+      "sha256": "bc0c8baf59f58a301c99ccb171a0c127f393b37dfd2c97f5969dde89fb8a8ed8",
+      "size": 567
+    },
+    "diagnostics/seed-24301/value-fbm5/rivers.png": {
+      "sha256": "a4e8465117b5ec3d34a96366cb555ebcc93aeb3d12a2ee6f5aca861875f5f629",
+      "size": 1172
+    },
+    "diagnostics/seed-24301/value-fbm5/slope-map.png": {
+      "sha256": "90951e2fa5d36001c9b0ceac5473756d7a74e996472eef14fe40f2eefe6fc7d4",
+      "size": 32343
+    },
+    "diagnostics/seed-24301/value-production/basin-map.png": {
+      "sha256": "74a8af7c22d24c3228cd30107355603fa1d5c8772701490583c3f4c6910acf72",
+      "size": 4047
+    },
+    "diagnostics/seed-24301/value-production/depression-map.png": {
+      "sha256": "908e18bf24f440e97a9a11364863052890fa1b91a6582770ea4637cd199c9634",
+      "size": 4772
+    },
+    "diagnostics/seed-24301/value-production/heightmap.png": {
+      "sha256": "57f1141cb3695d2264da5917e21b60afdb17f7e17e086e2ca0de853ba0f9a894",
+      "size": 47209
+    },
+    "diagnostics/seed-24301/value-production/lakes.png": {
+      "sha256": "49fb6f8fd4256343a5da29a550926162b16d0c2ead3af296f59048354ab60f63",
+      "size": 1373
+    },
+    "diagnostics/seed-24301/value-production/rivers.png": {
+      "sha256": "21ef3898599fc76916ac348b1ad55c3c4e78184916a605c3bf77481f107d26b9",
+      "size": 1125
+    },
+    "diagnostics/seed-24301/value-production/slope-map.png": {
+      "sha256": "606916e4f3fadd4bcf54ec97540b3e3c702f2135ea30fb1c2f6b3afa19e192eb",
+      "size": 49500
+    },
+    "diagnostics/seed-285101/comparison/heightmaps-side-by-side.png": {
+      "sha256": "7f52f9349ae60d43d878fc7541c6a6ea09704ee38b2ff25e9dde365f10e4f79a",
+      "size": 278679
+    },
+    "diagnostics/seed-285101/comparison/lake-distribution.png": {
+      "sha256": "913840513a6a74803d9a5d52bb752a7ff7208a74647d594974c9ac426436c477",
+      "size": 2033
+    },
+    "diagnostics/seed-285101/comparison/rivers-side-by-side.png": {
+      "sha256": "37a23b1832afb3e165e107ce42d0afc2a69ab068a86d9be2231ae630436a5c88",
+      "size": 2181
+    },
+    "diagnostics/seed-285101/comparison/slopes-side-by-side.png": {
+      "sha256": "61830982411a056b566b886cf3a85c232ef3510119451fd5536a16b902ed00ad",
+      "size": 309100
+    },
+    "diagnostics/seed-285101/comparison/terrain-difference.png": {
+      "sha256": "658ccf4de43565a438a95f6eb6a4688cfe0e600372b1a1b612a7bdeb2138fe1e",
+      "size": 243688
+    },
+    "diagnostics/seed-285101/simplex-fbm5-calibrated/basin-map.png": {
+      "sha256": "da37152f9ee9787c5e2445a70d4ab7a10566653f66a338750b3097d40c68c8e2",
+      "size": 4170
+    },
+    "diagnostics/seed-285101/simplex-fbm5-calibrated/depression-map.png": {
+      "sha256": "29e8d991f8957d1ca0ffb8fb95e972abced2b53c55a6481a4f8fdeb8819cd994",
+      "size": 949
+    },
+    "diagnostics/seed-285101/simplex-fbm5-calibrated/heightmap.png": {
+      "sha256": "35e1b249dd4d36501a9bd57848ac025d3bc1a3ea109bb9d8f67d11e9548fbf9a",
+      "size": 44980
+    },
+    "diagnostics/seed-285101/simplex-fbm5-calibrated/lakes.png": {
+      "sha256": "4762a134d946e618a6c034d6be1282b8c8b1d5ee8d366289238c29af213e14cb",
+      "size": 548
+    },
+    "diagnostics/seed-285101/simplex-fbm5-calibrated/rivers.png": {
+      "sha256": "93c24b29346a67780c809f9259da8189a70b6cae972b0b6407fe9d2b1272b352",
+      "size": 668
+    },
+    "diagnostics/seed-285101/simplex-fbm5-calibrated/slope-map.png": {
+      "sha256": "b0f33a50dbd5aab65834fb22fe681e914184763ff45b0205024ce655605a161f",
+      "size": 47775
+    },
+    "diagnostics/seed-285101/simplex-fbm5/basin-map.png": {
+      "sha256": "de7522cd56251aade09203bf1e7317c7d690d564d2417c69b6845b33f5eb6f9a",
+      "size": 3802
+    },
+    "diagnostics/seed-285101/simplex-fbm5/depression-map.png": {
+      "sha256": "44e510e712e32e6bca4d0c6172717c196905dc4e35e2c363469cd851a69b3bad",
+      "size": 1289
+    },
+    "diagnostics/seed-285101/simplex-fbm5/heightmap.png": {
+      "sha256": "7ca04b3c2de133f6a7d238e4604ca27f97aa3c445c04365f6716e004ff5b96fb",
+      "size": 49099
+    },
+    "diagnostics/seed-285101/simplex-fbm5/lakes.png": {
+      "sha256": "ed0adb4811716657ac259c8cfd119d0d8822c723fd66180350cea96ef7e60c83",
+      "size": 689
+    },
+    "diagnostics/seed-285101/simplex-fbm5/rivers.png": {
+      "sha256": "b1e18a4bf56237247ae1990cd931e9ed963431d13c1cb4687712f5752464cabe",
+      "size": 696
+    },
+    "diagnostics/seed-285101/simplex-fbm5/slope-map.png": {
+      "sha256": "5e9ae5f8fd13151a86b535e0c33e8cdcbd9ee0e5118c7014d5fb6b67dbeb598c",
+      "size": 51736
+    },
+    "diagnostics/seed-285101/simplex-production-calibrated/basin-map.png": {
+      "sha256": "a5abc5d6939e69526d42a0f98746a4034e5662ed50d242ff793175d86309702f",
+      "size": 4031
+    },
+    "diagnostics/seed-285101/simplex-production-calibrated/depression-map.png": {
+      "sha256": "14665470bdf85f2ce8e4d038aac8c909f3eb307b898bd9f4d62599096ead3144",
+      "size": 1037
+    },
+    "diagnostics/seed-285101/simplex-production-calibrated/heightmap.png": {
+      "sha256": "eecc80e6b19f186dfbc6e2196cd9cbf28c5cf04aacbac32d9f1d2ff4fe59ce7a",
+      "size": 46505
+    },
+    "diagnostics/seed-285101/simplex-production-calibrated/lakes.png": {
+      "sha256": "6180ce9ec386a5508e3521b8d8cafd108971b5a686fbb56dcd5b7cbbb587ca69",
+      "size": 572
+    },
+    "diagnostics/seed-285101/simplex-production-calibrated/rivers.png": {
+      "sha256": "b0684ee242d33a2fc83f658a91882afccb88750b2c8c5702b4e1cd7f1171956a",
+      "size": 697
+    },
+    "diagnostics/seed-285101/simplex-production-calibrated/slope-map.png": {
+      "sha256": "73e0761090d32ff4c887bd899ad4455b6d407b7ed15463901df89850ca6e4725",
+      "size": 49055
+    },
+    "diagnostics/seed-285101/simplex-production-profile/basin-map.png": {
+      "sha256": "d9b810af49c27db669305de67d9a103838470750a08d276c4a27b8046b89d3ce",
+      "size": 3494
+    },
+    "diagnostics/seed-285101/simplex-production-profile/depression-map.png": {
+      "sha256": "af7bdd747cafe582f911787eb38de7acd2fa7e62befd0ee36b0c8cc495ab87f6",
+      "size": 3768
+    },
+    "diagnostics/seed-285101/simplex-production-profile/heightmap.png": {
+      "sha256": "979ed47238b18affe8d40b23f1895e13b6f31045fcfdf32f21fb1e5a2de6fd18",
+      "size": 55430
+    },
+    "diagnostics/seed-285101/simplex-production-profile/lakes.png": {
+      "sha256": "96ee4b3ef5bc8123525d033cc6b786e18cfaecc88eb99a00030cfcea2b3b1de6",
+      "size": 1115
+    },
+    "diagnostics/seed-285101/simplex-production-profile/rivers.png": {
+      "sha256": "f9dfdc4be270984e90fbfe2acc35a4ab04efd6bbaf0edc3381839484b61fc670",
+      "size": 737
+    },
+    "diagnostics/seed-285101/simplex-production-profile/slope-map.png": {
+      "sha256": "84cd1e804f24d56e840737f26b5d8665636a0c84a431baef1b5094a2465f770b",
+      "size": 59011
+    },
+    "diagnostics/seed-285101/value-fbm5/basin-map.png": {
+      "sha256": "8c9a6d1d732ba936c49c9f6135a493ec89e0e5a8d53bf3c40cbdf7cecb1ab945",
+      "size": 4346
+    },
+    "diagnostics/seed-285101/value-fbm5/depression-map.png": {
+      "sha256": "ea8d9202e4e1d3099bc2134e98529d39f1c901a8a295d02ade3c04600f6dc333",
+      "size": 440
+    },
+    "diagnostics/seed-285101/value-fbm5/heightmap.png": {
+      "sha256": "691cc5a0c533a32c8b571ac97fcc7b394710f6f6a5f516f317a5b2c69b4bf247",
+      "size": 37383
+    },
+    "diagnostics/seed-285101/value-fbm5/lakes.png": {
+      "sha256": "ea8d9202e4e1d3099bc2134e98529d39f1c901a8a295d02ade3c04600f6dc333",
+      "size": 440
+    },
+    "diagnostics/seed-285101/value-fbm5/rivers.png": {
+      "sha256": "7df7eb909a7739611c36c1e5c8f1786aacee65bb853305153f22a39d199d4168",
+      "size": 646
+    },
+    "diagnostics/seed-285101/value-fbm5/slope-map.png": {
+      "sha256": "511bd428400e906e4f99aee2da4489e26075f91d8ae49533ca1adec611555c66",
+      "size": 34443
+    },
+    "diagnostics/seed-285101/value-production/basin-map.png": {
+      "sha256": "c7cd1e72a79a39b1ccaa3e2729d286aace0601e61f579e191e97a53d18d55c61",
+      "size": 4030
+    },
+    "diagnostics/seed-285101/value-production/depression-map.png": {
+      "sha256": "0a1a874725e9ba54d840aecd459780b21ce24531e6e38820356d411a67fa8b88",
+      "size": 862
+    },
+    "diagnostics/seed-285101/value-production/heightmap.png": {
+      "sha256": "77b99e39378344ecb2573cd29e97fe6a32594b1dcd57e42da98c2b3253959af3",
+      "size": 46419
+    },
+    "diagnostics/seed-285101/value-production/lakes.png": {
+      "sha256": "17a492235720b0b5a12edd964504c4965489eb21401a551d728fdb976b05605c",
+      "size": 507
+    },
+    "diagnostics/seed-285101/value-production/rivers.png": {
+      "sha256": "ec8ebc1da3ffd580ede4d225d2c2f7cdbcf89a201f39552ddfdfd9394b6d11fe",
+      "size": 705
+    },
+    "diagnostics/seed-285101/value-production/slope-map.png": {
+      "sha256": "4f4f70a22e69a79ec2310cda67a936de49eb3dde63d3b6cad7ed9d864efd05db",
+      "size": 50267
+    },
+    "evaluation-seeds.csv": {
+      "sha256": "365642a1c72cdbf7aadcdee96d3f987cfd0050e6fa0410f9debe1967d273e846",
+      "size": 37
+    },
+    "factor-interactions.csv": {
+      "sha256": "d99d32b92e421ebb3c201197f61fa6181e39aebb0cc930ad0c70e3ca2beda202",
+      "size": 1472
+    },
+    "hydrology-validation.csv": {
+      "sha256": "e088dfc90515186e8ad5ddbc58035ae62974d2660411c34c0cfaebf5961b19a9",
+      "size": 1266
+    },
+    "lake-metrics.csv": {
+      "sha256": "445198b62aa2bb150ac32c6a7c2969998dfcbfb6102e1c1aa7f0f5b07ea2f5c3",
+      "size": 56137
+    },
+    "manifest.json": {
+      "sha256": "6259d299892db62b4aba4013420f8b08a0c4389182bebd26e36c6109b618c1b1",
+      "size": 2446
+    },
+    "noise-baseline-compatibility.csv": {
+      "sha256": "2922a17070df670dee234bf0192d0fb6cc4f36ea462aa9340304fb1f4fe89691",
+      "size": 57
+    },
+    "noise-benchmark-report.md": {
+      "sha256": "6137363a1864b824a66de92d1be9479147cafce61dec92e1671d89e98a977395",
+      "size": 21363
+    },
+    "noise-comparison-paired.csv": {
+      "sha256": "cbf7f4a8afab8216e5de3eea055b67baa52d9a1972846e1846e20be727e1d88f",
+      "size": 2145
+    },
+    "noise-comparison-summary.csv": {
+      "sha256": "305dfb085d4ce047e89624ef09c8227aef33499a267c55bdd84839664a254634",
+      "size": 12200
+    },
+    "noise-configurations.csv": {
+      "sha256": "817989764e82555058e2bb66e33a435632e2463582b2120312c46f4ea0c28d76",
+      "size": 1186
+    },
+    "noise-hydrology-failures.csv": {
+      "sha256": "a94413f83b2f41cfb77836a46a58ce5d65d6ed0b0535851c1548b170653f5629",
+      "size": 34
+    },
+    "noise-performance.csv": {
+      "sha256": "2267adabbc44798cf72d059b9b9326e8bf2aecd1d32bca8364051e0a6666e1da",
+      "size": 2345
+    },
+    "noise-phase-2b-report.md": {
+      "sha256": "6137363a1864b824a66de92d1be9479147cafce61dec92e1671d89e98a977395",
+      "size": 21363
+    },
+    "noise-spectral-metrics.csv": {
+      "sha256": "a8db249a9088a9959d79451784e47fc34f38d903e20a931a932e875739aea901",
+      "size": 2035
+    },
+    "river-network-metrics.csv": {
+      "sha256": "4c1f0451389fadf52f00f9ab6b89ff2b3ed59f052b93bcc883567c5596282216",
+      "size": 644
+    },
+    "seeds.csv": {
+      "sha256": "365642a1c72cdbf7aadcdee96d3f987cfd0050e6fa0410f9debe1967d273e846",
+      "size": 37
+    }
+  }
+}

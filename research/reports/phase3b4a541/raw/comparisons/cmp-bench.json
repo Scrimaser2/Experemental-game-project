@@ -1,0 +1,104 @@
+{
+  "candidate_files": {
+    "benchmark-summary.csv": {
+      "sha256": "1408c67cf2840d079d43420c372c9d1c2305e17b5d716606e1734121de5061ab",
+      "size": 649
+    },
+    "cache-statistics.csv": {
+      "sha256": "adff7af57b4eb45de3ce496ab7cc774cae52b3f8e340d3b66ccae3b8883f2705",
+      "size": 97
+    },
+    "field-hashes.csv": {
+      "sha256": "32d96595814d17938eafa6d49c6266e2507b8d5fd11b61272dca9c240a66f4c0",
+      "size": 3884
+    },
+    "gc-notifications.csv": {
+      "sha256": "87500491c6a60d7439a98a6b390c7d493675a12a8475d8c89bf5beda0122eb78",
+      "size": 11067
+    },
+    "phase3a4b-runtime-report.md": {
+      "sha256": "87b3159aa8dddaf2e575f5d5019bd0d8fd7a4819cf58b844adf254946b22c950",
+      "size": 4709
+    },
+    "protocol-stages.csv": {
+      "sha256": "2ad7d47955cc702937067c8723b4bf9814d1a30dd9cb3def20150d2e9b128a71",
+      "size": 1641
+    },
+    "regional-generation-invocations.csv": {
+      "sha256": "5d177c928b88ab08ee8b7a0b08f38bbb07861bea53ed0c3845a300d98d68b1dd",
+      "size": 177
+    },
+    "regional-generation-stages.csv": {
+      "sha256": "cc5199e3e40e78cc4f26e7629b21390564839383ba43b3102a26a5cf3b7ac11b",
+      "size": 2934
+    },
+    "research-export-summary.json": {
+      "sha256": "ecb1fdbdd610be5433472fc309a06d32fd809274393bb7841ad7fc69e9d37a8c",
+      "size": 206
+    },
+    "runtime-environment.properties": {
+      "sha256": "89a135cd04a419833d3eadb4d4a9afe30d78be41ae624bff13e2ed81ecc66445",
+      "size": 2048
+    },
+    "runtime-evidence.csv.gz": {
+      "sha256": "1059a746cda84c4782e3d376bce443070d2f5440eea4770a3c2f325adc1e532a",
+      "size": 777
+    },
+    "setup-stages.csv": {
+      "sha256": "b8c7671dcb19edf9d0389a8e7046716732de3c98128e1176d14fe9ae9811ebd9",
+      "size": 713
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "reference_files": {
+    "benchmark-summary.csv": {
+      "sha256": "3218521adb4c43e081cc84550ab9153209fa5d760ae55c1f1baabad415b3ed0e",
+      "size": 650
+    },
+    "cache-statistics.csv": {
+      "sha256": "adff7af57b4eb45de3ce496ab7cc774cae52b3f8e340d3b66ccae3b8883f2705",
+      "size": 97
+    },
+    "field-hashes.csv": {
+      "sha256": "32d96595814d17938eafa6d49c6266e2507b8d5fd11b61272dca9c240a66f4c0",
+      "size": 3884
+    },
+    "gc-notifications.csv": {
+      "sha256": "a2c6dd6da1e76a9b728a3a46f2b7e0adb43ce370b58a96265044d864540d1ecb",
+      "size": 24014
+    },
+    "phase3a4b-runtime-report.md": {
+      "sha256": "4dfbd58325055a92fef61e4b4a6e60ef5462c3a81f7038e4a00f67efd39a94a2",
+      "size": 4710
+    },
+    "protocol-stages.csv": {
+      "sha256": "b0f7e16a232554c894f86fe4d25a9846a132f5f123791fd5f20df52adde4c3c7",
+      "size": 1639
+    },
+    "regional-generation-invocations.csv": {
+      "sha256": "5d177c928b88ab08ee8b7a0b08f38bbb07861bea53ed0c3845a300d98d68b1dd",
+      "size": 177
+    },
+    "regional-generation-stages.csv": {
+      "sha256": "95b3114daea0487e9fe939a9d4e15007ca8d621a19c5c3cfe157c0e6dc507fd1",
+      "size": 2937
+    },
+    "research-export-summary.json": {
+      "sha256": "860a6eb7ff9962946ad55440470e1e6b3c3966adc60cad0964f0d81fd3c3fa81",
+      "size": 206
+    },
+    "runtime-environment.properties": {
+      "sha256": "fc860104d14128cbe1fa32a09973e8ad3dbd38f40f4371fad50110ff9d53d7aa",
+      "size": 1606
+    },
+    "runtime-evidence.csv.gz": {
+      "sha256": "9d7733614f9f02cfc5c394f6e40ccd9b28480fca0cf2da6fc783307e85e9fe31",
+      "size": 774
+    },
+    "setup-stages.csv": {
+      "sha256": "9d55a9520f5d868efd9551da61b3426fa40a532ca982b0305b41e624a36a7704",
+      "size": 714
+    }
+  }
+}
