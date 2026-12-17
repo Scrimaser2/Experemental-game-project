@@ -15,6 +15,7 @@ import java.security.MessageDigest
 internal val HARNESS_FILES: List<String> = listOf(
     "core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bBenchmarkEvidence.kt",
     "core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bBenchmarkSupport.kt",
+    "core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bHarnessIdentity.kt",
     "core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bRuntimeBenchmark.kt",
     "core/src/research/kotlin/com/dungeonMaster/terrainresearch/ResearchArtifactExport.kt"
 ).sorted()

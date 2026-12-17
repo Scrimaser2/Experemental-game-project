@@ -11,10 +11,13 @@ import java.nio.file.Path
 class Phase3A4bHarnessIdentityTest {
     @TempDir lateinit var temp: Path
 
+    private fun repoRoot(): File = generateSequence(File(System.getProperty("user.dir")).canonicalFile) { it.parentFile }
+        .first { File(it, "settings.gradle").isFile }
+
     private fun stageCopy(): File {
         val root = temp.toFile()
         for (rel in HARNESS_FILES) {
-            val source = File(rel)
+            val source = File(repoRoot(), rel)
             val dest = File(root, rel)
             dest.parentFile.mkdirs()
             source.copyTo(dest, overwrite = true)
@@ -44,8 +47,6 @@ class Phase3A4bHarnessIdentityTest {
     }
 
     @Test fun `repo root harness files exist and digest is computed`() {
-        val root = generateSequence(File(System.getProperty("user.dir")).canonicalFile) { it.parentFile }
-            .first { File(it, "settings.gradle").isFile }
-        assertEquals(64, harnessDigest(root)!!.length)
+        assertEquals(64, harnessDigest(repoRoot())!!.length)
     }
 }

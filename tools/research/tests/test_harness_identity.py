@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-SUPPORT = ROOT / "core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bBenchmarkSupport.kt"
+SUPPORT = ROOT / "core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bHarnessIdentity.kt"
 BUILD_LOCAL = ROOT / "benchmarks/scripts/build-local.sh"
 SUFFIX = "core/src/research/kotlin/com/dungeonMaster/terrainresearch/"
 
@@ -62,8 +62,8 @@ class HarnessIdentityTest(unittest.TestCase):
                 dst = other / rel
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / rel, dst)
-            for name in ("Phase3A4bBenchmarkSupport.kt", "Phase3A4bBenchmarkEvidence.kt",
-                         "ResearchArtifactExport.kt", "Phase3A4bRuntimeBenchmark.kt"):
+            for name in ("Phase3A4bHarnessIdentity.kt", "Phase3A4bBenchmarkEvidence.kt",
+                         "Phase3A4bBenchmarkSupport.kt", "ResearchArtifactExport.kt", "Phase3A4bRuntimeBenchmark.kt"):
                 target = other / (SUFFIX + name)
                 original = target.read_bytes()
                 target.write_bytes(original + b"\n// mutation\n")

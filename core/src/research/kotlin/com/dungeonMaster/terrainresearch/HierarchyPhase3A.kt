@@ -121,6 +121,7 @@ object TerrainHierarchyPhase3A {
 
 Terrain detail uses globally anchored smooth value noise at 2 km / 12 m peak and 1 km / 4 m peak. Fixture rows emitted by this Phase 3A runner are explicitly marked NOT_EXECUTED; executed synthetic results are recorded by the Phase 3A.1 test suite. Connectivity destination preservation and regional sink checks are NOT_VALIDATED_PARENT_GRAPH. A no-port result is `NO_VISIBLE_RIVER_PORTS` and does not imply zero local runoff. Neighbor raster seams visualize unconditioned sample agreement only; they do not prove conditioned terrain continuity. Regional routing remains unsupported, lake continuity is not validated, and the 20-seed and 200-seed benchmarks were not run. Production remains 175².
 """)
+        File(out,"README.md").writeText("# Hierarchy Phase 3A\n\nIsolated L0-to-L1 prototype. See report and architecture. Not integrated into gameplay or production generation.\n")
     }
 
     private fun writeDiagnostics(out:File,outputs:PilotOutputs) {

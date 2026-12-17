@@ -1,0 +1,27 @@
+// Verification-only init script: forwards -PresearchExtraArgs to the research
+// asset tasks so isolated staged trees can be used without editing build files.
+// Verification-only native runtime for the standalone research asset tasks.
+// libGDX desktop natives are not on the research runtime classpath in the repo;
+// they are legitimate for standalone research execution and are injected here
+// without modifying any build file.
+allprojects { p ->
+    if (p.name == 'research') {
+        p.afterEvaluate {
+            def gdxVersion = p.rootProject.findProperty('gdxVersion')
+            if (gdxVersion != null) {
+                p.dependencies.add('implementation', "com.badlogicgames.gdx:gdx-platform:${gdxVersion}:natives-desktop")
+            }
+        }
+    }
+}
+
+gradle.projectsEvaluated {
+    rootProject.allprojects { p ->
+        p.tasks.matching {
+            it.name in ['generateTerrainAtlas', 'terrainAssetDiagnostics']
+        }.configureEach { t ->
+            def extra = p.findProperty('researchExtraArgs')
+            if (extra) t.args(extra.toString().split(' ').findAll { it })
+        }
+    }
+}

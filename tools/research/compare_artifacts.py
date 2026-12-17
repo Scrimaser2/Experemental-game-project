@@ -85,31 +85,93 @@ def compare_csv(rel, ref_data, cand_data, rule, out, side_ref="reference", side_
     delim = "\t" if rule.get("type") == "tsv" else ","
     ref_rows = read_csv_rows(ref_data, delim)
     cand_rows = read_csv_rows(cand_data, delim)
+    headerless = rule.get("header") is False
+    if headerless:
+        header = rule.get("columns")
+        if not header:
+            raise CompareError(f"{rel}: headerless CSV requires declared 'columns'")
+        if rule.get("join_middle_column"):
+            joiner = rule["join_middle_column"]
+            k = header.index(joiner["column"])
+            tail = joiner.get("trailing_columns", 1)
+            def normalize(rows):
+                fixed = []
+                for row in rows:
+                    if len(row) < k + tail:
+                        raise CompareError(f"{rel}: row shorter than schema while joining {joiner['column']!r}: {row}")
+                    fixed.append(row[:k] + [",".join(row[k:len(row) - tail])] + row[len(row) - tail:])
+                return fixed
+            ref_rows, cand_rows = normalize(ref_rows), normalize(cand_rows)
+        for rows, side in ((ref_rows, side_ref), (cand_rows, side_cand)):
+            for r_i, row in enumerate(rows):
+                if len(row) != len(header):
+                    raise CompareError(f"{rel}: {side} row {r_i} has {len(row)} fields, schema declares {len(header)}")
+        ref_body, cand_body = ref_rows, cand_rows
+    else:
+        header = ref_rows[0] if ref_rows else []
+        ref_body, cand_body = ref_rows[1:], cand_rows[1:]
+        if cand_rows and cand_rows[0] != header:
+            out.append(f"{rel}: header mismatch expected={header} observed={cand_rows[0]}")
+            return
     volatile_idx = set()
-    header = ref_rows[0] if ref_rows else []
     for name in rule.get("volatile_columns", []):
         if name not in header:
+            if rule.get("volatile_columns_if_present"):
+                continue
             raise CompareError(f"{rel}: declared volatile column {name!r} not in header {header}")
         volatile_idx.add(header.index(name))
-    if cand_rows and cand_rows[0] != header:
-        out.append(f"{rel}: header mismatch expected={header} observed={cand_rows[0]}")
-        return
-    if len(ref_rows) != len(cand_rows):
-        out.append(f"{rel}: row count mismatch expected={len(ref_rows)} observed={len(cand_rows)}")
-        for i in range(min(len(ref_rows), len(cand_rows))):
-            if ref_rows[i] != cand_rows[i]:
-                out.append(f"{rel}: first differing row {i} expected={ref_rows[i]} observed={cand_rows[i]}")
-                break
+    if len(ref_body) != len(cand_body):
+        if not rule.get("row_count_volatile"):
+            out.append(f"{rel}: row count mismatch expected={len(ref_body)} observed={len(cand_body)}")
+            for i in range(min(len(ref_body), len(cand_body))):
+                if ref_body[i] != cand_body[i]:
+                    out.append(f"{rel}: first differing row {i} expected={ref_body[i]} observed={cand_body[i]}")
+                    break
+            return
+        # Declared telemetry: count may vary; validate structure only (all value columns are telemetry).
+        width = len(header)
+        for rows, side in ((ref_body, side_ref), (cand_body, side_cand)):
+            for r_i, row in enumerate(rows):
+                if len(row) != width:
+                    out.append(f"{rel}: {side} telemetry row {r_i} has {len(row)} fields, expected {width}")
+                    return
         return
     sentinels = set(rule.get("volatile_sentinels", []))
-    for r_i, (r_row, c_row) in enumerate(zip(ref_rows, cand_rows)):
+    row_filter = rule.get("volatile_row_filter")
+    filter_columns = row_filter.get("column") if row_filter else None
+    if isinstance(filter_columns, str):
+        filter_columns = [filter_columns]
+    filter_idx = -1
+    if filter_columns:
+        for col in filter_columns:
+            if col in header:
+                filter_idx = header.index(col)
+                break
+        if filter_idx < 0:
+            raise CompareError(f"{rel}: volatile_row_filter column(s) {filter_columns} not in header {header}")
+    filter_all = bool(row_filter) and row_filter.get("mode") == "all"
+
+    def row_is_volatile(row):
+        if filter_all:
+            return True
+        if filter_idx < 0:
+            return True
+        cell = row[filter_idx]
+        suffix = row_filter.get("value_suffix", "")
+        suffixes = suffix if isinstance(suffix, list) else [suffix]
+        if "values" in row_filter:
+            return cell in row_filter["values"] or any(cell.endswith(s) for s in suffixes)
+        return any(cell.endswith(s) for s in suffixes) and cell.startswith(row_filter.get("value_prefix", ""))
+
+    for r_i, (r_row, c_row) in enumerate(zip(ref_body, cand_body)):
+        row_volatile = volatile_idx if row_is_volatile(r_row) else set()
         if len(r_row) != len(c_row):
             out.append(f"{rel}: row {r_i} column count mismatch expected={len(r_row)} observed={len(c_row)}")
             return
         for c_i, (rv, cv) in enumerate(zip(r_row, c_row)):
             if rv == cv:
                 continue
-            if c_i in volatile_idx:
+            if c_i in row_volatile:
                 # Volatile cell: must be numeric (or a declared sentinel) on both sides.
                 for label, tok in ((side_ref, rv), (side_cand, cv)):
                     if tok in sentinels:
@@ -229,6 +291,11 @@ def parse_properties(data: bytes):
 def compare_properties(rel, ref_data, cand_data, rule, out, volatile_keys):
     ref_props = parse_properties(ref_data)
     cand_props = parse_properties(cand_data)
+    for key in rule.get("optional_property_keys", []):
+        # Versioned provenance added after historical artifacts: absence on one side is allowed.
+        if (key in ref_props) != (key in cand_props):
+            ref_props.pop(key, None)
+            cand_props.pop(key, None)
     for key in volatile_keys:
         # A declared volatile key may differ in value but must be present on both sides.
         if (key in ref_props) != (key in cand_props):
@@ -423,6 +490,22 @@ def compare_by_type(rel, ref_data, cand_data, rule, out, policy):
             pass  # token equality already checked; byte equality implied for canonical writers
     elif rtype == "json":
         compare_json(rel, ref_data, cand_data, rule, out, policy.get("volatile_json_paths", []))
+    elif rtype == "jsonl":
+        ref_lines = ref_data.decode("utf-8").splitlines()
+        cand_lines = cand_data.decode("utf-8").splitlines()
+        if len(ref_lines) != len(cand_lines):
+            out.append(f"{rel}: JSONL line count mismatch expected={len(ref_lines)} observed={len(cand_lines)}")
+        else:
+            for i, (rl, cl) in enumerate(zip(ref_lines, cand_lines)):
+                if rl.encode() == cl.encode():
+                    continue
+                ro = parse_json_strict(rl.encode(), rel)
+                co = parse_json_strict(cl.encode(), rel)
+                rn = apply_volatile_json(ro, "", policy.get("volatile_json_paths", []))
+                cn = apply_volatile_json(co, "", policy.get("volatile_json_paths", []))
+                if rn != cn:
+                    out.append(f"{rel}: line {i} JSON mismatch: {first_json_diff(rn, cn)}")
+                    break
     elif rtype == "text":
         compare_text(rel, ref_data, cand_data, rule, out, policy.get("volatile_text_patterns", []))
     elif rtype == "properties":

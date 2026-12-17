@@ -1,18 +1,149 @@
 {
   "files": [
-    {"pattern": "runtime-evidence.csv.gz", "type": "gzip", "inner": "csv"},
-    {"pattern": "runtime-environment.properties", "type": "properties"},
-    {"pattern": "research-export-summary.json", "type": "json"},
-    {"pattern": "phase3a4b-runtime-report.md", "type": "text"},
-    {"pattern": "**/*.csv", "type": "csv"}
+    {
+      "pattern": "runtime-evidence.csv.gz",
+      "type": "gzip",
+      "inner": "csv",
+      "header": false,
+      "columns": [
+        "case",
+        "seed",
+        "region",
+        "mode",
+        "status",
+        "sample",
+        "nanos",
+        "allocated_bytes",
+        "heap_used_bytes",
+        "gc_count",
+        "gc_millis",
+        "rss_bytes",
+        "start_epoch_ms",
+        "end_epoch_ms",
+        "start_uptime_ms",
+        "end_uptime_ms",
+        "thread_cpu_nanos",
+        "process_cpu_nanos",
+        "jit_compilation_millis",
+        "pid",
+        "fingerprint",
+        "note"
+      ],
+      "volatile_columns": [
+        "nanos",
+        "allocated_bytes",
+        "heap_used_bytes",
+        "gc_count",
+        "gc_millis",
+        "rss_bytes",
+        "start_epoch_ms",
+        "end_epoch_ms",
+        "start_uptime_ms",
+        "end_uptime_ms",
+        "thread_cpu_nanos",
+        "process_cpu_nanos",
+        "jit_compilation_millis",
+        "pid"
+      ],
+      "volatile_sentinels": [
+        "-1"
+      ],
+      "join_middle_column": {
+        "column": "fingerprint",
+        "trailing_columns": 1
+      }
+    },
+    {
+      "pattern": "gc-notifications.csv",
+      "type": "csv",
+      "row_count_volatile": true,
+      "volatile_columns": [
+        "gc_id",
+        "start_jvm_uptime_ms",
+        "duration_ms"
+      ],
+      "volatile_sentinels": []
+    },
+    {
+      "pattern": "setup-stages.csv",
+      "type": "csv",
+      "volatile_columns": [
+        "nanos"
+      ]
+    },
+    {
+      "pattern": "protocol-stages.csv",
+      "type": "csv",
+      "volatile_columns": [
+        "wall_nanos",
+        "thread_cpu_nanos",
+        "process_cpu_nanos",
+        "allocated_bytes",
+        "jit_compilation_ms_delta",
+        "rss_bytes"
+      ]
+    },
+    {
+      "pattern": "regional-generation-stages.csv",
+      "type": "csv",
+      "volatile_columns": [
+        "median_ms",
+        "p95_ms",
+        "max_ms"
+      ]
+    },
+    {
+      "pattern": "benchmark-summary.csv",
+      "type": "csv",
+      "volatile_columns": [
+        "median_ms",
+        "p95_ms",
+        "min_ms",
+        "max_ms",
+        "median_allocated_bytes",
+        "max_sampled_heap_bytes",
+        "gc_count_max",
+        "gc_time_ms_max",
+        "median_rss_bytes"
+      ]
+    },
+    {
+      "pattern": "runtime-environment.properties",
+      "type": "properties",
+      "optional_property_keys": [
+        "harness_sha256_source",
+        "harness_identity_scope"
+      ]
+    },
+    {
+      "pattern": "research-export-summary.json",
+      "type": "json"
+    },
+    {
+      "pattern": "phase3a4b-runtime-report.md",
+      "type": "text"
+    },
+    {
+      "pattern": "**/*.csv",
+      "type": "csv"
+    }
   ],
   "volatile_json_paths": [
     "revision",
     "harness_sha256",
-    "harnessSha256"
+    "harnessSha256",
+    "recordsPersisted",
+    "recordsTruncated",
+    "bytesWritten"
   ],
   "volatile_text_patterns": [
-    "\\| [0-9.]+ \\| [0-9.]+ \\| [0-9.]+ \\|$"
+    "Generated from source revision [0-9a-f]+;",
+    "evidence bytes: [0-9]+",
+    "\\| [0-9.]+ \\| [0-9.]+ \\| [0-9.]+ \\| [0-9.]+ \\| [0-9]+ \\| [0-9]+ \\|",
+    "\\| [0-9.]+% \\| [0-9.]+% \\|$",
+    "conservative_hydrology=[0-9.]+ ms, regional_partition=[0-9.]+ ms, graph_and_source_inventory=[0-9.]+ ms",
+    "adaptive_and_base_route_embedding=[0-9.]+ ms, base_drainage_and_conditioning=[0-9.]+ ms, runtime_validation=[0-9.]+ ms",
+    "Run duration: [0-9.]+ s\\."
   ],
   "volatile_property_keys": [
     "benchmark_revision",
