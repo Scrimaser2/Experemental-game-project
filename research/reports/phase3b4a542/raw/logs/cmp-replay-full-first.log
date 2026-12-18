@@ -1,0 +1,5 @@
+failure-inventory.csv: row 81 column status mismatch expected='INCOMPLETE_MEASUREMENT_SCOPE' observed='OUTLET_NOT_LOCAL'
+spillway-measurement-validation.csv: row 36 column independent_measurement_status mismatch expected='INCOMPLETE_MEASUREMENT_SCOPE' observed='INDEPENDENT_MEASUREMENT_UNAVAILABLE'
+spillway-validation.csv: row 36 column independent_measurement_status mismatch expected='INCOMPLETE_MEASUREMENT_SCOPE' observed='INDEPENDENT_MEASUREMENT_UNAVAILABLE'
+MISMATCH
+EXIT=1

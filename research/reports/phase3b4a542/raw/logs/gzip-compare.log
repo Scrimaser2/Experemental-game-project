@@ -1,0 +1,12 @@
+lake-bathymetry-validation.csv.gz: lake-bathymetry-validation.csv.gz: unsupported policy type 'gzip-csv'
+lake-conditioning.csv.gz: lake-conditioning.csv.gz: unsupported policy type 'gzip-csv'
+lake-shoreline-segments.csv.gz: lake-shoreline-segments.csv.gz: unsupported policy type 'gzip-csv'
+lake-terrain-reconciliation.csv.gz: lake-terrain-reconciliation.csv.gz: unsupported policy type 'gzip-csv'
+qualification-checkpoints.csv: volatile column 'source_revision' row 0 reference token 'c948725a517ba3476d31c5811de8da7b3aa8bfa8' is not numeric/sentinel
+shoreline-subcell-coverage.csv.gz: shoreline-subcell-coverage.csv.gz: unsupported policy type 'gzip-csv'
+shoreline-subcell-polygons.csv.gz: shoreline-subcell-polygons.csv.gz: unsupported policy type 'gzip-csv'
+terrain-displacement-budget.csv.gz: terrain-displacement-budget.csv.gz: unsupported policy type 'gzip-csv'
+terrain-stitched-shoreline-segments.csv.gz: terrain-stitched-shoreline-segments.csv.gz: unsupported policy type 'gzip-csv'
+terrain-threshold-shoreline-segments.csv.gz: terrain-threshold-shoreline-segments.csv.gz: unsupported policy type 'gzip-csv'
+MISMATCH
+CMP_EXIT=1

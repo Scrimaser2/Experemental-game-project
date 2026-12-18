@@ -1,0 +1,28 @@
+{
+  "note": "External Replay artifact trees are intentionally excluded from the compact archive (7.7 GB each). Each tree is reproducible from the revision and command below; per-file path/size/SHA-256 inventories are retained in raw/comparisons/baseline-full-inventory.json (reference) and raw/comparisons/cmp-replay-full.json (reference_files and candidate_files). Locations are task-owned ignored build directories and are ephemeral; do not treat the paths alone as durable recovery evidence.",
+  "trees": [
+    {
+      "name": "baseline-full",
+      "revision": "c948725a517ba3476d31c5811de8da7b3aa8bfa8",
+      "location": "research/build/artifacts/phase3b4a542/baseline-full",
+      "availability": "present in owner worktree at packaging time; ignored build output, regenerate before relying on it",
+      "files": 217,
+      "bytes": 7767699046,
+      "tree_sha256": "469a5bfc2ae67595935858c2f5983408a4260c605d0122bfd40444197f61bfd4",
+      "command": "./gradlew :core:terrainHierarchyPhase3A2bReplay --no-daemon --console plain -PresearchArgs=\"research/build/artifacts/phase3b4a542/baseline-full\"",
+      "inputs": "source-defined 14-case corpus; no external input files"
+    },
+    {
+      "name": "542-cand-full",
+      "revision": "ecc5450edcc535036b8da28114f05ba15a59538d (applied uncommitted on c948725 worktree so recorded source_revision matches the reference)",
+      "location": "<isolated reference worktree>/research/build/artifacts/542-cand-full",
+      "availability": "ephemeral isolated worktree at packaging time; regenerate from the implementation commit before relying on it",
+      "files": 217,
+      "bytes": 7767699150,
+      "tree_sha256": "c9dc379c724791626c0e0124a4feda0b772813c03734bcacdd8bb46f03ca1b3b",
+      "command": "git cherry-pick -n ecc5450edcc535036b8da28114f05ba15a59538d && ./gradlew :core:terrainHierarchyPhase3A2bReplay --no-daemon --console plain -PresearchArgs=\"research/build/artifacts/542-cand-full\"",
+      "inputs": "source-defined 14-case corpus; no external input files",
+      "comparator_receipt": "raw/comparisons/cmp-replay-full.json (EQUIVALENT, exit 0; only phase-performance.csv and generation-dependency-metrics.csv differ byte-wise, solely in declared volatile timing columns)"
+    }
+  ]
+}

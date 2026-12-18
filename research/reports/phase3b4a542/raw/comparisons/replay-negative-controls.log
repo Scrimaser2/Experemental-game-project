@@ -1,0 +1,10 @@
+PASS identical: expected_exit=0 actual_exit=0 first=EQUIVALENT
+PASS changed_deterministic_token: expected_exit=1 actual_exit=1 first=transit-replay.csv: row 0 column seed mismatch expected='24301' observed='24302'
+PASS reordered_record: expected_exit=1 actual_exit=1 first=transit-replay.csv: row 0 column region mismatch expected='10,19' observed='9,20'
+PASS missing_file: expected_exit=1 actual_exit=1 first=lake-boundary-validation.csv: missing in candidate
+PASS extra_file: expected_exit=1 actual_exit=1 first=unexpected.csv: unexpected in candidate
+PASS changed_png: expected_exit=1 actual_exit=1 first=seed-24301-raster-27905-28079-stitched-adaptive-refinement-patches.png: PNG first differing pixel x=0 y=0 expected_rgba=[255, 255, 255, 255] observed_rgba=[0, 2
+PASS volatile_elapsed_accepted: expected_exit=0 actual_exit=0 first=EQUIVALENT
+PASS deterministic_column_rejected: expected_exit=1 actual_exit=1 first=phase-performance.csv: row 0 column stage mismatch expected='world_graph_partition_contract' observed='changed_stage'
+PASS empty_candidate: expected_exit=2 actual_exit=2 first=ERROR: input tree missing or not a directory: /var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/tmpdt72zcql/candidate-empty_candidate
+PASS invalid_policy: expected_exit=1 actual_exit=1 first=failure-inventory.csv: failure-inventory.csv: unsupported policy type 'no-such-type'
