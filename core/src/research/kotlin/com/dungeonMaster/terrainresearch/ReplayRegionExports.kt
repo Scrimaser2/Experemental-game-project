@@ -117,7 +117,7 @@ internal class ReplayRegionExports(
                 "LAKE_SOURCE_PARENT", lakeId, parentCell, next,
                 next.takeIf { it in partition.ownership.byCell.indices }?.let { partition.ownership.owner(it) } ?: "",
                 graph.floodedLakeByCell[next] ?: "", child ?: "", anchor ?: "", terminal ?: "",
-                anchor?.let { result.logicalDestinationByAnchor[it] } ?: "", "", "", "", "", "", "",
+                anchor?.let { result.logicalDestinationByAnchor[it] } ?: "", "", "", "", "", "", "", "",
                 parentCell, next, next)
                 .joinToString(",") { ReplayCsv.quote(it.toString()) }
         }

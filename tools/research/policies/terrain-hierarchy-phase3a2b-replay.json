@@ -28,6 +28,11 @@
       "optional": true
     },
     {
+      "pattern": "**/regional-routing-context.csv",
+      "type": "csv",
+      "legacy_insert_empty_before_column": "annual_volume_m3_y"
+    },
+    {
       "pattern": "**/*.csv.gz",
       "type": "gzip",
       "inner": "csv"

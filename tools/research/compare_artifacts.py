@@ -162,6 +162,24 @@ def compare_csv(rel, ref_data, cand_data, rule, out, side_ref="reference", side_
         if cand_rows[0] != header:
             out.append(f"{rel}: header mismatch expected={header} observed={cand_rows[0]}")
             return
+        # Declared legacy adaptation (named file + column only): historical rows that
+        # omit one empty field are aligned by inserting "" before the named column.
+        # Any other width deviation still fails shape validation below.
+        legacy_col = rule.get("legacy_insert_empty_before_column")
+        if legacy_col:
+            if legacy_col not in header:
+                raise CompareError(f"{rel}: legacy_insert_empty_before_column {legacy_col!r} not in header {header}")
+            insert_at = header.index(legacy_col)
+            aligned = []
+            for rows in (ref_rows, cand_rows):
+                fixed = [rows[0]]
+                for row in rows[1:]:
+                    if len(row) == len(header) - 1:
+                        row = row[:insert_at] + [""] + row[insert_at:]
+                    fixed.append(row)
+                aligned.append(fixed)
+            ref_rows, cand_rows = aligned
+            ref_body, cand_body = ref_rows[1:], cand_rows[1:]
         # Shape is validated on BOTH sides even when the malformed row is identical.
         for rows, side in ((ref_rows, side_ref), (cand_rows, side_cand)):
             for r_i, row in enumerate(rows):
@@ -610,7 +628,8 @@ ALLOWED_TOP_KEYS = {"files", "volatile_json_paths", "volatile_text_patterns", "v
                     "provenance_admission"}
 ALLOWED_RULE_KEYS = {"pattern", "type", "inner", "header", "columns", "volatile_columns", "volatile_sentinels",
                      "volatile_columns_if_present", "volatile_row_filter", "row_count_volatile",
-                     "join_middle_column", "optional_property_keys", "optional", "provenance_columns"}
+                     "join_middle_column", "optional_property_keys", "optional", "provenance_columns",
+                     "legacy_insert_empty_before_column"}
 ALLOWED_FILTER_KEYS = {"column", "values", "value_suffix", "value_prefix", "mode"}
 ALLOWED_JOIN_KEYS = {"column", "trailing_columns"}
 ALLOWED_ADMISSION_KEYS = {"file_pattern", "revision_column", "legacy_fingerprint_column",
@@ -759,6 +778,10 @@ def validate_policy(policy):
         for key in ("header", "volatile_columns_if_present", "row_count_volatile", "optional"):
             if key in rule and not isinstance(rule[key], bool):
                 raise CompareError(f"policy rule for {rule['pattern']!r}: {key!r} must be a boolean")
+        if "legacy_insert_empty_before_column" in rule and (
+                not isinstance(rule["legacy_insert_empty_before_column"], str)
+                or not rule["legacy_insert_empty_before_column"]):
+            raise CompareError(f"policy rule for {rule['pattern']!r}: legacy_insert_empty_before_column must be a non-empty string")
         if "columns" in rule and (not _str_list(rule["columns"]) or not rule["columns"]
                                   or len(set(rule["columns"])) != len(rule["columns"])):
             raise CompareError(f"policy rule for {rule['pattern']!r}: 'columns' must be unique non-empty strings")

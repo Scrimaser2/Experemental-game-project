@@ -419,6 +419,24 @@ class ComparatorControls(unittest.TestCase):
         code, out = self.run_compare(ref, cand, policy=policy_mixed)
         self.assertNotEqual(code, 0, out); self.assertIn("row_count_volatile", out)
 
+    def test_cmp26_declared_legacy_row_alignment_only_where_declared(self):
+        header = "a,b,c,d\n"
+        legacy_ref = {"regional-routing-context.csv": header + "1,2,3\n"}  # omits empty c
+        fixed_cand = {"regional-routing-context.csv": header + "1,2,,3\n"}
+        policy = {"files": [{"pattern": "**/regional-routing-context.csv", "type": "csv",
+                             "legacy_insert_empty_before_column": "c"},
+                            {"pattern": "**/*.csv", "type": "csv"}]}
+        code, out = self.run_compare(legacy_ref, fixed_cand, policy=policy)
+        self.assertEqual(code, 0, out)
+        # Same ragged pair under a generic rule (no declared adaptation) is rejected.
+        generic = {"files": [{"pattern": "**/*.csv", "type": "csv"}]}
+        code, out = self.run_compare({"x.csv": header + "1,2,3\n"}, {"x.csv": header + "1,2,3\n"}, policy=generic)
+        self.assertNotEqual(code, 0, out)
+        # A different missing field is not silently aligned into equality.
+        shifted_cand = {"regional-routing-context.csv": header + "1,,2,3\n"}
+        code, out = self.run_compare(legacy_ref, shifted_cand, policy=policy)
+        self.assertNotEqual(code, 0, out)
+
     def test_cmp25_no_stale_receipt_after_admission_failure(self):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
