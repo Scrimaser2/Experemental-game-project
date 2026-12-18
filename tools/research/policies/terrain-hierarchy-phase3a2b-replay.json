@@ -1,0 +1,37 @@
+{
+  "files": [
+    {
+      "pattern": "**/phase-performance.csv",
+      "type": "csv",
+      "volatile_columns": ["elapsed_ms", "heap_used_bytes"]
+    },
+    {
+      "pattern": "**/generation-dependency-metrics.csv",
+      "type": "csv",
+      "volatile_columns": ["dependency_closure_ms"]
+    },
+    {
+      "pattern": "**/qualification-checkpoints.csv",
+      "type": "csv",
+      "volatile_columns": ["source_revision"],
+      "volatile_sentinels": ["c948725a517ba3476d31c5811de8da7b3aa8bfa8", "UNKNOWN_REVISION"]
+    },
+    {
+      "pattern": "**/*.csv.gz",
+      "type": "gzip",
+      "inner": "csv"
+    },
+    {
+      "pattern": "**/*.csv",
+      "type": "csv"
+    },
+    {
+      "pattern": "**/*.png",
+      "type": "png"
+    },
+    {
+      "pattern": "**/*.md",
+      "type": "text"
+    }
+  ]
+}
