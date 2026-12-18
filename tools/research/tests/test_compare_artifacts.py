@@ -64,8 +64,53 @@ def base_tree():
     }
 
 
+REF_REV = "c948725a517ba3476d31c5811de8da7b3aa8bfa8"
+CAND_REV = "ecc5450edcc535036b8da28114f05ba15a59538d"
+LEGACY_FP = "a" * 64
+CHECKPOINT_H = "schema_version,source_revision,dirty_worktree_fingerprint,input_fingerprint\n"
+
+
+def canonical_digest(files):
+    digest = __import__("hashlib").sha256()
+    for entry in sorted(files, key=lambda e: e["path"].encode("utf-8")):
+        digest.update(entry["path"].encode("utf-8"))
+        digest.update(b"\x00")
+        digest.update(str(entry["size"]).encode("ascii"))
+        digest.update(b"\x00")
+        digest.update(bytes.fromhex(entry["sha256"]))
+        digest.update(b"\n")
+    return digest.hexdigest()
+
+
+def sidecar_json(commit, tree, clean=True, files=None, manifest=None):
+    files = files if files is not None else [{"path": "core/ReplayDriver.kt", "size": 3, "sha256": "b" * 64}]
+    obj = {
+        "schema": "replay-source-identity-v2", "schema_version": 2, "commit": commit, "tree": tree,
+        "clean": clean, "source_identity_status": "CLEAN_VERIFIED" if clean else "DIRTY",
+        "source_scope": "git-tracked-all-v1", "source_manifest_sha256": manifest or canonical_digest(files),
+        "file_count": len(files), "files": files, "legacy_dirty_worktree_fingerprint": LEGACY_FP,
+    }
+    return json.dumps(obj, sort_keys=True) + "\n"
+
+
+def replay_policy():
+    path = ROOT / "tools" / "research" / "policies" / "terrain-hierarchy-phase3a2b-replay.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def expected_args(ref=REF_REV, cand=CAND_REV, ref_tree="1" * 40, cand_tree="2" * 40,
+                  ref_manifest=None, cand_manifest=None):
+    args = ["--expected-reference-revision", ref, "--expected-candidate-revision", cand,
+            "--expected-reference-tree", ref_tree, "--expected-candidate-tree", cand_tree]
+    if ref_manifest:
+        args += ["--expected-reference-source-manifest-sha256", ref_manifest]
+    if cand_manifest:
+        args += ["--expected-candidate-source-manifest-sha256", cand_manifest]
+    return args
+
+
 class ComparatorControls(unittest.TestCase):
-    def run_compare(self, ref_files, cand_files, policy=None):
+    def run_compare(self, ref_files, cand_files, policy=None, extra=()):
         tmp = Path(tempfile.mkdtemp(prefix="cmp-test-"))
         for side, files in (("ref", ref_files), ("cand", cand_files)):
             root = tmp / side
@@ -81,7 +126,7 @@ class ComparatorControls(unittest.TestCase):
         policy_path.write_text(json.dumps(policy or POLICY), encoding="utf-8")
         proc = subprocess.run(
             [sys.executable, str(COMPARATOR), "--reference", str(tmp / "ref"),
-             "--candidate", str(tmp / "cand"), "--policy", str(policy_path)],
+             "--candidate", str(tmp / "cand"), "--policy", str(policy_path), *extra],
             capture_output=True, text=True)
         return proc.returncode, proc.stdout + proc.stderr
 
@@ -218,6 +263,178 @@ class ComparatorControls(unittest.TestCase):
         cand2["manifest.json"] = ref["manifest.json"].replace('"abc"', '"xyz"')  # volatile revision itself accepted
         code, out = self.run_compare(ref, cand2)
         self.assertEqual(code, 0, out)
+
+    # --- AUD-542-02 probes (C-AUD-01..08) and provenance admission (CMP17+) ---
+
+    def valid_replay_trees(self):
+        cand_files = [{"path": "core/ReplayDriver.kt", "size": 3, "sha256": "b" * 64}]
+        ref = {"qualification-checkpoints.csv": CHECKPOINT_H + f"1,{REF_REV},{LEGACY_FP},inputfp\n"}
+        cand = {"qualification-checkpoints.csv": CHECKPOINT_H + f"1,{CAND_REV},{LEGACY_FP},inputfp\n",
+                "replay-source-identity.json": sidecar_json(CAND_REV, "2" * 40, files=cand_files)}
+        return ref, cand, canonical_digest(cand_files)
+
+    def test_cmp17_positive_distinct_provenance_accepted(self):
+        ref, cand, cand_manifest = self.valid_replay_trees()
+        code, out = self.run_compare(ref, cand, policy=replay_policy(),
+                                     extra=expected_args(cand_manifest=cand_manifest))
+        self.assertEqual(code, 0, out)
+
+    def test_cmp18_aud_probes_rejected_with_reason(self):
+        # C-AUD-01/02/03 toys under the replay policy: invalid digest / forged / unknown.
+        ref, cand, man = self.valid_replay_trees()
+        toy_ref = {"qualification-checkpoints.csv": CHECKPOINT_H + f"1,{REF_REV},abc,def\n"}
+        code, out = self.run_compare(toy_ref, cand, policy=replay_policy(), extra=expected_args(cand_manifest=man))
+        self.assertEqual(code, 2, out); self.assertIn("not a SHA-256", out)
+        forged = {"qualification-checkpoints.csv": CHECKPOINT_H + f"1,FORGED,{LEGACY_FP},inputfp\n"}
+        code, out = self.run_compare(forged, forged, policy=replay_policy(), extra=expected_args())
+        self.assertEqual(code, 2, out); self.assertIn("!= expected", out)
+        unknown = {"qualification-checkpoints.csv": CHECKPOINT_H + f"1,UNKNOWN_REVISION,{LEGACY_FP},inputfp\n"}
+        code, out = self.run_compare(unknown, unknown, policy=replay_policy(), extra=expected_args())
+        self.assertEqual(code, 2, out); self.assertIn("!= expected", out)
+        # C-AUD-04 malformed width identical on both sides.
+        bad_width = {"transit-replay.csv": "seed,region,status\n1,0\n"}
+        code, out = self.run_compare(bad_width, bad_width, policy=replay_policy(), extra=expected_args())
+        self.assertNotEqual(code, 0, out); self.assertIn("fields", out)
+        # C-AUD-05 malformed typed telemetry identical on both sides.
+        fake = "stage,elapsed_ms,heap_used_bytes\na,FAKE,0\n"
+        code, out = self.run_compare({"phase-performance.csv": fake}, {"phase-performance.csv": fake},
+                                     policy=replay_policy(), extra=expected_args())
+        self.assertNotEqual(code, 0, out); self.assertIn("FAKE", out)
+        # C-AUD-08 deterministic change (regression guard).
+        code, out = self.run_compare({"transit-replay.csv": "seed,status\n1,PASS\n"},
+                                     {"transit-replay.csv": "seed,status\n1,FAIL\n"},
+                                     policy=replay_policy(), extra=expected_args())
+        self.assertEqual(code, 1, out); self.assertIn("mismatch", out)
+
+    def test_cmp19_aud06_values_only_filter(self):
+        policy = {"files": [{"pattern": "**/*.csv", "type": "csv", "volatile_columns": ["value"],
+                             "volatile_row_filter": {"column": "stage", "values": ["timing"]}}]}
+        timing_ref = {"test.csv": "stage,value\ntiming,1\nscience,1\n"}
+        timing_cand = {"test.csv": "stage,value\ntiming,999\nscience,1\n"}
+        code, out = self.run_compare(timing_ref, timing_cand, policy=policy)
+        self.assertEqual(code, 0, out)
+        science_cand = {"test.csv": "stage,value\ntiming,1\nscience,999\n"}
+        code, out = self.run_compare({"test.csv": "stage,value\nscience,1\n"},
+                                     {"test.csv": "stage,value\nscience,999\n"}, policy=policy)
+        self.assertNotEqual(code, 0, out); self.assertIn("mismatch", out)
+        # Classifier changed on candidate side only: row must not become volatile.
+        moved = {"test.csv": "stage,value\ntiming,999\n"}
+        code, out = self.run_compare({"test.csv": "stage,value\nscience,1\n"}, moved, policy=policy)
+        self.assertNotEqual(code, 0, out)
+
+    def test_cmp20_aud07_unknown_policy_key_and_duplicate_policy_key(self):
+        policy = {"files": [{"pattern": "**/*.csv", "type": "csv", "unrecognized_option": True}]}
+        code, out = self.run_compare({"a.csv": "x\n1\n"}, {"a.csv": "x\n1\n"}, policy=policy)
+        self.assertEqual(code, 2, out); self.assertIn("unknown keys", out)
+        policy2 = {"files": [{"pattern": "**/*.csv", "type": "csv"}], "surprise": []}
+        code, out = self.run_compare({"a.csv": "x\n1\n"}, {"a.csv": "x\n1\n"}, policy=policy2)
+        self.assertEqual(code, 2, out); self.assertIn("unknown top-level", out)
+        # Duplicate JSON key in the policy document itself.
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            for side in ("ref", "cand"):
+                (td / side).mkdir(); (td / side / "a.csv").write_text("x\n1\n")
+            pol = td / "policy.json"
+            pol.write_text('{"files":[{"pattern":"**/*.csv","type":"csv"}],"files":[]}\n')
+            proc = subprocess.run([sys.executable, str(COMPARATOR), "--reference", str(td / "ref"),
+                                   "--candidate", str(td / "cand"), "--policy", str(pol)],
+                                  capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+            self.assertIn("duplicate", proc.stderr)
+
+    def test_cmp21_swapped_expected_and_missing_sidecar_and_forged_manifest(self):
+        ref, cand, man = self.valid_replay_trees()
+        code, out = self.run_compare(ref, cand, policy=replay_policy(),
+                                     extra=expected_args(ref=CAND_REV, cand=REF_REV, cand_manifest=man))
+        self.assertNotEqual(code, 0, out)
+        cand_no_sidecar = {"qualification-checkpoints.csv": cand["qualification-checkpoints.csv"]}
+        code, out = self.run_compare(ref, cand_no_sidecar, policy=replay_policy(), extra=expected_args())
+        self.assertEqual(code, 2, out); self.assertIn("sidecar", out)
+        # Correct-looking candidate revision but sidecar manifest digest does not recompute.
+        cand_bad = dict(cand)
+        cand_bad["replay-source-identity.json"] = sidecar_json(CAND_REV, "2" * 40, manifest="c" * 64)
+        code, out = self.run_compare(ref, cand_bad, policy=replay_policy(),
+                                     extra=expected_args(cand_manifest="c" * 64))
+        self.assertEqual(code, 2, out); self.assertIn("self-inconsistent", out)
+        # Dirty candidate sidecar rejected for clean qualification.
+        cand_dirty = dict(cand)
+        cand_dirty["replay-source-identity.json"] = sidecar_json(CAND_REV, "2" * 40, clean=False)
+        code, out = self.run_compare(ref, cand_dirty, policy=replay_policy(), extra=expected_args())
+        self.assertEqual(code, 2, out); self.assertIn("clean verified", out)
+        # Expected manifest supplied but different from the genuine recomputed digest.
+        code, out = self.run_compare(ref, cand, policy=replay_policy(),
+                                     extra=expected_args(cand_manifest="d" * 64))
+        self.assertEqual(code, 2, out); self.assertIn("!= expected", out)
+
+    def test_cmp22_filter_semantics_suffix_union_and_empty_selector(self):
+        pol_suffix = {"files": [{"pattern": "**/*.csv", "type": "csv", "volatile_columns": ["value"],
+                                 "volatile_row_filter": {"column": "stage", "value_suffix": "_ms"}}]}
+        ref = {"t.csv": "stage,value\nroute_ms,1\nother,1\n"}
+        cand = {"t.csv": "stage,value\nroute_ms,9\nother,1\n"}
+        code, out = self.run_compare(ref, cand, policy=pol_suffix)
+        self.assertEqual(code, 0, out)
+        pol_union = {"files": [{"pattern": "**/*.csv", "type": "csv", "volatile_columns": ["value"],
+                                "volatile_row_filter": {"column": "stage", "values": ["accumulation"],
+                                                        "value_suffix": ["_ms"]}}]}
+        code, out = self.run_compare({"t.csv": "stage,value\naccumulation,1\nroute_ms,1\nscience,1\n"},
+                                     {"t.csv": "stage,value\naccumulation,9\nroute_ms,9\nscience,1\n"},
+                                     policy=pol_union)
+        self.assertEqual(code, 0, out)
+        pol_empty = {"files": [{"pattern": "**/*.csv", "type": "csv", "volatile_columns": ["value"],
+                                "volatile_row_filter": {"column": "stage", "value_suffix": ""}}]}
+        code, out = self.run_compare(ref, cand, policy=pol_empty)
+        self.assertEqual(code, 2, out)
+        pol_none = {"files": [{"pattern": "**/*.csv", "type": "csv", "volatile_columns": ["value"],
+                               "volatile_row_filter": {"column": "stage"}}]}
+        code, out = self.run_compare(ref, cand, policy=pol_none)
+        self.assertEqual(code, 2, out)
+
+    def test_cmp23_header_shape_and_typed_volatile_edges(self):
+        plain = {"files": [{"pattern": "**/*.csv", "type": "csv"}]}
+        dup = {"a.csv": "x,x\n1,2\n"}
+        code, out = self.run_compare(dup, dup, policy=plain)
+        self.assertNotEqual(code, 0, out); self.assertIn("duplicate", out)
+        header_only = {"a.csv": "x,y\n"}
+        code, out = self.run_compare(header_only, header_only, policy=plain)
+        self.assertEqual(code, 0, out)
+        too_long = {"a.csv": "x,y\n1,2,3\n"}
+        code, out = self.run_compare(too_long, too_long, policy=plain)
+        self.assertNotEqual(code, 0, out)
+        nan_ref = {"data.csv": "id,value,elapsed_ms\n1,10,NaN\n"}
+        code, out = self.run_compare(nan_ref, nan_ref)
+        self.assertNotEqual(code, 0, out); self.assertIn("NaN", out)
+
+    def test_cmp24_row_count_volatile_typed_and_all_volatile_only(self):
+        policy = {"files": [{"pattern": "gc.csv", "type": "csv", "row_count_volatile": True,
+                             "volatile_columns": ["gc_id", "duration_ms"]}]}
+        ref = {"gc.csv": "gc_id,duration_ms\n1,10\n2,20\n"}
+        cand = {"gc.csv": "gc_id,duration_ms\n7,70\n"}
+        code, out = self.run_compare(ref, cand, policy=policy)
+        self.assertEqual(code, 0, out)
+        bad = {"gc.csv": "gc_id,duration_ms\n7,FAKE\n"}
+        code, out = self.run_compare(ref, bad, policy=policy)
+        self.assertNotEqual(code, 0, out); self.assertIn("FAKE", out)
+        policy_mixed = {"files": [{"pattern": "gc.csv", "type": "csv", "row_count_volatile": True,
+                                   "volatile_columns": ["duration_ms"]}]}
+        code, out = self.run_compare(ref, cand, policy=policy_mixed)
+        self.assertNotEqual(code, 0, out); self.assertIn("row_count_volatile", out)
+
+    def test_cmp25_no_stale_receipt_after_admission_failure(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            for side in ("ref", "cand"):
+                (td / side).mkdir()
+                (td / side / "qualification-checkpoints.csv").write_text(
+                    CHECKPOINT_H + f"1,FORGED,{LEGACY_FP},inputfp\n")
+            out_path = td / "receipt.json"
+            out_path.write_text('{"stale": true}\n')
+            proc = subprocess.run([sys.executable, str(COMPARATOR), "--reference", str(td / "ref"),
+                                   "--candidate", str(td / "cand"), "--policy",
+                                   str(ROOT / "tools/research/policies/terrain-hierarchy-phase3a2b-replay.json"),
+                                   "--out", str(out_path), *expected_args()],
+                                  capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+            self.assertFalse(out_path.exists())
 
 
 if __name__ == "__main__":

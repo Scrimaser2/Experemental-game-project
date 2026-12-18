@@ -1,4 +1,11 @@
 {
+  "provenance_admission": {
+    "file_pattern": "**/qualification-checkpoints.csv",
+    "revision_column": "source_revision",
+    "legacy_fingerprint_column": "dirty_worktree_fingerprint",
+    "sidecar_pattern": "**/replay-source-identity.json",
+    "sidecar_required_sides": ["candidate"]
+  },
   "files": [
     {
       "pattern": "**/phase-performance.csv",
@@ -13,8 +20,12 @@
     {
       "pattern": "**/qualification-checkpoints.csv",
       "type": "csv",
-      "volatile_columns": ["source_revision"],
-      "volatile_sentinels": ["c948725a517ba3476d31c5811de8da7b3aa8bfa8", "UNKNOWN_REVISION"]
+      "provenance_columns": ["source_revision", "dirty_worktree_fingerprint"]
+    },
+    {
+      "pattern": "**/replay-source-identity.json",
+      "type": "json",
+      "optional": true
     },
     {
       "pattern": "**/*.csv.gz",

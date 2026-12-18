@@ -16,6 +16,23 @@ Policy (JSON object):
 Types: csv, tsv, json, text, properties, gzip-csv, gzip, png, exact.
 Unknown files/fields/patterns fail closed. Exit 0 = equivalent, 1 = mismatch, 2 = error.
 Only the Python standard library is used.
+
+Row-filter semantics (volatile_row_filter): "mode":"all" explicitly matches every row.
+Otherwise a "column" (string or list of candidate columns, first present wins) is required
+together with at least one selector: "values" (exact cell values), "value_suffix"
+(string or list; empty string is rejected at policy validation) or "value_prefix".
+When "values" is present it is a union with any declared suffix/prefix selectors;
+without "values", declared suffix and prefix must both match. A row is volatile only
+when the selector matches on BOTH sides, so changing a row's classifier on one side
+cannot move a deterministic row into the ignored class.
+
+Provenance admission (AUD-542-01/02): a top-level "provenance_admission" block names the
+checkpoint CSV whose revision column must equal the side-specific expected revision
+supplied on the CLI (--expected-reference-revision / --expected-candidate-revision,
+never taken from the artifacts themselves), whose legacy fingerprint column must be a
+64-hex digest, and an optional v2 source-identity sidecar JSON that is recomputed and
+checked per side. Provenance columns listed in a rule's "provenance_columns" are
+excluded from cell equality only after this admission succeeds on both sides.
 """
 import argparse
 import csv
@@ -24,6 +41,7 @@ import gzip
 import hashlib
 import io
 import json
+import math
 import re
 import shutil
 import struct
@@ -37,6 +55,27 @@ VOLATILE = "<volatile>"
 
 class CompareError(Exception):
     pass
+
+
+class AdmissionError(CompareError):
+    """Provenance/input admission failure: invalid input (exit 2), never a scientific pass."""
+
+
+HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
+HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+def pattern_matches(rel, pattern):
+    return fnmatch.fnmatch(rel, pattern) or fnmatch.fnmatch(rel, pattern.removeprefix("**/")) or Path(rel).match(pattern)
+
+
+def volatile_token_ok(tok, sentinels):
+    if tok in sentinels:
+        return True
+    try:
+        return math.isfinite(float(tok))
+    except ValueError:
+        return False
 
 
 def sha256(data: bytes) -> str:
@@ -76,9 +115,15 @@ def match_rule(rel: str, rules):
 
 
 def read_csv_rows(data: bytes, delimiter=","):
-    text = data.decode("utf-8")
-    reader = csv.reader(io.StringIO(text), delimiter=delimiter)
-    return [row for row in reader]
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise CompareError(f"CSV is not valid UTF-8: {exc}") from exc
+    try:
+        reader = csv.reader(io.StringIO(text), delimiter=delimiter, strict=True)
+        return [row for row in reader]
+    except csv.Error as exc:
+        raise CompareError(f"malformed CSV quoting: {exc}") from exc
 
 
 def compare_csv(rel, ref_data, cand_data, rule, out, side_ref="reference", side_cand="candidate"):
@@ -108,11 +153,21 @@ def compare_csv(rel, ref_data, cand_data, rule, out, side_ref="reference", side_
                     raise CompareError(f"{rel}: {side} row {r_i} has {len(row)} fields, schema declares {len(header)}")
         ref_body, cand_body = ref_rows, cand_rows
     else:
-        header = ref_rows[0] if ref_rows else []
+        if not ref_rows or not cand_rows:
+            raise CompareError(f"{rel}: empty CSV input (header row required on both sides)")
+        header = ref_rows[0]
+        if len(set(header)) != len(header):
+            raise CompareError(f"{rel}: duplicate header column names {header}")
         ref_body, cand_body = ref_rows[1:], cand_rows[1:]
-        if cand_rows and cand_rows[0] != header:
+        if cand_rows[0] != header:
             out.append(f"{rel}: header mismatch expected={header} observed={cand_rows[0]}")
             return
+        # Shape is validated on BOTH sides even when the malformed row is identical.
+        for rows, side in ((ref_rows, side_ref), (cand_rows, side_cand)):
+            for r_i, row in enumerate(rows):
+                if len(row) != len(header):
+                    raise CompareError(
+                        f"{rel}: {side} row {r_i} has {len(row)} fields, header declares {len(header)}")
     volatile_idx = set()
     for name in rule.get("volatile_columns", []):
         if name not in header:
@@ -120,6 +175,11 @@ def compare_csv(rel, ref_data, cand_data, rule, out, side_ref="reference", side_
                 continue
             raise CompareError(f"{rel}: declared volatile column {name!r} not in header {header}")
         volatile_idx.add(header.index(name))
+    provenance_idx = set()
+    for name in rule.get("provenance_columns", []):
+        if name not in header:
+            raise CompareError(f"{rel}: declared provenance column {name!r} not in header {header}")
+        provenance_idx.add(header.index(name))
     if len(ref_body) != len(cand_body):
         if not rule.get("row_count_volatile"):
             out.append(f"{rel}: row count mismatch expected={len(ref_body)} observed={len(cand_body)}")
@@ -128,13 +188,26 @@ def compare_csv(rel, ref_data, cand_data, rule, out, side_ref="reference", side_
                     out.append(f"{rel}: first differing row {i} expected={ref_body[i]} observed={cand_body[i]}")
                     break
             return
-        # Declared telemetry: count may vary; validate structure only (all value columns are telemetry).
+        # Declared telemetry: count may vary ONLY when every column is volatile telemetry.
+        # Non-volatile columns must match exactly, which is impossible to prove across
+        # different row counts, so reject instead of discarding scientific data.
         width = len(header)
+        sentinels_rc = set(rule.get("volatile_sentinels", []))
+        present_volatile = volatile_idx
+        if any(i not in present_volatile for i in range(width)):
+            out.append(f"{rel}: row_count_volatile requires every column to be declared volatile; "
+                       f"non-volatile columns present in header {header}")
+            return
         for rows, side in ((ref_body, side_ref), (cand_body, side_cand)):
             for r_i, row in enumerate(rows):
                 if len(row) != width:
                     out.append(f"{rel}: {side} telemetry row {r_i} has {len(row)} fields, expected {width}")
                     return
+                for c_i in volatile_idx:
+                    if not volatile_token_ok(row[c_i], sentinels_rc):
+                        out.append(f"{rel}: volatile column {header[c_i]!r} row {r_i} {side} "
+                                   f"token {row[c_i]!r} is not finite numeric/sentinel")
+                        return
         return
     sentinels = set(rule.get("volatile_sentinels", []))
     row_filter = rule.get("volatile_row_filter")
@@ -151,36 +224,47 @@ def compare_csv(rel, ref_data, cand_data, rule, out, side_ref="reference", side_
             raise CompareError(f"{rel}: volatile_row_filter column(s) {filter_columns} not in header {header}")
     filter_all = bool(row_filter) and row_filter.get("mode") == "all"
 
-    def row_is_volatile(row):
+    def selector_matches(cell):
+        # Policy validation guarantees at least one selector; an absent suffix is NOT "".
+        matched = []
+        if "values" in row_filter:
+            matched.append(cell in row_filter["values"])
+        if "value_suffix" in row_filter:
+            suffix = row_filter["value_suffix"]
+            suffixes = suffix if isinstance(suffix, list) else [suffix]
+            matched.append(any(cell.endswith(s) for s in suffixes))
+        if "value_prefix" in row_filter:
+            matched.append(cell.startswith(row_filter["value_prefix"]))
+        if "values" in row_filter:
+            return any(matched)  # documented union when exact values are declared
+        return all(matched)
+
+    def row_is_volatile(r_row, c_row):
         if filter_all:
             return True
         if filter_idx < 0:
-            return True
-        cell = row[filter_idx]
-        suffix = row_filter.get("value_suffix", "")
-        suffixes = suffix if isinstance(suffix, list) else [suffix]
-        if "values" in row_filter:
-            return cell in row_filter["values"] or any(cell.endswith(s) for s in suffixes)
-        return any(cell.endswith(s) for s in suffixes) and cell.startswith(row_filter.get("value_prefix", ""))
+            return True  # no row filter declared on this rule at all
+        # Both sides must classify the row as volatile; a one-sided classifier
+        # change cannot smuggle a deterministic row into the ignored class.
+        return selector_matches(r_row[filter_idx]) and selector_matches(c_row[filter_idx])
 
     for r_i, (r_row, c_row) in enumerate(zip(ref_body, cand_body)):
-        row_volatile = volatile_idx if row_is_volatile(r_row) else set()
+        row_volatile = volatile_idx if row_is_volatile(r_row, c_row) else set()
         if len(r_row) != len(c_row):
             out.append(f"{rel}: row {r_i} column count mismatch expected={len(r_row)} observed={len(c_row)}")
             return
         for c_i, (rv, cv) in enumerate(zip(r_row, c_row)):
-            if rv == cv:
-                continue
+            if c_i in provenance_idx:
+                continue  # admitted separately per side before comparison (see compare_trees)
             if c_i in row_volatile:
-                # Volatile cell: must be numeric (or a declared sentinel) on both sides.
+                # Volatile cells are typed-validated on BOTH sides even when equal:
+                # finite numeric (NaN/Inf rejected) or a declared sentinel.
                 for label, tok in ((side_ref, rv), (side_cand, cv)):
-                    if tok in sentinels:
-                        continue
-                    try:
-                        float(tok)
-                    except ValueError:
-                        out.append(f"{rel}: volatile column {header[c_i]!r} row {r_i} {label} token {tok!r} is not numeric/sentinel")
+                    if not volatile_token_ok(tok, sentinels):
+                        out.append(f"{rel}: volatile column {header[c_i]!r} row {r_i} {label} token {tok!r} is not finite numeric/sentinel")
                         return
+                continue
+            if rv == cv:
                 continue
             out.append(f"{rel}: row {r_i} column {header[c_i] if c_i < len(header) else c_i} mismatch expected={rv!r} observed={cv!r}")
             return
@@ -521,31 +605,237 @@ def compare_by_type(rel, ref_data, cand_data, rule, out, policy):
         raise CompareError(f"{rel}: unsupported policy type {rtype!r}")
 
 
+SUPPORTED_TYPES = {"csv", "tsv", "json", "jsonl", "text", "properties", "gzip", "gzip-csv", "png", "exact"}
+ALLOWED_TOP_KEYS = {"files", "volatile_json_paths", "volatile_text_patterns", "volatile_property_keys",
+                    "provenance_admission"}
+ALLOWED_RULE_KEYS = {"pattern", "type", "inner", "header", "columns", "volatile_columns", "volatile_sentinels",
+                     "volatile_columns_if_present", "volatile_row_filter", "row_count_volatile",
+                     "join_middle_column", "optional_property_keys", "optional", "provenance_columns"}
+ALLOWED_FILTER_KEYS = {"column", "values", "value_suffix", "value_prefix", "mode"}
+ALLOWED_JOIN_KEYS = {"column", "trailing_columns"}
+ALLOWED_ADMISSION_KEYS = {"file_pattern", "revision_column", "legacy_fingerprint_column",
+                          "sidecar_pattern", "sidecar_required_sides"}
+
+
+def _str_list(value):
+    return isinstance(value, list) and all(isinstance(v, str) for v in value)
+
+
+def canonical_manifest_digest(files):
+    """Recompute the v2 source-manifest digest (must match ReplayProvenance.kt framing)."""
+    digest = hashlib.sha256()
+    for entry in sorted(files, key=lambda e: e["path"].encode("utf-8")):
+        digest.update(entry["path"].encode("utf-8"))
+        digest.update(b"\x00")
+        digest.update(str(entry["size"]).encode("ascii"))
+        digest.update(b"\x00")
+        digest.update(bytes.fromhex(entry["sha256"]))
+        digest.update(b"\n")
+    return digest.hexdigest()
+
+
+def validate_checkpoint_provenance(ref_data, cand_data, adm, expected, rel):
+    """Per-side expected-revision admission: checked even when both sides agree."""
+    rev_col = adm["revision_column"]
+    legacy_col = adm.get("legacy_fingerprint_column")
+    for side, data in (("reference", ref_data), ("candidate", cand_data)):
+        want = expected.get(f"{side}_revision")
+        if not want or not HEX40_RE.match(want):
+            raise AdmissionError(f"{rel}: no valid expected {side} revision supplied on the CLI")
+        try:
+            rows = read_csv_rows(data)
+        except CompareError as exc:
+            raise AdmissionError(f"{rel}: {side} checkpoints unparsable: {exc}") from exc
+        if not rows or rev_col not in rows[0]:
+            raise AdmissionError(f"{rel}: {side} checkpoints missing revision column {rev_col!r}")
+        header = rows[0]
+        rev_idx = header.index(rev_col)
+        legacy_idx = header.index(legacy_col) if legacy_col and legacy_col in header else -1
+        if legacy_col and legacy_idx < 0:
+            raise AdmissionError(f"{rel}: {side} checkpoints missing legacy fingerprint column {legacy_col!r}")
+        body = rows[1:]
+        if not body:
+            raise AdmissionError(f"{rel}: {side} checkpoints contain no transfer rows")
+        for r_i, row in enumerate(body):
+            if len(row) != len(header):
+                raise AdmissionError(f"{rel}: {side} row {r_i} has {len(row)} fields, header declares {len(header)}")
+            if row[rev_idx] != want:
+                raise AdmissionError(
+                    f"{rel}: {side} source_revision {row[rev_idx]!r} != expected {want!r} (row {r_i})")
+            if legacy_idx >= 0 and not HEX64_RE.match(row[legacy_idx]):
+                raise AdmissionError(
+                    f"{rel}: {side} legacy fingerprint {row[legacy_idx]!r} is not a SHA-256 digest (row {r_i})")
+
+
+def validate_sidecar(data, side, expected, rel):
+    """Validate one replay-source-identity-v2 sidecar against CLI-pinned expectations."""
+    try:
+        obj = json.loads(data.decode("utf-8"), object_pairs_hook=reject_duplicate_keys)
+    except (UnicodeDecodeError, json.JSONDecodeError, CompareError) as exc:
+        raise AdmissionError(f"{rel}: {side} sidecar invalid JSON: {exc}") from exc
+    if not isinstance(obj, dict):
+        raise AdmissionError(f"{rel}: {side} sidecar is not a JSON object")
+    if obj.get("schema") != "replay-source-identity-v2" or obj.get("schema_version") != 2:
+        raise AdmissionError(f"{rel}: {side} sidecar schema is not replay-source-identity-v2")
+    want_rev = expected.get(f"{side}_revision")
+    if obj.get("commit") != want_rev:
+        raise AdmissionError(f"{rel}: {side} sidecar commit {obj.get('commit')!r} != expected {want_rev!r}")
+    want_tree = expected.get(f"{side}_tree")
+    if want_tree and obj.get("tree") != want_tree:
+        raise AdmissionError(f"{rel}: {side} sidecar tree {obj.get('tree')!r} != expected {want_tree!r}")
+    if not (isinstance(obj.get("tree"), str) and HEX40_RE.match(obj["tree"])):
+        raise AdmissionError(f"{rel}: {side} sidecar tree is not a 40-hex Git tree id")
+    if obj.get("clean") is not True or obj.get("source_identity_status") != "CLEAN_VERIFIED":
+        raise AdmissionError(f"{rel}: {side} sidecar is not a clean verified source identity")
+    files = obj.get("files")
+    if not isinstance(files, list) or obj.get("file_count") != len(files):
+        raise AdmissionError(f"{rel}: {side} sidecar file_count does not match embedded file list")
+    seen = set()
+    for entry in files:
+        if not isinstance(entry, dict) or set(entry) != {"path", "size", "sha256"}:
+            raise AdmissionError(f"{rel}: {side} sidecar file entry malformed: {entry!r}")
+        path, size, fsha = entry["path"], entry["size"], entry["sha256"]
+        if (not isinstance(path, str) or not path or path.startswith("/") or "\\" in path
+                or ".." in Path(path).parts or path in seen
+                or not isinstance(size, int) or isinstance(size, bool) or size < 0
+                or not isinstance(fsha, str) or not HEX64_RE.match(fsha)):
+            raise AdmissionError(f"{rel}: {side} sidecar file entry malformed: {entry!r}")
+        seen.add(path)
+    if [e["path"] for e in files] != sorted((e["path"] for e in files), key=lambda p: p.encode("utf-8")):
+        raise AdmissionError(f"{rel}: {side} sidecar files are not in canonical sorted order")
+    recomputed = canonical_manifest_digest(files)
+    if obj.get("source_manifest_sha256") != recomputed:
+        raise AdmissionError(f"{rel}: {side} sidecar manifest digest self-inconsistent")
+    want_manifest = expected.get(f"{side}_source_manifest_sha256")
+    if want_manifest and want_manifest != recomputed:
+        raise AdmissionError(f"{rel}: {side} sidecar manifest {recomputed!r} != expected {want_manifest!r}")
+
+
 def validate_policy(policy):
     if not isinstance(policy, dict) or not policy.get("files"):
         raise CompareError("policy must declare a non-empty 'files' list (fail-closed)")
-    declared_volatile = set(policy.get("volatile_json_paths", [])) | set(policy.get("volatile_property_keys", []))
+    unknown_top = set(policy) - ALLOWED_TOP_KEYS
+    if unknown_top:
+        raise CompareError(f"policy has unknown top-level keys: {sorted(unknown_top)}")
+    for key in ("volatile_json_paths", "volatile_text_patterns", "volatile_property_keys"):
+        if key in policy and not _str_list(policy[key]):
+            raise CompareError(f"policy {key!r} must be a list of strings")
+    for pat in policy.get("volatile_text_patterns", []):
+        try:
+            re.compile(pat)
+        except re.error as exc:
+            raise CompareError(f"policy volatile_text_patterns invalid regex {pat!r}: {exc}") from exc
+    adm = policy.get("provenance_admission")
+    if adm is not None:
+        if not isinstance(adm, dict) or set(adm) - ALLOWED_ADMISSION_KEYS:
+            raise CompareError(f"policy provenance_admission malformed or has unknown keys: {adm!r}")
+        if not isinstance(adm.get("file_pattern"), str) or not adm["file_pattern"] \
+                or not isinstance(adm.get("revision_column"), str) or not adm["revision_column"]:
+            raise CompareError("policy provenance_admission requires file_pattern and revision_column")
+        for key in ("legacy_fingerprint_column", "sidecar_pattern"):
+            if key in adm and (not isinstance(adm[key], str) or not adm[key]):
+                raise CompareError(f"policy provenance_admission {key!r} must be a non-empty string")
+        required = adm.get("sidecar_required_sides", [])
+        if not _str_list(required) or any(s not in ("reference", "candidate") for s in required) \
+                or len(set(required)) != len(required):
+            raise CompareError("policy provenance_admission sidecar_required_sides must be unique reference/candidate names")
+    if not isinstance(policy["files"], list):
+        raise CompareError("policy 'files' must be a list")
     for rule in policy["files"]:
-        if "pattern" not in rule or "type" not in rule:
+        if not isinstance(rule, dict) or "pattern" not in rule or "type" not in rule:
             raise CompareError(f"policy rule missing pattern/type: {rule}")
+        unknown = set(rule) - ALLOWED_RULE_KEYS
+        if unknown:
+            raise CompareError(f"policy rule for {rule.get('pattern')!r} has unknown keys: {sorted(unknown)}")
+        if not isinstance(rule["pattern"], str) or not rule["pattern"]:
+            raise CompareError(f"policy rule pattern must be a non-empty string: {rule!r}")
+        if rule["type"] not in SUPPORTED_TYPES:
+            raise CompareError(f"policy rule for {rule['pattern']!r} has unsupported type {rule['type']!r}")
+        if "inner" in rule and rule["inner"] not in SUPPORTED_TYPES:
+            raise CompareError(f"policy rule for {rule['pattern']!r} has unsupported inner type {rule['inner']!r}")
+        for key in ("volatile_columns", "volatile_sentinels", "optional_property_keys", "provenance_columns"):
+            if key in rule and not _str_list(rule[key]):
+                raise CompareError(f"policy rule for {rule['pattern']!r}: {key!r} must be a list of strings")
+        for key in ("header", "volatile_columns_if_present", "row_count_volatile", "optional"):
+            if key in rule and not isinstance(rule[key], bool):
+                raise CompareError(f"policy rule for {rule['pattern']!r}: {key!r} must be a boolean")
+        if "columns" in rule and (not _str_list(rule["columns"]) or not rule["columns"]
+                                  or len(set(rule["columns"])) != len(rule["columns"])):
+            raise CompareError(f"policy rule for {rule['pattern']!r}: 'columns' must be unique non-empty strings")
+        if rule.get("header") is False and "columns" not in rule:
+            raise CompareError(f"policy rule for {rule['pattern']!r}: headerless CSV requires declared 'columns'")
+        joiner = rule.get("join_middle_column")
+        if joiner is not None:
+            if not isinstance(joiner, dict) or set(joiner) - ALLOWED_JOIN_KEYS \
+                    or not isinstance(joiner.get("column"), str) or not joiner["column"] \
+                    or not isinstance(joiner.get("trailing_columns", 1), int) \
+                    or isinstance(joiner.get("trailing_columns", 1), bool) or joiner.get("trailing_columns", 1) < 0:
+                raise CompareError(f"policy rule for {rule['pattern']!r}: join_middle_column malformed")
+        filt = rule.get("volatile_row_filter")
+        if filt is not None:
+            if not isinstance(filt, dict) or set(filt) - ALLOWED_FILTER_KEYS:
+                raise CompareError(f"policy rule for {rule['pattern']!r}: volatile_row_filter malformed/unknown keys")
+            if filt.get("mode") is not None and filt["mode"] != "all":
+                raise CompareError(f"policy rule for {rule['pattern']!r}: volatile_row_filter mode must be 'all'")
+            has_selector = any(k in filt for k in ("values", "value_suffix", "value_prefix"))
+            if filt.get("mode") != "all" and not has_selector:
+                raise CompareError(
+                    f"policy rule for {rule['pattern']!r}: volatile_row_filter needs values/value_suffix/value_prefix or mode=all")
+            if filt.get("mode") != "all":
+                col = filt.get("column")
+                cols_ok = (isinstance(col, str) and col) or (_str_list(col) and col and all(col))
+                if not cols_ok:
+                    raise CompareError(f"policy rule for {rule['pattern']!r}: volatile_row_filter requires a column selector")
+            if "values" in filt and (not _str_list(filt["values"]) or not filt["values"]):
+                raise CompareError(f"policy rule for {rule['pattern']!r}: volatile_row_filter values must be non-empty strings")
+            if "value_suffix" in filt:
+                suffixes = filt["value_suffix"] if isinstance(filt["value_suffix"], list) else [filt["value_suffix"]]
+                if not suffixes or not all(isinstance(s, str) and s for s in suffixes):
+                    raise CompareError(f"policy rule for {rule['pattern']!r}: volatile_row_filter value_suffix must be non-empty")
+            if "value_prefix" in filt and (not isinstance(filt["value_prefix"], str) or not filt["value_prefix"]):
+                raise CompareError(f"policy rule for {rule['pattern']!r}: volatile_row_filter value_prefix must be non-empty")
+    declared_volatile = set(policy.get("volatile_json_paths", [])) | set(policy.get("volatile_property_keys", []))
     return declared_volatile
 
 
-def compare_trees(ref_root: Path, cand_root: Path, policy):
+def compare_trees(ref_root: Path, cand_root: Path, policy, expected=None):
     validate_policy(policy)
+    expected = expected or {}
+    adm = policy.get("provenance_admission")
+    if adm:
+        for side in ("reference", "candidate"):
+            want = expected.get(f"{side}_revision")
+            if not want or not HEX40_RE.match(want):
+                raise AdmissionError(
+                    f"provenance admission requires a valid expected {side} revision on the CLI")
     ref_inv = inventory(ref_root)
     cand_inv = inventory(cand_root)
     if not ref_inv and not cand_inv:
         raise CompareError("both input trees are empty")
+    sidecar_pattern = adm.get("sidecar_pattern") if adm else None
+    # Required-sidecar enforcement happens at the checkpoint file itself (below), so
+    # mini fixtures for other artifact kinds report their own malformation first.
     diffs = []
+    optional_absent = []
     ref_only = sorted(set(ref_inv) - set(cand_inv))
     cand_only = sorted(set(cand_inv) - set(ref_inv))
-    # Optional files: only allowed when both trees lack them or the rule declares optional with same condition;
-    # a file present on one side only is a mismatch regardless.
+    # A rule may declare "optional": true for a versioned evidence-only file that a
+    # legacy side legitimately does not emit. Absence on one side is then classified,
+    # not silently ignored: it is recorded in optional_absent and, when present, the
+    # file is still fully validated. Ordinary scientific files remain mandatory.
     for rel in ref_only:
-        diffs.append(f"{rel}: missing in candidate")
+        rule = match_rule(rel, policy["files"])
+        if rule is not None and rule.get("optional"):
+            optional_absent.append(f"{rel}: present only in reference (declared optional)")
+        else:
+            diffs.append(f"{rel}: missing in candidate")
     for rel in cand_only:
-        diffs.append(f"{rel}: unexpected in candidate")
+        rule = match_rule(rel, policy["files"])
+        if rule is not None and rule.get("optional"):
+            optional_absent.append(f"{rel}: present only in candidate (declared optional)")
+        else:
+            diffs.append(f"{rel}: unexpected in candidate")
+    sidecars_validated = []
     for rel in sorted(set(ref_inv) & set(cand_inv)):
         rule = match_rule(rel, policy["files"])
         if rule is None:
@@ -554,12 +844,49 @@ def compare_trees(ref_root: Path, cand_root: Path, policy):
         ref_data = (ref_root / rel).read_bytes()
         cand_data = (cand_root / rel).read_bytes()
         try:
+            if adm and pattern_matches(rel, adm["file_pattern"]):
+                validate_checkpoint_provenance(ref_data, cand_data, adm, expected, rel)
+                if sidecar_pattern:
+                    for side in adm.get("sidecar_required_sides", []):
+                        inv = ref_inv if side == "reference" else cand_inv
+                        if not any(pattern_matches(r, sidecar_pattern) for r in inv):
+                            raise AdmissionError(
+                                f"{rel}: {side} tree lacks required source-identity sidecar "
+                                f"matching {sidecar_pattern!r}")
+            if adm and sidecar_pattern and pattern_matches(rel, sidecar_pattern):
+                validate_sidecar(ref_data, "reference", expected, rel)
+                validate_sidecar(cand_data, "candidate", expected, rel)
+                sidecars_validated.append(rel)
+                continue  # evidence-only identity: admitted per side, not scientific equality
             compare_by_type(rel, ref_data, cand_data, rule, diffs, policy)
+        except AdmissionError:
+            raise
         except CompareError as exc:
             diffs.append(f"{rel}: {exc}")
         except UnicodeDecodeError as exc:
             diffs.append(f"{rel}: undecodable text: {exc}")
-    return {"reference_files": ref_inv, "candidate_files": cand_inv, "differences": diffs}
+    # Optional sidecars present on one side only still require admission for that side.
+    if adm and sidecar_pattern:
+        for rel in sorted(set(ref_inv) ^ set(cand_inv)):
+            if pattern_matches(rel, sidecar_pattern):
+                if rel in ref_inv:
+                    validate_sidecar((ref_root / rel).read_bytes(), "reference", expected, rel)
+                if rel in cand_inv:
+                    validate_sidecar((cand_root / rel).read_bytes(), "candidate", expected, rel)
+                sidecars_validated.append(rel)
+    result = {"reference_files": ref_inv, "candidate_files": cand_inv, "differences": diffs,
+              "optional_absent": optional_absent, "sidecars_validated": sorted(set(sidecars_validated))}
+    if adm:
+        result["provenance_admission"] = {
+            "status": "PASS",
+            "reference_revision": expected.get("reference_revision"),
+            "candidate_revision": expected.get("candidate_revision"),
+            "reference_tree": expected.get("reference_tree"),
+            "candidate_tree": expected.get("candidate_tree"),
+            "reference_source_manifest_sha256": expected.get("reference_source_manifest_sha256"),
+            "candidate_source_manifest_sha256": expected.get("candidate_source_manifest_sha256"),
+        }
+    return result
 
 
 def main(argv=None):
@@ -568,12 +895,33 @@ def main(argv=None):
     parser.add_argument("--candidate", required=True)
     parser.add_argument("--policy", required=True)
     parser.add_argument("--out")
+    parser.add_argument("--expected-reference-revision")
+    parser.add_argument("--expected-candidate-revision")
+    parser.add_argument("--expected-reference-tree")
+    parser.add_argument("--expected-candidate-tree")
+    parser.add_argument("--expected-reference-source-manifest-sha256")
+    parser.add_argument("--expected-candidate-source-manifest-sha256")
     args = parser.parse_args(argv)
+    expected = {
+        "reference_revision": args.expected_reference_revision,
+        "candidate_revision": args.expected_candidate_revision,
+        "reference_tree": args.expected_reference_tree,
+        "candidate_tree": args.expected_candidate_tree,
+        "reference_source_manifest_sha256": args.expected_reference_source_manifest_sha256,
+        "candidate_source_manifest_sha256": args.expected_candidate_source_manifest_sha256,
+    }
     try:
-        policy = json.loads(Path(args.policy).read_text(encoding="utf-8"))
-        result = compare_trees(Path(args.reference), Path(args.candidate), policy)
-    except (CompareError, OSError, json.JSONDecodeError) as exc:
+        policy_bytes = Path(args.policy).read_bytes()
+        policy = json.loads(policy_bytes.decode("utf-8"), object_pairs_hook=reject_duplicate_keys)
+        result = compare_trees(Path(args.reference), Path(args.candidate), policy, expected)
+        result["policy_sha256"] = sha256(policy_bytes)
+    except (CompareError, OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
+        if args.out:
+            try:
+                Path(args.out).unlink(missing_ok=True)  # never leave a stale receipt after failure
+            except OSError:
+                pass
         return 2
     result["equivalent"] = not result["differences"]
     if args.out:

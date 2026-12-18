@@ -10,5 +10,6 @@ internal object ReplayDriver {
             ReplaySeedRun(seed, transferIds, provenance, artifacts).run()
         }
         artifacts.publish()
+        java.io.File(options.out, "replay-source-identity.json").writeText(provenance.sidecarJson())
     }
 }

@@ -9,7 +9,12 @@ import com.dungeonMaster.geography.RegionalLakeGraphEdge
 import com.dungeonMaster.geography.RegionalLakeShorelineGeometry
 import com.dungeonMaster.geography.RegionalTerrainConfig
 import com.dungeonMaster.geography.RegionalTerrainResult
+import com.dungeonMaster.geography.EffectiveHydrologyGraphV1
+import com.dungeonMaster.geography.RegionOwnership
+import com.dungeonMaster.geography.RegionalPartitionResult
 import com.dungeonMaster.generation.HydrologyConfig
+import com.dungeonMaster.generation.WorldModelGenerator
+import com.dungeonMaster.generation.WorldSeed
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
@@ -106,6 +111,77 @@ class ReplayDecompositionCharacterizationTest {
         assertEquals("5111000fa52ebd90666c8026dfefc2cad5bfd2265c9d0ae4f773f0a180197dd1",
             TerrainHierarchyPhase3A2bReplay.regionalStateFingerprint(
                 baseline, 42L, HydrologyConfig(), RegionalTerrainConfig()).sha256)
+    }
+
+    @Test fun `canonical manifest digest is order independent and matches the python framing`() {
+        val entries = mapOf("b.kt" to ByteArray(0), "a.kt" to "hello".toByteArray())
+        val digest = ReplayProvenance.canonicalManifestDigest(ReplayProvenance.manifestEntries(entries))
+        assertEquals("6ebc5767294aec92efb0ba556b0c24851c002581fac5d3a1c28cbe51a97deaef", digest)
+        val reversed = mapOf("a.kt" to "hello".toByteArray(), "b.kt" to ByteArray(0))
+        assertEquals(digest, ReplayProvenance.canonicalManifestDigest(ReplayProvenance.manifestEntries(reversed)))
+    }
+
+    @Test fun `canonical manifest changes when a replay collaborator changes`() {
+        val before = mapOf(
+            "core/src/research/kotlin/com/dungeonMaster/terrainresearch/ReplayDriver.kt" to "v1".toByteArray(),
+            "core/src/research/kotlin/com/dungeonMaster/terrainresearch/ReplayHashes.kt" to "h".toByteArray()
+        )
+        val after = before + ("core/src/research/kotlin/com/dungeonMaster/terrainresearch/ReplayDriver.kt" to "v2".toByteArray())
+        assertFalse(
+            ReplayProvenance.canonicalManifestDigest(ReplayProvenance.manifestEntries(before)) ==
+                ReplayProvenance.canonicalManifestDigest(ReplayProvenance.manifestEntries(after)))
+    }
+
+    @Test fun `legacy fingerprint ignores replay collaborators but tracks its fixed paths`() {
+        val base = ReplayProvenance.LEGACY_PATHS.associateWith { "content".toByteArray() }
+        val collaboratorMutated = base + ("ReplayDriver.kt" to "mutated".toByteArray())
+        assertEquals(
+            ReplayProvenance.legacyFingerprint(base),
+            ReplayProvenance.legacyFingerprint(collaboratorMutated))
+        val legacyMutated = base + (ReplayProvenance.LEGACY_PATHS.last() to "changed".toByteArray())
+        assertFalse(
+            ReplayProvenance.legacyFingerprint(base) ==
+                ReplayProvenance.legacyFingerprint(legacyMutated))
+    }
+
+    @Test fun `missing transfer branch emits only the documented diagnostic rows`() {
+        val dir = Files.createTempDirectory("replay-missing").toFile()
+        val world = WorldModelGenerator(3).generate(WorldSeed(24301L), HydrologyConfig())
+        val partition = RegionalPartitionResult(
+            seed = 24301L,
+            ownership = RegionOwnership(3, List(9) { RegionId(0, 0) }, emptyList()),
+            physicalTransfers = emptyList(), lakeTransfers = emptyList(), ledgers = emptyList(),
+            lakeRegionResidualsM3 = emptyMap(), partitionMillis = 0.0, canonicalHash = "fixture")
+        val context = ReplaySeedContext(
+            seed = 24301L, world = world, hydrologyConfig = HydrologyConfig(),
+            graph = EffectiveHydrologyGraphV1(emptyList(), emptyList(), emptyList(), emptyList(), emptySet()),
+            partition = partition, inventory = emptyList())
+        val provenance = ReplayProvenance(
+            sourceRevision = "0".repeat(40), dirtyWorktreeFingerprint = "a".repeat(64),
+            sourceTreeId = "1".repeat(40), sourceIdentityStatus = ReplayProvenance.STATUS_NOT_VERIFIED,
+            worktreeStatusSha256 = "e".repeat(64), sourceFiles = emptyList(),
+            sourceManifestSha256 = ReplayProvenance.canonicalManifestDigest(emptyList()))
+        val artifacts = ReplayArtifacts(dir, gzipLargeCsv = false)
+        ReplayTransferRun(context, null, "raster:1:2", provenance, artifacts).run()
+        // A subsequent case still runs: the missing branch does not stop the driver loop.
+        ReplayTransferRun(context, null, "raster:3:4", provenance, artifacts).run()
+        assertEquals(3, artifacts.rows.size)
+        assertTrue(artifacts.rows[1].startsWith("\"24301\",\"raster:1:2\""))
+        assertTrue(artifacts.rows[1].contains("\"MISSING_TRANSFER\""))
+        assertTrue(artifacts.rows[1].contains("\"UNSUPPORTED\""))
+        assertTrue(artifacts.rows[1].contains("transfer absent from authoritative partition"))
+        assertEquals(3, artifacts.failureRows.size)
+        assertTrue(artifacts.failureRows[1].contains("\"transfer_presence\""))
+        assertTrue(artifacts.failureRows[1].contains("\"UNSUPPORTED\""))
+        // No generation/measurement side effects: no checkpoint, spillway or ledger rows.
+        assertEquals(1, artifacts.checkpointRows.size)
+        assertEquals(1, artifacts.spillwayRows.size)
+        assertEquals(1, artifacts.dependencyMetricRows.size)
+        artifacts.shorelineSegmentRows.close(); artifacts.terrainStitchedSegmentRows.close()
+        artifacts.terrainShorelineRows.close(); artifacts.shorelineCoverageRows.close()
+        artifacts.shorelinePolygonRows.close(); artifacts.lakeConditioningRows.close()
+        artifacts.bathymetryRows.close(); artifacts.displacementRows.close()
+        artifacts.reconciliationRows.close()
     }
 
     private fun hashFixture(): RegionalTerrainResult {
