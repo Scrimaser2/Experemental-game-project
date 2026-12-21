@@ -1,10 +1,29 @@
 {
   "provenance_admission": {
+    "version": 1,
+    "mode": "qualifying",
     "file_pattern": "**/qualification-checkpoints.csv",
     "revision_column": "source_revision",
     "legacy_fingerprint_column": "dirty_worktree_fingerprint",
+    "transfer_column": "transfer_id",
+    "corpus_pattern": "**/transit-replay.csv",
+    "corpus_transfer_column": "transfer_id",
     "sidecar_pattern": "**/replay-source-identity.json",
-    "sidecar_required_sides": ["candidate"]
+    "sidecar_required_sides": ["candidate"],
+    "source_scope": "git-tracked-all-v1"
+  },
+  "legacy_row_adapter": {
+    "version": 1,
+    "file_pattern": "**/regional-routing-context.csv",
+    "row_kind_column": "record_type",
+    "row_kinds": ["LAKE_SOURCE_PARENT"],
+    "insert_empty_before_column": "annual_volume_m3_y",
+    "expected_width": 23,
+    "eligible_revisions": {
+      "reference": ["c948725a517ba3476d31c5811de8da7b3aa8bfa8"],
+      "candidate": []
+    },
+    "diagnostic": false
   },
   "files": [
     {
@@ -29,8 +48,7 @@
     },
     {
       "pattern": "**/regional-routing-context.csv",
-      "type": "csv",
-      "legacy_insert_empty_before_column": "annual_volume_m3_y"
+      "type": "csv"
     },
     {
       "pattern": "**/*.csv.gz",

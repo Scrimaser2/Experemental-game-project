@@ -5,6 +5,19 @@ import java.nio.file.Files
 import java.security.MessageDigest
 
 /**
+ * One Git command result: a failure is never confused with empty successful output.
+ */
+internal sealed interface ReplayGitResult {
+    data class Success(val stdout: String) : ReplayGitResult
+    data class Failure(val command: String) : ReplayGitResult
+}
+
+/** Narrow seam over Git invocation so capture failure semantics are testable without a real repository. */
+internal fun interface ReplayGit {
+    fun run(directory: File?, args: List<String>): ReplayGitResult
+}
+
+/**
  * Source identity recorded by a replay run.
  *
  * Two layers are kept deliberately separate. The legacy fields ([sourceRevision] and
@@ -72,43 +85,114 @@ internal class ReplayProvenance(
             "core/src/main/kotlin/com/dungeonMaster/terrainresearch/IndependentLakeWaterBalance.kt"
         )
 
-        fun capture(): ReplayProvenance {
-            val root = git(null, "rev-parse", "--show-toplevel")?.trim()?.let(::File)
-            val revision = root?.let { git(it, "rev-parse", "HEAD")?.trim() } ?: UNKNOWN
-            val tree = root?.let { git(it, "rev-parse", "HEAD^{tree}")?.trim() } ?: UNKNOWN
-            val status = root?.let { git(it, "status", "--porcelain=v1", "--untracked-files=all") } ?: ""
-            val tracked = root?.let { git(it, "ls-files", "-z", "--full-name") }
-                ?.split('\u0000')?.filter { it.isNotEmpty() } ?: emptyList()
-            val files = mutableListOf<SourceFile>()
-            var complete = root != null
-            for (path in tracked.sorted()) {
-                val sizes = trackedFile(root!!, path)
-                if (sizes == null) complete = false else files += sizes
-            }
+        fun capture(): ReplayProvenance = capture(SystemReplayGit, ::readTrackedFile)
+
+        /** A tracked source must be a readable regular file; symlinks are not followed. */
+        internal fun readTrackedFile(file: File): ByteArray? =
+            if (!file.isFile || Files.isSymbolicLink(file.toPath())) null else file.readBytes()
+
+        /**
+         * Actual capture logic with an explicit Git/file seam. Every command result is
+         * typed: a failed or malformed `rev-parse`, `status` or `ls-files` yields
+         * [STATUS_NOT_VERIFIED], never a clean identity. An empty tracked inventory is
+         * not a valid source scope either.
+         */
+        internal fun capture(git: ReplayGit, readFile: (File) -> ByteArray?): ReplayProvenance {
+            val snapshot = gitSnapshot(git)
+            val (files, filesComplete) = readTrackedFiles(snapshot.root, snapshot.tracked, readFile)
+            val complete = filesComplete && snapshot.revision != null &&
+                snapshot.tree != null && snapshot.status != null
             val identityStatus = when {
                 !complete -> STATUS_NOT_VERIFIED
-                status.isEmpty() -> STATUS_CLEAN_VERIFIED
+                snapshot.status.isNullOrEmpty() -> STATUS_CLEAN_VERIFIED
                 else -> STATUS_DIRTY
             }
             val legacyContents = LEGACY_PATHS.associateWith { path ->
                 File(path).takeIf { it.isFile }?.readBytes()
             }
+            val statusForDigest = snapshot.status ?: GIT_STATUS_UNAVAILABLE
             return ReplayProvenance(
-                sourceRevision = revision,
+                sourceRevision = snapshot.revision ?: UNKNOWN,
                 dirtyWorktreeFingerprint = legacyFingerprint(legacyContents),
-                sourceTreeId = tree,
+                sourceTreeId = snapshot.tree ?: UNKNOWN,
                 sourceIdentityStatus = identityStatus,
-                worktreeStatusSha256 = sha256Hex(status.toByteArray(Charsets.UTF_8)),
+                worktreeStatusSha256 = sha256Hex(statusForDigest.toByteArray(Charsets.UTF_8)),
                 sourceFiles = files,
                 sourceManifestSha256 = canonicalManifestDigest(files)
             )
         }
 
-        private fun trackedFile(root: File, path: String): SourceFile? {
-            val file = File(root, path)
-            if (!file.isFile || Files.isSymbolicLink(file.toPath())) return null
-            val bytes = file.readBytes()
-            return SourceFile(path, bytes.size.toLong(), sha256Hex(bytes))
+        private data class GitSnapshot(
+            val root: File?,
+            val revision: String?,
+            val tree: String?,
+            val status: String?,
+            val tracked: List<String>?
+        )
+
+        /** Runs each Git command once; failures stay null and are never folded into empty output. */
+        private fun gitSnapshot(git: ReplayGit): GitSnapshot {
+            val root = gitText(git, null, "rev-parse", "--show-toplevel")
+                ?.trim()?.takeIf { it.isNotEmpty() }?.let(::File)
+            val revision = root?.let { gitText(git, it, "rev-parse", "HEAD")?.trim() }
+                ?.takeIf { HEX40.matches(it) }
+            val tree = root?.let { gitText(git, it, "rev-parse", "HEAD^{tree}")?.trim() }
+                ?.takeIf { HEX40.matches(it) }
+            val status = root?.let {
+                gitText(git, it, "status", "--porcelain=v1", "--untracked-files=all")
+            }
+            val tracked = root?.let { gitText(git, it, "ls-files", "-z", "--full-name") }
+                ?.split('\u0000')?.filter { it.isNotEmpty() }
+            return GitSnapshot(root, revision, tree, status, tracked)
+        }
+
+        private fun readTrackedFiles(
+            root: File?,
+            tracked: List<String>?,
+            readFile: (File) -> ByteArray?
+        ): Pair<List<SourceFile>, Boolean> {
+            var complete = root != null && !tracked.isNullOrEmpty()
+            val files = mutableListOf<SourceFile>()
+            for (path in tracked.orEmpty().sortedWith(UTF8_PATH_ORDER)) {
+                val bytes = readFile(File(root!!, path))
+                if (bytes == null) complete = false else files += SourceFile(path, bytes.size.toLong(), sha256Hex(bytes))
+            }
+            return files to complete
+        }
+
+        /** Successful stdout or null for a failed command; empty successful output stays "". */
+        private fun gitText(git: ReplayGit, directory: File?, vararg args: String): String? =
+            (git.run(directory, args.toList()) as? ReplayGitResult.Success)?.stdout
+
+        internal object SystemReplayGit : ReplayGit {
+            override fun run(directory: File?, args: List<String>): ReplayGitResult = runCatching {
+                val builder = ProcessBuilder(listOf("git") + args)
+                if (directory != null) builder.directory(directory)
+                val process = builder.start()
+                val output = process.inputStream.readBytes()
+                if (process.waitFor() == 0) {
+                    ReplayGitResult.Success(String(output, Charsets.UTF_8))
+                } else {
+                    ReplayGitResult.Failure("git ${args.joinToString(" ")}")
+                }
+            }.getOrElse { ReplayGitResult.Failure("git ${args.joinToString(" ")}") }
+        }
+
+        private val HEX40 = Regex("^[0-9a-f]{40}$")
+        private const val GIT_STATUS_UNAVAILABLE = "GIT_STATUS_UNAVAILABLE"
+
+        /** Canonical path order: unsigned UTF-8 bytes, matching the Python verifier. */
+        internal val UTF8_PATH_ORDER: Comparator<String> = Comparator { a, b ->
+            val ab = a.toByteArray(Charsets.UTF_8)
+            val bb = b.toByteArray(Charsets.UTF_8)
+            val common = minOf(ab.size, bb.size)
+            var index = 0
+            while (index < common) {
+                val cmp = (ab[index].toInt() and 0xFF).compareTo(bb[index].toInt() and 0xFF)
+                if (cmp != 0) return@Comparator cmp
+                index++
+            }
+            ab.size.compareTo(bb.size)
         }
 
         /** Historical algorithm, unchanged: fixed paths in order, content when present. */
@@ -122,7 +206,7 @@ internal class ReplayProvenance(
         }
 
         internal fun manifestEntries(contentsByPath: Map<String, ByteArray>): List<SourceFile> =
-            contentsByPath.entries.sortedBy { it.key }.map { (path, bytes) ->
+            contentsByPath.entries.sortedWith(compareBy(UTF8_PATH_ORDER) { it.key }).map { (path, bytes) ->
                 SourceFile(path, bytes.size.toLong(), sha256Hex(bytes))
             }
 
@@ -134,7 +218,7 @@ internal class ReplayProvenance(
          */
         internal fun canonicalManifestDigest(files: List<SourceFile>): String {
             val digest = MessageDigest.getInstance("SHA-256")
-            files.sortedBy { it.path }.forEach { file ->
+            files.sortedWith(compareBy(UTF8_PATH_ORDER) { it.path }).forEach { file ->
                 digest.update(file.path.toByteArray(Charsets.UTF_8))
                 digest.update(byteArrayOf(0))
                 digest.update(file.size.toString().toByteArray(Charsets.UTF_8))
@@ -154,13 +238,5 @@ internal class ReplayProvenance(
         private fun jsonEscape(value: String): String = value
             .replace("\\", "\\\\").replace("\"", "\\\"")
             .replace("\n", "\\n").replace("\r", "\\r")
-
-        private fun git(directory: File?, vararg args: String): String? = runCatching {
-            val builder = ProcessBuilder(listOf("git") + args.toList())
-            if (directory != null) builder.directory(directory)
-            val process = builder.start()
-            val output = process.inputStream.readBytes()
-            if (process.waitFor() == 0) String(output, Charsets.UTF_8) else null
-        }.getOrNull()
     }
 }

@@ -4,6 +4,7 @@
 Run: python3 -m unittest discover -s tools/research/tests -v
 """
 import gzip
+import hashlib
 import io
 import json
 import struct
@@ -71,7 +72,7 @@ CHECKPOINT_H = "schema_version,source_revision,dirty_worktree_fingerprint,input_
 
 
 def canonical_digest(files):
-    digest = __import__("hashlib").sha256()
+    digest = hashlib.sha256()
     for entry in sorted(files, key=lambda e: e["path"].encode("utf-8")):
         digest.update(entry["path"].encode("utf-8"))
         digest.update(b"\x00")
@@ -82,13 +83,16 @@ def canonical_digest(files):
     return digest.hexdigest()
 
 
-def sidecar_json(commit, tree, clean=True, files=None, manifest=None):
+def sidecar_json(commit, tree, clean=True, files=None, manifest=None, legacy=LEGACY_FP,
+                 scope="git-tracked-all-v1", status_sha=None, schema_version=2):
     files = files if files is not None else [{"path": "core/ReplayDriver.kt", "size": 3, "sha256": "b" * 64}]
     obj = {
-        "schema": "replay-source-identity-v2", "schema_version": 2, "commit": commit, "tree": tree,
+        "schema": "replay-source-identity-v2", "schema_version": schema_version, "commit": commit, "tree": tree,
         "clean": clean, "source_identity_status": "CLEAN_VERIFIED" if clean else "DIRTY",
-        "source_scope": "git-tracked-all-v1", "source_manifest_sha256": manifest or canonical_digest(files),
-        "file_count": len(files), "files": files, "legacy_dirty_worktree_fingerprint": LEGACY_FP,
+        "source_scope": scope, "source_manifest_sha256": manifest or canonical_digest(files),
+        "file_count": len(files),
+        "worktree_status_sha256": status_sha if status_sha is not None else hashlib.sha256(b"").hexdigest(),
+        "legacy_dirty_worktree_fingerprint": legacy, "files": files,
     }
     return json.dumps(obj, sort_keys=True) + "\n"
 
@@ -98,19 +102,23 @@ def replay_policy():
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def expected_args(ref=REF_REV, cand=CAND_REV, ref_tree="1" * 40, cand_tree="2" * 40,
-                  ref_manifest=None, cand_manifest=None):
+REF_TREE = "1" * 40
+CAND_TREE = "2" * 40
+REF_MANIFEST = "9" * 64
+
+
+def expected_args(ref=REF_REV, cand=CAND_REV, ref_tree=REF_TREE, cand_tree=CAND_TREE,
+                  ref_manifest=REF_MANIFEST, cand_manifest=None, extra=()):
     args = ["--expected-reference-revision", ref, "--expected-candidate-revision", cand,
-            "--expected-reference-tree", ref_tree, "--expected-candidate-tree", cand_tree]
-    if ref_manifest:
-        args += ["--expected-reference-source-manifest-sha256", ref_manifest]
-    if cand_manifest:
+            "--expected-reference-tree", ref_tree, "--expected-candidate-tree", cand_tree,
+            "--expected-reference-source-manifest-sha256", ref_manifest]
+    if cand_manifest is not None:
         args += ["--expected-candidate-source-manifest-sha256", cand_manifest]
-    return args
+    return args + list(extra)
 
 
 class ComparatorControls(unittest.TestCase):
-    def run_compare(self, ref_files, cand_files, policy=None, extra=()):
+    def run_compare(self, ref_files, cand_files, policy=None, extra=(), out_receipt=False):
         tmp = Path(tempfile.mkdtemp(prefix="cmp-test-"))
         for side, files in (("ref", ref_files), ("cand", cand_files)):
             root = tmp / side
@@ -124,10 +132,15 @@ class ComparatorControls(unittest.TestCase):
                     target.write_text(content, encoding="utf-8")
         policy_path = tmp / "policy.json"
         policy_path.write_text(json.dumps(policy or POLICY), encoding="utf-8")
+        receipt = tmp / "receipt.json"
         proc = subprocess.run(
             [sys.executable, str(COMPARATOR), "--reference", str(tmp / "ref"),
-             "--candidate", str(tmp / "cand"), "--policy", str(policy_path), *extra],
+             "--candidate", str(tmp / "cand"), "--policy", str(policy_path),
+             "--out", str(receipt), *extra],
             capture_output=True, text=True)
+        rec = json.loads(receipt.read_text()) if receipt.exists() else None
+        if out_receipt:
+            return proc.returncode, proc.stdout + proc.stderr, rec
         return proc.returncode, proc.stdout + proc.stderr
 
     def mutated(self, files, rel, content):
@@ -266,44 +279,58 @@ class ComparatorControls(unittest.TestCase):
 
     # --- AUD-542-02 probes (C-AUD-01..08) and provenance admission (CMP17+) ---
 
-    def valid_replay_trees(self):
+    def valid_replay_trees(self, legacy=LEGACY_FP):
         cand_files = [{"path": "core/ReplayDriver.kt", "size": 3, "sha256": "b" * 64}]
-        ref = {"qualification-checkpoints.csv": CHECKPOINT_H + f"1,{REF_REV},{LEGACY_FP},inputfp\n"}
-        cand = {"qualification-checkpoints.csv": CHECKPOINT_H + f"1,{CAND_REV},{LEGACY_FP},inputfp\n",
-                "replay-source-identity.json": sidecar_json(CAND_REV, "2" * 40, files=cand_files)}
+        ref = {"qualification-checkpoints.csv": CHECKPOINT_H + f"1,{REF_REV},{legacy},inputfp\n"}
+        cand = {"qualification-checkpoints.csv": CHECKPOINT_H + f"1,{CAND_REV},{legacy},inputfp\n",
+                "replay-source-identity.json": sidecar_json(
+                    CAND_REV, CAND_TREE, files=cand_files, legacy=legacy)}
         return ref, cand, canonical_digest(cand_files)
 
     def test_cmp17_positive_distinct_provenance_accepted(self):
         ref, cand, cand_manifest = self.valid_replay_trees()
-        code, out = self.run_compare(ref, cand, policy=replay_policy(),
-                                     extra=expected_args(cand_manifest=cand_manifest))
+        code, out, rec = self.run_compare(ref, cand, policy=replay_policy(),
+                                          extra=expected_args(cand_manifest=cand_manifest),
+                                          out_receipt=True)
         self.assertEqual(code, 0, out)
+        self.assertEqual(rec["qualification_status"], "QUALIFIED")
+        self.assertEqual(rec["provenance_admission"]["status"], "PASS")
+        self.assertEqual(rec["provenance_admission"]["sides"]["reference"]["legacy_fingerprint_status"],
+                         "FORMAT_ONLY")
+        self.assertEqual(rec["provenance_admission"]["sides"]["candidate"]["legacy_fingerprint_status"],
+                         "MATCHED_SIDECAR")
 
     def test_cmp18_aud_probes_rejected_with_reason(self):
         # C-AUD-01/02/03 toys under the replay policy: invalid digest / forged / unknown.
         ref, cand, man = self.valid_replay_trees()
         toy_ref = {"qualification-checkpoints.csv": CHECKPOINT_H + f"1,{REF_REV},abc,def\n"}
-        code, out = self.run_compare(toy_ref, cand, policy=replay_policy(), extra=expected_args(cand_manifest=man))
-        self.assertEqual(code, 2, out); self.assertIn("not a SHA-256", out)
+        code, out = self.run_compare(toy_ref, cand, policy=replay_policy(),
+                                     extra=expected_args(cand_manifest=man))
+        self.assertEqual(code, 2, out); self.assertIn("SHA-256", out)
         forged = {"qualification-checkpoints.csv": CHECKPOINT_H + f"1,FORGED,{LEGACY_FP},inputfp\n"}
-        code, out = self.run_compare(forged, forged, policy=replay_policy(), extra=expected_args())
+        code, out = self.run_compare(forged, forged, policy=replay_policy(),
+                                     extra=expected_args(ref_manifest="9" * 64, cand_manifest="9" * 64))
         self.assertEqual(code, 2, out); self.assertIn("!= expected", out)
         unknown = {"qualification-checkpoints.csv": CHECKPOINT_H + f"1,UNKNOWN_REVISION,{LEGACY_FP},inputfp\n"}
-        code, out = self.run_compare(unknown, unknown, policy=replay_policy(), extra=expected_args())
+        code, out = self.run_compare(unknown, unknown, policy=replay_policy(),
+                                     extra=expected_args(ref_manifest="9" * 64, cand_manifest="9" * 64))
         self.assertEqual(code, 2, out); self.assertIn("!= expected", out)
-        # C-AUD-04 malformed width identical on both sides.
+        # C-AUD-04 malformed width identical on both sides (generic csv policy: shape validation).
+        generic_csv = {"files": [{"pattern": "**/*.csv", "type": "csv"}]}
         bad_width = {"transit-replay.csv": "seed,region,status\n1,0\n"}
-        code, out = self.run_compare(bad_width, bad_width, policy=replay_policy(), extra=expected_args())
+        code, out = self.run_compare(bad_width, bad_width, policy=generic_csv)
         self.assertNotEqual(code, 0, out); self.assertIn("fields", out)
         # C-AUD-05 malformed typed telemetry identical on both sides.
         fake = "stage,elapsed_ms,heap_used_bytes\na,FAKE,0\n"
+        telemetry = {"files": [{"pattern": "**/*.csv", "type": "csv",
+                                "volatile_columns": ["elapsed_ms", "heap_used_bytes"]}]}
         code, out = self.run_compare({"phase-performance.csv": fake}, {"phase-performance.csv": fake},
-                                     policy=replay_policy(), extra=expected_args())
+                                     policy=telemetry)
         self.assertNotEqual(code, 0, out); self.assertIn("FAKE", out)
         # C-AUD-08 deterministic change (regression guard).
         code, out = self.run_compare({"transit-replay.csv": "seed,status\n1,PASS\n"},
                                      {"transit-replay.csv": "seed,status\n1,FAIL\n"},
-                                     policy=replay_policy(), extra=expected_args())
+                                     policy=generic_csv)
         self.assertEqual(code, 1, out); self.assertIn("mismatch", out)
 
     def test_cmp19_aud06_values_only_filter(self):
@@ -348,18 +375,20 @@ class ComparatorControls(unittest.TestCase):
                                      extra=expected_args(ref=CAND_REV, cand=REF_REV, cand_manifest=man))
         self.assertNotEqual(code, 0, out)
         cand_no_sidecar = {"qualification-checkpoints.csv": cand["qualification-checkpoints.csv"]}
-        code, out = self.run_compare(ref, cand_no_sidecar, policy=replay_policy(), extra=expected_args())
+        code, out = self.run_compare(ref, cand_no_sidecar, policy=replay_policy(),
+                                     extra=expected_args(cand_manifest=man))
         self.assertEqual(code, 2, out); self.assertIn("sidecar", out)
         # Correct-looking candidate revision but sidecar manifest digest does not recompute.
         cand_bad = dict(cand)
-        cand_bad["replay-source-identity.json"] = sidecar_json(CAND_REV, "2" * 40, manifest="c" * 64)
+        cand_bad["replay-source-identity.json"] = sidecar_json(CAND_REV, CAND_TREE, manifest="c" * 64)
         code, out = self.run_compare(ref, cand_bad, policy=replay_policy(),
                                      extra=expected_args(cand_manifest="c" * 64))
         self.assertEqual(code, 2, out); self.assertIn("self-inconsistent", out)
         # Dirty candidate sidecar rejected for clean qualification.
         cand_dirty = dict(cand)
-        cand_dirty["replay-source-identity.json"] = sidecar_json(CAND_REV, "2" * 40, clean=False)
-        code, out = self.run_compare(ref, cand_dirty, policy=replay_policy(), extra=expected_args())
+        cand_dirty["replay-source-identity.json"] = sidecar_json(CAND_REV, CAND_TREE, clean=False)
+        code, out = self.run_compare(ref, cand_dirty, policy=replay_policy(),
+                                     extra=expected_args(cand_manifest=man))
         self.assertEqual(code, 2, out); self.assertIn("clean verified", out)
         # Expected manifest supplied but different from the genuine recomputed digest.
         code, out = self.run_compare(ref, cand, policy=replay_policy(),
@@ -420,22 +449,232 @@ class ComparatorControls(unittest.TestCase):
         self.assertNotEqual(code, 0, out); self.assertIn("row_count_volatile", out)
 
     def test_cmp26_declared_legacy_row_alignment_only_where_declared(self):
-        header = "a,b,c,d\n"
-        legacy_ref = {"regional-routing-context.csv": header + "1,2,3\n"}  # omits empty c
-        fixed_cand = {"regional-routing-context.csv": header + "1,2,,3\n"}
-        policy = {"files": [{"pattern": "**/regional-routing-context.csv", "type": "csv",
-                             "legacy_insert_empty_before_column": "c"},
-                            {"pattern": "**/*.csv", "type": "csv"}]}
-        code, out = self.run_compare(legacy_ref, fixed_cand, policy=policy)
+        header = "kind,a,b,c,d\n"
+        legacy_ref = {"regional-routing-context.csv": header + "LAKE_SOURCE_PARENT,1,2,3\n"}  # omits empty c
+        fixed_cand = {"regional-routing-context.csv": header + "LAKE_SOURCE_PARENT,1,2,,3\n"}
+        policy = {"legacy_row_adapter": {
+                      "version": 1, "file_pattern": "**/regional-routing-context.csv",
+                      "row_kind_column": "kind", "row_kinds": ["LAKE_SOURCE_PARENT"],
+                      "insert_empty_before_column": "c", "expected_width": 5,
+                      "eligible_revisions": {"reference": [REF_REV], "candidate": []}},
+                  "files": [{"pattern": "**/regional-routing-context.csv", "type": "csv"}]}
+        pins = ["--expected-reference-revision", REF_REV, "--expected-candidate-revision", CAND_REV]
+        code, out, rec = self.run_compare(legacy_ref, fixed_cand, policy=policy, extra=pins, out_receipt=True)
         self.assertEqual(code, 0, out)
-        # Same ragged pair under a generic rule (no declared adaptation) is rejected.
-        generic = {"files": [{"pattern": "**/*.csv", "type": "csv"}]}
-        code, out = self.run_compare({"x.csv": header + "1,2,3\n"}, {"x.csv": header + "1,2,3\n"}, policy=generic)
+        adapter = rec["legacy_row_adapter"][0]
+        self.assertEqual(adapter["sides"]["reference"]["normalized_row_count"], 1)
+        self.assertEqual(adapter["sides"]["candidate"]["normalized_row_count"], 0)
+        # Without authenticated side revisions no side is eligible: reject the short historical row.
+        code, out = self.run_compare(legacy_ref, fixed_cand, policy=policy)
         self.assertNotEqual(code, 0, out)
-        # A different missing field is not silently aligned into equality.
-        shifted_cand = {"regional-routing-context.csv": header + "1,,2,3\n"}
-        code, out = self.run_compare(legacy_ref, shifted_cand, policy=policy)
+        # Same legacy-kind short row on the non-eligible candidate side rejects.
+        code, out = self.run_compare(fixed_cand, legacy_ref, policy=policy, extra=pins)
         self.assertNotEqual(code, 0, out)
+        # Non-legacy row kinds keep the exact original width on either side.
+        other_short = {"regional-routing-context.csv": header + "PHYSICAL_PORT,1,2,3\n"}
+        code, out = self.run_compare(other_short, fixed_cand, policy=policy, extra=pins)
+        self.assertNotEqual(code, 0, out)
+        # Wrong widths (too short / too long) reject.
+        for width_row in ("LAKE_SOURCE_PARENT,1\n", "LAKE_SOURCE_PARENT,1,2,,3,4\n"):
+            code, out = self.run_compare({"regional-routing-context.csv": header + width_row}, fixed_cand,
+                                         policy=policy, extra=pins)
+            self.assertNotEqual(code, 0, out)
+        # Unknown row kind at the historical width rejects.
+        unknown = {"regional-routing-context.csv": header + "OTHER,1,2,3\n"}
+        code, out = self.run_compare(unknown, fixed_cand, policy=policy, extra=pins)
+        self.assertNotEqual(code, 0, out)
+        # Wrong revision is not eligible.
+        code, out = self.run_compare(legacy_ref, fixed_cand, policy=policy,
+                                     extra=["--expected-reference-revision", CAND_REV,
+                                            "--expected-candidate-revision", CAND_REV])
+        self.assertNotEqual(code, 0, out)
+        # Deterministic token change in a correctly aligned row rejects.
+        changed = {"regional-routing-context.csv": header + "LAKE_SOURCE_PARENT,1,9,,3\n"}
+        code, out = self.run_compare(legacy_ref, changed, policy=policy, extra=pins)
+        self.assertEqual(code, 1, out)
+        # New-vs-new exact width requires no normalization at all.
+        code, out = self.run_compare(fixed_cand, fixed_cand, policy=policy, extra=pins)
+        self.assertEqual(code, 0, out)
+        # Two-sided historical diagnostic needs both sides eligible and is declared as such.
+        diag = dict(policy["legacy_row_adapter"], diagnostic=True,
+                    eligible_revisions={"reference": [REF_REV], "candidate": [CAND_REV]})
+        diag_policy = {"legacy_row_adapter": diag, "files": policy["files"]}
+        code, out = self.run_compare(legacy_ref, legacy_ref, policy=diag_policy, extra=pins)
+        self.assertEqual(code, 0, out)
+
+    # --- AUD-543 probes P01-P09 and focused admission controls ---
+
+    def replay_args(self, cand_manifest=None, ref_manifest=REF_MANIFEST, **overrides):
+        return expected_args(ref_manifest=ref_manifest, cand_manifest=cand_manifest, **overrides)
+
+    def test_p02_p03_missing_checkpoints_rejected(self):
+        corpus = {"transit-replay.csv": "seed,status\n1,PASS\n"}
+        code, out = self.run_compare(corpus, corpus, policy=replay_policy(), extra=self.replay_args())
+        self.assertEqual(code, 2, out)
+        self.assertIn("checkpoint", out)
+        _, cand, man = self.valid_replay_trees()
+        cand_corpus = {"transit-replay.csv": "seed,status\n1,PASS\n",
+                       "replay-source-identity.json": cand["replay-source-identity.json"]}
+        code, out = self.run_compare(corpus, cand_corpus, policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=man))
+        self.assertEqual(code, 2, out)
+        self.assertIn("checkpoint", out)
+        # Only one side missing the checkpoint is still rejected (admission is per side).
+        ref, cand, man = self.valid_replay_trees()
+        code, out = self.run_compare(ref, {"transit-replay.csv": "seed,status\n1,PASS\n"},
+                                     policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=man))
+        self.assertEqual(code, 2, out)
+        self.assertIn("candidate tree", out)
+
+    def test_p01_positive_and_p04_p05_empty_sidecar(self):
+        ref, cand, man = self.valid_replay_trees()
+        code, out = self.run_compare(ref, cand, policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=man))
+        self.assertEqual(code, 0, out)
+        empty_sidecar = sidecar_json(CAND_REV, "f" * 40, files=[], manifest=canonical_digest([]))
+        cand_empty = dict(cand); cand_empty["replay-source-identity.json"] = empty_sidecar
+        # P04: no tree/manifest pins: qualifying admission never proceeds on optional pins.
+        code, out = self.run_compare(ref, cand_empty, policy=replay_policy(),
+                                     extra=["--expected-reference-revision", REF_REV,
+                                            "--expected-candidate-revision", CAND_REV])
+        self.assertEqual(code, 2, out)
+        self.assertIn("pin", out)
+        # P05: actual pins supplied: the empty sidecar (0 files) is still rejected.
+        code, out = self.run_compare(ref, cand_empty, policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=canonical_digest([])))
+        self.assertEqual(code, 2, out)
+        self.assertIn("tree", out)
+        cand_empty_aligned = dict(cand)
+        cand_empty_aligned["replay-source-identity.json"] = sidecar_json(
+            CAND_REV, CAND_TREE, files=[], manifest=canonical_digest([]))
+        code, out = self.run_compare(ref, cand_empty_aligned, policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=canonical_digest([])))
+        self.assertEqual(code, 2, out)
+        self.assertIn("nonempty", out)
+
+    def test_p09_pinned_sidecar_invalid_scope_and_status_hash(self):
+        ref, cand, man = self.valid_replay_trees()
+        cand_bad = dict(cand)
+        cand_bad["replay-source-identity.json"] = sidecar_json(
+            CAND_REV, CAND_TREE, scope="NOT_A_REAL_SCOPE", status_sha="invalid")
+        code, out = self.run_compare(ref, cand_bad, policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=man))
+        self.assertEqual(code, 2, out)
+        self.assertIn("source_scope", out)
+        cand_bad["replay-source-identity.json"] = sidecar_json(
+            CAND_REV, CAND_TREE, scope="git-tracked-all-v1", status_sha="invalid")
+        code, out = self.run_compare(ref, cand_bad, policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=man))
+        self.assertEqual(code, 2, out)
+        self.assertIn("worktree_status_sha256", out)
+
+    def test_sidecar_path_duplicate_and_missing(self):
+        ref, cand, man = self.valid_replay_trees()
+        nested = dict(cand)
+        nested["nested/replay-source-identity.json"] = nested.pop("replay-source-identity.json")
+        code, out = self.run_compare(ref, nested, policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=man))
+        self.assertEqual(code, 2, out); self.assertIn("canonical", out)
+        duplicate = dict(cand)
+        duplicate["nested/replay-source-identity.json"] = duplicate["replay-source-identity.json"]
+        code, out = self.run_compare(ref, duplicate, policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=man))
+        self.assertEqual(code, 2, out); self.assertIn("duplicated", out)
+
+    def test_tree_and_manifest_pins_independent(self):
+        ref, cand, man = self.valid_replay_trees()
+        code, out = self.run_compare(ref, cand, policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=man, cand_tree="3" * 40))
+        self.assertEqual(code, 2, out); self.assertIn("tree", out)
+        # Same exact file SHA-256 digest declared but different actual content digest pin.
+        other = [{"path": "core/ReplayDriver.kt", "size": 3, "sha256": "c" * 64}]
+        cand_other = dict(cand)
+        cand_other["replay-source-identity.json"] = sidecar_json(CAND_REV, CAND_TREE, files=other)
+        code, out = self.run_compare(ref, cand_other, policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=man))
+        self.assertEqual(code, 2, out); self.assertIn("!= expected", out)
+
+    def test_wrong_legacy_fingerprint_linkage(self):
+        ref, cand, man = self.valid_replay_trees()
+        cand_mismatch = dict(cand)
+        cand_mismatch["qualification-checkpoints.csv"] = (
+            CHECKPOINT_H + f"1,{CAND_REV},{'e' * 64},inputfp\n")
+        code, out = self.run_compare(ref, cand_mismatch, policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=man))
+        self.assertEqual(code, 2, out); self.assertIn("legacy fingerprint", out)
+
+    def test_diagnostic_mode_is_distinct_from_pass(self):
+        ref, cand, man = self.valid_replay_trees()
+        code, out, rec = self.run_compare(
+            ref, cand, policy=replay_policy(),
+            extra=self.replay_args(cand_manifest=man, extra=("--admission-mode", "diagnostic")),
+            out_receipt=True)
+        self.assertEqual(code, 0, out)
+        self.assertIn("DIAGNOSTIC", out)
+        self.assertEqual(rec["qualification_status"], "NOT_QUALIFIED")
+        self.assertEqual(rec["provenance_admission"]["status"], "DIAGNOSTIC")
+
+    def test_p06_p07_nonlegacy_rows_never_padded(self):
+        ref, cand, man = self.valid_replay_trees()
+        header = "row_kind,cell,annual_volume_m3_y,terminal\n"
+        ref_other = dict(ref); ref_other["regional-routing-context.csv"] = header + "OTHER,7,,MAP_EXIT\n"
+        cand_short = dict(cand); cand_short["regional-routing-context.csv"] = header + "OTHER,7,MAP_EXIT\n"
+        code, out = self.run_compare(ref_other, cand_short, policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=man))
+        self.assertNotEqual(code, 0, out)
+        both_short = dict(cand_short)
+        code, out = self.run_compare(both_short, both_short, policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=man))
+        self.assertNotEqual(code, 0, out)
+
+    def test_p08_unbound_provenance_columns_rejected(self):
+        policy = {"files": [{"pattern": "**/*.csv", "type": "csv", "provenance_columns": ["status"]}]}
+        code, out = self.run_compare({"test.csv": "seed,status\n1,PASS\n"},
+                                     {"test.csv": "seed,status\n1,FAIL\n"}, policy=policy)
+        self.assertEqual(code, 2, out); self.assertIn("admission", out)
+
+    def test_bound_provenance_columns_skip_only_after_admission(self):
+        ref, cand, man = self.valid_replay_trees()
+        code, out = self.run_compare(ref, cand, policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=man))
+        self.assertEqual(code, 0, out)
+        # A policy column that is not an admitted field is rejected even with an admission block.
+        policy = replay_policy()
+        policy = json.loads(json.dumps(policy))
+        policy["files"][2]["provenance_columns"].append("completion_status")
+        code, out = self.run_compare(ref, cand, policy=policy,
+                                     extra=self.replay_args(cand_manifest=man))
+        self.assertEqual(code, 2, out); self.assertIn("admitted field", out)
+
+    def test_real_artifact_mutation_rejected(self):
+        ref, cand, man = self.valid_replay_trees()
+        mutated = dict(cand)
+        mutated["science.csv"] = "id,value\n1,10\n"
+        ref2 = dict(ref); ref2["science.csv"] = "id,value\n1,10\n"
+        code, out = self.run_compare(ref2, mutated, policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=man))
+        self.assertEqual(code, 0, out)
+        mutated["science.csv"] = "id,value\n1,11\n"
+        code, out = self.run_compare(ref2, mutated, policy=replay_policy(),
+                                     extra=self.replay_args(cand_manifest=man))
+        self.assertEqual(code, 1, out); self.assertIn("mismatch", out)
+
+    def test_all_registered_policies_validate(self):
+        script = (
+            "import json, sys\n"
+            "sys.path.insert(0, 'tools/research')\n"
+            "import compare_artifacts as comparator\n"
+            "from pathlib import Path\n"
+            "policies = sorted(Path('tools/research/policies').glob('*.json'))\n"
+            "assert policies, 'no policies found'\n"
+            "for p in policies:\n"
+            "    comparator.validate_policy(json.loads(p.read_text()))\n"
+            "print('ALL_VALID', len(policies))\n")
+        proc = subprocess.run([sys.executable, "-c", script], cwd=ROOT,
+                              capture_output=True, text=True)
+        self.assertEqual(0, proc.returncode, proc.stderr)
+        self.assertIn("ALL_VALID", proc.stdout)
 
     def test_cmp25_no_stale_receipt_after_admission_failure(self):
         with tempfile.TemporaryDirectory() as td:
