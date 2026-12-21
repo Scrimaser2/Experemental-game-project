@@ -1,0 +1,7 @@
+id,subject,severity,status,evidence,resolution
+AUD-543-01,Common-intersection-only provenance admission / optional pins / unvalidated scope+status / unbound provenance columns,HIGH,RESOLVED,source-admission-and-provenance-contract.md; raw/probes/probe-receipts.json,P01-P09 reproduced on original blob; per-side admission + strict v2 + binding
+AUD-543-02,Generic legacy row padding masking non-legacy schema failures,MEDIUM,RESOLVED,legacy-row-adapter-contract.md; raw/comparisons/replay-gzip.json,Directional revision-authenticated LAKE_SOURCE_PARENT adapter
+AUD-543-03,ReplayProvenance treats failed Git commands as empty output (could claim CLEAN_VERIFIED),HIGH,RESOLVED,audit-543-remediation.md; ReplayProvenanceCaptureTest 9 controls,Typed Git results + fail-closed NOT_VERIFIED
+AUD-543-03,Referenced verification scripts not delivered in compact archive,MEDIUM,RESOLVED,verification-scripts/SHA256SUMS,Recovered from 5.4.3 work dir with hashes; provenance labelled recovered
+AUD-543-04,Q-matrix prose total 11/9 vs actual rows 13/7; stale A crosswalk,LOW,RESOLVED,original-phase54-acceptance-crosswalk.md; current-acceptance-matrix.md,Recomputed from rows; supplement only
+H01,Authentic 200-seed Phase 2B archive absent (historical authentication),HIGH,BLOCKED,historical-input-disposition.md,Owner decision A/B/C requested; no waiver implied

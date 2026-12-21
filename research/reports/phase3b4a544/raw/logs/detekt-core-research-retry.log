@@ -1,0 +1,21 @@
+Successfully generated markdown at file:///Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/reports/detekt/research.md
+Successfully generated html at file:///Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/reports/detekt/research.html
+Successfully generated sarif at file:///Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/reports/detekt/research.sarif
+Successfully generated checkstyle at file:///Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/reports/detekt/research.xml
+e: /Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/src/research/kotlin/com/dungeonMaster/terrainresearch/ReplayProvenance.kt:100:22 The function capture appears to be too complex based on Cyclomatic Complexity (complexity: 17). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':core:detektResearch'.
+> Analysis failed with 1 issues.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 3m 49s
+EXIT=1

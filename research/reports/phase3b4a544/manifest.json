@@ -1,0 +1,3945 @@
+{
+  "schemaVersion": 1,
+  "verdict": "PHASE_3B4A544_EXECUTABLE_RESEARCH_CLOSURE_PARTIALLY_ACCEPTED",
+  "implementationCommit": "9af723178cf5879ff206e86d99399fd03520679e",
+  "payloadCount": 183,
+  "payloadBytes": 17117200,
+  "payload": [
+    {
+      "path": "architecture-and-pins.md",
+      "bytes": 2585,
+      "sha256": "3f44540ccd90c3e89b25c367355ea01a1875d3ae9eb328059a99daf5c8996a5d"
+    },
+    {
+      "path": "audit-543-remediation.md",
+      "bytes": 3682,
+      "sha256": "c395a26a3f2e36e5c2fdc3d906d8459882511d2d8781b0b9a535d2ec0efc4a1c"
+    },
+    {
+      "path": "baseline-revisions.md",
+      "bytes": 2715,
+      "sha256": "ab9afae4fd3d7cb25b3dbc42556e417416cc733fe3419956e1393c70808e9e94"
+    },
+    {
+      "path": "checkpoint-ledger.md",
+      "bytes": 4722,
+      "sha256": "cacfce3cb6cff9095cd0658630c211a13918423cf96bb805887af069d1a59600"
+    },
+    {
+      "path": "comparator-negative-controls.md",
+      "bytes": 2582,
+      "sha256": "a452244bf2fe67f947e2c20fef6336bd79424d0d81012af0bf2a3a786260b3db"
+    },
+    {
+      "path": "comparison-contract.md",
+      "bytes": 2401,
+      "sha256": "f55b6ab2f27db00c8d3804eef728f08562033158b7db9cd35c528140b0674152"
+    },
+    {
+      "path": "current-acceptance-matrix.md",
+      "bytes": 4421,
+      "sha256": "1babd6d404213e3d8f616ceb6240a3267fc1220418ae1fb9b908ee44ee898fb8"
+    },
+    {
+      "path": "dinf-qualification-carry-or-rerun.md",
+      "bytes": 2152,
+      "sha256": "38f9553e91cad5810723b662213501432ab1f91eee74f916070267cb37710d2f"
+    },
+    {
+      "path": "external-inventory.json",
+      "bytes": 125768,
+      "sha256": "f6300e908a10d3a885458c7524e76531ee16799c58ca5db399675ceb84314c03"
+    },
+    {
+      "path": "final-report.md",
+      "bytes": 7844,
+      "sha256": "302a179578bf8e8528106ee80318c9b3f1ff80bc898f96d06b9f1ad1993c32de"
+    },
+    {
+      "path": "finding-ledger.csv",
+      "bytes": 1349,
+      "sha256": "32a2dd01e3d21bc2b819c8cbb23ce51c6e354228f155aae480ba453f40f7ae07"
+    },
+    {
+      "path": "historical-input-disposition.md",
+      "bytes": 1774,
+      "sha256": "80786ff84032741118273a551ea87a868bd4646aeb89dfe0716656846c1f95fb"
+    },
+    {
+      "path": "legacy-cross-revision.md",
+      "bytes": 2023,
+      "sha256": "5e34217c7ab6af374741273ccb5745020c889f0b6ec33db57bec20a38776498b"
+    },
+    {
+      "path": "legacy-row-adapter-contract.md",
+      "bytes": 4023,
+      "sha256": "18af3cc58377def6f8bea0548f33bb0eb147aa4b021028e5fab6e25b391057ef"
+    },
+    {
+      "path": "original-phase54-acceptance-crosswalk.md",
+      "bytes": 4514,
+      "sha256": "c19647da9fef98d3ff0960e9a414db3ea0783dbbed4d17feba87ec1756fe5aaf"
+    },
+    {
+      "path": "parent-acceptance-status.md",
+      "bytes": 990,
+      "sha256": "ba2006f25caa1ce5f939080fdde69ae3092bfd63d37162c3a0425ad41dd43aa4"
+    },
+    {
+      "path": "phase2b-current-characterization.md",
+      "bytes": 3201,
+      "sha256": "2e5bdbb0a7c05ca82fa0a4117f556ec73d8140eb1d90cca40e633c66d116aecc"
+    },
+    {
+      "path": "raw/comparisons/replay-full.json",
+      "bytes": 81803,
+      "sha256": "149b947ab9d866361b4fa7e46fbf32f096f87e912540e25158ac2dfb5639392d"
+    },
+    {
+      "path": "raw/comparisons/replay-gzip.json",
+      "bytes": 22991,
+      "sha256": "84f39ec5110a9c47040567bb662dfa1d94b5b9e9b93e9cd6d24284b9f912706a"
+    },
+    {
+      "path": "raw/comparisons/resolution-png-deterministic.json",
+      "bytes": 19137,
+      "sha256": "bf4ef31507c2a5f90c4c5ea372a0c97d7bebd61d398b9f53a7425e6ce2db5ec5"
+    },
+    {
+      "path": "raw/comparisons/resolution-png.json",
+      "bytes": 20884,
+      "sha256": "15d783292fa5f0decec91b0d04a010ee26ef038bb735a757b69f566565bb7e14"
+    },
+    {
+      "path": "raw/detekt/android.md",
+      "bytes": 574,
+      "sha256": "47136b2e83af8d38b9759aefdc40094a65c884ead92ac1b8678f5699190a3e70"
+    },
+    {
+      "path": "raw/detekt/android.xml",
+      "bytes": 79,
+      "sha256": "f491e274f0d208f81c3edbc7c1097c30db590a3822fcf579468ac814d9ccc62b"
+    },
+    {
+      "path": "raw/detekt/core-aggregate.md",
+      "bytes": 611,
+      "sha256": "d597e1f9e09d00f6cd7913569f3b7ac8fc11a9bb116f55373eb24fbc51bb5bfc"
+    },
+    {
+      "path": "raw/detekt/core-aggregate.xml",
+      "bytes": 79,
+      "sha256": "f491e274f0d208f81c3edbc7c1097c30db590a3822fcf579468ac814d9ccc62b"
+    },
+    {
+      "path": "raw/detekt/core-main.md",
+      "bytes": 607,
+      "sha256": "db8adbee91f72606cd703e26f0c2b33864133d366fef82bf58c575d0385d5b81"
+    },
+    {
+      "path": "raw/detekt/core-main.xml",
+      "bytes": 79,
+      "sha256": "f491e274f0d208f81c3edbc7c1097c30db590a3822fcf579468ac814d9ccc62b"
+    },
+    {
+      "path": "raw/detekt/core-research.md",
+      "bytes": 609,
+      "sha256": "ae560765e414204365da15d1ed79a70b810b4e0f193fbdc62bccef94804bac9b"
+    },
+    {
+      "path": "raw/detekt/core-research.xml",
+      "bytes": 79,
+      "sha256": "f491e274f0d208f81c3edbc7c1097c30db590a3822fcf579468ac814d9ccc62b"
+    },
+    {
+      "path": "raw/detekt/lwjgl3.md",
+      "bytes": 595,
+      "sha256": "348557786fb72379fed4bccbe490cdc559d60467cbf2763a1842a96580cf4040"
+    },
+    {
+      "path": "raw/detekt/lwjgl3.xml",
+      "bytes": 79,
+      "sha256": "f491e274f0d208f81c3edbc7c1097c30db590a3822fcf579468ac814d9ccc62b"
+    },
+    {
+      "path": "raw/detekt/rendering.md",
+      "bytes": 5556,
+      "sha256": "250f2cb775ecb0ed8808b632685d85a4eaa06d8552f739091564fe1c80d413ee"
+    },
+    {
+      "path": "raw/detekt/rendering.xml",
+      "bytes": 2020,
+      "sha256": "a3e41f45bf51d72104b2e73edbb30361ba396f0227a01b6344d2dd249d84c983"
+    },
+    {
+      "path": "raw/detekt/research.md",
+      "bytes": 590,
+      "sha256": "082da178adc5a804164a6ac2ec979ebdb1f149d75864b3e169124b8dfff66e41"
+    },
+    {
+      "path": "raw/detekt/research.xml",
+      "bytes": 79,
+      "sha256": "f491e274f0d208f81c3edbc7c1097c30db590a3822fcf579468ac814d9ccc62b"
+    },
+    {
+      "path": "raw/historical-acceptance-recompute.json",
+      "bytes": 620,
+      "sha256": "7781a059243dc14bce100844a4d0b1008fb658565f19075dbb900138e5592e79"
+    },
+    {
+      "path": "raw/junit/core-retry.json",
+      "bytes": 11212,
+      "sha256": "c285389af87c398678c462197131a2bed29885f85f0fd352dfe1f24eae922a2a"
+    },
+    {
+      "path": "raw/junit/core.json",
+      "bytes": 11212,
+      "sha256": "c285389af87c398678c462197131a2bed29885f85f0fd352dfe1f24eae922a2a"
+    },
+    {
+      "path": "raw/junit/lwjgl3-retry.json",
+      "bytes": 1683,
+      "sha256": "da8d0b7026940a5c3d5046220d8344f7f47def65a385f4a3e3b59e164fc308f7"
+    },
+    {
+      "path": "raw/junit/lwjgl3.json",
+      "bytes": 1683,
+      "sha256": "da8d0b7026940a5c3d5046220d8344f7f47def65a385f4a3e3b59e164fc308f7"
+    },
+    {
+      "path": "raw/junit/rendering-retry.json",
+      "bytes": 1364,
+      "sha256": "fcd672bc5901b03865b991a2588664363fc0894c8e0b4eca0bfe7721efcbb7c6"
+    },
+    {
+      "path": "raw/junit/rendering.json",
+      "bytes": 1364,
+      "sha256": "fcd672bc5901b03865b991a2588664363fc0894c8e0b4eca0bfe7721efcbb7c6"
+    },
+    {
+      "path": "raw/logs/architecture-retry.log",
+      "bytes": 20187,
+      "sha256": "6c28bc7ce97693774d04e99cb246fc445f20020e74fd4884327e4ca79983d70b"
+    },
+    {
+      "path": "raw/logs/architecture.log",
+      "bytes": 650,
+      "sha256": "6ff71123480becc1a397187115d6382ef42d08f4c34a01ba5aff7fe0e3775d01"
+    },
+    {
+      "path": "raw/logs/detekt-core-impl.log",
+      "bytes": 1276,
+      "sha256": "0335b3169f6199e41fb7bbcd27992d1b0871d7705bba83341fdcc250a2ab467c"
+    },
+    {
+      "path": "raw/logs/detekt-core-research-retry.log",
+      "bytes": 1276,
+      "sha256": "4590b8ad7baa62ea4ecd2dfc41a91ff47380127b5e1b04836cff8fd9b0b114b5"
+    },
+    {
+      "path": "raw/logs/detekt-core-research-retry2.log",
+      "bytes": 7,
+      "sha256": "418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b"
+    },
+    {
+      "path": "raw/logs/detekt.log",
+      "bytes": 3058,
+      "sha256": "69d7d58788e3d26e5d9468bea235ee4d5914d9f07a85d7801009c1d3a1f57b3e"
+    },
+    {
+      "path": "raw/logs/functional-retry.log",
+      "bytes": 274,
+      "sha256": "6c783fddee5fd6003e7426a07e8175749547840718bac9bd43ad3e2a78e8a264"
+    },
+    {
+      "path": "raw/logs/functional.log",
+      "bytes": 650,
+      "sha256": "ef7e1cb7420e52e41d5bae48e678678ca07414661826ae8254af34e1b0d3acf9"
+    },
+    {
+      "path": "raw/logs/gates-summary.txt",
+      "bytes": 409,
+      "sha256": "80d1195c33943405d04e246ef14035627d90c2a08991395370bcc0ad0704438c"
+    },
+    {
+      "path": "raw/logs/resolution-png-diagnosis.log",
+      "bytes": 447,
+      "sha256": "ba968e3d22a0f2230be81a324c13e15c90f4a98992f9d7ea837981b73d28296e"
+    },
+    {
+      "path": "raw/logs/resolution-png-reference.log",
+      "bytes": 452,
+      "sha256": "fef6c1c4bd544be80328c84659f1ee21cb6e74c57689f33e4a17af1cea87417d"
+    },
+    {
+      "path": "raw/logs/root-check.log",
+      "bytes": 23628,
+      "sha256": "0ae0202c60a97f3c22b2f00b94e40724b6aa97fb623efc1dd57b4cece785b41a"
+    },
+    {
+      "path": "raw/logs/tool-architecture.log",
+      "bytes": 8502,
+      "sha256": "e724fde8bde294297f15227622cf456719b8c929fd641c8d3a1111e22275b9cb"
+    },
+    {
+      "path": "raw/logs/tool-benchmarks.log",
+      "bytes": 4553,
+      "sha256": "ee0ce0fc42ca94e7d7889cf46533d3bf80ffed9e7ccff9f34a1c3313354e9085"
+    },
+    {
+      "path": "raw/logs/tool-research.log",
+      "bytes": 6103,
+      "sha256": "2f489422e4629ffd572267ad139d2ef78cad882ee409f925a4075d694f93bc06"
+    },
+    {
+      "path": "raw/matrix-rows.json",
+      "bytes": 39649,
+      "sha256": "a9dea5a057d2f704b04bd009dc55b2325098afb291a6c7ac17276722b979bc86"
+    },
+    {
+      "path": "raw/observations/dinf-controls-rerun.json",
+      "bytes": 3213,
+      "sha256": "ed10845ed56a6561244f9684e1d986e4a36f883d5ed730b5b30c35c468f87011"
+    },
+    {
+      "path": "raw/observations/dinf-controls.json",
+      "bytes": 3203,
+      "sha256": "28ce4699ca5f3f72dbee616176839993212dac9c5054d2b1ac10c39a0834a143"
+    },
+    {
+      "path": "raw/observations/dinf-rawbit-observations.txt.gz",
+      "bytes": 7982185,
+      "sha256": "15476e557e8ff45f6c4c03213ee563da5f47db9767db850fae7c833440db237a"
+    },
+    {
+      "path": "raw/observations/phase2b-regenerated-archive.sha256",
+      "bytes": 994,
+      "sha256": "b8e9460f3073630b728c11ab50bb52424c50d81b122aeeaf627df6cbc59af3d2"
+    },
+    {
+      "path": "raw/observations-dinf-verify.json",
+      "bytes": 730,
+      "sha256": "94099fa4abfc0c9b1a10e5cdfb1510ce69f8e91737a1ebd6be2079dbef210136"
+    },
+    {
+      "path": "raw/pins-verify.json",
+      "bytes": 11697,
+      "sha256": "c70893976d94f546dd9daaed267e07940572b40668edb9537b808e1d9317fdda"
+    },
+    {
+      "path": "raw/probes/aud543-P01-sx7duua4/cand/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "7b740ad5bba88e50f69991688654e633ddf31eac46e541e4c6628ecbb60b5b36"
+    },
+    {
+      "path": "raw/probes/aud543-P01-sx7duua4/cand/replay-source-identity.json",
+      "bytes": 838106,
+      "sha256": "b23f4633284c4345bbe1b0c2c982ca7ae5691ffb24f8346c8da12125cd3c86b7"
+    },
+    {
+      "path": "raw/probes/aud543-P01-sx7duua4/policy.json",
+      "bytes": 1371,
+      "sha256": "9b9ee6ce65bcbe9b5bbfcabbe33b285a75b0aeea5fdae0b5ef860e992609c876"
+    },
+    {
+      "path": "raw/probes/aud543-P01-sx7duua4/receipt.json",
+      "bytes": 1348,
+      "sha256": "d407148c2b079e807c6bf09197b168c094bd355e6924c00cb278a602c94a43b7"
+    },
+    {
+      "path": "raw/probes/aud543-P01-sx7duua4/ref/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "5db9fa3eb016a2ff75cbc9a37ae0074c229a2f523d9744a0b0f48864ccaef9b7"
+    },
+    {
+      "path": "raw/probes/aud543-P01-zu5dlve2/cand/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "7b740ad5bba88e50f69991688654e633ddf31eac46e541e4c6628ecbb60b5b36"
+    },
+    {
+      "path": "raw/probes/aud543-P01-zu5dlve2/cand/replay-source-identity.json",
+      "bytes": 838106,
+      "sha256": "b23f4633284c4345bbe1b0c2c982ca7ae5691ffb24f8346c8da12125cd3c86b7"
+    },
+    {
+      "path": "raw/probes/aud543-P01-zu5dlve2/policy.json",
+      "bytes": 1961,
+      "sha256": "c8748ab85225c4a32a70f981325f417faab43317ceb55712b8d28ca5b0abcbf3"
+    },
+    {
+      "path": "raw/probes/aud543-P01-zu5dlve2/receipt.json",
+      "bytes": 2709,
+      "sha256": "5cf0c083e8608d2e6049f408cd0b1424b92cb2dfc1437f46d3d73c01676e5183"
+    },
+    {
+      "path": "raw/probes/aud543-P01-zu5dlve2/ref/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "5db9fa3eb016a2ff75cbc9a37ae0074c229a2f523d9744a0b0f48864ccaef9b7"
+    },
+    {
+      "path": "raw/probes/aud543-P02-8kc8n5s_/cand/transit-replay.csv",
+      "bytes": 19,
+      "sha256": "2e7c7514cdfd453e309607d75f7f0bcdfd4cbff32b09dd70227366da6495e947"
+    },
+    {
+      "path": "raw/probes/aud543-P02-8kc8n5s_/policy.json",
+      "bytes": 1371,
+      "sha256": "9b9ee6ce65bcbe9b5bbfcabbe33b285a75b0aeea5fdae0b5ef860e992609c876"
+    },
+    {
+      "path": "raw/probes/aud543-P02-8kc8n5s_/receipt.json",
+      "bytes": 1054,
+      "sha256": "4a9545b0366f67c924e45cc442ee6fee9be02263a82f51e35f5f97f598dcd4d3"
+    },
+    {
+      "path": "raw/probes/aud543-P02-8kc8n5s_/ref/transit-replay.csv",
+      "bytes": 19,
+      "sha256": "2e7c7514cdfd453e309607d75f7f0bcdfd4cbff32b09dd70227366da6495e947"
+    },
+    {
+      "path": "raw/probes/aud543-P02-bxe9a25s/cand/transit-replay.csv",
+      "bytes": 19,
+      "sha256": "2e7c7514cdfd453e309607d75f7f0bcdfd4cbff32b09dd70227366da6495e947"
+    },
+    {
+      "path": "raw/probes/aud543-P02-bxe9a25s/policy.json",
+      "bytes": 1961,
+      "sha256": "c8748ab85225c4a32a70f981325f417faab43317ceb55712b8d28ca5b0abcbf3"
+    },
+    {
+      "path": "raw/probes/aud543-P02-bxe9a25s/ref/transit-replay.csv",
+      "bytes": 19,
+      "sha256": "2e7c7514cdfd453e309607d75f7f0bcdfd4cbff32b09dd70227366da6495e947"
+    },
+    {
+      "path": "raw/probes/aud543-P03-n01nqhpb/cand/replay-source-identity.json",
+      "bytes": 838106,
+      "sha256": "b23f4633284c4345bbe1b0c2c982ca7ae5691ffb24f8346c8da12125cd3c86b7"
+    },
+    {
+      "path": "raw/probes/aud543-P03-n01nqhpb/cand/transit-replay.csv",
+      "bytes": 19,
+      "sha256": "2e7c7514cdfd453e309607d75f7f0bcdfd4cbff32b09dd70227366da6495e947"
+    },
+    {
+      "path": "raw/probes/aud543-P03-n01nqhpb/policy.json",
+      "bytes": 1371,
+      "sha256": "9b9ee6ce65bcbe9b5bbfcabbe33b285a75b0aeea5fdae0b5ef860e992609c876"
+    },
+    {
+      "path": "raw/probes/aud543-P03-n01nqhpb/receipt.json",
+      "bytes": 1324,
+      "sha256": "4f0396065615b2b01e663e5bee7de4f9a774b44256182307a480739d78c62574"
+    },
+    {
+      "path": "raw/probes/aud543-P03-n01nqhpb/ref/transit-replay.csv",
+      "bytes": 19,
+      "sha256": "2e7c7514cdfd453e309607d75f7f0bcdfd4cbff32b09dd70227366da6495e947"
+    },
+    {
+      "path": "raw/probes/aud543-P03-zuvd5t0f/cand/replay-source-identity.json",
+      "bytes": 838106,
+      "sha256": "b23f4633284c4345bbe1b0c2c982ca7ae5691ffb24f8346c8da12125cd3c86b7"
+    },
+    {
+      "path": "raw/probes/aud543-P03-zuvd5t0f/cand/transit-replay.csv",
+      "bytes": 19,
+      "sha256": "2e7c7514cdfd453e309607d75f7f0bcdfd4cbff32b09dd70227366da6495e947"
+    },
+    {
+      "path": "raw/probes/aud543-P03-zuvd5t0f/policy.json",
+      "bytes": 1961,
+      "sha256": "c8748ab85225c4a32a70f981325f417faab43317ceb55712b8d28ca5b0abcbf3"
+    },
+    {
+      "path": "raw/probes/aud543-P03-zuvd5t0f/ref/transit-replay.csv",
+      "bytes": 19,
+      "sha256": "2e7c7514cdfd453e309607d75f7f0bcdfd4cbff32b09dd70227366da6495e947"
+    },
+    {
+      "path": "raw/probes/aud543-P04-_733bbz4/cand/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "7b740ad5bba88e50f69991688654e633ddf31eac46e541e4c6628ecbb60b5b36"
+    },
+    {
+      "path": "raw/probes/aud543-P04-_733bbz4/cand/replay-source-identity.json",
+      "bytes": 587,
+      "sha256": "80028248dec68ef91cd8c5d0c94dad8f2a38cfe6b30b1c0d4c127b0cfcedb3e2"
+    },
+    {
+      "path": "raw/probes/aud543-P04-_733bbz4/policy.json",
+      "bytes": 1371,
+      "sha256": "9b9ee6ce65bcbe9b5bbfcabbe33b285a75b0aeea5fdae0b5ef860e992609c876"
+    },
+    {
+      "path": "raw/probes/aud543-P04-_733bbz4/receipt.json",
+      "bytes": 1145,
+      "sha256": "f3a32a1d622538b3a65bc4720dbf6a53404c0c8945cff301abc70f55a38ed589"
+    },
+    {
+      "path": "raw/probes/aud543-P04-_733bbz4/ref/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "5db9fa3eb016a2ff75cbc9a37ae0074c229a2f523d9744a0b0f48864ccaef9b7"
+    },
+    {
+      "path": "raw/probes/aud543-P04-nw6ah4bg/cand/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "7b740ad5bba88e50f69991688654e633ddf31eac46e541e4c6628ecbb60b5b36"
+    },
+    {
+      "path": "raw/probes/aud543-P04-nw6ah4bg/cand/replay-source-identity.json",
+      "bytes": 587,
+      "sha256": "80028248dec68ef91cd8c5d0c94dad8f2a38cfe6b30b1c0d4c127b0cfcedb3e2"
+    },
+    {
+      "path": "raw/probes/aud543-P04-nw6ah4bg/policy.json",
+      "bytes": 1961,
+      "sha256": "c8748ab85225c4a32a70f981325f417faab43317ceb55712b8d28ca5b0abcbf3"
+    },
+    {
+      "path": "raw/probes/aud543-P04-nw6ah4bg/ref/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "5db9fa3eb016a2ff75cbc9a37ae0074c229a2f523d9744a0b0f48864ccaef9b7"
+    },
+    {
+      "path": "raw/probes/aud543-P05-68jyv_ol/cand/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "7b740ad5bba88e50f69991688654e633ddf31eac46e541e4c6628ecbb60b5b36"
+    },
+    {
+      "path": "raw/probes/aud543-P05-68jyv_ol/cand/replay-source-identity.json",
+      "bytes": 587,
+      "sha256": "80028248dec68ef91cd8c5d0c94dad8f2a38cfe6b30b1c0d4c127b0cfcedb3e2"
+    },
+    {
+      "path": "raw/probes/aud543-P05-68jyv_ol/policy.json",
+      "bytes": 1371,
+      "sha256": "9b9ee6ce65bcbe9b5bbfcabbe33b285a75b0aeea5fdae0b5ef860e992609c876"
+    },
+    {
+      "path": "raw/probes/aud543-P05-68jyv_ol/ref/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "5db9fa3eb016a2ff75cbc9a37ae0074c229a2f523d9744a0b0f48864ccaef9b7"
+    },
+    {
+      "path": "raw/probes/aud543-P05-81tmfg6t/cand/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "7b740ad5bba88e50f69991688654e633ddf31eac46e541e4c6628ecbb60b5b36"
+    },
+    {
+      "path": "raw/probes/aud543-P05-81tmfg6t/cand/replay-source-identity.json",
+      "bytes": 587,
+      "sha256": "80028248dec68ef91cd8c5d0c94dad8f2a38cfe6b30b1c0d4c127b0cfcedb3e2"
+    },
+    {
+      "path": "raw/probes/aud543-P05-81tmfg6t/policy.json",
+      "bytes": 1961,
+      "sha256": "c8748ab85225c4a32a70f981325f417faab43317ceb55712b8d28ca5b0abcbf3"
+    },
+    {
+      "path": "raw/probes/aud543-P05-81tmfg6t/ref/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "5db9fa3eb016a2ff75cbc9a37ae0074c229a2f523d9744a0b0f48864ccaef9b7"
+    },
+    {
+      "path": "raw/probes/aud543-P06-dnfb9pwr/cand/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "7b740ad5bba88e50f69991688654e633ddf31eac46e541e4c6628ecbb60b5b36"
+    },
+    {
+      "path": "raw/probes/aud543-P06-dnfb9pwr/cand/regional-routing-context.csv",
+      "bytes": 59,
+      "sha256": "e2997b4554a2c72d4f8c2310430338710a99f4a583cec34b962685dbea9d7f1d"
+    },
+    {
+      "path": "raw/probes/aud543-P06-dnfb9pwr/cand/replay-source-identity.json",
+      "bytes": 838106,
+      "sha256": "b23f4633284c4345bbe1b0c2c982ca7ae5691ffb24f8346c8da12125cd3c86b7"
+    },
+    {
+      "path": "raw/probes/aud543-P06-dnfb9pwr/policy.json",
+      "bytes": 1961,
+      "sha256": "c8748ab85225c4a32a70f981325f417faab43317ceb55712b8d28ca5b0abcbf3"
+    },
+    {
+      "path": "raw/probes/aud543-P06-dnfb9pwr/receipt.json",
+      "bytes": 3362,
+      "sha256": "c2477dd492653dc181c3ac4bd82d1062c85e5e3e02093d0fda3a86f5dd7e0adb"
+    },
+    {
+      "path": "raw/probes/aud543-P06-dnfb9pwr/ref/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "5db9fa3eb016a2ff75cbc9a37ae0074c229a2f523d9744a0b0f48864ccaef9b7"
+    },
+    {
+      "path": "raw/probes/aud543-P06-dnfb9pwr/ref/regional-routing-context.csv",
+      "bytes": 60,
+      "sha256": "fef035ddb5e491096357e8f19da916975bc5dd51d6bce1be5536caa4358c97bf"
+    },
+    {
+      "path": "raw/probes/aud543-P06-xpw1nq7y/cand/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "7b740ad5bba88e50f69991688654e633ddf31eac46e541e4c6628ecbb60b5b36"
+    },
+    {
+      "path": "raw/probes/aud543-P06-xpw1nq7y/cand/regional-routing-context.csv",
+      "bytes": 59,
+      "sha256": "e2997b4554a2c72d4f8c2310430338710a99f4a583cec34b962685dbea9d7f1d"
+    },
+    {
+      "path": "raw/probes/aud543-P06-xpw1nq7y/cand/replay-source-identity.json",
+      "bytes": 838106,
+      "sha256": "b23f4633284c4345bbe1b0c2c982ca7ae5691ffb24f8346c8da12125cd3c86b7"
+    },
+    {
+      "path": "raw/probes/aud543-P06-xpw1nq7y/policy.json",
+      "bytes": 1371,
+      "sha256": "9b9ee6ce65bcbe9b5bbfcabbe33b285a75b0aeea5fdae0b5ef860e992609c876"
+    },
+    {
+      "path": "raw/probes/aud543-P06-xpw1nq7y/receipt.json",
+      "bytes": 1640,
+      "sha256": "32a628f232b2c58741f57ce8a04bbd86ae341e98a6ab2453c81238d0970a1cae"
+    },
+    {
+      "path": "raw/probes/aud543-P06-xpw1nq7y/ref/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "5db9fa3eb016a2ff75cbc9a37ae0074c229a2f523d9744a0b0f48864ccaef9b7"
+    },
+    {
+      "path": "raw/probes/aud543-P06-xpw1nq7y/ref/regional-routing-context.csv",
+      "bytes": 60,
+      "sha256": "fef035ddb5e491096357e8f19da916975bc5dd51d6bce1be5536caa4358c97bf"
+    },
+    {
+      "path": "raw/probes/aud543-P07-dc2v67l7/cand/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "7b740ad5bba88e50f69991688654e633ddf31eac46e541e4c6628ecbb60b5b36"
+    },
+    {
+      "path": "raw/probes/aud543-P07-dc2v67l7/cand/regional-routing-context.csv",
+      "bytes": 59,
+      "sha256": "e2997b4554a2c72d4f8c2310430338710a99f4a583cec34b962685dbea9d7f1d"
+    },
+    {
+      "path": "raw/probes/aud543-P07-dc2v67l7/cand/replay-source-identity.json",
+      "bytes": 838106,
+      "sha256": "b23f4633284c4345bbe1b0c2c982ca7ae5691ffb24f8346c8da12125cd3c86b7"
+    },
+    {
+      "path": "raw/probes/aud543-P07-dc2v67l7/policy.json",
+      "bytes": 1371,
+      "sha256": "9b9ee6ce65bcbe9b5bbfcabbe33b285a75b0aeea5fdae0b5ef860e992609c876"
+    },
+    {
+      "path": "raw/probes/aud543-P07-dc2v67l7/receipt.json",
+      "bytes": 1640,
+      "sha256": "f912e71b466bd199dfea0cbca54eabb6d6a53c08cc93e2285bbddf932330bd34"
+    },
+    {
+      "path": "raw/probes/aud543-P07-dc2v67l7/ref/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "5db9fa3eb016a2ff75cbc9a37ae0074c229a2f523d9744a0b0f48864ccaef9b7"
+    },
+    {
+      "path": "raw/probes/aud543-P07-dc2v67l7/ref/regional-routing-context.csv",
+      "bytes": 59,
+      "sha256": "e2997b4554a2c72d4f8c2310430338710a99f4a583cec34b962685dbea9d7f1d"
+    },
+    {
+      "path": "raw/probes/aud543-P07-z72ldb48/cand/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "7b740ad5bba88e50f69991688654e633ddf31eac46e541e4c6628ecbb60b5b36"
+    },
+    {
+      "path": "raw/probes/aud543-P07-z72ldb48/cand/regional-routing-context.csv",
+      "bytes": 59,
+      "sha256": "e2997b4554a2c72d4f8c2310430338710a99f4a583cec34b962685dbea9d7f1d"
+    },
+    {
+      "path": "raw/probes/aud543-P07-z72ldb48/cand/replay-source-identity.json",
+      "bytes": 838106,
+      "sha256": "b23f4633284c4345bbe1b0c2c982ca7ae5691ffb24f8346c8da12125cd3c86b7"
+    },
+    {
+      "path": "raw/probes/aud543-P07-z72ldb48/policy.json",
+      "bytes": 1961,
+      "sha256": "c8748ab85225c4a32a70f981325f417faab43317ceb55712b8d28ca5b0abcbf3"
+    },
+    {
+      "path": "raw/probes/aud543-P07-z72ldb48/receipt.json",
+      "bytes": 3326,
+      "sha256": "57baa443c8566e77c7d828e7ed5c52dbbdf58d1d3a9a2875088dad0a23151072"
+    },
+    {
+      "path": "raw/probes/aud543-P07-z72ldb48/ref/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "5db9fa3eb016a2ff75cbc9a37ae0074c229a2f523d9744a0b0f48864ccaef9b7"
+    },
+    {
+      "path": "raw/probes/aud543-P07-z72ldb48/ref/regional-routing-context.csv",
+      "bytes": 59,
+      "sha256": "e2997b4554a2c72d4f8c2310430338710a99f4a583cec34b962685dbea9d7f1d"
+    },
+    {
+      "path": "raw/probes/aud543-P08-5f_wytb5/cand/test.csv",
+      "bytes": 19,
+      "sha256": "92d884d29b314a0365b9a583ab50d68f0f30e75babd7304e5cfaa956317a86d7"
+    },
+    {
+      "path": "raw/probes/aud543-P08-5f_wytb5/policy.json",
+      "bytes": 138,
+      "sha256": "1d954b12bde78b3c61aa3df618891d7cbcde8b88271bb776dd09640711b2b2b8"
+    },
+    {
+      "path": "raw/probes/aud543-P08-5f_wytb5/receipt.json",
+      "bytes": 492,
+      "sha256": "51b57d58a8d17f06393718aa8483b0028898e46ed90feb5fcec35b918c23ed91"
+    },
+    {
+      "path": "raw/probes/aud543-P08-5f_wytb5/ref/test.csv",
+      "bytes": 19,
+      "sha256": "2e7c7514cdfd453e309607d75f7f0bcdfd4cbff32b09dd70227366da6495e947"
+    },
+    {
+      "path": "raw/probes/aud543-P08-d496u12k/cand/test.csv",
+      "bytes": 19,
+      "sha256": "92d884d29b314a0365b9a583ab50d68f0f30e75babd7304e5cfaa956317a86d7"
+    },
+    {
+      "path": "raw/probes/aud543-P08-d496u12k/policy.json",
+      "bytes": 138,
+      "sha256": "1d954b12bde78b3c61aa3df618891d7cbcde8b88271bb776dd09640711b2b2b8"
+    },
+    {
+      "path": "raw/probes/aud543-P08-d496u12k/ref/test.csv",
+      "bytes": 19,
+      "sha256": "2e7c7514cdfd453e309607d75f7f0bcdfd4cbff32b09dd70227366da6495e947"
+    },
+    {
+      "path": "raw/probes/aud543-P09-7vzv_7oa/cand/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "7b740ad5bba88e50f69991688654e633ddf31eac46e541e4c6628ecbb60b5b36"
+    },
+    {
+      "path": "raw/probes/aud543-P09-7vzv_7oa/cand/replay-source-identity.json",
+      "bytes": 838047,
+      "sha256": "5e9256914c46548684c6943873bf6e9dcf9561748337b4fc8163ab875e65c4b9"
+    },
+    {
+      "path": "raw/probes/aud543-P09-7vzv_7oa/policy.json",
+      "bytes": 1961,
+      "sha256": "c8748ab85225c4a32a70f981325f417faab43317ceb55712b8d28ca5b0abcbf3"
+    },
+    {
+      "path": "raw/probes/aud543-P09-7vzv_7oa/ref/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "5db9fa3eb016a2ff75cbc9a37ae0074c229a2f523d9744a0b0f48864ccaef9b7"
+    },
+    {
+      "path": "raw/probes/aud543-P09-wl5yqyct/cand/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "7b740ad5bba88e50f69991688654e633ddf31eac46e541e4c6628ecbb60b5b36"
+    },
+    {
+      "path": "raw/probes/aud543-P09-wl5yqyct/cand/replay-source-identity.json",
+      "bytes": 838047,
+      "sha256": "5e9256914c46548684c6943873bf6e9dcf9561748337b4fc8163ab875e65c4b9"
+    },
+    {
+      "path": "raw/probes/aud543-P09-wl5yqyct/policy.json",
+      "bytes": 1371,
+      "sha256": "9b9ee6ce65bcbe9b5bbfcabbe33b285a75b0aeea5fdae0b5ef860e992609c876"
+    },
+    {
+      "path": "raw/probes/aud543-P09-wl5yqyct/receipt.json",
+      "bytes": 1348,
+      "sha256": "409e905a341508c99e4195ce42581f9b1b786b7a652cfe9873e369d113f85415"
+    },
+    {
+      "path": "raw/probes/aud543-P09-wl5yqyct/ref/qualification-checkpoints.csv",
+      "bytes": 190,
+      "sha256": "5db9fa3eb016a2ff75cbc9a37ae0074c229a2f523d9744a0b0f48864ccaef9b7"
+    },
+    {
+      "path": "raw/probes/compare_artifacts-original.py",
+      "bytes": 48106,
+      "sha256": "8d50a99c8f54121294d018b4842df26328b2a161da39400c9a83781ff920bbf9"
+    },
+    {
+      "path": "raw/probes/probe-receipts.json",
+      "bytes": 33861,
+      "sha256": "8f2104257d618ee6e53a2242173f383c3d64f7588a56094dca59e797cd026b44"
+    },
+    {
+      "path": "raw/probes/replay-policy-original.json",
+      "bytes": 1295,
+      "sha256": "2b8fae8f421e599b2be985554ea3ea72842d582073489bfa4007b76ca29d2724"
+    },
+    {
+      "path": "remaining-debt.md",
+      "bytes": 1339,
+      "sha256": "c81fd19aa62a69a1ef04a409e89b225c00a736e6d8cbad3653231cbc25730def"
+    },
+    {
+      "path": "replay-clean-revalidation.md",
+      "bytes": 2409,
+      "sha256": "5702b2044e7e2b3098ba03a8a5c5d503a2c2c7a935fe9945cfac74efb22f4e49"
+    },
+    {
+      "path": "reproduction.md",
+      "bytes": 4686,
+      "sha256": "fb585b35479af5e2892ef4ada38ad66214ac11327b43efac9e35177a1432d144"
+    },
+    {
+      "path": "research-entrypoint-inventory.md",
+      "bytes": 3619,
+      "sha256": "936e46e941e7d24a5bd726b47cb5bf5fd0c5f1ca60d48ccb1f750f8e5d042136"
+    },
+    {
+      "path": "research-execution-matrix.csv",
+      "bytes": 16742,
+      "sha256": "b744ec5ba81b614d56840d0622d741ad19cfa1ef184c0cf9a7b932ce95793e4c"
+    },
+    {
+      "path": "source-admission-and-provenance-contract.md",
+      "bytes": 5826,
+      "sha256": "4387dba2134c0adf1b78ee722a02a687be947a961a1cc12c8a1c27e0344cf80b"
+    },
+    {
+      "path": "static-analysis-before-after.md",
+      "bytes": 1905,
+      "sha256": "61ab526365c6f9f7cb8b8cc824ee7d9378ae3a0a263cb86f5f2485f7d5d078e3"
+    },
+    {
+      "path": "test-suite-inventory.md",
+      "bytes": 1663,
+      "sha256": "336b1afb8fafdf08059218b5d1b27a7c6538b164420931ebbd6e7674ff714efc"
+    },
+    {
+      "path": "verification-scripts/DInfinityRawBitObservationTest.kt",
+      "bytes": 11366,
+      "sha256": "02835064328074dc7c5205ff6357f4f4769562ea0395e8673c3ead4a472960c1"
+    },
+    {
+      "path": "verification-scripts/SHA256SUMS",
+      "bytes": 1038,
+      "sha256": "c9b454432304f8690fbe7726f81e1f5913395937a0b059b155eff19c8b4302fe"
+    },
+    {
+      "path": "verification-scripts/build_execution_matrix.py",
+      "bytes": 4573,
+      "sha256": "601e6fb727672dfec2c6fadcda802c7ce6c334f5455b4f018480956212c96834"
+    },
+    {
+      "path": "verification-scripts/build_external_inventory.py",
+      "bytes": 5813,
+      "sha256": "d1b35a0473b344ae3620acdc4a3afc61853b4e61b0d316f978c4818631ca6e65"
+    },
+    {
+      "path": "verification-scripts/build_matrix_rows.py",
+      "bytes": 19019,
+      "sha256": "7c91f352824af9e7106e09912cd1172bbe210d46eb859f5512182dda7bc71494"
+    },
+    {
+      "path": "verification-scripts/compare_replay.py",
+      "bytes": 1667,
+      "sha256": "e296fd21a26660f5beaf76b5c2e131dd4d6a04b6aa65d0cf5e00669ed27a45c5"
+    },
+    {
+      "path": "verification-scripts/dinf_controls.py",
+      "bytes": 4362,
+      "sha256": "37fd56e35ae228d243a98a297b83be861d68e7632f36e9f96ba9aa5084d3c6c7"
+    },
+    {
+      "path": "verification-scripts/dinf_verify_observations.py",
+      "bytes": 2320,
+      "sha256": "788e029ce06e52f86dd88835aba9539d4dd4023e6987644074ccc1a62e8898f5"
+    },
+    {
+      "path": "verification-scripts/junit_inventory.py",
+      "bytes": 2217,
+      "sha256": "46b0a778be6e5055c5b7799e99e2998c8d027a8e26c3308e39a6ddbedf485e3e"
+    },
+    {
+      "path": "verification-scripts/package_evidence.py",
+      "bytes": 2871,
+      "sha256": "9541e02ba81bc9d08eb256701b90a13ba141d1754a03efdd2d0526de7894faf3"
+    },
+    {
+      "path": "verification-scripts/package_evidence_544.py",
+      "bytes": 5259,
+      "sha256": "58cfbc50e22954d21ca462d39574c88da50a2b255ef082cc07155ace7ee19449"
+    },
+    {
+      "path": "verification-scripts/recompute_acceptance.py",
+      "bytes": 1935,
+      "sha256": "94c4ff5fae48db8205dcc801fbd1804cf62eb868faa27f48957f520d6a3ea35a"
+    },
+    {
+      "path": "verification-scripts/rerun_full_candidate.sh",
+      "bytes": 1066,
+      "sha256": "ef98c01265b1e2db8f75e832771aa362498594fd5b1c0c796b7624ad99c4c638"
+    },
+    {
+      "path": "verification-scripts/run_aud543_probes.py",
+      "bytes": 9772,
+      "sha256": "2882e58efad38ad61e10c61cf26c4f3b58988a33bfcb4a064cdb6652a6e3ab77"
+    },
+    {
+      "path": "verification-scripts/run_final_gates.sh",
+      "bytes": 1419,
+      "sha256": "0313654c00fa8d69b0b564a819e9703c4e14a3edb0e2a68afaa2284701445437"
+    },
+    {
+      "path": "verification-scripts/run_final_gates_544.sh",
+      "bytes": 2092,
+      "sha256": "268d5f508ce6ead9958301c448879519948243709dbafebc68611942778f6e9e"
+    },
+    {
+      "path": "verification-scripts/run_full_replay.sh",
+      "bytes": 1057,
+      "sha256": "ce947854c084c9b4661c882ca8f7c12e6301d50026519a123e86250137cfa6af"
+    },
+    {
+      "path": "verification-scripts/run_gzip_pair.sh",
+      "bytes": 1077,
+      "sha256": "cf0a983d7c6608780b07028123b01bd56a5f7d54820b746c5da2ac261aa22d8e"
+    },
+    {
+      "path": "verification-scripts/run_noise_regen.sh",
+      "bytes": 623,
+      "sha256": "4479df693aa54613b31daa4103704c7b77d15fa841e0377539389360f020388f"
+    },
+    {
+      "path": "verification-scripts/source_manifest.py",
+      "bytes": 2180,
+      "sha256": "9d76bd94148efd4e75b5c81520b03246e7f82d88656e52129024919655a57c0e"
+    },
+    {
+      "path": "verification-scripts/verify_pins.py",
+      "bytes": 3673,
+      "sha256": "fbd789ece4a972a76b064fe234ba6519c2c0bd069c481a14d3af526bdbff3d08"
+    }
+  ],
+  "externalArtifacts": {
+    "schemaVersion": 1,
+    "artifacts": [
+      {
+        "id": "replay-full-reference",
+        "retained_location": "/Users/redcollar/.codex/worktrees/phase3b4a543/work/runs/full-ref",
+        "file_count": 217,
+        "total_bytes": 7767699111,
+        "tree_sha256": "7198cc34d4097b5831f086e9e44971576f66079041540b04ef304c0a8e5653ba",
+        "source": "TerrainHierarchyPhase3A2bReplay reference c948725 (clean pre-decomposition)",
+        "command": "./gradlew :core:terrainHierarchyPhase3A2bReplay --args=\"<out>\" --no-daemon",
+        "regeneration": "rerun the Replay task at c948725 in a clean worktree",
+        "files": [
+          {
+            "path": "README.md",
+            "bytes": 2703,
+            "sha256": "f1ec0bdf3af9ceb05eb2ea0b75f40aa636c22e1cb324cfbf728c65ea42681c48"
+          },
+          {
+            "path": "cascade-accounting-validation.csv",
+            "bytes": 8650,
+            "sha256": "ff2a3a2404393ab548655e81ce202d315af00f9b8276787238bec53358c7d011"
+          },
+          {
+            "path": "cross-region-elevation.csv",
+            "bytes": 9693,
+            "sha256": "a563a7da7338459923f6ba80fc0c0fa68106bc06d8dbc05658d922b2aa1a7102"
+          },
+          {
+            "path": "determinism-component-differences.csv",
+            "bytes": 3088413,
+            "sha256": "dedbd3c9dedafa400d4e7529169a6d08c9ac369878484637a6d621d5dbfca5f7"
+          },
+          {
+            "path": "effective-graph-validation.csv",
+            "bytes": 411,
+            "sha256": "2c5d6cb35d6e390586c47946f882f6ef8e371595d6337f2426fb4fee73740c4b"
+          },
+          {
+            "path": "failure-inventory.csv",
+            "bytes": 1594626,
+            "sha256": "8d9fde82757c14029a804d99e4f26cd30b90e53536757debd64ae99b9fbae944"
+          },
+          {
+            "path": "generation-dependency-metrics.csv",
+            "bytes": 973,
+            "sha256": "deb476174508978930c39b180a501f69d9b459154cf82ee98a73e2147a2c9f4b"
+          },
+          {
+            "path": "independent-lake-water-ledger.csv",
+            "bytes": 25326,
+            "sha256": "bf384a13a5b27c171ec072781b08a386dac476f780f8cca89e0bf761b5c48de9"
+          },
+          {
+            "path": "lake-auxiliary-determinism.csv",
+            "bytes": 166039,
+            "sha256": "87de53396d6d4e2f9d2c760c764aea78140efa4f96e9d2ec927dfa3aeaad4152"
+          },
+          {
+            "path": "lake-auxiliary-regions.csv",
+            "bytes": 195122,
+            "sha256": "3dc468fed75e8cc2256ad6fb41837ca73353793eb3a7816c4ba41b80655e98d6"
+          },
+          {
+            "path": "lake-bathymetry-validation.csv",
+            "bytes": 1381479898,
+            "sha256": "fc4b765d92c6d5e944d7934d393840578124e46cd50ba61710bd89603772678f"
+          },
+          {
+            "path": "lake-boundary-validation.csv",
+            "bytes": 235175,
+            "sha256": "2519a2f5f150f7aa83bcc5295874ca5b51ed5c73b860cf4ec859a1a3e158de8c"
+          },
+          {
+            "path": "lake-conditioning.csv",
+            "bytes": 930636254,
+            "sha256": "0f26f1007ce8266046348c0b9d1c19307ef1115986290917f13779bf29957d1d"
+          },
+          {
+            "path": "lake-connectivity.csv",
+            "bytes": 199126,
+            "sha256": "83cf06f2a3842f8cd5b214cbcc4c7f2902b6761b60a87bcfe8a0bfc1ea452248"
+          },
+          {
+            "path": "lake-contracts.csv",
+            "bytes": 6589273,
+            "sha256": "d415e3be840806e383dd3c5174d208ed4fc076cd846b561ca549af0743b1ea53"
+          },
+          {
+            "path": "lake-dependency-closure.csv",
+            "bytes": 200105,
+            "sha256": "c44eab8f6e72988e6b2fcf1f32de1ec41afb4524b2d8d2fd811148e9fb8a86d3"
+          },
+          {
+            "path": "lake-footprint-validation.csv",
+            "bytes": 69981,
+            "sha256": "94ae0ec9cc2124bdd9032f117e8e0e4c2adc0eeeea850de8fdbe30766c3ee1a1"
+          },
+          {
+            "path": "lake-inflow-validation.csv",
+            "bytes": 96927,
+            "sha256": "52449a4cfe93296a7dc15bd12183ef58120e0b9642879deda0bbd0085111739c"
+          },
+          {
+            "path": "lake-measurement-completeness.csv",
+            "bytes": 13638,
+            "sha256": "9deb38fa1f44c739ab1e0929d241f228cd4d89b0c38f0506a3d279cf4087b559"
+          },
+          {
+            "path": "lake-parent-l1-destinations.csv",
+            "bytes": 919562,
+            "sha256": "c5de8ee9092f66137364d318b5049e0092f3ba9f45bd737f00e8adabae5ea537"
+          },
+          {
+            "path": "lake-shoreline-segments.csv",
+            "bytes": 60666697,
+            "sha256": "a9196f6a95ea74e0cbe65a95dbff08550f59e2b0d7a4b4700ebf703bcab8866b"
+          },
+          {
+            "path": "lake-source-contributions.csv",
+            "bytes": 603046,
+            "sha256": "fb766290397ca0076564faddb6ac3ffa9066f94c3590c73da97aea1882ac830d"
+          },
+          {
+            "path": "lake-source-provenance.csv",
+            "bytes": 1467649,
+            "sha256": "98629714b7ec7ecf2429f206593dec44e07e6220a833de39e9d1127f65157634"
+          },
+          {
+            "path": "lake-spillway-source-reconstruction.csv",
+            "bytes": 21133,
+            "sha256": "343f479cb27f3c1e4492f1443a224eb22d4cc2d55b4643f488abc81a81a5300a"
+          },
+          {
+            "path": "lake-stitched-geometry-validation.csv",
+            "bytes": 3453,
+            "sha256": "febcda8c41b02b001f8f8cd2ec8601c9b3747a554dbf564cb10f53d0a2f1bf28"
+          },
+          {
+            "path": "lake-stitched-shoreline-segments.csv",
+            "bytes": 5858187,
+            "sha256": "fbb815f8d9bb78ffee41034de6bdddafece05881b524115773438e898694a6b7"
+          },
+          {
+            "path": "lake-terrain-reconciliation.csv",
+            "bytes": 1316691270,
+            "sha256": "237054c3ed16b253c2398c33d9136f3866c216197874c39507abc9b6fe5a4ff7"
+          },
+          {
+            "path": "lake-transfer-identity-validation.csv",
+            "bytes": 15582,
+            "sha256": "b83d757026fda1e616cc9cc850251f259f3d0943e6bbf16c6cc660917c0ea735"
+          },
+          {
+            "path": "lake-water-ledger.csv",
+            "bytes": 100433,
+            "sha256": "c406e2d7eace7292245a3a5f20e4c3e7efd38a24d3840cfd7ac9f11a390a77da"
+          },
+          {
+            "path": "phase-performance.csv",
+            "bytes": 417121,
+            "sha256": "4019ef725723a31bfe9bd9459808c3fa0c19eeaa2c9707800330322582a970c3"
+          },
+          {
+            "path": "qualification-checkpoints.csv",
+            "bytes": 5048,
+            "sha256": "8e3a09c8d8cc3179bbe71611f372cd5cb47eb6bdc04075c1045b14184c4c39d4"
+          },
+          {
+            "path": "regional-lake-fragment-ledger.csv",
+            "bytes": 192604,
+            "sha256": "1bae0a53d0fb945dc281f70b1541104f2f3097d46c3eafa12413389adb7202a4"
+          },
+          {
+            "path": "regional-routing-context.csv",
+            "bytes": 8539442,
+            "sha256": "32644b08e45e1581b2a30904a800cfcfc9ed943b1e7608af0ba59632987187f5"
+          },
+          {
+            "path": "regional-state-component-fingerprints.csv",
+            "bytes": 519719,
+            "sha256": "92f8644e6955b8a583e44319da971f338a42be54d37ae45f2bac44a09458ef43"
+          },
+          {
+            "path": "regional-state-fingerprints.csv",
+            "bytes": 99687,
+            "sha256": "0da4f52da402304232145123e07a830af9fbc82a5bbb614a1c45256f0a6a36b8"
+          },
+          {
+            "path": "regional-water-ledger.csv",
+            "bytes": 138171,
+            "sha256": "21f21077b237d63e38df7a95e3557998a643f378e3a1952ab8dbe7bfbcdcf25f"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-adaptive-refinement-patches.png",
+            "bytes": 3723,
+            "sha256": "7eb98c420b509aebd15c739ba06555a6d525374f654558acd9ba0a7c4eb21b53"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 14970,
+            "sha256": "00161acb8d17c3e7d16ccc546dc5be6897c9a511ec74449ad4a68e8010fa029b"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-conditioned-l1-hydrology.png",
+            "bytes": 214889,
+            "sha256": "81241df956b4eed704f011ceefb629d8533228b272521dc3f5d3de115408269d"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-conditioning-difference.png",
+            "bytes": 81906,
+            "sha256": "ef8f32ce02899b4f89a8079f1d2a19f12d1e2b8b7bd0d8513666fa730e76b960"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-effective-flow.png",
+            "bytes": 348574,
+            "sha256": "60f72600f7dd8f8665bc292b1612b95003b05935885f9ae01cb47583015c736b"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-fractional-shoreline-polygons.png",
+            "bytes": 168691,
+            "sha256": "1dbacea5edc53fa466db6f73b9abb1835d514818f4308636f08b24349b984f6f"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-l1-terrain-and-flow.csv",
+            "bytes": 43242433,
+            "sha256": "b1dc5551bd477ab0e9e45a5d96196b852c8960290c2c93264aa81f276fdeb916"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-lake-bed-correction.png",
+            "bytes": 29479,
+            "sha256": "e964387296a7013cb5283bf1f8284e0a6f04ac849ac11c9f28e8391831cf72d3"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 21746,
+            "sha256": "49973eddd40b52cb098a60b44bc2106d3cc8658f2db4f2ae8f95b8d589a60ddc"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-original-l1-terrain.png",
+            "bytes": 211840,
+            "sha256": "bfc6d4970b895294c3e95ccf9c840d3e5bfab6911e89bbcf4dd3ab7b77832022"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-refined-lake-footprint.png",
+            "bytes": 20168,
+            "sha256": "a1760ed465344e9397e1a29a2caaf1c644295b10a7ab919ed931fab3e9b531ad"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched.png",
+            "bytes": 65916,
+            "sha256": "45bcb1e4815929133e317b76b815e7fc6cbe7dfdea6e5b2d573996c0dcdb7c5a"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-adaptive-refinement-patches.png",
+            "bytes": 3723,
+            "sha256": "7eb98c420b509aebd15c739ba06555a6d525374f654558acd9ba0a7c4eb21b53"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 14970,
+            "sha256": "00161acb8d17c3e7d16ccc546dc5be6897c9a511ec74449ad4a68e8010fa029b"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-conditioned-l1-hydrology.png",
+            "bytes": 214889,
+            "sha256": "81241df956b4eed704f011ceefb629d8533228b272521dc3f5d3de115408269d"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-conditioning-difference.png",
+            "bytes": 81906,
+            "sha256": "ef8f32ce02899b4f89a8079f1d2a19f12d1e2b8b7bd0d8513666fa730e76b960"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-effective-flow.png",
+            "bytes": 348574,
+            "sha256": "60f72600f7dd8f8665bc292b1612b95003b05935885f9ae01cb47583015c736b"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-fractional-shoreline-polygons.png",
+            "bytes": 168691,
+            "sha256": "1dbacea5edc53fa466db6f73b9abb1835d514818f4308636f08b24349b984f6f"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-l1-terrain-and-flow.csv",
+            "bytes": 43242433,
+            "sha256": "b1dc5551bd477ab0e9e45a5d96196b852c8960290c2c93264aa81f276fdeb916"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-lake-bed-correction.png",
+            "bytes": 29479,
+            "sha256": "e964387296a7013cb5283bf1f8284e0a6f04ac849ac11c9f28e8391831cf72d3"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 21746,
+            "sha256": "49973eddd40b52cb098a60b44bc2106d3cc8658f2db4f2ae8f95b8d589a60ddc"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-original-l1-terrain.png",
+            "bytes": 211840,
+            "sha256": "bfc6d4970b895294c3e95ccf9c840d3e5bfab6911e89bbcf4dd3ab7b77832022"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-refined-lake-footprint.png",
+            "bytes": 20168,
+            "sha256": "a1760ed465344e9397e1a29a2caaf1c644295b10a7ab919ed931fab3e9b531ad"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched.png",
+            "bytes": 65907,
+            "sha256": "6b28c7d0bcfe18cd7612279a341568d965faf48185bbca41faac9394a99e9966"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-adaptive-refinement-patches.png",
+            "bytes": 3723,
+            "sha256": "7eb98c420b509aebd15c739ba06555a6d525374f654558acd9ba0a7c4eb21b53"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 14970,
+            "sha256": "00161acb8d17c3e7d16ccc546dc5be6897c9a511ec74449ad4a68e8010fa029b"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-conditioned-l1-hydrology.png",
+            "bytes": 214884,
+            "sha256": "c2b0523c12472e24876d17e5ced418ff2aac9f931bb9e381ce21e385c2a7545a"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-conditioning-difference.png",
+            "bytes": 81908,
+            "sha256": "6dd704659dcceed814255ee6e77bc5835fedad59d3c60dd3ded3f1ff2d030d29"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-effective-flow.png",
+            "bytes": 348574,
+            "sha256": "60f72600f7dd8f8665bc292b1612b95003b05935885f9ae01cb47583015c736b"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-fractional-shoreline-polygons.png",
+            "bytes": 168691,
+            "sha256": "1dbacea5edc53fa466db6f73b9abb1835d514818f4308636f08b24349b984f6f"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-l1-terrain-and-flow.csv",
+            "bytes": 43242448,
+            "sha256": "bc920b776b283597253fa00780054fc0a9d23a06f005b54c99c7d09936743dcf"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-lake-bed-correction.png",
+            "bytes": 29479,
+            "sha256": "e964387296a7013cb5283bf1f8284e0a6f04ac849ac11c9f28e8391831cf72d3"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 21746,
+            "sha256": "49973eddd40b52cb098a60b44bc2106d3cc8658f2db4f2ae8f95b8d589a60ddc"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-original-l1-terrain.png",
+            "bytes": 211840,
+            "sha256": "bfc6d4970b895294c3e95ccf9c840d3e5bfab6911e89bbcf4dd3ab7b77832022"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-refined-lake-footprint.png",
+            "bytes": 20168,
+            "sha256": "a1760ed465344e9397e1a29a2caaf1c644295b10a7ab919ed931fab3e9b531ad"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched.png",
+            "bytes": 65921,
+            "sha256": "86d29868bffd105bc252e00e3c1e18f251d30717827fb5f400bfbf0130fde633"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-adaptive-refinement-patches.png",
+            "bytes": 3723,
+            "sha256": "7eb98c420b509aebd15c739ba06555a6d525374f654558acd9ba0a7c4eb21b53"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 14970,
+            "sha256": "00161acb8d17c3e7d16ccc546dc5be6897c9a511ec74449ad4a68e8010fa029b"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-conditioned-l1-hydrology.png",
+            "bytes": 214889,
+            "sha256": "81241df956b4eed704f011ceefb629d8533228b272521dc3f5d3de115408269d"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-conditioning-difference.png",
+            "bytes": 81906,
+            "sha256": "ef8f32ce02899b4f89a8079f1d2a19f12d1e2b8b7bd0d8513666fa730e76b960"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-effective-flow.png",
+            "bytes": 348574,
+            "sha256": "60f72600f7dd8f8665bc292b1612b95003b05935885f9ae01cb47583015c736b"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-fractional-shoreline-polygons.png",
+            "bytes": 168691,
+            "sha256": "1dbacea5edc53fa466db6f73b9abb1835d514818f4308636f08b24349b984f6f"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-l1-terrain-and-flow.csv",
+            "bytes": 43242433,
+            "sha256": "b1dc5551bd477ab0e9e45a5d96196b852c8960290c2c93264aa81f276fdeb916"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-lake-bed-correction.png",
+            "bytes": 29479,
+            "sha256": "e964387296a7013cb5283bf1f8284e0a6f04ac849ac11c9f28e8391831cf72d3"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 21746,
+            "sha256": "49973eddd40b52cb098a60b44bc2106d3cc8658f2db4f2ae8f95b8d589a60ddc"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-original-l1-terrain.png",
+            "bytes": 211840,
+            "sha256": "bfc6d4970b895294c3e95ccf9c840d3e5bfab6911e89bbcf4dd3ab7b77832022"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-refined-lake-footprint.png",
+            "bytes": 20168,
+            "sha256": "a1760ed465344e9397e1a29a2caaf1c644295b10a7ab919ed931fab3e9b531ad"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched.png",
+            "bytes": 65907,
+            "sha256": "6b28c7d0bcfe18cd7612279a341568d965faf48185bbca41faac9394a99e9966"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-adaptive-refinement-patches.png",
+            "bytes": 2068,
+            "sha256": "96f726d66754531a0ed9798e0bbfc19710fbaf148ce81ac804e2577e2169185f"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 5413,
+            "sha256": "e4ec1f53b54672242cb725526eb243f8a511a0e605a0d99b355eee09b1ab1309"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-conditioned-l1-hydrology.png",
+            "bytes": 108021,
+            "sha256": "48637d99896bf50356f0f5306dbe129a7de2e00b3c529f9a2cca3cad081f6f92"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-conditioning-difference.png",
+            "bytes": 42998,
+            "sha256": "b68ce5baa469de105295adce5ed3201e17becf3e94d8a48dc17d7e8954315b64"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-effective-flow.png",
+            "bytes": 203259,
+            "sha256": "e6ea640086cfa703720e03dcd54596850c088fae5bf7853129e0ffa205e11ec0"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-fractional-shoreline-polygons.png",
+            "bytes": 52374,
+            "sha256": "4eb6c80b99fec83b0f97b17a5111bf3e6d13452d66299252457bcf0090f24dae"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-l1-terrain-and-flow.csv",
+            "bytes": 24079351,
+            "sha256": "b834909d64775cd4c3ee02f12ef5bedfddd765b28d47304066f88f323b133da4"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-lake-bed-correction.png",
+            "bytes": 12462,
+            "sha256": "9c781d56e6a4d0832f75b3bab548719b65d78350563f162b8dc70883e864ae02"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 8476,
+            "sha256": "1735a32bd0ec8561c16df0ed4d2ad547284a057f02520a50d96d7c9cba814f3d"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-original-l1-terrain.png",
+            "bytes": 106118,
+            "sha256": "d19bdc269345e7854ada410dc955ca3b4d2d4884d9f92163a4721bf4e8409884"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-refined-lake-footprint.png",
+            "bytes": 7882,
+            "sha256": "2ab0d0d5d7fd7fc0cfbbb39d026959b17bf48d1194b55153ddc8772cfe6036e5"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched.png",
+            "bytes": 37243,
+            "sha256": "3280734ecf168b76154431fc4d9708ab4afdbcc5f3ef446c6e7bde2c286a3bf5"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-adaptive-refinement-patches.png",
+            "bytes": 916,
+            "sha256": "aecd3026c6ab7ff539e3f138948903c380c7bd44dc4f4319db3164f9dcaa0827"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 1818,
+            "sha256": "bb14fb2dfab52a4911d652a40b832b4b5f3375f35cd400e3e9d1b437fc6ae582"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-conditioned-l1-hydrology.png",
+            "bytes": 38727,
+            "sha256": "32ecb19fd2ca13901900a2d89e2d165f22c846cb05adc804fbc4e671e46ac330"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-conditioning-difference.png",
+            "bytes": 13531,
+            "sha256": "137b0188337e9208fb178522284e3c502464c9b412c47ca1480d3b73c91c363d"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-effective-flow.png",
+            "bytes": 67549,
+            "sha256": "bbd14f9190b91bae26699e61458fc89c0747c2303cdd18eed8a94b3e5e5ff5ce"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-fractional-shoreline-polygons.png",
+            "bytes": 14871,
+            "sha256": "e9c40ce6646be0a4c9c38c901998e5dafea1deb33003a1c122843dd74dda6ce6"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-l1-terrain-and-flow.csv",
+            "bytes": 7958659,
+            "sha256": "19db3ed596cb6e824e863e0cccbdd8636b6b0c58de3267c66b5b09b9be82261b"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-lake-bed-correction.png",
+            "bytes": 4177,
+            "sha256": "e80275df1ebb7128cf2f4241647a880985af22fc6c29ec056b41ca6bc9346dc4"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 2980,
+            "sha256": "e8ed83272bb166b7960018c08e934ddc2cfe3eeb865688da68f36c1067adb873"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-original-l1-terrain.png",
+            "bytes": 38502,
+            "sha256": "88228a22af60d9c7daac32ea586637e74c8fac0aaf472e72446efd4422220289"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-refined-lake-footprint.png",
+            "bytes": 2809,
+            "sha256": "9b8b2b415a21cd1245f3763048db9b34c7f7a4fabdbc449e4f29ac13e08d3b07"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched.png",
+            "bytes": 12685,
+            "sha256": "bff67cf764cc4ef0b8b1b1164e133b5941d97cdfdef0e9e713b24514de7fb801"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-adaptive-refinement-patches.png",
+            "bytes": 916,
+            "sha256": "aecd3026c6ab7ff539e3f138948903c380c7bd44dc4f4319db3164f9dcaa0827"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 1818,
+            "sha256": "bb14fb2dfab52a4911d652a40b832b4b5f3375f35cd400e3e9d1b437fc6ae582"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-conditioned-l1-hydrology.png",
+            "bytes": 38928,
+            "sha256": "def1556d7e7a17edfef1fdd0e93532c0526caa91237696423cdc1427e376cafb"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-conditioning-difference.png",
+            "bytes": 16850,
+            "sha256": "f8e03621f7c1219f21e777798ab242c42339e083b9312c033cb5c2894e365702"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-effective-flow.png",
+            "bytes": 70827,
+            "sha256": "dbcdb9e5ee9e425fd810e198780e603b2b80b0a391ca76e19dd82b45d545863c"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-fractional-shoreline-polygons.png",
+            "bytes": 14871,
+            "sha256": "e9c40ce6646be0a4c9c38c901998e5dafea1deb33003a1c122843dd74dda6ce6"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-l1-terrain-and-flow.csv",
+            "bytes": 8767871,
+            "sha256": "210ddec06180d76dc15bc9c296b1eebacb223b37abb07648cce07782fdb8a601"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-lake-bed-correction.png",
+            "bytes": 4173,
+            "sha256": "4fc0df6de059bc0018fd249f54db3004644846342b093617a265a3eca1597fd7"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 2980,
+            "sha256": "f06da69fb2009a4e09afe4fc60a36ffbf122269e36aa3af0bf39e836db760382"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-original-l1-terrain.png",
+            "bytes": 37718,
+            "sha256": "64a3832f8428908df49b3225cc93167ffe764f4d385b3674bccbb5cd805c5c05"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-refined-lake-footprint.png",
+            "bytes": 2808,
+            "sha256": "ac695c2838eb50cdecc15a7df091780ba2671c659f75ebb22603e8beeceddf5b"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched.png",
+            "bytes": 13325,
+            "sha256": "a9e7e463901a06065152e7a0b69b6aaa175efac92d23adf309ea69fc46668036"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-adaptive-refinement-patches.png",
+            "bytes": 356,
+            "sha256": "07dd98d566ffbddafd5cab3ac6360f4bb706bee5e6a2355ccae9946befd7d535"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 356,
+            "sha256": "07dd98d566ffbddafd5cab3ac6360f4bb706bee5e6a2355ccae9946befd7d535"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-conditioned-l1-hydrology.png",
+            "bytes": 10007,
+            "sha256": "322faf2590966858353d82507c697ee597b204cce03f71a7ed4d5c0b6d2cf5b9"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-conditioning-difference.png",
+            "bytes": 3600,
+            "sha256": "3f2bf4fb2bec387701c9e2faa25afbb0c57c0e6a2e7f8382d7dcf98065c4ae42"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-effective-flow.png",
+            "bytes": 9632,
+            "sha256": "25c92b5dbffd66128847a702b8d7ed218e11fed0d9ab989d7199e64ef43869f8"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-fractional-shoreline-polygons.png",
+            "bytes": 1874,
+            "sha256": "6477f9b774db808235b98b5558211a8606f6bbc844e3afc2017f37ad3424cb9a"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-l1-terrain-and-flow.csv",
+            "bytes": 1257324,
+            "sha256": "340c2d6a633ae7d51f47b69cc215c9ffa83cede7b7398c4091ec1038c78c0c10"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-lake-bed-correction.png",
+            "bytes": 549,
+            "sha256": "2ce0f8ab7dd54fb7d94c7123a19eea37f421cc7da848b6627e34651a492f7e26"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 549,
+            "sha256": "2ce0f8ab7dd54fb7d94c7123a19eea37f421cc7da848b6627e34651a492f7e26"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-original-l1-terrain.png",
+            "bytes": 10235,
+            "sha256": "723eaf99f702b5a028cb6f97c871bb9887aed70044780560fa3afa9aada4a3b4"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-refined-lake-footprint.png",
+            "bytes": 549,
+            "sha256": "2ce0f8ab7dd54fb7d94c7123a19eea37f421cc7da848b6627e34651a492f7e26"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched.png",
+            "bytes": 2098,
+            "sha256": "0db05f11ba0bfe4fb4bf2704b0df9179abea353378cd17431bd2f9eec776f528"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-adaptive-refinement-patches.png",
+            "bytes": 356,
+            "sha256": "07dd98d566ffbddafd5cab3ac6360f4bb706bee5e6a2355ccae9946befd7d535"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 356,
+            "sha256": "07dd98d566ffbddafd5cab3ac6360f4bb706bee5e6a2355ccae9946befd7d535"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-conditioned-l1-hydrology.png",
+            "bytes": 9050,
+            "sha256": "c0c7d6452801806b2a185f5a32c16b580fecf0ee1ac79410097af7ff39b6a65b"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-conditioning-difference.png",
+            "bytes": 4507,
+            "sha256": "89a8e720905a4143bd6985ce7530b0bbf126a88ec1341802ce03f0ccd0b40e1f"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-effective-flow.png",
+            "bytes": 8526,
+            "sha256": "d06db7338ae0c41737262516cbbf3daec51dbb547ee550a559c772084f511af3"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-fractional-shoreline-polygons.png",
+            "bytes": 1874,
+            "sha256": "6477f9b774db808235b98b5558211a8606f6bbc844e3afc2017f37ad3424cb9a"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-l1-terrain-and-flow.csv",
+            "bytes": 1250098,
+            "sha256": "99c33bc2d7a132e1938cff49d5c50b7cfb01dbba9df8e6a12f7327afed87cd9b"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-lake-bed-correction.png",
+            "bytes": 549,
+            "sha256": "2ce0f8ab7dd54fb7d94c7123a19eea37f421cc7da848b6627e34651a492f7e26"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 549,
+            "sha256": "2ce0f8ab7dd54fb7d94c7123a19eea37f421cc7da848b6627e34651a492f7e26"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-original-l1-terrain.png",
+            "bytes": 8777,
+            "sha256": "5fbf08f4947e4c7a7a467269cae6db2428d36e96d1e4403991bab7bcf3364c9c"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-refined-lake-footprint.png",
+            "bytes": 549,
+            "sha256": "2ce0f8ab7dd54fb7d94c7123a19eea37f421cc7da848b6627e34651a492f7e26"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched.png",
+            "bytes": 1633,
+            "sha256": "09f1f70e353cc8d32688b770509cccf26b7615ad4510ffd19e9037c4a91b4dc1"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-adaptive-refinement-patches.png",
+            "bytes": 708,
+            "sha256": "9ceb82052813bc27db133da4f410406bae372328cff95faae55f8333ee58b1cb"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 1843,
+            "sha256": "7dc38f2ce1b847c78da3225a548a2ad30e5b79da2498cb5799c5645c9ffcc8fd"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-conditioned-l1-hydrology.png",
+            "bytes": 34046,
+            "sha256": "1d4d1caf64b25d5b04a1bbbf0a5e4259cd63c5fbb3111c0ed6ba1cf601c81f65"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-conditioning-difference.png",
+            "bytes": 12962,
+            "sha256": "87479f9c837f3cdf524775af8bbe641aca5bee8c1f0dbe8d0f224723c73a2bc5"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-effective-flow.png",
+            "bytes": 63503,
+            "sha256": "d5b0339587d1ade4dd678d9a86de93b9cc786fc60d1820d007358695b55627ee"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-fractional-shoreline-polygons.png",
+            "bytes": 14949,
+            "sha256": "0c0193afc4ef2ed10fe2ca17714b41f116053d3c20d593e3d81fa513b9d6aad0"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-l1-terrain-and-flow.csv",
+            "bytes": 7467868,
+            "sha256": "243f0b34f9a855c93e200e680ad24a0599bfc14be8758b3836b25e867316753a"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-lake-bed-correction.png",
+            "bytes": 3983,
+            "sha256": "88d0fa4b4ee5dffa56ea9470e615ea95702d233ebb9a3e86c608d47c51af6d9e"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 2593,
+            "sha256": "edebbe9192c7994825636ed08930056b59a1ced991b79b83d1d743f7fdcc2714"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-original-l1-terrain.png",
+            "bytes": 33585,
+            "sha256": "957e3723809f10d5ffe6f0e4d1abe614394be42b1686824eb914cfa8e83b3236"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-refined-lake-footprint.png",
+            "bytes": 2396,
+            "sha256": "ae09c1d51fabd96a6bf4c69edcc7a75ae2238b2f2c4be02fdf43ba47b5a0a37a"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched.png",
+            "bytes": 11390,
+            "sha256": "3b3faa1f59fe5f37df2e76f397f458e723527af6ad9e325887daf6c8cffd8923"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-adaptive-refinement-patches.png",
+            "bytes": 1124,
+            "sha256": "1a9fc5b19896fd646d62ac74b7e62b8f0f014438420cca0b30b011b479ae65a1"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 2699,
+            "sha256": "476f88c0e66b9c7b61b668f6fdfb266c5724d2448f30ae838fd4f84d8696266f"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-conditioned-l1-hydrology.png",
+            "bytes": 50744,
+            "sha256": "c9fdb8d94eb458a57f85b27e97b1cdfa289e30f3321716e330efb8bfc5e65e32"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-conditioning-difference.png",
+            "bytes": 17349,
+            "sha256": "ea9b2a7c0f04695aa7958273fefa1d41748fd1125c38a355526fb14da1b59c3c"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-effective-flow.png",
+            "bytes": 104392,
+            "sha256": "85501defa74d57c6403d1383ec0b557fc0d5dc141bcec05b6985da7fb38626d4"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-fractional-shoreline-polygons.png",
+            "bytes": 22241,
+            "sha256": "01bcd820efe7540435c3d08ab4af7f31beeb55b86e04c95b9c6747a149e0d366"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-l1-terrain-and-flow.csv",
+            "bytes": 11665111,
+            "sha256": "6737a0d1dd06b878ff909a95075477ac99b0bd74dd23196799a268e3da32cb71"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-lake-bed-correction.png",
+            "bytes": 6118,
+            "sha256": "706bc61fc6bc8e08a570d156461cb92686370c9c4aa2b9739079b294042c885b"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 4078,
+            "sha256": "d495f96777a0c4978aede00c43f0fef2817279d65dee0caa918f15281a9ac726"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-original-l1-terrain.png",
+            "bytes": 50066,
+            "sha256": "af2a6ef325779e2e26d4ff1f9ac8bd9e874e2a962f3301acdefa89f4e9a5d174"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-refined-lake-footprint.png",
+            "bytes": 3772,
+            "sha256": "464f22cc401d77409e84bce0b4f508aa705299f35826df78cd477101685f7f09"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched.png",
+            "bytes": 18689,
+            "sha256": "481c14faa2df4207d8104429cfac7d99dd7414de114b74640eee946ca2f29fbf"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-adaptive-refinement-patches.png",
+            "bytes": 356,
+            "sha256": "07dd98d566ffbddafd5cab3ac6360f4bb706bee5e6a2355ccae9946befd7d535"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 356,
+            "sha256": "07dd98d566ffbddafd5cab3ac6360f4bb706bee5e6a2355ccae9946befd7d535"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-conditioned-l1-hydrology.png",
+            "bytes": 8666,
+            "sha256": "f42f4929f7fd99c3ab141222d21bceefd8f03b633891a41f1b8b225c4fb0cabd"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-conditioning-difference.png",
+            "bytes": 1381,
+            "sha256": "2d890fd4947af9fc9ca0af79b5e9e24d8c9d299a9768a9506196925a1b5cbac5"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-effective-flow.png",
+            "bytes": 12917,
+            "sha256": "b9d5eff22efba7579aea2497942344dd27310a62acc98eb1c63c3e1df514fc4b"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-fractional-shoreline-polygons.png",
+            "bytes": 1874,
+            "sha256": "6477f9b774db808235b98b5558211a8606f6bbc844e3afc2017f37ad3424cb9a"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-l1-terrain-and-flow.csv",
+            "bytes": 1282054,
+            "sha256": "387c24849ca9ab222a88c2a1ac688dbd9db2b2da382c4c67277c84356639c898"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-lake-bed-correction.png",
+            "bytes": 539,
+            "sha256": "9a11ee4855b12a1bf89f67f925c4794e85015c495f50096856169c8e0f2d2142"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 539,
+            "sha256": "9a11ee4855b12a1bf89f67f925c4794e85015c495f50096856169c8e0f2d2142"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-original-l1-terrain.png",
+            "bytes": 8663,
+            "sha256": "4d43113e2a85ddce390e6b22eec7bc25081b440c9e6a6c45c40324e6bc193ff6"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-refined-lake-footprint.png",
+            "bytes": 539,
+            "sha256": "9a11ee4855b12a1bf89f67f925c4794e85015c495f50096856169c8e0f2d2142"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched.png",
+            "bytes": 2397,
+            "sha256": "5685b921ba49a1393ff2636b51d3186b1403261bce8af75e80d4cab98df412a7"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-adaptive-refinement-patches.png",
+            "bytes": 451,
+            "sha256": "71ed26bc747abb9e7a610aa5123594ad6fea920835cbe9272ecd28b9e9bc3dcb"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 609,
+            "sha256": "e94ec244f992bbe52617260eb1b9f719b4e350cfa2393e4d92b754f8f5e7f840"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-conditioned-l1-hydrology.png",
+            "bytes": 18992,
+            "sha256": "a757823ffc54f3a7f30187574f279dea0d7b52e9164ef5a8767586935b2245db"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-conditioning-difference.png",
+            "bytes": 6555,
+            "sha256": "d2497592a204eec4835ad263d376292c8780f15a7959f961787731f8fd52aacb"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-effective-flow.png",
+            "bytes": 25947,
+            "sha256": "b0ea8de14bf1302cee54a5a29b1a8194e00ff0e0e5fb1ead0138329eb8cc91c6"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-fractional-shoreline-polygons.png",
+            "bytes": 4173,
+            "sha256": "8953d29381d01522d18dc933299b28d06b351939c759d1e53f68e9261b27b709"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-l1-terrain-and-flow.csv",
+            "bytes": 3311835,
+            "sha256": "b25b11a4e638606bedbf7216ff0df5fdec82f7a73b14793f3871a347f488ec07"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-lake-bed-correction.png",
+            "bytes": 1419,
+            "sha256": "9d7cd22b3f9b73a36dd5f17f05b6b801efa3730205a6beee194bd1a74d19f694"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 1178,
+            "sha256": "70e1c79ff225d4fb860edc075324269fb2ec7b410d70fb24671a6b051837da9f"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-original-l1-terrain.png",
+            "bytes": 18893,
+            "sha256": "85290ae67ed30808ceb7abda111efe7a7cca6290c91d3e50e5d0dbd0e0e9fd98"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-refined-lake-footprint.png",
+            "bytes": 1142,
+            "sha256": "1eaf33b9c49051b65091cd06b98d633f70f226fabe415d410023c7bdf3036ee3"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched.png",
+            "bytes": 5191,
+            "sha256": "0503ac1b4813bb3319696587a538f22ca229adcf339f119dbd77b384679c8803"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-adaptive-refinement-patches.png",
+            "bytes": 356,
+            "sha256": "07dd98d566ffbddafd5cab3ac6360f4bb706bee5e6a2355ccae9946befd7d535"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 356,
+            "sha256": "07dd98d566ffbddafd5cab3ac6360f4bb706bee5e6a2355ccae9946befd7d535"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-conditioned-l1-hydrology.png",
+            "bytes": 8517,
+            "sha256": "c3b54780cbc56c84fd0ef0bd82ba83fad033deaa6482dc8bf382719c1acaf2fc"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-conditioning-difference.png",
+            "bytes": 3214,
+            "sha256": "354630f86cf3b086770621a983d800196ed19652dc8e12043a49f66b38c5a0e0"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-effective-flow.png",
+            "bytes": 11241,
+            "sha256": "21689d1e2991731752b9226d08ac243671360f0db7a45368414835c8e07e7766"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-fractional-shoreline-polygons.png",
+            "bytes": 1874,
+            "sha256": "6477f9b774db808235b98b5558211a8606f6bbc844e3afc2017f37ad3424cb9a"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-l1-terrain-and-flow.csv",
+            "bytes": 1263276,
+            "sha256": "c6665006b3affe5d74fc8a54965b290501eb7291e0a68073d294602f6d7df570"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-lake-bed-correction.png",
+            "bytes": 539,
+            "sha256": "9a11ee4855b12a1bf89f67f925c4794e85015c495f50096856169c8e0f2d2142"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 539,
+            "sha256": "9a11ee4855b12a1bf89f67f925c4794e85015c495f50096856169c8e0f2d2142"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-original-l1-terrain.png",
+            "bytes": 8487,
+            "sha256": "51fad5d89f9f22fd66e0cec5ef4ed9396f9f95a39ac11cbfa14b17eb3f9c5079"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-refined-lake-footprint.png",
+            "bytes": 539,
+            "sha256": "9a11ee4855b12a1bf89f67f925c4794e85015c495f50096856169c8e0f2d2142"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched.png",
+            "bytes": 2016,
+            "sha256": "b3b3f89d106058e1ab41ab9ca1584b7fed8e2fd9ccf9494199da9325a735a1cb"
+          },
+          {
+            "path": "shared-boundary-constraint-validation.csv",
+            "bytes": 3577,
+            "sha256": "46cf1aceb0cc06ef6e3e810399c7300960ce90deffb5930e2e6b2c8f838d1622"
+          },
+          {
+            "path": "shoreline-geometry-validation.csv",
+            "bytes": 215053,
+            "sha256": "f14ca4b2347094646e28958522cc5f3679d8e0be9773acd7205b77fcc21a5256"
+          },
+          {
+            "path": "shoreline-subcell-coverage.csv",
+            "bytes": 373895709,
+            "sha256": "47d4aa0bf7ea4937700c5297bbf26c4e88e93f615405fdc3a88c2baf0c1ae736"
+          },
+          {
+            "path": "shoreline-subcell-polygons.csv",
+            "bytes": 2008445798,
+            "sha256": "950bec2787a2ccd0b9a61f12ff37be4abbd497e259aa4cade084120df9dd07af"
+          },
+          {
+            "path": "spillway-measurement-validation.csv",
+            "bytes": 232035,
+            "sha256": "ab5a23619b8d3b0bad12263378d7aae56cc5cba8c03c3186b969f47bbba241a0"
+          },
+          {
+            "path": "spillway-validation.csv",
+            "bytes": 232035,
+            "sha256": "ab5a23619b8d3b0bad12263378d7aae56cc5cba8c03c3186b969f47bbba241a0"
+          },
+          {
+            "path": "stitched-water-ledger.csv",
+            "bytes": 6609,
+            "sha256": "896f73afa1561f02b078615edf725d176fd8b81af91d168ff5409c8a25614492"
+          },
+          {
+            "path": "terrain-displacement-budget.csv",
+            "bytes": 1381479898,
+            "sha256": "fc4b765d92c6d5e944d7934d393840578124e46cd50ba61710bd89603772678f"
+          },
+          {
+            "path": "terrain-stitched-geometry-validation.csv",
+            "bytes": 4582,
+            "sha256": "04ddc32597fccfb9b7c8d11d6fddbf852bf94d855d04210416ee9099ba4556cf"
+          },
+          {
+            "path": "terrain-stitched-shoreline-segments.csv",
+            "bytes": 6698712,
+            "sha256": "eec4a92e7bd02ebccb49f83295c18e8a17ff17a34435d765b77d78f77c6ad545"
+          },
+          {
+            "path": "terrain-threshold-shoreline-segments.csv",
+            "bytes": 27899820,
+            "sha256": "5ab388235cb172c6352eff6a773babd2de2921e72389be864decd17d6a8b8eaa"
+          },
+          {
+            "path": "transit-replay.csv",
+            "bytes": 22932,
+            "sha256": "b0639774f6510ed087ae97c5dbcd734672071a76b133d7983e8df29ff35f7ef7"
+          },
+          {
+            "path": "validation-inventory.csv",
+            "bytes": 119,
+            "sha256": "998ad7c3336125885ae59395e02268f4aa90670337b7dfe2174744590593537c"
+          }
+        ]
+      },
+      {
+        "id": "replay-full-candidate",
+        "retained_location": "/Users/redcollar/.codex/worktrees/phase3b4a543/work/runs/full-cand",
+        "file_count": 218,
+        "total_bytes": 7768631046,
+        "tree_sha256": "eb6f1acfd71fc4654efc70c9660e36a71507ba520a89906d4a1167fd87f005bf",
+        "source": "TerrainHierarchyPhase3A2bReplay candidate c1dba86 (full 14-case corpus)",
+        "command": "./gradlew :core:terrainHierarchyPhase3A2bReplay --args=\"<out>\" --no-daemon",
+        "regeneration": "rerun the Replay task at c1dba86 in a clean worktree",
+        "files": [
+          {
+            "path": "README.md",
+            "bytes": 2703,
+            "sha256": "f1ec0bdf3af9ceb05eb2ea0b75f40aa636c22e1cb324cfbf728c65ea42681c48"
+          },
+          {
+            "path": "cascade-accounting-validation.csv",
+            "bytes": 8650,
+            "sha256": "ff2a3a2404393ab548655e81ce202d315af00f9b8276787238bec53358c7d011"
+          },
+          {
+            "path": "cross-region-elevation.csv",
+            "bytes": 9693,
+            "sha256": "a563a7da7338459923f6ba80fc0c0fa68106bc06d8dbc05658d922b2aa1a7102"
+          },
+          {
+            "path": "determinism-component-differences.csv",
+            "bytes": 3088413,
+            "sha256": "dedbd3c9dedafa400d4e7529169a6d08c9ac369878484637a6d621d5dbfca5f7"
+          },
+          {
+            "path": "effective-graph-validation.csv",
+            "bytes": 411,
+            "sha256": "2c5d6cb35d6e390586c47946f882f6ef8e371595d6337f2426fb4fee73740c4b"
+          },
+          {
+            "path": "failure-inventory.csv",
+            "bytes": 1594626,
+            "sha256": "8d9fde82757c14029a804d99e4f26cd30b90e53536757debd64ae99b9fbae944"
+          },
+          {
+            "path": "generation-dependency-metrics.csv",
+            "bytes": 980,
+            "sha256": "1eb0b6923ff7d4541c34979a186e55b7601d7f307ebecd69d5432a5b9ca627c8"
+          },
+          {
+            "path": "independent-lake-water-ledger.csv",
+            "bytes": 25326,
+            "sha256": "bf384a13a5b27c171ec072781b08a386dac476f780f8cca89e0bf761b5c48de9"
+          },
+          {
+            "path": "lake-auxiliary-determinism.csv",
+            "bytes": 166039,
+            "sha256": "87de53396d6d4e2f9d2c760c764aea78140efa4f96e9d2ec927dfa3aeaad4152"
+          },
+          {
+            "path": "lake-auxiliary-regions.csv",
+            "bytes": 195122,
+            "sha256": "3dc468fed75e8cc2256ad6fb41837ca73353793eb3a7816c4ba41b80655e98d6"
+          },
+          {
+            "path": "lake-bathymetry-validation.csv",
+            "bytes": 1381479898,
+            "sha256": "fc4b765d92c6d5e944d7934d393840578124e46cd50ba61710bd89603772678f"
+          },
+          {
+            "path": "lake-boundary-validation.csv",
+            "bytes": 235175,
+            "sha256": "2519a2f5f150f7aa83bcc5295874ca5b51ed5c73b860cf4ec859a1a3e158de8c"
+          },
+          {
+            "path": "lake-conditioning.csv",
+            "bytes": 930636254,
+            "sha256": "0f26f1007ce8266046348c0b9d1c19307ef1115986290917f13779bf29957d1d"
+          },
+          {
+            "path": "lake-connectivity.csv",
+            "bytes": 199126,
+            "sha256": "83cf06f2a3842f8cd5b214cbcc4c7f2902b6761b60a87bcfe8a0bfc1ea452248"
+          },
+          {
+            "path": "lake-contracts.csv",
+            "bytes": 6589273,
+            "sha256": "d415e3be840806e383dd3c5174d208ed4fc076cd846b561ca549af0743b1ea53"
+          },
+          {
+            "path": "lake-dependency-closure.csv",
+            "bytes": 200105,
+            "sha256": "c44eab8f6e72988e6b2fcf1f32de1ec41afb4524b2d8d2fd811148e9fb8a86d3"
+          },
+          {
+            "path": "lake-footprint-validation.csv",
+            "bytes": 69981,
+            "sha256": "94ae0ec9cc2124bdd9032f117e8e0e4c2adc0eeeea850de8fdbe30766c3ee1a1"
+          },
+          {
+            "path": "lake-inflow-validation.csv",
+            "bytes": 96927,
+            "sha256": "52449a4cfe93296a7dc15bd12183ef58120e0b9642879deda0bbd0085111739c"
+          },
+          {
+            "path": "lake-measurement-completeness.csv",
+            "bytes": 13638,
+            "sha256": "9deb38fa1f44c739ab1e0929d241f228cd4d89b0c38f0506a3d279cf4087b559"
+          },
+          {
+            "path": "lake-parent-l1-destinations.csv",
+            "bytes": 919562,
+            "sha256": "c5de8ee9092f66137364d318b5049e0092f3ba9f45bd737f00e8adabae5ea537"
+          },
+          {
+            "path": "lake-shoreline-segments.csv",
+            "bytes": 60666697,
+            "sha256": "a9196f6a95ea74e0cbe65a95dbff08550f59e2b0d7a4b4700ebf703bcab8866b"
+          },
+          {
+            "path": "lake-source-contributions.csv",
+            "bytes": 603046,
+            "sha256": "fb766290397ca0076564faddb6ac3ffa9066f94c3590c73da97aea1882ac830d"
+          },
+          {
+            "path": "lake-source-provenance.csv",
+            "bytes": 1467649,
+            "sha256": "98629714b7ec7ecf2429f206593dec44e07e6220a833de39e9d1127f65157634"
+          },
+          {
+            "path": "lake-spillway-source-reconstruction.csv",
+            "bytes": 21133,
+            "sha256": "343f479cb27f3c1e4492f1443a224eb22d4cc2d55b4643f488abc81a81a5300a"
+          },
+          {
+            "path": "lake-stitched-geometry-validation.csv",
+            "bytes": 3453,
+            "sha256": "febcda8c41b02b001f8f8cd2ec8601c9b3747a554dbf564cb10f53d0a2f1bf28"
+          },
+          {
+            "path": "lake-stitched-shoreline-segments.csv",
+            "bytes": 5858187,
+            "sha256": "fbb815f8d9bb78ffee41034de6bdddafece05881b524115773438e898694a6b7"
+          },
+          {
+            "path": "lake-terrain-reconciliation.csv",
+            "bytes": 1316691270,
+            "sha256": "237054c3ed16b253c2398c33d9136f3866c216197874c39507abc9b6fe5a4ff7"
+          },
+          {
+            "path": "lake-transfer-identity-validation.csv",
+            "bytes": 15582,
+            "sha256": "b83d757026fda1e616cc9cc850251f259f3d0943e6bbf16c6cc660917c0ea735"
+          },
+          {
+            "path": "lake-water-ledger.csv",
+            "bytes": 100433,
+            "sha256": "c406e2d7eace7292245a3a5f20e4c3e7efd38a24d3840cfd7ac9f11a390a77da"
+          },
+          {
+            "path": "phase-performance.csv",
+            "bytes": 417406,
+            "sha256": "8c5b12f86483ad770147ac544c0e2e337142d4c591eaa9a3c042a02ed812074b"
+          },
+          {
+            "path": "qualification-checkpoints.csv",
+            "bytes": 5048,
+            "sha256": "4484a7f73290c65a1eb3bce2b1a81236bdeb9d98fb1327078fca5240a2996f68"
+          },
+          {
+            "path": "regional-lake-fragment-ledger.csv",
+            "bytes": 192604,
+            "sha256": "1bae0a53d0fb945dc281f70b1541104f2f3097d46c3eafa12413389adb7202a4"
+          },
+          {
+            "path": "regional-routing-context.csv",
+            "bytes": 8616464,
+            "sha256": "35e41de24a835ff195675251a650295635f69703ec2a0418ce7efee6aa1910b6"
+          },
+          {
+            "path": "regional-state-component-fingerprints.csv",
+            "bytes": 519719,
+            "sha256": "92f8644e6955b8a583e44319da971f338a42be54d37ae45f2bac44a09458ef43"
+          },
+          {
+            "path": "regional-state-fingerprints.csv",
+            "bytes": 99687,
+            "sha256": "0da4f52da402304232145123e07a830af9fbc82a5bbb614a1c45256f0a6a36b8"
+          },
+          {
+            "path": "regional-water-ledger.csv",
+            "bytes": 138171,
+            "sha256": "21f21077b237d63e38df7a95e3557998a643f378e3a1952ab8dbe7bfbcdcf25f"
+          },
+          {
+            "path": "replay-source-identity.json",
+            "bytes": 854621,
+            "sha256": "1dea39838f73ddc30f9b946c4855d5a6887273e6c1aef4a9a8ee16ddd1daf42e"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-adaptive-refinement-patches.png",
+            "bytes": 3723,
+            "sha256": "7eb98c420b509aebd15c739ba06555a6d525374f654558acd9ba0a7c4eb21b53"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 14970,
+            "sha256": "00161acb8d17c3e7d16ccc546dc5be6897c9a511ec74449ad4a68e8010fa029b"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-conditioned-l1-hydrology.png",
+            "bytes": 214889,
+            "sha256": "81241df956b4eed704f011ceefb629d8533228b272521dc3f5d3de115408269d"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-conditioning-difference.png",
+            "bytes": 81906,
+            "sha256": "ef8f32ce02899b4f89a8079f1d2a19f12d1e2b8b7bd0d8513666fa730e76b960"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-effective-flow.png",
+            "bytes": 348574,
+            "sha256": "60f72600f7dd8f8665bc292b1612b95003b05935885f9ae01cb47583015c736b"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-fractional-shoreline-polygons.png",
+            "bytes": 168691,
+            "sha256": "1dbacea5edc53fa466db6f73b9abb1835d514818f4308636f08b24349b984f6f"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-l1-terrain-and-flow.csv",
+            "bytes": 43242433,
+            "sha256": "b1dc5551bd477ab0e9e45a5d96196b852c8960290c2c93264aa81f276fdeb916"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-lake-bed-correction.png",
+            "bytes": 29479,
+            "sha256": "e964387296a7013cb5283bf1f8284e0a6f04ac849ac11c9f28e8391831cf72d3"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 21746,
+            "sha256": "49973eddd40b52cb098a60b44bc2106d3cc8658f2db4f2ae8f95b8d589a60ddc"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-original-l1-terrain.png",
+            "bytes": 211840,
+            "sha256": "bfc6d4970b895294c3e95ccf9c840d3e5bfab6911e89bbcf4dd3ab7b77832022"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched-refined-lake-footprint.png",
+            "bytes": 20168,
+            "sha256": "a1760ed465344e9397e1a29a2caaf1c644295b10a7ab919ed931fab3e9b531ad"
+          },
+          {
+            "path": "seed-229668-raster-22385-22559-stitched.png",
+            "bytes": 65916,
+            "sha256": "45bcb1e4815929133e317b76b815e7fc6cbe7dfdea6e5b2d573996c0dcdb7c5a"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-adaptive-refinement-patches.png",
+            "bytes": 3723,
+            "sha256": "7eb98c420b509aebd15c739ba06555a6d525374f654558acd9ba0a7c4eb21b53"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 14970,
+            "sha256": "00161acb8d17c3e7d16ccc546dc5be6897c9a511ec74449ad4a68e8010fa029b"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-conditioned-l1-hydrology.png",
+            "bytes": 214889,
+            "sha256": "81241df956b4eed704f011ceefb629d8533228b272521dc3f5d3de115408269d"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-conditioning-difference.png",
+            "bytes": 81906,
+            "sha256": "ef8f32ce02899b4f89a8079f1d2a19f12d1e2b8b7bd0d8513666fa730e76b960"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-effective-flow.png",
+            "bytes": 348574,
+            "sha256": "60f72600f7dd8f8665bc292b1612b95003b05935885f9ae01cb47583015c736b"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-fractional-shoreline-polygons.png",
+            "bytes": 168691,
+            "sha256": "1dbacea5edc53fa466db6f73b9abb1835d514818f4308636f08b24349b984f6f"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-l1-terrain-and-flow.csv",
+            "bytes": 43242433,
+            "sha256": "b1dc5551bd477ab0e9e45a5d96196b852c8960290c2c93264aa81f276fdeb916"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-lake-bed-correction.png",
+            "bytes": 29479,
+            "sha256": "e964387296a7013cb5283bf1f8284e0a6f04ac849ac11c9f28e8391831cf72d3"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 21746,
+            "sha256": "49973eddd40b52cb098a60b44bc2106d3cc8658f2db4f2ae8f95b8d589a60ddc"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-original-l1-terrain.png",
+            "bytes": 211840,
+            "sha256": "bfc6d4970b895294c3e95ccf9c840d3e5bfab6911e89bbcf4dd3ab7b77832022"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched-refined-lake-footprint.png",
+            "bytes": 20168,
+            "sha256": "a1760ed465344e9397e1a29a2caaf1c644295b10a7ab919ed931fab3e9b531ad"
+          },
+          {
+            "path": "seed-229668-raster-22560-22734-stitched.png",
+            "bytes": 65907,
+            "sha256": "6b28c7d0bcfe18cd7612279a341568d965faf48185bbca41faac9394a99e9966"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-adaptive-refinement-patches.png",
+            "bytes": 3723,
+            "sha256": "7eb98c420b509aebd15c739ba06555a6d525374f654558acd9ba0a7c4eb21b53"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 14970,
+            "sha256": "00161acb8d17c3e7d16ccc546dc5be6897c9a511ec74449ad4a68e8010fa029b"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-conditioned-l1-hydrology.png",
+            "bytes": 214884,
+            "sha256": "c2b0523c12472e24876d17e5ced418ff2aac9f931bb9e381ce21e385c2a7545a"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-conditioning-difference.png",
+            "bytes": 81908,
+            "sha256": "6dd704659dcceed814255ee6e77bc5835fedad59d3c60dd3ded3f1ff2d030d29"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-effective-flow.png",
+            "bytes": 348574,
+            "sha256": "60f72600f7dd8f8665bc292b1612b95003b05935885f9ae01cb47583015c736b"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-fractional-shoreline-polygons.png",
+            "bytes": 168691,
+            "sha256": "1dbacea5edc53fa466db6f73b9abb1835d514818f4308636f08b24349b984f6f"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-l1-terrain-and-flow.csv",
+            "bytes": 43242448,
+            "sha256": "bc920b776b283597253fa00780054fc0a9d23a06f005b54c99c7d09936743dcf"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-lake-bed-correction.png",
+            "bytes": 29479,
+            "sha256": "e964387296a7013cb5283bf1f8284e0a6f04ac849ac11c9f28e8391831cf72d3"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 21746,
+            "sha256": "49973eddd40b52cb098a60b44bc2106d3cc8658f2db4f2ae8f95b8d589a60ddc"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-original-l1-terrain.png",
+            "bytes": 211840,
+            "sha256": "bfc6d4970b895294c3e95ccf9c840d3e5bfab6911e89bbcf4dd3ab7b77832022"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched-refined-lake-footprint.png",
+            "bytes": 20168,
+            "sha256": "a1760ed465344e9397e1a29a2caaf1c644295b10a7ab919ed931fab3e9b531ad"
+          },
+          {
+            "path": "seed-229668-raster-22567-22393-stitched.png",
+            "bytes": 65921,
+            "sha256": "86d29868bffd105bc252e00e3c1e18f251d30717827fb5f400bfbf0130fde633"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-adaptive-refinement-patches.png",
+            "bytes": 3723,
+            "sha256": "7eb98c420b509aebd15c739ba06555a6d525374f654558acd9ba0a7c4eb21b53"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 14970,
+            "sha256": "00161acb8d17c3e7d16ccc546dc5be6897c9a511ec74449ad4a68e8010fa029b"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-conditioned-l1-hydrology.png",
+            "bytes": 214889,
+            "sha256": "81241df956b4eed704f011ceefb629d8533228b272521dc3f5d3de115408269d"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-conditioning-difference.png",
+            "bytes": 81906,
+            "sha256": "ef8f32ce02899b4f89a8079f1d2a19f12d1e2b8b7bd0d8513666fa730e76b960"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-effective-flow.png",
+            "bytes": 348574,
+            "sha256": "60f72600f7dd8f8665bc292b1612b95003b05935885f9ae01cb47583015c736b"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-fractional-shoreline-polygons.png",
+            "bytes": 168691,
+            "sha256": "1dbacea5edc53fa466db6f73b9abb1835d514818f4308636f08b24349b984f6f"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-l1-terrain-and-flow.csv",
+            "bytes": 43242433,
+            "sha256": "b1dc5551bd477ab0e9e45a5d96196b852c8960290c2c93264aa81f276fdeb916"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-lake-bed-correction.png",
+            "bytes": 29479,
+            "sha256": "e964387296a7013cb5283bf1f8284e0a6f04ac849ac11c9f28e8391831cf72d3"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 21746,
+            "sha256": "49973eddd40b52cb098a60b44bc2106d3cc8658f2db4f2ae8f95b8d589a60ddc"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-original-l1-terrain.png",
+            "bytes": 211840,
+            "sha256": "bfc6d4970b895294c3e95ccf9c840d3e5bfab6911e89bbcf4dd3ab7b77832022"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched-refined-lake-footprint.png",
+            "bytes": 20168,
+            "sha256": "a1760ed465344e9397e1a29a2caaf1c644295b10a7ab919ed931fab3e9b531ad"
+          },
+          {
+            "path": "seed-229668-raster-22735-22734-stitched.png",
+            "bytes": 65907,
+            "sha256": "6b28c7d0bcfe18cd7612279a341568d965faf48185bbca41faac9394a99e9966"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-adaptive-refinement-patches.png",
+            "bytes": 2068,
+            "sha256": "96f726d66754531a0ed9798e0bbfc19710fbaf148ce81ac804e2577e2169185f"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 5413,
+            "sha256": "e4ec1f53b54672242cb725526eb243f8a511a0e605a0d99b355eee09b1ab1309"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-conditioned-l1-hydrology.png",
+            "bytes": 108021,
+            "sha256": "48637d99896bf50356f0f5306dbe129a7de2e00b3c529f9a2cca3cad081f6f92"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-conditioning-difference.png",
+            "bytes": 42998,
+            "sha256": "b68ce5baa469de105295adce5ed3201e17becf3e94d8a48dc17d7e8954315b64"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-effective-flow.png",
+            "bytes": 203259,
+            "sha256": "e6ea640086cfa703720e03dcd54596850c088fae5bf7853129e0ffa205e11ec0"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-fractional-shoreline-polygons.png",
+            "bytes": 52374,
+            "sha256": "4eb6c80b99fec83b0f97b17a5111bf3e6d13452d66299252457bcf0090f24dae"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-l1-terrain-and-flow.csv",
+            "bytes": 24079351,
+            "sha256": "b834909d64775cd4c3ee02f12ef5bedfddd765b28d47304066f88f323b133da4"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-lake-bed-correction.png",
+            "bytes": 12462,
+            "sha256": "9c781d56e6a4d0832f75b3bab548719b65d78350563f162b8dc70883e864ae02"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 8476,
+            "sha256": "1735a32bd0ec8561c16df0ed4d2ad547284a057f02520a50d96d7c9cba814f3d"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-original-l1-terrain.png",
+            "bytes": 106118,
+            "sha256": "d19bdc269345e7854ada410dc955ca3b4d2d4884d9f92163a4721bf4e8409884"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched-refined-lake-footprint.png",
+            "bytes": 7882,
+            "sha256": "2ab0d0d5d7fd7fc0cfbbb39d026959b17bf48d1194b55153ddc8772cfe6036e5"
+          },
+          {
+            "path": "seed-24301-raster-25279-25105-stitched.png",
+            "bytes": 37243,
+            "sha256": "3280734ecf168b76154431fc4d9708ab4afdbcc5f3ef446c6e7bde2c286a3bf5"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-adaptive-refinement-patches.png",
+            "bytes": 916,
+            "sha256": "aecd3026c6ab7ff539e3f138948903c380c7bd44dc4f4319db3164f9dcaa0827"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 1818,
+            "sha256": "bb14fb2dfab52a4911d652a40b832b4b5f3375f35cd400e3e9d1b437fc6ae582"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-conditioned-l1-hydrology.png",
+            "bytes": 38727,
+            "sha256": "32ecb19fd2ca13901900a2d89e2d165f22c846cb05adc804fbc4e671e46ac330"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-conditioning-difference.png",
+            "bytes": 13531,
+            "sha256": "137b0188337e9208fb178522284e3c502464c9b412c47ca1480d3b73c91c363d"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-effective-flow.png",
+            "bytes": 67549,
+            "sha256": "bbd14f9190b91bae26699e61458fc89c0747c2303cdd18eed8a94b3e5e5ff5ce"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-fractional-shoreline-polygons.png",
+            "bytes": 14871,
+            "sha256": "e9c40ce6646be0a4c9c38c901998e5dafea1deb33003a1c122843dd74dda6ce6"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-l1-terrain-and-flow.csv",
+            "bytes": 7958659,
+            "sha256": "19db3ed596cb6e824e863e0cccbdd8636b6b0c58de3267c66b5b09b9be82261b"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-lake-bed-correction.png",
+            "bytes": 4177,
+            "sha256": "e80275df1ebb7128cf2f4241647a880985af22fc6c29ec056b41ca6bc9346dc4"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 2980,
+            "sha256": "e8ed83272bb166b7960018c08e934ddc2cfe3eeb865688da68f36c1067adb873"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-original-l1-terrain.png",
+            "bytes": 38502,
+            "sha256": "88228a22af60d9c7daac32ea586637e74c8fac0aaf472e72446efd4422220289"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched-refined-lake-footprint.png",
+            "bytes": 2809,
+            "sha256": "9b8b2b415a21cd1245f3763048db9b34c7f7a4fabdbc449e4f29ac13e08d3b07"
+          },
+          {
+            "path": "seed-24301-raster-26505-26679-stitched.png",
+            "bytes": 12685,
+            "sha256": "bff67cf764cc4ef0b8b1b1164e133b5941d97cdfdef0e9e713b24514de7fb801"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-adaptive-refinement-patches.png",
+            "bytes": 916,
+            "sha256": "aecd3026c6ab7ff539e3f138948903c380c7bd44dc4f4319db3164f9dcaa0827"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 1818,
+            "sha256": "bb14fb2dfab52a4911d652a40b832b4b5f3375f35cd400e3e9d1b437fc6ae582"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-conditioned-l1-hydrology.png",
+            "bytes": 38928,
+            "sha256": "def1556d7e7a17edfef1fdd0e93532c0526caa91237696423cdc1427e376cafb"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-conditioning-difference.png",
+            "bytes": 16850,
+            "sha256": "f8e03621f7c1219f21e777798ab242c42339e083b9312c033cb5c2894e365702"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-effective-flow.png",
+            "bytes": 70827,
+            "sha256": "dbcdb9e5ee9e425fd810e198780e603b2b80b0a391ca76e19dd82b45d545863c"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-fractional-shoreline-polygons.png",
+            "bytes": 14871,
+            "sha256": "e9c40ce6646be0a4c9c38c901998e5dafea1deb33003a1c122843dd74dda6ce6"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-l1-terrain-and-flow.csv",
+            "bytes": 8767871,
+            "sha256": "210ddec06180d76dc15bc9c296b1eebacb223b37abb07648cce07782fdb8a601"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-lake-bed-correction.png",
+            "bytes": 4173,
+            "sha256": "4fc0df6de059bc0018fd249f54db3004644846342b093617a265a3eca1597fd7"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 2980,
+            "sha256": "f06da69fb2009a4e09afe4fc60a36ffbf122269e36aa3af0bf39e836db760382"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-original-l1-terrain.png",
+            "bytes": 37718,
+            "sha256": "64a3832f8428908df49b3225cc93167ffe764f4d385b3674bccbb5cd805c5c05"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-refined-lake-footprint.png",
+            "bytes": 2808,
+            "sha256": "ac695c2838eb50cdecc15a7df091780ba2671c659f75ebb22603e8beeceddf5b"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched.png",
+            "bytes": 13325,
+            "sha256": "a9e7e463901a06065152e7a0b69b6aaa175efac92d23adf309ea69fc46668036"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-adaptive-refinement-patches.png",
+            "bytes": 356,
+            "sha256": "07dd98d566ffbddafd5cab3ac6360f4bb706bee5e6a2355ccae9946befd7d535"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 356,
+            "sha256": "07dd98d566ffbddafd5cab3ac6360f4bb706bee5e6a2355ccae9946befd7d535"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-conditioned-l1-hydrology.png",
+            "bytes": 10007,
+            "sha256": "322faf2590966858353d82507c697ee597b204cce03f71a7ed4d5c0b6d2cf5b9"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-conditioning-difference.png",
+            "bytes": 3600,
+            "sha256": "3f2bf4fb2bec387701c9e2faa25afbb0c57c0e6a2e7f8382d7dcf98065c4ae42"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-effective-flow.png",
+            "bytes": 9632,
+            "sha256": "25c92b5dbffd66128847a702b8d7ed218e11fed0d9ab989d7199e64ef43869f8"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-fractional-shoreline-polygons.png",
+            "bytes": 1874,
+            "sha256": "6477f9b774db808235b98b5558211a8606f6bbc844e3afc2017f37ad3424cb9a"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-l1-terrain-and-flow.csv",
+            "bytes": 1257324,
+            "sha256": "340c2d6a633ae7d51f47b69cc215c9ffa83cede7b7398c4091ec1038c78c0c10"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-lake-bed-correction.png",
+            "bytes": 549,
+            "sha256": "2ce0f8ab7dd54fb7d94c7123a19eea37f421cc7da848b6627e34651a492f7e26"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 549,
+            "sha256": "2ce0f8ab7dd54fb7d94c7123a19eea37f421cc7da848b6627e34651a492f7e26"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-original-l1-terrain.png",
+            "bytes": 10235,
+            "sha256": "723eaf99f702b5a028cb6f97c871bb9887aed70044780560fa3afa9aada4a3b4"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched-refined-lake-footprint.png",
+            "bytes": 549,
+            "sha256": "2ce0f8ab7dd54fb7d94c7123a19eea37f421cc7da848b6627e34651a492f7e26"
+          },
+          {
+            "path": "seed-285101-raster-22487-22313-stitched.png",
+            "bytes": 2098,
+            "sha256": "0db05f11ba0bfe4fb4bf2704b0df9179abea353378cd17431bd2f9eec776f528"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-adaptive-refinement-patches.png",
+            "bytes": 356,
+            "sha256": "07dd98d566ffbddafd5cab3ac6360f4bb706bee5e6a2355ccae9946befd7d535"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 356,
+            "sha256": "07dd98d566ffbddafd5cab3ac6360f4bb706bee5e6a2355ccae9946befd7d535"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-conditioned-l1-hydrology.png",
+            "bytes": 9050,
+            "sha256": "c0c7d6452801806b2a185f5a32c16b580fecf0ee1ac79410097af7ff39b6a65b"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-conditioning-difference.png",
+            "bytes": 4507,
+            "sha256": "89a8e720905a4143bd6985ce7530b0bbf126a88ec1341802ce03f0ccd0b40e1f"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-effective-flow.png",
+            "bytes": 8526,
+            "sha256": "d06db7338ae0c41737262516cbbf3daec51dbb547ee550a559c772084f511af3"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-fractional-shoreline-polygons.png",
+            "bytes": 1874,
+            "sha256": "6477f9b774db808235b98b5558211a8606f6bbc844e3afc2017f37ad3424cb9a"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-l1-terrain-and-flow.csv",
+            "bytes": 1250098,
+            "sha256": "99c33bc2d7a132e1938cff49d5c50b7cfb01dbba9df8e6a12f7327afed87cd9b"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-lake-bed-correction.png",
+            "bytes": 549,
+            "sha256": "2ce0f8ab7dd54fb7d94c7123a19eea37f421cc7da848b6627e34651a492f7e26"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 549,
+            "sha256": "2ce0f8ab7dd54fb7d94c7123a19eea37f421cc7da848b6627e34651a492f7e26"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-original-l1-terrain.png",
+            "bytes": 8777,
+            "sha256": "5fbf08f4947e4c7a7a467269cae6db2428d36e96d1e4403991bab7bcf3364c9c"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched-refined-lake-footprint.png",
+            "bytes": 549,
+            "sha256": "2ce0f8ab7dd54fb7d94c7123a19eea37f421cc7da848b6627e34651a492f7e26"
+          },
+          {
+            "path": "seed-285101-raster-22495-22321-stitched.png",
+            "bytes": 1633,
+            "sha256": "09f1f70e353cc8d32688b770509cccf26b7615ad4510ffd19e9037c4a91b4dc1"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-adaptive-refinement-patches.png",
+            "bytes": 708,
+            "sha256": "9ceb82052813bc27db133da4f410406bae372328cff95faae55f8333ee58b1cb"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 1843,
+            "sha256": "7dc38f2ce1b847c78da3225a548a2ad30e5b79da2498cb5799c5645c9ffcc8fd"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-conditioned-l1-hydrology.png",
+            "bytes": 34046,
+            "sha256": "1d4d1caf64b25d5b04a1bbbf0a5e4259cd63c5fbb3111c0ed6ba1cf601c81f65"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-conditioning-difference.png",
+            "bytes": 12962,
+            "sha256": "87479f9c837f3cdf524775af8bbe641aca5bee8c1f0dbe8d0f224723c73a2bc5"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-effective-flow.png",
+            "bytes": 63503,
+            "sha256": "d5b0339587d1ade4dd678d9a86de93b9cc786fc60d1820d007358695b55627ee"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-fractional-shoreline-polygons.png",
+            "bytes": 14949,
+            "sha256": "0c0193afc4ef2ed10fe2ca17714b41f116053d3c20d593e3d81fa513b9d6aad0"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-l1-terrain-and-flow.csv",
+            "bytes": 7467868,
+            "sha256": "243f0b34f9a855c93e200e680ad24a0599bfc14be8758b3836b25e867316753a"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-lake-bed-correction.png",
+            "bytes": 3983,
+            "sha256": "88d0fa4b4ee5dffa56ea9470e615ea95702d233ebb9a3e86c608d47c51af6d9e"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 2593,
+            "sha256": "edebbe9192c7994825636ed08930056b59a1ced991b79b83d1d743f7fdcc2714"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-original-l1-terrain.png",
+            "bytes": 33585,
+            "sha256": "957e3723809f10d5ffe6f0e4d1abe614394be42b1686824eb914cfa8e83b3236"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched-refined-lake-footprint.png",
+            "bytes": 2396,
+            "sha256": "ae09c1d51fabd96a6bf4c69edcc7a75ae2238b2f2c4be02fdf43ba47b5a0a37a"
+          },
+          {
+            "path": "seed-31693-raster-1504-1328-stitched.png",
+            "bytes": 11390,
+            "sha256": "3b3faa1f59fe5f37df2e76f397f458e723527af6ad9e325887daf6c8cffd8923"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-adaptive-refinement-patches.png",
+            "bytes": 1124,
+            "sha256": "1a9fc5b19896fd646d62ac74b7e62b8f0f014438420cca0b30b011b479ae65a1"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 2699,
+            "sha256": "476f88c0e66b9c7b61b668f6fdfb266c5724d2448f30ae838fd4f84d8696266f"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-conditioned-l1-hydrology.png",
+            "bytes": 50744,
+            "sha256": "c9fdb8d94eb458a57f85b27e97b1cdfa289e30f3321716e330efb8bfc5e65e32"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-conditioning-difference.png",
+            "bytes": 17349,
+            "sha256": "ea9b2a7c0f04695aa7958273fefa1d41748fd1125c38a355526fb14da1b59c3c"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-effective-flow.png",
+            "bytes": 104392,
+            "sha256": "85501defa74d57c6403d1383ec0b557fc0d5dc141bcec05b6985da7fb38626d4"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-fractional-shoreline-polygons.png",
+            "bytes": 22241,
+            "sha256": "01bcd820efe7540435c3d08ab4af7f31beeb55b86e04c95b9c6747a149e0d366"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-l1-terrain-and-flow.csv",
+            "bytes": 11665111,
+            "sha256": "6737a0d1dd06b878ff909a95075477ac99b0bd74dd23196799a268e3da32cb71"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-lake-bed-correction.png",
+            "bytes": 6118,
+            "sha256": "706bc61fc6bc8e08a570d156461cb92686370c9c4aa2b9739079b294042c885b"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 4078,
+            "sha256": "d495f96777a0c4978aede00c43f0fef2817279d65dee0caa918f15281a9ac726"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-original-l1-terrain.png",
+            "bytes": 50066,
+            "sha256": "af2a6ef325779e2e26d4ff1f9ac8bd9e874e2a962f3301acdefa89f4e9a5d174"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched-refined-lake-footprint.png",
+            "bytes": 3772,
+            "sha256": "464f22cc401d77409e84bce0b4f508aa705299f35826df78cd477101685f7f09"
+          },
+          {
+            "path": "seed-31693-raster-2896-2720-stitched.png",
+            "bytes": 18689,
+            "sha256": "481c14faa2df4207d8104429cfac7d99dd7414de114b74640eee946ca2f29fbf"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-adaptive-refinement-patches.png",
+            "bytes": 356,
+            "sha256": "07dd98d566ffbddafd5cab3ac6360f4bb706bee5e6a2355ccae9946befd7d535"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 356,
+            "sha256": "07dd98d566ffbddafd5cab3ac6360f4bb706bee5e6a2355ccae9946befd7d535"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-conditioned-l1-hydrology.png",
+            "bytes": 8666,
+            "sha256": "f42f4929f7fd99c3ab141222d21bceefd8f03b633891a41f1b8b225c4fb0cabd"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-conditioning-difference.png",
+            "bytes": 1381,
+            "sha256": "2d890fd4947af9fc9ca0af79b5e9e24d8c9d299a9768a9506196925a1b5cbac5"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-effective-flow.png",
+            "bytes": 12917,
+            "sha256": "b9d5eff22efba7579aea2497942344dd27310a62acc98eb1c63c3e1df514fc4b"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-fractional-shoreline-polygons.png",
+            "bytes": 1874,
+            "sha256": "6477f9b774db808235b98b5558211a8606f6bbc844e3afc2017f37ad3424cb9a"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-l1-terrain-and-flow.csv",
+            "bytes": 1282054,
+            "sha256": "387c24849ca9ab222a88c2a1ac688dbd9db2b2da382c4c67277c84356639c898"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-lake-bed-correction.png",
+            "bytes": 539,
+            "sha256": "9a11ee4855b12a1bf89f67f925c4794e85015c495f50096856169c8e0f2d2142"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 539,
+            "sha256": "9a11ee4855b12a1bf89f67f925c4794e85015c495f50096856169c8e0f2d2142"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-original-l1-terrain.png",
+            "bytes": 8663,
+            "sha256": "4d43113e2a85ddce390e6b22eec7bc25081b440c9e6a6c45c40324e6bc193ff6"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched-refined-lake-footprint.png",
+            "bytes": 539,
+            "sha256": "9a11ee4855b12a1bf89f67f925c4794e85015c495f50096856169c8e0f2d2142"
+          },
+          {
+            "path": "seed-871107-raster-15360-15536-stitched.png",
+            "bytes": 2397,
+            "sha256": "5685b921ba49a1393ff2636b51d3186b1403261bce8af75e80d4cab98df412a7"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-adaptive-refinement-patches.png",
+            "bytes": 451,
+            "sha256": "71ed26bc747abb9e7a610aa5123594ad6fea920835cbe9272ecd28b9e9bc3dcb"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 609,
+            "sha256": "e94ec244f992bbe52617260eb1b9f719b4e350cfa2393e4d92b754f8f5e7f840"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-conditioned-l1-hydrology.png",
+            "bytes": 18992,
+            "sha256": "a757823ffc54f3a7f30187574f279dea0d7b52e9164ef5a8767586935b2245db"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-conditioning-difference.png",
+            "bytes": 6555,
+            "sha256": "d2497592a204eec4835ad263d376292c8780f15a7959f961787731f8fd52aacb"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-effective-flow.png",
+            "bytes": 25947,
+            "sha256": "b0ea8de14bf1302cee54a5a29b1a8194e00ff0e0e5fb1ead0138329eb8cc91c6"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-fractional-shoreline-polygons.png",
+            "bytes": 4173,
+            "sha256": "8953d29381d01522d18dc933299b28d06b351939c759d1e53f68e9261b27b709"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-l1-terrain-and-flow.csv",
+            "bytes": 3311835,
+            "sha256": "b25b11a4e638606bedbf7216ff0df5fdec82f7a73b14793f3871a347f488ec07"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-lake-bed-correction.png",
+            "bytes": 1419,
+            "sha256": "9d7cd22b3f9b73a36dd5f17f05b6b801efa3730205a6beee194bd1a74d19f694"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 1178,
+            "sha256": "70e1c79ff225d4fb860edc075324269fb2ec7b410d70fb24671a6b051837da9f"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-original-l1-terrain.png",
+            "bytes": 18893,
+            "sha256": "85290ae67ed30808ceb7abda111efe7a7cca6290c91d3e50e5d0dbd0e0e9fd98"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched-refined-lake-footprint.png",
+            "bytes": 1142,
+            "sha256": "1eaf33b9c49051b65091cd06b98d633f70f226fabe415d410023c7bdf3036ee3"
+          },
+          {
+            "path": "seed-871107-raster-16760-16936-stitched.png",
+            "bytes": 5191,
+            "sha256": "0503ac1b4813bb3319696587a538f22ca229adcf339f119dbd77b384679c8803"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-adaptive-refinement-patches.png",
+            "bytes": 356,
+            "sha256": "07dd98d566ffbddafd5cab3ac6360f4bb706bee5e6a2355ccae9946befd7d535"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 356,
+            "sha256": "07dd98d566ffbddafd5cab3ac6360f4bb706bee5e6a2355ccae9946befd7d535"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-conditioned-l1-hydrology.png",
+            "bytes": 8517,
+            "sha256": "c3b54780cbc56c84fd0ef0bd82ba83fad033deaa6482dc8bf382719c1acaf2fc"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-conditioning-difference.png",
+            "bytes": 3214,
+            "sha256": "354630f86cf3b086770621a983d800196ed19652dc8e12043a49f66b38c5a0e0"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-effective-flow.png",
+            "bytes": 11241,
+            "sha256": "21689d1e2991731752b9226d08ac243671360f0db7a45368414835c8e07e7766"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-fractional-shoreline-polygons.png",
+            "bytes": 1874,
+            "sha256": "6477f9b774db808235b98b5558211a8606f6bbc844e3afc2017f37ad3424cb9a"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-l1-terrain-and-flow.csv",
+            "bytes": 1263276,
+            "sha256": "c6665006b3affe5d74fc8a54965b290501eb7291e0a68073d294602f6d7df570"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-lake-bed-correction.png",
+            "bytes": 539,
+            "sha256": "9a11ee4855b12a1bf89f67f925c4794e85015c495f50096856169c8e0f2d2142"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 539,
+            "sha256": "9a11ee4855b12a1bf89f67f925c4794e85015c495f50096856169c8e0f2d2142"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-original-l1-terrain.png",
+            "bytes": 8487,
+            "sha256": "51fad5d89f9f22fd66e0cec5ef4ed9396f9f95a39ac11cbfa14b17eb3f9c5079"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched-refined-lake-footprint.png",
+            "bytes": 539,
+            "sha256": "9a11ee4855b12a1bf89f67f925c4794e85015c495f50096856169c8e0f2d2142"
+          },
+          {
+            "path": "seed-871107-raster-16768-16944-stitched.png",
+            "bytes": 2016,
+            "sha256": "b3b3f89d106058e1ab41ab9ca1584b7fed8e2fd9ccf9494199da9325a735a1cb"
+          },
+          {
+            "path": "shared-boundary-constraint-validation.csv",
+            "bytes": 3577,
+            "sha256": "46cf1aceb0cc06ef6e3e810399c7300960ce90deffb5930e2e6b2c8f838d1622"
+          },
+          {
+            "path": "shoreline-geometry-validation.csv",
+            "bytes": 215053,
+            "sha256": "f14ca4b2347094646e28958522cc5f3679d8e0be9773acd7205b77fcc21a5256"
+          },
+          {
+            "path": "shoreline-subcell-coverage.csv",
+            "bytes": 373895709,
+            "sha256": "47d4aa0bf7ea4937700c5297bbf26c4e88e93f615405fdc3a88c2baf0c1ae736"
+          },
+          {
+            "path": "shoreline-subcell-polygons.csv",
+            "bytes": 2008445798,
+            "sha256": "950bec2787a2ccd0b9a61f12ff37be4abbd497e259aa4cade084120df9dd07af"
+          },
+          {
+            "path": "spillway-measurement-validation.csv",
+            "bytes": 232035,
+            "sha256": "ab5a23619b8d3b0bad12263378d7aae56cc5cba8c03c3186b969f47bbba241a0"
+          },
+          {
+            "path": "spillway-validation.csv",
+            "bytes": 232035,
+            "sha256": "ab5a23619b8d3b0bad12263378d7aae56cc5cba8c03c3186b969f47bbba241a0"
+          },
+          {
+            "path": "stitched-water-ledger.csv",
+            "bytes": 6609,
+            "sha256": "896f73afa1561f02b078615edf725d176fd8b81af91d168ff5409c8a25614492"
+          },
+          {
+            "path": "terrain-displacement-budget.csv",
+            "bytes": 1381479898,
+            "sha256": "fc4b765d92c6d5e944d7934d393840578124e46cd50ba61710bd89603772678f"
+          },
+          {
+            "path": "terrain-stitched-geometry-validation.csv",
+            "bytes": 4582,
+            "sha256": "04ddc32597fccfb9b7c8d11d6fddbf852bf94d855d04210416ee9099ba4556cf"
+          },
+          {
+            "path": "terrain-stitched-shoreline-segments.csv",
+            "bytes": 6698712,
+            "sha256": "eec4a92e7bd02ebccb49f83295c18e8a17ff17a34435d765b77d78f77c6ad545"
+          },
+          {
+            "path": "terrain-threshold-shoreline-segments.csv",
+            "bytes": 27899820,
+            "sha256": "5ab388235cb172c6352eff6a773babd2de2921e72389be864decd17d6a8b8eaa"
+          },
+          {
+            "path": "transit-replay.csv",
+            "bytes": 22932,
+            "sha256": "b0639774f6510ed087ae97c5dbcd734672071a76b133d7983e8df29ff35f7ef7"
+          },
+          {
+            "path": "validation-inventory.csv",
+            "bytes": 119,
+            "sha256": "998ad7c3336125885ae59395e02268f4aa90670337b7dfe2174744590593537c"
+          }
+        ]
+      },
+      {
+        "id": "replay-gzip-reference",
+        "retained_location": "/Users/redcollar/.codex/worktrees/phase3b4a543/work/runs/gzip-ref",
+        "file_count": 61,
+        "total_bytes": 17491145,
+        "tree_sha256": "0313cbc62805b6930e09add6febe729c6a99d6ad2712f75e7d3806779fe970bd",
+        "source": "TerrainHierarchyPhase3A2bReplay reference c948725, gzip mode, case 24301:27905:28079",
+        "command": "./gradlew :core:terrainHierarchyPhase3A2bReplay -PcompressedResearchArtifacts=true --args=\"<out> 24301:27905:28079\" --no-daemon",
+        "regeneration": "rerun the gzip Replay mode at c948725",
+        "files": [
+          {
+            "path": "README.md",
+            "bytes": 2703,
+            "sha256": "f1ec0bdf3af9ceb05eb2ea0b75f40aa636c22e1cb324cfbf728c65ea42681c48"
+          },
+          {
+            "path": "cascade-accounting-validation.csv",
+            "bytes": 1347,
+            "sha256": "5f66bde67e1a5e20e899547c5ab85c00d681ff42a7268aafc66106ba957af902"
+          },
+          {
+            "path": "cross-region-elevation.csv",
+            "bytes": 1136,
+            "sha256": "7b4756f4c2e35d8e834899ae77d317ba9c8c8ea5312a680b56fb1cad46cc0db4"
+          },
+          {
+            "path": "determinism-component-differences.csv",
+            "bytes": 113321,
+            "sha256": "d5bcb0074cddd715b33352b75c0b49f36e08a7afa577fd978af3183d0d04e00f"
+          },
+          {
+            "path": "effective-graph-validation.csv",
+            "bytes": 176,
+            "sha256": "e815aa2ad03f3d7120321fd1c5707bb755764aef114e6b37de86b04c5cf2f37b"
+          },
+          {
+            "path": "failure-inventory.csv",
+            "bytes": 15341,
+            "sha256": "be4882917ebefdbaf4f35888fe98acb426edea671efd510e268695bf08f4e2d7"
+          },
+          {
+            "path": "generation-dependency-metrics.csv",
+            "bytes": 179,
+            "sha256": "029c18961f0d9fcc08439759df70f8f5ce5a28fb73684e9196d4759ce41469b7"
+          },
+          {
+            "path": "independent-lake-water-ledger.csv",
+            "bytes": 3503,
+            "sha256": "0aef624165050678d8c2349eee36a17b5503a284032c16aff52e56756b56d83f"
+          },
+          {
+            "path": "lake-auxiliary-determinism.csv",
+            "bytes": 5730,
+            "sha256": "5be8e550f9f431e5f4aab8edbba18a42dfa44ebbaf72f30714879236cc72897f"
+          },
+          {
+            "path": "lake-auxiliary-regions.csv",
+            "bytes": 4119,
+            "sha256": "fce1420206c7f26cfeb46718dd1fdae32b99b6bf1148283a3ad4849feb894cf8"
+          },
+          {
+            "path": "lake-bathymetry-validation.csv.gz",
+            "bytes": 1765248,
+            "sha256": "280a38e2a8840633651d8b03dd690a3c95ab77a5a49e15882c994e584783403b"
+          },
+          {
+            "path": "lake-boundary-validation.csv",
+            "bytes": 4826,
+            "sha256": "caf6e4639a6bd765c930d400ece72cf0aa92979c9ace36008b20c7f197527f25"
+          },
+          {
+            "path": "lake-conditioning.csv.gz",
+            "bytes": 991237,
+            "sha256": "ee04f89499dab76fa0284e3305bcc9f8b73badac0a3859ad9bb85bdae54361ed"
+          },
+          {
+            "path": "lake-connectivity.csv",
+            "bytes": 5884,
+            "sha256": "d32ea9f8b2c1bdfdd4514109b07ddf406c758b9c7cfdaa2d7827f4e954b5f36d"
+          },
+          {
+            "path": "lake-contracts.csv",
+            "bytes": 64637,
+            "sha256": "1f2b6732d0dd9e6c0405d40801211873d63c38776c8f8e316bc317b315b5ac34"
+          },
+          {
+            "path": "lake-dependency-closure.csv",
+            "bytes": 16080,
+            "sha256": "ca87b93dddb3e7e5d161b8876aad2f1a2f1b49d95cea79ca371cde4a65ffd03c"
+          },
+          {
+            "path": "lake-footprint-validation.csv",
+            "bytes": 2089,
+            "sha256": "6f9d8ff8c2c454ed156848716d767e61806705c33367cd2ae2c2306f5a6103e5"
+          },
+          {
+            "path": "lake-inflow-validation.csv",
+            "bytes": 2952,
+            "sha256": "ace00fce2a77a7fb5c8f2340b5af4661cae13f3b7fa3f7059015ffa90c411069"
+          },
+          {
+            "path": "lake-measurement-completeness.csv",
+            "bytes": 1928,
+            "sha256": "afdab8968bfb6a7b5e48a3b6c99c57b197331cce7d8127598f452c6f6f93d175"
+          },
+          {
+            "path": "lake-parent-l1-destinations.csv",
+            "bytes": 8546,
+            "sha256": "7c5ca4dca3c23d016c983637d4c373f2e66462527ebcbf227ff26e7718dfe55e"
+          },
+          {
+            "path": "lake-shoreline-segments.csv.gz",
+            "bytes": 54074,
+            "sha256": "712d71bb9b97b4682467a2c92534eeb010cf8b72c39e2b7db7cebf82d2a61de2"
+          },
+          {
+            "path": "lake-source-contributions.csv",
+            "bytes": 21758,
+            "sha256": "b7622884280c6c8b07f46d228a738cec86a4d586450cd773c47b6a6dc74d3d5c"
+          },
+          {
+            "path": "lake-source-provenance.csv",
+            "bytes": 12939,
+            "sha256": "8e892c758ecc3d4ba7e1e471d39080f0e0c813c7efa8b7a38690ef73a6fee8f7"
+          },
+          {
+            "path": "lake-spillway-source-reconstruction.csv",
+            "bytes": 1072,
+            "sha256": "45ac877ea6dbea0d2e62b45e1f9e236522f93d6e350bdc8eae31cbf397c8a65b"
+          },
+          {
+            "path": "lake-stitched-geometry-validation.csv",
+            "bytes": 396,
+            "sha256": "a6031983f6fd384cbab522837c557b61c31b089909c20fc5463846e2ff050949"
+          },
+          {
+            "path": "lake-stitched-shoreline-segments.csv",
+            "bytes": 78357,
+            "sha256": "29133a9da1680ec6703705333932e5e58f7c19fc4ef94be46ae57a103129b774"
+          },
+          {
+            "path": "lake-terrain-reconciliation.csv.gz",
+            "bytes": 1893981,
+            "sha256": "b591464353d6cfe43f10712e9711fa79d0db3a7d9ee266c197f3be92679eeda1"
+          },
+          {
+            "path": "lake-transfer-identity-validation.csv",
+            "bytes": 2043,
+            "sha256": "4f99239903d49df6cdcf86b03eea339062cc21a837c21f0793f706af6cf590e9"
+          },
+          {
+            "path": "lake-water-ledger.csv",
+            "bytes": 7497,
+            "sha256": "75b16f372426d51c76ee12095c654728539b17664717d127083ddc7f7386ae83"
+          },
+          {
+            "path": "phase-performance.csv",
+            "bytes": 15438,
+            "sha256": "1b6f830012f39ab99cf8564bce9c0edcf27d41134db320e0811e45938efeb1d4"
+          },
+          {
+            "path": "qualification-checkpoints.csv",
+            "bytes": 493,
+            "sha256": "27d237ae6c991a6a5e508dbfb7c1fff3bcdc4f3f27b16e31c0967b4e5df9736c"
+          },
+          {
+            "path": "regional-lake-fragment-ledger.csv",
+            "bytes": 5977,
+            "sha256": "897ab53471ff515c6ae89ba220b5df0141fb02fbb427161162295ce0b076cf8b"
+          },
+          {
+            "path": "regional-routing-context.csv",
+            "bytes": 312080,
+            "sha256": "f981bc548a1a6f9171dc61ea459fd369600ba34e6664e89914c2d62b404fad69"
+          },
+          {
+            "path": "regional-state-component-fingerprints.csv",
+            "bytes": 19063,
+            "sha256": "0fcc8db4c3d660038d1ecddc7b212b3143fa3e85a8def55866437fd2a7e94a54"
+          },
+          {
+            "path": "regional-state-fingerprints.csv",
+            "bytes": 3729,
+            "sha256": "107d21412df26c992dbaf469f89a5bdce9f91783f9b910161e9afe0d0f422994"
+          },
+          {
+            "path": "regional-water-ledger.csv",
+            "bytes": 4996,
+            "sha256": "b4bb2284d901747cf8a3ad6b87fc7d12d4516f63d488925fd1d7f149f8e7e60b"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-adaptive-refinement-patches.png",
+            "bytes": 916,
+            "sha256": "aecd3026c6ab7ff539e3f138948903c380c7bd44dc4f4319db3164f9dcaa0827"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 1818,
+            "sha256": "bb14fb2dfab52a4911d652a40b832b4b5f3375f35cd400e3e9d1b437fc6ae582"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-conditioned-l1-hydrology.png",
+            "bytes": 38928,
+            "sha256": "def1556d7e7a17edfef1fdd0e93532c0526caa91237696423cdc1427e376cafb"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-conditioning-difference.png",
+            "bytes": 16850,
+            "sha256": "f8e03621f7c1219f21e777798ab242c42339e083b9312c033cb5c2894e365702"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-effective-flow.png",
+            "bytes": 70827,
+            "sha256": "dbcdb9e5ee9e425fd810e198780e603b2b80b0a391ca76e19dd82b45d545863c"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-fractional-shoreline-polygons.png",
+            "bytes": 14871,
+            "sha256": "e9c40ce6646be0a4c9c38c901998e5dafea1deb33003a1c122843dd74dda6ce6"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-l1-terrain-and-flow.csv",
+            "bytes": 8767871,
+            "sha256": "210ddec06180d76dc15bc9c296b1eebacb223b37abb07648cce07782fdb8a601"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-lake-bed-correction.png",
+            "bytes": 4173,
+            "sha256": "4fc0df6de059bc0018fd249f54db3004644846342b093617a265a3eca1597fd7"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 2980,
+            "sha256": "f06da69fb2009a4e09afe4fc60a36ffbf122269e36aa3af0bf39e836db760382"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-original-l1-terrain.png",
+            "bytes": 37718,
+            "sha256": "64a3832f8428908df49b3225cc93167ffe764f4d385b3674bccbb5cd805c5c05"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-refined-lake-footprint.png",
+            "bytes": 2808,
+            "sha256": "ac695c2838eb50cdecc15a7df091780ba2671c659f75ebb22603e8beeceddf5b"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched.png",
+            "bytes": 13325,
+            "sha256": "a9e7e463901a06065152e7a0b69b6aaa175efac92d23adf309ea69fc46668036"
+          },
+          {
+            "path": "shared-boundary-constraint-validation.csv",
+            "bytes": 435,
+            "sha256": "02b53c5c6b400fb7016224265a9a4db2a6762280b56b1b49e86853fff0c7a260"
+          },
+          {
+            "path": "shoreline-geometry-validation.csv",
+            "bytes": 6414,
+            "sha256": "111bc17ffb9bebfea4909be7ad06c7d85ad77990b9c0d2ce8f2ba50de410dcab"
+          },
+          {
+            "path": "shoreline-subcell-coverage.csv.gz",
+            "bytes": 169330,
+            "sha256": "4fc0ae23402b29b196fc2ff248aed03a96481f029c3feadc8905515b22d52959"
+          },
+          {
+            "path": "shoreline-subcell-polygons.csv.gz",
+            "bytes": 1074514,
+            "sha256": "262e2557772d8c053b86fff41683300ab99e36af1be15df198482974ebf7fcd3"
+          },
+          {
+            "path": "spillway-measurement-validation.csv",
+            "bytes": 7380,
+            "sha256": "c32cdfd884a55449a40488896ed51a9514458cfcf8014c9a62c879da2108ea53"
+          },
+          {
+            "path": "spillway-validation.csv",
+            "bytes": 7380,
+            "sha256": "c32cdfd884a55449a40488896ed51a9514458cfcf8014c9a62c879da2108ea53"
+          },
+          {
+            "path": "stitched-water-ledger.csv",
+            "bytes": 834,
+            "sha256": "d446c7e5ab5fbb1466d604edec13f80bb2ba9f6e1a18dcd96a4a098630aaef6f"
+          },
+          {
+            "path": "terrain-displacement-budget.csv.gz",
+            "bytes": 1765248,
+            "sha256": "280a38e2a8840633651d8b03dd690a3c95ab77a5a49e15882c994e584783403b"
+          },
+          {
+            "path": "terrain-stitched-geometry-validation.csv",
+            "bytes": 487,
+            "sha256": "7eb361511077f695b2165e89fe12bf725a635174e2da83da84a794233ab62918"
+          },
+          {
+            "path": "terrain-stitched-shoreline-segments.csv.gz",
+            "bytes": 7294,
+            "sha256": "537d4177f39e05c2cfb949dd95372a98d76225e157ab1c54f2a5b3aea11e1b41"
+          },
+          {
+            "path": "terrain-threshold-shoreline-segments.csv.gz",
+            "bytes": 31645,
+            "sha256": "d673d68193aaa7c9d0f7deaf14f98088e6b32c5bb5dfb1cc35cff33c88cbcbcd"
+          },
+          {
+            "path": "transit-replay.csv",
+            "bytes": 2105,
+            "sha256": "27e9b4ef3cfeb9a814b74a8ea2a6d7dc32309b4f2e84e9422b4d0187b17cfa04"
+          },
+          {
+            "path": "validation-inventory.csv",
+            "bytes": 119,
+            "sha256": "998ad7c3336125885ae59395e02268f4aa90670337b7dfe2174744590593537c"
+          }
+        ]
+      },
+      {
+        "id": "replay-gzip-candidate",
+        "retained_location": "/Users/redcollar/.codex/worktrees/phase3b4a543/work/runs/gzip-cand",
+        "file_count": 62,
+        "total_bytes": 18348351,
+        "tree_sha256": "60db351f89fa1be16134b32f86b7ec55210461640c2a7bdcd6427cd9f7c2b93f",
+        "source": "TerrainHierarchyPhase3A2bReplay candidate c1dba86, gzip mode, case 24301:27905:28079",
+        "command": "./gradlew :core:terrainHierarchyPhase3A2bReplay -PcompressedResearchArtifacts=true --args=\"<out> 24301:27905:28079\" --no-daemon",
+        "regeneration": "rerun the gzip Replay mode at c1dba86",
+        "files": [
+          {
+            "path": "README.md",
+            "bytes": 2703,
+            "sha256": "f1ec0bdf3af9ceb05eb2ea0b75f40aa636c22e1cb324cfbf728c65ea42681c48"
+          },
+          {
+            "path": "cascade-accounting-validation.csv",
+            "bytes": 1347,
+            "sha256": "5f66bde67e1a5e20e899547c5ab85c00d681ff42a7268aafc66106ba957af902"
+          },
+          {
+            "path": "cross-region-elevation.csv",
+            "bytes": 1136,
+            "sha256": "7b4756f4c2e35d8e834899ae77d317ba9c8c8ea5312a680b56fb1cad46cc0db4"
+          },
+          {
+            "path": "determinism-component-differences.csv",
+            "bytes": 113321,
+            "sha256": "d5bcb0074cddd715b33352b75c0b49f36e08a7afa577fd978af3183d0d04e00f"
+          },
+          {
+            "path": "effective-graph-validation.csv",
+            "bytes": 176,
+            "sha256": "e815aa2ad03f3d7120321fd1c5707bb755764aef114e6b37de86b04c5cf2f37b"
+          },
+          {
+            "path": "failure-inventory.csv",
+            "bytes": 15341,
+            "sha256": "be4882917ebefdbaf4f35888fe98acb426edea671efd510e268695bf08f4e2d7"
+          },
+          {
+            "path": "generation-dependency-metrics.csv",
+            "bytes": 179,
+            "sha256": "8170f41218d24511cec43d4b994364a995f100149146fd5f1abd4513e4600f52"
+          },
+          {
+            "path": "independent-lake-water-ledger.csv",
+            "bytes": 3503,
+            "sha256": "0aef624165050678d8c2349eee36a17b5503a284032c16aff52e56756b56d83f"
+          },
+          {
+            "path": "lake-auxiliary-determinism.csv",
+            "bytes": 5730,
+            "sha256": "5be8e550f9f431e5f4aab8edbba18a42dfa44ebbaf72f30714879236cc72897f"
+          },
+          {
+            "path": "lake-auxiliary-regions.csv",
+            "bytes": 4119,
+            "sha256": "fce1420206c7f26cfeb46718dd1fdae32b99b6bf1148283a3ad4849feb894cf8"
+          },
+          {
+            "path": "lake-bathymetry-validation.csv.gz",
+            "bytes": 1765248,
+            "sha256": "280a38e2a8840633651d8b03dd690a3c95ab77a5a49e15882c994e584783403b"
+          },
+          {
+            "path": "lake-boundary-validation.csv",
+            "bytes": 4826,
+            "sha256": "caf6e4639a6bd765c930d400ece72cf0aa92979c9ace36008b20c7f197527f25"
+          },
+          {
+            "path": "lake-conditioning.csv.gz",
+            "bytes": 991237,
+            "sha256": "ee04f89499dab76fa0284e3305bcc9f8b73badac0a3859ad9bb85bdae54361ed"
+          },
+          {
+            "path": "lake-connectivity.csv",
+            "bytes": 5884,
+            "sha256": "d32ea9f8b2c1bdfdd4514109b07ddf406c758b9c7cfdaa2d7827f4e954b5f36d"
+          },
+          {
+            "path": "lake-contracts.csv",
+            "bytes": 64637,
+            "sha256": "1f2b6732d0dd9e6c0405d40801211873d63c38776c8f8e316bc317b315b5ac34"
+          },
+          {
+            "path": "lake-dependency-closure.csv",
+            "bytes": 16080,
+            "sha256": "ca87b93dddb3e7e5d161b8876aad2f1a2f1b49d95cea79ca371cde4a65ffd03c"
+          },
+          {
+            "path": "lake-footprint-validation.csv",
+            "bytes": 2089,
+            "sha256": "6f9d8ff8c2c454ed156848716d767e61806705c33367cd2ae2c2306f5a6103e5"
+          },
+          {
+            "path": "lake-inflow-validation.csv",
+            "bytes": 2952,
+            "sha256": "ace00fce2a77a7fb5c8f2340b5af4661cae13f3b7fa3f7059015ffa90c411069"
+          },
+          {
+            "path": "lake-measurement-completeness.csv",
+            "bytes": 1928,
+            "sha256": "afdab8968bfb6a7b5e48a3b6c99c57b197331cce7d8127598f452c6f6f93d175"
+          },
+          {
+            "path": "lake-parent-l1-destinations.csv",
+            "bytes": 8546,
+            "sha256": "7c5ca4dca3c23d016c983637d4c373f2e66462527ebcbf227ff26e7718dfe55e"
+          },
+          {
+            "path": "lake-shoreline-segments.csv.gz",
+            "bytes": 54074,
+            "sha256": "712d71bb9b97b4682467a2c92534eeb010cf8b72c39e2b7db7cebf82d2a61de2"
+          },
+          {
+            "path": "lake-source-contributions.csv",
+            "bytes": 21758,
+            "sha256": "b7622884280c6c8b07f46d228a738cec86a4d586450cd773c47b6a6dc74d3d5c"
+          },
+          {
+            "path": "lake-source-provenance.csv",
+            "bytes": 12939,
+            "sha256": "8e892c758ecc3d4ba7e1e471d39080f0e0c813c7efa8b7a38690ef73a6fee8f7"
+          },
+          {
+            "path": "lake-spillway-source-reconstruction.csv",
+            "bytes": 1072,
+            "sha256": "45ac877ea6dbea0d2e62b45e1f9e236522f93d6e350bdc8eae31cbf397c8a65b"
+          },
+          {
+            "path": "lake-stitched-geometry-validation.csv",
+            "bytes": 396,
+            "sha256": "a6031983f6fd384cbab522837c557b61c31b089909c20fc5463846e2ff050949"
+          },
+          {
+            "path": "lake-stitched-shoreline-segments.csv",
+            "bytes": 78357,
+            "sha256": "29133a9da1680ec6703705333932e5e58f7c19fc4ef94be46ae57a103129b774"
+          },
+          {
+            "path": "lake-terrain-reconciliation.csv.gz",
+            "bytes": 1893981,
+            "sha256": "b591464353d6cfe43f10712e9711fa79d0db3a7d9ee266c197f3be92679eeda1"
+          },
+          {
+            "path": "lake-transfer-identity-validation.csv",
+            "bytes": 2043,
+            "sha256": "4f99239903d49df6cdcf86b03eea339062cc21a837c21f0793f706af6cf590e9"
+          },
+          {
+            "path": "lake-water-ledger.csv",
+            "bytes": 7497,
+            "sha256": "75b16f372426d51c76ee12095c654728539b17664717d127083ddc7f7386ae83"
+          },
+          {
+            "path": "phase-performance.csv",
+            "bytes": 15449,
+            "sha256": "c41ac67d9fa6b0c7b941ff52540db299caa2f6ce7249cdab27290252d854bd67"
+          },
+          {
+            "path": "qualification-checkpoints.csv",
+            "bytes": 493,
+            "sha256": "9f04f3bd61b5d92056d7edddc85b35fb414ab0a61cd7040cdd3b188ac43518eb"
+          },
+          {
+            "path": "regional-lake-fragment-ledger.csv",
+            "bytes": 5977,
+            "sha256": "897ab53471ff515c6ae89ba220b5df0141fb02fbb427161162295ce0b076cf8b"
+          },
+          {
+            "path": "regional-routing-context.csv",
+            "bytes": 314654,
+            "sha256": "32c91377d787d8008cbc8b23fb63af841b7e416904de47d0cd80829549808c63"
+          },
+          {
+            "path": "regional-state-component-fingerprints.csv",
+            "bytes": 19063,
+            "sha256": "0fcc8db4c3d660038d1ecddc7b212b3143fa3e85a8def55866437fd2a7e94a54"
+          },
+          {
+            "path": "regional-state-fingerprints.csv",
+            "bytes": 3729,
+            "sha256": "107d21412df26c992dbaf469f89a5bdce9f91783f9b910161e9afe0d0f422994"
+          },
+          {
+            "path": "regional-water-ledger.csv",
+            "bytes": 4996,
+            "sha256": "b4bb2284d901747cf8a3ad6b87fc7d12d4516f63d488925fd1d7f149f8e7e60b"
+          },
+          {
+            "path": "replay-source-identity.json",
+            "bytes": 854621,
+            "sha256": "1dea39838f73ddc30f9b946c4855d5a6887273e6c1aef4a9a8ee16ddd1daf42e"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-adaptive-refinement-patches.png",
+            "bytes": 916,
+            "sha256": "aecd3026c6ab7ff539e3f138948903c380c7bd44dc4f4319db3164f9dcaa0827"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-authoritative-parent-lake-footprint.png",
+            "bytes": 1818,
+            "sha256": "bb14fb2dfab52a4911d652a40b832b4b5f3375f35cd400e3e9d1b437fc6ae582"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-conditioned-l1-hydrology.png",
+            "bytes": 38928,
+            "sha256": "def1556d7e7a17edfef1fdd0e93532c0526caa91237696423cdc1427e376cafb"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-conditioning-difference.png",
+            "bytes": 16850,
+            "sha256": "f8e03621f7c1219f21e777798ab242c42339e083b9312c033cb5c2894e365702"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-effective-flow.png",
+            "bytes": 70827,
+            "sha256": "dbcdb9e5ee9e425fd810e198780e603b2b80b0a391ca76e19dd82b45d545863c"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-fractional-shoreline-polygons.png",
+            "bytes": 14871,
+            "sha256": "e9c40ce6646be0a4c9c38c901998e5dafea1deb33003a1c122843dd74dda6ce6"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-l1-terrain-and-flow.csv",
+            "bytes": 8767871,
+            "sha256": "210ddec06180d76dc15bc9c296b1eebacb223b37abb07648cce07782fdb8a601"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-lake-bed-correction.png",
+            "bytes": 4173,
+            "sha256": "4fc0df6de059bc0018fd249f54db3004644846342b093617a265a3eca1597fd7"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-lake-inflow-spillway-routes.png",
+            "bytes": 2980,
+            "sha256": "f06da69fb2009a4e09afe4fc60a36ffbf122269e36aa3af0bf39e836db760382"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-original-l1-terrain.png",
+            "bytes": 37718,
+            "sha256": "64a3832f8428908df49b3225cc93167ffe764f4d385b3674bccbb5cd805c5c05"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched-refined-lake-footprint.png",
+            "bytes": 2808,
+            "sha256": "ac695c2838eb50cdecc15a7df091780ba2671c659f75ebb22603e8beeceddf5b"
+          },
+          {
+            "path": "seed-24301-raster-27905-28079-stitched.png",
+            "bytes": 13325,
+            "sha256": "a9e7e463901a06065152e7a0b69b6aaa175efac92d23adf309ea69fc46668036"
+          },
+          {
+            "path": "shared-boundary-constraint-validation.csv",
+            "bytes": 435,
+            "sha256": "02b53c5c6b400fb7016224265a9a4db2a6762280b56b1b49e86853fff0c7a260"
+          },
+          {
+            "path": "shoreline-geometry-validation.csv",
+            "bytes": 6414,
+            "sha256": "111bc17ffb9bebfea4909be7ad06c7d85ad77990b9c0d2ce8f2ba50de410dcab"
+          },
+          {
+            "path": "shoreline-subcell-coverage.csv.gz",
+            "bytes": 169330,
+            "sha256": "4fc0ae23402b29b196fc2ff248aed03a96481f029c3feadc8905515b22d52959"
+          },
+          {
+            "path": "shoreline-subcell-polygons.csv.gz",
+            "bytes": 1074514,
+            "sha256": "262e2557772d8c053b86fff41683300ab99e36af1be15df198482974ebf7fcd3"
+          },
+          {
+            "path": "spillway-measurement-validation.csv",
+            "bytes": 7380,
+            "sha256": "c32cdfd884a55449a40488896ed51a9514458cfcf8014c9a62c879da2108ea53"
+          },
+          {
+            "path": "spillway-validation.csv",
+            "bytes": 7380,
+            "sha256": "c32cdfd884a55449a40488896ed51a9514458cfcf8014c9a62c879da2108ea53"
+          },
+          {
+            "path": "stitched-water-ledger.csv",
+            "bytes": 834,
+            "sha256": "d446c7e5ab5fbb1466d604edec13f80bb2ba9f6e1a18dcd96a4a098630aaef6f"
+          },
+          {
+            "path": "terrain-displacement-budget.csv.gz",
+            "bytes": 1765248,
+            "sha256": "280a38e2a8840633651d8b03dd690a3c95ab77a5a49e15882c994e584783403b"
+          },
+          {
+            "path": "terrain-stitched-geometry-validation.csv",
+            "bytes": 487,
+            "sha256": "7eb361511077f695b2165e89fe12bf725a635174e2da83da84a794233ab62918"
+          },
+          {
+            "path": "terrain-stitched-shoreline-segments.csv.gz",
+            "bytes": 7294,
+            "sha256": "537d4177f39e05c2cfb949dd95372a98d76225e157ab1c54f2a5b3aea11e1b41"
+          },
+          {
+            "path": "terrain-threshold-shoreline-segments.csv.gz",
+            "bytes": 31645,
+            "sha256": "d673d68193aaa7c9d0f7deaf14f98088e6b32c5bb5dfb1cc35cff33c88cbcbcd"
+          },
+          {
+            "path": "transit-replay.csv",
+            "bytes": 2105,
+            "sha256": "27e9b4ef3cfeb9a814b74a8ea2a6d7dc32309b4f2e84e9422b4d0187b17cfa04"
+          },
+          {
+            "path": "validation-inventory.csv",
+            "bytes": 119,
+            "sha256": "998ad7c3336125885ae59395e02268f4aa90670337b7dfe2174744590593537c"
+          }
+        ]
+      },
+      {
+        "id": "phase2b-regenerated-inputs",
+        "retained_location": "/Users/redcollar/.codex/worktrees/phase3b4a543/work/runs/noise-phase-2b-regen",
+        "file_count": 20,
+        "total_bytes": 36823064,
+        "tree_sha256": "11de485adcf26238ae12b4eb4aaab6b3e80b3832e7526e9f4f11029b24a6cec8",
+        "source": "terrainNoiseResearch 200-seed A-F regenerated archive at 1790b30",
+        "command": "./gradlew :core:terrainNoiseResearch -PresearchArgs=\"--id=noise-phase-2b-regen --count=200 --pilot=false --png=false --out=<dir>\" --no-daemon",
+        "regeneration": "source-defined recipe; see phase2b-current-characterization.md",
+        "files": [
+          {
+            "path": "basin-metrics.csv",
+            "bytes": 14013864,
+            "sha256": "694e2d1120bec42fd52d3f941c9343c2e8a6c918fcdcfae1e619d59e2dd970f7"
+          },
+          {
+            "path": "calibration-coefficients.csv",
+            "bytes": 210,
+            "sha256": "0037de430fe018cbcf2abfd5541216c700bd77d59fbf441dcd0e24e511e90838"
+          },
+          {
+            "path": "calibration-seeds.csv",
+            "bytes": 259,
+            "sha256": "0735addbb5793cb5a2e3c786898ba6c82d0b25a2388c156a662f8a78fe886fdc"
+          },
+          {
+            "path": "depression-metrics.csv",
+            "bytes": 6573233,
+            "sha256": "e60c894e1017332c1fd96ffe47512acad51530f4457e8168c1bcf3e19218199a"
+          },
+          {
+            "path": "evaluation-seeds.csv",
+            "bytes": 1874,
+            "sha256": "901e8672e0f6dbae4d9587ff3bcaa00be7cc37344eed85d59b22fc58248967ff"
+          },
+          {
+            "path": "factor-interactions.csv",
+            "bytes": 1510,
+            "sha256": "08d10c4ba48a1d3eb3d5e3c72e2f4f51994d89e15aff59491a71c5229c1ec52e"
+          },
+          {
+            "path": "hydrology-validation.csv",
+            "bytes": 101244,
+            "sha256": "20430133303384824bdb1566930f28c83bfbe0df41fd4b41a605443296097fdf"
+          },
+          {
+            "path": "lake-metrics.csv",
+            "bytes": 15416523,
+            "sha256": "3e92fddbd2c51086ab0be5f8db562afdccdc2a32bd534f5ad8b1e19b0fef5d09"
+          },
+          {
+            "path": "manifest.json",
+            "bytes": 3889,
+            "sha256": "2f71571108af554d2f00eb5fdd716e2f10b919ee889bf4424cae9d2274af7c3b"
+          },
+          {
+            "path": "noise-baseline-compatibility.csv",
+            "bytes": 57,
+            "sha256": "2922a17070df670dee234bf0192d0fb6cc4f36ea462aa9340304fb1f4fe89691"
+          },
+          {
+            "path": "noise-benchmark-report.md",
+            "bytes": 21569,
+            "sha256": "c39789f4b4ee6c5f9f56d12e65cfa4d7f0821c18f4ff1d38a26ec2584f67c09c"
+          },
+          {
+            "path": "noise-comparison-paired.csv",
+            "bytes": 193650,
+            "sha256": "110df10171ff65d8c80b43dfbf77a82c31a66921f1a13ce91696ef59edd990ad"
+          },
+          {
+            "path": "noise-comparison-summary.csv",
+            "bytes": 12400,
+            "sha256": "b111d0952e685c9b9303c231b3ebaddb3f318b9bdab0537e70af4f0a35d98092"
+          },
+          {
+            "path": "noise-configurations.csv",
+            "bytes": 1186,
+            "sha256": "9cbdc6f714c05d1464ae30254f302d6e8fa2ae89b360af51dc5274eac4a612a6"
+          },
+          {
+            "path": "noise-hydrology-failures.csv",
+            "bytes": 34,
+            "sha256": "a94413f83b2f41cfb77836a46a58ce5d65d6ed0b0535851c1548b170653f5629"
+          },
+          {
+            "path": "noise-performance.csv",
+            "bytes": 204255,
+            "sha256": "cfa2441566c22322a7eabc15c03e857245c84b65861795532921e37ba37bc4f4"
+          },
+          {
+            "path": "noise-phase-2b-report.md",
+            "bytes": 21569,
+            "sha256": "c39789f4b4ee6c5f9f56d12e65cfa4d7f0821c18f4ff1d38a26ec2584f67c09c"
+          },
+          {
+            "path": "noise-spectral-metrics.csv",
+            "bytes": 194065,
+            "sha256": "f74e3a189e58772e19f19bc0cefe33273b7254f1e2ea3d186b17afe162b9a2a2"
+          },
+          {
+            "path": "river-network-metrics.csv",
+            "bytes": 59799,
+            "sha256": "8a55d811fd9c00050b4eabe650d3f004ce1a3af01806857d19d1ef697ee2edca"
+          },
+          {
+            "path": "seeds.csv",
+            "bytes": 1874,
+            "sha256": "901e8672e0f6dbae4d9587ff3bcaa00be7cc37344eed85d59b22fc58248967ff"
+          }
+        ]
+      },
+      {
+        "id": "phase2b-compat-reference",
+        "retained_location": "/Users/redcollar/.codex/worktrees/phase3b4a543/work/runs/compat-ref",
+        "file_count": 2,
+        "total_bytes": 30972482,
+        "tree_sha256": "ffc07d82056847787b62bcbe2552f3f5b33746921cb973451d47dca408ea7c6e",
+        "source": ":core:terrainPhase2BCompatibility at 1790b30 with staged regenerated inputs",
+        "command": "./gradlew :core:terrainPhase2BCompatibility -PresearchArgs=\"--out=<out>\" --no-daemon",
+        "regeneration": "stage the six inputs into core/build/terrain-research/noise-phase-2b and rerun",
+        "files": [
+          {
+            "path": "input-hashes.csv",
+            "bytes": 14887,
+            "sha256": "556b98417db1646f58945da545e9d3ae31070133d612c6f39d0b172beefb9d36"
+          },
+          {
+            "path": "phase-2b-e-d8-compatibility.csv",
+            "bytes": 30957595,
+            "sha256": "894f2dac0809f2aa658b5a11c227c079b08a34a832706b6a020dc0b8d6ec1de2"
+          }
+        ]
+      },
+      {
+        "id": "phase2b-compat-candidate",
+        "retained_location": "/Users/redcollar/.codex/worktrees/phase3b4a543/work/runs/compat-cand",
+        "file_count": 3,
+        "total_bytes": 30972810,
+        "tree_sha256": "f49665572ca54b76bdb82cc1ce96812a98b24bb07d86e348dbb5fe2f02e2d579",
+        "source": ":core:terrainPhase2BCompatibility at c1dba86 with staged regenerated inputs",
+        "command": "./gradlew :core:terrainPhase2BCompatibility -PresearchArgs=\"--out=<out>\" --no-daemon",
+        "regeneration": "stage the six inputs into core/build/terrain-research/noise-phase-2b and rerun",
+        "files": [
+          {
+            "path": "input-hashes.csv",
+            "bytes": 14887,
+            "sha256": "556b98417db1646f58945da545e9d3ae31070133d612c6f39d0b172beefb9d36"
+          },
+          {
+            "path": "manifest.json",
+            "bytes": 328,
+            "sha256": "9412f6c1fe9005e18c66c27e2534dfee53fa9eea52465583567bb0c325f66393"
+          },
+          {
+            "path": "phase-2b-e-d8-compatibility.csv",
+            "bytes": 30957595,
+            "sha256": "894f2dac0809f2aa658b5a11c227c079b08a34a832706b6a020dc0b8d6ec1de2"
+          }
+        ]
+      },
+      {
+        "id": "phase543-evidence-archive",
+        "retained_location": "/Users/redcollar/Desktop/rpg_dev/rpg-architecture-phase3b4a543-compact.zip",
+        "file_count": 1,
+        "total_bytes": 8354168,
+        "tree_sha256": "c8105ed0cb03daa69f147f2b59b346c3fc42071bfea6db0d16234bd10f47801d",
+        "source": "5.4.3 compact evidence ZIP delivered by the owner",
+        "command": "n/a (owner delivery); verified independently in this phase",
+        "regeneration": "not regenerated; immutable delivery",
+        "files": [
+          {
+            "path": "rpg-architecture-phase3b4a543-compact.zip",
+            "bytes": 8354168,
+            "sha256": "2ddeb84847d7f7df67b8ac3fad888d55cf3a4c69e4ee031d9bc1c05dbcf0e604"
+          }
+        ]
+      }
+    ]
+  }
+}

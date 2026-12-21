@@ -1,0 +1,76 @@
+{
+  "test": {
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "name": "com.dungeonMaster.lwjgl3.InterestPublicationTrackerTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.lwjgl3.SpatialInterestControllerTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.lwjgl3.TerrainBufferUploadTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.lwjgl3.TerrainCameraPolicyTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.lwjgl3.TerrainMeshLifecycleTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.lwjgl3.TerrainViewerBootstrapTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.lwjgl3.TerrainViewerCameraControllerTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.lwjgl3.TerrainViewerPerformanceMonitorTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "failed_ids": [],
+    "skipped_ids": [],
+    "suite_count": 8
+  },
+  "total": {
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 8
+  }
+}

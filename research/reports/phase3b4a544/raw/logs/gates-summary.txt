@@ -1,0 +1,15 @@
+HOST=Darwin 25.3.0 arm64
+GRADLE=Gradle 9.5.1
+JAVA=
+DATE=2026-12-21T11:27:08Z
+DETEKT_EXIT=1
+FUNCTIONAL_EXIT=1
+ARCH_EXIT=1
+TOOL_ARCH_EXIT=0
+TOOL_BENCH_EXIT=0
+TOOL_RESEARCH_EXIT=0
+ROOT_CHECK_EXIT=1
+{"tests": 411, "failures": 0, "errors": 0, "skipped": 0, "suites": 58}
+{"tests": 29, "failures": 0, "errors": 0, "skipped": 0, "suites": 6}
+{"tests": 30, "failures": 0, "errors": 0, "skipped": 0, "suites": 8}
+DONE

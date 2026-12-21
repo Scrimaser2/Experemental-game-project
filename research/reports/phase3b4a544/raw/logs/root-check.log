@@ -1,0 +1,215 @@
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+moduleResolutionArchitectureCheck production :core resolved graph: OK
+moduleResolutionArchitectureCheck production :rendering resolved graph: OK
+moduleResolutionArchitectureCheck production :research resolved graph: OK
+moduleResolutionArchitectureCheck production :lwjgl3 resolved graph: OK
+moduleResolutionArchitectureCheck production :android resolved graph: OK
+moduleResolutionArchitectureCheck isolated forbidden research project rejected: OK
+moduleResolutionArchitectureCheck isolated transitive test-only artifact rejected: OK
+moduleResolutionArchitectureCheck isolated transitive graphics artifact rejected: OK
+moduleResolutionArchitectureCheck isolated declared direction accepted: OK
+moduleResolutionArchitectureCheck valid synthetic layout accepted: OK
+moduleResolutionArchitectureCheck unclassified synthetic root entry rejected: OK
+moduleResolutionArchitectureCheck: production graphs, isolated resolution fixtures and layout fixtures passed.
+ARCH-015 fixture production-kernel-scope: OK
+ARCH-015: analyzed 708 compiled kernel classes; no nondeterministic inputs or unclassified mutable globals.
+ARCH-015 fixture forbidden-java-detected: OK
+ARCH-015 fixture allowed-java-accepted: OK
+ARCH-015 fixture declared-instrumentation-accepted: OK
+ARCH-015 fixture undeclared-nano-rejected: OK
+ARCH-015 fixture undeclared-nano-method-rejected: OK
+ARCH-015 fixture allowlisted-owner-second-field-rejected: OK
+ARCH-015 fixture forbidden-kotlin-detected: OK
+ARCH-015 fixture allowed-kotlin-accepted: OK
+ARCH-015: Java/Kotlin forbidden fixtures detected with originating members; seeded/injected/declared-instrumentation controls accepted.
+logicalDependencyArchitectureCheck: analyzer unit tests passed.
+logicalDependencyArchitectureCheck fixture acyclic: OK
+logicalDependencyArchitectureCheck fixture two-cycle: OK
+logicalDependencyArchitectureCheck fixture three-cycle: OK
+logicalDependencyArchitectureCheck fixture diamond: OK
+logicalDependencyArchitectureCheck fixture cycle-with-tails: OK
+logicalDependencyArchitectureCheck fixture same-package: OK
+logicalDependencyArchitectureCheck fixture multiple-sccs: OK
+logicalDependencyArchitectureCheck fixture lower-contract: OK
+logicalDependencyArchitectureCheck fixture nested-class: OK
+logicalDependencyArchitectureCheck fixture logical-same-package-cycle: OK
+logicalDependencyArchitectureCheck fixture logical-acyclic: OK
+logicalDependencyArchitectureCheck fixture logical-three-cycle: OK
+logicalDependencyArchitectureCheck fixture mixed-unclassified: OK
+logicalDependencyArchitectureCheck fixture coverage-ghost: OK
+logicalDependencyArchitectureCheck fixture duplicate-inventory: OK
+logicalDependencyArchitectureCheck fixture unresolved-external: OK
+logicalDependencyArchitectureCheck fixture unresolved-expected-external: OK
+logicalDependencyArchitectureCheck fixture empty-scope: OK
+logicalDependencyArchitectureCheck fixture unresolved-internal: OK
+logicalDependencyArchitectureCheck fixture production-generation-forbidden: OK
+logicalDependencyArchitectureCheck fixture production-geography-forbidden: OK
+logicalDependencyArchitectureCheck fixture production-unlisted-package: OK
+logicalDependencyArchitectureCheck: 708 compiled production classes analyzed; no package SCCs or forbidden directions.
+logicalDependencyArchitectureCheck: unit tests and compiled fixtures passed (acyclic, 2-/3-cycles, diamond, tails, same-package, multiple SCCs, lower contract, nested class, logical SCC same-package/3-layer/acyclic, mixed unclassified, coverage ghost, duplicate inventory, unresolved external/expected, empty/unresolved scope, production forbidden edges, unlisted package).
+repositoryGraphArchitectureCheck: Android release compiled output present; analyzing android-release scope.
+ARCH-001/010 core: 708 classes, 8 exact packages, 13 package edges, 0 exact SCCs, 0 logical SCCs.
+ARCH-001/010 rendering: 38 classes, 10 exact packages, 3 package edges, 0 exact SCCs, 0 logical SCCs.
+ARCH-001/010 lwjgl3: 49 classes, 11 exact packages, 8 package edges, 0 exact SCCs, 0 logical SCCs.
+ARCH-001/010 research: 17 classes, 10 exact packages, 6 package edges, 0 exact SCCs, 0 logical SCCs.
+ARCH-001/010 android-debug: 1 classes, 11 exact packages, 1 package edges, 0 exact SCCs, 0 logical SCCs.
+ARCH-001/010 android-release: 1 classes, 11 exact packages, 1 package edges, 0 exact SCCs, 0 logical SCCs.
+repositoryGraphArchitectureCheck combined: android-release excluded from union (analyzed as separate scope; android:debug is the union representative).
+ARCH-001/010 combined: 813 classes, 12 exact packages, 30 package edges, 0 exact SCCs, 0 logical SCCs.
+repositoryGraphArchitectureCheck: per-module and combined exact/logical graphs passed.
+ARCH-024: 453 research/test-only class identities loaded for content inspection.
+HEADLESS_RUNTIME_ENTRY kind=other path=/Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/classes/java/headlessTest classes=0
+HEADLESS_RUNTIME_ENTRY kind=dir path=/Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/classes/kotlin/headlessTest classes=1
+HEADLESS_RUNTIME_ENTRY kind=other path=/Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/resources/headlessTest classes=0
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar classes=988
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.squidpony/squidgrid/4.0.11/bdcd737cd167a829d9547527f3b32ce7827ffae1/squidgrid-4.0.11.jar classes=119
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/919f0dfe192fb4e063e7dacadee7f8bb9a2672a9/annotations-13.0.jar classes=32
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.squidpony/squidcore/4.0.11/e60bfd93091c0ca30f5a13f1b95656fea3a59d36/squidcore-4.0.11.jar classes=28
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/crux/0.1.3/626c91ae4ec3b4776760c7f04800b3e06e82c62e/crux-0.1.3.jar classes=9
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/digital/0.10.0/de1d86dc6ac4a53e04a86112e6cf8121c401d50d/digital-0.10.0.jar classes=22
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/jdkgdxds/2.1.3/b80a2b3762e2b1752cb00451338b949ee3651bb3/jdkgdxds-2.1.3.jar classes=533
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/regexodus/0.1.21/30d9a10dfabd871d2eebeca64c1e8c6372546d0c/regexodus-0.1.21.jar classes=63
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/juniper/0.10.3/9487b0da31d20b555f7b70e02fc51da9db3c81a6/juniper-0.10.3.jar classes=100
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/funderby/0.1.2/551f80e10d199fd55b16b79206afd58350e4d8a7/funderby-0.1.2.jar classes=463
+HEADLESS_RUNTIME_ENTRY kind=jar path=/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.44/503fd0b002dbb237fa4656cf4b8021666a8aebac/lombok-1.18.44.jar classes=180
+HEADLESS_RUNTIME_ENTRY kind=other path=/Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/classes/java/main classes=0
+HEADLESS_RUNTIME_ENTRY kind=dir path=/Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/classes/kotlin/main classes=708
+HEADLESS_RUNTIME_ENTRY kind=other path=/Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/resources/main classes=0
+HEADLESS_PINNED_DEFAULT=seed=24301|size=175|status=PASS
+HEADLESS_JAVA=21.0.6 vendor=Eclipse Adoptium
+HEADLESS_CLASSPATH=/Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/classes/java/headlessTest:/Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/classes/kotlin/headlessTest:/Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/resources/headlessTest:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.3.21/a2ee2c4e220fee522f0451b723bab2a43f3481a7/kotlin-stdlib-2.3.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.squidpony/squidgrid/4.0.11/bdcd737cd167a829d9547527f3b32ce7827ffae1/squidgrid-4.0.11.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/919f0dfe192fb4e063e7dacadee7f8bb9a2672a9/annotations-13.0.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.squidpony/squidcore/4.0.11/e60bfd93091c0ca30f5a13f1b95656fea3a59d36/squidcore-4.0.11.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/crux/0.1.3/626c91ae4ec3b4776760c7f04800b3e06e82c62e/crux-0.1.3.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/digital/0.10.0/de1d86dc6ac4a53e04a86112e6cf8121c401d50d/digital-0.10.0.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/jdkgdxds/2.1.3/b80a2b3762e2b1752cb00451338b949ee3651bb3/jdkgdxds-2.1.3.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/regexodus/0.1.21/30d9a10dfabd871d2eebeca64c1e8c6372546d0c/regexodus-0.1.21.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/juniper/0.10.3/9487b0da31d20b555f7b70e02fc51da9db3c81a6/juniper-0.10.3.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/com.github.tommyettinger/funderby/0.1.2/551f80e10d199fd55b16b79206afd58350e4d8a7/funderby-0.1.2.jar:/Users/redcollar/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.44/503fd0b002dbb237fa4656cf4b8021666a8aebac/lombok-1.18.44.jar:/Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/classes/java/main:/Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/classes/kotlin/main:/Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/resources/main
+HEADLESS_RESULT=seed=24301|lakes=51|lake-owners=1229|nodes=12338|edges=11989|terminals=347|regions=484|partition=7ebc169c0f5eca7c5762d5b1759cfcf855c12efc29dbfc87efec72c98cad4e46|contract=1c6782d77ed976c3fc71e80fd76fdc205db73d39c78764ef5a7c3fc35a7faf4e|region=0,0:PASS|region-cells=4096
+HEADLESS_FINGERPRINT=7d4dcedbc90b5e9fb93fc73d9a5e648178438aead4ca159631f0ded1d49367b1
+ARCH-024: wrong pinned fingerprint negative control detected.
+ARCH-024: forbidden graphics classpath-entry negative control detected.
+ARCH-024: neutral-named Android archive negative control detected.
+ARCH-024: neutral-named research archive negative control detected.
+ARCH-024: neutral-named test archive negative control detected.
+ARCH-024: unreadable archive negative control detected.
+ARCH-024: permitted neutral archive control accepted.
+internal-inventory com.dungeonMaster.generation: 40 internal types from 17 files (members listed but not class-protected: 1)
+internal-inventory com.dungeonMaster.geography: 69 internal types from 36 files (members listed but not class-protected: 14)
+internal-inventory com.dungeonMaster.geography.regionalstage: 103 internal types from 45 files (members listed but not class-protected: 3)
+internal-inventory com.dungeonMaster.runtime.streaming: 8 internal types from 3 files (members listed but not class-protected: 0)
+internal-inventory com.dungeonMaster.runtime.terrain: 1 internal types from 1 files (members listed but not class-protected: 0)
+internal-inventory com.dungeonMaster.spatial: 7 internal types from 10 files (members listed but not class-protected: 12)
+internal-inventory: 112 files, 228 internal types, 27 internal funs, 3 internal vals, 2 unclassified internal tokens
+
+ARCH-009 com.dungeonMaster.geography: derived 69 internal types owned by [com.dungeonMaster.geography, com.dungeonMaster.geography.regionalstage, com.dungeonMaster.runtime.terrain].
+ARCH-009 com.dungeonMaster.geography.regionalstage: derived 103 internal types owned by [com.dungeonMaster.geography, com.dungeonMaster.geography.regionalstage, com.dungeonMaster.runtime.terrain].
+ARCH-009 com.dungeonMaster.generation: derived 40 internal types owned by [com.dungeonMaster.generation, com.dungeonMaster.geography, com.dungeonMaster.runtime.terrain].
+ARCH-009 com.dungeonMaster.spatial: derived 7 internal types owned by [com.dungeonMaster.spatial].
+ARCH-009 com.dungeonMaster.runtime.streaming: derived 8 internal types owned by [com.dungeonMaster.runtime.streaming].
+ARCH-009 com.dungeonMaster.runtime.terrain: derived 1 internal types owned by [com.dungeonMaster.runtime.terrain].
+internalApiArchitectureCheck fixture production-internal-boundaries: OK
+internalApiArchitectureCheck: 708 production classes, 228 derived internal types enforced.
+internalApiArchitectureCheck fixture production-signatures: OK
+internalApiArchitectureCheck fixture production-platform-isolation: OK
+internalApiArchitectureCheck fixture internal-boundary-forbidden-detected: OK
+internalApiArchitectureCheck fixture AllowedEntrypointFixture-accepted: OK
+internalApiArchitectureCheck fixture AllowedInternalCollaboratorFixture-accepted: OK
+internalApiArchitectureCheck fixture AllowedGeographyInternalCollaboratorFixture-accepted: OK
+internalApiArchitectureCheck fixture AllowedPublicContractFixture-accepted: OK
+internalApiArchitectureCheck fixture kotlin-internal-forbidden-detected: OK
+internalApiArchitectureCheck fixture kotlin-internal-collaborator-accepted: OK
+internalApiArchitectureCheck fixture graphics-signatures-detected: OK
+internalApiArchitectureCheck fixture domain-signature-accepted: OK
+internalApiArchitectureCheck fixture desktop-and-streaming-platform-leaks-detected: OK
+internalApiArchitectureCheck fixture reusable-runtime-control-accepted: OK
+internalApiArchitectureCheck fixture android-platform-leak-detected: OK
+internalApiArchitectureCheck fixture android-signature-leak-detected: OK
+internalApiArchitectureCheck: production boundaries, signatures and platform isolation passed; all compiled controls detected.
+ARCH-SPATIAL regionalGeneration: routing result and snapshot assembly avoid workspace dependencies.
+Note: Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+ARCH-SPATIAL regionalGeneration: forbidden research dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: forbidden workspace publication dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: orchestration dependency negative fixture detected.
+ARCH-SPATIAL regionalGeneration: forbidden logical cycle negative fixture detected.
+ARCH-SPATIAL globalHydrology: forbidden geography dependency negative fixture detected.
+Note: Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+ARCH-SPATIAL geography: forbidden research dependency negative fixture detected.
+ARCH-SPATIAL spatial: analyzed 74 fully qualified production JVM classes.
+ARCH-SPATIAL streaming: analyzed 36 fully qualified production JVM classes.
+ARCH-SPATIAL regionalProvider: analyzed 2 fully qualified production JVM classes.
+ARCH-SPATIAL canonicalTerrain: analyzed 22 fully qualified production JVM classes.
+ARCH-SPATIAL globalHydrology: analyzed 89 fully qualified production JVM classes.
+ARCH-SPATIAL geography: analyzed 458 fully qualified production JVM classes.
+ARCH-SPATIAL regionalGeneration: analyzed 178 fully qualified production JVM classes.
+ARCH-SPATIAL: framework, renderer, and research dependency rules passed for discovered production scopes.
+ARCH-012 research:test: no test sources discovered (absence recorded; scope not invented)
+ARCH-012 core:test: absent sibling output directory recorded (no classes expected): /Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/classes/java/test
+ARCH-012 core:researchTest: absent sibling output directory recorded (no classes expected): /Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/classes/java/researchTest
+ARCH-012 core:headlessTest: absent sibling output directory recorded (no classes expected): /Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/classes/java/headlessTest
+ARCH-012 rendering:test: absent sibling output directory recorded (no classes expected): /Users/redcollar/.codex/worktrees/phase3b4a544/impl/rendering/build/classes/java/test
+ARCH-012 lwjgl3:test: absent sibling output directory recorded (no classes expected): /Users/redcollar/.codex/worktrees/phase3b4a544/impl/lwjgl3/build/classes/java/test
+ARCH-012 core:main: absent sibling output directory recorded (no classes expected): /Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/classes/java/main
+ARCH-012 core:research: absent sibling output directory recorded (no classes expected): /Users/redcollar/.codex/worktrees/phase3b4a544/impl/core/build/classes/java/research
+ARCH-012 rendering:main: absent sibling output directory recorded (no classes expected): /Users/redcollar/.codex/worktrees/phase3b4a544/impl/rendering/build/classes/java/main
+ARCH-012 research:main: absent sibling output directory recorded (no classes expected): /Users/redcollar/.codex/worktrees/phase3b4a544/impl/research/build/classes/java/main
+ARCH-012 android test source set: absent (discovered; Android contributes no test helpers)
+ARCH-012 fixture production-no-test-helpers-core:main: OK
+ARCH-012 core:main: 708 production classes scanned.
+ARCH-012 fixture production-no-test-helpers-core:research: OK
+ARCH-012 core:research: 368 production classes scanned.
+ARCH-012 fixture production-no-test-helpers-rendering:main: OK
+ARCH-012 rendering:main: 38 production classes scanned.
+ARCH-012 fixture production-no-test-helpers-lwjgl3:main: OK
+ARCH-012 lwjgl3:main: 49 production classes scanned.
+ARCH-012 fixture production-no-test-helpers-research:main: OK
+ARCH-012 research:main: 17 production classes scanned.
+ARCH-012 fixture production-no-test-helpers-android:debug: OK
+ARCH-012 android:debug: 1 production classes scanned.
+ARCH-012 fixture production-no-test-helpers-android:release: OK
+ARCH-012 android:release: 1 production classes scanned.
+ARCH-012: 1182 production classes across 7 scopes scanned against 130 test/verification-only classes from 5 test scopes.
+ARCH-012 fixture production-like-test-helper-reference-detected: OK
+ARCH-012 fixture class-literal-test-helper-reference-detected: OK
+ARCH-012 fixture missing-test-symbol-detected: OK
+ARCH-012 fixture production-contract-and-historical-name-accepted: OK
+ARCH-012 fixture neutral-archive-test-helper-detected: OK
+ARCH-012: production scan passed; forbidden, missing-symbol and neutral-archive fixtures detected; legitimate consumers accepted.
+ARCH-002/016/017: 229 core main+research source files and 1076 compiled class files scanned; full resolved compile/runtime classpaths and JAR entries have no graphics dependencies.
+ARCH-019: direct and resolved project components on JVM and Android production compile/runtime classpaths match the declared module direction.
+ARCH-022: repository root entries match the layout policy.
+ARCH-001..025: per-rule status, executable evidence, and known gaps are recorded in docs/architecture/rule-matrix.md.
+ARCH-SPATIAL fixture discovery: analyzed 1 classes and detected an unlisted GPU dependency.
+ARCH-TERRAIN: screen/resource ownership, graphics-free lifecycle, scheduler and research isolation passed; JVM cycle analysis passed; Mesh and cycle negative fixtures were detected.
+Wrote HTML report to file:///Users/redcollar/.codex/worktrees/phase3b4a544/impl/android/build/reports/lint-results-debug.html
+Successfully generated markdown at file:///Users/redcollar/.codex/worktrees/phase3b4a544/impl/rendering/build/reports/detekt/detekt.md
+Successfully generated html at file:///Users/redcollar/.codex/worktrees/phase3b4a544/impl/rendering/build/reports/detekt/detekt.html
+Successfully generated sarif at file:///Users/redcollar/.codex/worktrees/phase3b4a544/impl/rendering/build/reports/detekt/detekt.sarif
+Successfully generated checkstyle at file:///Users/redcollar/.codex/worktrees/phase3b4a544/impl/rendering/build/reports/detekt/detekt.xml
+e: /Users/redcollar/.codex/worktrees/phase3b4a544/impl/rendering/src/main/kotlin/com/dungeonMaster/MenuScreen.kt:33:18 The function show appears to be too complex based on Cognitive Complexity (complexity: 17). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/.codex/worktrees/phase3b4a544/impl/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:108:17 The function drawTransitions appears to be too complex based on Cyclomatic Complexity (complexity: 26). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/.codex/worktrees/phase3b4a544/impl/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:26:18 The function resolvePixmap appears to be too complex based on Cognitive Complexity (complexity: 18). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/.codex/worktrees/phase3b4a544/impl/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:68:17 The function materialTile appears to be too complex based on Cognitive Complexity (complexity: 23). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/.codex/worktrees/phase3b4a544/impl/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:108:17 The function drawTransitions appears to be too complex based on Cognitive Complexity (complexity: 31). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/.codex/worktrees/phase3b4a544/impl/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:138:17 The function drawCoastlines appears to be too complex based on Cognitive Complexity (complexity: 20). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/.codex/worktrees/phase3b4a544/impl/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:138:17 Function drawCoastlines is nested too deeply. [NestedBlockDepth]
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':rendering:detekt'.
+> Analysis failed with 7 issues.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 25m 54s

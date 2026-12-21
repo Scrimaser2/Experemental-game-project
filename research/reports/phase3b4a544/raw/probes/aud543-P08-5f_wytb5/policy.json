@@ -1,0 +1,11 @@
+{
+  "files": [
+    {
+      "pattern": "**/*.csv",
+      "type": "csv",
+      "provenance_columns": [
+        "status"
+      ]
+    }
+  ]
+}

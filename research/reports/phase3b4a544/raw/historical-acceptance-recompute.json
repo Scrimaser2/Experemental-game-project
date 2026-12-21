@@ -1,0 +1,47 @@
+{
+  "q_rows": 20,
+  "q_counts": {
+    "PASS": 13,
+    "PARTIAL": 7
+  },
+  "q_not_pass": [
+    "Q06",
+    "Q07",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q14",
+    "Q19"
+  ],
+  "q_prose_total_claimed": "11 PASS, 9 PARTIAL",
+  "a_rows": 22,
+  "a_historical_counts": {
+    "PASS": 4,
+    "PARTIAL": 14,
+    "NOT_RUN": 3,
+    "BLOCKED": 1
+  },
+  "a_543_assessment_counts": {
+    "PASS": 5,
+    "PARTIAL": 17
+  },
+  "a_543_not_pass": [
+    "A02",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A10",
+    "A11",
+    "A12",
+    "A14",
+    "A15",
+    "A16",
+    "A17",
+    "A19",
+    "A20",
+    "A21",
+    "A22"
+  ]
+}

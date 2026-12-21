@@ -1,0 +1,81 @@
+{
+  "observations": "/Users/redcollar/.codex/worktrees/phase3b4a543/work/legacy/dinf-candidate.txt",
+  "observations_sha256": "bcd68fc79cc83251dbe6f375af62f793d26a7f5175c6f2bca6ac53a252209eea",
+  "target_case": "real-noise-175-24301",
+  "input_identity": "CASE real-noise-175-24301 origin=real-generated-seed-24301 size=175 input_sha256=006c4732b75767d3ffe7bb9fbde2b3433c958e10222d971e712501989af089ce input_unchanged=true",
+  "controls": {
+    "single-bit-weight": {
+      "detected": true,
+      "case": "real-noise-175-24301",
+      "record_index": 100,
+      "cell": "100",
+      "field": "weightA",
+      "old_raw": "0000000000000000",
+      "new_raw": "0000000000000001",
+      "old_line": "100 - - 0000000000000000 0000000000000000 - 0000000000000000 MAP_EXIT",
+      "new_line": "100 - - 0000000000000001 0000000000000000 - 0000000000000000 MAP_EXIT"
+    },
+    "receiver-changed": {
+      "detected": true,
+      "case": "real-noise-175-24301",
+      "record_index": 9146,
+      "cell": "9146",
+      "field": "recvA",
+      "old_raw": "9147",
+      "new_raw": "9148",
+      "old_line": "9146 9147 8972 3fe7750b05e1ec7a 3fd115e9f43c270c 3fcad68721e7ba10 3f9aee4d01deb641 -",
+      "new_line": "9146 9148 8972 3fe7750b05e1ec7a 3fd115e9f43c270c 3fcad68721e7ba10 3f9aee4d01deb641 -"
+    },
+    "terminal-changed": {
+      "detected": true,
+      "case": "real-noise-175-24301",
+      "record_index": 0,
+      "cell": "0",
+      "field": "terminal",
+      "old_raw": "MAP_EXIT",
+      "new_raw": "CLOSED_SINK",
+      "old_line": "0 - - 0000000000000000 0000000000000000 - 0000000000000000 MAP_EXIT",
+      "new_line": "0 - - 0000000000000000 0000000000000000 - 0000000000000000 CLOSED_SINK"
+    },
+    "signed-zero": {
+      "detected": true,
+      "case": "real-noise-175-24301",
+      "record_index": 100,
+      "cell": "100",
+      "field": "weightA",
+      "old_raw": "0000000000000000",
+      "new_raw": "8000000000000000",
+      "old_line": "100 - - 0000000000000000 0000000000000000 - 0000000000000000 MAP_EXIT",
+      "new_line": "100 - - 8000000000000000 0000000000000000 - 0000000000000000 MAP_EXIT"
+    },
+    "null-tag-removed": {
+      "detected": true,
+      "case": "real-noise-175-24301",
+      "record_index": 0,
+      "cell": "0",
+      "field": "recvB",
+      "old_raw": "-",
+      "new_raw": "0",
+      "old_line": "0 - - 0000000000000000 0000000000000000 - 0000000000000000 MAP_EXIT",
+      "new_line": "0 - 0 0000000000000000 0000000000000000 - 0000000000000000 MAP_EXIT"
+    },
+    "order-swapped": {
+      "detected": true,
+      "case": "real-noise-175-24301",
+      "record_index": 10,
+      "cell": "10",
+      "field": "from",
+      "old_raw": "10",
+      "new_raw": "11",
+      "old_line": "10 - - 0000000000000000 0000000000000000 - 0000000000000000 MAP_EXIT",
+      "new_line": "11 - - 0000000000000000 0000000000000000 - 0000000000000000 MAP_EXIT"
+    },
+    "input-or-output-digest-changed": {
+      "detected": true,
+      "case": "real-noise-175-24301",
+      "field": "ACCDIGEST",
+      "old_raw": "aee0ac0f35f05dd80a850a75e3072ddd0cdf4026c904cc5ed3612ad02e336732",
+      "new_raw": "aee0ac0f35f05dd80a850a75e3072ddd0cdf4026c904cc5ed3612ad02e336730"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "candidate_files": {
+    "qualification-checkpoints.csv": {
+      "sha256": "7b740ad5bba88e50f69991688654e633ddf31eac46e541e4c6628ecbb60b5b36",
+      "size": 190
+    },
+    "regional-routing-context.csv": {
+      "sha256": "e2997b4554a2c72d4f8c2310430338710a99f4a583cec34b962685dbea9d7f1d",
+      "size": 59
+    },
+    "replay-source-identity.json": {
+      "sha256": "b23f4633284c4345bbe1b0c2c982ca7ae5691ffb24f8346c8da12125cd3c86b7",
+      "size": 838106
+    }
+  },
+  "differences": [
+    "regional-routing-context.csv: regional-routing-context.csv: reference row 1 has 3 fields, header declares 4"
+  ],
+  "equivalent": false,
+  "legacy_row_adapter": [
+    {
+      "engaged": false,
+      "file": "regional-routing-context.csv",
+      "reason": "required adapter columns absent from header: ['row_kind', 'cell', 'annual_volume_m3_y', 'terminal']"
+    }
+  ],
+  "optional_absent": [
+    "replay-source-identity.json: present only in candidate (declared optional)"
+  ],
+  "policy_sha256": "c8748ab85225c4a32a70f981325f417faab43317ceb55712b8d28ca5b0abcbf3",
+  "provenance_admission": {
+    "admitted_columns": [
+      "dirty_worktree_fingerprint",
+      "source_revision"
+    ],
+    "checkpoint_file": "qualification-checkpoints.csv",
+    "mode": "QUALIFYING",
+    "sides": {
+      "candidate": {
+        "checkpoint_file": "qualification-checkpoints.csv",
+        "checkpoint_rows": 1,
+        "identity_class": "V2_SIDECAR",
+        "legacy_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "legacy_fingerprint_status": "MATCHED_SIDECAR",
+        "sidecar": {
+          "commit": "c1dba860f053918bcc9868ce5473b16d41ec2417",
+          "file_count": 4128,
+          "legacy_dirty_worktree_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sidecar_file_validated": true,
+          "source_manifest_sha256": "a9d3857412e7a105be81bfb6a7be5c10f9df17d8d853efa6902aced973434974",
+          "source_scope": "git-tracked-all-v1",
+          "tree": "eca24db0214da0a3fce59d885a556d3b64693a60",
+          "worktree_status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sidecar_file": "replay-source-identity.json",
+        "source_revision": "c1dba860f053918bcc9868ce5473b16d41ec2417",
+        "transfer_ids": []
+      },
+      "reference": {
+        "checkpoint_file": "qualification-checkpoints.csv",
+        "checkpoint_rows": 1,
+        "identity_class": "LEGACY_EXTERNAL_PINNED",
+        "legacy_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "legacy_fingerprint_status": "FORMAT_ONLY",
+        "sidecar_file": null,
+        "source_revision": "c948725a517ba3476d31c5811de8da7b3aa8bfa8",
+        "transfer_ids": []
+      }
+    },
+    "status": "PASS"
+  },
+  "qualification_status": "NOT_QUALIFIED",
+  "raw_byte_differences": [
+    "qualification-checkpoints.csv"
+  ],
+  "reference_files": {
+    "qualification-checkpoints.csv": {
+      "sha256": "5db9fa3eb016a2ff75cbc9a37ae0074c229a2f523d9744a0b0f48864ccaef9b7",
+      "size": 190
+    },
+    "regional-routing-context.csv": {
+      "sha256": "e2997b4554a2c72d4f8c2310430338710a99f4a583cec34b962685dbea9d7f1d",
+      "size": 59
+    }
+  },
+  "sidecars_validated": [
+    "replay-source-identity.json"
+  ]
+}

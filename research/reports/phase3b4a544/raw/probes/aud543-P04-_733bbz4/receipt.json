@@ -1,0 +1,36 @@
+{
+  "candidate_files": {
+    "qualification-checkpoints.csv": {
+      "sha256": "7b740ad5bba88e50f69991688654e633ddf31eac46e541e4c6628ecbb60b5b36",
+      "size": 190
+    },
+    "replay-source-identity.json": {
+      "sha256": "80028248dec68ef91cd8c5d0c94dad8f2a38cfe6b30b1c0d4c127b0cfcedb3e2",
+      "size": 587
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "optional_absent": [
+    "replay-source-identity.json: present only in candidate (declared optional)"
+  ],
+  "policy_sha256": "9b9ee6ce65bcbe9b5bbfcabbe33b285a75b0aeea5fdae0b5ef860e992609c876",
+  "provenance_admission": {
+    "candidate_revision": "c1dba860f053918bcc9868ce5473b16d41ec2417",
+    "candidate_source_manifest_sha256": null,
+    "candidate_tree": null,
+    "reference_revision": "c948725a517ba3476d31c5811de8da7b3aa8bfa8",
+    "reference_source_manifest_sha256": null,
+    "reference_tree": null,
+    "status": "PASS"
+  },
+  "reference_files": {
+    "qualification-checkpoints.csv": {
+      "sha256": "5db9fa3eb016a2ff75cbc9a37ae0074c229a2f523d9744a0b0f48864ccaef9b7",
+      "size": 190
+    }
+  },
+  "sidecars_validated": [
+    "replay-source-identity.json"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "candidate_files": {
+    "qualification-checkpoints.csv": {
+      "sha256": "7b740ad5bba88e50f69991688654e633ddf31eac46e541e4c6628ecbb60b5b36",
+      "size": 190
+    },
+    "regional-routing-context.csv": {
+      "sha256": "e2997b4554a2c72d4f8c2310430338710a99f4a583cec34b962685dbea9d7f1d",
+      "size": 59
+    },
+    "replay-source-identity.json": {
+      "sha256": "b23f4633284c4345bbe1b0c2c982ca7ae5691ffb24f8346c8da12125cd3c86b7",
+      "size": 838106
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "optional_absent": [
+    "replay-source-identity.json: present only in candidate (declared optional)"
+  ],
+  "policy_sha256": "9b9ee6ce65bcbe9b5bbfcabbe33b285a75b0aeea5fdae0b5ef860e992609c876",
+  "provenance_admission": {
+    "candidate_revision": "c1dba860f053918bcc9868ce5473b16d41ec2417",
+    "candidate_source_manifest_sha256": "a9d3857412e7a105be81bfb6a7be5c10f9df17d8d853efa6902aced973434974",
+    "candidate_tree": "eca24db0214da0a3fce59d885a556d3b64693a60",
+    "reference_revision": "c948725a517ba3476d31c5811de8da7b3aa8bfa8",
+    "reference_source_manifest_sha256": "91f2178229f337aad4dc65aeaf7aefa6121dd25fc18abd6217b1f1d4303f8e04",
+    "reference_tree": "61af670dbe05eb1a3f6f07927400cac017fbbc90",
+    "status": "PASS"
+  },
+  "reference_files": {
+    "qualification-checkpoints.csv": {
+      "sha256": "5db9fa3eb016a2ff75cbc9a37ae0074c229a2f523d9744a0b0f48864ccaef9b7",
+      "size": 190
+    },
+    "regional-routing-context.csv": {
+      "sha256": "fef035ddb5e491096357e8f19da916975bc5dd51d6bce1be5536caa4358c97bf",
+      "size": 60
+    }
+  },
+  "sidecars_validated": [
+    "replay-source-identity.json"
+  ]
+}

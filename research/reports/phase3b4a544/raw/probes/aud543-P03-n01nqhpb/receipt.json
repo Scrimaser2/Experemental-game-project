@@ -1,0 +1,36 @@
+{
+  "candidate_files": {
+    "replay-source-identity.json": {
+      "sha256": "b23f4633284c4345bbe1b0c2c982ca7ae5691ffb24f8346c8da12125cd3c86b7",
+      "size": 838106
+    },
+    "transit-replay.csv": {
+      "sha256": "2e7c7514cdfd453e309607d75f7f0bcdfd4cbff32b09dd70227366da6495e947",
+      "size": 19
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "optional_absent": [
+    "replay-source-identity.json: present only in candidate (declared optional)"
+  ],
+  "policy_sha256": "9b9ee6ce65bcbe9b5bbfcabbe33b285a75b0aeea5fdae0b5ef860e992609c876",
+  "provenance_admission": {
+    "candidate_revision": "c1dba860f053918bcc9868ce5473b16d41ec2417",
+    "candidate_source_manifest_sha256": "a9d3857412e7a105be81bfb6a7be5c10f9df17d8d853efa6902aced973434974",
+    "candidate_tree": "eca24db0214da0a3fce59d885a556d3b64693a60",
+    "reference_revision": "c948725a517ba3476d31c5811de8da7b3aa8bfa8",
+    "reference_source_manifest_sha256": "91f2178229f337aad4dc65aeaf7aefa6121dd25fc18abd6217b1f1d4303f8e04",
+    "reference_tree": "61af670dbe05eb1a3f6f07927400cac017fbbc90",
+    "status": "PASS"
+  },
+  "reference_files": {
+    "transit-replay.csv": {
+      "sha256": "2e7c7514cdfd453e309607d75f7f0bcdfd4cbff32b09dd70227366da6495e947",
+      "size": 19
+    }
+  },
+  "sidecars_validated": [
+    "replay-source-identity.json"
+  ]
+}

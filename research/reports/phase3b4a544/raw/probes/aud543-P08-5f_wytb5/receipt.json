@@ -1,0 +1,19 @@
+{
+  "candidate_files": {
+    "test.csv": {
+      "sha256": "92d884d29b314a0365b9a583ab50d68f0f30e75babd7304e5cfaa956317a86d7",
+      "size": 19
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "optional_absent": [],
+  "policy_sha256": "1d954b12bde78b3c61aa3df618891d7cbcde8b88271bb776dd09640711b2b2b8",
+  "reference_files": {
+    "test.csv": {
+      "sha256": "2e7c7514cdfd453e309607d75f7f0bcdfd4cbff32b09dd70227366da6495e947",
+      "size": 19
+    }
+  },
+  "sidecars_validated": []
+}
