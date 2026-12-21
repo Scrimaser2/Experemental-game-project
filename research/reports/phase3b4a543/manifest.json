@@ -3,7 +3,7 @@
   "verdict": "PHASE_3B4A543_RESEARCH_FINAL_QUALIFICATION_PARTIALLY_ACCEPTED",
   "implementationCommit": "c1dba860f053918bcc9868ce5473b16d41ec2417",
   "payloadCount": 141,
-  "payloadBytes": 10537492,
+  "payloadBytes": 10537306,
   "payload": [
     {
       "path": "acceptance-matrix.md",
@@ -57,8 +57,8 @@
     },
     {
       "path": "finding-ledger.csv",
-      "bytes": 69840,
-      "sha256": "9e6c7dd018292a3da2651a30a050696c1c64aad8420c41273a421c3b302d660c"
+      "bytes": 69654,
+      "sha256": "6be3fafb3fb0ccf3c577308935585c7fc6fcc3114d523fe3397128b15fd90fe4"
     },
     {
       "path": "global-differential-characterization.md",
