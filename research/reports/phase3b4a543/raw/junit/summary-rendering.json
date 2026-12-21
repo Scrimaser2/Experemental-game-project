@@ -1,0 +1,62 @@
+{
+  "test": {
+    "tests": 29,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "name": "com.dungeonMaster.generation.WorldDiagnosticsTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.CpuTerrainMeshSchedulerTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.FairTerrainUploadQueueTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.TerrainGpuResourceManagerTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.TerrainMeshBuilderTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.TerrainShaderSourcesTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "failed_ids": [],
+    "skipped_ids": [],
+    "suite_count": 6
+  },
+  "total": {
+    "tests": 29,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 6
+  }
+}

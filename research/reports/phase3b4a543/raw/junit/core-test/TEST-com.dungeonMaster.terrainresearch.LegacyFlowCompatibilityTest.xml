@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.LegacyFlowCompatibilityTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T09:27:27.709Z" hostname="MacBookPro" time="0.692">
+  <properties/>
+  <testcase name="duplicate identity uniformity is what makes first and last occurrence semantics equivalent()" classname="com.dungeonMaster.terrainresearch.LegacyFlowCompatibilityTest" time="0.001"/>
+  <testcase name="legacy flow matches historical last occurrence semantics across the differential corpus()" classname="com.dungeonMaster.terrainresearch.LegacyFlowCompatibilityTest" time="0.689"/>
+  <system-out><![CDATA[LEGACY_FLOW seed=24301 nodes=12338 edges=11989 terminals=347 fingerprint=d9cc1b822ab221d9b32450fedd6df7793b84db05dcc89f32ca27182917cadce5
+LEGACY_FLOW seed=285101 nodes=5783 edges=5434 terminals=349 fingerprint=b5cd22f851bca1d585d105179fb12d48128b38f8b483b3a8e8916f34b3dd6665
+LEGACY_FLOW seed=229668 nodes=23893 edges=23227 terminals=663 fingerprint=8eb3df0e639f3a51194daab96201c9e5527f5ea35973b1b3eb42f777e2b54377
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,230 @@
+{
+  "comparator": "tools/research/compare_artifacts.py",
+  "policy_original": "tools/research/policies/terrain-hierarchy-phase3a2b-replay.json",
+  "cases": [
+    {
+      "id": "C-AUD-01",
+      "file": "qualification-checkpoints.csv",
+      "expected_original_exit": 1,
+      "actual_exit": 2,
+      "stdout": "",
+      "stderr": "ERROR: qualification-checkpoints.csv: reference legacy fingerprint 'abc' is not a SHA-256 digest (row 0)\n",
+      "receipt_present": false,
+      "equivalent": null,
+      "differences": null,
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "tools/research/compare_artifacts.py",
+        "--reference",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-rarijadq/ref",
+        "--candidate",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-rarijadq/cand",
+        "--policy",
+        "tools/research/policies/terrain-hierarchy-phase3a2b-replay.json",
+        "--out",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-rarijadq/receipt.json",
+        "--expected-reference-revision",
+        "c948725a517ba3476d31c5811de8da7b3aa8bfa8",
+        "--expected-candidate-revision",
+        "c1dba860f053918bcc9868ce5473b16d41ec2417"
+      ]
+    },
+    {
+      "id": "C-AUD-02",
+      "file": "qualification-checkpoints.csv",
+      "expected_original_exit": 0,
+      "actual_exit": 2,
+      "stdout": "",
+      "stderr": "ERROR: qualification-checkpoints.csv: reference source_revision 'FORGED' != expected 'c948725a517ba3476d31c5811de8da7b3aa8bfa8' (row 0)\n",
+      "receipt_present": false,
+      "equivalent": null,
+      "differences": null,
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "tools/research/compare_artifacts.py",
+        "--reference",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-u1vwhi2o/ref",
+        "--candidate",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-u1vwhi2o/cand",
+        "--policy",
+        "tools/research/policies/terrain-hierarchy-phase3a2b-replay.json",
+        "--out",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-u1vwhi2o/receipt.json",
+        "--expected-reference-revision",
+        "c948725a517ba3476d31c5811de8da7b3aa8bfa8",
+        "--expected-candidate-revision",
+        "c1dba860f053918bcc9868ce5473b16d41ec2417"
+      ]
+    },
+    {
+      "id": "C-AUD-03",
+      "file": "qualification-checkpoints.csv",
+      "expected_original_exit": 0,
+      "actual_exit": 2,
+      "stdout": "",
+      "stderr": "ERROR: qualification-checkpoints.csv: reference source_revision 'UNKNOWN_REVISION' != expected 'c948725a517ba3476d31c5811de8da7b3aa8bfa8' (row 0)\n",
+      "receipt_present": false,
+      "equivalent": null,
+      "differences": null,
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "tools/research/compare_artifacts.py",
+        "--reference",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-cw82aycq/ref",
+        "--candidate",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-cw82aycq/cand",
+        "--policy",
+        "tools/research/policies/terrain-hierarchy-phase3a2b-replay.json",
+        "--out",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-cw82aycq/receipt.json",
+        "--expected-reference-revision",
+        "c948725a517ba3476d31c5811de8da7b3aa8bfa8",
+        "--expected-candidate-revision",
+        "c1dba860f053918bcc9868ce5473b16d41ec2417"
+      ]
+    },
+    {
+      "id": "C-AUD-04",
+      "file": "transit-replay.csv",
+      "expected_original_exit": 0,
+      "actual_exit": 1,
+      "stdout": "transit-replay.csv: transit-replay.csv: reference row 1 has 2 fields, header declares 3\nMISMATCH\n",
+      "stderr": "",
+      "receipt_present": true,
+      "equivalent": false,
+      "differences": [
+        "transit-replay.csv: transit-replay.csv: reference row 1 has 2 fields, header declares 3"
+      ],
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "tools/research/compare_artifacts.py",
+        "--reference",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-qewv_owo/ref",
+        "--candidate",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-qewv_owo/cand",
+        "--policy",
+        "tools/research/policies/terrain-hierarchy-phase3a2b-replay.json",
+        "--out",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-qewv_owo/receipt.json",
+        "--expected-reference-revision",
+        "c948725a517ba3476d31c5811de8da7b3aa8bfa8",
+        "--expected-candidate-revision",
+        "c1dba860f053918bcc9868ce5473b16d41ec2417"
+      ]
+    },
+    {
+      "id": "C-AUD-05",
+      "file": "phase-performance.csv",
+      "expected_original_exit": 0,
+      "actual_exit": 1,
+      "stdout": "phase-performance.csv: volatile column 'elapsed_ms' row 0 reference token 'FAKE' is not finite numeric/sentinel\nMISMATCH\n",
+      "stderr": "",
+      "receipt_present": true,
+      "equivalent": false,
+      "differences": [
+        "phase-performance.csv: volatile column 'elapsed_ms' row 0 reference token 'FAKE' is not finite numeric/sentinel"
+      ],
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "tools/research/compare_artifacts.py",
+        "--reference",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-ybffp412/ref",
+        "--candidate",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-ybffp412/cand",
+        "--policy",
+        "tools/research/policies/terrain-hierarchy-phase3a2b-replay.json",
+        "--out",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-ybffp412/receipt.json",
+        "--expected-reference-revision",
+        "c948725a517ba3476d31c5811de8da7b3aa8bfa8",
+        "--expected-candidate-revision",
+        "c1dba860f053918bcc9868ce5473b16d41ec2417"
+      ]
+    },
+    {
+      "id": "C-AUD-06",
+      "file": "test.csv",
+      "expected_original_exit": 0,
+      "actual_exit": 1,
+      "stdout": "test.csv: row 0 column value mismatch expected='1' observed='999'\nMISMATCH\n",
+      "stderr": "",
+      "receipt_present": true,
+      "equivalent": false,
+      "differences": [
+        "test.csv: row 0 column value mismatch expected='1' observed='999'"
+      ],
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "tools/research/compare_artifacts.py",
+        "--reference",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-57sietxe/ref",
+        "--candidate",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-57sietxe/cand",
+        "--policy",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-57sietxe/policy.json",
+        "--out",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-57sietxe/receipt.json",
+        "--expected-reference-revision",
+        "c948725a517ba3476d31c5811de8da7b3aa8bfa8",
+        "--expected-candidate-revision",
+        "c1dba860f053918bcc9868ce5473b16d41ec2417"
+      ]
+    },
+    {
+      "id": "C-AUD-07",
+      "file": "test.csv",
+      "expected_original_exit": 0,
+      "actual_exit": 2,
+      "stdout": "",
+      "stderr": "ERROR: policy rule for '**/*.csv' has unknown keys: ['unrecognized_option']\n",
+      "receipt_present": false,
+      "equivalent": null,
+      "differences": null,
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "tools/research/compare_artifacts.py",
+        "--reference",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-s31vut3t/ref",
+        "--candidate",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-s31vut3t/cand",
+        "--policy",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-s31vut3t/policy.json",
+        "--out",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-s31vut3t/receipt.json",
+        "--expected-reference-revision",
+        "c948725a517ba3476d31c5811de8da7b3aa8bfa8",
+        "--expected-candidate-revision",
+        "c1dba860f053918bcc9868ce5473b16d41ec2417"
+      ]
+    },
+    {
+      "id": "C-AUD-08",
+      "file": "transit-replay.csv",
+      "expected_original_exit": 1,
+      "actual_exit": 1,
+      "stdout": "transit-replay.csv: row 0 column status mismatch expected='PASS' observed='FAIL'\nMISMATCH\n",
+      "stderr": "",
+      "receipt_present": true,
+      "equivalent": false,
+      "differences": [
+        "transit-replay.csv: row 0 column status mismatch expected='PASS' observed='FAIL'"
+      ],
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "tools/research/compare_artifacts.py",
+        "--reference",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-k_l9cyk9/ref",
+        "--candidate",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-k_l9cyk9/cand",
+        "--policy",
+        "tools/research/policies/terrain-hierarchy-phase3a2b-replay.json",
+        "--out",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-k_l9cyk9/receipt.json",
+        "--expected-reference-revision",
+        "c948725a517ba3476d31c5811de8da7b3aa8bfa8",
+        "--expected-candidate-revision",
+        "c1dba860f053918bcc9868ce5473b16d41ec2417"
+      ]
+    }
+  ]
+}

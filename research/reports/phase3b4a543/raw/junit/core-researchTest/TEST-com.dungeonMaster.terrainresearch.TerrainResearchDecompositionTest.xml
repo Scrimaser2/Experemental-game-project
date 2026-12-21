@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.TerrainResearchDecompositionTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-21T09:38:07.831Z" hostname="MacBookPro" time="0.074">
+  <properties/>
+  <testcase name="report-from rejects target inside experiment directory()" classname="com.dungeonMaster.terrainresearch.TerrainResearchDecompositionTest" time="0.022"/>
+  <testcase name="default seed plan replaces last seed with 24301 only for count 200()" classname="com.dungeonMaster.terrainresearch.TerrainResearchDecompositionTest" time="0.016"/>
+  <testcase name="direction index boundaries wrap at 337_5 degrees()" classname="com.dungeonMaster.terrainresearch.TerrainResearchDecompositionTest" time="0.004"/>
+  <testcase name="strahler respects excluded mask()" classname="com.dungeonMaster.terrainresearch.TerrainResearchDecompositionTest" time="0.002"/>
+  <testcase name="duplicate seeds rejected after seeds file stage()" classname="com.dungeonMaster.terrainresearch.TerrainResearchDecompositionTest" time="0.002"/>
+  <testcase name="common csv parsing preserves quoted commas quotes and empties()" classname="com.dungeonMaster.terrainresearch.TerrainResearchDecompositionTest" time="0.002"/>
+  <testcase name="negative practical effect rejected()" classname="com.dungeonMaster.terrainresearch.TerrainResearchDecompositionTest" time="0.002"/>
+  <testcase name="self intersections exclude adjacent collinear and endpoint touches()" classname="com.dungeonMaster.terrainresearch.TerrainResearchDecompositionTest" time="0.005"/>
+  <testcase name="pi based screen angle sanity()" classname="com.dungeonMaster.terrainresearch.TerrainResearchDecompositionTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

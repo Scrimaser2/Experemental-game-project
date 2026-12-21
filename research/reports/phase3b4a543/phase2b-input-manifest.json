@@ -1,0 +1,37 @@
+{
+  "schema": "phase2b-input-manifest-v1",
+  "classification": "RECONSTRUCTED_FOR_CHARACTERIZATION",
+  "authentic_historical_archive_found": false,
+  "generator": {
+    "task": ":core:terrainNoiseResearch",
+    "revision": "1790b300858d51d7b436705a968cd926c2b4e78c",
+    "args": "--id=noise-phase-2b-regen --count=200 --pilot=false --png=false",
+    "variants": ["VALUE_PRODUCTION", "SIMPLEX_PRODUCTION_PROFILE", "VALUE_FBM5", "SIMPLEX_FBM5", "SIMPLEX_PRODUCTION_CALIBRATED", "SIMPLEX_FBM5_CALIBRATED"],
+    "climate": "CONTROLLED",
+    "seed_rule": "i*7919+17 for i in 0..199, final entry replaced by 24301 (source-defined default)",
+    "calibration_rule": "24 seeds 900001+i*104729 (source-defined default)",
+    "exit": 0
+  },
+  "seed_count": 200,
+  "control_seed_present": 24301,
+  "files": {
+    "evaluation-seeds.csv": "901e8672e0f6dbae4d9587ff3bcaa00be7cc37344eed85d59b22fc58248967ff",
+    "hydrology-validation.csv": "20430133303384824bdb1566930f28c83bfbe0df41fd4b41a605443296097fdf",
+    "basin-metrics.csv": "694e2d1120bec42fd52d3f941c9343c2e8a6c918fcdcfae1e619d59e2dd970f7",
+    "lake-metrics.csv": "3e92fddbd2c51086ab0be5f8db562afdccdc2a32bd534f5ad8b1e19b0fef5d09",
+    "depression-metrics.csv": "e60c894e1017332c1fd96ffe47512acad51530f4457e8168c1bcf3e19218199a",
+    "river-network-metrics.csv": "8a55d811fd9c00050b4eabe650d3f004ce1a3af01806857d19d1ef697ee2edca"
+  },
+  "compatibility": {
+    "reference_revision": "1790b300858d51d7b436705a968cd926c2b4e78c",
+    "reference_exit": 1,
+    "reference_failure": "FileNotFoundException at the inherited stale manifest path after scientific rows",
+    "candidate_revision": "c1dba860f053918bcc9868ce5473b16d41ec2417",
+    "candidate_exit": 0,
+    "checks": 350017,
+    "failures": 0,
+    "compatibility_csv_sha256": "894f2dac0809f2aa658b5a11c227c079b08a34a832706b6a020dc0b8d6ec1de2",
+    "input_hashes_sha256": "556b98417db1646f58945da545e9d3ae31070133d612c6f39d0b172beefb9d36",
+    "outputs_byte_identical": true
+  }
+}

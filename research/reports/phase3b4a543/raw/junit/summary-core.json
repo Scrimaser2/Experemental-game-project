@@ -1,0 +1,430 @@
+{
+  "test": {
+    "tests": 288,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "name": "com.dungeonMaster.generation.ConservativeHydrologyTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.generation.ConservativeLakeSolverTest",
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.generation.GenerationBaselineTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.generation.TerrainMaterialResolverTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.generation.WorldHydrologyTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.AdaptiveRegionalRefinementTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.ChunkStreamingTest",
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.ConservativeRegionPartitionerTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.EffectiveHydrologyOrderingAndSpatialTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.EffectiveHydrologyTest",
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.GameplayTerrainSurfaceTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.GlobalBasinCascadeContractTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.GlobalHydrologyGraphTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.GlobalHydrologyRetainedContractTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.HierarchyPhase3ATest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.LegacyFlowCompatibilityTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.Phase2FSpatialTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.Phase3A4d1AcceptanceTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalConflictAwarePathSearchTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalDrainageContractTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalDrainageRepairCoordinatorTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalDrainageResolverTest",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalLakeBathymetryReconciliationTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalLakeGeometryPreparationTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalLakeGraphAssemblyTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalLakeGraphIntegrationTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalLakeOrchestrationTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalLakeShorelineQualificationEvidenceTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalLakeSpillwayFeedbackContractTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalOrchestrationEvidenceContractTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalPartitionContractTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalQualificationTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalRequestOrderVerificationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalRiverMetricsTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalRouteEmbeddingTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalRoutingWorkspaceTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalSnapshotAssemblerTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalSourceAllocationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalTerrainGeneratorTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalTransitPortRelocatorTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalWaterAccountingTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.ResolutionHydrologySyntheticTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.ResolutionResearchMathTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RuntimeRegionalTerrainProviderTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.SpatialTerrainContractTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.SpatialTransferProjectorTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "failed_ids": [],
+    "skipped_ids": [],
+    "suite_count": 46
+  },
+  "researchTest": {
+    "tests": 114,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "name": "com.dungeonMaster.terrainresearch.DInfinityFlowRouterTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.HydrologyStateDifferentialCharacterizationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.Phase2FAnchorLifetimeTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.Phase3A4bHarnessIdentityTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalLakeContractTest",
+        "tests": 53,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.RegionalLakeDifferentialCharacterizationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.ReplayDecompositionCharacterizationTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.ResearchArtifactExportTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.TerrainNoiseResearchTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.TerrainResearchDecompositionTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.dungeonMaster.terrainresearch.TerrainResearchTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "failed_ids": [],
+    "skipped_ids": [],
+    "suite_count": 11
+  },
+  "total": {
+    "tests": 402,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 57
+  }
+}

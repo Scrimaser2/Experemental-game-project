@@ -1,0 +1,7 @@
+FULL_CAND_EXIT=0
+FULL_CAND_FILES=218
+/Library/Developer/CommandLineTools/usr/bin/python3 /Users/redcollar/.codex/worktrees/phase3b4a543/impl/tools/research/compare_artifacts.py --reference /Users/redcollar/.codex/worktrees/phase3b4a543/work/runs/full-ref --candidate /Users/redcollar/.codex/worktrees/phase3b4a543/work/runs/full-cand --policy /Users/redcollar/.codex/worktrees/phase3b4a543/impl/tools/research/policies/terrain-hierarchy-phase3a2b-replay.json --out /Users/redcollar/.codex/worktrees/phase3b4a543/work/receipts/cmp-full.json --expected-reference-revision c948725a517ba3476d31c5811de8da7b3aa8bfa8 --expected-candidate-revision c1dba860f053918bcc9868ce5473b16d41ec2417 --expected-reference-tree 61af670dbe05eb1a3f6f07927400cac017fbbc90 --expected-candidate-tree eca24db0214da0a3fce59d885a556d3b64693a60 --expected-reference-source-manifest-sha256 91f2178229f337aad4dc65aeaf7aefa6121dd25fc18abd6217b1f1d4303f8e04 --expected-candidate-source-manifest-sha256 a9d3857412e7a105be81bfb6a7be5c10f9df17d8d853efa6902aced973434974
+EQUIVALENT
+EXIT 0
+FULL_CMP_EXIT=0
+DONE

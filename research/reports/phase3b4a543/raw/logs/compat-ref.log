@@ -1,0 +1,21 @@
+Exception in thread "main" java.io.FileNotFoundException: /Users/redcollar/.codex/worktrees/phase3b4a543/ref-1790b30/core/src/main/kotlin/com/dungeonMaster/terrainresearch/TerrainPhase2BCompatibilityResearch.kt (No such file or directory)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:213)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:152)
+	at kotlin.io.FilesKt__FileReadWriteKt.readText(FileReadWrite.kt:135)
+	at kotlin.io.FilesKt__FileReadWriteKt.readText$default(FileReadWrite.kt:135)
+	at com.dungeonMaster.terrainresearch.TerrainPhase2BCompatibilityResearch.main(TerrainPhase2BCompatibilityResearch.kt:70)
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':core:terrainPhase2BCompatibility' (registered in build file 'core/build.gradle').
+> Process 'command '/Users/redcollar/.gradle/jdks/eclipse_adoptium-21-x86_64-os_x.2/jdk-21.0.6+7/Contents/Home/bin/java'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 37s

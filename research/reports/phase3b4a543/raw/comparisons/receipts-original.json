@@ -1,0 +1,194 @@
+{
+  "comparator": "/Users/redcollar/.codex/worktrees/phase3b4a543/work/probes/compare_artifacts-original.py",
+  "policy_original": "/Users/redcollar/.codex/worktrees/phase3b4a543/work/probes/replay-policy-original.json",
+  "cases": [
+    {
+      "id": "C-AUD-01",
+      "file": "qualification-checkpoints.csv",
+      "expected_original_exit": 1,
+      "actual_exit": 1,
+      "stdout": "qualification-checkpoints.csv: volatile column 'source_revision' row 0 candidate token 'ecc5450edcc535036b8da28114f05ba15a59538d' is not numeric/sentinel\nMISMATCH\n",
+      "stderr": "",
+      "receipt_present": true,
+      "equivalent": false,
+      "differences": [
+        "qualification-checkpoints.csv: volatile column 'source_revision' row 0 candidate token 'ecc5450edcc535036b8da28114f05ba15a59538d' is not numeric/sentinel"
+      ],
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "/Users/redcollar/.codex/worktrees/phase3b4a543/work/probes/compare_artifacts-original.py",
+        "--reference",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-vgd233el/ref",
+        "--candidate",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-vgd233el/cand",
+        "--policy",
+        "/Users/redcollar/.codex/worktrees/phase3b4a543/work/probes/replay-policy-original.json",
+        "--out",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-vgd233el/receipt.json"
+      ]
+    },
+    {
+      "id": "C-AUD-02",
+      "file": "qualification-checkpoints.csv",
+      "expected_original_exit": 0,
+      "actual_exit": 0,
+      "stdout": "EQUIVALENT\n",
+      "stderr": "",
+      "receipt_present": true,
+      "equivalent": true,
+      "differences": [],
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "/Users/redcollar/.codex/worktrees/phase3b4a543/work/probes/compare_artifacts-original.py",
+        "--reference",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-gowm7307/ref",
+        "--candidate",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-gowm7307/cand",
+        "--policy",
+        "/Users/redcollar/.codex/worktrees/phase3b4a543/work/probes/replay-policy-original.json",
+        "--out",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-gowm7307/receipt.json"
+      ]
+    },
+    {
+      "id": "C-AUD-03",
+      "file": "qualification-checkpoints.csv",
+      "expected_original_exit": 0,
+      "actual_exit": 0,
+      "stdout": "EQUIVALENT\n",
+      "stderr": "",
+      "receipt_present": true,
+      "equivalent": true,
+      "differences": [],
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "/Users/redcollar/.codex/worktrees/phase3b4a543/work/probes/compare_artifacts-original.py",
+        "--reference",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-cryz9d39/ref",
+        "--candidate",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-cryz9d39/cand",
+        "--policy",
+        "/Users/redcollar/.codex/worktrees/phase3b4a543/work/probes/replay-policy-original.json",
+        "--out",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-cryz9d39/receipt.json"
+      ]
+    },
+    {
+      "id": "C-AUD-04",
+      "file": "transit-replay.csv",
+      "expected_original_exit": 0,
+      "actual_exit": 0,
+      "stdout": "EQUIVALENT\n",
+      "stderr": "",
+      "receipt_present": true,
+      "equivalent": true,
+      "differences": [],
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "/Users/redcollar/.codex/worktrees/phase3b4a543/work/probes/compare_artifacts-original.py",
+        "--reference",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-4liz4tl_/ref",
+        "--candidate",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-4liz4tl_/cand",
+        "--policy",
+        "/Users/redcollar/.codex/worktrees/phase3b4a543/work/probes/replay-policy-original.json",
+        "--out",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-4liz4tl_/receipt.json"
+      ]
+    },
+    {
+      "id": "C-AUD-05",
+      "file": "phase-performance.csv",
+      "expected_original_exit": 0,
+      "actual_exit": 0,
+      "stdout": "EQUIVALENT\n",
+      "stderr": "",
+      "receipt_present": true,
+      "equivalent": true,
+      "differences": [],
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "/Users/redcollar/.codex/worktrees/phase3b4a543/work/probes/compare_artifacts-original.py",
+        "--reference",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-enwqifsv/ref",
+        "--candidate",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-enwqifsv/cand",
+        "--policy",
+        "/Users/redcollar/.codex/worktrees/phase3b4a543/work/probes/replay-policy-original.json",
+        "--out",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-enwqifsv/receipt.json"
+      ]
+    },
+    {
+      "id": "C-AUD-06",
+      "file": "test.csv",
+      "expected_original_exit": 0,
+      "actual_exit": 0,
+      "stdout": "EQUIVALENT\n",
+      "stderr": "",
+      "receipt_present": true,
+      "equivalent": true,
+      "differences": [],
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "/Users/redcollar/.codex/worktrees/phase3b4a543/work/probes/compare_artifacts-original.py",
+        "--reference",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-mdiywmzx/ref",
+        "--candidate",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-mdiywmzx/cand",
+        "--policy",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-mdiywmzx/policy.json",
+        "--out",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-mdiywmzx/receipt.json"
+      ]
+    },
+    {
+      "id": "C-AUD-07",
+      "file": "test.csv",
+      "expected_original_exit": 0,
+      "actual_exit": 0,
+      "stdout": "EQUIVALENT\n",
+      "stderr": "",
+      "receipt_present": true,
+      "equivalent": true,
+      "differences": [],
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "/Users/redcollar/.codex/worktrees/phase3b4a543/work/probes/compare_artifacts-original.py",
+        "--reference",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-_weoj455/ref",
+        "--candidate",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-_weoj455/cand",
+        "--policy",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-_weoj455/policy.json",
+        "--out",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-_weoj455/receipt.json"
+      ]
+    },
+    {
+      "id": "C-AUD-08",
+      "file": "transit-replay.csv",
+      "expected_original_exit": 1,
+      "actual_exit": 1,
+      "stdout": "transit-replay.csv: row 0 column status mismatch expected='PASS' observed='FAIL'\nMISMATCH\n",
+      "stderr": "",
+      "receipt_present": true,
+      "equivalent": false,
+      "differences": [
+        "transit-replay.csv: row 0 column status mismatch expected='PASS' observed='FAIL'"
+      ],
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "/Users/redcollar/.codex/worktrees/phase3b4a543/work/probes/compare_artifacts-original.py",
+        "--reference",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-ge8mcu70/ref",
+        "--candidate",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-ge8mcu70/cand",
+        "--policy",
+        "/Users/redcollar/.codex/worktrees/phase3b4a543/work/probes/replay-policy-original.json",
+        "--out",
+        "/var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/audprobe-ge8mcu70/receipt.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.generation.GenerationBaselineTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T09:27:09.053Z" hostname="MacBookPro" time="1.698">
+  <properties/>
+  <testcase name="measure model and visual geometry stages at production resolution()" classname="com.dungeonMaster.generation.GenerationBaselineTest" time="1.696"/>
+  <system-out><![CDATA[BENCH_SEED=24301 GRID=175x175 WARMUP=5 SAMPLES=11
+BENCH_NOISE_MS=median=9.532,min=9.379,max=10.091
+BENCH_HYDROLOGY_MS=median=12.051,min=10.861,max=16.086
+BENCH_HYDROLOGY_UNINSTRUMENTED_MS=median=10.860,min=10.001,max=12.207
+BENCH_HYDROLOGY_PHASES_MS=priorityFlood:median=5.957,min=5.601,max=6.296;d8FlowDirection:median=0.534,min=0.499,max=0.710;flowAccumulation:median=2.554,min=2.515,max=3.985;watersheds:median=0.095,min=0.086,max=0.138;depressionsAndBasins:median=0.659,min=0.512,max=2.936;lakeBalanceAndCascades:median=1.005,min=0.874,max=1.859;riverNetwork:median=0.370,min=0.320,max=3.027
+BENCH_BIOMES_MS=median=1.299,min=1.279,max=1.394
+BENCH_LAKE_MASK_4X_MS=median=4.486,min=4.434,max=8.498
+BENCH_RIVER_GEOMETRY_MS=median=0.106,min=0.094,max=2.749
+BENCH_MODEL_TOTAL_MS=median=21.773,min=20.681,max=39.878
+BENCH_COMPOSITE_STAGES_MS=median=22.109,min=20.583,max=24.406
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,61 @@
+{
+  "provenance_admission": {
+    "file_pattern": "**/qualification-checkpoints.csv",
+    "revision_column": "source_revision",
+    "legacy_fingerprint_column": "dirty_worktree_fingerprint",
+    "sidecar_pattern": "**/replay-source-identity.json",
+    "sidecar_required_sides": []
+  },
+  "files": [
+    {
+      "pattern": "**/phase-performance.csv",
+      "type": "csv",
+      "volatile_columns": [
+        "elapsed_ms",
+        "heap_used_bytes"
+      ]
+    },
+    {
+      "pattern": "**/generation-dependency-metrics.csv",
+      "type": "csv",
+      "volatile_columns": [
+        "dependency_closure_ms"
+      ]
+    },
+    {
+      "pattern": "**/qualification-checkpoints.csv",
+      "type": "csv",
+      "provenance_columns": [
+        "source_revision",
+        "dirty_worktree_fingerprint"
+      ]
+    },
+    {
+      "pattern": "**/replay-source-identity.json",
+      "type": "json",
+      "optional": true
+    },
+    {
+      "pattern": "**/regional-routing-context.csv",
+      "type": "csv",
+      "legacy_insert_empty_before_column": "annual_volume_m3_y"
+    },
+    {
+      "pattern": "**/*.csv.gz",
+      "type": "gzip",
+      "inner": "csv"
+    },
+    {
+      "pattern": "**/*.csv",
+      "type": "csv"
+    },
+    {
+      "pattern": "**/*.png",
+      "type": "png"
+    },
+    {
+      "pattern": "**/*.md",
+      "type": "text"
+    }
+  ]
+}

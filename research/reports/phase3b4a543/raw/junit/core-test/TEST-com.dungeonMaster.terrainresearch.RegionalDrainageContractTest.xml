@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-21T09:28:57.162Z" hostname="MacBookPro" time="0.081">
+  <properties/>
+  <testcase name="river threshold classifies below equal and above the exact configured boundary()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.015"/>
+  <testcase name="equal elevation ties resolve to the canonical terminal and cell order()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.005"/>
+  <testcase name="terminal and authoritative destination maps reject missing and out of range identities()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.002"/>
+  <testcase name="imported boundary flow rejects invalid indices negative and nonfinite values()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.005"/>
+  <testcase name="routing anchor maps require one canonical representative per catchment()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.003"/>
+  <testcase name="partial failure publication retains diagnostics arrays and residual measurements()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.015"/>
+  <testcase name="dimension numerical and configuration violations fail at the physical boundary()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.016"/>
+  <testcase name="published drainage result is isolated from later requests and caller array mutation()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.004"/>
+  <testcase name="mandatory parent edges reject nonadjacent self terminal and unresolved transitions()" classname="com.dungeonMaster.terrainresearch.RegionalDrainageContractTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
