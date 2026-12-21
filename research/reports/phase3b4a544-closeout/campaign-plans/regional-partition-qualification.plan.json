@@ -1,0 +1,192 @@
+{
+  "comparator": {
+    "engine_path": "tools/research/compare_artifacts.py",
+    "engine_sha256": "2af34b2e259113498ecf956311d6cb647784ab758b5f293ed1bbd81190a57c1f",
+    "policy_path": "tools/research/policies/generic-research.json",
+    "policy_sha256": "df86c62ca5273619cab0b76f4c0941afe02666ec9657ac0fdfb06e59d4d442ee"
+  },
+  "corpus": {
+    "duplicate_policy": "collapse",
+    "expected": [
+      {
+        "key": "31693:16000"
+      },
+      {
+        "key": "31693:32000"
+      },
+      {
+        "key": "229668:16000"
+      },
+      {
+        "key": "229668:32000"
+      },
+      {
+        "key": "24301:16000"
+      },
+      {
+        "key": "24301:32000"
+      },
+      {
+        "key": "871107:16000"
+      },
+      {
+        "key": "871107:32000"
+      },
+      {
+        "key": "285101:16000"
+      },
+      {
+        "key": "285101:32000"
+      },
+      {
+        "key": "100001:16000"
+      },
+      {
+        "key": "100001:32000"
+      },
+      {
+        "key": "100002:16000"
+      },
+      {
+        "key": "100002:32000"
+      },
+      {
+        "key": "100003:16000"
+      },
+      {
+        "key": "100003:32000"
+      },
+      {
+        "key": "100004:16000"
+      },
+      {
+        "key": "100004:32000"
+      },
+      {
+        "key": "100005:16000"
+      },
+      {
+        "key": "100005:32000"
+      },
+      {
+        "key": "100006:16000"
+      },
+      {
+        "key": "100006:32000"
+      },
+      {
+        "key": "100007:16000"
+      },
+      {
+        "key": "100007:32000"
+      },
+      {
+        "key": "100008:16000"
+      },
+      {
+        "key": "100008:32000"
+      },
+      {
+        "key": "100009:16000"
+      },
+      {
+        "key": "100009:32000"
+      },
+      {
+        "key": "100010:16000"
+      },
+      {
+        "key": "100010:32000"
+      },
+      {
+        "key": "100011:16000"
+      },
+      {
+        "key": "100011:32000"
+      },
+      {
+        "key": "100012:16000"
+      },
+      {
+        "key": "100012:32000"
+      },
+      {
+        "key": "100013:16000"
+      },
+      {
+        "key": "100013:32000"
+      },
+      {
+        "key": "100014:16000"
+      },
+      {
+        "key": "100014:32000"
+      },
+      {
+        "key": "100015:16000"
+      },
+      {
+        "key": "100015:32000"
+      }
+    ],
+    "file_pattern": "**/regional-water-ledger.csv",
+    "key_columns": [
+      "seed",
+      "region_size_m"
+    ],
+    "units_per_key": 1
+  },
+  "created_at": "2026-12-21T00:00:00Z",
+  "files": {
+    "candidate": {
+      "exact": [
+        "lake-internal-accounting-transfers.csv",
+        "lake-regional-accounting-reconciliation.csv",
+        "lake-regional-balance-validation.csv",
+        "manifest.json",
+        "partition-determinism-validation.csv",
+        "physical-source-and-loss-audit.csv",
+        "qualification-report.md",
+        "regional-boundary-transfer-validation.csv",
+        "regional-ownership-validation.csv",
+        "regional-partition-performance.csv",
+        "regional-water-ledger.csv",
+        "seed-status.csv"
+      ]
+    },
+    "reference": {
+      "exact": [
+        "lake-internal-accounting-transfers.csv",
+        "lake-regional-accounting-reconciliation.csv",
+        "lake-regional-balance-validation.csv",
+        "manifest.json",
+        "partition-determinism-validation.csv",
+        "physical-source-and-loss-audit.csv",
+        "qualification-report.md",
+        "regional-boundary-transfer-validation.csv",
+        "regional-ownership-validation.csv",
+        "regional-partition-performance.csv",
+        "regional-water-ledger.csv",
+        "seed-status.csv"
+      ]
+    }
+  },
+  "mode_case_counts": {
+    "qualification": 40
+  },
+  "plan_id": "terrainRegionalPartitionQualification-qualification",
+  "plan_sha256": "7766f746194d0b49a93a525e4e905013d3030f2e5b704f15725c986cd9b379af",
+  "requested_mode": "qualification",
+  "schema": "campaign-scope-plan-v1",
+  "source": {
+    "candidate": {
+      "commit": "ab7f2878fd8e444af5d5cd47a959b20c7770a330",
+      "tree": "6146d4b21c1707b1c81bbb79646cf794224b5c0a"
+    },
+    "reference": {
+      "commit": "1790b300858d51d7b436705a968cd926c2b4e78c",
+      "tree": "01fb1d5314f901d3b23fb508679f419dfc0a87bf"
+    }
+  },
+  "task": "terrainRegionalPartitionQualification"
+}

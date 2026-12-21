@@ -1,0 +1,48 @@
+{
+  "admission": "PASS",
+  "comparator": {
+    "difference_count": 0,
+    "differences": [],
+    "engine_sha256": "2af34b2e259113498ecf956311d6cb647784ab758b5f293ed1bbd81190a57c1f",
+    "policy_sha256": "eccae55c5fe20fd6a2fd93840c28311a2024936b813f7f1047e1126bac1de74a",
+    "qualification_status": "QUALIFIED",
+    "raw_byte_differences": [
+      "generation-dependency-metrics.csv",
+      "phase-performance.csv",
+      "qualification-checkpoints.csv",
+      "regional-routing-context.csv"
+    ]
+  },
+  "created_at": "2026-12-21T15:52:00Z",
+  "declared_mode": "gzip",
+  "expected_case_count": 1,
+  "expected_execution_units": 1,
+  "plan_id": "replay-gzip-1cases",
+  "plan_sha256": "a2af06719b4be10e251378e040d461e61d89b4f3120d918f803787e74bc8240d",
+  "reasons": [],
+  "requested_mode": "gzip",
+  "schema": "campaign-scope-receipt-v1",
+  "sides": {
+    "candidate": {
+      "corpus_count": 1,
+      "corpus_file": "transit-replay.csv",
+      "corpus_keys_sha256": "4d03ede850749915f36b2461dbc1bae096520118a35c56446f4c08c3b4e254de",
+      "file_count": 62,
+      "inventory_sha256": "60db351f89fa1be16134b32f86b7ec55210461640c2a7bdcd6427cd9f7c2b93f"
+    },
+    "reference": {
+      "corpus_count": 1,
+      "corpus_file": "transit-replay.csv",
+      "corpus_keys_sha256": "4d03ede850749915f36b2461dbc1bae096520118a35c56446f4c08c3b4e254de",
+      "file_count": 61,
+      "inventory_sha256": "0313cbc62805b6930e09add6febe729c6a99d6ad2712f75e7d3806779fe970bd"
+    }
+  },
+  "statuses": {
+    "campaign_scope": "PASS",
+    "full_campaign": "FULL_CAMPAIGN_QUALIFIED",
+    "science_equivalence": "SCIENCE_EQUIVALENT",
+    "source_admission": "SOURCE_ADMISSION_PASS"
+  },
+  "task": "terrainHierarchyPhase3A2bReplay"
+}

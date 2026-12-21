@@ -1,0 +1,45 @@
+{
+  "admission": "NOT_APPLICABLE",
+  "comparator": {
+    "difference_count": 0,
+    "differences": [],
+    "engine_sha256": "2af34b2e259113498ecf956311d6cb647784ab758b5f293ed1bbd81190a57c1f",
+    "policy_sha256": "df86c62ca5273619cab0b76f4c0941afe02666ec9657ac0fdfb06e59d4d442ee",
+    "qualification_status": "NOT_APPLICABLE",
+    "raw_byte_differences": [
+      "performance.csv"
+    ]
+  },
+  "created_at": "2026-12-21T17:49:09Z",
+  "declared_mode": "lake-region-on",
+  "expected_case_count": 5,
+  "expected_execution_units": 5,
+  "plan_id": "terrainHierarchyPhase3A2-lake-region-on",
+  "plan_sha256": "fe79438f54d99cce77e3ab66b8909397b7cbb8b4f6dbc7f1831a01bb30f4aaa9",
+  "reasons": [],
+  "requested_mode": "lake-region-on",
+  "schema": "campaign-scope-receipt-v1",
+  "sides": {
+    "candidate": {
+      "corpus_count": 5,
+      "corpus_file": "performance.csv",
+      "corpus_keys_sha256": "16a1d63bed656e6c97afbf8a5c18bdb3244c45d23630a9edbf2303d0b91116ff",
+      "file_count": 162,
+      "inventory_sha256": "d2834327f1dcbdeaa452f2f83760708c5e9a2154cc661f493e8f4947aa08adca"
+    },
+    "reference": {
+      "corpus_count": 5,
+      "corpus_file": "performance.csv",
+      "corpus_keys_sha256": "16a1d63bed656e6c97afbf8a5c18bdb3244c45d23630a9edbf2303d0b91116ff",
+      "file_count": 162,
+      "inventory_sha256": "39459a542303ec01403ff642c08579d9767287e040fa66c4addd2f6b6d0bb17c"
+    }
+  },
+  "statuses": {
+    "campaign_scope": "PASS",
+    "full_campaign": "FULL_CAMPAIGN_QUALIFIED",
+    "science_equivalence": "SCIENCE_EQUIVALENT",
+    "source_admission": "SOURCE_ADMISSION_PASS"
+  },
+  "task": "terrainHierarchyPhase3A2"
+}

@@ -1,0 +1,5 @@
+functional_exit=0
+architecture_exit=1
+architecture_exit=1
+architecture_exit=0
+root_check_exit=1

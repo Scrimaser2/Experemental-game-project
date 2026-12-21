@@ -1,0 +1,747 @@
+{
+  "comparator": {
+    "engine_path": "tools/research/compare_artifacts.py",
+    "engine_sha256": "2af34b2e259113498ecf956311d6cb647784ab758b5f293ed1bbd81190a57c1f",
+    "policy_path": "tools/research/policies/terrain-research.json",
+    "policy_sha256": "e190d9f0f105c5d61c8a8c64bd319a889d5fc2a2d9c779e4f0cbb028e7581e54"
+  },
+  "corpus": {
+    "duplicate_policy": "collapse",
+    "expected": [
+      {
+        "key": "17"
+      },
+      {
+        "key": "7936"
+      },
+      {
+        "key": "15855"
+      },
+      {
+        "key": "23774"
+      },
+      {
+        "key": "31693"
+      },
+      {
+        "key": "39612"
+      },
+      {
+        "key": "47531"
+      },
+      {
+        "key": "55450"
+      },
+      {
+        "key": "63369"
+      },
+      {
+        "key": "71288"
+      },
+      {
+        "key": "79207"
+      },
+      {
+        "key": "87126"
+      },
+      {
+        "key": "95045"
+      },
+      {
+        "key": "102964"
+      },
+      {
+        "key": "110883"
+      },
+      {
+        "key": "118802"
+      },
+      {
+        "key": "126721"
+      },
+      {
+        "key": "134640"
+      },
+      {
+        "key": "142559"
+      },
+      {
+        "key": "150478"
+      },
+      {
+        "key": "158397"
+      },
+      {
+        "key": "166316"
+      },
+      {
+        "key": "174235"
+      },
+      {
+        "key": "182154"
+      },
+      {
+        "key": "190073"
+      },
+      {
+        "key": "197992"
+      },
+      {
+        "key": "205911"
+      },
+      {
+        "key": "213830"
+      },
+      {
+        "key": "221749"
+      },
+      {
+        "key": "229668"
+      },
+      {
+        "key": "237587"
+      },
+      {
+        "key": "245506"
+      },
+      {
+        "key": "253425"
+      },
+      {
+        "key": "261344"
+      },
+      {
+        "key": "269263"
+      },
+      {
+        "key": "277182"
+      },
+      {
+        "key": "285101"
+      },
+      {
+        "key": "293020"
+      },
+      {
+        "key": "300939"
+      },
+      {
+        "key": "308858"
+      },
+      {
+        "key": "316777"
+      },
+      {
+        "key": "324696"
+      },
+      {
+        "key": "332615"
+      },
+      {
+        "key": "340534"
+      },
+      {
+        "key": "348453"
+      },
+      {
+        "key": "356372"
+      },
+      {
+        "key": "364291"
+      },
+      {
+        "key": "372210"
+      },
+      {
+        "key": "380129"
+      },
+      {
+        "key": "388048"
+      },
+      {
+        "key": "395967"
+      },
+      {
+        "key": "403886"
+      },
+      {
+        "key": "411805"
+      },
+      {
+        "key": "419724"
+      },
+      {
+        "key": "427643"
+      },
+      {
+        "key": "435562"
+      },
+      {
+        "key": "443481"
+      },
+      {
+        "key": "451400"
+      },
+      {
+        "key": "459319"
+      },
+      {
+        "key": "467238"
+      },
+      {
+        "key": "475157"
+      },
+      {
+        "key": "483076"
+      },
+      {
+        "key": "490995"
+      },
+      {
+        "key": "498914"
+      },
+      {
+        "key": "506833"
+      },
+      {
+        "key": "514752"
+      },
+      {
+        "key": "522671"
+      },
+      {
+        "key": "530590"
+      },
+      {
+        "key": "538509"
+      },
+      {
+        "key": "546428"
+      },
+      {
+        "key": "554347"
+      },
+      {
+        "key": "562266"
+      },
+      {
+        "key": "570185"
+      },
+      {
+        "key": "578104"
+      },
+      {
+        "key": "586023"
+      },
+      {
+        "key": "593942"
+      },
+      {
+        "key": "601861"
+      },
+      {
+        "key": "609780"
+      },
+      {
+        "key": "617699"
+      },
+      {
+        "key": "625618"
+      },
+      {
+        "key": "633537"
+      },
+      {
+        "key": "641456"
+      },
+      {
+        "key": "649375"
+      },
+      {
+        "key": "657294"
+      },
+      {
+        "key": "665213"
+      },
+      {
+        "key": "673132"
+      },
+      {
+        "key": "681051"
+      },
+      {
+        "key": "688970"
+      },
+      {
+        "key": "696889"
+      },
+      {
+        "key": "704808"
+      },
+      {
+        "key": "712727"
+      },
+      {
+        "key": "720646"
+      },
+      {
+        "key": "728565"
+      },
+      {
+        "key": "736484"
+      },
+      {
+        "key": "744403"
+      },
+      {
+        "key": "752322"
+      },
+      {
+        "key": "760241"
+      },
+      {
+        "key": "768160"
+      },
+      {
+        "key": "776079"
+      },
+      {
+        "key": "783998"
+      },
+      {
+        "key": "791917"
+      },
+      {
+        "key": "799836"
+      },
+      {
+        "key": "807755"
+      },
+      {
+        "key": "815674"
+      },
+      {
+        "key": "823593"
+      },
+      {
+        "key": "831512"
+      },
+      {
+        "key": "839431"
+      },
+      {
+        "key": "847350"
+      },
+      {
+        "key": "855269"
+      },
+      {
+        "key": "863188"
+      },
+      {
+        "key": "871107"
+      },
+      {
+        "key": "879026"
+      },
+      {
+        "key": "886945"
+      },
+      {
+        "key": "894864"
+      },
+      {
+        "key": "902783"
+      },
+      {
+        "key": "910702"
+      },
+      {
+        "key": "918621"
+      },
+      {
+        "key": "926540"
+      },
+      {
+        "key": "934459"
+      },
+      {
+        "key": "942378"
+      },
+      {
+        "key": "950297"
+      },
+      {
+        "key": "958216"
+      },
+      {
+        "key": "966135"
+      },
+      {
+        "key": "974054"
+      },
+      {
+        "key": "981973"
+      },
+      {
+        "key": "989892"
+      },
+      {
+        "key": "997811"
+      },
+      {
+        "key": "1005730"
+      },
+      {
+        "key": "1013649"
+      },
+      {
+        "key": "1021568"
+      },
+      {
+        "key": "1029487"
+      },
+      {
+        "key": "1037406"
+      },
+      {
+        "key": "1045325"
+      },
+      {
+        "key": "1053244"
+      },
+      {
+        "key": "1061163"
+      },
+      {
+        "key": "1069082"
+      },
+      {
+        "key": "1077001"
+      },
+      {
+        "key": "1084920"
+      },
+      {
+        "key": "1092839"
+      },
+      {
+        "key": "1100758"
+      },
+      {
+        "key": "1108677"
+      },
+      {
+        "key": "1116596"
+      },
+      {
+        "key": "1124515"
+      },
+      {
+        "key": "1132434"
+      },
+      {
+        "key": "1140353"
+      },
+      {
+        "key": "1148272"
+      },
+      {
+        "key": "1156191"
+      },
+      {
+        "key": "1164110"
+      },
+      {
+        "key": "1172029"
+      },
+      {
+        "key": "1179948"
+      },
+      {
+        "key": "1187867"
+      },
+      {
+        "key": "1195786"
+      },
+      {
+        "key": "1203705"
+      },
+      {
+        "key": "1211624"
+      },
+      {
+        "key": "1219543"
+      },
+      {
+        "key": "1227462"
+      },
+      {
+        "key": "1235381"
+      },
+      {
+        "key": "1243300"
+      },
+      {
+        "key": "1251219"
+      },
+      {
+        "key": "1259138"
+      },
+      {
+        "key": "1267057"
+      },
+      {
+        "key": "1274976"
+      },
+      {
+        "key": "1282895"
+      },
+      {
+        "key": "1290814"
+      },
+      {
+        "key": "1298733"
+      },
+      {
+        "key": "1306652"
+      },
+      {
+        "key": "1314571"
+      },
+      {
+        "key": "1322490"
+      },
+      {
+        "key": "1330409"
+      },
+      {
+        "key": "1338328"
+      },
+      {
+        "key": "1346247"
+      },
+      {
+        "key": "1354166"
+      },
+      {
+        "key": "1362085"
+      },
+      {
+        "key": "1370004"
+      },
+      {
+        "key": "1377923"
+      },
+      {
+        "key": "1385842"
+      },
+      {
+        "key": "1393761"
+      },
+      {
+        "key": "1401680"
+      },
+      {
+        "key": "1409599"
+      },
+      {
+        "key": "1417518"
+      },
+      {
+        "key": "1425437"
+      },
+      {
+        "key": "1433356"
+      },
+      {
+        "key": "1441275"
+      },
+      {
+        "key": "1449194"
+      },
+      {
+        "key": "1457113"
+      },
+      {
+        "key": "1465032"
+      },
+      {
+        "key": "1472951"
+      },
+      {
+        "key": "1480870"
+      },
+      {
+        "key": "1488789"
+      },
+      {
+        "key": "1496708"
+      },
+      {
+        "key": "1504627"
+      },
+      {
+        "key": "1512546"
+      },
+      {
+        "key": "1520465"
+      },
+      {
+        "key": "1528384"
+      },
+      {
+        "key": "1536303"
+      },
+      {
+        "key": "1544222"
+      },
+      {
+        "key": "1552141"
+      },
+      {
+        "key": "1560060"
+      },
+      {
+        "key": "1567979"
+      },
+      {
+        "key": "24301"
+      }
+    ],
+    "file_pattern": "**/seeds.csv",
+    "key_columns": [
+      "seed"
+    ],
+    "units_per_key": 1
+  },
+  "created_at": "2026-12-21T00:00:00Z",
+  "files": {
+    "candidate": {
+      "exact": [
+        "cascade-transfers.csv",
+        "depressions.csv",
+        "diagnostics/seed-126721/heightmap.png",
+        "diagnostics/seed-126721/river-direction-histogram.png",
+        "diagnostics/seed-126721/river-self-intersections.png",
+        "diagnostics/seed-126721/river-sinuosity-comparison.png",
+        "diagnostics/seed-126721/river-sinuosity-windows.png",
+        "diagnostics/seed-126721/rivers-raw.png",
+        "diagnostics/seed-126721/rivers-side-by-side.png",
+        "diagnostics/seed-126721/rivers-smoothed.png",
+        "diagnostics/seed-1552141/heightmap.png",
+        "diagnostics/seed-1552141/river-direction-histogram.png",
+        "diagnostics/seed-1552141/river-self-intersections.png",
+        "diagnostics/seed-1552141/river-sinuosity-comparison.png",
+        "diagnostics/seed-1552141/river-sinuosity-windows.png",
+        "diagnostics/seed-1552141/rivers-raw.png",
+        "diagnostics/seed-1552141/rivers-side-by-side.png",
+        "diagnostics/seed-1552141/rivers-smoothed.png",
+        "diagnostics/seed-24301/heightmap.png",
+        "diagnostics/seed-24301/river-direction-histogram.png",
+        "diagnostics/seed-24301/river-self-intersections.png",
+        "diagnostics/seed-24301/river-sinuosity-comparison.png",
+        "diagnostics/seed-24301/river-sinuosity-windows.png",
+        "diagnostics/seed-24301/rivers-raw.png",
+        "diagnostics/seed-24301/rivers-side-by-side.png",
+        "diagnostics/seed-24301/rivers-smoothed.png",
+        "diagnostics/seed-79207/heightmap.png",
+        "diagnostics/seed-79207/river-direction-histogram.png",
+        "diagnostics/seed-79207/river-self-intersections.png",
+        "diagnostics/seed-79207/river-sinuosity-comparison.png",
+        "diagnostics/seed-79207/river-sinuosity-windows.png",
+        "diagnostics/seed-79207/rivers-raw.png",
+        "diagnostics/seed-79207/rivers-side-by-side.png",
+        "diagnostics/seed-79207/rivers-smoothed.png",
+        "directional-metrics.csv",
+        "hydrology-metrics.csv",
+        "lakes.csv",
+        "manifest.json",
+        "performance.csv",
+        "potential-basins.csv",
+        "raw-smoothed-bootstrap.csv",
+        "raw-smoothed-paired.csv",
+        "report.md",
+        "river-geometry.csv",
+        "river-segments.csv",
+        "river-sinuosity.csv",
+        "seeds.csv",
+        "summary.json",
+        "terrain-distributions.csv",
+        "terrain-metrics.csv"
+      ]
+    },
+    "reference": {
+      "exact": [
+        "cascade-transfers.csv",
+        "depressions.csv",
+        "diagnostics/seed-126721/heightmap.png",
+        "diagnostics/seed-126721/river-direction-histogram.png",
+        "diagnostics/seed-126721/river-self-intersections.png",
+        "diagnostics/seed-126721/river-sinuosity-comparison.png",
+        "diagnostics/seed-126721/river-sinuosity-windows.png",
+        "diagnostics/seed-126721/rivers-raw.png",
+        "diagnostics/seed-126721/rivers-side-by-side.png",
+        "diagnostics/seed-126721/rivers-smoothed.png",
+        "diagnostics/seed-1552141/heightmap.png",
+        "diagnostics/seed-1552141/river-direction-histogram.png",
+        "diagnostics/seed-1552141/river-self-intersections.png",
+        "diagnostics/seed-1552141/river-sinuosity-comparison.png",
+        "diagnostics/seed-1552141/river-sinuosity-windows.png",
+        "diagnostics/seed-1552141/rivers-raw.png",
+        "diagnostics/seed-1552141/rivers-side-by-side.png",
+        "diagnostics/seed-1552141/rivers-smoothed.png",
+        "diagnostics/seed-24301/heightmap.png",
+        "diagnostics/seed-24301/river-direction-histogram.png",
+        "diagnostics/seed-24301/river-self-intersections.png",
+        "diagnostics/seed-24301/river-sinuosity-comparison.png",
+        "diagnostics/seed-24301/river-sinuosity-windows.png",
+        "diagnostics/seed-24301/rivers-raw.png",
+        "diagnostics/seed-24301/rivers-side-by-side.png",
+        "diagnostics/seed-24301/rivers-smoothed.png",
+        "diagnostics/seed-79207/heightmap.png",
+        "diagnostics/seed-79207/river-direction-histogram.png",
+        "diagnostics/seed-79207/river-self-intersections.png",
+        "diagnostics/seed-79207/river-sinuosity-comparison.png",
+        "diagnostics/seed-79207/river-sinuosity-windows.png",
+        "diagnostics/seed-79207/rivers-raw.png",
+        "diagnostics/seed-79207/rivers-side-by-side.png",
+        "diagnostics/seed-79207/rivers-smoothed.png",
+        "directional-metrics.csv",
+        "hydrology-metrics.csv",
+        "lakes.csv",
+        "manifest.json",
+        "performance.csv",
+        "potential-basins.csv",
+        "raw-smoothed-bootstrap.csv",
+        "raw-smoothed-paired.csv",
+        "report.md",
+        "river-geometry.csv",
+        "river-segments.csv",
+        "river-sinuosity.csv",
+        "seeds.csv",
+        "summary.json",
+        "terrain-distributions.csv",
+        "terrain-metrics.csv"
+      ]
+    }
+  },
+  "mode_case_counts": {
+    "default-png-on": 200
+  },
+  "plan_id": "terrainResearch-default-png-on",
+  "plan_sha256": "64984b9100cca480062d9508d13f89c775719587ec4da0e44df2948a4b4f6e21",
+  "requested_mode": "default-png-on",
+  "schema": "campaign-scope-plan-v1",
+  "source": {
+    "candidate": {
+      "commit": "ab7f2878fd8e444af5d5cd47a959b20c7770a330",
+      "tree": "6146d4b21c1707b1c81bbb79646cf794224b5c0a"
+    },
+    "reference": {
+      "commit": "1790b300858d51d7b436705a968cd926c2b4e78c",
+      "tree": "01fb1d5314f901d3b23fb508679f419dfc0a87bf"
+    }
+  },
+  "task": "terrainResearch"
+}

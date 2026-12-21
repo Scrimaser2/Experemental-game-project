@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.ReplayProvenanceCaptureTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-21T17:27:49.939Z" hostname="MacBookPro.netis.cc" time="1.023">
+  <properties/>
+  <testcase name="canonical digest matches independent python framing()" classname="com.dungeonMaster.terrainresearch.ReplayProvenanceCaptureTest" time="0.21"/>
+  <testcase name="actual tracked collaborator mutation is observed and capture preserves status()" classname="com.dungeonMaster.terrainresearch.ReplayProvenanceCaptureTest" time="0.731"/>
+  <testcase name="root command failure is not verified()" classname="com.dungeonMaster.terrainresearch.ReplayProvenanceCaptureTest" time="0.012"/>
+  <testcase name="successful empty status is clean and nonempty status is dirty()" classname="com.dungeonMaster.terrainresearch.ReplayProvenanceCaptureTest" time="0.008"/>
+  <testcase name="missing unreadable or symlink source is not verified()" classname="com.dungeonMaster.terrainresearch.ReplayProvenanceCaptureTest" time="0.005"/>
+  <testcase name="canonical order is utf8 byte order not utf16()" classname="com.dungeonMaster.terrainresearch.ReplayProvenanceCaptureTest" time="0.002"/>
+  <testcase name="tracked inventory failure or empty inventory is not verified()" classname="com.dungeonMaster.terrainresearch.ReplayProvenanceCaptureTest" time="0.004"/>
+  <testcase name="failed status command never means clean()" classname="com.dungeonMaster.terrainresearch.ReplayProvenanceCaptureTest" time="0.002"/>
+  <testcase name="malformed revision or tree is not verified()" classname="com.dungeonMaster.terrainresearch.ReplayProvenanceCaptureTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

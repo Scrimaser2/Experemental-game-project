@@ -1,0 +1,26 @@
+Successfully generated markdown at file:///Users/redcollar/.codex/worktrees/phase3b4a544-closeout/rendering/build/reports/detekt/detekt.md
+Successfully generated html at file:///Users/redcollar/.codex/worktrees/phase3b4a544-closeout/rendering/build/reports/detekt/detekt.html
+Successfully generated sarif at file:///Users/redcollar/.codex/worktrees/phase3b4a544-closeout/rendering/build/reports/detekt/detekt.sarif
+Successfully generated checkstyle at file:///Users/redcollar/.codex/worktrees/phase3b4a544-closeout/rendering/build/reports/detekt/detekt.xml
+e: /Users/redcollar/.codex/worktrees/phase3b4a544-closeout/rendering/src/main/kotlin/com/dungeonMaster/MenuScreen.kt:33:18 The function show appears to be too complex based on Cognitive Complexity (complexity: 17). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/.codex/worktrees/phase3b4a544-closeout/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:108:17 The function drawTransitions appears to be too complex based on Cyclomatic Complexity (complexity: 26). The maximum allowed complexity for methods is set to '15' [CyclomaticComplexMethod]
+e: /Users/redcollar/.codex/worktrees/phase3b4a544-closeout/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:26:18 The function resolvePixmap appears to be too complex based on Cognitive Complexity (complexity: 18). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/.codex/worktrees/phase3b4a544-closeout/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:68:17 The function materialTile appears to be too complex based on Cognitive Complexity (complexity: 23). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/.codex/worktrees/phase3b4a544-closeout/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:108:17 The function drawTransitions appears to be too complex based on Cognitive Complexity (complexity: 31). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/.codex/worktrees/phase3b4a544-closeout/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:138:17 The function drawCoastlines appears to be too complex based on Cognitive Complexity (complexity: 20). Defined maximum allowed complexity for methods is set to '15' [CognitiveComplexMethod]
+e: /Users/redcollar/.codex/worktrees/phase3b4a544-closeout/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt:138:17 Function drawCoastlines is nested too deeply. [NestedBlockDepth]
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':rendering:detekt'.
+> Analysis failed with 7 issues.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 4m 16s

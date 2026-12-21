@@ -1,0 +1,9 @@
+{
+  "ledger": "original 185 research Detekt finding identities",
+  "path": "research/reports/phase3b4a543/finding-ledger.csv",
+  "git_revision": "ab7f2878fd8e444af5d5cd47a959b20c7770a330",
+  "sha256": "6be3fafb3fb0ccf3c577308935585c7fc6fcc3114d523fe3397128b15fd90fe4",
+  "data_rows": 185,
+  "status": "RESOLVED_STATIC",
+  "note": "Immutable historical ledger referenced by exact path and hash; not rewritten. The 5.4.4 audit ledger is a separate document and not a replacement."
+}

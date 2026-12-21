@@ -1,0 +1,213 @@
+{
+  "comparator": {
+    "engine_path": "tools/research/compare_artifacts.py",
+    "engine_sha256": "2af34b2e259113498ecf956311d6cb647784ab758b5f293ed1bbd81190a57c1f",
+    "policy_path": "tools/research/policies/terrain-hierarchy-phase3a2b-replay.json",
+    "policy_sha256": "eccae55c5fe20fd6a2fd93840c28311a2024936b813f7f1047e1126bac1de74a"
+  },
+  "corpus": {
+    "case_key_template": {
+      "file_prefix": "seed-{seed}-raster-{frm}-{to}-",
+      "pattern": "^(?P<seed>\\d+):raster:(?P<frm>\\d+):(?P<to>\\d+)$"
+    },
+    "duplicate_policy": "collapse",
+    "expected": [
+      {
+        "key": "24301:raster:27905:28079"
+      }
+    ],
+    "file_pattern": "**/transit-replay.csv",
+    "key_columns": [
+      "seed",
+      "transfer_id"
+    ]
+  },
+  "created_at": "2026-12-21T00:00:00Z",
+  "files": {
+    "candidate": {
+      "exact": [
+        "README.md",
+        "cascade-accounting-validation.csv",
+        "cross-region-elevation.csv",
+        "determinism-component-differences.csv",
+        "effective-graph-validation.csv",
+        "failure-inventory.csv",
+        "generation-dependency-metrics.csv",
+        "independent-lake-water-ledger.csv",
+        "lake-auxiliary-determinism.csv",
+        "lake-auxiliary-regions.csv",
+        "lake-bathymetry-validation.csv.gz",
+        "lake-boundary-validation.csv",
+        "lake-conditioning.csv.gz",
+        "lake-connectivity.csv",
+        "lake-contracts.csv",
+        "lake-dependency-closure.csv",
+        "lake-footprint-validation.csv",
+        "lake-inflow-validation.csv",
+        "lake-measurement-completeness.csv",
+        "lake-parent-l1-destinations.csv",
+        "lake-shoreline-segments.csv.gz",
+        "lake-source-contributions.csv",
+        "lake-source-provenance.csv",
+        "lake-spillway-source-reconstruction.csv",
+        "lake-stitched-geometry-validation.csv",
+        "lake-stitched-shoreline-segments.csv",
+        "lake-terrain-reconciliation.csv.gz",
+        "lake-transfer-identity-validation.csv",
+        "lake-water-ledger.csv",
+        "phase-performance.csv",
+        "qualification-checkpoints.csv",
+        "regional-lake-fragment-ledger.csv",
+        "regional-routing-context.csv",
+        "regional-state-component-fingerprints.csv",
+        "regional-state-fingerprints.csv",
+        "regional-water-ledger.csv",
+        "replay-source-identity.json",
+        "seed-24301-raster-27905-28079-stitched-adaptive-refinement-patches.png",
+        "seed-24301-raster-27905-28079-stitched-authoritative-parent-lake-footprint.png",
+        "seed-24301-raster-27905-28079-stitched-conditioned-l1-hydrology.png",
+        "seed-24301-raster-27905-28079-stitched-conditioning-difference.png",
+        "seed-24301-raster-27905-28079-stitched-effective-flow.png",
+        "seed-24301-raster-27905-28079-stitched-fractional-shoreline-polygons.png",
+        "seed-24301-raster-27905-28079-stitched-l1-terrain-and-flow.csv",
+        "seed-24301-raster-27905-28079-stitched-lake-bed-correction.png",
+        "seed-24301-raster-27905-28079-stitched-lake-inflow-spillway-routes.png",
+        "seed-24301-raster-27905-28079-stitched-original-l1-terrain.png",
+        "seed-24301-raster-27905-28079-stitched-refined-lake-footprint.png",
+        "seed-24301-raster-27905-28079-stitched.png",
+        "shared-boundary-constraint-validation.csv",
+        "shoreline-geometry-validation.csv",
+        "shoreline-subcell-coverage.csv.gz",
+        "shoreline-subcell-polygons.csv.gz",
+        "spillway-measurement-validation.csv",
+        "spillway-validation.csv",
+        "stitched-water-ledger.csv",
+        "terrain-displacement-budget.csv.gz",
+        "terrain-stitched-geometry-validation.csv",
+        "terrain-stitched-shoreline-segments.csv.gz",
+        "terrain-threshold-shoreline-segments.csv.gz",
+        "transit-replay.csv",
+        "validation-inventory.csv"
+      ],
+      "per_case": {
+        "24301:raster:27905:28079": [
+          "seed-24301-raster-27905-28079-stitched-adaptive-refinement-patches.png",
+          "seed-24301-raster-27905-28079-stitched-authoritative-parent-lake-footprint.png",
+          "seed-24301-raster-27905-28079-stitched-conditioned-l1-hydrology.png",
+          "seed-24301-raster-27905-28079-stitched-conditioning-difference.png",
+          "seed-24301-raster-27905-28079-stitched-effective-flow.png",
+          "seed-24301-raster-27905-28079-stitched-fractional-shoreline-polygons.png",
+          "seed-24301-raster-27905-28079-stitched-l1-terrain-and-flow.csv",
+          "seed-24301-raster-27905-28079-stitched-lake-bed-correction.png",
+          "seed-24301-raster-27905-28079-stitched-lake-inflow-spillway-routes.png",
+          "seed-24301-raster-27905-28079-stitched-original-l1-terrain.png",
+          "seed-24301-raster-27905-28079-stitched-refined-lake-footprint.png",
+          "seed-24301-raster-27905-28079-stitched.png"
+        ]
+      }
+    },
+    "reference": {
+      "exact": [
+        "README.md",
+        "cascade-accounting-validation.csv",
+        "cross-region-elevation.csv",
+        "determinism-component-differences.csv",
+        "effective-graph-validation.csv",
+        "failure-inventory.csv",
+        "generation-dependency-metrics.csv",
+        "independent-lake-water-ledger.csv",
+        "lake-auxiliary-determinism.csv",
+        "lake-auxiliary-regions.csv",
+        "lake-bathymetry-validation.csv.gz",
+        "lake-boundary-validation.csv",
+        "lake-conditioning.csv.gz",
+        "lake-connectivity.csv",
+        "lake-contracts.csv",
+        "lake-dependency-closure.csv",
+        "lake-footprint-validation.csv",
+        "lake-inflow-validation.csv",
+        "lake-measurement-completeness.csv",
+        "lake-parent-l1-destinations.csv",
+        "lake-shoreline-segments.csv.gz",
+        "lake-source-contributions.csv",
+        "lake-source-provenance.csv",
+        "lake-spillway-source-reconstruction.csv",
+        "lake-stitched-geometry-validation.csv",
+        "lake-stitched-shoreline-segments.csv",
+        "lake-terrain-reconciliation.csv.gz",
+        "lake-transfer-identity-validation.csv",
+        "lake-water-ledger.csv",
+        "phase-performance.csv",
+        "qualification-checkpoints.csv",
+        "regional-lake-fragment-ledger.csv",
+        "regional-routing-context.csv",
+        "regional-state-component-fingerprints.csv",
+        "regional-state-fingerprints.csv",
+        "regional-water-ledger.csv",
+        "seed-24301-raster-27905-28079-stitched-adaptive-refinement-patches.png",
+        "seed-24301-raster-27905-28079-stitched-authoritative-parent-lake-footprint.png",
+        "seed-24301-raster-27905-28079-stitched-conditioned-l1-hydrology.png",
+        "seed-24301-raster-27905-28079-stitched-conditioning-difference.png",
+        "seed-24301-raster-27905-28079-stitched-effective-flow.png",
+        "seed-24301-raster-27905-28079-stitched-fractional-shoreline-polygons.png",
+        "seed-24301-raster-27905-28079-stitched-l1-terrain-and-flow.csv",
+        "seed-24301-raster-27905-28079-stitched-lake-bed-correction.png",
+        "seed-24301-raster-27905-28079-stitched-lake-inflow-spillway-routes.png",
+        "seed-24301-raster-27905-28079-stitched-original-l1-terrain.png",
+        "seed-24301-raster-27905-28079-stitched-refined-lake-footprint.png",
+        "seed-24301-raster-27905-28079-stitched.png",
+        "shared-boundary-constraint-validation.csv",
+        "shoreline-geometry-validation.csv",
+        "shoreline-subcell-coverage.csv.gz",
+        "shoreline-subcell-polygons.csv.gz",
+        "spillway-measurement-validation.csv",
+        "spillway-validation.csv",
+        "stitched-water-ledger.csv",
+        "terrain-displacement-budget.csv.gz",
+        "terrain-stitched-geometry-validation.csv",
+        "terrain-stitched-shoreline-segments.csv.gz",
+        "terrain-threshold-shoreline-segments.csv.gz",
+        "transit-replay.csv",
+        "validation-inventory.csv"
+      ],
+      "per_case": {
+        "24301:raster:27905:28079": [
+          "seed-24301-raster-27905-28079-stitched-adaptive-refinement-patches.png",
+          "seed-24301-raster-27905-28079-stitched-authoritative-parent-lake-footprint.png",
+          "seed-24301-raster-27905-28079-stitched-conditioned-l1-hydrology.png",
+          "seed-24301-raster-27905-28079-stitched-conditioning-difference.png",
+          "seed-24301-raster-27905-28079-stitched-effective-flow.png",
+          "seed-24301-raster-27905-28079-stitched-fractional-shoreline-polygons.png",
+          "seed-24301-raster-27905-28079-stitched-l1-terrain-and-flow.csv",
+          "seed-24301-raster-27905-28079-stitched-lake-bed-correction.png",
+          "seed-24301-raster-27905-28079-stitched-lake-inflow-spillway-routes.png",
+          "seed-24301-raster-27905-28079-stitched-original-l1-terrain.png",
+          "seed-24301-raster-27905-28079-stitched-refined-lake-footprint.png",
+          "seed-24301-raster-27905-28079-stitched.png"
+        ]
+      }
+    }
+  },
+  "mode_case_counts": {
+    "full": 14,
+    "gzip": 1
+  },
+  "plan_id": "replay-gzip-1cases",
+  "plan_sha256": "a2af06719b4be10e251378e040d461e61d89b4f3120d918f803787e74bc8240d",
+  "requested_mode": "gzip",
+  "schema": "campaign-scope-plan-v1",
+  "source": {
+    "candidate": {
+      "commit": "c1dba860f053918bcc9868ce5473b16d41ec2417",
+      "source_manifest_sha256": "a9d3857412e7a105be81bfb6a7be5c10f9df17d8d853efa6902aced973434974",
+      "tree": "eca24db0214da0a3fce59d885a556d3b64693a60"
+    },
+    "reference": {
+      "commit": "c948725a517ba3476d31c5811de8da7b3aa8bfa8",
+      "source_manifest_sha256": "91f2178229f337aad4dc65aeaf7aefa6121dd25fc18abd6217b1f1d4303f8e04",
+      "tree": "61af670dbe05eb1a3f6f07927400cac017fbbc90"
+    }
+  },
+  "source_case_definition": "core/src/research/kotlin/com/dungeonMaster/terrainresearch/TerrainHierarchyPhase3A2bReplay.kt at c948725a517ba3476d31c5811de8da7b3aa8bfa8",
+  "task": "terrainHierarchyPhase3A2bReplay"
+}

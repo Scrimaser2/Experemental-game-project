@@ -1,0 +1,5 @@
+?? benchmarks/scripts/__pycache__/
+?? benchmarks/tests/__pycache__/
+?? core/legacy-cross-revision-output.txt
+?? tools/research/__pycache__/
+?? tools/research/tests/__pycache__/

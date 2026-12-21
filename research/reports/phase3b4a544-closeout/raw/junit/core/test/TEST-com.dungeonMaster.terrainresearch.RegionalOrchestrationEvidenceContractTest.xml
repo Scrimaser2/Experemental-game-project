@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalOrchestrationEvidenceContractTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-21T17:18:35.969Z" hostname="MacBookPro.netis.cc" time="0.027">
+  <properties/>
+  <testcase name="independent source budget measures only cell owned terrestrial terms()" classname="com.dungeonMaster.terrainresearch.RegionalOrchestrationEvidenceContractTest" time="0.003"/>
+  <testcase name="generic terminal and port discrepancy reports preserve exact measurements and details()" classname="com.dungeonMaster.terrainresearch.RegionalOrchestrationEvidenceContractTest" time="0.001"/>
+  <testcase name="final qualification message preserves the established issue order exactly()" classname="com.dungeonMaster.terrainresearch.RegionalOrchestrationEvidenceContractTest" time="0.001"/>
+  <testcase name="shared boundary conditioning propagates the cap and preserves typed connector exclusions()" classname="com.dungeonMaster.terrainresearch.RegionalOrchestrationEvidenceContractTest" time="0.005"/>
+  <testcase name="destination mismatch reads the first child and prints the full ordered trace()" classname="com.dungeonMaster.terrainresearch.RegionalOrchestrationEvidenceContractTest" time="0.012"/>
+  <testcase name="parent child ownership maps anchors sources transfers and lake cells deterministically()" classname="com.dungeonMaster.terrainresearch.RegionalOrchestrationEvidenceContractTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

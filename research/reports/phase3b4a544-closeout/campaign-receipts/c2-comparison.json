@@ -1,0 +1,111 @@
+{
+  "candidate_files": {
+    "lake-internal-accounting-transfers.csv": {
+      "sha256": "9b7faf22d1d073080582b5c8944c7decf70926c0ea5aa69b3886987109806f88",
+      "size": 331779
+    },
+    "lake-regional-accounting-reconciliation.csv": {
+      "sha256": "af21f364ba89294b67b360814b479604e77bcf190dce14ea3e1678cf4354dbe4",
+      "size": 584464
+    },
+    "lake-regional-balance-validation.csv": {
+      "sha256": "c8c339e2b400ed58149077077c1ebf5431e321c4035d3e727a3b6c1fa9c564bb",
+      "size": 72891
+    },
+    "manifest.json": {
+      "sha256": "a972a14d5b999c0d32ed4b610c4faad73526247dd6d15ab92f530bcaae5b6d54",
+      "size": 643
+    },
+    "partition-determinism-validation.csv": {
+      "sha256": "8c324684df76350117036b04b6dd844dcc366b255517facb6f1cf22380cc43f5",
+      "size": 8587
+    },
+    "physical-source-and-loss-audit.csv": {
+      "sha256": "9759fa5eade5b403c102577744687f1454368df84b2111aafd9fb3c4a5f192e8",
+      "size": 47630116
+    },
+    "qualification-report.md": {
+      "sha256": "8c6a553554c81098063ef1cd42e2e9fc6dfc8e3c0dcaf7fd26c18d84e23edea1",
+      "size": 366
+    },
+    "regional-boundary-transfer-validation.csv": {
+      "sha256": "65ccf4063083fddb711cdd49fe09dae4e167b3fba32738697b1784d51a8d4be6",
+      "size": 4916670
+    },
+    "regional-ownership-validation.csv": {
+      "sha256": "79185eef7cc3cb3b09d27c2cb9afd76743b8aef5883c5e972ac6f4c148a95205",
+      "size": 1627
+    },
+    "regional-partition-performance.csv": {
+      "sha256": "8ec42917e65e733eadf5d3ac9835c5c5f7d27976fe40cfc70e2db6df6e68571b",
+      "size": 1700
+    },
+    "regional-water-ledger.csv": {
+      "sha256": "ee5183cb097dc1aedf40ab05d33aa4f988cb5e2e9a9a2f6a4da9f83a256b5b3e",
+      "size": 1302462
+    },
+    "seed-status.csv": {
+      "sha256": "c6f79936b526990b21a06ba9d335a7cb4204c08f8cea785b3f1cae6e65db130c",
+      "size": 1063
+    }
+  },
+  "differences": [],
+  "equivalent": true,
+  "optional_absent": [],
+  "policy_sha256": "df86c62ca5273619cab0b76f4c0941afe02666ec9657ac0fdfb06e59d4d442ee",
+  "qualification_status": "NOT_APPLICABLE",
+  "raw_byte_differences": [
+    "regional-partition-performance.csv"
+  ],
+  "reference_files": {
+    "lake-internal-accounting-transfers.csv": {
+      "sha256": "9b7faf22d1d073080582b5c8944c7decf70926c0ea5aa69b3886987109806f88",
+      "size": 331779
+    },
+    "lake-regional-accounting-reconciliation.csv": {
+      "sha256": "af21f364ba89294b67b360814b479604e77bcf190dce14ea3e1678cf4354dbe4",
+      "size": 584464
+    },
+    "lake-regional-balance-validation.csv": {
+      "sha256": "c8c339e2b400ed58149077077c1ebf5431e321c4035d3e727a3b6c1fa9c564bb",
+      "size": 72891
+    },
+    "manifest.json": {
+      "sha256": "a972a14d5b999c0d32ed4b610c4faad73526247dd6d15ab92f530bcaae5b6d54",
+      "size": 643
+    },
+    "partition-determinism-validation.csv": {
+      "sha256": "8c324684df76350117036b04b6dd844dcc366b255517facb6f1cf22380cc43f5",
+      "size": 8587
+    },
+    "physical-source-and-loss-audit.csv": {
+      "sha256": "9759fa5eade5b403c102577744687f1454368df84b2111aafd9fb3c4a5f192e8",
+      "size": 47630116
+    },
+    "qualification-report.md": {
+      "sha256": "8c6a553554c81098063ef1cd42e2e9fc6dfc8e3c0dcaf7fd26c18d84e23edea1",
+      "size": 366
+    },
+    "regional-boundary-transfer-validation.csv": {
+      "sha256": "65ccf4063083fddb711cdd49fe09dae4e167b3fba32738697b1784d51a8d4be6",
+      "size": 4916670
+    },
+    "regional-ownership-validation.csv": {
+      "sha256": "79185eef7cc3cb3b09d27c2cb9afd76743b8aef5883c5e972ac6f4c148a95205",
+      "size": 1627
+    },
+    "regional-partition-performance.csv": {
+      "sha256": "ff73d489468cbde1d0f714c882155607f4ae846935cd731d64984628015a3a6e",
+      "size": 1690
+    },
+    "regional-water-ledger.csv": {
+      "sha256": "ee5183cb097dc1aedf40ab05d33aa4f988cb5e2e9a9a2f6a4da9f83a256b5b3e",
+      "size": 1302462
+    },
+    "seed-status.csv": {
+      "sha256": "c6f79936b526990b21a06ba9d335a7cb4204c08f8cea785b3f1cae6e65db130c",
+      "size": 1063
+    }
+  },
+  "sidecars_validated": []
+}

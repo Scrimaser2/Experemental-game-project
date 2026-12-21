@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "artifacts": [
+    {
+      "id": "replay-retained-trees",
+      "retained_location": "see prior inventory",
+      "prior_inventory": "~/Desktop/rpg/research/reports/phase3b4a544/external-inventory.json",
+      "prior_inventory_sha256": "f6300e908a10d3a885458c7524e76531ee16799c58ca5db399675ceb84314c03",
+      "note": "full/gzip reference and candidate trees were qualified in this closeout; their exact per-file hashes remain in the 5.4.4 inventory"
+    },
+    {
+      "id": "c1-lake-on-reference",
+      "retained_location": "~/Desktop/rpg_dev/phase3b4a544-closeout-work/runs/c1-ref2",
+      "file_count": 162,
+      "total_bytes": 1054871,
+      "tree_sha256": "39459a542303ec01403ff642c08579d9767287e040fa66c4addd2f6b6d0bb17c",
+      "source": "terrainHierarchyPhase3A2 lake ON reference 1790b30",
+      "command": "./gradlew :core:terrainHierarchyPhase3A2 --args=\"<out> 250 16000 24301,31693,229668,871107,285101 true\"",
+      "regeneration": "rerun the exact command in an isolated worktree at the pinned revision"
+    },
+    {
+      "id": "c1-lake-on-candidate",
+      "retained_location": "~/Desktop/rpg_dev/phase3b4a544-closeout-work/runs/c1-cand2",
+      "file_count": 162,
+      "total_bytes": 1054871,
+      "tree_sha256": "d2834327f1dcbdeaa452f2f83760708c5e9a2154cc661f493e8f4947aa08adca",
+      "source": "terrainHierarchyPhase3A2 lake ON candidate ab7f287",
+      "command": "./gradlew :core:terrainHierarchyPhase3A2 --args=\"<out> 250 16000 24301,31693,229668,871107,285101 true\"",
+      "regeneration": "rerun the exact command in an isolated worktree at the pinned revision"
+    },
+    {
+      "id": "c2-regional-reference",
+      "retained_location": "~/Desktop/rpg_dev/phase3b4a544-closeout-work/runs/c2-ref",
+      "file_count": 12,
+      "total_bytes": 54852358,
+      "tree_sha256": "b28de131871b0f78418eeff06e9b6d4d8979e234dc104acaa2ac66a3ba52df28",
+      "source": "terrainRegionalPartitionQualification reference 1790b30",
+      "command": "./gradlew :core:terrainRegionalPartitionQualification --args=\"<out> qualification\"",
+      "regeneration": "rerun the exact command in an isolated worktree at the pinned revision"
+    },
+    {
+      "id": "c2-regional-candidate",
+      "retained_location": "~/Desktop/rpg_dev/phase3b4a544-closeout-work/runs/c2-cand2",
+      "file_count": 12,
+      "total_bytes": 54852368,
+      "tree_sha256": "2849f17c0be06b05016d9dcca38ed9171f12c131c4720d99ed210a3d3c2e2ca6",
+      "source": "terrainRegionalPartitionQualification candidate ab7f287",
+      "command": "./gradlew :core:terrainRegionalPartitionQualification --args=\"<out> qualification\"",
+      "regeneration": "rerun the exact command in an isolated worktree at the pinned revision"
+    },
+    {
+      "id": "c3-terrain-default-reference",
+      "retained_location": "~/Desktop/rpg_dev/phase3b4a544-closeout-work/runs/c3-ref",
+      "file_count": 50,
+      "total_bytes": 129384975,
+      "tree_sha256": "a8069755f175291173eaa4eed4ca409087ffe22b8c860e9e5254789be2d923bb",
+      "source": "terrainResearch default 200 png=true reference 1790b30",
+      "command": "./gradlew :core:terrainResearch -PresearchArgs=\"--count=200 --png=true --out=<out>\"",
+      "regeneration": "rerun the exact command in an isolated worktree at the pinned revision"
+    },
+    {
+      "id": "c3-terrain-default-candidate",
+      "retained_location": "~/Desktop/rpg_dev/phase3b4a544-closeout-work/runs/c3-cand3",
+      "file_count": 50,
+      "total_bytes": 129383867,
+      "tree_sha256": "6f1943585c92009655678891283c8b7439c4df6ec2c6b1a7a85adc9cf80420de",
+      "source": "terrainResearch default 200 png=true candidate ab7f287",
+      "command": "./gradlew :core:terrainResearch -PresearchArgs=\"--count=200 --png=true --out=<out>\"",
+      "regeneration": "rerun the exact command in an isolated worktree at the pinned revision"
+    },
+    {
+      "id": "c4-flow-pilot-reference",
+      "retained_location": "~/Desktop/rpg_dev/phase3b4a544-closeout-work/runs/c4-pilot-ref",
+      "file_count": 45,
+      "total_bytes": 2516322,
+      "tree_sha256": "8b14fc8739810462ca07619e803be527c3cfe746d4105f3f31371c6b6b2498ab",
+      "source": "terrainFlowResearch pilot seed 24301 repeats=1 reference 1790b30",
+      "command": "./gradlew :core:terrainFlowResearch -PresearchArgs=\"--seeds=24301 --repeats=1 --out=<out>\"",
+      "regeneration": "rerun the exact command in an isolated worktree at the pinned revision"
+    },
+    {
+      "id": "legacy-fresh-reference",
+      "retained_location": "~/Desktop/rpg_dev/phase3b4a544-closeout-work/runs/legacy-ref-output.txt",
+      "file_count": 1,
+      "total_bytes": 32003590,
+      "tree_sha256": "aadaa5d111449fb66513bb8d30816add3a177922ef0de3c75afccd1b81b7c121",
+      "source": "fresh Legacy harness output 51c863a",
+      "regeneration": "rerun the tracked Legacy harness on the pinned revision"
+    },
+    {
+      "id": "legacy-fresh-candidate",
+      "retained_location": "~/Desktop/rpg_dev/phase3b4a544-closeout-work/runs/legacy-cand-output.txt",
+      "file_count": 1,
+      "total_bytes": 32003590,
+      "tree_sha256": "aadaa5d111449fb66513bb8d30816add3a177922ef0de3c75afccd1b81b7c121",
+      "source": "fresh Legacy harness output ab7f287",
+      "regeneration": "rerun the tracked Legacy harness on the pinned revision"
+    },
+    {
+      "id": "legacy-historical-payload",
+      "retained_location": "~/Desktop/rpg_dev/phase3b4a544-closeout-work/runs/legacy-historical.txt",
+      "file_count": 1,
+      "total_bytes": 32003590,
+      "tree_sha256": "aadaa5d111449fb66513bb8d30816add3a177922ef0de3c75afccd1b81b7c121",
+      "source": "decompressed historical retained payload",
+      "regeneration": "rerun the tracked Legacy harness on the pinned revision"
+    }
+  ]
+}

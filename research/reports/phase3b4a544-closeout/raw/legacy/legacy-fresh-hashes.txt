@@ -1,0 +1,7 @@
+ 32003590 work/runs/legacy-ref-output.txt
+aadaa5d111449fb66513bb8d30816add3a177922ef0de3c75afccd1b81b7c121  work/runs/legacy-ref-output.txt
+ 32003590 work/runs/legacy-cand-output.txt
+aadaa5d111449fb66513bb8d30816add3a177922ef0de3c75afccd1b81b7c121  work/runs/legacy-cand-output.txt
+ 32003590 work/runs/legacy-historical.txt
+aadaa5d111449fb66513bb8d30816add3a177922ef0de3c75afccd1b81b7c121  work/runs/legacy-historical.txt
+negative_control_cmp_exit=1

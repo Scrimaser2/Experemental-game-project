@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.EffectiveHydrologyOrderingAndSpatialTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T17:16:59.043Z" hostname="MacBookPro.netis.cc" time="0.028">
+  <properties/>
+  <testcase name="unsupported spatial routes retain their exact refusal status and are never silently repaired()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyOrderingAndSpatialTest" time="0.005"/>
+  <testcase name="raster depression lake inlet and overflow routes publish auditable spatial metadata()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyOrderingAndSpatialTest" time="0.001"/>
+  <testcase name="topological tie order is the canonical ascending node id and ignores input order()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyOrderingAndSpatialTest" time="0.017"/>
+  <testcase name="duplicate node identities keep the first declaration and reject cycles and missing destinations()" classname="com.dungeonMaster.terrainresearch.EffectiveHydrologyOrderingAndSpatialTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
