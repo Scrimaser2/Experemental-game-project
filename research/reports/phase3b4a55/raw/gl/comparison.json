@@ -1,0 +1,18 @@
+{
+  "equal": true,
+  "compared": [
+    "01-menu-initial",
+    "02-seed-dialog",
+    "03-seed-dialog-typed",
+    "04-world-first",
+    "05-world-panned",
+    "06-world-resized",
+    "07-menu-returned",
+    "08-menu-dialog-after-return",
+    "10-menu-final"
+  ],
+  "excludedNondeterministic": [
+    "09-world-time-seed"
+  ],
+  "problems": []
+}

@@ -1,0 +1,14 @@
+Compiled from "TileResolver.kt"
+public final class com.dungeonMaster.generation.TileResolver {
+  public static final com.dungeonMaster.generation.TileResolver INSTANCE;
+  public final com.badlogic.gdx.graphics.Texture resolve-wcVSIlo(com.badlogic.gdx.graphics.Pixmap, com.dungeonMaster.generation.NoiseFields, com.dungeonMaster.generation.Biome[][], com.dungeonMaster.generation.Hydrology, long);
+  public final float sampleLandness(float[][], float, float);
+}
+Compiled from "MenuScreen.kt"
+public final class com.dungeonMaster.MenuScreen extends com.badlogic.gdx.ScreenAdapter {
+  public com.dungeonMaster.MenuScreen(com.dungeonMaster.Main);
+  public void show();
+  public void render(float);
+  public void resize(int, int);
+  public void dispose();
+}

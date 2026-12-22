@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalPartitionContractTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-22T13:12:47.149Z" hostname="MacBook-Pro.local" time="25.099">
+  <properties/>
+  <testcase name="region enumeration permutations preserve ownership and invalid enumerations are rejected()" classname="com.dungeonMaster.terrainresearch.RegionalPartitionContractTest" time="0.026"/>
+  <testcase name="canonical horizontal and vertical crossings preserve direction and endpoint geometry()" classname="com.dungeonMaster.terrainresearch.RegionalPartitionContractTest" time="0.006"/>
+  <testcase name="lake accounting allocation orders donors and receivers canonically per lake()" classname="com.dungeonMaster.terrainresearch.RegionalPartitionContractTest" time="0.051"/>
+  <testcase name="retained partition contracts survive rematerialization shared generation and a second partition()" classname="com.dungeonMaster.terrainresearch.RegionalPartitionContractTest" time="24.775"/>
+  <testcase name="directional boundary transfers reconstruct both horizontal and vertical crossings()" classname="com.dungeonMaster.terrainresearch.RegionalPartitionContractTest" time="0.065"/>
+  <testcase name="empty and cross-region parent topology never leaks into the local contract()" classname="com.dungeonMaster.terrainresearch.RegionalPartitionContractTest" time="0.051"/>
+  <testcase name="parent topology and source destination contracts expose only authoritative owned state()" classname="com.dungeonMaster.terrainresearch.RegionalPartitionContractTest" time="0.031"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,173 @@
+## tools/architecture
+test_class_literal_cast_instanceof_and_array_detected (test_bytecode_checks.ClassReferenceTest.test_class_literal_cast_instanceof_and_array_detected) ... ok
+test_internal_boundary_detects_class_literal (test_bytecode_checks.ClassReferenceTest.test_internal_boundary_detects_class_literal) ... ok
+test_empty_policy_fails (test_bytecode_checks.CliFailClosedTest.test_empty_policy_fails) ... ok
+test_invalid_json_policy_fails (test_bytecode_checks.CliFailClosedTest.test_invalid_json_policy_fails) ... ok
+test_missing_policy_fails (test_bytecode_checks.CliFailClosedTest.test_missing_policy_fails) ... ok
+test_test_isolation_rejects_policy_argument (test_bytecode_checks.CliFailClosedTest.test_test_isolation_rejects_policy_argument) ... ok
+test_test_isolation_requires_nonempty_forbidden_targets (test_bytecode_checks.CliFailClosedTest.test_test_isolation_requires_nonempty_forbidden_targets) ... ok
+test_unknown_check_selector_fails (test_bytecode_checks.CliFailClosedTest.test_unknown_check_selector_fails) ... usage: python3.14 -m unittest [-h]
+                              --check {deterministic,internal-boundary,test-isolation,public-signature}
+                              [--policy POLICY]
+                              [--forbidden-targets FORBIDDEN_TARGETS]
+                              --classes CLASSES [--out OUT]
+                              [--require-allowlist-consumed]
+python3.14 -m unittest: error: argument --check: invalid choice: 'bogus' (choose from 'deterministic', 'internal-boundary', 'test-isolation', 'public-signature')
+ok
+test_unknown_policy_key_fails (test_bytecode_checks.CliFailClosedTest.test_unknown_policy_key_fails) ... ok
+test_duplicate_allowlist_record_rejected_by_schema (test_bytecode_checks.MutableGlobalTest.test_duplicate_allowlist_record_rejected_by_schema) ... ok
+test_exact_field_passes_and_second_field_rejected (test_bytecode_checks.MutableGlobalTest.test_exact_field_passes_and_second_field_rejected) ... ok
+test_nested_class_does_not_inherit_exemption (test_bytecode_checks.MutableGlobalTest.test_nested_class_does_not_inherit_exemption) ... ok
+test_principled_carveouts_pass (test_bytecode_checks.MutableGlobalTest.test_principled_carveouts_pass) ... ok
+test_stale_allowlist_only_when_scope_requires_consumption (test_bytecode_checks.MutableGlobalTest.test_stale_allowlist_only_when_scope_requires_consumption) ... ok
+test_declared_method_passes_undeclared_method_rejected (test_bytecode_checks.NanoTimeSiteTest.test_declared_method_passes_undeclared_method_rejected) ... ok
+test_lambda_method_site_is_exact (test_bytecode_checks.NanoTimeSiteTest.test_lambda_method_site_is_exact) ... ok
+test_conflicting_duplicate_identity_reported (test_bytecode_checks.ScanIdentityTest.test_conflicting_duplicate_identity_reported) ... ok
+test_identical_duplicate_deduplicated (test_bytecode_checks.ScanIdentityTest.test_identical_duplicate_deduplicated) ... ok
+test_malformed_classfile_fails_closed (test_bytecode_checks.ScanIdentityTest.test_malformed_classfile_fails_closed) ... ok
+test_annotated_and_multiline_declarations (test_internal_inventory.InternalTypeFormsTest.test_annotated_and_multiline_declarations) ... ok
+test_comments_and_strings_are_ignored (test_internal_inventory.InternalTypeFormsTest.test_comments_and_strings_are_ignored) ... ok
+test_companion_and_object_forms (test_internal_inventory.InternalTypeFormsTest.test_companion_and_object_forms) ... ok
+test_interface_enum_value_and_fun_interface (test_internal_inventory.InternalTypeFormsTest.test_interface_enum_value_and_fun_interface) ... ok
+test_internal_members_are_classified_not_types (test_internal_inventory.InternalTypeFormsTest.test_internal_members_are_classified_not_types) ... ok
+test_internal_open_failure_class_form (test_internal_inventory.InternalTypeFormsTest.test_internal_open_failure_class_form) ... ok
+test_nested_types_use_binary_names (test_internal_inventory.InternalTypeFormsTest.test_nested_types_use_binary_names) ... ok
+test_package_derived_from_declaration_not_path (test_internal_inventory.InternalTypeFormsTest.test_package_derived_from_declaration_not_path) ... ok
+test_plain_and_reordered_modifiers (test_internal_inventory.InternalTypeFormsTest.test_plain_and_reordered_modifiers) ... ok
+test_public_types_are_not_recorded_as_internal (test_internal_inventory.InternalTypeFormsTest.test_public_types_are_not_recorded_as_internal) ... ok
+test_allowed_direction_and_clean_classpath_accepted (test_module_resolution.ModuleResolutionTest.test_allowed_direction_and_clean_classpath_accepted) ... ok
+test_forbidden_research_project_rejected (test_module_resolution.ModuleResolutionTest.test_forbidden_research_project_rejected) ... ok
+test_graphics_artifact_only_rejected_when_graphics_free (test_module_resolution.ModuleResolutionTest.test_graphics_artifact_only_rejected_when_graphics_free) ... ok
+test_root_layout (test_module_resolution.ModuleResolutionTest.test_root_layout) ... ok
+test_transitive_test_artifact_rejected (test_module_resolution.ModuleResolutionTest.test_transitive_test_artifact_rejected) ... ok
+test_coverage_manifest_missing_and_ghost_rejected_isolated_accepted (test_package_graph.AuditHardeningTest.test_coverage_manifest_missing_and_ghost_rejected_isolated_accepted) ... ok
+test_coverage_module_scopes_analyzed_requirement (test_package_graph.AuditHardeningTest.test_coverage_module_scopes_analyzed_requirement) ... ok
+test_invalid_policy_unknown_logical_node (test_package_graph.AuditHardeningTest.test_invalid_policy_unknown_logical_node) ... ok
+test_inventory_duplicates_and_malformed_records (test_package_graph.AuditHardeningTest.test_inventory_duplicates_and_malformed_records) ... ok
+test_logical_scc_same_exact_package_distinct_layers (test_package_graph.AuditHardeningTest.test_logical_scc_same_exact_package_distinct_layers) ... ok
+test_logical_three_layer_cycle_and_acyclic_counterpart (test_package_graph.AuditHardeningTest.test_logical_three_layer_cycle_and_acyclic_counterpart) ... ok
+test_mixed_override_does_not_classify_siblings (test_package_graph.AuditHardeningTest.test_mixed_override_does_not_classify_siblings) ... ok
+test_parse_jdeps_archive_headers_and_not_found (test_package_graph.AuditHardeningTest.test_parse_jdeps_archive_headers_and_not_found) ... ok
+test_source_not_in_inventory_fails_closed (test_package_graph.AuditHardeningTest.test_source_not_in_inventory_fails_closed) ... ok
+test_unresolved_external_preserved_and_classified (test_package_graph.AuditHardeningTest.test_unresolved_external_preserved_and_classified) ... ok
+test_acyclic_chain_accepted (test_package_graph.PackageGraphTest.test_acyclic_chain_accepted) ... ok
+test_class_override_routes_to_logical_node (test_package_graph.PackageGraphTest.test_class_override_routes_to_logical_node) ... ok
+test_class_prefix_override_covers_nested_classes (test_package_graph.PackageGraphTest.test_class_prefix_override_covers_nested_classes) ... ok
+test_cycle_with_tails_only_scc_is_cyclic (test_package_graph.PackageGraphTest.test_cycle_with_tails_only_scc_is_cyclic) ... ok
+test_diamond_and_disconnected_accepted (test_package_graph.PackageGraphTest.test_diamond_and_disconnected_accepted) ... ok
+test_empty_scope_fails (test_package_graph.PackageGraphTest.test_empty_scope_fails) ... ok
+test_forbidden_one_way_dependency_without_cycle (test_package_graph.PackageGraphTest.test_forbidden_one_way_dependency_without_cycle) ... ok
+test_lower_contract_consumed_by_multiple_higher_accepted (test_package_graph.PackageGraphTest.test_lower_contract_consumed_by_multiple_higher_accepted) ... ok
+test_multiple_sccs_stable_order (test_package_graph.PackageGraphTest.test_multiple_sccs_stable_order) ... ok
+test_nested_class_edge_crossing_detected (test_package_graph.PackageGraphTest.test_nested_class_edge_crossing_detected) ... ok
+test_same_package_collaboration_accepted (test_package_graph.PackageGraphTest.test_same_package_collaboration_accepted) ... ok
+test_three_package_cycle_complete_path (test_package_graph.PackageGraphTest.test_three_package_cycle_complete_path) ... ok
+test_two_package_cycle_rejected_with_real_path (test_package_graph.PackageGraphTest.test_two_package_cycle_rejected_with_real_path) ... ok
+test_unclassified_package_rejected (test_package_graph.PackageGraphTest.test_unclassified_package_rejected) ... ok
+test_unresolved_internal_class_fails (test_package_graph.PackageGraphTest.test_unresolved_internal_class_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 0.030s
+
+OK
+EXIT=0
+## benchmarks
+test_bad_invocation_count_invalidates_a_run (test_analyze_results.AnalyzeRunValidationTests.test_bad_invocation_count_invalidates_a_run) ... ok
+test_truncated_full_evidence_export_invalidates_a_run (test_analyze_results.AnalyzeRunValidationTests.test_truncated_full_evidence_export_invalidates_a_run) ... ok
+test_valid_pre_extraction_revision_run_keeps_missing_workspace_explicit (test_analyze_results.AnalyzeRunValidationTests.test_valid_pre_extraction_revision_run_keeps_missing_workspace_explicit) ... ok
+test_host_failure_keeps_precedence (test_analyze_results.PerformanceVerdictTests.test_host_failure_keeps_precedence) ... ok
+test_repeatability_failure_is_not_reported_as_host_failure (test_analyze_results.PerformanceVerdictTests.test_repeatability_failure_is_not_reported_as_host_failure) ... ok
+test_checked_in_protocol_preserves_orders_limits_and_thresholds (test_benchmark_protocol.BenchmarkProtocolTests.test_checked_in_protocol_preserves_orders_limits_and_thresholds) ... ok
+test_failed_repeatability_preflight_blocks_next_gate (test_benchmark_protocol.BenchmarkProtocolTests.test_failed_repeatability_preflight_blocks_next_gate) ... ok
+test_field_hash_parser_checks_identity_digest_and_duplicates (test_benchmark_protocol.BenchmarkProtocolTests.test_field_hash_parser_checks_identity_digest_and_duplicates) ... ok
+test_finite_budget_rejects_extra_process_and_preserves_state (test_benchmark_protocol.BenchmarkProtocolTests.test_finite_budget_rejects_extra_process_and_preserves_state) ... ok
+test_invalid_attempts_consume_the_cumulative_process_time_budget (test_benchmark_protocol.BenchmarkProtocolTests.test_invalid_attempts_consume_the_cumulative_process_time_budget) ... ok
+test_invalid_replacements_are_finite (test_benchmark_protocol.BenchmarkProtocolTests.test_invalid_replacements_are_finite) ... ok
+test_protocol_rejects_unbounded_warmup_and_incomplete_schedule (test_benchmark_protocol.BenchmarkProtocolTests.test_protocol_rejects_unbounded_warmup_and_incomplete_schedule) ... ok
+test_protocol_rejects_weakened_performance_gate (test_benchmark_protocol.BenchmarkProtocolTests.test_protocol_rejects_weakened_performance_gate) ... ok
+test_release_manifest_checks_revision_identity_and_payload_hashes (test_benchmark_protocol.BenchmarkProtocolTests.test_release_manifest_checks_revision_identity_and_payload_hashes) ... ok
+test_release_manifest_rejects_unsafe_paths_and_platform_mismatch (test_benchmark_protocol.BenchmarkProtocolTests.test_release_manifest_rejects_unsafe_paths_and_platform_mismatch) ... ok
+test_release_manifest_requires_common_harness_and_portable_runtime_entries (test_benchmark_protocol.BenchmarkProtocolTests.test_release_manifest_requires_common_harness_and_portable_runtime_entries) ... ok
+test_release_manifest_requires_full_bounded_evidence_export (test_benchmark_protocol.BenchmarkProtocolTests.test_release_manifest_requires_full_bounded_evidence_export) ... ok
+test_repeatability_uses_independent_process_medians (test_benchmark_protocol.BenchmarkProtocolTests.test_repeatability_uses_independent_process_medians) ... ok
+test_result_archive_integrity_rejects_traversal_and_links (test_benchmark_protocol.BenchmarkProtocolTests.test_result_archive_integrity_rejects_traversal_and_links) ... ok
+test_result_archive_sidecar_and_inventory_are_checked_before_extraction (test_benchmark_protocol.BenchmarkProtocolTests.test_result_archive_sidecar_and_inventory_are_checked_before_extraction) ... ok
+test_runtime_samples_parse_with_and_without_header (test_benchmark_protocol.BenchmarkProtocolTests.test_runtime_samples_parse_with_and_without_header) ... ok
+test_sample_parser_preserves_the_known_unsatisfied_restriction (test_benchmark_protocol.BenchmarkProtocolTests.test_sample_parser_preserves_the_known_unsatisfied_restriction) ... ok
+test_sample_parser_rejects_non_pass_and_missing_fingerprint (test_benchmark_protocol.BenchmarkProtocolTests.test_sample_parser_rejects_non_pass_and_missing_fingerprint) ... ok
+test_sha256_payload_list_validates_extracted_result_tree (test_benchmark_protocol.BenchmarkProtocolTests.test_sha256_payload_list_validates_extracted_result_tree) ... ok
+test_small_sample_bootstrap_is_deterministic_and_linear (test_benchmark_protocol.BenchmarkProtocolTests.test_small_sample_bootstrap_is_deterministic_and_linear) ... ok
+test_unavailable_telemetry_is_not_a_measured_zero (test_benchmark_protocol.BenchmarkProtocolTests.test_unavailable_telemetry_is_not_a_measured_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.273s
+
+OK
+EXIT=0
+## tools/research
+test_all_registered_policies_validate (test_compare_artifacts.ComparatorControls.test_all_registered_policies_validate) ... ok
+test_bound_provenance_columns_skip_only_after_admission (test_compare_artifacts.ComparatorControls.test_bound_provenance_columns_skip_only_after_admission) ... ok
+test_cmp01_identical_accepted (test_compare_artifacts.ComparatorControls.test_cmp01_identical_accepted) ... ok
+test_cmp02_numeric_token_changed (test_compare_artifacts.ComparatorControls.test_cmp02_numeric_token_changed) ... ok
+test_cmp03a_row_removed (test_compare_artifacts.ComparatorControls.test_cmp03a_row_removed) ... ok
+test_cmp03b_unexpected_row_added (test_compare_artifacts.ComparatorControls.test_cmp03b_unexpected_row_added) ... ok
+test_cmp04_row_order_changed (test_compare_artifacts.ComparatorControls.test_cmp04_row_order_changed) ... ok
+test_cmp05_duplicate_key_row_changes_count (test_compare_artifacts.ComparatorControls.test_cmp05_duplicate_key_row_changes_count) ... ok
+test_cmp06_blank_null_zero_signed_zero (test_compare_artifacts.ComparatorControls.test_cmp06_blank_null_zero_signed_zero) ... ok
+test_cmp07_header_and_schema_changed (test_compare_artifacts.ComparatorControls.test_cmp07_header_and_schema_changed) ... ok
+test_cmp08_failure_status_changed_to_pass (test_compare_artifacts.ComparatorControls.test_cmp08_failure_status_changed_to_pass) ... ok
+test_cmp09_missing_and_unexpected_artifact (test_compare_artifacts.ComparatorControls.test_cmp09_missing_and_unexpected_artifact) ... ok
+test_cmp10_corrupt_gzip_and_missing_decompressed_row (test_compare_artifacts.ComparatorControls.test_cmp10_corrupt_gzip_and_missing_decompressed_row) ... ok
+test_cmp11_pixel_alpha_and_dimension (test_compare_artifacts.ComparatorControls.test_cmp11_pixel_alpha_and_dimension) ... ok
+test_cmp12_json_duplicate_key_and_unknown_field (test_compare_artifacts.ComparatorControls.test_cmp12_json_duplicate_key_and_unknown_field) ... ok
+test_cmp13_invalid_policy_and_empty_tree (test_compare_artifacts.ComparatorControls.test_cmp13_invalid_policy_and_empty_tree) ... ok
+test_cmp14_volatile_change_accepted_omitted_rejected (test_compare_artifacts.ComparatorControls.test_cmp14_volatile_change_accepted_omitted_rejected) ... ok
+test_cmp15_deterministic_metric_in_mixed_text (test_compare_artifacts.ComparatorControls.test_cmp15_deterministic_metric_in_mixed_text) ... ok
+test_cmp16_wrong_revision_provenance (test_compare_artifacts.ComparatorControls.test_cmp16_wrong_revision_provenance) ... ok
+test_cmp17_positive_distinct_provenance_accepted (test_compare_artifacts.ComparatorControls.test_cmp17_positive_distinct_provenance_accepted) ... ok
+test_cmp18_aud_probes_rejected_with_reason (test_compare_artifacts.ComparatorControls.test_cmp18_aud_probes_rejected_with_reason) ... ok
+test_cmp19_aud06_values_only_filter (test_compare_artifacts.ComparatorControls.test_cmp19_aud06_values_only_filter) ... ok
+test_cmp20_aud07_unknown_policy_key_and_duplicate_policy_key (test_compare_artifacts.ComparatorControls.test_cmp20_aud07_unknown_policy_key_and_duplicate_policy_key) ... ok
+test_cmp21_swapped_expected_and_missing_sidecar_and_forged_manifest (test_compare_artifacts.ComparatorControls.test_cmp21_swapped_expected_and_missing_sidecar_and_forged_manifest) ... ok
+test_cmp22_filter_semantics_suffix_union_and_empty_selector (test_compare_artifacts.ComparatorControls.test_cmp22_filter_semantics_suffix_union_and_empty_selector) ... ok
+test_cmp23_header_shape_and_typed_volatile_edges (test_compare_artifacts.ComparatorControls.test_cmp23_header_shape_and_typed_volatile_edges) ... ok
+test_cmp24_row_count_volatile_typed_and_all_volatile_only (test_compare_artifacts.ComparatorControls.test_cmp24_row_count_volatile_typed_and_all_volatile_only) ... ok
+test_cmp25_no_stale_receipt_after_admission_failure (test_compare_artifacts.ComparatorControls.test_cmp25_no_stale_receipt_after_admission_failure) ... ok
+test_cmp26_declared_legacy_row_alignment_only_where_declared (test_compare_artifacts.ComparatorControls.test_cmp26_declared_legacy_row_alignment_only_where_declared) ... ok
+test_diagnostic_mode_is_distinct_from_pass (test_compare_artifacts.ComparatorControls.test_diagnostic_mode_is_distinct_from_pass) ... ok
+test_p01_positive_and_p04_p05_empty_sidecar (test_compare_artifacts.ComparatorControls.test_p01_positive_and_p04_p05_empty_sidecar) ... ok
+test_p02_p03_missing_checkpoints_rejected (test_compare_artifacts.ComparatorControls.test_p02_p03_missing_checkpoints_rejected) ... ok
+test_p06_p07_nonlegacy_rows_never_padded (test_compare_artifacts.ComparatorControls.test_p06_p07_nonlegacy_rows_never_padded) ... ok
+test_p08_unbound_provenance_columns_rejected (test_compare_artifacts.ComparatorControls.test_p08_unbound_provenance_columns_rejected) ... ok
+test_p09_pinned_sidecar_invalid_scope_and_status_hash (test_compare_artifacts.ComparatorControls.test_p09_pinned_sidecar_invalid_scope_and_status_hash) ... ok
+test_real_artifact_mutation_rejected (test_compare_artifacts.ComparatorControls.test_real_artifact_mutation_rejected) ... ok
+test_sidecar_path_duplicate_and_missing (test_compare_artifacts.ComparatorControls.test_sidecar_path_duplicate_and_missing) ... ok
+test_tree_and_manifest_pins_independent (test_compare_artifacts.ComparatorControls.test_tree_and_manifest_pins_independent) ... ok
+test_wrong_legacy_fingerprint_linkage (test_compare_artifacts.ComparatorControls.test_wrong_legacy_fingerprint_linkage) ... ok
+test_digest_stable_across_directories_and_order (test_harness_identity.HarnessIdentityTest.test_digest_stable_across_directories_and_order) ... ok
+test_missing_file_rejected (test_harness_identity.HarnessIdentityTest.test_missing_file_rejected) ... ok
+test_scope_lists_agree_and_cover_extracted_files (test_harness_identity.HarnessIdentityTest.test_scope_lists_agree_and_cover_extracted_files) ... ok
+test_support_only_and_evidence_only_changes_change_digest (test_harness_identity.HarnessIdentityTest.test_support_only_and_evidence_only_changes_change_digest) ... ok
+test_SC01_identity_only_corpus_is_not_full_qualified (test_verify_campaign_scope.ScopeControls.test_SC01_identity_only_corpus_is_not_full_qualified) ... ok
+test_SC02_both_sides_equal_unexpected_transfer_rejected (test_verify_campaign_scope.ScopeControls.test_SC02_both_sides_equal_unexpected_transfer_rejected) ... ok
+test_SC03_both_sides_omit_same_case_rejected (test_verify_campaign_scope.ScopeControls.test_SC03_both_sides_omit_same_case_rejected) ... ok
+test_SC04_same_count_wrong_case_id_rejected (test_verify_campaign_scope.ScopeControls.test_SC04_same_count_wrong_case_id_rejected) ... ok
+test_SC05_collapsed_duplicate_cannot_mask_missing_case (test_verify_campaign_scope.ScopeControls.test_SC05_collapsed_duplicate_cannot_mask_missing_case) ... ok
+test_SC05_duplicated_execution_key_rejected (test_verify_campaign_scope.ScopeControls.test_SC05_duplicated_execution_key_rejected) ... ok
+test_SC06_both_sides_missing_same_file_family_rejected (test_verify_campaign_scope.ScopeControls.test_SC06_both_sides_missing_same_file_family_rejected) ... ok
+test_SC07_full_declared_but_gzip_mode_requested_rejected (test_verify_campaign_scope.ScopeControls.test_SC07_full_declared_but_gzip_mode_requested_rejected) ... ok
+test_SC08_foreign_or_stale_receipt_rejected (test_verify_campaign_scope.ScopeControls.test_SC08_foreign_or_stale_receipt_rejected) ... ok
+test_SC11_wrong_pin_is_not_qualified (test_verify_campaign_scope.ScopeControls.test_SC11_wrong_pin_is_not_qualified) ... ok
+test_SC12_mutation_in_deterministic_artifact_rejected (test_verify_campaign_scope.ScopeControls.test_SC12_mutation_in_deterministic_artifact_rejected) ... ok
+test_extra_unexpected_file_rejected (test_verify_campaign_scope.ScopeControls.test_extra_unexpected_file_rejected) ... ok
+test_foreign_policy_hash_rejected (test_verify_campaign_scope.ScopeControls.test_foreign_policy_hash_rejected) ... ok
+test_tampered_plan_rejected (test_verify_campaign_scope.ScopeControls.test_tampered_plan_rejected) ... ok
+test_valid_plan_is_full_campaign_qualified (test_verify_campaign_scope.ScopeControls.test_valid_plan_is_full_campaign_qualified) ... ok
+
+----------------------------------------------------------------------
+Ran 58 tests in 62.938s
+
+OK
+FULL_CAMPAIGN_QUALIFIED admission=NOT_APPLICABLE mode=full cases=2 units=2
+RECEIPT_VERIFIED status=FULL_CAMPAIGN_QUALIFIED
+EXIT=0

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalLakeBathymetryReconciliationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-22T13:12:46.413Z" hostname="MacBook-Pro.local" time="0.106">
+  <properties/>
+  <testcase name="dry reconciliation retains exact near zero skip threshold()" classname="com.dungeonMaster.terrainresearch.RegionalLakeBathymetryReconciliationTest" time="0.016"/>
+  <testcase name="dry terrain uses remaining combined budget and reports unresolved wet-side cells()" classname="com.dungeonMaster.terrainresearch.RegionalLakeBathymetryReconciliationTest" time="0.002"/>
+  <testcase name="wet audit treats negative hydrology movement by magnitude and accepts exact shared budget exhaustion()" classname="com.dungeonMaster.terrainresearch.RegionalLakeBathymetryReconciliationTest" time="0.083"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

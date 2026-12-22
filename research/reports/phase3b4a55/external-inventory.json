@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "artifacts": [
+    {
+      "id": "cpu-reference-capture-a",
+      "retained_location": "~/Desktop/rpg_dev/phase3b4a55-work/runs/ref-capture-a",
+      "regeneration": "./gradlew :rendering:test --tests '*RenderQualificationTest*native CPU render corpus*' with RENDER_QUALIFICATION_CAPTURE=true RENDER_QUALIFICATION_OUTPUT=<dir> in the reference worktree",
+      "file_count": 20,
+      "total_bytes": 167707709,
+      "tree_sha256": "7202d3659656fa544d25f3144dcf8bc383306fb2b213cb6cd3b658692338bb62",
+      "files": [
+        {
+          "path": "cases.json",
+          "bytes": 14474,
+          "sha256": "df1ca9984b386066cf26c6191b522b8c224161fba5d17c750b534f900385bc26"
+        },
+        {
+          "path": "full-map-seed-229668.png",
+          "bytes": 48649148,
+          "sha256": "ade372ad5b3601ae4a36ca56f198f7ee6bf9ddcebb63fe013c908d9e4cc26707"
+        },
+        {
+          "path": "full-map-seed-24301.png",
+          "bytes": 33529824,
+          "sha256": "518bc842521bb1fcf213f6c61d4a7aa810302eaa575c7229347a903e67975643"
+        },
+        {
+          "path": "full-map-seed-285101.png",
+          "bytes": 25445120,
+          "sha256": "a922ce2b0e44540d140abd42dd2c06b08e72248f8cefae2858682a4572567384"
+        },
+        {
+          "path": "full-map-seed-57808.png",
+          "bytes": 39888976,
+          "sha256": "74fc10030ff15888b043a3f4b81b11bce8a4b0bbf587b694eec2e2467714d34a"
+        },
+        {
+          "path": "small-world-16-seed-1.png",
+          "bytes": 544697,
+          "sha256": "62320d35863b2d56fc90c3f0370fe7350070a8192237fea019350acd50aa00cb"
+        },
+        {
+          "path": "small-world-16-seed-42.png",
+          "bytes": 540610,
+          "sha256": "40163e038d8953dcd8153bcb91c4b7225be316a4b6b57aac140cf782473358ec"
+        },
+        {
+          "path": "small-world-16-seed-7.png",
+          "bytes": 568431,
+          "sha256": "38538364533f5f84afcea6fbefb3c908ffadc34820ad42853247945203f7cb41"
+        },
+        {
+          "path": "small-world-3-seed-1.png",
+          "bytes": 22282,
+          "sha256": "96ec701e34ccdcfc9b110753231edf0b02c67bcf3754c9572295dc755a63f47a"
+        },
+        {
+          "path": "small-world-3-seed-42.png",
+          "bytes": 17796,
+          "sha256": "ac93eb9588b4e9d15fd7cbb9ecf9e9375eb9de767854088a00f5e31ad74e31d6"
+        },
+        {
+          "path": "small-world-3-seed-7.png",
+          "bytes": 25613,
+          "sha256": "3f5015e17070fc5814a42e3ce0a402d56f3b36b0612fb575b5981bb96a00d3b3"
+        },
+        {
+          "path": "small-world-32-seed-1.png",
+          "bytes": 1921004,
+          "sha256": "b042f0e6b4081d968db6dd3f33c90cc864fe589718b7b67ebfb84a75743879b5"
+        },
+        {
+          "path": "small-world-32-seed-42.png",
+          "bytes": 1789868,
+          "sha256": "336e296e46669f91e132ad7d645a7ee2c8b4a899b1992af45443c37bd411476b"
+        },
+        {
+          "path": "small-world-32-seed-7.png",
+          "bytes": 2142060,
+          "sha256": "12b5e0a491b16a8fe2e69b3abf3cfe1c9d2c4b0e92c240904ba967efa72ad03c"
+        },
+        {
+          "path": "small-world-48-seed-1.png",
+          "bytes": 4147372,
+          "sha256": "0766d3aa5db9082a66010adf3fc9dbe03c4e2d30d7f1f646947e34c22998a885"
+        },
+        {
+          "path": "small-world-48-seed-42.png",
+          "bytes": 3493408,
+          "sha256": "24c41b3eb689263b5b217b2423c7b80b431ea5a8f35c79392c33e6d84aaeb2df"
+        },
+        {
+          "path": "small-world-48-seed-7.png",
+          "bytes": 4504434,
+          "sha256": "58bfdd116b0c494a1295e82c3d332c097167bdc69870efc810d88b7913882140"
+        },
+        {
+          "path": "small-world-8-seed-1.png",
+          "bytes": 153337,
+          "sha256": "44da863bfaad22bf7549245866ef5a049c5c68c0a419cf7fe4bbb61c28a800e5"
+        },
+        {
+          "path": "small-world-8-seed-42.png",
+          "bytes": 156163,
+          "sha256": "fb503d1d87a32d628d38926bc39370c7ee8124ade00b06fbf5d5b1cadeaefd12"
+        },
+        {
+          "path": "small-world-8-seed-7.png",
+          "bytes": 153092,
+          "sha256": "1b828f3353541597f3057a1ceb136df8dd07dbcf216c264fcd7919cdd6cd20eb"
+        }
+      ]
+    },
+    {
+      "id": "cpu-reference-capture-b",
+      "retained_location": "~/Desktop/rpg_dev/phase3b4a55-work/runs/ref-capture-b",
+      "regeneration": "second independent identical run of the same command",
+      "file_count": 20,
+      "total_bytes": 167707709,
+      "tree_sha256": "7202d3659656fa544d25f3144dcf8bc383306fb2b213cb6cd3b658692338bb62",
+      "files": [
+        {
+          "path": "cases.json",
+          "bytes": 14474,
+          "sha256": "df1ca9984b386066cf26c6191b522b8c224161fba5d17c750b534f900385bc26"
+        },
+        {
+          "path": "full-map-seed-229668.png",
+          "bytes": 48649148,
+          "sha256": "ade372ad5b3601ae4a36ca56f198f7ee6bf9ddcebb63fe013c908d9e4cc26707"
+        },
+        {
+          "path": "full-map-seed-24301.png",
+          "bytes": 33529824,
+          "sha256": "518bc842521bb1fcf213f6c61d4a7aa810302eaa575c7229347a903e67975643"
+        },
+        {
+          "path": "full-map-seed-285101.png",
+          "bytes": 25445120,
+          "sha256": "a922ce2b0e44540d140abd42dd2c06b08e72248f8cefae2858682a4572567384"
+        },
+        {
+          "path": "full-map-seed-57808.png",
+          "bytes": 39888976,
+          "sha256": "74fc10030ff15888b043a3f4b81b11bce8a4b0bbf587b694eec2e2467714d34a"
+        },
+        {
+          "path": "small-world-16-seed-1.png",
+          "bytes": 544697,
+          "sha256": "62320d35863b2d56fc90c3f0370fe7350070a8192237fea019350acd50aa00cb"
+        },
+        {
+          "path": "small-world-16-seed-42.png",
+          "bytes": 540610,
+          "sha256": "40163e038d8953dcd8153bcb91c4b7225be316a4b6b57aac140cf782473358ec"
+        },
+        {
+          "path": "small-world-16-seed-7.png",
+          "bytes": 568431,
+          "sha256": "38538364533f5f84afcea6fbefb3c908ffadc34820ad42853247945203f7cb41"
+        },
+        {
+          "path": "small-world-3-seed-1.png",
+          "bytes": 22282,
+          "sha256": "96ec701e34ccdcfc9b110753231edf0b02c67bcf3754c9572295dc755a63f47a"
+        },
+        {
+          "path": "small-world-3-seed-42.png",
+          "bytes": 17796,
+          "sha256": "ac93eb9588b4e9d15fd7cbb9ecf9e9375eb9de767854088a00f5e31ad74e31d6"
+        },
+        {
+          "path": "small-world-3-seed-7.png",
+          "bytes": 25613,
+          "sha256": "3f5015e17070fc5814a42e3ce0a402d56f3b36b0612fb575b5981bb96a00d3b3"
+        },
+        {
+          "path": "small-world-32-seed-1.png",
+          "bytes": 1921004,
+          "sha256": "b042f0e6b4081d968db6dd3f33c90cc864fe589718b7b67ebfb84a75743879b5"
+        },
+        {
+          "path": "small-world-32-seed-42.png",
+          "bytes": 1789868,
+          "sha256": "336e296e46669f91e132ad7d645a7ee2c8b4a899b1992af45443c37bd411476b"
+        },
+        {
+          "path": "small-world-32-seed-7.png",
+          "bytes": 2142060,
+          "sha256": "12b5e0a491b16a8fe2e69b3abf3cfe1c9d2c4b0e92c240904ba967efa72ad03c"
+        },
+        {
+          "path": "small-world-48-seed-1.png",
+          "bytes": 4147372,
+          "sha256": "0766d3aa5db9082a66010adf3fc9dbe03c4e2d30d7f1f646947e34c22998a885"
+        },
+        {
+          "path": "small-world-48-seed-42.png",
+          "bytes": 3493408,
+          "sha256": "24c41b3eb689263b5b217b2423c7b80b431ea5a8f35c79392c33e6d84aaeb2df"
+        },
+        {
+          "path": "small-world-48-seed-7.png",
+          "bytes": 4504434,
+          "sha256": "58bfdd116b0c494a1295e82c3d332c097167bdc69870efc810d88b7913882140"
+        },
+        {
+          "path": "small-world-8-seed-1.png",
+          "bytes": 153337,
+          "sha256": "44da863bfaad22bf7549245866ef5a049c5c68c0a419cf7fe4bbb61c28a800e5"
+        },
+        {
+          "path": "small-world-8-seed-42.png",
+          "bytes": 156163,
+          "sha256": "fb503d1d87a32d628d38926bc39370c7ee8124ade00b06fbf5d5b1cadeaefd12"
+        },
+        {
+          "path": "small-world-8-seed-7.png",
+          "bytes": 153092,
+          "sha256": "1b828f3353541597f3057a1ceb136df8dd07dbcf216c264fcd7919cdd6cd20eb"
+        }
+      ]
+    },
+    {
+      "id": "cpu-candidate-capture",
+      "retained_location": "~/Desktop/rpg_dev/phase3b4a55-work/runs/impl-capture-a",
+      "regeneration": "./gradlew :rendering:test --tests '*RenderQualificationTest*' with RENDER_QUALIFICATION_OUTPUT=<dir> in the candidate worktree",
+      "file_count": 19,
+      "total_bytes": 167693235,
+      "tree_sha256": "a5ad713283c97bc7ac37826979a84ac4410e986acf795088bd9f3cf8861c8124",
+      "files": [
+        {
+          "path": "full-map-seed-229668.png",
+          "bytes": 48649148,
+          "sha256": "ade372ad5b3601ae4a36ca56f198f7ee6bf9ddcebb63fe013c908d9e4cc26707"
+        },
+        {
+          "path": "full-map-seed-24301.png",
+          "bytes": 33529824,
+          "sha256": "518bc842521bb1fcf213f6c61d4a7aa810302eaa575c7229347a903e67975643"
+        },
+        {
+          "path": "full-map-seed-285101.png",
+          "bytes": 25445120,
+          "sha256": "a922ce2b0e44540d140abd42dd2c06b08e72248f8cefae2858682a4572567384"
+        },
+        {
+          "path": "full-map-seed-57808.png",
+          "bytes": 39888976,
+          "sha256": "74fc10030ff15888b043a3f4b81b11bce8a4b0bbf587b694eec2e2467714d34a"
+        },
+        {
+          "path": "small-world-16-seed-1.png",
+          "bytes": 544697,
+          "sha256": "62320d35863b2d56fc90c3f0370fe7350070a8192237fea019350acd50aa00cb"
+        },
+        {
+          "path": "small-world-16-seed-42.png",
+          "bytes": 540610,
+          "sha256": "40163e038d8953dcd8153bcb91c4b7225be316a4b6b57aac140cf782473358ec"
+        },
+        {
+          "path": "small-world-16-seed-7.png",
+          "bytes": 568431,
+          "sha256": "38538364533f5f84afcea6fbefb3c908ffadc34820ad42853247945203f7cb41"
+        },
+        {
+          "path": "small-world-3-seed-1.png",
+          "bytes": 22282,
+          "sha256": "96ec701e34ccdcfc9b110753231edf0b02c67bcf3754c9572295dc755a63f47a"
+        },
+        {
+          "path": "small-world-3-seed-42.png",
+          "bytes": 17796,
+          "sha256": "ac93eb9588b4e9d15fd7cbb9ecf9e9375eb9de767854088a00f5e31ad74e31d6"
+        },
+        {
+          "path": "small-world-3-seed-7.png",
+          "bytes": 25613,
+          "sha256": "3f5015e17070fc5814a42e3ce0a402d56f3b36b0612fb575b5981bb96a00d3b3"
+        },
+        {
+          "path": "small-world-32-seed-1.png",
+          "bytes": 1921004,
+          "sha256": "b042f0e6b4081d968db6dd3f33c90cc864fe589718b7b67ebfb84a75743879b5"
+        },
+        {
+          "path": "small-world-32-seed-42.png",
+          "bytes": 1789868,
+          "sha256": "336e296e46669f91e132ad7d645a7ee2c8b4a899b1992af45443c37bd411476b"
+        },
+        {
+          "path": "small-world-32-seed-7.png",
+          "bytes": 2142060,
+          "sha256": "12b5e0a491b16a8fe2e69b3abf3cfe1c9d2c4b0e92c240904ba967efa72ad03c"
+        },
+        {
+          "path": "small-world-48-seed-1.png",
+          "bytes": 4147372,
+          "sha256": "0766d3aa5db9082a66010adf3fc9dbe03c4e2d30d7f1f646947e34c22998a885"
+        },
+        {
+          "path": "small-world-48-seed-42.png",
+          "bytes": 3493408,
+          "sha256": "24c41b3eb689263b5b217b2423c7b80b431ea5a8f35c79392c33e6d84aaeb2df"
+        },
+        {
+          "path": "small-world-48-seed-7.png",
+          "bytes": 4504434,
+          "sha256": "58bfdd116b0c494a1295e82c3d332c097167bdc69870efc810d88b7913882140"
+        },
+        {
+          "path": "small-world-8-seed-1.png",
+          "bytes": 153337,
+          "sha256": "44da863bfaad22bf7549245866ef5a049c5c68c0a419cf7fe4bbb61c28a800e5"
+        },
+        {
+          "path": "small-world-8-seed-42.png",
+          "bytes": 156163,
+          "sha256": "fb503d1d87a32d628d38926bc39370c7ee8124ade00b06fbf5d5b1cadeaefd12"
+        },
+        {
+          "path": "small-world-8-seed-7.png",
+          "bytes": 153092,
+          "sha256": "1b828f3353541597f3057a1ceb136df8dd07dbcf216c264fcd7919cdd6cd20eb"
+        }
+      ]
+    },
+    {
+      "id": "gl-reference",
+      "retained_location": "~/Desktop/rpg_dev/phase3b4a55-work/runs/ref-gl-a",
+      "regeneration": "./gradlew :lwjgl3:glRuntimeQualification -PglQualificationOutput=<dir> in the reference worktree",
+      "file_count": 11,
+      "total_bytes": 7726404,
+      "tree_sha256": "9defaf15f24a55e1b5f0b8bf52a3383d22028368493892b083fcc6bb817a570f",
+      "files": [
+        {
+          "path": "01-menu-initial.png",
+          "bytes": 19155,
+          "sha256": "be13d0759b13c5f2e827333a0f2853b92834356168f41df25af26ff30885468e"
+        },
+        {
+          "path": "02-seed-dialog.png",
+          "bytes": 22089,
+          "sha256": "48d36a38ed21b066ab771375a128fad00a9d6791c0a1ea5d7dfe2c641c45919f"
+        },
+        {
+          "path": "03-seed-dialog-typed.png",
+          "bytes": 21796,
+          "sha256": "412122b7a7310d17959d0842e3429f6fab9b1942336fecdc1e44c7797dbcd5d8"
+        },
+        {
+          "path": "04-world-first.png",
+          "bytes": 2086981,
+          "sha256": "ca75618af9af886661fc5bc19ce54c4e385671691bc6c74a6b2d66c0478f2a0d"
+        },
+        {
+          "path": "05-world-panned.png",
+          "bytes": 1766956,
+          "sha256": "3e5f637dd862f81c7fbb12562088e3691ea1c1364755aceda5e94a2cd38cc328"
+        },
+        {
+          "path": "06-world-resized.png",
+          "bytes": 1980647,
+          "sha256": "2df0acf19fecfcc8989cada7ab530b55ca461f19f737d112ef9e957978ef7b42"
+        },
+        {
+          "path": "07-menu-returned.png",
+          "bytes": 13025,
+          "sha256": "6072ac95929ca1ce3f2f8ee9f30bd7026f97da9f088d3ba6a3cf54573e80d608"
+        },
+        {
+          "path": "08-menu-dialog-after-return.png",
+          "bytes": 16293,
+          "sha256": "784fceeb6bfda5228cc9651aac7b1f93e0fd20a52bbe5c8d387358c2fbfe9e09"
+        },
+        {
+          "path": "09-world-time-seed.png",
+          "bytes": 1775471,
+          "sha256": "060e9818f5f3bb9b8a2879922bb66520c5c2e36d2abc5a4268813302557b1060"
+        },
+        {
+          "path": "10-menu-final.png",
+          "bytes": 13025,
+          "sha256": "6072ac95929ca1ce3f2f8ee9f30bd7026f97da9f088d3ba6a3cf54573e80d608"
+        },
+        {
+          "path": "gl-runtime-report.json",
+          "bytes": 10966,
+          "sha256": "cc161a7ed293df6f3a5ec55ad4d7ff4ec710c29913c5adfd8b255c4ce4bac63c"
+        }
+      ]
+    },
+    {
+      "id": "gl-reference-preliminary",
+      "retained_location": "~/Desktop/rpg_dev/phase3b4a55-work/runs/ref-gl-a-preliminary",
+      "regeneration": "earlier reference GL run before the capture-timing fix; retained, not used for comparison",
+      "file_count": 11,
+      "total_bytes": 7315238,
+      "tree_sha256": "8b46818fb07a4203c6677f2b683883d6114c0bc9e4e58a4f3d5b3ab78c5ef73b",
+      "files": [
+        {
+          "path": "01-menu-initial.png",
+          "bytes": 19155,
+          "sha256": "be13d0759b13c5f2e827333a0f2853b92834356168f41df25af26ff30885468e"
+        },
+        {
+          "path": "02-seed-dialog.png",
+          "bytes": 22089,
+          "sha256": "48d36a38ed21b066ab771375a128fad00a9d6791c0a1ea5d7dfe2c641c45919f"
+        },
+        {
+          "path": "03-seed-dialog-typed.png",
+          "bytes": 19155,
+          "sha256": "be13d0759b13c5f2e827333a0f2853b92834356168f41df25af26ff30885468e"
+        },
+        {
+          "path": "04-world-first.png",
+          "bytes": 2086981,
+          "sha256": "ca75618af9af886661fc5bc19ce54c4e385671691bc6c74a6b2d66c0478f2a0d"
+        },
+        {
+          "path": "05-world-panned.png",
+          "bytes": 1766956,
+          "sha256": "3e5f637dd862f81c7fbb12562088e3691ea1c1364755aceda5e94a2cd38cc328"
+        },
+        {
+          "path": "06-world-resized.png",
+          "bytes": 1980647,
+          "sha256": "2df0acf19fecfcc8989cada7ab530b55ca461f19f737d112ef9e957978ef7b42"
+        },
+        {
+          "path": "07-menu-returned.png",
+          "bytes": 13025,
+          "sha256": "6072ac95929ca1ce3f2f8ee9f30bd7026f97da9f088d3ba6a3cf54573e80d608"
+        },
+        {
+          "path": "08-menu-dialog-after-return.png",
+          "bytes": 16293,
+          "sha256": "784fceeb6bfda5228cc9651aac7b1f93e0fd20a52bbe5c8d387358c2fbfe9e09"
+        },
+        {
+          "path": "09-world-time-seed.png",
+          "bytes": 1366946,
+          "sha256": "f0ef631b89a59062de6ba2b8fc3ad216b06dc277348154a025775f90405e38f6"
+        },
+        {
+          "path": "10-menu-final.png",
+          "bytes": 13025,
+          "sha256": "6072ac95929ca1ce3f2f8ee9f30bd7026f97da9f088d3ba6a3cf54573e80d608"
+        },
+        {
+          "path": "gl-runtime-report.json",
+          "bytes": 10966,
+          "sha256": "cf5e57b7a71652f0b6800f7d0e16ff6f3bfafd649a4a3c0f2d92398664efe67b"
+        }
+      ]
+    },
+    {
+      "id": "gl-candidate",
+      "retained_location": "~/Desktop/rpg_dev/phase3b4a55-work/runs/cand-gl-a",
+      "regeneration": "./gradlew :lwjgl3:glRuntimeQualification -PglQualificationOutput=<dir> in the candidate worktree",
+      "file_count": 11,
+      "total_bytes": 7797402,
+      "tree_sha256": "eef850863e58e34c568e8b9a4a289844771c4fee22b17cac8c841c21a8aa18bf",
+      "files": [
+        {
+          "path": "01-menu-initial.png",
+          "bytes": 19155,
+          "sha256": "be13d0759b13c5f2e827333a0f2853b92834356168f41df25af26ff30885468e"
+        },
+        {
+          "path": "02-seed-dialog.png",
+          "bytes": 22089,
+          "sha256": "48d36a38ed21b066ab771375a128fad00a9d6791c0a1ea5d7dfe2c641c45919f"
+        },
+        {
+          "path": "03-seed-dialog-typed.png",
+          "bytes": 21796,
+          "sha256": "412122b7a7310d17959d0842e3429f6fab9b1942336fecdc1e44c7797dbcd5d8"
+        },
+        {
+          "path": "04-world-first.png",
+          "bytes": 2086981,
+          "sha256": "ca75618af9af886661fc5bc19ce54c4e385671691bc6c74a6b2d66c0478f2a0d"
+        },
+        {
+          "path": "05-world-panned.png",
+          "bytes": 1766956,
+          "sha256": "3e5f637dd862f81c7fbb12562088e3691ea1c1364755aceda5e94a2cd38cc328"
+        },
+        {
+          "path": "06-world-resized.png",
+          "bytes": 1980647,
+          "sha256": "2df0acf19fecfcc8989cada7ab530b55ca461f19f737d112ef9e957978ef7b42"
+        },
+        {
+          "path": "07-menu-returned.png",
+          "bytes": 13025,
+          "sha256": "6072ac95929ca1ce3f2f8ee9f30bd7026f97da9f088d3ba6a3cf54573e80d608"
+        },
+        {
+          "path": "08-menu-dialog-after-return.png",
+          "bytes": 16293,
+          "sha256": "784fceeb6bfda5228cc9651aac7b1f93e0fd20a52bbe5c8d387358c2fbfe9e09"
+        },
+        {
+          "path": "09-world-time-seed.png",
+          "bytes": 1846469,
+          "sha256": "12b7588d154381a010dadcb25b7c733af47874b52ad326890a4838eeb891cf89"
+        },
+        {
+          "path": "10-menu-final.png",
+          "bytes": 13025,
+          "sha256": "6072ac95929ca1ce3f2f8ee9f30bd7026f97da9f088d3ba6a3cf54573e80d608"
+        },
+        {
+          "path": "gl-runtime-report.json",
+          "bytes": 10966,
+          "sha256": "0cafb11eca7838c408a4f75cca61444097624a17a4b710e5400443e08bf1e3ab"
+        }
+      ]
+    }
+  ]
+}

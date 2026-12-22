@@ -1,0 +1,46 @@
+date: 2026-12-22T11:40:54Z
+run_id: phase3b4a55-20261222T114054Z
+
+## git
+HEAD: b7e21204e3d6901b349fd11a35402ae1c603f631
+tree: 52ca841231448dcd258bc54d5c9373a3e527ead9
+branch: phase3b4a55-rendering
+ref HEAD: b7e21204e3d6901b349fd11a35402ae1c603f631
+remote main: b7e21204e3d6901b349fd11a35402ae1c603f631	refs/heads/main
+ancestry impl->b7e2120: yes
+
+## toolchain
+host: macOS 26.3.1 arm64
+java: openjdk version "24" 2025-03-18 OpenJDK Runtime Environment (build 24+36-3646) 
+gradle wrapper: distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.1-bin.zip
+kotlin: kotlinVersion=2.3.21
+gdx: gdxVersion=1.14.2
+
+## graphics
+Graphics/Displays:
+
+    Apple M1 Pro:
+
+      Chipset Model: Apple M1 Pro
+      Type: GPU
+      Bus: Built-In
+      Total Number of Cores: 14
+      Vendor: Apple (0x106b)
+      Metal Support: Metal 4
+      Displays:
+        EI272UR:
+          Resolution: 2560 x 1440 (QHD/WQHD - Wide Quad High Definition)
+          UI Looks like: 2560 x 1440 @ 60.00Hz
+          Main Display: Yes
+          Mirror: Off
+          Online: Yes
+          Rotation: Supported
+        Color LCD:
+          Display Type: Built-in Liquid Retina XDR Display
+
+## protected hashes
+2e554be18ba276c9e8c73bb1ef7b6f026dcbde90ebd0ee328b135d535952fa79  impl/docs/architecture/detekt.yml
+2a2e1046f7b0d26ce8a358a0db713ccc754dc6961ea2fd28a1fd3dfd5447da95  impl/assets/sprites/terrain_atlas.png
+034c77f1f05ec89421e4a63f0e3a4ca1ecf852cc6d2bf611f126f275728e017d  impl/assets/fonts/PressStart2P-Regular.ttf
+1360b625db4503d6ce6d919624c902ebb5623de665c27c8aeeab108d8c326327  impl/rendering/src/main/kotlin/com/dungeonMaster/MenuScreen.kt
+cd9cfdd5cbe8f0237192305eab1ab046ce913fcfa267a4872b83d5838181308b  impl/rendering/src/main/kotlin/com/dungeonMaster/generation/TileResolver.kt

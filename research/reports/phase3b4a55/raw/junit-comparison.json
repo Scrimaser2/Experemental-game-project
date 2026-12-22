@@ -1,0 +1,71 @@
+{
+  "baseline": {
+    "core/researchTest": {
+      "failures": 0,
+      "suites": 12,
+      "tests": 123
+    },
+    "core/test": {
+      "failures": 0,
+      "suites": 46,
+      "tests": 288
+    },
+    "lwjgl3/test": {
+      "failures": 0,
+      "suites": 8,
+      "tests": 30
+    },
+    "rendering/test": {
+      "failures": 0,
+      "suites": 6,
+      "tests": 29
+    },
+    "total": {
+      "failures": 0,
+      "suites": 72,
+      "tests": 470
+    }
+  },
+  "candidate": {
+    "core/researchTest": {
+      "failures": 0,
+      "suites": 12,
+      "tests": 123
+    },
+    "core/test": {
+      "failures": 0,
+      "suites": 46,
+      "tests": 288
+    },
+    "lwjgl3/test": {
+      "failures": 0,
+      "suites": 8,
+      "tests": 30
+    },
+    "rendering/test": {
+      "failures": 0,
+      "suites": 9,
+      "tests": 38
+    },
+    "total": {
+      "failures": 0,
+      "suites": 75,
+      "tests": 479
+    }
+  },
+  "missing": [],
+  "added": [
+    "rendering/test\tcom.dungeonMaster.generation.RenderQualificationTest\tnative CPU render corpus matches the immutable qualification plan()",
+    "rendering/test\tcom.dungeonMaster.generation.RenderQualificationTest\tpixel comparator rejects mutations, missing captures and stale receipts()",
+    "rendering/test\tcom.dungeonMaster.generation.RenderQualificationTest\tsmall fixtures are deterministic and renderer leaves domain state untouched()",
+    "rendering/test\tcom.dungeonMaster.generation.TileResolverLandnessTest\tbilinear sampling is exact on an affine field()",
+    "rendering/test\tcom.dungeonMaster.generation.TileResolverLandnessTest\tcell centers reproduce the field and coordinates clamp to the border()",
+    "rendering/test\tcom.dungeonMaster.generation.TileResolverLandnessTest\tmidpoints between neighbors average the two cells()",
+    "rendering/test\tcom.dungeonMaster.generation.TileResolverLandnessTest\tsampling stays within the field value range()",
+    "rendering/test\tcom.dungeonMaster.generation.TileResolverOwnershipTest\tpainting failure disposes the allocated map exactly once and keeps the borrowed atlas valid()",
+    "rendering/test\tcom.dungeonMaster.generation.TileResolverOwnershipTest\tsuccessful resolve transfers a caller-owned map and leaves the atlas intact()"
+  ],
+  "unexpectedAdded": [],
+  "failedOrSkipped": [],
+  "ok": true
+}

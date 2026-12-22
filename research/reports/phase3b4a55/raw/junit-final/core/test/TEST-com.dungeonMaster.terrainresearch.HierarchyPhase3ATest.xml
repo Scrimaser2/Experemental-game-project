@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.HierarchyPhase3ATest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-22T13:10:23.812Z" hostname="MacBook-Pro.local" time="1.972">
+  <properties/>
+  <testcase name="flatTerrainIsConditionedExplicitlyAndImpossibleRoutesFail()" classname="com.dungeonMaster.terrainresearch.HierarchyPhase3ATest" time="0.047"/>
+  <testcase name="neighboringRegionCoordinatesShareTheSameCellBoundary()" classname="com.dungeonMaster.terrainresearch.HierarchyPhase3ATest" time="0.007"/>
+  <testcase name="resolutionVariantsPreserveParentSampleSeparatelyFromDetail()" classname="com.dungeonMaster.terrainresearch.HierarchyPhase3ATest" time="0.104"/>
+  <testcase name="neighboringRegionContractsRepeatTheSameGlobalRiverPort()" classname="com.dungeonMaster.terrainresearch.HierarchyPhase3ATest" time="1.572"/>
+  <testcase name="parentElevationInterpolationAndDetailAreRepeatable()" classname="com.dungeonMaster.terrainresearch.HierarchyPhase3ATest" time="0.157"/>
+  <testcase name="straightAndDiagonalMandatoryConnectionsRouteAcrossSyntheticRaster()" classname="com.dungeonMaster.terrainresearch.HierarchyPhase3ATest" time="0.007"/>
+  <testcase name="versionedSnapshotsAndRegionContractsDefensivelyFreezeCollections()" classname="com.dungeonMaster.terrainresearch.HierarchyPhase3ATest" time="0.043"/>
+  <testcase name="regionBoundsAndWaterBudgetUsePhysicalUnits()" classname="com.dungeonMaster.terrainresearch.HierarchyPhase3ATest" time="0.002"/>
+  <testcase name="multipleInflowsCanJoinOneMandatoryOutletWithoutCycles()" classname="com.dungeonMaster.terrainresearch.HierarchyPhase3ATest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

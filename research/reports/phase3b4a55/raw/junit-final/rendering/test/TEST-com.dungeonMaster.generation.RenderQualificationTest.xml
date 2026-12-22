@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.generation.RenderQualificationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-22T13:22:44.647Z" hostname="MacBook-Pro.local" time="183.573">
+  <properties/>
+  <testcase name="small fixtures are deterministic and renderer leaves domain state untouched()" classname="com.dungeonMaster.generation.RenderQualificationTest" time="14.465"/>
+  <testcase name="pixel comparator rejects mutations, missing captures and stale receipts()" classname="com.dungeonMaster.generation.RenderQualificationTest" time="0.477"/>
+  <testcase name="native CPU render corpus matches the immutable qualification plan()" classname="com.dungeonMaster.generation.RenderQualificationTest" time="168.397"/>
+  <system-out><![CDATA[RENDER_QUALIFICATION_VERIFIED cases=19
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

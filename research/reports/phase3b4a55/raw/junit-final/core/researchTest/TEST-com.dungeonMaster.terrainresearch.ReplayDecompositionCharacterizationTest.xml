@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.ReplayDecompositionCharacterizationTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-22T13:29:26.270Z" hostname="MacBook-Pro.local" time="0.262">
+  <properties/>
+  <testcase name="options preserve corpus order and ignore malformed filters()" classname="com.dungeonMaster.terrainresearch.ReplayDecompositionCharacterizationTest" time="0.019"/>
+  <testcase name="missing transfer branch emits only the documented diagnostic rows()" classname="com.dungeonMaster.terrainresearch.ReplayDecompositionCharacterizationTest" time="0.041"/>
+  <testcase name="graph path queries follow authoritative edges()" classname="com.dungeonMaster.terrainresearch.ReplayDecompositionCharacterizationTest" time="0.007"/>
+  <testcase name="options reject a non-directory output path()" classname="com.dungeonMaster.terrainresearch.ReplayDecompositionCharacterizationTest" time="0.017"/>
+  <testcase name="canonical manifest changes when a replay collaborator changes()" classname="com.dungeonMaster.terrainresearch.ReplayDecompositionCharacterizationTest" time="0.006"/>
+  <testcase name="csv quoting preserves delimiters quotes and empty tokens()" classname="com.dungeonMaster.terrainresearch.ReplayDecompositionCharacterizationTest" time="0.005"/>
+  <testcase name="csv sink writes header rows and gzip suffix()" classname="com.dungeonMaster.terrainresearch.ReplayDecompositionCharacterizationTest" time="0.019"/>
+  <testcase name="canonical manifest digest is order independent and matches the python framing()" classname="com.dungeonMaster.terrainresearch.ReplayDecompositionCharacterizationTest" time="0.005"/>
+  <testcase name="terrain threshold stitching requires measured masks()" classname="com.dungeonMaster.terrainresearch.ReplayDecompositionCharacterizationTest" time="0.004"/>
+  <testcase name="shoreline stitcher extracts the canonical mask perimeter()" classname="com.dungeonMaster.terrainresearch.ReplayDecompositionCharacterizationTest" time="0.003"/>
+  <testcase name="legacy fingerprint ignores replay collaborators but tracks its fixed paths()" classname="com.dungeonMaster.terrainresearch.ReplayDecompositionCharacterizationTest" time="0.029"/>
+  <testcase name="whole state hash is stable for the canonical fixture()" classname="com.dungeonMaster.terrainresearch.ReplayDecompositionCharacterizationTest" time="0.022"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.terrainresearch.RegionalLakeShorelineQualificationEvidenceTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-22T13:12:46.891Z" hostname="MacBook-Pro.local" time="0.037">
+  <properties/>
+  <testcase name="independent terrain flood is measured separately from selected shoreline geometry()" classname="com.dungeonMaster.terrainresearch.RegionalLakeShorelineQualificationEvidenceTest" time="0.028"/>
+  <testcase name="ordered qualification preserves first failure across surface shape area and audit checks()" classname="com.dungeonMaster.terrainresearch.RegionalLakeShorelineQualificationEvidenceTest" time="0.004"/>
+  <testcase name="authoritative geometry bound accepts equality and rejects only a discrepancy beyond it()" classname="com.dungeonMaster.terrainresearch.RegionalLakeShorelineQualificationEvidenceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
