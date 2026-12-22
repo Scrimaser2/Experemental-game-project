@@ -32,41 +32,50 @@ class MenuScreen(private val game: Main) : ScreenAdapter() {
 
     override fun show() {
         stage = Stage(ScreenViewport())
-        startButtonHitArea.addListener(object : InputListener() {
-            override fun touchDown(event: InputEvent, x: Float, y: Float, pointer: Int, button: Int): Boolean {
-                return button == Input.Buttons.LEFT
-            }
-
-            override fun touchUp(event: InputEvent, x: Float, y: Float, pointer: Int, button: Int) {
-                startGameRequested = true
-            }
-        })
+        startButtonHitArea.addListener(createStartButtonListener())
         stage.addActor(startButtonHitArea)
-        val keyboardInput = object : InputAdapter() {
-            override fun keyDown(keycode: Int): Boolean {
-                if (keycode == Input.Keys.ENTER || keycode == Input.Keys.SPACE) {
-                    startGameRequested = true
-                    return true
-                }
-                if (seedDialogVisible && keycode == Input.Keys.BACKSPACE) {
-                    if (seedInput.isNotEmpty()) seedInput = seedInput.dropLast(1)
-                    return true
-                }
-                if (seedDialogVisible && keycode == Input.Keys.ESCAPE) {
-                    seedDialogVisible = false
-                    return true
-                }
-                return false
-            }
-
-            override fun keyTyped(character: Char): Boolean {
-                if (!seedDialogVisible) return false
-                if (character in '0'..'9' && seedInput.length < 18) seedInput += character
-                return true
-            }
-        }
-        Gdx.input.inputProcessor = InputMultiplexer(stage, keyboardInput)
+        Gdx.input.inputProcessor = InputMultiplexer(stage, createKeyboardProcessor())
         resize(Gdx.graphics.width, Gdx.graphics.height)
+    }
+
+    /** Mouse activation of the new-game hit area; only the left button is accepted. */
+    private fun createStartButtonListener(): InputListener = object : InputListener() {
+        override fun touchDown(event: InputEvent, x: Float, y: Float, pointer: Int, button: Int): Boolean {
+            return button == Input.Buttons.LEFT
+        }
+
+        override fun touchUp(event: InputEvent, x: Float, y: Float, pointer: Int, button: Int) {
+            startGameRequested = true
+        }
+    }
+
+    /** Keyboard activation and seed-dialog editing, dispatched after the stage. */
+    private fun createKeyboardProcessor(): InputAdapter = object : InputAdapter() {
+        override fun keyDown(keycode: Int): Boolean = handleMenuKeyDown(keycode)
+
+        override fun keyTyped(character: Char): Boolean = handleMenuKeyTyped(character)
+    }
+
+    private fun handleMenuKeyDown(keycode: Int): Boolean {
+        if (keycode == Input.Keys.ENTER || keycode == Input.Keys.SPACE) {
+            startGameRequested = true
+            return true
+        }
+        if (seedDialogVisible && keycode == Input.Keys.BACKSPACE) {
+            if (seedInput.isNotEmpty()) seedInput = seedInput.dropLast(1)
+            return true
+        }
+        if (seedDialogVisible && keycode == Input.Keys.ESCAPE) {
+            seedDialogVisible = false
+            return true
+        }
+        return false
+    }
+
+    private fun handleMenuKeyTyped(character: Char): Boolean {
+        if (!seedDialogVisible) return false
+        if (character in '0'..'9' && seedInput.length < 18) seedInput += character
+        return true
     }
 
     override fun render(delta: Float) {
