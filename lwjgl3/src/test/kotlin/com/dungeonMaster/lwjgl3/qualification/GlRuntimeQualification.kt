@@ -124,12 +124,13 @@ object GlRuntimeQualification {
                     check(menuField("seedDialogVisible") == false, "Escape closes the dialog")
                 }
                 11 -> dispatchKeyDown(Input.Keys.ENTER)
-                12 -> {
-                    typeSeed("24301")
+                12 -> typeSeed("24301")
+                13 -> {
                     capture("03-seed-dialog-typed")
                     check(menuField("seedInput") == "24301", "typed seed must be retained after reopening")
+                    check(captures.last().pngSha256 != captures.first { it.id == "02-seed-dialog" }.pngSha256, "typed dialog must differ from the empty dialog")
+                    dispatchKeyDown(Input.Keys.ENTER)
                 }
-                13 -> dispatchKeyDown(Input.Keys.ENTER)
                 16 -> {
                     check(screenName() == "WorldMapScreen", "ENTER must start the world once")
                     val worldScreen = game.screen as WorldMapScreen
@@ -194,6 +195,7 @@ object GlRuntimeQualification {
                 }
                 35 -> {
                     check(screenName() == "WorldMapScreen", "empty seed ENTER must still start the world")
+                    randomSeedHigh = System.currentTimeMillis()
                     val seed = (game.screen as WorldMapScreen).privateField("seed") as Long
                     check(seed in randomSeedLow..randomSeedHigh, "time fallback seed $seed must be inside [$randomSeedLow,$randomSeedHigh]")
                     secondWorldTextureHandle = assets().worldMap.textureObjectHandle
