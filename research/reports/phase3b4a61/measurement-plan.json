@@ -1,0 +1,104 @@
+{
+  "schema": "rpg-measurement-plan/1",
+  "plan_id": "phase3b4a61-L-local-baseline-v1",
+  "campaign": "L",
+  "purpose": "Local 6.1 baseline of the current code on the owner macOS host; not a historical C-only gate and not comparable with the Linux VPS campaign.",
+  "created_utc": "2026-12-23T13:40:00Z",
+  "owner_decision_context": "Phase 3B.4a.6.1 audit; H line limited to local analysis of existing artifacts (no VPS host/approvals available in this session).",
+  "source": {
+    "repository": "/Users/redcollar/Desktop/rpg",
+    "worktree": "/Users/redcollar/Desktop/rpg_dev/phase3b4a61-work/impl",
+    "branch": "phase3b4a61-performance-baseline",
+    "revision": "00271df00ace3074c6c4ee8021ebed44d3897aeb",
+    "tree": "a6f08b4ad40d72330cbc3f27e53b9f330e56981f",
+    "production_diff_vs_start": "none",
+    "harness_sha256_v2": "bcd330f2ef1924b3aea8a509640165a9bef5d6d977cca1830d05a215fb5d472b",
+    "harness_identity_scope": "v2:core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bBenchmarkEvidence.kt;core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bBenchmarkSupport.kt;core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bHarnessIdentity.kt;core/src/research/kotlin/com/dungeonMaster/terrainresearch/Phase3A4bRuntimeBenchmark.kt;core/src/research/kotlin/com/dungeonMaster/terrainresearch/ResearchArtifactExport.kt"
+  },
+  "host": {
+    "id": "owner-macbook-m1pro",
+    "os": "macOS 26.3.1 (25D771280a)",
+    "cpu": "Apple M1 Pro",
+    "physical_cores": 8,
+    "logical_cores": 8,
+    "memory_bytes": 17179869184,
+    "arch": "arm64",
+    "affinity_pinning": "unavailable on macOS (no taskset); no CPU pinning applied",
+    "jvm_translation": "benchmark JVM is native arm64 Corretto 23; the Gradle daemon is x86_64 Java 21 under Rosetta and is not part of the measured JVM",
+    "known_contention": "recorded per fork; third-party workloads are not stopped"
+  },
+  "jvm": {
+    "distribution": "Amazon Corretto",
+    "version": "23.0.2",
+    "arch": "aarch64",
+    "home": "/Users/redcollar/Library/Java/JavaVirtualMachines/corretto-23.0.2-1/Contents/Home",
+    "options": ["-Xms512m", "-Xmx2g", "-XX:+UseG1GC", "-XX:ActiveProcessorCount=6"],
+    "gc": "G1",
+    "max_heap_bytes": 2147483648
+  },
+  "workload": {
+    "entrypoint": "com.dungeonMaster.terrainresearch.Phase3A4bRuntimeBenchmark",
+    "classpath_source": ":core research runtimeClasspath from the measured worktree",
+    "working_directory": "/Users/redcollar/Desktop/rpg_dev/phase3b4a61-work/impl",
+    "output_root": "/Users/redcollar/Desktop/rpg_dev/phase3b4a61-work/runs/L-20261223",
+    "region_size_m": 16000.0,
+    "cell_size_m": 250,
+    "world_cells": 175,
+    "cases": [
+      {"scenario": "adaptive-routing", "seed": 285101, "region": [12, 16], "priority": "P0"},
+      {"scenario": "lake-bearing-scoped-balance", "seed": 24301, "region": [9, 14], "region_source": "resolved at runtime by selectCases from lake 46 ownership; historical C evidence observed 9,14", "priority": "P0"},
+      {"scenario": "known-unsatisfied", "seed": 229668, "region": [13, 18], "expected_status": "UNSATISFIED_CONSTRAINTS", "priority": "P0"}
+    ],
+    "modes": ["uncached", "shared-contracts"],
+    "warmups_per_case_mode": 10,
+    "measured_samples_per_case_mode": 10,
+    "stabilization_millis_per_case_mode": 2000,
+    "provider_observation": false,
+    "isolated": false,
+    "research_export": {"mode": "FULL", "budget_bytes": 67108864, "truncation_allowed": false},
+    "forks": 3,
+    "fork_order": ["fork1", "fork2", "fork3"],
+    "concurrency": "one benchmark JVM at a time",
+    "sample_count_argument": 10
+  },
+  "expected_keys": {
+    "sample_identity_template": ["campaign", "scenario", "mode", "seed", "size", "fork", "iteration"],
+    "campaign": ["L"],
+    "size": ["region=16000m;cell=250m;world=175"],
+    "scenario_mode_seed": [
+      ["adaptive-routing", "uncached", 285101],
+      ["adaptive-routing", "shared-contracts", 285101],
+      ["lake-bearing-scoped-balance", "uncached", 24301],
+      ["lake-bearing-scoped-balance", "shared-contracts", 24301],
+      ["known-unsatisfied", "uncached", 229668],
+      ["known-unsatisfied", "shared-contracts", 229668]
+    ],
+    "fork": ["fork1", "fork2", "fork3"],
+    "iteration": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "metrics": ["wall_nanos", "thread_cpu_nanos", "allocated_bytes"],
+    "recorded_metrics": ["wall_nanos", "thread_cpu_nanos", "process_cpu_nanos", "allocated_bytes", "heap_used_bytes", "gc_count", "gc_time_ms", "jit_compilation_ms_delta", "rss_bytes"],
+    "expected_sample_identities": 180,
+    "expected_gate_metric_values": 540,
+    "expected_warmup_protocol_rows": 360,
+    "expansion": "6 scenario-mode-seed pairs x 3 forks x 10 measured iterations = 180 sample identities; each has 3 gate metrics"
+  },
+  "acceptance": {
+    "repeatability_signal": 0.05,
+    "repeatability_formula": "for each (case, mode, metric): relative_spread = max(process_median) / min(process_median) - 1; PASS iff relative_spread <= 0.05",
+    "process_median": "median over the 10 measured samples of one fork JVM",
+    "source_of_formula": "benchmarks/scripts/benchmark_protocol.py: repeatability_gate",
+    "minimum_forks": 3,
+    "no_sample_rejection_by_result": true
+  },
+  "environment_admission": {
+    "declared_before_measurement": true,
+    "criteria": [
+      "one benchmark JVM at a time",
+      ">= 15 GiB free disk on the output filesystem",
+      "no other benchmark, profiler or test suite started by this task concurrently",
+      "1-minute load average recorded before and after each fork; contention is reported, not silently discarded",
+      "thermal throttling not observable on this host: UNAVAILABLE"
+    ],
+    "note": "The host was already busy before this task (load average 22.8 on 8 cores, swap 9974M used at 13:33Z). Third-party workloads belong to the owner and are not stopped; their effect is measured through the repeatability gate."
+  }
+}
