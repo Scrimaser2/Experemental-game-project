@@ -1,0 +1,5 @@
+ERROR: reference tree missing or not a directory: /var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/tmp9b0wcwxq/missing
+W1 admission=NOT_APPLICABLE source_admission=SOURCE_ADMISSION_NOT_APPLICABLE exit=0
+W2 one repeat deleted units=4 observed={'reference': 3, 'candidate': 3} full=NOT_QUALIFIED exit=1
+W3 tampered-receipt=REJECTED (ScopeError: receipt field 'expected_execution_units' is not reproducible from the actual trees)
+W4 stale-out-after-invalid=None

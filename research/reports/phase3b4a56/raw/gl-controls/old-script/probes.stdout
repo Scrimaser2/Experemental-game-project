@@ -1,0 +1,8 @@
+{"id": "G00-direct", "equal": true, "comparedCount": 9, "excluded": ["09-world-time-seed"], "problems": []}
+{"id": "G01-both-empty", "equal": true, "comparedCount": 0, "excluded": [], "problems": []}
+{"id": "G02-both-missing-first", "equal": true, "comparedCount": 8, "excluded": ["09-world-time-seed"], "problems": []}
+{"id": "G03-both-first-nondeterministic", "equal": true, "comparedCount": 8, "excluded": ["01-menu-initial", "09-world-time-seed"], "problems": []}
+{"id": "G04-candidate-reversed", "equal": true, "comparedCount": 9, "excluded": ["09-world-time-seed"], "problems": []}
+{"id": "G05-duplicate-first-id", "equal": true, "comparedCount": 9, "excluded": ["09-world-time-seed"], "problems": []}
+{"id": "G06-candidate-first-png-zero", "equal": false, "comparedCount": 9, "excluded": ["09-world-time-seed"], "problems": ["01-menu-initial: framebuffer PNG differs be13d0759b13c5f2e827333a0f2853b92834356168f41df25af26ff30885468e vs 0000000000000000000000000000000000000000000000000000000000000000"]}
+{"id": "G07-candidate-gl-error", "equal": false, "comparedCount": 9, "excluded": ["09-world-time-seed"], "problems": ["candidate: GL errors ['frame=5 error=0x500']"]}

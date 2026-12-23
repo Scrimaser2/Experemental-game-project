@@ -1,0 +1,6 @@
+?? benchmarks/scripts/__pycache__/
+?? benchmarks/tests/__pycache__/
+?? tools/rendering/__pycache__/
+?? tools/rendering/tests/__pycache__/
+?? tools/research/__pycache__/
+?? tools/research/tests/__pycache__/

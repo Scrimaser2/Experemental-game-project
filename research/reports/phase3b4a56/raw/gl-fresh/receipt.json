@@ -1,0 +1,118 @@
+{
+  "comparison": {
+    "compared": [
+      "01-menu-initial",
+      "02-seed-dialog",
+      "03-seed-dialog-typed",
+      "04-world-first",
+      "05-world-panned",
+      "06-world-resized",
+      "07-menu-returned",
+      "08-menu-dialog-after-return",
+      "10-menu-final"
+    ],
+    "equal": true,
+    "excluded": [
+      "09-world-time-seed"
+    ],
+    "problems": []
+  },
+  "exitCode": 0,
+  "images": {
+    "verified": [
+      "01-menu-initial",
+      "02-seed-dialog",
+      "03-seed-dialog-typed",
+      "04-world-first",
+      "05-world-panned",
+      "06-world-resized",
+      "07-menu-returned",
+      "08-menu-dialog-after-return",
+      "09-world-time-seed",
+      "10-menu-final"
+    ]
+  },
+  "inputs": {
+    "candidate": {
+      "sha256": "25b49f3bc32b45531b45981202eef58c4501318df4c3555fd17201c6f98b29b5",
+      "size": 10966
+    },
+    "reference": {
+      "sha256": "cc161a7ed293df6f3a5ec55ad4d7ff4ec710c29913c5adfd8b255c4ce4bac63c",
+      "size": 10966
+    }
+  },
+  "mode": "full",
+  "pixels": {
+    "compared": [
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "01-menu-initial"
+      },
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "02-seed-dialog"
+      },
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "03-seed-dialog-typed"
+      },
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "04-world-first"
+      },
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "05-world-panned"
+      },
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "06-world-resized"
+      },
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "07-menu-returned"
+      },
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "08-menu-dialog-after-return"
+      },
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "10-menu-final"
+      }
+    ],
+    "equal": true,
+    "problems": []
+  },
+  "plan": {
+    "id": "phase3b4a55-gl-runtime-qualification-v1",
+    "sha256": "4e112f74fda2e4db770bd468d7042a6a099486c33c070b083eddde0bad883a6b"
+  },
+  "results": {
+    "IMAGE_BYTES_VERIFIED": "PASS",
+    "LIFECYCLE_VERIFIED": "PASS",
+    "PIXELS_EQUIVALENT": "PASS",
+    "REPORT_VALID": "PASS"
+  },
+  "revisions": {
+    "candidate": "656605eee1a26a0291c446c86502ca2a6b1488c3",
+    "reference": "a6c99d69a6514282d20eb84121b55a55864dba1c"
+  },
+  "schema": "gl-qualification-receipt/1",
+  "status": "PASS",
+  "tool": {
+    "name": "verify_gl_qualification",
+    "sha256": "5c932565ecfc3e2a0e93c5f9d5de2b020a3c70454370ea895c2855c86c4ed8b7",
+    "version": "1"
+  }
+}

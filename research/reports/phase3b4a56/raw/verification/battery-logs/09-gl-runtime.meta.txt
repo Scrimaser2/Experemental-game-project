@@ -1,0 +1,14 @@
+argv: ./gradlew :lwjgl3:glRuntimeQualification -PglQualificationOutput=/Users/redcollar/Desktop/rpg_dev/phase3b4a56-work/raw/verification/09-gl-runtime.output --rerun-tasks --no-build-cache --console plain
+cwd: /Users/redcollar/Desktop/rpg_dev/phase3b4a56-candidate
+revision: 656605eee1a26a0291c446c86502ca2a6b1488c3
+tree: a642889b6e466ca53215854dffab7fb9ecc7cce9
+start: 2026-12-23T09:49:06Z
+exit: 1
+end: 2026-12-23T09:58:12Z
+git-status-after:
+?? benchmarks/scripts/__pycache__/
+?? benchmarks/tests/__pycache__/
+?? tools/rendering/__pycache__/
+?? tools/rendering/tests/__pycache__/
+?? tools/research/__pycache__/
+?? tools/research/tests/__pycache__/

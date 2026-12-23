@@ -1,0 +1,6 @@
+ERROR: reference tree missing or not a directory: /var/folders/v1/fzzp1tnj4xb246044sf08wl00000gn/T/tmpra7qpjy_/missing
+W1 admission=NOT_APPLICABLE source_admission=SOURCE_ADMISSION_PASS exit=0
+W2 one repeat deleted units=4 observed=not-recorded full=FULL_CAMPAIGN_QUALIFIED exit=0
+RECEIPT_VERIFIED status=FULL_CAMPAIGN_QUALIFIED
+W3 tampered-receipt=ACCEPTED
+W4 stale-out-after-invalid=FULL_CAMPAIGN_QUALIFIED

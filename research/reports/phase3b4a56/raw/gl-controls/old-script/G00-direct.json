@@ -1,0 +1,9 @@
+{
+  "id": "G00-direct",
+  "equal": true,
+  "comparedCount": 9,
+  "excluded": [
+    "09-world-time-seed"
+  ],
+  "problems": []
+}

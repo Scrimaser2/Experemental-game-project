@@ -1,0 +1,32 @@
+test_cap_and_backspace_run_are_required (test_verify_gl_qualification.GlQualificationTest.test_cap_and_backspace_run_are_required) ... ok
+test_capture_event_mismatch_is_invalid (test_verify_gl_qualification.GlQualificationTest.test_capture_event_mismatch_is_invalid) ... ok
+test_consistent_hash_change_is_a_difference_not_invalid (test_verify_gl_qualification.GlQualificationTest.test_consistent_hash_change_is_a_difference_not_invalid) ... ok
+test_dispose_with_live_handle_is_invalid (test_verify_gl_qualification.GlQualificationTest.test_dispose_with_live_handle_is_invalid) ... ok
+test_duplicate_json_key_is_rejected (test_verify_gl_qualification.GlQualificationTest.test_duplicate_json_key_is_rejected) ... ok
+test_error_after_pass_rewrites_the_receipt (test_verify_gl_qualification.GlQualificationTest.test_error_after_pass_rewrites_the_receipt) ... ok
+test_extra_capture_on_either_side_is_invalid (test_verify_gl_qualification.GlQualificationTest.test_extra_capture_on_either_side_is_invalid) ... ok
+test_failed_flag_must_be_a_real_boolean (test_verify_gl_qualification.GlQualificationTest.test_failed_flag_must_be_a_real_boolean) ... ok
+test_full_mode_rejects_a_corrupted_png (test_verify_gl_qualification.GlQualificationTest.test_full_mode_rejects_a_corrupted_png) ... ok
+test_full_mode_rejects_a_missing_png (test_verify_gl_qualification.GlQualificationTest.test_full_mode_rejects_a_missing_png) ... ok
+test_full_mode_reports_first_differing_pixel (test_verify_gl_qualification.GlQualificationTest.test_full_mode_reports_first_differing_pixel) ... ok
+test_full_mode_verifies_images_and_pixels (test_verify_gl_qualification.GlQualificationTest.test_full_mode_verifies_images_and_pixels) ... ok
+test_g01_empty_captures_on_both_sides_is_invalid (test_verify_gl_qualification.GlQualificationTest.test_g01_empty_captures_on_both_sides_is_invalid) ... ok
+test_g02_missing_first_frame_on_both_sides_is_invalid (test_verify_gl_qualification.GlQualificationTest.test_g02_missing_first_frame_on_both_sides_is_invalid) ... ok
+test_g03_first_frame_declared_nondeterministic_is_invalid (test_verify_gl_qualification.GlQualificationTest.test_g03_first_frame_declared_nondeterministic_is_invalid) ... ok
+test_g04_reversed_candidate_order_is_invalid (test_verify_gl_qualification.GlQualificationTest.test_g04_reversed_candidate_order_is_invalid) ... ok
+test_g05_duplicate_id_is_invalid (test_verify_gl_qualification.GlQualificationTest.test_g05_duplicate_id_is_invalid) ... ok
+test_g07_gl_errors_forbid_qualification (test_verify_gl_qualification.GlQualificationTest.test_g07_gl_errors_forbid_qualification) ... ok
+test_missing_dispose_is_invalid (test_verify_gl_qualification.GlQualificationTest.test_missing_dispose_is_invalid) ... ok
+test_null_and_unknown_and_extra_fields_are_rejected (test_verify_gl_qualification.GlQualificationTest.test_null_and_unknown_and_extra_fields_are_rejected) ... ok
+test_real_pair_is_valid_and_equal (test_verify_gl_qualification.GlQualificationTest.test_real_pair_is_valid_and_equal) ... ok
+test_receipt_is_bound_and_verified (test_verify_gl_qualification.GlQualificationTest.test_receipt_is_bound_and_verified) ... ok
+test_renderer_change_between_sides_is_invalid (test_verify_gl_qualification.GlQualificationTest.test_renderer_change_between_sides_is_invalid) ... ok
+test_skipped_09_is_invalid (test_verify_gl_qualification.GlQualificationTest.test_skipped_09_is_invalid) ... ok
+test_stale_receipt_is_rejected (test_verify_gl_qualification.GlQualificationTest.test_stale_receipt_is_rejected) ... ok
+test_unknown_capture_id_is_invalid (test_verify_gl_qualification.GlQualificationTest.test_unknown_capture_id_is_invalid) ... ok
+test_wrong_seed_submission_is_invalid (test_verify_gl_qualification.GlQualificationTest.test_wrong_seed_submission_is_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 217.457s
+
+OK

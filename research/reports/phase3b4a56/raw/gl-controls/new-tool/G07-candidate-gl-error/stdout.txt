@@ -1,0 +1,15 @@
+{
+  "exitCode": 2,
+  "mode": "report",
+  "problems": [
+    "candidate.glErrors: a run with GL errors cannot be qualified: ['frame=5 error=0x500']"
+  ],
+  "results": {
+    "IMAGE_BYTES_VERIFIED": "NOT_RUN",
+    "LIFECYCLE_VERIFIED": "NOT_RUN",
+    "PIXELS_EQUIVALENT": "NOT_RUN",
+    "REPORT_VALID": "INVALID"
+  },
+  "schema": "gl-qualification-result/1",
+  "status": "INVALID"
+}

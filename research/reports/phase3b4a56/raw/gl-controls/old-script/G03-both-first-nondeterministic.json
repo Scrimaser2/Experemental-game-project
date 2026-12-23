@@ -1,0 +1,10 @@
+{
+  "id": "G03-both-first-nondeterministic",
+  "equal": true,
+  "comparedCount": 8,
+  "excluded": [
+    "01-menu-initial",
+    "09-world-time-seed"
+  ],
+  "problems": []
+}

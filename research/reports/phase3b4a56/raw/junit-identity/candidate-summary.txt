@@ -1,0 +1,27 @@
+{
+  "core/test": {
+    "tests": 288,
+    "suites": 46,
+    "failures": 0
+  },
+  "core/researchTest": {
+    "tests": 123,
+    "suites": 12,
+    "failures": 0
+  },
+  "rendering/test": {
+    "tests": 39,
+    "suites": 10,
+    "failures": 0
+  },
+  "lwjgl3/test": {
+    "tests": 30,
+    "suites": 8,
+    "failures": 0
+  },
+  "total": {
+    "tests": 480,
+    "suites": 76,
+    "failures": 0
+  }
+}

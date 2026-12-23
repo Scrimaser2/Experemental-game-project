@@ -1,0 +1,22 @@
+# Input delivery verification (recorded 2026-12-23T10:48:11Z)
+
+## 5.5 ZIP
+$ shasum -a 256 ~/Desktop/rpg_dev/rpg-architecture-phase3b4a55-compact.zip
+22642220f6354600f83b9ba9cee994e8f13585adfcee8da721798b29aa3e2543  /Users/redcollar/Desktop/rpg_dev/rpg-architecture-phase3b4a55-compact.zip
+expected: 22642220f6354600f83b9ba9cee994e8f13585adfcee8da721798b29aa3e2543
+
+## Manifest
+$ python3 research/reports/phase3b4a55/verification-scripts/package_evidence.py verify research/reports/phase3b4a55 <zip> --standalone final-report.md acceptance-matrix.md rendering-finding-ledger.csv
+{
+  "verified": true,
+  "archive": "/Users/redcollar/Desktop/rpg_dev/rpg-architecture-phase3b4a55-compact.zip"
+}
+
+manifest.sha256 (tracked): 0112a029d08a261e2838c252cd155e9f883ae49cc1dcc285a929f40cd2048258  manifest.json
+expected manifest SHA-256: 0112a029d08a261e2838c252cd155e9f883ae49cc1dcc285a929f40cd2048258
+payload: 147 files, 810784 bytes (all sizes and hashes match the tracked directory)
+
+## Git correspondence
+$ git ls-remote origin main
+a6c99d69a6514282d20eb84121b55a55864dba1c	refs/heads/main
+start HEAD: a6c99d69a6514282d20eb84121b55a55864dba1c

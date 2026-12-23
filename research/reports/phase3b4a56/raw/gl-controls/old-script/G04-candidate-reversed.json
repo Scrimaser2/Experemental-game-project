@@ -1,0 +1,9 @@
+{
+  "id": "G04-candidate-reversed",
+  "equal": true,
+  "comparedCount": 9,
+  "excluded": [
+    "09-world-time-seed"
+  ],
+  "problems": []
+}

@@ -1,0 +1,15 @@
+{
+  "exitCode": 2,
+  "mode": "report",
+  "problems": [
+    "candidate.captures[0]: out of order 10-menu-final, planned 01-menu-initial"
+  ],
+  "results": {
+    "IMAGE_BYTES_VERIFIED": "NOT_RUN",
+    "LIFECYCLE_VERIFIED": "NOT_RUN",
+    "PIXELS_EQUIVALENT": "NOT_RUN",
+    "REPORT_VALID": "INVALID"
+  },
+  "schema": "gl-qualification-result/1",
+  "status": "INVALID"
+}

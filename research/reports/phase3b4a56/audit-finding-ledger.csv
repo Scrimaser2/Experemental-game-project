@@ -1,0 +1,8 @@
+id,title,severity,status,evidence,remaining
+AUD-55-01,GL report comparator accepts empty or incomplete report pairs,high,FIXED,"tools/rendering/verify_gl_qualification.py + 27 unit controls + raw/gl-controls (G00-G07 before/after)",None
+AUD-55-02,R12 rendering qualification has no addressed pixel witnesses,medium,FIXED,"TilePainterWitnessTest + render-witness-plan.json + pixel-witnesses.md (10 witnesses, 2 mutation proofs)",None
+AUD-55-03,Single architecture matrix for ARCH-001..025 is missing,medium,ADDRESSED,"architecture-qualification-matrix.md (25 unique rows, ARCH-015 restored)","13 rules remain PARTIAL by their original contract; no analyzer was added in 5.6"
+W-01,Campaign scope renames NOT_APPLICABLE admission to SOURCE_ADMISSION_PASS,medium,FIXED,"verify_campaign_scope.py + wrapper-controls.md (before: PASS, after: NOT_APPLICABLE)","historical receipts are readable but not re-signed"
+W-02,units_per_key multiplier hides missing repeats,high,FIXED,"observed_execution_units + test_units_per_key_requires_observed_repeats (before: QUALIFIED, after: NOT_QUALIFIED)",None
+W-03,verify-receipt ignores secondary receipt fields,high,FIXED,"full recomputation + test_verify_receipt_rejects_tampered_secondary_fields",None
+W-04,Stale PASS --out survives an invalid input,medium,FIXED,"INVALID_INPUT receipt on error + test_invalid_input_rewrites_stale_out",None

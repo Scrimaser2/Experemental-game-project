@@ -1,0 +1,11 @@
+{
+  "id": "G07-candidate-gl-error",
+  "equal": false,
+  "comparedCount": 9,
+  "excluded": [
+    "09-world-time-seed"
+  ],
+  "problems": [
+    "candidate: GL errors ['frame=5 error=0x500']"
+  ]
+}

@@ -1,0 +1,8 @@
+revision: 656605eee1a26a0291c446c86502ca2a6b1488c3
+branch: 
+java: openjdk version "24" 2025-03-18
+gradle: Gradle 9.5.1
+kotlin: Kotlin:        2.3.20
+python: Python 3.14.7
+os: macOS 26.3.1 arm64
+local.properties: present

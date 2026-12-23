@@ -1,0 +1,42 @@
+{
+  "comparison": {
+    "compared": [
+      "01-menu-initial",
+      "02-seed-dialog",
+      "03-seed-dialog-typed",
+      "04-world-first",
+      "05-world-panned",
+      "06-world-resized",
+      "07-menu-returned",
+      "08-menu-dialog-after-return",
+      "10-menu-final"
+    ],
+    "equal": true,
+    "excluded": [
+      "09-world-time-seed"
+    ],
+    "problems": []
+  },
+  "exitCode": 0,
+  "images": null,
+  "mode": "report",
+  "pixels": null,
+  "reports": {
+    "candidate": {
+      "sha256": "63df91c8ed4e19ff065407815ec2313be55f241eb1b8afeb8e06118e6e068d2c",
+      "size": 13518
+    },
+    "reference": {
+      "sha256": "6961e2263a4c743dfc929ebfe7c43975f7b0ea400f852956f8af1c7bc8f3e073",
+      "size": 13518
+    }
+  },
+  "results": {
+    "IMAGE_BYTES_VERIFIED": "NOT_RUN",
+    "LIFECYCLE_VERIFIED": "PASS",
+    "PIXELS_EQUIVALENT": "NOT_RUN",
+    "REPORT_VALID": "PASS"
+  },
+  "schema": "gl-qualification-result/1",
+  "status": "PASS"
+}

@@ -1,0 +1,105 @@
+{
+  "comparison": {
+    "compared": [
+      "01-menu-initial",
+      "02-seed-dialog",
+      "03-seed-dialog-typed",
+      "04-world-first",
+      "05-world-panned",
+      "06-world-resized",
+      "07-menu-returned",
+      "08-menu-dialog-after-return",
+      "10-menu-final"
+    ],
+    "equal": true,
+    "excluded": [
+      "09-world-time-seed"
+    ],
+    "problems": []
+  },
+  "exitCode": 0,
+  "images": {
+    "verified": [
+      "01-menu-initial",
+      "02-seed-dialog",
+      "03-seed-dialog-typed",
+      "04-world-first",
+      "05-world-panned",
+      "06-world-resized",
+      "07-menu-returned",
+      "08-menu-dialog-after-return",
+      "09-world-time-seed",
+      "10-menu-final"
+    ]
+  },
+  "mode": "full",
+  "pixels": {
+    "compared": [
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "01-menu-initial"
+      },
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "02-seed-dialog"
+      },
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "03-seed-dialog-typed"
+      },
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "04-world-first"
+      },
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "05-world-panned"
+      },
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "06-world-resized"
+      },
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "07-menu-returned"
+      },
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "08-menu-dialog-after-return"
+      },
+      {
+        "differingPixels": 0,
+        "firstDifference": null,
+        "id": "10-menu-final"
+      }
+    ],
+    "equal": true,
+    "problems": []
+  },
+  "reports": {
+    "candidate": {
+      "sha256": "25b49f3bc32b45531b45981202eef58c4501318df4c3555fd17201c6f98b29b5",
+      "size": 10966
+    },
+    "reference": {
+      "sha256": "cc161a7ed293df6f3a5ec55ad4d7ff4ec710c29913c5adfd8b255c4ce4bac63c",
+      "size": 10966
+    }
+  },
+  "results": {
+    "IMAGE_BYTES_VERIFIED": "PASS",
+    "LIFECYCLE_VERIFIED": "PASS",
+    "PIXELS_EQUIVALENT": "PASS",
+    "REPORT_VALID": "PASS"
+  },
+  "schema": "gl-qualification-result/1",
+  "status": "PASS"
+}

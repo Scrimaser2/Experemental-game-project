@@ -1,0 +1,12 @@
+01-tasks exit=0
+02-check-dry-run exit=0
+03-detekt exit=0
+04-tests exit=0
+05-architecture-tests exit=0
+06-benchmark-tests exit=0
+07-research-tests exit=0
+08-rendering-tool-tests exit=0
+09-gl-runtime exit=1
+10-architecture-check exit=0
+11-root-check exit=0
+BATTERY_DONE

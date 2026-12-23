@@ -1,0 +1,8 @@
+argv: python3 -m unittest discover -s tools/architecture/tests -v
+cwd: /Users/redcollar/Desktop/rpg_dev/phase3b4a56-candidate
+revision: 656605eee1a26a0291c446c86502ca2a6b1488c3
+tree: a642889b6e466ca53215854dffab7fb9ecc7cce9
+start: 2026-12-23T09:44:59Z
+exit: 0
+end: 2026-12-23T09:44:59Z
+git-status-after:

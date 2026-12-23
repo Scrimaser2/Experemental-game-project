@@ -1,0 +1,44 @@
+{
+  "comparison": {
+    "compared": [
+      "01-menu-initial",
+      "02-seed-dialog",
+      "03-seed-dialog-typed",
+      "04-world-first",
+      "05-world-panned",
+      "06-world-resized",
+      "07-menu-returned",
+      "08-menu-dialog-after-return",
+      "10-menu-final"
+    ],
+    "equal": false,
+    "excluded": [
+      "09-world-time-seed"
+    ],
+    "problems": [
+      "01-menu-initial: pngSha256 differs: be13d0759b13c5f2e827333a0f2853b92834356168f41df25af26ff30885468e vs 1111111111111111111111111111111111111111111111111111111111111111"
+    ]
+  },
+  "exitCode": 1,
+  "images": null,
+  "mode": "report",
+  "pixels": null,
+  "reports": {
+    "candidate": {
+      "sha256": "5d3499a616678f00f5d1a1f37e57d2f8e55b8144cac531be46d88736d6cccc2b",
+      "size": 13518
+    },
+    "reference": {
+      "sha256": "6961e2263a4c743dfc929ebfe7c43975f7b0ea400f852956f8af1c7bc8f3e073",
+      "size": 13518
+    }
+  },
+  "results": {
+    "IMAGE_BYTES_VERIFIED": "NOT_RUN",
+    "LIFECYCLE_VERIFIED": "PASS",
+    "PIXELS_EQUIVALENT": "NOT_RUN",
+    "REPORT_VALID": "PASS"
+  },
+  "schema": "gl-qualification-result/1",
+  "status": "DIFFERENT"
+}

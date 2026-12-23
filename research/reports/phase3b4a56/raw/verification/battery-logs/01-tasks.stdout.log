@@ -1,0 +1,803 @@
+
+------------------------------------------------------------
+Tasks runnable from root project 'phase3b4a56-candidate'
+------------------------------------------------------------
+
+Android tasks
+-------------
+android:androidDependencies - Displays the Android dependencies of the project.
+android:signingReport - Displays the signing info for the base and test modules
+android:sourceSets - Prints out all the source sets defined in this project.
+
+Application tasks
+-----------------
+lwjgl3:run - Runs this project as a JVM application
+
+Assets tasks
+------------
+lwjgl3:generateTerrainAtlas - Generates the procedural pixel-art terrain atlas and its metadata.
+
+Build tasks
+-----------
+android:assemble - Assemble main outputs for all the variants.
+core:assemble - Assembles the outputs of this project.
+lwjgl3:assemble - Assembles the outputs of this project.
+rendering:assemble - Assembles the outputs of this project.
+research:assemble - Assembles the outputs of this project.
+android:assembleAndroidTest - Assembles all the Test applications.
+android:assembleUnitTest - Assembles all the unit test applications.
+android:build - Assembles and tests this project.
+core:build - Assembles and tests this project.
+lwjgl3:build - Assembles and tests this project.
+rendering:build - Assembles and tests this project.
+research:build - Assembles and tests this project.
+android:buildDependents - Assembles and tests this project and all projects that depend on it.
+core:buildDependents - Assembles and tests this project and all projects that depend on it.
+lwjgl3:buildDependents - Assembles and tests this project and all projects that depend on it.
+rendering:buildDependents - Assembles and tests this project and all projects that depend on it.
+research:buildDependents - Assembles and tests this project and all projects that depend on it.
+android:buildKotlinToolingMetadata - Build metadata json file containing information about the used Kotlin tooling
+core:buildKotlinToolingMetadata - Build metadata json file containing information about the used Kotlin tooling
+lwjgl3:buildKotlinToolingMetadata - Build metadata json file containing information about the used Kotlin tooling
+rendering:buildKotlinToolingMetadata - Build metadata json file containing information about the used Kotlin tooling
+research:buildKotlinToolingMetadata - Build metadata json file containing information about the used Kotlin tooling
+android:buildNeeded - Assembles and tests this project and all projects it depends on.
+core:buildNeeded - Assembles and tests this project and all projects it depends on.
+lwjgl3:buildNeeded - Assembles and tests this project and all projects it depends on.
+rendering:buildNeeded - Assembles and tests this project and all projects it depends on.
+research:buildNeeded - Assembles and tests this project and all projects it depends on.
+android:bundle - Assemble bundles for all the variants.
+core:classes - Assembles main classes.
+lwjgl3:classes - Assembles main classes.
+rendering:classes - Assembles main classes.
+research:classes - Assembles main classes.
+android:clean - Deletes the build directory.
+core:clean - Deletes the build directory.
+lwjgl3:clean - Deletes the build directory.
+rendering:clean - Deletes the build directory.
+research:clean - Deletes the build directory.
+android:compileDebugAndroidTestSources
+android:compileDebugSources
+android:compileDebugUnitTestSources
+android:compileReleaseSources
+android:compileReleaseUnitTestSources
+core:headlessTestClasses - Assembles headless test classes.
+core:jar - Assembles a jar archive containing the classes of the 'main' feature.
+lwjgl3:jar - Assembles a jar archive containing the classes of the 'main' feature.
+rendering:jar - Assembles a jar archive containing the classes of the 'main' feature.
+research:jar - Assembles a jar archive containing the classes of the 'main' feature.
+lwjgl3:jarLinux
+lwjgl3:jarMac
+lwjgl3:jarWin
+core:kotlinSourcesJar - Assembles a jar archive containing the sources of target 'kotlin'.
+lwjgl3:kotlinSourcesJar - Assembles a jar archive containing the sources of target 'kotlin'.
+rendering:kotlinSourcesJar - Assembles a jar archive containing the sources of target 'kotlin'.
+research:kotlinSourcesJar - Assembles a jar archive containing the sources of target 'kotlin'.
+core:researchClasses - Assembles research classes.
+core:researchTestClasses - Assembles research test classes.
+core:testClasses - Assembles test classes.
+lwjgl3:testClasses - Assembles test classes.
+rendering:testClasses - Assembles test classes.
+research:testClasses - Assembles test classes.
+
+Build Setup tasks
+-----------------
+init - Initializes a new Gradle build.
+updateDaemonJvm - Generates or updates the Gradle Daemon JVM criteria.
+wrapper - Generates Gradle wrapper files.
+
+Construo tasks
+--------------
+lwjgl3:buildMacAppBundleMacM1
+lwjgl3:buildMacAppBundleMacX64
+lwjgl3:createRuntimeImageLinuxX64
+lwjgl3:createRuntimeImageMacM1
+lwjgl3:createRuntimeImageMacX64
+lwjgl3:createRuntimeImageWinX64
+lwjgl3:downloadJdkLinuxX64
+lwjgl3:downloadJdkMacM1
+lwjgl3:downloadJdkMacX64
+lwjgl3:downloadJdkWinX64
+lwjgl3:downloadRoastLinuxX64
+lwjgl3:downloadRoastMacM1
+lwjgl3:downloadRoastMacX64
+lwjgl3:downloadRoastWinX64
+lwjgl3:generatePListMacM1
+lwjgl3:generatePListMacX64
+lwjgl3:packageLinuxX64
+lwjgl3:packageMacM1
+lwjgl3:packageMacX64
+lwjgl3:packageWinX64
+lwjgl3:replaceIconWinX64
+lwjgl3:roastLinuxX64
+lwjgl3:roastMacM1
+lwjgl3:roastMacX64
+lwjgl3:roastWinX64
+lwjgl3:unzipJdkLinuxX64
+lwjgl3:unzipJdkMacM1
+lwjgl3:unzipJdkMacX64
+lwjgl3:unzipJdkWinX64
+lwjgl3:unzipRoastLinuxX64
+lwjgl3:unzipRoastMacM1
+lwjgl3:unzipRoastMacX64
+lwjgl3:unzipRoastWinX64
+
+Distribution tasks
+------------------
+lwjgl3:assembleDist - Assembles the main distributions
+lwjgl3:distTar - Bundles the project as a distribution.
+lwjgl3:distZip - Bundles the project as a distribution.
+lwjgl3:installDist - Installs the project as a distribution as-is.
+
+Documentation tasks
+-------------------
+core:javadoc - Generates Javadoc API documentation for the 'main' feature.
+lwjgl3:javadoc - Generates Javadoc API documentation for the 'main' feature.
+rendering:javadoc - Generates Javadoc API documentation for the 'main' feature.
+research:javadoc - Generates Javadoc API documentation for the 'main' feature.
+
+Help tasks
+----------
+artifactTransforms - Displays the Artifact Transforms that can be executed in root project 'phase3b4a56-candidate'.
+android:artifactTransforms - Displays the Artifact Transforms that can be executed in project ':android'.
+core:artifactTransforms - Displays the Artifact Transforms that can be executed in project ':core'.
+lwjgl3:artifactTransforms - Displays the Artifact Transforms that can be executed in project ':lwjgl3'.
+rendering:artifactTransforms - Displays the Artifact Transforms that can be executed in project ':rendering'.
+research:artifactTransforms - Displays the Artifact Transforms that can be executed in project ':research'.
+buildEnvironment - Displays all buildscript dependencies declared in root project 'phase3b4a56-candidate'.
+android:buildEnvironment - Displays all buildscript dependencies declared in project ':android'.
+core:buildEnvironment - Displays all buildscript dependencies declared in project ':core'.
+lwjgl3:buildEnvironment - Displays all buildscript dependencies declared in project ':lwjgl3'.
+rendering:buildEnvironment - Displays all buildscript dependencies declared in project ':rendering'.
+research:buildEnvironment - Displays all buildscript dependencies declared in project ':research'.
+dependencies - Displays all dependencies declared in root project 'phase3b4a56-candidate'.
+android:dependencies - Displays all dependencies declared in project ':android'.
+core:dependencies - Displays all dependencies declared in project ':core'.
+lwjgl3:dependencies - Displays all dependencies declared in project ':lwjgl3'.
+rendering:dependencies - Displays all dependencies declared in project ':rendering'.
+research:dependencies - Displays all dependencies declared in project ':research'.
+dependencyInsight - Displays the insight into a specific dependency in root project 'phase3b4a56-candidate'.
+android:dependencyInsight - Displays the insight into a specific dependency in project ':android'.
+core:dependencyInsight - Displays the insight into a specific dependency in project ':core'.
+lwjgl3:dependencyInsight - Displays the insight into a specific dependency in project ':lwjgl3'.
+rendering:dependencyInsight - Displays the insight into a specific dependency in project ':rendering'.
+research:dependencyInsight - Displays the insight into a specific dependency in project ':research'.
+help - Displays a help message.
+android:help - Displays a help message.
+core:help - Displays a help message.
+lwjgl3:help - Displays a help message.
+rendering:help - Displays a help message.
+research:help - Displays a help message.
+javaToolchains - Displays the detected java toolchains.
+android:javaToolchains - Displays the detected java toolchains.
+core:javaToolchains - Displays the detected java toolchains.
+lwjgl3:javaToolchains - Displays the detected java toolchains.
+rendering:javaToolchains - Displays the detected java toolchains.
+research:javaToolchains - Displays the detected java toolchains.
+outgoingVariants - Displays the outgoing variants of root project 'phase3b4a56-candidate'.
+android:outgoingVariants - Displays the outgoing variants of project ':android'.
+core:outgoingVariants - Displays the outgoing variants of project ':core'.
+lwjgl3:outgoingVariants - Displays the outgoing variants of project ':lwjgl3'.
+rendering:outgoingVariants - Displays the outgoing variants of project ':rendering'.
+research:outgoingVariants - Displays the outgoing variants of project ':research'.
+projects - Displays the sub-projects of root project 'phase3b4a56-candidate'.
+android:projects - Displays the sub-projects of project ':android'.
+core:projects - Displays the sub-projects of project ':core'.
+lwjgl3:projects - Displays the sub-projects of project ':lwjgl3'.
+rendering:projects - Displays the sub-projects of project ':rendering'.
+research:projects - Displays the sub-projects of project ':research'.
+properties - Displays the properties of root project 'phase3b4a56-candidate'.
+android:properties - Displays the properties of project ':android'.
+core:properties - Displays the properties of project ':core'.
+lwjgl3:properties - Displays the properties of project ':lwjgl3'.
+rendering:properties - Displays the properties of project ':rendering'.
+research:properties - Displays the properties of project ':research'.
+resolvableConfigurations - Displays the configurations that can be resolved in root project 'phase3b4a56-candidate'.
+android:resolvableConfigurations - Displays the configurations that can be resolved in project ':android'.
+core:resolvableConfigurations - Displays the configurations that can be resolved in project ':core'.
+lwjgl3:resolvableConfigurations - Displays the configurations that can be resolved in project ':lwjgl3'.
+rendering:resolvableConfigurations - Displays the configurations that can be resolved in project ':rendering'.
+research:resolvableConfigurations - Displays the configurations that can be resolved in project ':research'.
+tasks - Displays the tasks runnable from root project 'phase3b4a56-candidate' (some of the displayed tasks may belong to subprojects).
+android:tasks - Displays the tasks runnable from project ':android'.
+core:tasks - Displays the tasks runnable from project ':core'.
+lwjgl3:tasks - Displays the tasks runnable from project ':lwjgl3'.
+rendering:tasks - Displays the tasks runnable from project ':rendering'.
+research:tasks - Displays the tasks runnable from project ':research'.
+
+IDE tasks
+---------
+cleanEclipse - Cleans all Eclipse files.
+android:cleanEclipse - Cleans all Eclipse files.
+core:cleanEclipse - Cleans all Eclipse files.
+lwjgl3:cleanEclipse - Cleans all Eclipse files.
+rendering:cleanEclipse - Cleans all Eclipse files.
+research:cleanEclipse - Cleans all Eclipse files.
+cleanIdea - Cleans IDEA project files (IML, IPR)
+android:cleanIdea - Cleans IDEA project files (IML, IPR)
+core:cleanIdea - Cleans IDEA project files (IML, IPR)
+lwjgl3:cleanIdea - Cleans IDEA project files (IML, IPR)
+rendering:cleanIdea - Cleans IDEA project files (IML, IPR)
+research:cleanIdea - Cleans IDEA project files (IML, IPR)
+eclipse - Generates all Eclipse files.
+android:eclipse - Generates all Eclipse files.
+core:eclipse - Generates all Eclipse files.
+lwjgl3:eclipse - Generates all Eclipse files.
+rendering:eclipse - Generates all Eclipse files.
+research:eclipse - Generates all Eclipse files.
+idea - Generates IDEA project files (IML, IPR, IWS)
+android:idea - Generates IDEA project files (IML, IPR, IWS)
+core:idea - Generates IDEA project files (IML, IPR, IWS)
+lwjgl3:idea - Generates IDEA project files (IML, IPR, IWS)
+rendering:idea - Generates IDEA project files (IML, IPR, IWS)
+research:idea - Generates IDEA project files (IML, IPR, IWS)
+openIdea - Opens the IDEA project
+
+Install tasks
+-------------
+android:installDebug - Installs the Debug build.
+android:installDebugAndroidTest - Installs the android (on device) tests for the Debug build.
+android:uninstallAll - Uninstall all applications.
+android:uninstallDebug - Uninstalls the Debug build.
+android:uninstallDebugAndroidTest - Uninstalls the android (on device) tests for the Debug build.
+android:uninstallRelease - Uninstalls the Release build.
+
+Lombok tasks
+------------
+core:delombok - Runs delombok on the main source-set
+lwjgl3:delombok - Runs delombok on the main source-set
+rendering:delombok - Runs delombok on the main source-set
+research:delombok - Runs delombok on the main source-set
+core:delombokHeadlessTest - Runs delombok on the headlessTest source-set
+core:delombokResearch - Runs delombok on the research source-set
+core:delombokResearchTest - Runs delombok on the researchTest source-set
+core:delombokTest - Runs delombok on the test source-set
+lwjgl3:delombokTest - Runs delombok on the test source-set
+rendering:delombokTest - Runs delombok on the test source-set
+research:delombokTest - Runs delombok on the test source-set
+core:generateEffectiveLombokConfig - Generate effective Lombok configuration for source-set 'main'.
+lwjgl3:generateEffectiveLombokConfig - Generate effective Lombok configuration for source-set 'main'.
+rendering:generateEffectiveLombokConfig - Generate effective Lombok configuration for source-set 'main'.
+research:generateEffectiveLombokConfig - Generate effective Lombok configuration for source-set 'main'.
+core:generateHeadlessTestEffectiveLombokConfig - Generate effective Lombok configuration for source-set 'headlessTest'.
+core:generateResearchEffectiveLombokConfig - Generate effective Lombok configuration for source-set 'research'.
+core:generateResearchTestEffectiveLombokConfig - Generate effective Lombok configuration for source-set 'researchTest'.
+core:generateTestEffectiveLombokConfig - Generate effective Lombok configuration for source-set 'test'.
+lwjgl3:generateTestEffectiveLombokConfig - Generate effective Lombok configuration for source-set 'test'.
+rendering:generateTestEffectiveLombokConfig - Generate effective Lombok configuration for source-set 'test'.
+research:generateTestEffectiveLombokConfig - Generate effective Lombok configuration for source-set 'test'.
+
+Research tasks
+--------------
+research:generateTerrainAtlas - Generate the reusable terrain atlas from source materials.
+core:spatialStreamingBenchmark - Run isolated CPU research workflow spatialStreamingBenchmark.
+research:terrainAssetDiagnostics - Render bounded terrain asset diagnostic images outside production runtime.
+core:terrainFlowPerformanceResearch - Run isolated CPU research workflow terrainFlowPerformanceResearch.
+core:terrainFlowResearch - Run isolated CPU research workflow terrainFlowResearch.
+core:terrainFlowScalingResearch - Run isolated CPU research workflow terrainFlowScalingResearch.
+core:terrainHierarchyPhase3A - Run isolated CPU research workflow terrainHierarchyPhase3A.
+core:terrainHierarchyPhase3A1 - Run isolated CPU research workflow terrainHierarchyPhase3A1.
+core:terrainHierarchyPhase3A1bImplementation - Run isolated CPU research workflow terrainHierarchyPhase3A1bImplementation.
+core:terrainHierarchyPhase3A2 - Run isolated CPU research workflow terrainHierarchyPhase3A2.
+core:terrainHierarchyPhase3A2bReplay - Run isolated CPU research workflow terrainHierarchyPhase3A2bReplay.
+core:terrainNoiseResearch - Run isolated CPU research workflow terrainNoiseResearch.
+core:terrainPhase2BCompatibility - Run isolated CPU research workflow terrainPhase2BCompatibility.
+core:terrainPhase2FResearch - Run isolated CPU research workflow terrainPhase2FResearch.
+core:terrainPhase3A4aOriginalStageCReplay - Run isolated CPU research workflow terrainPhase3A4aOriginalStageCReplay.
+core:terrainPhase3A4bRuntimeBenchmark - Run isolated CPU research workflow terrainPhase3A4bRuntimeBenchmark.
+core:terrainRegionalPartitionQualification - Run isolated CPU research workflow terrainRegionalPartitionQualification.
+research:terrainRendererMicrobenchmark - Measure focused CPU terrain renderer workloads and write CSV under ignored research/build/artifacts.
+core:terrainResearch - Run isolated CPU research workflow terrainResearch.
+core:terrainResolutionResearch - Run isolated CPU research workflow terrainResolutionResearch.
+core:terrainTopologyAudit - Run isolated CPU research workflow terrainTopologyAudit.
+
+Verification tasks
+------------------
+architectureCheck - Checks module direction, framework isolation, and repository layout.
+android:check - Runs all checks.
+core:check - Runs all checks.
+lwjgl3:check - Runs all checks.
+rendering:check - Runs all checks.
+research:check - Runs all checks.
+android:checkJetifier - Checks whether Jetifier is needed for the current project
+android:checkKotlinAbi - Checks that the public Application Binary Interface (ABI) of the current project code matchesthe reference dump file
+core:checkKotlinAbi - Checks that the public Application Binary Interface (ABI) of the current project code matchesthe reference dump file
+lwjgl3:checkKotlinAbi - Checks that the public Application Binary Interface (ABI) of the current project code matchesthe reference dump file
+rendering:checkKotlinAbi - Checks that the public Application Binary Interface (ABI) of the current project code matchesthe reference dump file
+research:checkKotlinAbi - Checks that the public Application Binary Interface (ABI) of the current project code matchesthe reference dump file
+android:checkKotlinGradlePluginConfigurationErrors - Checks that Kotlin Gradle Plugin hasn't reported project configuration errors, failing otherwise. This task always runs before compileKotlin* or similar tasks.
+core:checkKotlinGradlePluginConfigurationErrors - Checks that Kotlin Gradle Plugin hasn't reported project configuration errors, failing otherwise. This task always runs before compileKotlin* or similar tasks.
+lwjgl3:checkKotlinGradlePluginConfigurationErrors - Checks that Kotlin Gradle Plugin hasn't reported project configuration errors, failing otherwise. This task always runs before compileKotlin* or similar tasks.
+rendering:checkKotlinGradlePluginConfigurationErrors - Checks that Kotlin Gradle Plugin hasn't reported project configuration errors, failing otherwise. This task always runs before compileKotlin* or similar tasks.
+research:checkKotlinGradlePluginConfigurationErrors - Checks that Kotlin Gradle Plugin hasn't reported project configuration errors, failing otherwise. This task always runs before compileKotlin* or similar tasks.
+android:connectedAndroidTest - Installs and runs instrumentation tests for all flavors on connected devices.
+android:connectedCheck - Runs all device checks on currently connected devices.
+android:connectedDebugAndroidTest - Installs and runs the tests for debug on connected devices.
+android:detekt
+core:detekt
+lwjgl3:detekt
+rendering:detekt
+research:detekt
+android:detektAndroidTestDebugSourceSet - Run detekt analysis for androidTestDebug source set
+android:detektAndroidTestReleaseSourceSet - Run detekt analysis for androidTestRelease source set
+android:detektAndroidTestSourceSet - Run detekt analysis for androidTest source set
+android:detektBaseline - Creates a detekt baseline on the given --baseline path.
+core:detektBaseline - Creates a detekt baseline on the given --baseline path.
+lwjgl3:detektBaseline - Creates a detekt baseline on the given --baseline path.
+rendering:detektBaseline - Creates a detekt baseline on the given --baseline path.
+research:detektBaseline - Creates a detekt baseline on the given --baseline path.
+android:detektBaselineAndroidTestDebugSourceSet - Creates detekt baseline for androidTestDebug source set
+android:detektBaselineAndroidTestReleaseSourceSet - Creates detekt baseline for androidTestRelease source set
+android:detektBaselineAndroidTestSourceSet - Creates detekt baseline for androidTest source set
+android:detektBaselineDebug - Creates detekt baseline for debug classes with type resolution
+android:detektBaselineDebugAndroidTest - Creates detekt baseline for debugAndroidTest classes with type resolution
+android:detektBaselineDebugAndroidTestSourceSet - Creates detekt baseline for debugAndroidTest source set
+android:detektBaselineDebugSourceSet - Creates detekt baseline for debug source set
+android:detektBaselineDebugUnitTest - Creates detekt baseline for debugUnitTest classes with type resolution
+android:detektBaselineDebugUnitTestSourceSet - Creates detekt baseline for debugUnitTest source set
+core:detektBaselineHeadlessTest - Creates detekt baseline for headlessTest classes with type resolution
+core:detektBaselineHeadlessTestSourceSet - Creates detekt baseline for headlessTest source set
+android:detektBaselineMain - Creates detekt baseline files for production classes across all variants with type resolution
+core:detektBaselineMain - Creates detekt baseline for main classes with type resolution
+lwjgl3:detektBaselineMain - Creates detekt baseline for main classes with type resolution
+rendering:detektBaselineMain - Creates detekt baseline for main classes with type resolution
+research:detektBaselineMain - Creates detekt baseline for main classes with type resolution
+android:detektBaselineMainSourceSet - Creates detekt baseline for main source set
+core:detektBaselineMainSourceSet - Creates detekt baseline for main source set
+lwjgl3:detektBaselineMainSourceSet - Creates detekt baseline for main source set
+rendering:detektBaselineMainSourceSet - Creates detekt baseline for main source set
+research:detektBaselineMainSourceSet - Creates detekt baseline for main source set
+android:detektBaselineRelease - Creates detekt baseline for release classes with type resolution
+android:detektBaselineReleaseSourceSet - Creates detekt baseline for release source set
+android:detektBaselineReleaseUnitTest - Creates detekt baseline for releaseUnitTest classes with type resolution
+android:detektBaselineReleaseUnitTestSourceSet - Creates detekt baseline for releaseUnitTest source set
+core:detektBaselineResearch - Creates detekt baseline for research classes with type resolution
+core:detektBaselineResearchSourceSet - Creates detekt baseline for research source set
+core:detektBaselineResearchTest - Creates detekt baseline for researchTest classes with type resolution
+core:detektBaselineResearchTestSourceSet - Creates detekt baseline for researchTest source set
+android:detektBaselineTest - Creates detekt baseline files for test classes across all variants with type resolution
+core:detektBaselineTest - Creates detekt baseline for test classes with type resolution
+lwjgl3:detektBaselineTest - Creates detekt baseline for test classes with type resolution
+rendering:detektBaselineTest - Creates detekt baseline for test classes with type resolution
+research:detektBaselineTest - Creates detekt baseline for test classes with type resolution
+android:detektBaselineTestDebugSourceSet - Creates detekt baseline for testDebug source set
+android:detektBaselineTestFixturesDebugSourceSet - Creates detekt baseline for testFixturesDebug source set
+android:detektBaselineTestFixturesReleaseSourceSet - Creates detekt baseline for testFixturesRelease source set
+android:detektBaselineTestFixturesSourceSet - Creates detekt baseline for testFixtures source set
+android:detektBaselineTestReleaseSourceSet - Creates detekt baseline for testRelease source set
+android:detektBaselineTestSourceSet - Creates detekt baseline for test source set
+core:detektBaselineTestSourceSet - Creates detekt baseline for test source set
+lwjgl3:detektBaselineTestSourceSet - Creates detekt baseline for test source set
+rendering:detektBaselineTestSourceSet - Creates detekt baseline for test source set
+research:detektBaselineTestSourceSet - Creates detekt baseline for test source set
+android:detektDebug - Run detekt analysis for debug classes with type resolution
+android:detektDebugAndroidTest - Run detekt analysis for debugAndroidTest classes with type resolution
+android:detektDebugAndroidTestSourceSet - Run detekt analysis for debugAndroidTest source set
+android:detektDebugSourceSet - Run detekt analysis for debug source set
+android:detektDebugUnitTest - Run detekt analysis for debugUnitTest classes with type resolution
+android:detektDebugUnitTestSourceSet - Run detekt analysis for debugUnitTest source set
+android:detektGenerateConfig - Generate a detekt configuration file inside your project.
+core:detektGenerateConfig - Generate a detekt configuration file inside your project.
+lwjgl3:detektGenerateConfig - Generate a detekt configuration file inside your project.
+rendering:detektGenerateConfig - Generate a detekt configuration file inside your project.
+research:detektGenerateConfig - Generate a detekt configuration file inside your project.
+core:detektHeadlessTest - Run detekt analysis for headlessTest classes with type resolution
+core:detektHeadlessTestSourceSet - Run detekt analysis for headlessTest source set
+android:detektMain - Run detekt analysis for production classes across all variants with type resolution
+core:detektMain - Run detekt analysis for main classes with type resolution
+lwjgl3:detektMain - Run detekt analysis for main classes with type resolution
+rendering:detektMain - Run detekt analysis for main classes with type resolution
+research:detektMain - Run detekt analysis for main classes with type resolution
+android:detektMainSourceSet - Run detekt analysis for main source set
+core:detektMainSourceSet - Run detekt analysis for main source set
+lwjgl3:detektMainSourceSet - Run detekt analysis for main source set
+rendering:detektMainSourceSet - Run detekt analysis for main source set
+research:detektMainSourceSet - Run detekt analysis for main source set
+android:detektRelease - Run detekt analysis for release classes with type resolution
+android:detektReleaseSourceSet - Run detekt analysis for release source set
+android:detektReleaseUnitTest - Run detekt analysis for releaseUnitTest classes with type resolution
+android:detektReleaseUnitTestSourceSet - Run detekt analysis for releaseUnitTest source set
+core:detektResearch - Run detekt analysis for research classes with type resolution
+core:detektResearchSourceSet - Run detekt analysis for research source set
+core:detektResearchTest - Run detekt analysis for researchTest classes with type resolution
+core:detektResearchTestSourceSet - Run detekt analysis for researchTest source set
+android:detektTest - Run detekt analysis for test classes across all variants with type resolution
+core:detektTest - Run detekt analysis for test classes with type resolution
+lwjgl3:detektTest - Run detekt analysis for test classes with type resolution
+rendering:detektTest - Run detekt analysis for test classes with type resolution
+research:detektTest - Run detekt analysis for test classes with type resolution
+android:detektTestDebugSourceSet - Run detekt analysis for testDebug source set
+android:detektTestFixturesDebugSourceSet - Run detekt analysis for testFixturesDebug source set
+android:detektTestFixturesReleaseSourceSet - Run detekt analysis for testFixturesRelease source set
+android:detektTestFixturesSourceSet - Run detekt analysis for testFixtures source set
+android:detektTestReleaseSourceSet - Run detekt analysis for testRelease source set
+android:detektTestSourceSet - Run detekt analysis for test source set
+core:detektTestSourceSet - Run detekt analysis for test source set
+lwjgl3:detektTestSourceSet - Run detekt analysis for test source set
+rendering:detektTestSourceSet - Run detekt analysis for test source set
+research:detektTestSourceSet - Run detekt analysis for test source set
+core:deterministicKernelArchitectureCheck - ARCH-015: scans compiled numerical kernel bytecode for nondeterministic inputs and mutable globals.
+android:deviceAndroidTest - Installs and runs instrumentation tests using all Device Providers.
+android:deviceCheck - Runs all device checks using Device Providers and Test Servers.
+lwjgl3:generateTerrainAssetDiagnostics - Render the reference terrain seed on CPU with old and new atlases.
+lwjgl3:glRuntimeQualification - Runs the real OpenGL runtime qualification harness for menu and world screens.
+core:headlessRuntimeQualification - ARCH-024: executes production generation in a separate graphics-free JVM.
+core:internalApiArchitectureCheck - ARCH-009/003/017/025: internal API boundaries and contract signature isolation.
+android:lint - Runs lint on the default variant.
+android:lintDebug - Print text output from the corresponding lint report task
+android:lintFix - Runs lint on the default variant and applies any safe suggestions to the source code.
+android:lintRelease - Print text output from the corresponding lint report task
+android:lintVitalRelease - Print text output from the corresponding lint report task
+core:logicalDependencyArchitectureCheck - ARCH-001/010: analyzes the compiled Core production package graph for cycles and forbidden directions.
+moduleResolutionArchitectureCheck - ARCH-004/012/016/018/019/022: resolved module graphs and root layout via shared tool.
+core:productionTestIsolationArchitectureCheck - ARCH-012: production classes must not reference test or verification helpers.
+repositoryGraphArchitectureCheck - ARCH-001/010: exact/logical package graphs for all compiled production modules.
+core:researchTest - Runs tests for the isolated CPU research source set.
+lwjgl3:runStreamingDiagnostic - Launches the opt-in Phase 3B.1 chunk streaming diagnostic.
+lwjgl3:runTerrainViewer - Launches the opt-in Phase 3B.2 streamed 3D terrain viewer.
+core:spatialStreamingArchitectureCheck - Automatically analyzes compiled spatial, geography, hydrology, and streaming production scopes with jdeps.
+lwjgl3:terrainRendererArchitectureCheck - Checks renderer ownership boundaries with JVM bytecode dependency analysis and a negative fixture.
+android:test - Run unit tests for all variants.
+core:test - Runs the test suite.
+lwjgl3:test - Runs the test suite.
+rendering:test - Runs the test suite.
+research:test - Runs the test suite.
+android:testDebugUnitTest - Run unit tests for the debug build.
+android:testReleaseUnitTest - Run unit tests for the release build.
+android:updateKotlinAbi - Writes the public Application Binary Interface (ABI) of the current code to the reference dump file.
+core:updateKotlinAbi - Writes the public Application Binary Interface (ABI) of the current code to the reference dump file.
+lwjgl3:updateKotlinAbi - Writes the public Application Binary Interface (ABI) of the current code to the reference dump file.
+rendering:updateKotlinAbi - Writes the public Application Binary Interface (ABI) of the current code to the reference dump file.
+research:updateKotlinAbi - Writes the public Application Binary Interface (ABI) of the current code to the reference dump file.
+android:updateLintBaseline - Updates the lint baseline using the default variant.
+
+Other tasks
+-----------
+android:analyzeDebugAndroidTestDependencies
+android:analyzeDebugDependencies
+android:analyzeDebugUnitTestDependencies
+android:analyzeReleaseDependencies
+android:analyzeReleaseUnitTestDependencies
+android:asarToCompatSplitsForDebug
+android:asarToCompatSplitsForRelease
+android:assembleDebug - Assembles main output for variant debug
+android:assembleDebugAndroidTest - Assembles main output for variant debugAndroidTest
+android:assembleDebugUnitTest - Assembles main output for variant debugUnitTest
+android:assembleRelease - Assembles main output for variant release
+android:assembleReleaseUnitTest - Assembles main output for variant releaseUnitTest
+android:buildDebugPreBundle
+android:buildReleasePreBundle
+android:bundleDebug - Assembles bundle for variant debug
+android:bundleDebugClassesToCompileJar
+android:bundleDebugClassesToRuntimeJar
+android:bundleDebugResources
+android:bundleRelease - Assembles bundle for variant release
+android:bundleReleaseClassesToCompileJar
+android:bundleReleaseClassesToRuntimeJar
+android:bundleReleaseResources
+android:checkDebugAarMetadata
+android:checkDebugAndroidTestAarMetadata
+android:checkDebugAndroidTestDuplicateClasses
+android:checkDebugDuplicateClasses
+android:checkDebugManifest
+android:checkLegacyAbi
+core:checkLegacyAbi
+lwjgl3:checkLegacyAbi
+rendering:checkLegacyAbi
+research:checkLegacyAbi
+android:checkReleaseAarMetadata
+android:checkReleaseDuplicateClasses
+android:checkReleaseManifest
+android:cleanEclipseClasspath
+core:cleanEclipseClasspath
+lwjgl3:cleanEclipseClasspath
+rendering:cleanEclipseClasspath
+research:cleanEclipseClasspath
+android:cleanEclipseJdt
+core:cleanEclipseJdt
+lwjgl3:cleanEclipseJdt
+rendering:cleanEclipseJdt
+research:cleanEclipseJdt
+cleanEclipseProject
+android:cleanEclipseProject
+core:cleanEclipseProject
+lwjgl3:cleanEclipseProject
+rendering:cleanEclipseProject
+research:cleanEclipseProject
+cleanIdeaModule
+android:cleanIdeaModule
+core:cleanIdeaModule
+lwjgl3:cleanIdeaModule
+rendering:cleanIdeaModule
+research:cleanIdeaModule
+cleanIdeaProject
+cleanIdeaWorkspace
+android:collectReleaseDependencies
+android:compileDebugAndroidTestJavaWithJavac
+android:compileDebugAndroidTestKotlin - Compiles the debugAndroidTest kotlin.
+android:compileDebugAndroidTestShaders
+android:compileDebugArtProfile
+android:compileDebugJavaWithJavac
+android:compileDebugKotlin - Compiles the debug kotlin.
+android:compileDebugShaders
+android:compileDebugUnitTestJavaWithJavac
+android:compileDebugUnitTestKotlin - Compiles the debugUnitTest kotlin.
+core:compileHeadlessTestJava - Compiles headless test Java source.
+core:compileHeadlessTestKotlin - Compiles the compilation 'headlessTest' in target ''.
+core:compileJava - Compiles main Java source.
+lwjgl3:compileJava - Compiles main Java source.
+rendering:compileJava - Compiles main Java source.
+research:compileJava - Compiles main Java source.
+core:compileKotlin - Compiles the compilation 'main' in target ''.
+lwjgl3:compileKotlin - Compiles the compilation 'main' in target ''.
+rendering:compileKotlin - Compiles the compilation 'main' in target ''.
+research:compileKotlin - Compiles the compilation 'main' in target ''.
+android:compileLint
+android:compileLintChecks
+android:compileReleaseArtProfile
+android:compileReleaseJavaWithJavac
+android:compileReleaseKotlin - Compiles the release kotlin.
+android:compileReleaseShaders
+android:compileReleaseUnitTestJavaWithJavac
+android:compileReleaseUnitTestKotlin - Compiles the releaseUnitTest kotlin.
+core:compileResearchJava - Compiles research Java source.
+core:compileResearchKotlin - Compiles the compilation 'research' in target ''.
+core:compileResearchTestJava - Compiles research test Java source.
+core:compileResearchTestKotlin - Compiles the compilation 'researchTest' in target ''.
+core:compileTestJava - Compiles test Java source.
+lwjgl3:compileTestJava - Compiles test Java source.
+rendering:compileTestJava - Compiles test Java source.
+research:compileTestJava - Compiles test Java source.
+core:compileTestKotlin - Compiles the compilation 'test' in target ''.
+lwjgl3:compileTestKotlin - Compiles the compilation 'test' in target ''.
+rendering:compileTestKotlin - Compiles the compilation 'test' in target ''.
+research:compileTestKotlin - Compiles the compilation 'test' in target ''.
+android:compressDebugAndroidTestAssets
+android:compressDebugAssets
+android:compressReleaseAssets
+android:configureReleaseDependencies
+android:consumeConfigAttr
+android:copyAndroidNatives
+android:createDebugAndroidTestApkListingFileRedirect
+android:createDebugApkListingFileRedirect
+android:createDebugApksFromBundleListingFileRedirect
+android:createDebugBundleListingFileRedirect
+android:createDebugCompatibleScreenManifests
+android:createMockableJar
+android:createReleaseApkListingFileRedirect
+android:createReleaseApksFromBundleListingFileRedirect
+android:createReleaseBundleListingFileRedirect
+android:createReleaseCompatibleScreenManifests
+android:desugarDebugAndroidTestFileDependencies
+android:desugarDebugFileDependencies
+android:dexBuilderDebug
+android:dexBuilderDebugAndroidTest
+lwjgl3:dist
+android:eclipseClasspath - Generates the Eclipse classpath file.
+core:eclipseClasspath - Generates the Eclipse classpath file.
+lwjgl3:eclipseClasspath - Generates the Eclipse classpath file.
+rendering:eclipseClasspath - Generates the Eclipse classpath file.
+research:eclipseClasspath - Generates the Eclipse classpath file.
+android:eclipseJdt - Generates the Eclipse JDT settings file.
+core:eclipseJdt - Generates the Eclipse JDT settings file.
+lwjgl3:eclipseJdt - Generates the Eclipse JDT settings file.
+rendering:eclipseJdt - Generates the Eclipse JDT settings file.
+research:eclipseJdt - Generates the Eclipse JDT settings file.
+eclipseProject - Generates the Eclipse project file.
+android:eclipseProject - Generates the Eclipse project file.
+core:eclipseProject - Generates the Eclipse project file.
+lwjgl3:eclipseProject - Generates the Eclipse project file.
+rendering:eclipseProject - Generates the Eclipse project file.
+research:eclipseProject - Generates the Eclipse project file.
+android:expandReleaseArtProfileWildcards
+android:expandReleaseL8ArtProfileWildcards
+android:extractApksForDebug
+android:extractApksForRelease
+android:extractApksFromBundleForDebug
+android:extractApksFromBundleForRelease
+android:extractDebugNativeDebugMetadata
+android:extractDebugNativeSymbolTables
+android:extractDeepLinksDebug
+android:extractDeepLinksRelease
+android:extractProguardFiles
+android:extractReleaseNativeDebugMetadata
+android:extractReleaseNativeSymbolTables
+android:extractReleaseVersionControlInfo
+core:generateAssetList
+lwjgl3:generateAssetList
+rendering:generateAssetList
+research:generateAssetList
+android:generateDebugAndroidTestAssets
+android:generateDebugAndroidTestLintModel
+android:generateDebugAndroidTestResources
+android:generateDebugAndroidTestResValues
+android:generateDebugAndroidTestSources
+android:generateDebugAssets
+android:generateDebugFeatureMetadata
+android:generateDebugFeatureTransitiveDeps
+android:generateDebugLintModel
+android:generateDebugLintReportModel
+android:generateDebugManifestClass
+android:generateDebugResources
+android:generateDebugResValues
+android:generateDebugSources
+android:generateDebugUnitTestAssets
+android:generateDebugUnitTestLintModel
+android:generateDebugUnitTestResources
+android:generateDebugUnitTestSources
+android:generateReleaseAssets
+android:generateReleaseFeatureMetadata
+android:generateReleaseFeatureTransitiveDeps
+android:generateReleaseLintModel
+android:generateReleaseLintReportModel
+android:generateReleaseLintVitalReportModel
+android:generateReleaseManifestClass
+android:generateReleaseResources
+android:generateReleaseResValues
+android:generateReleaseSources
+android:generateReleaseUnitTestAssets
+android:generateReleaseUnitTestLintModel
+android:generateReleaseUnitTestResources
+android:generateReleaseUnitTestSources
+ideaModule - Generates IDEA module files (IML)
+android:ideaModule - Generates IDEA module files (IML)
+core:ideaModule - Generates IDEA module files (IML)
+lwjgl3:ideaModule - Generates IDEA module files (IML)
+rendering:ideaModule - Generates IDEA module files (IML)
+research:ideaModule - Generates IDEA module files (IML)
+ideaProject - Generates IDEA project file (IPR)
+ideaWorkspace - Generates an IDEA workspace file (IWS)
+android:internalDumpKotlinAbi - Dumps the public Application Binary Interface (ABI) into files in the build directory.
+core:internalDumpKotlinAbi - Dumps the public Application Binary Interface (ABI) into files in the build directory.
+lwjgl3:internalDumpKotlinAbi - Dumps the public Application Binary Interface (ABI) into files in the build directory.
+rendering:internalDumpKotlinAbi - Dumps the public Application Binary Interface (ABI) into files in the build directory.
+research:internalDumpKotlinAbi - Dumps the public Application Binary Interface (ABI) into files in the build directory.
+android:javaPreCompileDebug
+android:javaPreCompileDebugAndroidTest
+android:javaPreCompileDebugUnitTest
+android:javaPreCompileRelease
+android:javaPreCompileReleaseUnitTest
+android:l8DexDesugarLibDebug
+android:l8DexDesugarLibRelease
+android:lintAnalyzeDebug - Run lint analysis on the debug component
+android:lintAnalyzeDebugAndroidTest - Run lint analysis on the debugAndroidTest component
+android:lintAnalyzeDebugUnitTest - Run lint analysis on the debugUnitTest component
+android:lintAnalyzeRelease - Run lint analysis on the release component
+android:lintAnalyzeReleaseUnitTest - Run lint analysis on the releaseUnitTest component
+android:lintFixDebug - Fix lint on the debug variant
+android:lintFixRelease - Fix lint on the release variant
+android:lintReportDebug - Run lint on the debug variant
+android:lintReportRelease - Run lint on the release variant
+android:lintVitalAnalyzeRelease - Run lint analysis with only the fatal issues enabled 
+android:lintVitalReportRelease - Run lint with only the fatal issues enabled on the release variant
+core:mainClasses
+lwjgl3:mainClasses
+rendering:mainClasses
+research:mainClasses
+android:makeApkFromBundleForDebug
+android:makeApkFromBundleForRelease
+android:mapDebugAndroidTestSourceSetPaths
+android:mapDebugSourceSetPaths
+android:mapReleaseSourceSetPaths
+android:mergeDebugAndroidTestAssets
+android:mergeDebugAndroidTestGeneratedProguardFiles
+android:mergeDebugAndroidTestJavaResource
+android:mergeDebugAndroidTestJniLibFolders
+android:mergeDebugAndroidTestNativeLibs
+android:mergeDebugAndroidTestResources
+android:mergeDebugAndroidTestShaders
+android:mergeDebugArtProfile
+android:mergeDebugAssets
+android:mergeDebugGeneratedProguardFiles
+android:mergeDebugJavaResource
+android:mergeDebugJniLibFolders
+android:mergeDebugNativeDebugMetadata
+android:mergeDebugNativeLibs
+android:mergeDebugResources
+android:mergeDebugShaders
+android:mergeDebugStartupProfile
+android:mergeExtDexDebug
+android:mergeExtDexDebugAndroidTest
+android:mergeLibDexDebug
+android:mergeLibDexDebugAndroidTest
+android:mergeProjectDexDebug
+android:mergeProjectDexDebugAndroidTest
+android:mergeReleaseArtProfile
+android:mergeReleaseAssets
+android:mergeReleaseGeneratedProguardFiles
+android:mergeReleaseJavaResource
+android:mergeReleaseJniLibFolders
+android:mergeReleaseNativeDebugMetadata
+android:mergeReleaseNativeLibs
+android:mergeReleaseResources
+android:mergeReleaseShaders
+android:mergeReleaseStartupProfile
+android:minifyReleaseWithR8
+android:optimizeReleaseResources
+android:packageDebug
+android:packageDebugAndroidTest
+android:packageDebugBundle
+android:packageDebugResources
+android:packageDebugUniversalApk
+android:packageRelease
+android:packageReleaseBundle
+android:packageReleaseResources
+android:packageReleaseUniversalApk
+android:parseDebugIntegrityConfig
+android:parseDebugLocalResources
+android:parseReleaseIntegrityConfig
+android:parseReleaseLocalResources
+android:preBuild
+android:preDebugAndroidTestBuild
+android:preDebugBuild
+android:preDebugUnitTestBuild
+prepareKotlinBuildScriptModel
+android:prepareLintJarForPublish
+android:preReleaseBuild
+android:preReleaseUnitTestBuild
+android:processApplicationManifestDebugForBundle
+android:processApplicationManifestReleaseForBundle
+android:processDebugAndroidTestJavaRes
+android:processDebugAndroidTestManifest
+android:processDebugAndroidTestResources
+android:processDebugJavaRes
+android:processDebugMainManifest
+android:processDebugManifest
+android:processDebugManifestForInstantApp
+android:processDebugManifestForPackage
+android:processDebugResources
+android:processDebugUnitTestJavaRes
+core:processHeadlessTestResources - Processes headless test resources.
+android:processManifestDebugForFeature
+android:processManifestReleaseForFeature
+android:processReleaseJavaRes
+android:processReleaseMainManifest
+android:processReleaseManifest
+android:processReleaseManifestForInstantApp
+android:processReleaseManifestForPackage
+android:processReleaseResources
+android:processReleaseUnitTestJavaRes
+core:processResearchResources - Processes research resources.
+core:processResearchTestResources - Processes research test resources.
+core:processResources - Processes main resources.
+lwjgl3:processResources - Processes main resources.
+rendering:processResources - Processes main resources.
+research:processResources - Processes main resources.
+core:processTestResources - Processes test resources.
+lwjgl3:processTestResources - Processes test resources.
+rendering:processTestResources - Processes test resources.
+research:processTestResources - Processes test resources.
+android:produceDebugBundleIdeListingFile
+android:produceReleaseBundleIdeListingFile
+android:resolveConfigAttr
+android:run
+android:sdkReleaseDependencyData
+android:signDebugBundle
+android:signingConfigWriterDebug
+android:signingConfigWriterDebugAndroidTest
+android:signingConfigWriterRelease
+android:signReleaseBundle
+lwjgl3:startScripts - Creates OS specific scripts to run the project as a JVM application.
+android:stripDebugAndroidTestDebugSymbols
+android:stripDebugDebugSymbols
+android:stripReleaseDebugSymbols
+android:updateLegacyAbi
+core:updateLegacyAbi
+lwjgl3:updateLegacyAbi
+rendering:updateLegacyAbi
+research:updateLegacyAbi
+android:updateLintBaselineDebug - Update the lint baseline using the debug variant
+android:updateLintBaselineRelease - Update the lint baseline using the release variant
+android:validateSigningDebug
+android:validateSigningDebugAndroidTest
+android:writeDebugAndroidTestSigningConfigVersions
+android:writeDebugApplicationId
+android:writeDebugAppMetadata
+android:writeDebugModuleMetadata
+android:writeDebugSigningConfigVersions
+android:writeReleaseApplicationId
+android:writeReleaseAppMetadata
+android:writeReleaseModuleMetadata
+android:writeReleaseSigningConfigVersions
+android:zipApksForDebug
+android:zipApksForRelease

@@ -1,0 +1,15 @@
+{
+  "exitCode": 2,
+  "mode": "report",
+  "problems": [
+    "reference.captures: 9 captures != planned 10"
+  ],
+  "results": {
+    "IMAGE_BYTES_VERIFIED": "NOT_RUN",
+    "LIFECYCLE_VERIFIED": "NOT_RUN",
+    "PIXELS_EQUIVALENT": "NOT_RUN",
+    "REPORT_VALID": "INVALID"
+  },
+  "schema": "gl-qualification-result/1",
+  "status": "INVALID"
+}

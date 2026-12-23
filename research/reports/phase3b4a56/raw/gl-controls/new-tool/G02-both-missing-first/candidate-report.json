@@ -1,0 +1,532 @@
+{
+  "schema": "gl-runtime-qualification/1",
+  "failed": false,
+  "window": {
+    "width": 1280,
+    "height": 720,
+    "backBufferWidth": 1280,
+    "backBufferHeight": 720
+  },
+  "gl": {
+    "vendor": "Apple",
+    "renderer": "Apple M1 Pro",
+    "version": "2.1 Metal - 90.5"
+  },
+  "glErrors": [],
+  "captures": [
+    {
+      "id": "02-seed-dialog",
+      "width": 1920,
+      "height": 1080,
+      "pngSha256": "48d36a38ed21b066ab771375a128fad00a9d6791c0a1ea5d7dfe2c641c45919f",
+      "deterministic": true,
+      "colorSamples": "050a11c3|ffffffff|0d1821c3|f4b756ff|192821c3"
+    },
+    {
+      "id": "03-seed-dialog-typed",
+      "width": 1920,
+      "height": 1080,
+      "pngSha256": "412122b7a7310d17959d0842e3429f6fab9b1942336fecdc1e44c7797dbcd5d8",
+      "deterministic": true,
+      "colorSamples": "050a11c3|ffffffff|0d1821c3|f4b756ff|192821c3"
+    },
+    {
+      "id": "04-world-first",
+      "width": 1920,
+      "height": 1080,
+      "pngSha256": "ca75618af9af886661fc5bc19ce54c4e385671691bc6c74a6b2d66c0478f2a0d",
+      "deterministic": true,
+      "colorSamples": "8a8236ff|001f31ff|e2b376ff|02525eff|080e14eb"
+    },
+    {
+      "id": "05-world-panned",
+      "width": 1920,
+      "height": 1080,
+      "pngSha256": "3e5f637dd862f81c7fbb12562088e3691ea1c1364755aceda5e94a2cd38cc328",
+      "deterministic": true,
+      "colorSamples": "d49351ff|052f40ff|ead3b7ff|5fa8aaff|080e14eb"
+    },
+    {
+      "id": "06-world-resized",
+      "width": 1280,
+      "height": 720,
+      "pngSha256": "2df0acf19fecfcc8989cada7ab530b55ca461f19f737d112ef9e957978ef7b42",
+      "deterministic": true,
+      "colorSamples": "c38348ff|162e3dff|3d9995ff|003145ff|023a4eff"
+    },
+    {
+      "id": "07-menu-returned",
+      "width": 1280,
+      "height": 720,
+      "pngSha256": "6072ac95929ca1ce3f2f8ee9f30bd7026f97da9f088d3ba6a3cf54573e80d608",
+      "deterministic": true,
+      "colorSamples": "050a11c3|050a11c3|0d1821c3|050a11c3|192821c3"
+    },
+    {
+      "id": "08-menu-dialog-after-return",
+      "width": 1280,
+      "height": 720,
+      "pngSha256": "784fceeb6bfda5228cc9651aac7b1f93e0fd20a52bbe5c8d387358c2fbfe9e09",
+      "deterministic": true,
+      "colorSamples": "050a11c3|050a11c3|192126ff|050a11c3|192821c3"
+    },
+    {
+      "id": "09-world-time-seed",
+      "width": 1280,
+      "height": 720,
+      "pngSha256": "12b7588d154381a010dadcb25b7c733af47874b52ad326890a4838eeb891cf89",
+      "deterministic": false,
+      "colorSamples": "02394cff|25513aff|02766fff|278f76ff|85a055ff"
+    },
+    {
+      "id": "10-menu-final",
+      "width": 1280,
+      "height": 720,
+      "pngSha256": "6072ac95929ca1ce3f2f8ee9f30bd7026f97da9f088d3ba6a3cf54573e80d608",
+      "deterministic": true,
+      "colorSamples": "050a11c3|050a11c3|0d1821c3|050a11c3|192821c3"
+    }
+  ],
+  "events": [
+    {
+      "frame": 0,
+      "event": "create",
+      "detail": "screen=MenuScreen input=com.badlogic.gdx.InputMultiplexer glError=0 vendor=Apple renderer=Apple M1 Pro version=2.1 Metal - 90.5"
+    },
+    {
+      "frame": 0,
+      "event": "resize",
+      "detail": "width=1920 height=1080 backBuffer=1920x1080"
+    },
+    {
+      "frame": 5,
+      "event": "capture",
+      "detail": "id=01-menu-initial size=1920x1080 pngSha256=be13d0759b13c5f2e827333a0f2853b92834356168f41df25af26ff30885468e deterministic=true samples=050a11c3|050a11c3|0d1821c3|f4b756ff|192821c3"
+    },
+    {
+      "frame": 5,
+      "event": "rightClick",
+      "detail": "accepted=false dialog=false"
+    },
+    {
+      "frame": 6,
+      "event": "keyDown",
+      "detail": "key=66 handled=true"
+    },
+    {
+      "frame": 9,
+      "event": "capture",
+      "detail": "id=02-seed-dialog size=1920x1080 pngSha256=48d36a38ed21b066ab771375a128fad00a9d6791c0a1ea5d7dfe2c641c45919f deterministic=true samples=050a11c3|ffffffff|0d1821c3|f4b756ff|192821c3"
+    },
+    {
+      "frame": 9,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 9,
+      "event": "keyTyped",
+      "detail": "char=A handled=true"
+    },
+    {
+      "frame": 9,
+      "event": "keyDown",
+      "detail": "key=9 handled=false"
+    },
+    {
+      "frame": 9,
+      "event": "keyTyped",
+      "detail": "char=2 handled=true"
+    },
+    {
+      "frame": 9,
+      "event": "keyDown",
+      "detail": "key=11 handled=false"
+    },
+    {
+      "frame": 9,
+      "event": "keyTyped",
+      "detail": "char=4 handled=true"
+    },
+    {
+      "frame": 9,
+      "event": "keyDown",
+      "detail": "key=10 handled=false"
+    },
+    {
+      "frame": 9,
+      "event": "keyTyped",
+      "detail": "char=3 handled=true"
+    },
+    {
+      "frame": 9,
+      "event": "keyDown",
+      "detail": "key=7 handled=false"
+    },
+    {
+      "frame": 9,
+      "event": "keyTyped",
+      "detail": "char=0 handled=true"
+    },
+    {
+      "frame": 9,
+      "event": "keyDown",
+      "detail": "key=8 handled=false"
+    },
+    {
+      "frame": 9,
+      "event": "keyTyped",
+      "detail": "char=1 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=1 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyTyped",
+      "detail": "char=7 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=67 handled=true"
+    },
+    {
+      "frame": 10,
+      "event": "keyDown",
+      "detail": "key=111 handled=true"
+    },
+    {
+      "frame": 11,
+      "event": "keyDown",
+      "detail": "key=66 handled=true"
+    },
+    {
+      "frame": 12,
+      "event": "keyDown",
+      "detail": "key=9 handled=false"
+    },
+    {
+      "frame": 12,
+      "event": "keyTyped",
+      "detail": "char=2 handled=true"
+    },
+    {
+      "frame": 12,
+      "event": "keyDown",
+      "detail": "key=11 handled=false"
+    },
+    {
+      "frame": 12,
+      "event": "keyTyped",
+      "detail": "char=4 handled=true"
+    },
+    {
+      "frame": 12,
+      "event": "keyDown",
+      "detail": "key=10 handled=false"
+    },
+    {
+      "frame": 12,
+      "event": "keyTyped",
+      "detail": "char=3 handled=true"
+    },
+    {
+      "frame": 12,
+      "event": "keyDown",
+      "detail": "key=7 handled=false"
+    },
+    {
+      "frame": 12,
+      "event": "keyTyped",
+      "detail": "char=0 handled=true"
+    },
+    {
+      "frame": 12,
+      "event": "keyDown",
+      "detail": "key=8 handled=false"
+    },
+    {
+      "frame": 12,
+      "event": "keyTyped",
+      "detail": "char=1 handled=true"
+    },
+    {
+      "frame": 13,
+      "event": "capture",
+      "detail": "id=03-seed-dialog-typed size=1920x1080 pngSha256=412122b7a7310d17959d0842e3429f6fab9b1942336fecdc1e44c7797dbcd5d8 deterministic=true samples=050a11c3|ffffffff|0d1821c3|f4b756ff|192821c3"
+    },
+    {
+      "frame": 13,
+      "event": "keyDown",
+      "detail": "key=66 handled=true"
+    },
+    {
+      "frame": 17,
+      "event": "capture",
+      "detail": "id=04-world-first size=1920x1080 pngSha256=ca75618af9af886661fc5bc19ce54c4e385671691bc6c74a6b2d66c0478f2a0d deterministic=true samples=8a8236ff|001f31ff|e2b376ff|02525eff|080e14eb"
+    },
+    {
+      "frame": 18,
+      "event": "drag",
+      "detail": "cameraBefore=2800.0,2800.0 cameraAfter=2735.1853,2832.4075 zoomBefore=8.0 zoomAfter=8.96"
+    },
+    {
+      "frame": 20,
+      "event": "capture",
+      "detail": "id=05-world-panned size=1920x1080 pngSha256=3e5f637dd862f81c7fbb12562088e3691ea1c1364755aceda5e94a2cd38cc328 deterministic=true samples=d49351ff|052f40ff|ead3b7ff|5fa8aaff|080e14eb"
+    },
+    {
+      "frame": 21,
+      "event": "resize",
+      "detail": "width=1280 height=720 backBuffer=1280x720"
+    },
+    {
+      "frame": 24,
+      "event": "capture",
+      "detail": "id=06-world-resized size=1280x720 pngSha256=2df0acf19fecfcc8989cada7ab530b55ca461f19f737d112ef9e957978ef7b42 deterministic=true samples=c38348ff|162e3dff|3d9995ff|003145ff|023a4eff"
+    },
+    {
+      "frame": 25,
+      "event": "keyDown",
+      "detail": "key=111 handled=true"
+    },
+    {
+      "frame": 28,
+      "event": "capture",
+      "detail": "id=07-menu-returned size=1280x720 pngSha256=6072ac95929ca1ce3f2f8ee9f30bd7026f97da9f088d3ba6a3cf54573e80d608 deterministic=true samples=050a11c3|050a11c3|0d1821c3|050a11c3|192821c3"
+    },
+    {
+      "frame": 28,
+      "event": "invalidResize",
+      "detail": "bounds=473.0,168.0,334.0,86.0 after=473.0,168.0,334.0,86.0"
+    },
+    {
+      "frame": 29,
+      "event": "click",
+      "detail": "x=640 y=509 buttonWidth=310.0 down=true up=true"
+    },
+    {
+      "frame": 31,
+      "event": "capture",
+      "detail": "id=08-menu-dialog-after-return size=1280x720 pngSha256=784fceeb6bfda5228cc9651aac7b1f93e0fd20a52bbe5c8d387358c2fbfe9e09 deterministic=true samples=050a11c3|050a11c3|192126ff|050a11c3|192821c3"
+    },
+    {
+      "frame": 31,
+      "event": "keyDown",
+      "detail": "key=66 handled=true"
+    },
+    {
+      "frame": 35,
+      "event": "capture",
+      "detail": "id=09-world-time-seed size=1280x720 pngSha256=12b7588d154381a010dadcb25b7c733af47874b52ad326890a4838eeb891cf89 deterministic=false samples=02394cff|25513aff|02766fff|278f76ff|85a055ff"
+    },
+    {
+      "frame": 36,
+      "event": "keyDown",
+      "detail": "key=111 handled=true"
+    },
+    {
+      "frame": 39,
+      "event": "capture",
+      "detail": "id=10-menu-final size=1280x720 pngSha256=6072ac95929ca1ce3f2f8ee9f30bd7026f97da9f088d3ba6a3cf54573e80d608 deterministic=true samples=050a11c3|050a11c3|0d1821c3|050a11c3|192821c3"
+    },
+    {
+      "frame": 41,
+      "event": "shutdown",
+      "detail": "screen=MenuScreen worldHandle=3"
+    },
+    {
+      "frame": 41,
+      "event": "dispose",
+      "detail": "world=0 atlas=0 background=0 font=0 atlasPixmapDisposed=true"
+    }
+  ]
+}

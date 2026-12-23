@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "phase": "3B.4a.5.6",
+  "note": "Large or machine-local artifacts stay outside the compact archive; every entry records its digest, size and regeneration command.",
+  "artifacts": [
+    {
+      "id": "gl-png-reference",
+      "kind": "png-directory",
+      "path": "/Users/redcollar/Desktop/rpg_dev/phase3b4a56-work/raw/gl-png/reference",
+      "available": true,
+      "fileCount": 10,
+      "bytes": 7715438,
+      "treeSha256": "ba01f2834f0c76f69f88a6686792ffc637b3dac94b81d4984a31950490845eff",
+      "description": "5.5 reference GL framebuffer PNGs used by the fresh full-mode comparison (copied from phase3b4a55-work/runs/ref-gl-a).",
+      "regeneration": "cp ~/Desktop/rpg_dev/phase3b4a55-work/runs/ref-gl-a/*.png <dir>",
+      "includedInArchive": false
+    },
+    {
+      "id": "gl-png-candidate",
+      "kind": "png-directory",
+      "path": "/Users/redcollar/Desktop/rpg_dev/phase3b4a56-work/raw/gl-png/candidate",
+      "available": true,
+      "fileCount": 10,
+      "bytes": 7608427,
+      "treeSha256": "fd3d5a4ed4006f83467e5c8114be0cbdd02ca645448d6b85db9382a80aeda2f6",
+      "description": "Fresh 5.6 GL framebuffer PNGs (retry run).",
+      "regeneration": "./gradlew :lwjgl3:glRuntimeQualification -PglQualificationOutput=<dir>",
+      "includedInArchive": false
+    },
+    {
+      "id": "gl-55-reference-run",
+      "kind": "png-directory",
+      "path": "/Users/redcollar/Desktop/rpg_dev/phase3b4a55-work/runs/ref-gl-a",
+      "available": true,
+      "fileCount": 11,
+      "bytes": 7726404,
+      "treeSha256": "9defaf15f24a55e1b5f0b8bf52a3383d22028368493892b083fcc6bb817a570f",
+      "description": "Pre-existing 5.5 reference GL run directory.",
+      "regeneration": "see the 5.5 external inventory",
+      "includedInArchive": false
+    },
+    {
+      "id": "witness-mutation",
+      "kind": "worktree",
+      "path": "/Users/redcollar/Desktop/rpg_dev/phase3b4a56-work/fixtures/witness-mutation",
+      "available": true,
+      "fileCount": 5927,
+      "bytes": 179906908,
+      "treeSha256": "8b1659edc7fc4c09746dac7ea9eec58043f49e59bef58150157758b52ce000e7",
+      "description": "Disposable detached worktree with the two one-off sensitivity mutations; logs are copied into the archive.",
+      "regeneration": "git worktree add --detach <dir> a6c99d69 && apply the documented mutation",
+      "includedInArchive": false
+    },
+    {
+      "id": "baseline-gl-probes",
+      "kind": "directory",
+      "path": "/Users/redcollar/Desktop/rpg_dev/phase3b4a56-work/baseline/aud55-01",
+      "available": true,
+      "fileCount": 18,
+      "bytes": 34547,
+      "treeSha256": "dfb7c1b3f4c460468de863ce8bc68bf2ef969f9822be4a8f685b14923b648764",
+      "description": "Old-comparator G00-G07 experiments; copied into raw/gl-controls/old-script.",
+      "regeneration": "python3 run_probes.py",
+      "includedInArchive": false
+    },
+    {
+      "id": "candidate-build",
+      "kind": "build-output",
+      "path": "/Users/redcollar/Desktop/rpg_dev/phase3b4a56-candidate",
+      "available": true,
+      "fileCount": 8901,
+      "bytes": 489510159,
+      "treeSha256": "cf2ebec33487dd1b86fbff85f00d4ba64741ce2ca2852fae697d2d9694f6bb4a",
+      "description": "Verification worktree build outputs and copied JUnit trees; regenerable and not delivered.",
+      "regeneration": "rerun the documented Gradle commands",
+      "includedInArchive": false
+    }
+  ]
+}

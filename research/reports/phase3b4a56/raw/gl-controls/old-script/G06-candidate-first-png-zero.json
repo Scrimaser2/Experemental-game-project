@@ -1,0 +1,11 @@
+{
+  "id": "G06-candidate-first-png-zero",
+  "equal": false,
+  "comparedCount": 9,
+  "excluded": [
+    "09-world-time-seed"
+  ],
+  "problems": [
+    "01-menu-initial: framebuffer PNG differs be13d0759b13c5f2e827333a0f2853b92834356168f41df25af26ff30885468e vs 0000000000000000000000000000000000000000000000000000000000000000"
+  ]
+}

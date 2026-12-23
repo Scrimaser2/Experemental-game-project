@@ -1,0 +1,9 @@
+{
+  "id": "G02-both-missing-first",
+  "equal": true,
+  "comparedCount": 8,
+  "excluded": [
+    "09-world-time-seed"
+  ],
+  "problems": []
+}

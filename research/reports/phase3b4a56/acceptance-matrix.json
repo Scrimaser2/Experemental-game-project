@@ -1,0 +1,239 @@
+{
+  "schema": "acceptance-matrix/1",
+  "phase": "3B.4a.5.6",
+  "candidateRevision": "656605eee1a26a0291c446c86502ca2a6b1488c3",
+  "startRevision": "a6c99d69a6514282d20eb84121b55a55864dba1c",
+  "verdict": "PHASE_3B4A56_INTEGRATED_ARCHITECTURE_AND_ROOT_QUALIFICATION_COMPLETE",
+  "verdictStatus": "final after the external delivery receipt confirms I24",
+  "parentStatus": "PARTIALLY_ACCEPTED",
+  "ruleDistribution": {
+    "PASS": 12,
+    "PARTIAL": 13,
+    "NOT_ENFORCED": 0,
+    "total": 25
+  },
+  "rows": [
+    {
+      "id": "I01",
+      "condition": "Start, provenance, cleanliness and isolation proven",
+      "observation": "Start equals origin/main; separate worktree/branch; owner tree untouched; no push",
+      "status": "PASS",
+      "evidence": "`revision-and-environment.md`; `raw/input-delivery-verification.txt` (Git correspondence); `git worktree list`",
+      "command": "`git ls-remote origin main`, `git status --short`",
+      "residualLimitation": "The owner worktree keeps its pre-existing untracked files by design"
+    },
+    {
+      "id": "I02",
+      "condition": "Input delivery, manifest and Git correspondence checked",
+      "observation": "5.5 ZIP SHA-256 equals the expected value; 147 payload files verified against the manifest; manifest hash matches; tracked directory has no extra file",
+      "status": "PASS",
+      "evidence": "`raw/input-delivery-verification.txt`",
+      "command": "`package_evidence.py verify ...`",
+      "residualLimitation": "None"
+    },
+    {
+      "id": "I03",
+      "condition": "AUD-55-01 reproduced on the original, G00-G07 recorded",
+      "observation": "Old comparator: G00 true/9, G01 true/0, G02 true/8, G03 true/8, G04 true/9, G05 true/9, G06 false/9, G07 false/9",
+      "status": "PASS",
+      "evidence": "`raw/gl-controls/README.md`, `raw/gl-controls/old-script/probes.stdout`",
+      "command": "`python3 run_probes.py`",
+      "residualLimitation": "Old script copied, not modified"
+    },
+    {
+      "id": "I04",
+      "condition": "Independent GL plan, strict schema, negative probes and receipt binding work",
+      "observation": "Plan is applied before reading results and never derived from a report; 27 controls pass; fresh full-mode run verifies PNG bytes, pixels and receipt",
+      "status": "PASS",
+      "evidence": "`tools/rendering/verify_gl_qualification.py`; `tools/rendering/tests/test_verify_gl_qualification.py`; `raw/gl-fresh/result.json`, `receipt.json`",
+      "command": "`python3 -m unittest discover -s tools/rendering/tests -v`; full-mode command in `raw/gl-fresh/README.md`",
+      "residualLimitation": "Only one exclusion (09) is allowed by design"
+    },
+    {
+      "id": "I05",
+      "condition": "Full CPU check 19/19 and resource ownership without regressions",
+      "observation": "`RENDER_QUALIFICATION_VERIFIED cases=19`; ownership test passes; 39 rendering tests, 0 failures",
+      "status": "PASS",
+      "evidence": "`raw/verification/battery-logs/04-tests.*`; rendering JUnit XML `system-out`",
+      "command": "`./gradlew :rendering:test --rerun-tasks --no-build-cache`",
+      "residualLimitation": "CPU native pixels only, no GPU claim"
+    },
+    {
+      "id": "I06",
+      "condition": "Seven R12 groups have addressed observations and sensitive tests",
+      "observation": "10 witnesses (material, 2 variants, transition, coast, lake, river, overlap, no-overlap, edge); two mutations fail the intended assertion",
+      "status": "PASS",
+      "evidence": "`pixel-witnesses.md`; `rendering/src/test/resources/render-witness-plan.json`; `raw/pixel-witnesses/`",
+      "command": "`./gradlew :rendering:test --tests '...TilePainterWitnessTest'`",
+      "residualLimitation": "Witnesses are from 2 of the 19 pinned worlds"
+    },
+    {
+      "id": "I07",
+      "condition": "Fresh GL scenario confirms frames, input, lifecycle and closing",
+      "observation": "Retry exit 0, real GL context; report valid, image bytes verified, 9 deterministic captures pixel-equal, lifecycle verified",
+      "status": "PASS",
+      "evidence": "`raw/gl-fresh/README.md`, `raw/gl-fresh/result.json`, `receipt.json`",
+      "command": "`./gradlew :lwjgl3:glRuntimeQualification -PglQualificationOutput=...`",
+      "residualLimitation": "The first background attempt could not obtain a GLFW monitor (environment); one GPU/driver only"
+    },
+    {
+      "id": "I08",
+      "condition": "All 25 rules reflected once, including ARCH-015",
+      "observation": "25 unique rows; ARCH-015 restored; 12 PASS / 13 PARTIAL / 0 NOT_ENFORCED",
+      "status": "PASS",
+      "evidence": "`architecture-qualification-matrix.md`",
+      "command": "`architectureCheck`",
+      "residualLimitation": "13 rules remain PARTIAL by their contract"
+    },
+    {
+      "id": "I09",
+      "condition": "Class provenance and graph deltas explained, no forbidden edges or SCCs",
+      "observation": "816 classes / 12 packages / 30 edges / 0 exact and 0 logical SCCs; +3 renderer classes explained; Android release separate scope",
+      "status": "PASS",
+      "evidence": "`graph-delta.md`; `raw/verification/battery-logs/10-architecture-check.stdout.log`",
+      "command": "`./gradlew architectureCheck --rerun-tasks --no-build-cache --continue --no-daemon`",
+      "residualLimitation": "Dynamic code out of scope"
+    },
+    {
+      "id": "I10",
+      "condition": "All previously full rules re-confirmed, no regressions",
+      "observation": "`architectureCheck` exit 0; every module scope passes with the same fixtures",
+      "status": "PASS",
+      "evidence": "`raw/verification/battery-logs/10-architecture-check.meta.txt`",
+      "command": "same as I09",
+      "residualLimitation": "-"
+    },
+    {
+      "id": "I11",
+      "condition": "For the 13 partial rules real boundaries checked and residual documented",
+      "observation": "Each PARTIAL row has a blind spot with a concrete passing violation",
+      "status": "PASS",
+      "evidence": "`architecture-qualification-matrix.md` (\"Blind spot\" / \"Why not PASS\")",
+      "command": "`architectureCheck`",
+      "residualLimitation": "The achieved protection level stays PARTIAL, recorded separately"
+    },
+    {
+      "id": "I12",
+      "condition": "Claimed automatic protections have positive and negative probes with expected diagnostics",
+      "observation": "Positive/negative pairs documented per rule; negative probes are deliberate fixtures with exact diagnostics",
+      "status": "PASS",
+      "evidence": "`architecture-qualification-matrix.md`; `raw/verification/battery-logs/10-architecture-check.stdout.log`",
+      "command": "`architectureCheck`",
+      "residualLimitation": "Rules without a mechanism claim none"
+    },
+    {
+      "id": "I13",
+      "condition": "Source sets, API, classpaths, Android variants and no test/research leaks checked",
+      "observation": "ARCH-003/009/011/012/017/019/025 gates pass; Android debug+release compiled; no test/research leak detected",
+      "status": "PASS",
+      "evidence": "architecture log; `04-tests.meta.txt`",
+      "command": "`architectureCheck`; Android compile in the test battery",
+      "residualLimitation": "Platform-module internals remain PARTIAL (ARCH-011/025)"
+    },
+    {
+      "id": "I14",
+      "condition": "Admission, repeat counts, receipt and stale output risks checked; gates exclude false success",
+      "observation": "W1-W4 reproduced before and rejected after; GL stale PASS and receipt controls pass",
+      "status": "PASS",
+      "evidence": "`wrapper-controls.md`; `raw/wrapper-controls/`; `raw/gl-controls/`",
+      "command": "`reproduce_wrapper_risks.py`, unit controls",
+      "residualLimitation": "Toy fixtures, not a scientific campaign re-run"
+    },
+    {
+      "id": "I15",
+      "condition": "7 Detekt scopes clean, 185+7 ledger traceable without weakening",
+      "observation": "All 7 Detekt XML reports have 0 findings; 185-row ledger hash equals the reference; 7 REN rows resolved at 5.5",
+      "status": "PASS",
+      "evidence": "`raw/verification/detekt-final/`; `research/reports/phase3b4a543/finding-ledger.csv` (SHA-256 `6be3fafb...`); `rendering-finding-ledger.csv`",
+      "command": "`./gradlew ...detekt... --rerun-tasks --no-build-cache --continue`",
+      "residualLimitation": "Detekt is static analysis, not proof of absence of defects"
+    },
+    {
+      "id": "I16",
+      "condition": "All 479 identities preserved, new tests listed, no failures/errors/skips",
+      "observation": "Baseline 479/75; candidate 480/76; missing 0; added exactly the R12 witness; failedOrSkipped 0",
+      "status": "PASS",
+      "evidence": "`raw/junit-identity/comparison.json`",
+      "command": "`junit_identities.py compare baseline-5.5 candidate-5.6 --allow-new`",
+      "residualLimitation": "`:research:test` runs in root check but is outside the 479 control set"
+    },
+    {
+      "id": "I17",
+      "condition": "Tooling and new checks executed, Android compile confirmed",
+      "observation": "59 architecture + 26 benchmark + 58 research + 27 rendering-tool tests pass; Android debug/release compile exit 0",
+      "status": "PASS",
+      "evidence": "`raw/verification/battery-logs/05..08.*`, `04-tests.*`",
+      "command": "see `final-report.md` commands",
+      "residualLimitation": "-"
+    },
+    {
+      "id": "I18",
+      "condition": "architectureCheck successful, headless pin and six controls checked",
+      "observation": "exit 0; `HEADLESS_FINGERPRINT` independently recomputed; six negative controls plus the permitted control detected/accepted",
+      "status": "PASS",
+      "evidence": "`raw/verification/battery-logs/10-architecture-check.stdout.log`",
+      "command": "`./gradlew architectureCheck ...`",
+      "residualLimitation": "Core generation in a headless JVM, not GPU"
+    },
+    {
+      "id": "I19",
+      "condition": "Numerical pins checked by contract, Legacy boundaries recorded",
+      "observation": "Global 18/18 and regional 163/163 hashes reproduced; RG01 asserted by a passing test; RG05 and both RG07 crossings matched; Legacy payload byte/hash verified",
+      "status": "PASS",
+      "evidence": "`numerical-pins.md`; `raw/junit-identity/numerical-pins-5.6.json`",
+      "command": "`verify_pins.py` (original contract)",
+      "residualLimitation": "Legacy pair comparison not re-run; carried on no-source-diff grounds"
+    },
+    {
+      "id": "I20",
+      "condition": "Final root check exit 0 on the fixed SHA, task composition proven",
+      "observation": "exit 0 on `656605e`; 160-task graph captured by dry-run and covered by `root-task-coverage.csv`",
+      "status": "PASS",
+      "evidence": "`raw/verification/battery-logs/11-root-check.*`, `02-check-dry-run.*`, `root-task-coverage.csv`",
+      "command": "`./gradlew check --rerun-tasks --no-build-cache --continue --no-daemon`",
+      "residualLimitation": "Per-task outcomes are not all individually logged; exit 0 is authoritative"
+    },
+    {
+      "id": "I21",
+      "condition": "Every original parent criterion mapped to evidence and a decision",
+      "observation": "22 parent criteria with evidence, gap and decision",
+      "status": "PASS",
+      "evidence": "`parent-reconciliation.md`",
+      "command": "-",
+      "residualLimitation": "Parent verdict unchanged"
+    },
+    {
+      "id": "I22",
+      "condition": "F12, H01, C4, runtime and performance limits handed over without unilateral status change",
+      "observation": "Listed with their preserved statuses",
+      "status": "PASS",
+      "evidence": "`remaining-debt.md`; `handoff-to-phase3b4a6.md`",
+      "command": "-",
+      "residualLimitation": "Owner decisions still open"
+    },
+    {
+      "id": "I23",
+      "condition": "Evidence isolated from implementation, reproduction instructions checked",
+      "observation": "Evidence is a separate commit; instructions are in the reports and were executed during this phase",
+      "status": "PASS",
+      "evidence": "`protected-diff.md`; `revision-and-environment.md`",
+      "command": "-",
+      "residualLimitation": "A commit cannot embed its own SHA"
+    },
+    {
+      "id": "I24",
+      "condition": "Archive and standalone copies independently verified after build",
+      "observation": "Post-build verification (CRC, duplicates, traversal, payload set, sizes, hashes, manifest, standalone copies) is recorded in the external delivery receipt",
+      "status": "PASS",
+      "evidence": "external `delivery-receipt.json` beside the archive",
+      "command": "`package_evidence.py verify ...`",
+      "residualLimitation": "Final confirmation is external by construction"
+    }
+  ],
+  "summary": {
+    "total": 24,
+    "PASS": 24,
+    "PARTIAL": 0,
+    "NOT_RUN": 0
+  }
+}

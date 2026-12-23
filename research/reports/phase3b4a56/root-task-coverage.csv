@@ -1,0 +1,161 @@
+task,in_root_check_graph,executed_in_root_check,separate_command,separate_log,outputs,outcome_note
+:moduleResolutionArchitectureCheck,yes,yes (root exit 0),architectureCheck,10-architecture-check.stdout.log,,individually observed in separate run
+:core:checkKotlinGradlePluginConfigurationErrors,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:compileKotlin,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:generateEffectiveLombokConfig,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:compileJava,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:rendering:checkKotlinGradlePluginConfigurationErrors,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:rendering:compileKotlin,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:rendering:generateEffectiveLombokConfig,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:rendering:compileJava,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:rendering:generateAssetList,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:rendering:processResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:rendering:classes,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:rendering:jar,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:generateAssetList,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:processResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:classes,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:jar,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:checkKotlinGradlePluginConfigurationErrors,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:preBuild,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:preDebugBuild,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:checkDebugAarMetadata,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:generateDebugResValues,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:mapDebugSourceSetPaths,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:generateDebugResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:mergeDebugResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:packageDebugResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:parseDebugLocalResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:createDebugCompatibleScreenManifests,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:extractDeepLinksDebug,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:processDebugMainManifest,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:processDebugManifest,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:processDebugManifestForPackage,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:processDebugResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:compileDebugKotlin,yes,yes (root exit 0),test battery,04-tests.stdout.log,,individually observed in separate run
+:android:preReleaseBuild,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:checkReleaseAarMetadata,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:generateReleaseResValues,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:mapReleaseSourceSetPaths,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:generateReleaseResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:mergeReleaseResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:packageReleaseResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:parseReleaseLocalResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:createReleaseCompatibleScreenManifests,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:extractDeepLinksRelease,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:processReleaseMainManifest,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:processReleaseManifest,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:processReleaseManifestForPackage,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:processReleaseResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:compileReleaseKotlin,yes,yes (root exit 0),test battery,04-tests.stdout.log,,individually observed in separate run
+:lwjgl3:checkKotlinGradlePluginConfigurationErrors,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:lwjgl3:compileKotlin,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:lwjgl3:generateEffectiveLombokConfig,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:lwjgl3:compileJava,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:lwjgl3:generateAssetList,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:lwjgl3:processResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:lwjgl3:classes,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:research:checkKotlinGradlePluginConfigurationErrors,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:research:compileKotlin,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:research:generateEffectiveLombokConfig,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:research:compileJava,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:research:generateAssetList,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:research:processResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:research:classes,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:repositoryGraphArchitectureCheck,yes,yes (root exit 0),architectureCheck,10-architecture-check.stdout.log,,individually observed in separate run
+:core:deterministicKernelArchitectureCheck,yes,yes (root exit 0),architectureCheck,10-architecture-check.stdout.log,,individually observed in separate run
+:core:compileHeadlessTestKotlin,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:generateHeadlessTestEffectiveLombokConfig,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:compileHeadlessTestJava,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:processHeadlessTestResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:headlessTestClasses,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:compileResearchKotlin,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:generateResearchEffectiveLombokConfig,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:compileResearchJava,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:processResearchResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:researchClasses,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:compileTestKotlin,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:generateTestEffectiveLombokConfig,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:compileTestJava,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:processTestResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:testClasses,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:compileResearchTestKotlin,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:generateResearchTestEffectiveLombokConfig,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:compileResearchTestJava,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:processResearchTestResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:researchTestClasses,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:headlessRuntimeQualification,yes,yes (root exit 0),architectureCheck,10-architecture-check.stdout.log,,individually observed in separate run
+:core:internalApiArchitectureCheck,yes,yes (root exit 0),architectureCheck,10-architecture-check.stdout.log,,individually observed in separate run
+:core:logicalDependencyArchitectureCheck,yes,yes (root exit 0),architectureCheck,10-architecture-check.stdout.log,,individually observed in separate run
+:lwjgl3:jar,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:lwjgl3:compileTestKotlin,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:lwjgl3:generateTestEffectiveLombokConfig,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:lwjgl3:compileTestJava,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:lwjgl3:processTestResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:lwjgl3:testClasses,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:rendering:compileTestKotlin,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:rendering:generateTestEffectiveLombokConfig,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:rendering:compileTestJava,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:rendering:processTestResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:rendering:testClasses,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:research:jar,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:research:compileTestKotlin,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:research:generateTestEffectiveLombokConfig,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:research:compileTestJava,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:research:processTestResources,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:research:testClasses,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:productionTestIsolationArchitectureCheck,yes,yes (root exit 0),architectureCheck,10-architecture-check.stdout.log,,individually observed in separate run
+:core:spatialStreamingArchitectureCheck,yes,yes (root exit 0),architectureCheck,10-architecture-check.stdout.log,,individually observed in separate run
+:architectureCheck,yes,yes (root exit 0),architectureCheck,10-architecture-check.stdout.log,,individually observed in separate run
+:android:detekt,yes,yes (root exit 0),detekt battery,03-detekt.stdout.log,,individually observed in separate run
+:android:javaPreCompileDebug,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:compileDebugJavaWithJavac,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:bundleDebugClassesToCompileJar,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:preDebugAndroidTestBuild,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:generateDebugAndroidTestResValues,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:generateDebugAndroidTestLintModel,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:extractProguardFiles,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:generateDebugLintReportModel,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:preDebugUnitTestBuild,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:generateDebugUnitTestLintModel,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:lintAnalyzeDebug,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:lintAnalyzeDebugAndroidTest,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:lintAnalyzeDebugUnitTest,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:lintReportDebug,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:lintDebug,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:lint,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:bundleDebugClassesToRuntimeJar,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:compileDebugUnitTestKotlin,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:javaPreCompileDebugUnitTest,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:compileDebugUnitTestJavaWithJavac,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:processDebugJavaRes,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:processDebugUnitTestJavaRes,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:testDebugUnitTest,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:buildKotlinToolingMetadata,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:javaPreCompileRelease,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:compileReleaseJavaWithJavac,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:bundleReleaseClassesToRuntimeJar,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:bundleReleaseClassesToCompileJar,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:compileReleaseUnitTestKotlin,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:preReleaseUnitTestBuild,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:javaPreCompileReleaseUnitTest,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:compileReleaseUnitTestJavaWithJavac,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:processReleaseJavaRes,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:processReleaseUnitTestJavaRes,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:testReleaseUnitTest,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:test,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:android:check,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:core:detekt,yes,yes (root exit 0),detekt battery,03-detekt.stdout.log,,individually observed in separate run
+:core:researchTest,yes,yes (root exit 0),test battery,04-tests.stdout.log,,individually observed in separate run
+:core:test,yes,yes (root exit 0),test battery,04-tests.stdout.log,,individually observed in separate run
+:core:check,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:lwjgl3:detekt,yes,yes (root exit 0),detekt battery,03-detekt.stdout.log,,individually observed in separate run
+:lwjgl3:terrainRendererArchitectureCheck,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:lwjgl3:test,yes,yes (root exit 0),test battery,04-tests.stdout.log,,individually observed in separate run
+:lwjgl3:check,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:rendering:detekt,yes,yes (root exit 0),detekt battery,03-detekt.stdout.log,,individually observed in separate run
+:rendering:test,yes,yes (root exit 0),test battery,04-tests.stdout.log,,individually observed in separate run
+:rendering:check,yes,yes (root exit 0),,,,executed only inside root check; exit 0
+:research:detekt,yes,yes (root exit 0),detekt battery,03-detekt.stdout.log,,individually observed in separate run
+:research:test,yes,yes (root exit 0),,,,executed only inside root check (not part of the 479-identity control set); exit 0
+:research:check,yes,yes (root exit 0),,,,executed only inside root check; exit 0

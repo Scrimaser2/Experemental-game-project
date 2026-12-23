@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dungeonMaster.generation.TilePainterWitnessTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-23T08:56:49.383Z" hostname="MacBook-Pro.local" time="1.05">
+  <properties/>
+  <testcase name="R12 witnesses match the pinned baseline pixels()" classname="com.dungeonMaster.generation.TilePainterWitnessTest" time="0.957">
+    <failure message="org.opentest4j.AssertionFailedError: overlap: 8x8 local digest ==&gt; expected: &lt;9440f7e20177028a076c88463564ef5d313df311c320bde54d8e1a5daed770f4&gt; but was: &lt;f178a318679d9b31500f82f01387e3ff18de7423941ca3c6dc996e4b80208154&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: overlap: 8x8 local digest ==&gt; expected: &lt;9440f7e20177028a076c88463564ef5d313df311c320bde54d8e1a5daed770f4&gt; but was: &lt;f178a318679d9b31500f82f01387e3ff18de7423941ca3c6dc996e4b80208154&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.dungeonMaster.generation.TilePainterWitnessTest.R12 witnesses match the pinned baseline pixels(TilePainterWitnessTest.kt:92)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
