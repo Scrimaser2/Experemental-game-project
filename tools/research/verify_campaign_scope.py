@@ -35,6 +35,7 @@ RECEIPT_SCHEMA = "campaign-scope-receipt-v1"
 SIDES = ("reference", "candidate")
 
 ADMISSION_PASS = "SOURCE_ADMISSION_PASS"
+ADMISSION_NOT_APPLICABLE = "SOURCE_ADMISSION_NOT_APPLICABLE"
 SCIENCE_EQUIVALENT = "SCIENCE_EQUIVALENT"
 FULL_QUALIFIED = "FULL_CAMPAIGN_QUALIFIED"
 NOT_QUALIFIED = "NOT_QUALIFIED"
@@ -154,6 +155,9 @@ def validate_plan(plan):
             "plan corpus.units_per_key must be a positive integer")
     require(corpus.get("duplicate_policy", "reject") in ("reject", "collapse"),
             "plan corpus.duplicate_policy must be reject or collapse")
+    if "require_source_admission" in plan:
+        require(isinstance(plan["require_source_admission"], bool),
+                "plan require_source_admission must be a boolean")
     template = corpus.get("case_key_template")
     if template is not None:
         require(isinstance(template, dict) and isinstance(template.get("pattern"), str)
@@ -249,6 +253,11 @@ def check_file_scope(plan, side, inventory):
 
 
 def derive_corpus(engine, plan, side, root):
+    """Returns (corpus file, unique keys, raw keys in file order).
+
+    ``raw keys`` keeps every row, so the observed number of execution units per
+    key is measured instead of assumed from the plan multiplier.
+    """
     corpus = plan["corpus"]
     matches = sorted(rel for rel in engine.inventory(root) if pattern_matches(rel, corpus["file_pattern"]))
     if len(matches) != 1:
@@ -273,10 +282,10 @@ def derive_corpus(engine, plan, side, root):
     if corpus.get("duplicate_policy", "reject") == "reject" and len(unique) != len(keys):
         duplicates = sorted({key for key in keys if keys.count(key) > 1})
         raise ScopeMismatch(f"{side}: duplicated corpus keys {duplicates[:5]}")
-    return rel, unique
+    return rel, unique, keys
 
 
-def check_corpus(plan, side, keys):
+def check_corpus(plan, side, keys, raw_keys):
     expected = [entry["key"] for entry in plan["corpus"]["expected"]]
     expected_set, actual_set = set(expected), set(keys)
     missing = sorted(expected_set - actual_set)
@@ -288,6 +297,15 @@ def check_corpus(plan, side, keys):
     declared = plan["mode_case_counts"][mode]
     if len(keys) != declared:
         raise ScopeMismatch(f"{side}: mode {mode} declares {declared} cases but the corpus has {len(keys)}")
+    units = plan["corpus"].get("units_per_key", 1)
+    observed = {}
+    for key in raw_keys:
+        observed[key] = observed.get(key, 0) + 1
+    short = sorted(key for key in expected if observed.get(key, 0) != units)
+    if short:
+        raise ScopeMismatch(
+            f"{side}: observed execution units per key differ from the plan "
+            f"(units_per_key={units}): {[(key, observed.get(key, 0)) for key in short[:5]]}")
 
 
 def expected_pins(plan):
@@ -327,12 +345,11 @@ def qualification(plan, reference, candidate, mode_override=None):
     for side, root in (("reference", reference), ("candidate", candidate)):
         try:
             check_file_scope(plan, side, inventories[side])
-            corpus_rel, keys = derive_corpus(engine, plan, side, root)
-            check_corpus(plan, side, keys)
+            corpus_rel, keys, raw_keys = derive_corpus(engine, plan, side, root)
+            check_corpus(plan, side, keys, raw_keys)
         except ScopeMismatch as exc:
             scope_ok = False
             reasons.append(str(exc))
-            corpus_rel, keys = None, []
     side_receipts = {}
     for side in SIDES:
         side_receipts[side] = {
@@ -340,12 +357,17 @@ def qualification(plan, reference, candidate, mode_override=None):
             "inventory_sha256": inventory_digest(inventories[side]),
         }
     # Re-derive corpus keys per side for the receipt even after a scope failure.
+    observed_units = {}
     for side, root in (("reference", reference), ("candidate", candidate)):
         try:
-            rel, keys = derive_corpus(engine, plan, side, root)
-            side_receipts[side].update({"corpus_file": rel, "corpus_count": len(keys), "corpus_keys_sha256": keys_digest(keys)})
+            rel, keys, raw_keys = derive_corpus(engine, plan, side, root)
+            observed_units[side] = len(raw_keys)
+            side_receipts[side].update({"corpus_file": rel, "corpus_count": len(keys),
+                                       "corpus_rows": len(raw_keys), "corpus_keys_sha256": keys_digest(keys)})
         except ScopeMismatch:
-            side_receipts[side].update({"corpus_file": None, "corpus_count": None, "corpus_keys_sha256": None})
+            observed_units[side] = None
+            side_receipts[side].update({"corpus_file": None, "corpus_count": None,
+                                       "corpus_rows": None, "corpus_keys_sha256": None})
 
     admission = "NOT_RUN"
     equivalent = False
@@ -372,15 +394,26 @@ def qualification(plan, reference, candidate, mode_override=None):
     except engine.CompareError as exc:
         raise ScopeError(f"comparator rejected the trees as invalid input: {exc}") from exc
 
-    admission_ok = admission in ("PASS", "NOT_APPLICABLE")
+    expected_units = plan["mode_case_counts"].get(requested, 0) * plan["corpus"].get("units_per_key", 1)
+    repeats_ok = all(units == expected_units for units in observed_units.values())
+    require_admission = plan.get("require_source_admission", False)
+    admission_ok = admission == "PASS" or (admission == "NOT_APPLICABLE" and not require_admission)
+    if admission == "NOT_APPLICABLE" and require_admission:
+        reasons.append("source admission is mandatory for this plan but the comparator reported NOT_APPLICABLE")
     mode_ok = requested == plan["requested_mode"]
     if not mode_ok:
         reasons.append(f"requested mode {requested!r} differs from the declared plan mode {plan['requested_mode']!r}")
     if not equivalent:
         reasons.append(f"comparator found {comparator_receipt.get('difference_count', 'unknown')} difference(s)")
-    full = admission_ok and equivalent and scope_ok and mode_ok
+    if not repeats_ok:
+        reasons.append(f"observed execution units {observed_units} differ from the planned {expected_units}")
+    full = admission_ok and equivalent and scope_ok and mode_ok and repeats_ok
+    admission_status = {
+        "PASS": ADMISSION_PASS,
+        "NOT_APPLICABLE": ADMISSION_NOT_APPLICABLE,
+    }.get(admission, NOT_QUALIFIED)
     statuses = {
-        "source_admission": ADMISSION_PASS if admission_ok else NOT_QUALIFIED,
+        "source_admission": admission_status,
         "science_equivalence": SCIENCE_EQUIVALENT if equivalent else NOT_QUALIFIED,
         "campaign_scope": "PASS" if scope_ok else NOT_QUALIFIED,
         "full_campaign": FULL_QUALIFIED if full else NOT_QUALIFIED,
@@ -393,7 +426,8 @@ def qualification(plan, reference, candidate, mode_override=None):
         "requested_mode": requested,
         "declared_mode": plan["requested_mode"],
         "expected_case_count": plan["mode_case_counts"].get(requested),
-        "expected_execution_units": plan["mode_case_counts"].get(requested, 0) * plan["corpus"].get("units_per_key", 1),
+        "expected_execution_units": expected_units,
+        "observed_execution_units": observed_units,
         "statuses": statuses,
         "admission": admission,
         "sides": side_receipts,
@@ -422,17 +456,23 @@ def verify_receipt(plan, receipt_path, reference, candidate):
         require(recorded.get("inventory_sha256") == inventory_digest(inventory),
                 f"{side} receipt is stale or foreign: actual tree inventory differs")
         require(recorded.get("file_count") == len(inventory), f"{side} receipt file count is stale")
-        rel, keys = derive_corpus(engine, plan, side, root)
+        rel, keys, raw_keys = derive_corpus(engine, plan, side, root)
         require(recorded.get("corpus_file") == rel and recorded.get("corpus_keys_sha256") == keys_digest(keys),
                 f"{side} receipt is stale or foreign: corpus keys differ")
+        require(recorded.get("corpus_count") == len(keys) and recorded.get("corpus_rows") == len(raw_keys),
+                f"{side} receipt is stale or foreign: corpus row counts differ")
     expected, code = qualification(plan, reference, candidate)
     for name, value in expected["statuses"].items():
         require(receipt.get("statuses", {}).get(name) == value,
                 f"receipt status {name} is not reproducible from the actual trees")
-    require(receipt.get("comparator", {}).get("policy_sha256") == plan["comparator"]["policy_sha256"],
-            "receipt comparator policy is foreign")
-    require(receipt.get("comparator", {}).get("engine_sha256") == plan["comparator"]["engine_sha256"],
-            "receipt comparator engine is foreign")
+    for name in ("expected_case_count", "expected_execution_units", "observed_execution_units",
+                 "admission", "requested_mode", "declared_mode", "reasons"):
+        require(receipt.get(name) == expected[name],
+                f"receipt field {name!r} is not reproducible from the actual trees")
+    for name in ("policy_sha256", "engine_sha256", "qualification_status", "differences",
+                 "difference_count", "raw_byte_differences"):
+        require(receipt.get("comparator", {}).get(name) == expected["comparator"].get(name),
+                f"receipt comparator field {name!r} is not reproducible from the actual trees")
     print(f"RECEIPT_VERIFIED status={expected['statuses']['full_campaign']}")
     return code
 
@@ -462,6 +502,14 @@ def main(argv=None):
         return code
     except (ScopeError, OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
+        if args.out:
+            # Fail closed: a stale PASS receipt must not survive an invalid input.
+            try:
+                Path(args.out).write_text(json.dumps(
+                    {"schema": RECEIPT_SCHEMA, "status": INVALID_INPUT, "error": str(exc)},
+                    indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            except OSError:
+                pass
         return EXIT_INVALID
 
 

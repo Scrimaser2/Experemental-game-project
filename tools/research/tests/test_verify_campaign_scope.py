@@ -280,6 +280,83 @@ class ScopeControls(unittest.TestCase):
         self.assertEqual(code, scope.EXIT_NOT_QUALIFIED)
         self.assertTrue(any("unexpected" in reason for reason in receipt["reasons"]))
 
+    def test_not_applicable_admission_is_not_reported_as_pass(self):
+        per_case = write_tree(self.ref, CASES)
+        write_tree(self.cand, CASES, sidecar=True)
+        plan = build_plan(self.tmp, self.ref, self.cand, per_case=per_case)
+        receipt, code = self.run_case(plan)
+        self.assertEqual(receipt["admission"], "NOT_APPLICABLE")
+        self.assertEqual(receipt["statuses"]["source_admission"], scope.ADMISSION_NOT_APPLICABLE)
+        self.assertNotEqual(receipt["statuses"]["source_admission"], scope.ADMISSION_PASS)
+        self.assertEqual(code, scope.EXIT_FULL)
+
+    def test_mandatory_admission_without_admission_block_is_not_qualified(self):
+        per_case = write_tree(self.ref, CASES)
+        write_tree(self.cand, CASES, sidecar=True)
+        plan = build_plan(self.tmp, self.ref, self.cand, per_case=per_case)
+        plan["require_source_admission"] = True
+        plan["plan_sha256"] = scope.plan_digest(plan)
+        receipt, code = self.run_case(plan)
+        self.assertEqual(code, scope.EXIT_NOT_QUALIFIED)
+        self.assertTrue(any("mandatory" in reason for reason in receipt["reasons"]))
+
+    def test_units_per_key_requires_observed_repeats(self):
+        doubled = corpus_text(CASES + CASES)
+        write_tree(self.ref, CASES, extra={"transit-replay.csv": doubled})
+        write_tree(self.cand, CASES, sidecar=True, extra={"transit-replay.csv": doubled})
+        plan = build_plan(self.tmp, self.ref, self.cand, corpus_override={"units_per_key": 2})
+        receipt, code = self.run_case(plan)
+        self.assertEqual(code, scope.EXIT_FULL)
+        self.assertEqual(receipt["expected_execution_units"], 4)
+        self.assertEqual(receipt["observed_execution_units"], {"reference": 4, "candidate": 4})
+        # Same key set, one repeat removed: the multiplier alone must not qualify.
+        short = corpus_text(CASES + CASES[:1])
+        write_tree(self.ref, CASES, extra={"transit-replay.csv": short})
+        receipt, code = self.run_case(plan)
+        self.assertEqual(code, scope.EXIT_NOT_QUALIFIED)
+        self.assertTrue(any("execution units" in reason for reason in receipt["reasons"]))
+
+    def test_verify_receipt_rejects_tampered_secondary_fields(self):
+        per_case = write_tree(self.ref, CASES)
+        write_tree(self.cand, CASES, sidecar=True)
+        plan = build_plan(self.tmp, self.ref, self.cand, per_case=per_case)
+        plan_path = self.write_plan(plan)
+        receipt_path = self.tmp / "receipt.json"
+        self.assertEqual(scope.main(["--plan", str(plan_path), "--reference", str(self.ref),
+                                     "--candidate", str(self.cand), "--out", str(receipt_path)]), scope.EXIT_FULL)
+        original = json.loads(receipt_path.read_text())
+        tampered = [
+            ("expected_execution_units", 999),
+            ("reasons", ["invented reason"]),
+        ]
+        for field, value in tampered:
+            document = json.loads(json.dumps(original))
+            document[field] = value
+            path = self.tmp / f"tampered-{field}.json"
+            path.write_text(json.dumps(document))
+            with self.assertRaises(scope.ScopeError, msg=field):
+                scope.verify_receipt(plan, path, self.ref, self.cand)
+        document = json.loads(json.dumps(original))
+        document["comparator"]["difference_count"] = 88
+        path = self.tmp / "tampered-difference-count.json"
+        path.write_text(json.dumps(document))
+        with self.assertRaises(scope.ScopeError):
+            scope.verify_receipt(plan, path, self.ref, self.cand)
+
+    def test_invalid_input_rewrites_stale_out(self):
+        per_case = write_tree(self.ref, CASES)
+        write_tree(self.cand, CASES, sidecar=True)
+        plan = build_plan(self.tmp, self.ref, self.cand, per_case=per_case)
+        plan_path = self.write_plan(plan)
+        receipt_path = self.tmp / "receipt.json"
+        self.assertEqual(scope.main(["--plan", str(plan_path), "--reference", str(self.ref),
+                                     "--candidate", str(self.cand), "--out", str(receipt_path)]), scope.EXIT_FULL)
+        self.assertEqual(json.loads(receipt_path.read_text())["statuses"]["full_campaign"], scope.FULL_QUALIFIED)
+        code = scope.main(["--plan", str(plan_path), "--reference", str(self.tmp / "missing"),
+                           "--candidate", str(self.cand), "--out", str(receipt_path)])
+        self.assertEqual(code, scope.EXIT_INVALID)
+        self.assertEqual(json.loads(receipt_path.read_text())["status"], scope.INVALID_INPUT)
+
     def write_plan(self, plan):
         path = self.tmp / f"plan-{plan['plan_sha256'][:8]}.json"
         path.write_text(json.dumps(plan, indent=2, sort_keys=True) + "\n")

@@ -1,0 +1,54 @@
+{
+  "schema": "gl-qualification-plan/1",
+  "planId": "phase3b4a55-gl-runtime-qualification-v1",
+  "source": {
+    "harness": "lwjgl3/src/test/kotlin/com/dungeonMaster/lwjgl3/qualification/GlRuntimeQualification.kt",
+    "contract": "research/reports/phase3b4a55/contracts/resource-ownership-and-failure-contract.md",
+    "reportSchema": "gl-runtime-qualification/1",
+    "derivation": "The capture ids, their order, frames and sizes are the capture() calls of the harness; the input storyline is the step(frame) state machine; the ownership facts are the checks of create/step/dispose. No value below is derived from a candidate report."
+  },
+  "window": {
+    "initial": {"width": 1920, "height": 1080},
+    "resized": {"width": 1280, "height": 720}
+  },
+  "captures": [
+    {"id": "01-menu-initial", "frame": 5, "width": 1920, "height": 1080, "deterministic": true, "compare": true},
+    {"id": "02-seed-dialog", "frame": 9, "width": 1920, "height": 1080, "deterministic": true, "compare": true},
+    {"id": "03-seed-dialog-typed", "frame": 13, "width": 1920, "height": 1080, "deterministic": true, "compare": true},
+    {"id": "04-world-first", "frame": 17, "width": 1920, "height": 1080, "deterministic": true, "compare": true},
+    {"id": "05-world-panned", "frame": 20, "width": 1920, "height": 1080, "deterministic": true, "compare": true},
+    {"id": "06-world-resized", "frame": 24, "width": 1280, "height": 720, "deterministic": true, "compare": true},
+    {"id": "07-menu-returned", "frame": 28, "width": 1280, "height": 720, "deterministic": true, "compare": true},
+    {"id": "08-menu-dialog-after-return", "frame": 31, "width": 1280, "height": 720, "deterministic": true, "compare": true},
+    {"id": "09-world-time-seed", "frame": 35, "width": 1280, "height": 720, "deterministic": false, "compare": false},
+    {"id": "10-menu-final", "frame": 39, "width": 1280, "height": 720, "deterministic": true, "compare": true}
+  ],
+  "seedInput": {
+    "capLength": 18,
+    "capPrefix": "24301",
+    "typedForFirstWorld": "24301",
+    "typedForSecondWorld": "",
+    "dialogFieldAt": {
+      "02-seed-dialog": "",
+      "03-seed-dialog-typed": "24301",
+      "08-menu-dialog-after-return": ""
+    },
+    "backspacesToClearCappedField": 18
+  },
+  "input": {
+    "rightClickFrame": 5,
+    "firstEnterFrame": 6,
+    "firstStartFrame": 13,
+    "dragFrame": 18,
+    "resizeFrame": 21,
+    "returnEscapeFrame": 25,
+    "reopenClickFrame": 29,
+    "secondStartFrame": 31,
+    "secondEscapeFrame": 36,
+    "shutdownFrame": 41
+  },
+  "lifecycle": {
+    "handles": ["world", "atlas", "background", "font"],
+    "pixmapDisposed": true
+  }
+}
