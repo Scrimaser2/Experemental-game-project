@@ -1,6 +1,6 @@
 # Acceptance matrix - Phase 3B.4a.6.1
 
-Generated from `acceptance-matrix.json` (rpg-acceptance-matrix/1). Phase verdict: `PHASE_3B4A61_PERFORMANCE_BASELINE_PARTIALLY_ACCEPTED`.
+Generated from `acceptance-matrix.json` (rpg-acceptance-matrix/1). Phase verdict: `PHASE_3B4A61_PERFORMANCE_BASELINE_COMPLETE`.
 
 | ID | Condition | Status | Observation | Evidence |
 |---|---|---|---|---|

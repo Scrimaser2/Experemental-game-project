@@ -34,7 +34,7 @@ the three forks and equal to the historical C evidence. RG05 keeps
 
 ## Four decisions
 
-1. `PHASE_3B4A61_PERFORMANCE_BASELINE_PARTIALLY_ACCEPTED`
+1. `PHASE_3B4A61_PERFORMANCE_BASELINE_COMPLETE`
 2. `LOCAL_BASELINE = BLOCKED_REPEATABILITY` - 6 of 6 pairs present, 6 of 18
    gate combinations pass (all allocation metrics; all wall/CPU fail)
 3. `HISTORICAL_ROUTING = PHASE_3B4A41B3_REGIONAL_ROUTING_PERFORMANCE_BLOCKED_REPEATABILITY`
