@@ -1,0 +1,1257 @@
+{
+  "decision": "PASS iff max(fork medians)/min(fork medians)-1 <= 0.05",
+  "details": [
+    {
+      "case": "adaptive-routing",
+      "fork_medians": [
+        115.4967705,
+        187.595125,
+        106.6400835
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 115.4967705,
+          "mean": 115.4967705,
+          "median": 115.4967705,
+          "min": 115.4967705,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 187.595125,
+          "mean": 187.595125,
+          "median": 187.595125,
+          "min": 187.595125,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 106.6400835,
+          "mean": 106.6400835,
+          "median": 106.6400835,
+          "min": 106.6400835,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "wall_ms",
+      "mode": "shared-contracts",
+      "relative_spread": 0.7591427054724689,
+      "status": "FAIL"
+    },
+    {
+      "case": "adaptive-routing",
+      "fork_medians": [
+        103.5555,
+        111.8315,
+        96.9205
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 103.5555,
+          "mean": 103.5555,
+          "median": 103.5555,
+          "min": 103.5555,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 111.8315,
+          "mean": 111.8315,
+          "median": 111.8315,
+          "min": 111.8315,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 96.9205,
+          "mean": 96.9205,
+          "median": 96.9205,
+          "min": 96.9205,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "thread_cpu_ms",
+      "mode": "shared-contracts",
+      "relative_spread": 0.15384774118994438,
+      "status": "FAIL"
+    },
+    {
+      "case": "adaptive-routing",
+      "fork_medians": [
+        588184588.0,
+        587879260.0,
+        588189952.0
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 588184588.0,
+          "mean": 588184588.0,
+          "median": 588184588.0,
+          "min": 588184588.0,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 587879260.0,
+          "mean": 587879260.0,
+          "median": 587879260.0,
+          "min": 587879260.0,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 588189952.0,
+          "mean": 588189952.0,
+          "median": 588189952.0,
+          "min": 588189952.0,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "allocated_bytes",
+      "mode": "shared-contracts",
+      "relative_spread": 0.000528496276599455,
+      "status": "PASS"
+    },
+    {
+      "case": "adaptive-routing",
+      "fork_medians": [
+        125.62368749999999,
+        248.02075050000002,
+        112.84287499999999
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 125.62368749999999,
+          "mean": 125.62368749999999,
+          "median": 125.62368749999999,
+          "min": 125.62368749999999,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 248.02075050000002,
+          "mean": 248.02075050000002,
+          "median": 248.02075050000002,
+          "min": 248.02075050000002,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 112.84287499999999,
+          "mean": 112.84287499999999,
+          "median": 112.84287499999999,
+          "min": 112.84287499999999,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "wall_ms",
+      "mode": "uncached",
+      "relative_spread": 1.1979300908453463,
+      "status": "FAIL"
+    },
+    {
+      "case": "adaptive-routing",
+      "fork_medians": [
+        110.94550000000001,
+        132.4265,
+        102.382
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 110.94550000000001,
+          "mean": 110.94550000000001,
+          "median": 110.94550000000001,
+          "min": 110.94550000000001,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 132.4265,
+          "mean": 132.4265,
+          "median": 132.4265,
+          "min": 132.4265,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 102.382,
+          "mean": 102.382,
+          "median": 102.382,
+          "min": 102.382,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "thread_cpu_ms",
+      "mode": "uncached",
+      "relative_spread": 0.29345490418237574,
+      "status": "FAIL"
+    },
+    {
+      "case": "adaptive-routing",
+      "fork_medians": [
+        601151628.0,
+        600746644.0,
+        601157168.0
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 601151628.0,
+          "mean": 601151628.0,
+          "median": 601151628.0,
+          "min": 601151628.0,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 600746644.0,
+          "mean": 600746644.0,
+          "median": 600746644.0,
+          "min": 600746644.0,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 601157168.0,
+          "mean": 601157168.0,
+          "median": 601157168.0,
+          "min": 601157168.0,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "allocated_bytes",
+      "mode": "uncached",
+      "relative_spread": 0.0006833562935393278,
+      "status": "PASS"
+    },
+    {
+      "case": "known-unsatisfied",
+      "fork_medians": [
+        269.6553955,
+        488.762771,
+        197.810146
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 269.6553955,
+          "mean": 269.6553955,
+          "median": 269.6553955,
+          "min": 269.6553955,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 488.762771,
+          "mean": 488.762771,
+          "median": 488.762771,
+          "min": 488.762771,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 197.810146,
+          "mean": 197.810146,
+          "median": 197.810146,
+          "min": 197.810146,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "wall_ms",
+      "mode": "shared-contracts",
+      "relative_spread": 1.4708680564848273,
+      "status": "FAIL"
+    },
+    {
+      "case": "known-unsatisfied",
+      "fork_medians": [
+        182.9385,
+        236.595,
+        159.4525
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 182.9385,
+          "mean": 182.9385,
+          "median": 182.9385,
+          "min": 182.9385,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 236.595,
+          "mean": 236.595,
+          "median": 236.595,
+          "min": 236.595,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 159.4525,
+          "mean": 159.4525,
+          "median": 159.4525,
+          "min": 159.4525,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "thread_cpu_ms",
+      "mode": "shared-contracts",
+      "relative_spread": 0.4837961148304355,
+      "status": "FAIL"
+    },
+    {
+      "case": "known-unsatisfied",
+      "fork_medians": [
+        514520552.0,
+        514244040.0,
+        514445472.0
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 514520552.0,
+          "mean": 514520552.0,
+          "median": 514520552.0,
+          "min": 514520552.0,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 514244040.0,
+          "mean": 514244040.0,
+          "median": 514244040.0,
+          "min": 514244040.0,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 514445472.0,
+          "mean": 514445472.0,
+          "median": 514445472.0,
+          "min": 514445472.0,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "allocated_bytes",
+      "mode": "shared-contracts",
+      "relative_spread": 0.0005377057943150021,
+      "status": "PASS"
+    },
+    {
+      "case": "known-unsatisfied",
+      "fork_medians": [
+        346.669958,
+        345.3481665,
+        271.3172085
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 346.669958,
+          "mean": 346.669958,
+          "median": 346.669958,
+          "min": 346.669958,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 345.3481665,
+          "mean": 345.3481665,
+          "median": 345.3481665,
+          "min": 345.3481665,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 271.3172085,
+          "mean": 271.3172085,
+          "median": 271.3172085,
+          "min": 271.3172085,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "wall_ms",
+      "mode": "uncached",
+      "relative_spread": 0.2777293409312076,
+      "status": "FAIL"
+    },
+    {
+      "case": "known-unsatisfied",
+      "fork_medians": [
+        238.3495,
+        232.0445,
+        211.56
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 238.3495,
+          "mean": 238.3495,
+          "median": 238.3495,
+          "min": 238.3495,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 232.0445,
+          "mean": 232.0445,
+          "median": 232.0445,
+          "min": 232.0445,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 211.56,
+          "mean": 211.56,
+          "median": 211.56,
+          "min": 211.56,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "thread_cpu_ms",
+      "mode": "uncached",
+      "relative_spread": 0.12662837965588958,
+      "status": "FAIL"
+    },
+    {
+      "case": "known-unsatisfied",
+      "fork_medians": [
+        583594312.0,
+        583317800.0,
+        583519272.0
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 583594312.0,
+          "mean": 583594312.0,
+          "median": 583594312.0,
+          "min": 583594312.0,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 583317800.0,
+          "mean": 583317800.0,
+          "median": 583317800.0,
+          "min": 583317800.0,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 583519272.0,
+          "mean": 583519272.0,
+          "median": 583519272.0,
+          "min": 583519272.0,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "allocated_bytes",
+      "mode": "uncached",
+      "relative_spread": 0.0004740331942554299,
+      "status": "PASS"
+    },
+    {
+      "case": "lake-bearing-scoped-balance",
+      "fork_medians": [
+        150.1024995,
+        190.27641699999998,
+        177.2487295
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 150.1024995,
+          "mean": 150.1024995,
+          "median": 150.1024995,
+          "min": 150.1024995,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 190.27641699999998,
+          "mean": 190.27641699999998,
+          "median": 190.27641699999998,
+          "min": 190.27641699999998,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 177.2487295,
+          "mean": 177.2487295,
+          "median": 177.2487295,
+          "min": 177.2487295,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "wall_ms",
+      "mode": "shared-contracts",
+      "relative_spread": 0.2676432280196639,
+      "status": "FAIL"
+    },
+    {
+      "case": "lake-bearing-scoped-balance",
+      "fork_medians": [
+        116.797,
+        121.0315,
+        128.983
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 116.797,
+          "mean": 116.797,
+          "median": 116.797,
+          "min": 116.797,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 121.0315,
+          "mean": 121.0315,
+          "median": 121.0315,
+          "min": 121.0315,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 128.983,
+          "mean": 128.983,
+          "median": 128.983,
+          "min": 128.983,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "thread_cpu_ms",
+      "mode": "shared-contracts",
+      "relative_spread": 0.10433487161485311,
+      "status": "FAIL"
+    },
+    {
+      "case": "lake-bearing-scoped-balance",
+      "fork_medians": [
+        577255696.0,
+        577157440.0,
+        577504440.0
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 577255696.0,
+          "mean": 577255696.0,
+          "median": 577255696.0,
+          "min": 577255696.0,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 577157440.0,
+          "mean": 577157440.0,
+          "median": 577157440.0,
+          "min": 577157440.0,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 577504440.0,
+          "mean": 577504440.0,
+          "median": 577504440.0,
+          "min": 577504440.0,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "allocated_bytes",
+      "mode": "shared-contracts",
+      "relative_spread": 0.0006012224324787319,
+      "status": "PASS"
+    },
+    {
+      "case": "lake-bearing-scoped-balance",
+      "fork_medians": [
+        182.5447505,
+        326.1160835,
+        290.115
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 182.5447505,
+          "mean": 182.5447505,
+          "median": 182.5447505,
+          "min": 182.5447505,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 326.1160835,
+          "mean": 326.1160835,
+          "median": 326.1160835,
+          "min": 326.1160835,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 290.115,
+          "mean": 290.115,
+          "median": 290.115,
+          "min": 290.115,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "wall_ms",
+      "mode": "uncached",
+      "relative_spread": 0.7864993795042055,
+      "status": "FAIL"
+    },
+    {
+      "case": "lake-bearing-scoped-balance",
+      "fork_medians": [
+        134.3245,
+        140.1155,
+        150.04500000000002
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 134.3245,
+          "mean": 134.3245,
+          "median": 134.3245,
+          "min": 134.3245,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 140.1155,
+          "mean": 140.1155,
+          "median": 140.1155,
+          "min": 140.1155,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 150.04500000000002,
+          "mean": 150.04500000000002,
+          "median": 150.04500000000002,
+          "min": 150.04500000000002,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "thread_cpu_ms",
+      "mode": "uncached",
+      "relative_spread": 0.11703375035827435,
+      "status": "FAIL"
+    },
+    {
+      "case": "lake-bearing-scoped-balance",
+      "fork_medians": [
+        606985240.0,
+        606936316.0,
+        607335916.0
+      ],
+      "fork_stats": [
+        {
+          "cv": 0.0,
+          "max": 606985240.0,
+          "mean": 606985240.0,
+          "median": 606985240.0,
+          "min": 606985240.0,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 606936316.0,
+          "mean": 606936316.0,
+          "median": 606936316.0,
+          "min": 606936316.0,
+          "n": 1,
+          "sd": 0.0
+        },
+        {
+          "cv": 0.0,
+          "max": 607335916.0,
+          "mean": 607335916.0,
+          "median": 607335916.0,
+          "min": 607335916.0,
+          "n": 1,
+          "sd": 0.0
+        }
+      ],
+      "limit": 0.05,
+      "metric": "allocated_bytes",
+      "mode": "uncached",
+      "relative_spread": 0.0006583886801065919,
+      "status": "PASS"
+    }
+  ],
+  "gate": "FAIL",
+  "signal": 0.05,
+  "within_fork": {
+    "fork1": {
+      "adaptive-routing|shared-contracts|allocated_bytes": {
+        "cv": 0.00030350412696654005,
+        "max": 588190280.0,
+        "mean": 588052746.4,
+        "median": 588184588.0,
+        "min": 587758704.0,
+        "n": 10,
+        "sd": 178476.43540640816
+      },
+      "adaptive-routing|shared-contracts|thread_cpu_ms": {
+        "cv": 0.05456892963760707,
+        "max": 112.266,
+        "mean": 104.1132,
+        "median": 103.5555,
+        "min": 97.033,
+        "n": 10,
+        "sd": 5.681345885146113
+      },
+      "adaptive-routing|shared-contracts|wall_ms": {
+        "cv": 0.12125376268510715,
+        "max": 144.18325,
+        "mean": 116.59835410000001,
+        "median": 115.4967705,
+        "min": 101.229666,
+        "n": 10,
+        "sd": 14.137989157515491
+      },
+      "adaptive-routing|uncached|allocated_bytes": {
+        "cv": 0.00032808428979027963,
+        "max": 601276856.0,
+        "mean": 601052336.8,
+        "median": 601151628.0,
+        "min": 600724376.0,
+        "n": 10,
+        "sd": 197195.82904581595
+      },
+      "adaptive-routing|uncached|thread_cpu_ms": {
+        "cv": 0.20926189521500926,
+        "max": 187.728,
+        "mean": 118.6135,
+        "median": 110.94550000000001,
+        "min": 105.011,
+        "n": 10,
+        "sd": 24.821285808085502
+      },
+      "adaptive-routing|uncached|wall_ms": {
+        "cv": 0.3232679819285125,
+        "max": 265.246583,
+        "mean": 139.656675,
+        "median": 125.62368749999999,
+        "min": 113.930416,
+        "n": 10,
+        "sd": 45.14653149009615
+      },
+      "known-unsatisfied|shared-contracts|allocated_bytes": {
+        "cv": 0.00012467987358244837,
+        "max": 514643512.0,
+        "mean": 514568565.6,
+        "median": 514520552.0,
+        "min": 514518040.0,
+        "n": 10,
+        "sd": 64156.3437085098
+      },
+      "known-unsatisfied|shared-contracts|thread_cpu_ms": {
+        "cv": 0.14594329217818397,
+        "max": 254.121,
+        "mean": 195.0529,
+        "median": 182.9385,
+        "min": 166.2,
+        "n": 10,
+        "sd": 28.4666623749021
+      },
+      "known-unsatisfied|shared-contracts|wall_ms": {
+        "cv": 0.3550421580004646,
+        "max": 566.71175,
+        "mean": 305.16575,
+        "median": 269.6553955,
+        "min": 189.44275,
+        "n": 10,
+        "sd": 108.34670642783028
+      },
+      "known-unsatisfied|uncached|allocated_bytes": {
+        "cv": 0.00010369483748588155,
+        "max": 583720104.0,
+        "mean": 583630539.2,
+        "median": 583594312.0,
+        "min": 583591800.0,
+        "n": 10,
+        "sd": 60519.473914141425
+      },
+      "known-unsatisfied|uncached|thread_cpu_ms": {
+        "cv": 0.07925063077301392,
+        "max": 270.505,
+        "mean": 240.5902,
+        "median": 238.3495,
+        "min": 209.708,
+        "n": 10,
+        "sd": 19.066925107805574
+      },
+      "known-unsatisfied|uncached|wall_ms": {
+        "cv": 0.28083453365581457,
+        "max": 543.895792,
+        "mean": 357.9219791,
+        "median": 346.669958,
+        "min": 240.479541,
+        "n": 10,
+        "sd": 100.5168520857147
+      },
+      "lake-bearing-scoped-balance|shared-contracts|allocated_bytes": {
+        "cv": 5.436033705960996e-05,
+        "max": 577263168.0,
+        "mean": 577247875.2,
+        "median": 577255696.0,
+        "min": 577159088.0,
+        "n": 10,
+        "sd": 31379.38906281567
+      },
+      "lake-bearing-scoped-balance|shared-contracts|thread_cpu_ms": {
+        "cv": 0.11007814200370333,
+        "max": 143.551,
+        "mean": 121.2307,
+        "median": 116.797,
+        "min": 105.803,
+        "n": 10,
+        "sd": 13.344850209808358
+      },
+      "lake-bearing-scoped-balance|shared-contracts|wall_ms": {
+        "cv": 0.34518950069320375,
+        "max": 299.63575,
+        "mean": 163.9425166,
+        "median": 150.1024995,
+        "min": 111.675709,
+        "n": 10,
+        "sd": 56.591235447541266
+      },
+      "lake-bearing-scoped-balance|uncached|allocated_bytes": {
+        "cv": 5.042754313780624e-05,
+        "max": 606992824.0,
+        "mean": 606977040.8,
+        "median": 606985240.0,
+        "min": 606890400.0,
+        "n": 10,
+        "sd": 30608.360908599974
+      },
+      "lake-bearing-scoped-balance|uncached|thread_cpu_ms": {
+        "cv": 0.14673778516387073,
+        "max": 189.953,
+        "mean": 143.7007,
+        "median": 134.3245,
+        "min": 125.337,
+        "n": 10,
+        "sd": 21.086322444497842
+      },
+      "lake-bearing-scoped-balance|uncached|wall_ms": {
+        "cv": 0.3577619104257225,
+        "max": 343.25625,
+        "mean": 208.427796,
+        "median": 182.5447505,
+        "min": 137.990292,
+        "n": 10,
+        "sd": 74.56752648278275
+      }
+    },
+    "fork2": {
+      "adaptive-routing|shared-contracts|allocated_bytes": {
+        "cv": 0.00035507534583470966,
+        "max": 588185384.0,
+        "mean": 587904498.4,
+        "median": 587879260.0,
+        "min": 587669760.0,
+        "n": 10,
+        "sd": 208750.3930871615
+      },
+      "adaptive-routing|shared-contracts|thread_cpu_ms": {
+        "cv": 0.07491885074777041,
+        "max": 123.787,
+        "mean": 111.176,
+        "median": 111.8315,
+        "min": 100.321,
+        "n": 10,
+        "sd": 8.329178150734123
+      },
+      "adaptive-routing|shared-contracts|wall_ms": {
+        "cv": 0.3146083339467539,
+        "max": 291.125042,
+        "mean": 189.90172090000002,
+        "median": 187.595125,
+        "min": 119.363917,
+        "n": 10,
+        "sd": 59.74466402597046
+      },
+      "adaptive-routing|uncached|allocated_bytes": {
+        "cv": 0.000330593960267536,
+        "max": 601168248.0,
+        "mean": 600813876.8,
+        "median": 600746644.0,
+        "min": 600634744.0,
+        "n": 10,
+        "sd": 198625.43891500347
+      },
+      "adaptive-routing|uncached|thread_cpu_ms": {
+        "cv": 0.2109548214858048,
+        "max": 184.598,
+        "mean": 137.2321,
+        "median": 132.4265,
+        "min": 105.88,
+        "n": 10,
+        "sd": 28.949773157622115
+      },
+      "adaptive-routing|uncached|wall_ms": {
+        "cv": 0.29494612659837155,
+        "max": 340.454166,
+        "mean": 241.3429918,
+        "median": 248.02075050000002,
+        "min": 142.243875,
+        "n": 10,
+        "sd": 71.18318061307255
+      },
+      "known-unsatisfied|shared-contracts|allocated_bytes": {
+        "cv": 0.00012474690841404398,
+        "max": 514367000.0,
+        "mean": 514292053.6,
+        "median": 514244040.0,
+        "min": 514241528.0,
+        "n": 10,
+        "sd": 64156.3437085098
+      },
+      "known-unsatisfied|shared-contracts|thread_cpu_ms": {
+        "cv": 0.36470709942388124,
+        "max": 401.751,
+        "mean": 247.161,
+        "median": 236.595,
+        "min": 155.01,
+        "n": 10,
+        "sd": 90.1413714007059
+      },
+      "known-unsatisfied|shared-contracts|wall_ms": {
+        "cv": 0.672629214941244,
+        "max": 1162.039792,
+        "mean": 550.4682583,
+        "median": 488.762771,
+        "min": 166.733375,
+        "n": 10,
+        "sd": 370.2610324304029
+      },
+      "known-unsatisfied|uncached|allocated_bytes": {
+        "cv": 0.0001037439892283329,
+        "max": 583443592.0,
+        "mean": 583354027.2,
+        "median": 583317800.0,
+        "min": 583315288.0,
+        "n": 10,
+        "sd": 60519.473914141425
+      },
+      "known-unsatisfied|uncached|thread_cpu_ms": {
+        "cv": 0.3787879573213795,
+        "max": 501.464,
+        "mean": 273.6896,
+        "median": 232.0445,
+        "min": 202.933,
+        "n": 10,
+        "sd": 103.67032452410541
+      },
+      "known-unsatisfied|uncached|wall_ms": {
+        "cv": 0.848407250041802,
+        "max": 1432.311125,
+        "mean": 547.5189166,
+        "median": 345.3481665,
+        "min": 220.9375,
+        "n": 10,
+        "sd": 464.5190183784727
+      },
+      "lake-bearing-scoped-balance|shared-contracts|allocated_bytes": {
+        "cv": 9.965528106449356e-05,
+        "max": 577267024.0,
+        "mean": 577198058.4,
+        "median": 577157440.0,
+        "min": 577151152.0,
+        "n": 10,
+        "sd": 57520.83473973197
+      },
+      "lake-bearing-scoped-balance|shared-contracts|thread_cpu_ms": {
+        "cv": 0.14797095349859013,
+        "max": 171.491,
+        "mean": 126.99190000000002,
+        "median": 121.0315,
+        "min": 111.07,
+        "n": 10,
+        "sd": 18.79111252959761
+      },
+      "lake-bearing-scoped-balance|shared-contracts|wall_ms": {
+        "cv": 0.4430624653193545,
+        "max": 478.991042,
+        "mean": 227.60332939999998,
+        "median": 190.27641699999998,
+        "min": 140.15,
+        "n": 10,
+        "sd": 100.8424922388571
+      },
+      "lake-bearing-scoped-balance|uncached|allocated_bytes": {
+        "cv": 0.0001640660351589433,
+        "max": 607193112.0,
+        "mean": 606957431.2,
+        "median": 606936316.0,
+        "min": 606880744.0,
+        "n": 10,
+        "sd": 99581.09924724113
+      },
+      "lake-bearing-scoped-balance|uncached|thread_cpu_ms": {
+        "cv": 0.4175550705258678,
+        "max": 358.421,
+        "mean": 173.4939,
+        "median": 140.1155,
+        "min": 125.51,
+        "n": 10,
+        "sd": 72.44325765030786
+      },
+      "lake-bearing-scoped-balance|uncached|wall_ms": {
+        "cv": 0.7000634421792113,
+        "max": 1009.785375,
+        "mean": 400.3982085,
+        "median": 326.1160835,
+        "min": 154.455,
+        "n": 10,
+        "sd": 280.30414808489957
+      }
+    },
+    "fork3": {
+      "adaptive-routing|shared-contracts|allocated_bytes": {
+        "cv": 0.000251243844752228,
+        "max": 588191992.0,
+        "mean": 588081919.2,
+        "median": 588189952.0,
+        "min": 587879464.0,
+        "n": 10,
+        "sd": 147751.9624090771
+      },
+      "adaptive-routing|shared-contracts|thread_cpu_ms": {
+        "cv": 0.08281222895414778,
+        "max": 116.017,
+        "mean": 99.4268,
+        "median": 96.9205,
+        "min": 90.741,
+        "n": 10,
+        "sd": 8.23375492577826
+      },
+      "adaptive-routing|shared-contracts|wall_ms": {
+        "cv": 0.3494249261948691,
+        "max": 233.146541,
+        "mean": 121.97661680000002,
+        "median": 106.6400835,
+        "min": 94.857084,
+        "n": 10,
+        "sd": 42.62167032283983
+      },
+      "adaptive-routing|uncached|allocated_bytes": {
+        "cv": 0.0002533596282936971,
+        "max": 601242784.0,
+        "mean": 601108336.8,
+        "median": 601157168.0,
+        "min": 600749616.0,
+        "n": 10,
+        "sd": 152296.5847758905
+      },
+      "adaptive-routing|uncached|thread_cpu_ms": {
+        "cv": 0.04650523574771207,
+        "max": 110.445,
+        "mean": 103.7518,
+        "median": 102.382,
+        "min": 96.599,
+        "n": 10,
+        "sd": 4.825001918249473
+      },
+      "adaptive-routing|uncached|wall_ms": {
+        "cv": 0.14873214174800245,
+        "max": 159.761916,
+        "mean": 117.114429,
+        "median": 112.84287499999999,
+        "min": 99.563083,
+        "n": 10,
+        "sd": 17.41867985476437
+      },
+      "known-unsatisfied|shared-contracts|allocated_bytes": {
+        "cv": 0.000124851906746656,
+        "max": 514569040.0,
+        "mean": 514493546.4,
+        "median": 514445472.0,
+        "min": 514442960.0,
+        "n": 10,
+        "sd": 64235.50027688912
+      },
+      "known-unsatisfied|shared-contracts|thread_cpu_ms": {
+        "cv": 0.05427441457121316,
+        "max": 172.819,
+        "mean": 159.6752,
+        "median": 159.4525,
+        "min": 147.75,
+        "n": 10,
+        "sd": 8.666278001541375
+      },
+      "known-unsatisfied|shared-contracts|wall_ms": {
+        "cv": 0.19505231604546258,
+        "max": 269.733125,
+        "mean": 202.2504583,
+        "median": 197.810146,
+        "min": 152.85775,
+        "n": 10,
+        "sd": 39.44942031267125
+      },
+      "known-unsatisfied|uncached|allocated_bytes": {
+        "cv": 0.00010381290150365916,
+        "max": 583645192.0,
+        "mean": 583555451.2,
+        "median": 583519272.0,
+        "min": 583516760.0,
+        "n": 10,
+        "sd": 60580.584577348985
+      },
+      "known-unsatisfied|uncached|thread_cpu_ms": {
+        "cv": 0.1933492449307956,
+        "max": 323.538,
+        "mean": 228.07600000000002,
+        "median": 211.56,
+        "min": 192.802,
+        "n": 10,
+        "sd": 44.098322386836145
+      },
+      "known-unsatisfied|uncached|wall_ms": {
+        "cv": 0.28712631995232746,
+        "max": 444.339292,
+        "mean": 300.8485752,
+        "median": 271.3172085,
+        "min": 198.468125,
+        "n": 10,
+        "sd": 86.38154426007706
+      },
+      "lake-bearing-scoped-balance|shared-contracts|allocated_bytes": {
+        "cv": 0.000812326320694762,
+        "max": 578394888.0,
+        "mean": 577741177.6,
+        "median": 577504440.0,
+        "min": 577261312.0,
+        "n": 10,
+        "sd": 469314.3651136671
+      },
+      "lake-bearing-scoped-balance|shared-contracts|thread_cpu_ms": {
+        "cv": 0.3232616063261189,
+        "max": 259.886,
+        "mean": 144.7425,
+        "median": 128.983,
+        "min": 108.416,
+        "n": 10,
+        "sd": 46.78969305365826
+      },
+      "lake-bearing-scoped-balance|shared-contracts|wall_ms": {
+        "cv": 0.8429858937955457,
+        "max": 787.652416,
+        "mean": 238.599975,
+        "median": 177.2487295,
+        "min": 113.430708,
+        "n": 10,
+        "sd": 201.13641318496985
+      },
+      "lake-bearing-scoped-balance|uncached|allocated_bytes": {
+        "cv": 0.0007769969412571037,
+        "max": 608124520.0,
+        "mean": 607488052.8,
+        "median": 607335916.0,
+        "min": 606889592.0,
+        "n": 10,
+        "sd": 472016.35887583386
+      },
+      "lake-bearing-scoped-balance|uncached|thread_cpu_ms": {
+        "cv": 0.4600890255426902,
+        "max": 394.051,
+        "mean": 175.1261,
+        "median": 150.04500000000002,
+        "min": 123.358,
+        "n": 10,
+        "sd": 80.57359669609173
+      },
+      "lake-bearing-scoped-balance|uncached|wall_ms": {
+        "cv": 0.8776346729692979,
+        "max": 1192.400625,
+        "mean": 430.39910829999997,
+        "median": 290.115,
+        "min": 136.356125,
+        "n": 10,
+        "sd": 377.7331806591479
+      }
+    }
+  }
+}

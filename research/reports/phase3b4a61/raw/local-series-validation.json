@@ -1,0 +1,195 @@
+{
+  "errors": [],
+  "forks": [
+    {
+      "export": {
+        "bytesWritten": 4704,
+        "exportComplete": true,
+        "measurementsEvaluated": 60,
+        "mode": "FULL",
+        "recordsPersisted": 60,
+        "recordsTruncated": 0,
+        "samplingPolicy": "all rows in request order; 67108864 byte compressed-stream budget",
+        "violationsObserved": 20
+      },
+      "field_hash_count": 420,
+      "fork": "fork1",
+      "pairs": {
+        "adaptive-routing|shared-contracts": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "PASS"
+          ]
+        },
+        "adaptive-routing|uncached": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "PASS"
+          ]
+        },
+        "known-unsatisfied|shared-contracts": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "UNSATISFIED_CONSTRAINTS"
+          ]
+        },
+        "known-unsatisfied|uncached": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "UNSATISFIED_CONSTRAINTS"
+          ]
+        },
+        "lake-bearing-scoped-balance|shared-contracts": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "PASS"
+          ]
+        },
+        "lake-bearing-scoped-balance|uncached": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "PASS"
+          ]
+        }
+      },
+      "pid": [
+        "67387"
+      ],
+      "protocol_rows": 127
+    },
+    {
+      "export": {
+        "bytesWritten": 4803,
+        "exportComplete": true,
+        "measurementsEvaluated": 60,
+        "mode": "FULL",
+        "recordsPersisted": 60,
+        "recordsTruncated": 0,
+        "samplingPolicy": "all rows in request order; 67108864 byte compressed-stream budget",
+        "violationsObserved": 20
+      },
+      "field_hash_count": 420,
+      "fork": "fork2",
+      "pairs": {
+        "adaptive-routing|shared-contracts": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "PASS"
+          ]
+        },
+        "adaptive-routing|uncached": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "PASS"
+          ]
+        },
+        "known-unsatisfied|shared-contracts": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "UNSATISFIED_CONSTRAINTS"
+          ]
+        },
+        "known-unsatisfied|uncached": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "UNSATISFIED_CONSTRAINTS"
+          ]
+        },
+        "lake-bearing-scoped-balance|shared-contracts": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "PASS"
+          ]
+        },
+        "lake-bearing-scoped-balance|uncached": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "PASS"
+          ]
+        }
+      },
+      "pid": [
+        "67741"
+      ],
+      "protocol_rows": 127
+    },
+    {
+      "export": {
+        "bytesWritten": 4704,
+        "exportComplete": true,
+        "measurementsEvaluated": 60,
+        "mode": "FULL",
+        "recordsPersisted": 60,
+        "recordsTruncated": 0,
+        "samplingPolicy": "all rows in request order; 67108864 byte compressed-stream budget",
+        "violationsObserved": 20
+      },
+      "field_hash_count": 420,
+      "fork": "fork3",
+      "pairs": {
+        "adaptive-routing|shared-contracts": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "PASS"
+          ]
+        },
+        "adaptive-routing|uncached": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "PASS"
+          ]
+        },
+        "known-unsatisfied|shared-contracts": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "UNSATISFIED_CONSTRAINTS"
+          ]
+        },
+        "known-unsatisfied|uncached": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "UNSATISFIED_CONSTRAINTS"
+          ]
+        },
+        "lake-bearing-scoped-balance|shared-contracts": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "PASS"
+          ]
+        },
+        "lake-bearing-scoped-balance|uncached": {
+          "count": 10,
+          "fingerprints": 1,
+          "statuses": [
+            "PASS"
+          ]
+        }
+      },
+      "pid": [
+        "68242"
+      ],
+      "protocol_rows": 127
+    }
+  ],
+  "historical_pins_compared": 1260,
+  "historical_pins_mismatched": 0,
+  "plan_sha256": "74406a0c34844a556a3d28fee4fa838a04b634ecb5297c545a7347b623da4bf8",
+  "status": "VALID"
+}

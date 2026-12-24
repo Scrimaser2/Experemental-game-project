@@ -1,0 +1,189 @@
+{
+  "not_run": [
+    {
+      "id": "NR-01",
+      "reason": "Host failed the P0 timing gate; a P1 timing series on the same host would add no admissible measurement. P1 remains allowed for future diagnostics.",
+      "work": "P1 standard world generation timing"
+    },
+    {
+      "id": "NR-02",
+      "reason": "Same host-level repeatability blocker; the micro-benchmark has no separate repeatability gate.",
+      "work": "P1 representative streaming scenario timing"
+    },
+    {
+      "id": "NR-03",
+      "reason": "No authorized compatible Linux host, immutable release or transferred approvals; counters must not be reset.",
+      "work": "Historical C-only pilot and A/B/C comparison in 6.1"
+    },
+    {
+      "id": "NR-04",
+      "reason": "6.2 scope; running JFR in the measured window would change timing characteristics.",
+      "work": "JFR allocation/execution diagnostic and deep GPU profiling"
+    }
+  ],
+  "phase": "3B.4a.6.1",
+  "phase_verdict": "PHASE_3B4A61_PERFORMANCE_BASELINE_PARTIALLY_ACCEPTED",
+  "rows": [
+    {
+      "condition": "\u0421\u0442\u0430\u0440\u0442\u043e\u0432\u044b\u0439 SHA, \u0434\u0435\u0440\u0435\u0432\u043e, \u0438\u0437\u043e\u043b\u044f\u0446\u0438\u044f \u0440\u0430\u0431\u043e\u0442 \u0438 \u0447\u0438\u0441\u0442\u043e\u0442\u0430 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u044b",
+      "evidence_location": "Start point and isolation tables; git rev-parse/status evidence",
+      "evidence_path": "research/reports/phase3b4a61/provenance-and-isolation.md",
+      "id": "B01",
+      "observation": "HEAD 00271df00ace3074c6c4ee8021ebed44d3897aeb, tree a6f08b4ad40d72330cbc3f27e53b9f330e56981f; origin/main unchanged; implementation worktree has no production diff; owner tree untouched; separate implementation/source-snapshot/run worktrees created; no reset/clean/push/merge.",
+      "status": "PASS"
+    },
+    {
+      "condition": "\u041f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u044b 5.6 \u0438 \u0432\u0441\u0435 \u043f\u044f\u0442\u044c \u0437\u0430\u043c\u0435\u0447\u0430\u043d\u0438\u0439 \u0441 \u0430\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u044b\u043c \u0440\u0435\u0448\u0435\u043d\u0438\u0435\u043c",
+      "evidence_location": "Rows AUD-56-01..05",
+      "evidence_path": "research/reports/phase3b4a61/audit-ledger.csv",
+      "id": "B02",
+      "observation": "5.6 statuses preserved (routing BLOCKED_REPEATABILITY, lake NOT_PROVEN, deferral); AUD-56-01/02/04/05 ADDRESSED; AUD-56-03 recommendation MET without promoting parent; errata and no historical reconstruction.",
+      "status": "PASS"
+    },
+    {
+      "condition": "\u0418\u043d\u0432\u0435\u043d\u0442\u0430\u0440\u044c \u0438\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u043e\u0432 \u0438 \u043f\u0440\u043e\u0438\u0441\u0445\u043e\u0436\u0434\u0435\u043d\u0438\u0435 A/B/C \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u044b \u0441 \u0443\u043a\u0430\u0437\u0430\u043d\u0438\u0435\u043c \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u0438",
+      "evidence_location": "Tool rows and historical-routing.md revision table",
+      "evidence_path": "research/reports/phase3b4a61/inventory.csv",
+      "id": "B03",
+      "observation": "inventory.csv covers benchmark harness, streaming micro-benchmark, run-native, protocol/analyzer, build/package/verify helpers, GL harness/verifier, headless, JUnit and tooling; A/B/C revisions resolved in local object DB and isolated worktrees; current HEAD is not assigned C.",
+      "status": "PASS"
+    },
+    {
+      "condition": "\u0421\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u044b \u0438\u0441\u0442\u043e\u0440\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u044b, \u0442\u043e\u0447\u043d\u043e \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0430 \u0444\u043e\u0440\u043c\u0443\u043b\u0430 repeatability",
+      "evidence_location": "Preserved statuses and repeatability formula; repeatability-analysis.md gate formula",
+      "evidence_path": "research/reports/phase3b4a61/historical-routing.md",
+      "id": "B04",
+      "observation": "Historical statuses and attempts preserved; exact formula recovered from benchmark_protocol.py::repeatability_gate: per-process medians, relative_spread=max/min-1, PASS iff <=0.05; 18 combinations.",
+      "status": "PASS"
+    },
+    {
+      "condition": "\u041f\u043b\u0430\u043d \u0438 \u043e\u0436\u0438\u0434\u0430\u0435\u043c\u044b\u0435 \u043a\u043b\u044e\u0447\u0438 \u0437\u0430\u0444\u0438\u043a\u0441\u0438\u0440\u043e\u0432\u0430\u043d\u044b \u0434\u043e \u0441\u0435\u0440\u0438\u0438",
+      "evidence_location": "expected_keys and frozen_sha256 in runs/measurement-plan.sha256",
+      "evidence_path": "research/reports/phase3b4a61/measurement-plan.json",
+      "id": "B05",
+      "observation": "measurement-plan.json SHA-256 74406a0c34844a556a3d28fee4fa838a04b634ecb5297c545a7347b623da4bf8 frozen before forks; expected keys campaign L, scenario/mode/seed pairs, size string, fork 1-3, iterations 1-10, metrics; expected 180 sample identities and 540 gate metric values.",
+      "status": "PASS"
+    },
+    {
+      "condition": "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u044b \u0438\u0434\u0435\u043d\u0442\u0438\u0447\u043d\u043e\u0441\u0442\u044c harness, JVM, \u0432\u0445\u043e\u0434\u043e\u0432, \u0441\u0431\u043e\u0440\u043a\u0438 \u0438 \u0433\u0440\u0430\u043d\u0438\u0446\u044b \u0432\u0440\u0435\u043c\u0435\u043d\u0438",
+      "evidence_location": "validate_local_series.py runtime identity and protocol checks",
+      "evidence_path": "research/reports/phase3b4a61/raw/local-series-validation.json",
+      "id": "B06",
+      "observation": "Harness v2 digest bcd330f2... in every runtime environment; Corretto 23.0.2 aarch64; revision/tree in run-meta; same -Xms512m -Xmx2g -XX:+UseG1GC -XX:ActiveProcessorCount=6; warm-ups/samples/stabilization/FULL export match plan; timed interval inside started JVM.",
+      "status": "PASS"
+    },
+    {
+      "condition": "\u0412\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0441\u0440\u0435\u0434\u044b, \u043d\u0435\u0442 \u043d\u0435\u0434\u0435\u043a\u043b\u0430\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u043e\u0439 \u043a\u043e\u043d\u043a\u0443\u0440\u0438\u0440\u0443\u044e\u0449\u0435\u0439 \u043a\u0430\u043c\u043f\u0430\u043d\u0438\u0438",
+      "evidence_location": "Background load at capture and per-fork load table",
+      "evidence_path": "research/reports/phase3b4a61/environment.md",
+      "id": "B07",
+      "observation": "Environment captured; three fork JVMs sequential; no other benchmark/profiler started by this task concurrently; pre/post load and swap recorded; existing host contention reported, including a third-party replatform_app process (~288% CPU) that was not started or stopped by this task.",
+      "status": "PASS"
+    },
+    {
+      "condition": "Smoke \u043f\u0440\u043e\u0445\u043e\u0434\u0438\u0442 \u043f\u043e\u043b\u043d\u044b\u0439 \u043f\u0443\u0442\u044c \u0434\u043e \u043d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0433\u043e \u0447\u0442\u0435\u043d\u0438\u044f \u0434\u0430\u043d\u043d\u044b\u0445",
+      "evidence_location": "Smoke command, observations and budget",
+      "evidence_path": "research/reports/phase3b4a61/smoke-test.md",
+      "id": "B08",
+      "observation": "Smoke exit 0; 2 samples per mode; FULL export 4/4 persisted; evidence re-read from disk; aggregate fingerprint 4ca5167d... and all seven field hashes equal historical C; smoke excluded from baseline.",
+      "status": "PASS"
+    },
+    {
+      "condition": "\u041f\u043e\u043b\u043d\u044b\u0439 \u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0439 \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0439 \u043a\u043e\u0440\u043f\u0443\u0441 P0 \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d \u0432 \u043e\u0431\u043e\u0438\u0445 \u0440\u0435\u0436\u0438\u043c\u0430\u0445",
+      "evidence_location": "VALID series; per-fork pair counts and statuses",
+      "evidence_path": "research/reports/phase3b4a61/raw/local-series-validation.json",
+      "id": "B09",
+      "observation": "RG03, RG04, RG05 each in uncached and shared-contracts, 10 measured samples, 10+10 warm-ups, 2000 ms stabilization, three independent JVMs.",
+      "status": "PASS"
+    },
+    {
+      "condition": "\u041d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u044b\u0435 \u043f\u0440\u043e\u0446\u0435\u0441\u0441\u044b \u0438 \u0438\u0442\u0435\u0440\u0430\u0446\u0438\u0438 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u044b \u0438\u0441\u0445\u043e\u0434\u043d\u044b\u043c\u0438 \u0434\u0430\u043d\u043d\u044b\u043c\u0438",
+      "evidence_location": "PID and index checks; local-series-validation.json",
+      "evidence_path": "research/reports/phase3b4a61/scripts/verify_local_series.py",
+      "id": "B10",
+      "observation": "PIDs 67387, 67741, 68242 distinct; sample indices 0..9 exactly once per pair; 60/60 evidence rows per fork; cross-fork fingerprints unique per pair.",
+      "status": "PASS"
+    },
+    {
+      "condition": "\u0412\u0441\u0435 \u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u043c\u0435\u0442\u0440\u0438\u043a\u0438 \u0438\u043c\u0435\u044e\u0442 \u0435\u0434\u0438\u043d\u0438\u0446\u044b \u0438 \u0432\u0430\u043b\u0438\u0434\u043d\u044b\u0439 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a",
+      "evidence_location": "Unavailable telemetry table and process-facts.csv",
+      "evidence_path": "research/reports/phase3b4a61/environment.md",
+      "id": "B11",
+      "observation": "wall/thread CPU/allocation have ms/bytes and raw evidence; RSS, thermal, VRAM marked UNAVAILABLE with reasons; process facts include heap/GC/duration; no RGBA buffer labelled VRAM.",
+      "status": "PASS"
+    },
+    {
+      "condition": "FULL export \u0431\u0435\u0437 \u043f\u043e\u0442\u0435\u0440\u044c, \u0434\u0443\u0431\u043b\u0435\u0439, truncation \u0438 \u043f\u0440\u0438\u043c\u0435\u0441\u0438 \u043f\u0440\u043e\u0433\u0440\u0435\u0432\u0430",
+      "evidence_location": "Export, protocol and invocation checks",
+      "evidence_path": "research/reports/phase3b4a61/scripts/verify_local_series.py",
+      "id": "B12",
+      "observation": "Each fork FULL export 60 evaluated/60 persisted, 0 truncated, 0 duplicates; warm-up protocol rows separate; invocation counts 20 per pair equal warmups+samples.",
+      "status": "PASS"
+    },
+    {
+      "condition": "\u041a\u043e\u043d\u0442\u0440\u043e\u043b\u0438 N01-N12 \u0434\u0430\u043b\u0438 \u043e\u0436\u0438\u0434\u0430\u0435\u043c\u044b\u0439 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442",
+      "evidence_location": "All rows status=PASS",
+      "evidence_path": "research/reports/phase3b4a61/raw/controls-ledger.csv",
+      "id": "B13",
+      "observation": "25/25 probes as expected: N01 VALID; N02a/b INVALID; N03 INVALID; N04a INCOMPLETE and N04b INVALID; N05a-c INVALID; N06a-c INVALID; N07a-d INVALID; N08a/b INVALID; N09 four boundary probes; N10 FAIL; N11 INVALID; N12 REJECTED.",
+      "status": "PASS"
+    },
+    {
+      "condition": "\u041d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u044b\u0439 \u043f\u0435\u0440\u0435\u0441\u0447\u0451\u0442 \u0441\u043e\u0432\u043f\u0430\u0434\u0430\u0435\u0442 \u0441 \u043e\u0441\u043d\u043e\u0432\u043d\u044b\u043c \u0430\u043d\u0430\u043b\u0438\u0437\u0430\u0442\u043e\u0440\u043e\u043c",
+      "evidence_location": "details statuses and gate",
+      "evidence_path": "research/reports/phase3b4a61/raw/independent-repeatability.json",
+      "id": "B14",
+      "observation": "Independent parser reproduces 18/18 decisions; project analyzer also FAIL with 12 failed combinations; N09 boundary cases agree in both implementations.",
+      "status": "PASS"
+    },
+    {
+      "condition": "\u041e\u0442\u0434\u0435\u043b\u044c\u043d\u043e\u0435 \u0440\u0435\u0448\u0435\u043d\u0438\u0435 \u043f\u043e \u043a\u0430\u0436\u0434\u043e\u0439 \u043f\u0430\u0440\u0435 \u0438 \u043c\u0435\u0442\u0440\u0438\u043a\u0435, \u043f\u0440\u0438\u0447\u0438\u043d\u044b \u043e\u0442\u043a\u043b\u043e\u043d\u0435\u043d\u0438\u0439 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u044b",
+      "evidence_location": "Between-fork result and Interpretation sections",
+      "evidence_path": "research/reports/phase3b4a61/repeatability-analysis.md",
+      "id": "B15",
+      "observation": "Six pairs x three metrics table with fork medians, spread, limit, decision; 12/18 FAIL and 6/18 PASS; environment vs hypothesis separated; one proposed idle-window change not applied.",
+      "status": "PASS"
+    },
+    {
+      "condition": "\u0427\u0438\u0441\u043b\u0435\u043d\u043d\u044b\u0435 \u044d\u0442\u0430\u043b\u043e\u043d\u044b \u0438 \u043e\u0436\u0438\u0434\u0430\u0435\u043c\u044b\u0435 \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u0438\u044f \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u044b",
+      "evidence_location": "historical_pins_compared/mismatched and per-fork statuses",
+      "evidence_path": "research/reports/phase3b4a61/raw/local-series-validation.json",
+      "id": "B16",
+      "observation": "1260 historical field pins compared with 0 mismatches; RG03/RG04/RG05 aggregate fingerprints equal historical C; RG05 UNSATISFIED_CONSTRAINTS in all 30 samples per mode; no PASS conversion.",
+      "status": "PASS"
+    },
+    {
+      "condition": "JUnit \u0438 tooling \u0431\u0435\u0437 \u043f\u043e\u0442\u0435\u0440\u0438 \u043f\u0440\u0435\u0436\u043d\u0438\u0445 \u0442\u0435\u0441\u0442\u043e\u0432, \u043d\u043e\u0432\u044b\u0435 \u0442\u0435\u0441\u0442\u044b \u0443\u0447\u0442\u0435\u043d\u044b",
+      "evidence_location": "ok=true, missing=[], added=[], failedOrSkipped=[]; regression.md JUnit section",
+      "evidence_path": "research/reports/phase3b4a61/raw/junit-identity/comparison-6.1.json",
+      "id": "B17",
+      "observation": "Fresh JUnit XML: 480 tests / 76 suites / 0 failures; identity comparison to the 5.6 480-identity set has missing=0, added=0, failedOrSkipped=0, ok=true. Android debug/release Kotlin compile exited 0. Python tooling suites 26/59/63/27 pass. No production test was removed or weakened; no new production JUnit tests were added.",
+      "status": "PASS"
+    },
+    {
+      "condition": "Root, architecture, Android compile \u0438 Detekt \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u044b \u0444\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u043c\u0438 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u0430\u043c\u0438",
+      "evidence_location": "ledger outcome counts; regression.md root-check/Detekt/architectureCheck sections",
+      "evidence_path": "research/reports/phase3b4a61/raw/task-attribution/check-task-ledger.csv",
+      "id": "B18",
+      "observation": "Full root check exit 0 (BUILD SUCCESSFUL, 97 executed tasks); 160-task ledger: 106 EXECUTED, 18 UP-TO-DATE, 30 NO-SOURCE, 6 SKIPPED, 0 FAILED/NOT_OBSERVED. architectureCheck exit 0. Seven Detekt scopes exit 0 with 0 findings across 272 Kotlin files. Android compile exit 0.",
+      "status": "PASS"
+    },
+    {
+      "condition": "\u041d\u0435\u0442 production diff, \u043d\u0435\u0441\u0430\u043d\u043a\u0446\u0438\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u043e\u0433\u043e \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f, \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f \u043f\u043e\u0440\u043e\u0433\u043e\u0432 \u0438\u043b\u0438 \u0443\u0442\u0440\u0430\u0442\u044b \u043f\u043e\u043f\u044b\u0442\u043e\u043a",
+      "evidence_location": "Protocol deviations and preserved statuses",
+      "evidence_path": "research/reports/phase3b4a61/deviations.md",
+      "id": "B19",
+      "observation": "No production diff; line L is not historical C; thresholds/warmups/samples unchanged; no attempt discarded; historical counters not reset.",
+      "status": "PASS"
+    },
+    {
+      "condition": "Compact \u0438 raw \u043f\u043e\u0441\u0442\u0430\u0432\u043a\u0438 \u043d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u044b, \u043f\u043e\u0434\u0433\u043e\u0442\u043e\u0432\u043b\u0435\u043d\u043e \u0437\u0430\u0434\u0430\u043d\u0438\u0435 \u043d\u0430 6.2",
+      "evidence_location": "delivery receipt and verify_delivery.py output",
+      "evidence_path": "research/reports/phase3b4a61/scripts/verify_delivery.py",
+      "id": "B20",
+      "observation": "Compact and raw archives built with deterministic ZIPs and per-archive manifests; re-read verification passed CRC, exact record sets, sizes and payload SHA-256; 5 standalone files match receipt and compact. Receipt: /Users/redcollar/Desktop/rpg_dev/rpg-performance-phase3b4a61.delivery-receipt.json.",
+      "status": "PASS"
+    }
+  ],
+  "schema": "rpg-acceptance-matrix/1"
+}

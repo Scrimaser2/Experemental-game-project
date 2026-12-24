@@ -1,0 +1,4 @@
+fork,duration_s,jvm_start_epoch_ms,max_heap_bytes,peak_sampled_heap_bytes,gc_events,gc_duration_ms,gc_collectors,rss
+fork1,114.0,1798032823606,2147483648,862854560,236,1764,G1 Young Generation+G1 Concurrent GC+G1 Old Generation,UNAVAILABLE
+fork2,145.0,1798032945598,2147483648,1014049304,244,3893,G1 Young Generation+G1 Concurrent GC+G1 Old Generation,UNAVAILABLE
+fork3,108.0,1798033097585,2147483648,1007468288,268,2015,G1 Young Generation+G1 Concurrent GC+G1 Old Generation,UNAVAILABLE

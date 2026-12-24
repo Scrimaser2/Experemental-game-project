@@ -1,0 +1,26 @@
+control,probe,mutation,expected,actual,status,diagnostic
+N01,full unchanged series,none,VALID,VALID,PASS,pins=1260 mismatched=0
+N02a,empty evidence file,zero-byte runtime-evidence.csv.gz,INVALID,INVALID,PASS,"fork1: ('adaptive-routing', 'uncached') has None samples, expected 10"
+N02b,missing scenario/mode in all forks,delete adaptive-routing/uncached rows,INVALID,INVALID,PASS,"fork1: ('adaptive-routing', 'uncached') has None samples, expected 10"
+N03,"duplicate key, unchanged row count",sample 9 replaced by a second sample 8,INVALID,INVALID,PASS,"fork1: ('adaptive-routing', 'uncached') sample indices are not 0..9 without duplicates: [0, 1, 2, 3, 4, 5, 6, 7, 8]"
+N04a,one fork missing,validate two forks only,INCOMPLETE,INCOMPLETE,PASS,
+N04b,same process under a new fork name,fork3 := fork2,INVALID,INVALID,PASS,"benchmark PIDs are not independent across forks: ['67387', '67741', '67741']"
+N05a,mode substitution,first row mode changed,INVALID,INVALID,PASS,"fork1: ('adaptive-routing', 'uncached') has 9 samples, expected 10"
+N05b,seed substitution,first row seed changed,INVALID,INVALID,PASS,"fork1: ('adaptive-routing', 'uncached') seed 24301 != plan 285101"
+N05c,warm-up injected into measurements,extra row with sample index 10,INVALID,INVALID,PASS,"fork1: ('adaptive-routing', 'uncached') has 11 samples, expected 10"
+N06a,FULL replaced by SUMMARY,export summary mode,INVALID,INVALID,PASS,fork1: export is not complete FULL output
+N06b,truncated evidence stream,half of the gzip file,INVALID,INVALID,PASS,fork1: unreadable runtime evidence: Compressed file ended before the end-of-stream marker was reached
+N06c,row count broken,last evidence row removed,INVALID,INVALID,PASS,"fork1: ('known-unsatisfied', 'uncached') has 9 samples, expected 10"
+N07a,runtime identity changed,harness_sha256 mutated,INVALID,INVALID,PASS,fork1: runtime harness_sha256 '0000000000000000000000000000000000000000000000000000000000000000' != 'bcd330f2ef1924b3aea8a509640165a9bef5d6d977cca1830d05a215fb5d472b'
+N07b,runtime identity changed,benchmark_revision mutated,INVALID,INVALID,PASS,fork1: runtime benchmark_revision '0000000000000000000000000000000000000000' != '00271df00ace3074c6c4ee8021ebed44d3897aeb'
+N07c,runtime identity changed,jvm_input_arguments mutated,INVALID,INVALID,PASS,fork1: JVM option missing: -Xms512m
+N07d,plan identity changed,run-meta plan digest mutated,INVALID,INVALID,PASS,fork1: run-meta plan_sha256 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff' != plan '74406a0c34844a556a3d28fee4fa838a04b634ecb5297c545a7347b623da4bf8'
+N08a,numerical output changed,one field hash mutated,INVALID,INVALID,PASS,"historical numerical pin mismatch ('adaptive-routing', '285101', '12,16', 'uncached', 0, 'adaptive_refinement'): 0000000000000000000000000000000000000000000000000000000000000000 != 1d03e1a61f07cdd4e26f850dadb806a080b594288959be48ab95c07a2f48ac6c"
+N08b,RG05 restriction status lost,UNSATISFIED_CONSTRAINTS -> PASS,INVALID,INVALID,PASS,fork1: RG05 status changed to PASS
+N09,boundary below,"process medians [100.0, 104.9, 101.0]","main=PASS,independent=PASS","main=PASS,independent=PASS",PASS,
+N09,boundary at,"process medians [100.0, 105.0, 102.0]","main=FAIL,independent=FAIL","main=FAIL,independent=FAIL",PASS,
+N09,boundary above,"process medians [100.0, 105.1, 102.0]","main=FAIL,independent=FAIL","main=FAIL,independent=FAIL",PASS,
+N09,boundary zero,"process medians [0.0, 10.0, 10.0]","main=FAIL,independent=FAIL","main=FAIL,independent=FAIL",PASS,
+N10,single pair/metric over threshold,bad-case wall_ms 106 vs 100,FAIL,FAIL,PASS,
+N11,error after a successful run,stale PASS analysis beside broken evidence,INVALID,INVALID,PASS,old PASS is not reused; the analysis is recomputed from sources
+N12,"receipt results edited, sources unchanged",PIXELS_EQUIVALENT -> FAIL in a receipt copy,REJECTED,REJECTED,PASS,}

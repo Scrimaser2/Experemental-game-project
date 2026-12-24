@@ -1,0 +1,161 @@
+task_path,in_dry_run_graph,execution_outcome,skip_reason,origin,output_path
+:android:buildKotlinToolingMetadata,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:bundleDebugClassesToCompileJar,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:bundleDebugClassesToRuntimeJar,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:bundleReleaseClassesToCompileJar,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:bundleReleaseClassesToRuntimeJar,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:check,yes,EXECUTED,it has no actions.,project :android,no direct output (lifecycle)
+:android:checkDebugAarMetadata,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:checkKotlinGradlePluginConfigurationErrors,yes,SKIPPED,task onlyIf 'errorDiagnostics are present' is false.,project :android,NOT_RECORDED
+:android:checkReleaseAarMetadata,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:compileDebugJavaWithJavac,yes,NO-SOURCE,it has no source files and no previous output files.,project :android,NOT_RECORDED
+:android:compileDebugKotlin,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:compileDebugUnitTestJavaWithJavac,yes,NO-SOURCE,it has no source files and no previous output files.,project :android,NOT_RECORDED
+:android:compileDebugUnitTestKotlin,yes,NO-SOURCE,it has no source files and no previous output files.,project :android,NOT_RECORDED
+:android:compileReleaseJavaWithJavac,yes,NO-SOURCE,it has no source files and no previous output files.,project :android,NOT_RECORDED
+:android:compileReleaseKotlin,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:compileReleaseUnitTestJavaWithJavac,yes,NO-SOURCE,it has no source files and no previous output files.,project :android,NOT_RECORDED
+:android:compileReleaseUnitTestKotlin,yes,NO-SOURCE,it has no source files and no previous output files.,project :android,NOT_RECORDED
+:android:createDebugCompatibleScreenManifests,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:createReleaseCompatibleScreenManifests,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:detekt,yes,EXECUTED,,project :android,<project>/build/reports/detekt/
+:android:extractDeepLinksDebug,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:extractDeepLinksRelease,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:extractProguardFiles,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:generateDebugAndroidTestLintModel,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:generateDebugAndroidTestResValues,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:generateDebugLintReportModel,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:generateDebugResValues,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:generateDebugResources,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:generateDebugUnitTestLintModel,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:generateReleaseResValues,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:generateReleaseResources,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:javaPreCompileDebug,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:javaPreCompileDebugUnitTest,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:javaPreCompileRelease,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:javaPreCompileReleaseUnitTest,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:lint,yes,EXECUTED,it has no actions.,project :android,NOT_RECORDED
+:android:lintAnalyzeDebug,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:lintAnalyzeDebugAndroidTest,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:lintAnalyzeDebugUnitTest,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:lintDebug,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:lintReportDebug,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:mapDebugSourceSetPaths,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:mapReleaseSourceSetPaths,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:mergeDebugResources,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:mergeReleaseResources,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:packageDebugResources,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:packageReleaseResources,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:parseDebugLocalResources,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:parseReleaseLocalResources,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:preBuild,yes,UP-TO-DATE,it has no actions.,project :android,NOT_RECORDED
+:android:preDebugAndroidTestBuild,yes,SKIPPED,task onlyIf 'Task is enabled' is false.,project :android,NOT_RECORDED
+:android:preDebugBuild,yes,UP-TO-DATE,it has no actions.,project :android,NOT_RECORDED
+:android:preDebugUnitTestBuild,yes,UP-TO-DATE,it has no actions.,project :android,NOT_RECORDED
+:android:preReleaseBuild,yes,UP-TO-DATE,it has no actions.,project :android,NOT_RECORDED
+:android:preReleaseUnitTestBuild,yes,UP-TO-DATE,it has no actions.,project :android,NOT_RECORDED
+:android:processDebugJavaRes,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:processDebugMainManifest,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:processDebugManifest,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:processDebugManifestForPackage,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:processDebugResources,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:processDebugUnitTestJavaRes,yes,NO-SOURCE,it has no source files and no previous output files.,project :android,NOT_RECORDED
+:android:processReleaseJavaRes,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:processReleaseMainManifest,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:processReleaseManifest,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:processReleaseManifestForPackage,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:processReleaseResources,yes,EXECUTED,,project :android,NOT_RECORDED
+:android:processReleaseUnitTestJavaRes,yes,NO-SOURCE,it has no source files and no previous output files.,project :android,NOT_RECORDED
+:android:test,yes,UP-TO-DATE,it has no actions.,project :android,<project>/build/test-results/<task>/
+:android:testDebugUnitTest,yes,NO-SOURCE,it has no source files and no previous output files.,project :android,NOT_RECORDED
+:android:testReleaseUnitTest,yes,NO-SOURCE,it has no source files and no previous output files.,project :android,NOT_RECORDED
+:architectureCheck,yes,EXECUTED,,root project,NOT_RECORDED
+:core:check,yes,EXECUTED,it has no actions.,project :core,no direct output (lifecycle)
+:core:checkKotlinGradlePluginConfigurationErrors,yes,SKIPPED,task onlyIf 'errorDiagnostics are present' is false.,project :core,NOT_RECORDED
+:core:classes,yes,UP-TO-DATE,it has no actions.,project :core,NOT_RECORDED
+:core:compileHeadlessTestJava,yes,NO-SOURCE,it has no source files and no previous output files.,project :core,NOT_RECORDED
+:core:compileHeadlessTestKotlin,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:compileJava,yes,NO-SOURCE,it has no source files and no previous output files.,project :core,NOT_RECORDED
+:core:compileKotlin,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:compileResearchJava,yes,NO-SOURCE,it has no source files and no previous output files.,project :core,NOT_RECORDED
+:core:compileResearchKotlin,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:compileResearchTestJava,yes,NO-SOURCE,it has no source files and no previous output files.,project :core,NOT_RECORDED
+:core:compileResearchTestKotlin,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:compileTestJava,yes,NO-SOURCE,it has no source files and no previous output files.,project :core,NOT_RECORDED
+:core:compileTestKotlin,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:detekt,yes,EXECUTED,,project :core,<project>/build/reports/detekt/
+:core:deterministicKernelArchitectureCheck,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:generateAssetList,yes,UP-TO-DATE,it has no actions.,project :core,NOT_RECORDED
+:core:generateEffectiveLombokConfig,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:generateHeadlessTestEffectiveLombokConfig,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:generateResearchEffectiveLombokConfig,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:generateResearchTestEffectiveLombokConfig,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:generateTestEffectiveLombokConfig,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:headlessRuntimeQualification,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:headlessTestClasses,yes,UP-TO-DATE,it has no actions.,project :core,NOT_RECORDED
+:core:internalApiArchitectureCheck,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:jar,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:logicalDependencyArchitectureCheck,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:processHeadlessTestResources,yes,NO-SOURCE,it has no source files and no previous output files.,project :core,NOT_RECORDED
+:core:processResearchResources,yes,NO-SOURCE,it has no source files and no previous output files.,project :core,NOT_RECORDED
+:core:processResearchTestResources,yes,NO-SOURCE,it has no source files and no previous output files.,project :core,NOT_RECORDED
+:core:processResources,yes,NO-SOURCE,it has no source files and no previous output files.,project :core,NOT_RECORDED
+:core:processTestResources,yes,NO-SOURCE,it has no source files and no previous output files.,project :core,NOT_RECORDED
+:core:productionTestIsolationArchitectureCheck,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:researchClasses,yes,UP-TO-DATE,it has no actions.,project :core,NOT_RECORDED
+:core:researchTest,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:researchTestClasses,yes,UP-TO-DATE,it has no actions.,project :core,NOT_RECORDED
+:core:spatialStreamingArchitectureCheck,yes,EXECUTED,,project :core,NOT_RECORDED
+:core:test,yes,EXECUTED,,project :core,<project>/build/test-results/<task>/
+:core:testClasses,yes,UP-TO-DATE,it has no actions.,project :core,NOT_RECORDED
+:lwjgl3:check,yes,EXECUTED,it has no actions.,project :lwjgl3,no direct output (lifecycle)
+:lwjgl3:checkKotlinGradlePluginConfigurationErrors,yes,SKIPPED,task onlyIf 'errorDiagnostics are present' is false.,project :lwjgl3,NOT_RECORDED
+:lwjgl3:classes,yes,EXECUTED,it has no actions.,project :lwjgl3,NOT_RECORDED
+:lwjgl3:compileJava,yes,EXECUTED,,project :lwjgl3,NOT_RECORDED
+:lwjgl3:compileKotlin,yes,EXECUTED,,project :lwjgl3,NOT_RECORDED
+:lwjgl3:compileTestJava,yes,NO-SOURCE,it has no source files and no previous output files.,project :lwjgl3,NOT_RECORDED
+:lwjgl3:compileTestKotlin,yes,EXECUTED,,project :lwjgl3,NOT_RECORDED
+:lwjgl3:detekt,yes,EXECUTED,,project :lwjgl3,<project>/build/reports/detekt/
+:lwjgl3:generateAssetList,yes,UP-TO-DATE,it has no actions.,project :lwjgl3,NOT_RECORDED
+:lwjgl3:generateEffectiveLombokConfig,yes,EXECUTED,,project :lwjgl3,NOT_RECORDED
+:lwjgl3:generateTestEffectiveLombokConfig,yes,EXECUTED,,project :lwjgl3,NOT_RECORDED
+:lwjgl3:jar,yes,EXECUTED,,project :lwjgl3,NOT_RECORDED
+:lwjgl3:processResources,yes,EXECUTED,,project :lwjgl3,NOT_RECORDED
+:lwjgl3:processTestResources,yes,NO-SOURCE,it has no source files and no previous output files.,project :lwjgl3,NOT_RECORDED
+:lwjgl3:terrainRendererArchitectureCheck,yes,EXECUTED,,project :lwjgl3,NOT_RECORDED
+:lwjgl3:test,yes,EXECUTED,,project :lwjgl3,<project>/build/test-results/<task>/
+:lwjgl3:testClasses,yes,UP-TO-DATE,it has no actions.,project :lwjgl3,NOT_RECORDED
+:moduleResolutionArchitectureCheck,yes,EXECUTED,,root project,NOT_RECORDED
+:rendering:check,yes,EXECUTED,it has no actions.,project :rendering,no direct output (lifecycle)
+:rendering:checkKotlinGradlePluginConfigurationErrors,yes,SKIPPED,task onlyIf 'errorDiagnostics are present' is false.,project :rendering,NOT_RECORDED
+:rendering:classes,yes,EXECUTED,it has no actions.,project :rendering,NOT_RECORDED
+:rendering:compileJava,yes,NO-SOURCE,it has no source files and no previous output files.,project :rendering,NOT_RECORDED
+:rendering:compileKotlin,yes,EXECUTED,,project :rendering,NOT_RECORDED
+:rendering:compileTestJava,yes,NO-SOURCE,it has no source files and no previous output files.,project :rendering,NOT_RECORDED
+:rendering:compileTestKotlin,yes,EXECUTED,,project :rendering,NOT_RECORDED
+:rendering:detekt,yes,EXECUTED,,project :rendering,<project>/build/reports/detekt/
+:rendering:generateAssetList,yes,UP-TO-DATE,it has no actions.,project :rendering,NOT_RECORDED
+:rendering:generateEffectiveLombokConfig,yes,EXECUTED,,project :rendering,NOT_RECORDED
+:rendering:generateTestEffectiveLombokConfig,yes,EXECUTED,,project :rendering,NOT_RECORDED
+:rendering:jar,yes,EXECUTED,,project :rendering,NOT_RECORDED
+:rendering:processResources,yes,EXECUTED,,project :rendering,NOT_RECORDED
+:rendering:processTestResources,yes,EXECUTED,,project :rendering,NOT_RECORDED
+:rendering:test,yes,EXECUTED,,project :rendering,<project>/build/test-results/<task>/
+:rendering:testClasses,yes,EXECUTED,it has no actions.,project :rendering,NOT_RECORDED
+:repositoryGraphArchitectureCheck,yes,EXECUTED,,root project,NOT_RECORDED
+:research:check,yes,EXECUTED,it has no actions.,project :research,no direct output (lifecycle)
+:research:checkKotlinGradlePluginConfigurationErrors,yes,SKIPPED,task onlyIf 'errorDiagnostics are present' is false.,project :research,NOT_RECORDED
+:research:classes,yes,UP-TO-DATE,it has no actions.,project :research,NOT_RECORDED
+:research:compileJava,yes,NO-SOURCE,it has no source files and no previous output files.,project :research,NOT_RECORDED
+:research:compileKotlin,yes,EXECUTED,,project :research,NOT_RECORDED
+:research:compileTestJava,yes,NO-SOURCE,it has no source files and no previous output files.,project :research,NOT_RECORDED
+:research:compileTestKotlin,yes,NO-SOURCE,it has no source files and no previous output files.,project :research,NOT_RECORDED
+:research:detekt,yes,EXECUTED,,project :research,<project>/build/reports/detekt/
+:research:generateAssetList,yes,UP-TO-DATE,it has no actions.,project :research,NOT_RECORDED
+:research:generateEffectiveLombokConfig,yes,EXECUTED,,project :research,NOT_RECORDED
+:research:generateTestEffectiveLombokConfig,yes,EXECUTED,,project :research,NOT_RECORDED
+:research:jar,yes,EXECUTED,,project :research,NOT_RECORDED
+:research:processResources,yes,NO-SOURCE,it has no source files and no previous output files.,project :research,NOT_RECORDED
+:research:processTestResources,yes,NO-SOURCE,it has no source files and no previous output files.,project :research,NOT_RECORDED
+:research:test,yes,NO-SOURCE,it has no source files and no previous output files.,project :research,<project>/build/test-results/<task>/
+:research:testClasses,yes,UP-TO-DATE,it has no actions.,project :research,NOT_RECORDED

@@ -1,0 +1,65 @@
+{
+  "baseline": {
+    "core/researchTest": {
+      "failures": 0,
+      "suites": 12,
+      "tests": 123
+    },
+    "core/test": {
+      "failures": 0,
+      "suites": 46,
+      "tests": 288
+    },
+    "lwjgl3/test": {
+      "failures": 0,
+      "suites": 8,
+      "tests": 30
+    },
+    "rendering/test": {
+      "failures": 0,
+      "suites": 9,
+      "tests": 38
+    },
+    "total": {
+      "failures": 0,
+      "suites": 75,
+      "tests": 479
+    }
+  },
+  "candidate": {
+    "core/researchTest": {
+      "failures": 0,
+      "suites": 12,
+      "tests": 123
+    },
+    "core/test": {
+      "failures": 0,
+      "suites": 46,
+      "tests": 288
+    },
+    "lwjgl3/test": {
+      "failures": 0,
+      "suites": 8,
+      "tests": 30
+    },
+    "rendering/test": {
+      "failures": 0,
+      "suites": 10,
+      "tests": 39
+    },
+    "total": {
+      "failures": 0,
+      "suites": 76,
+      "tests": 480
+    }
+  },
+  "missing": [],
+  "added": [
+    "rendering/test\tcom.dungeonMaster.generation.TilePainterWitnessTest\tR12 witnesses match the pinned baseline pixels()"
+  ],
+  "unexpectedAdded": [
+    "rendering/test\tcom.dungeonMaster.generation.TilePainterWitnessTest\tR12 witnesses match the pinned baseline pixels()"
+  ],
+  "failedOrSkipped": [],
+  "ok": false
+}
